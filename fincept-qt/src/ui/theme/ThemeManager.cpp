@@ -309,6 +309,19 @@ void ThemeManager::rebuild_and_apply() {
     // rules inside a raw string literal.
     QString qss = scale_qss_font_sizes(build_global_qss());
     LOG_INFO("ThemeManager", QString("Global QSS length: %1 chars").arg(qss.length()));
+    // Resolved type/metric scale for the active base size. Cheap, once per
+    // restyle, and the fastest way to confirm the scaling is live without
+    // having to eyeball a screenshot.
+    LOG_INFO("ThemeManager", QString("Scale @base %1px: TINY=%2 SMALL=%3 DATA=%4 TITLE=%5 | "
+                                     "fs(9)=%6 fs(11)=%7 | px(24)=%8 px(200)=%9")
+                                 .arg(font_size_px_)
+                                 .arg(fonts::TINY())
+                                 .arg(fonts::SMALL())
+                                 .arg(fonts::DATA())
+                                 .arg(fonts::TITLE())
+                                 .arg(scaled_font_size(9), scaled_font_size(11))
+                                 .arg(scaled_px(24))
+                                 .arg(scaled_px(200)));
     if (qss != cached_qss_) {
         LOG_INFO("ThemeManager", "QSS changed — calling qApp->setStyleSheet()");
         cached_qss_ = qss;
