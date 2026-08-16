@@ -56,7 +56,7 @@ NotifPanel::NotifPanel(QWidget* parent) : QFrame(parent, Qt::Popup | Qt::Framele
     scroll_->setWidgetResizable(true);
     scroll_->setFrameShape(QFrame::NoFrame);
     scroll_->setStyleSheet(QString("QScrollArea { background: transparent; border: none; }"
-                                   "QScrollBar:vertical { background: %1; width: 4px; }"
+                                   "QScrollBar:vertical { background: %1; width:" + fincept::ui::pxs(4) + "; }"
                                    "QScrollBar::handle:vertical { background: %2; }")
                                .arg(ui::colors::BG_SURFACE(), ui::colors::BORDER_MED()));
 
@@ -89,7 +89,7 @@ void NotifPanel::refresh() {
     if (hist.isEmpty()) {
         auto* empty = new QLabel(tr("No notifications"));
         empty->setAlignment(Qt::AlignCenter);
-        empty->setStyleSheet(QString("color: %1; font-size:" + fincept::ui::fs(12) + "; background: transparent; padding: 24px;")
+        empty->setStyleSheet(QString("color: %1; font-size:" + fincept::ui::fs(12) + "; background: transparent; padding:" + fincept::ui::pxs(24) + ";")
                                  .arg(ui::colors::TEXT_TERTIARY()));
         list_layout_->insertWidget(0, empty);
         return;

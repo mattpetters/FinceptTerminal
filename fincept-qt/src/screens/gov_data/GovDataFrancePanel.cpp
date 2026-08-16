@@ -76,9 +76,9 @@ void GovDataFrancePanel::build_ui() {
     services_table_->horizontalHeader()->setSectionResizeMode(1, QHeaderView::Fixed);
     services_table_->horizontalHeader()->setSectionResizeMode(2, QHeaderView::Fixed);
     services_table_->horizontalHeader()->setSectionResizeMode(3, QHeaderView::Fixed);
-    services_table_->setColumnWidth(1, 80);
-    services_table_->setColumnWidth(2, 90);
-    services_table_->setColumnWidth(3, 100);
+    services_table_->setColumnWidth(1, fincept::ui::scaled_px(80));
+    services_table_->setColumnWidth(2, fincept::ui::scaled_px(90));
+    services_table_->setColumnWidth(3, fincept::ui::scaled_px(100));
     configure_table(services_table_);
     content_stack_->addWidget(services_table_); // index 0
 
@@ -90,10 +90,10 @@ void GovDataFrancePanel::build_ui() {
     datasets_table_->horizontalHeader()->setSectionResizeMode(2, QHeaderView::Fixed);
     datasets_table_->horizontalHeader()->setSectionResizeMode(3, QHeaderView::Fixed);
     datasets_table_->horizontalHeader()->setSectionResizeMode(4, QHeaderView::Fixed);
-    datasets_table_->setColumnWidth(1, 150);
-    datasets_table_->setColumnWidth(2, 130);
-    datasets_table_->setColumnWidth(3, 55);
-    datasets_table_->setColumnWidth(4, 100);
+    datasets_table_->setColumnWidth(1, fincept::ui::scaled_px(150));
+    datasets_table_->setColumnWidth(2, fincept::ui::scaled_px(130));
+    datasets_table_->setColumnWidth(3, fincept::ui::scaled_px(55));
+    datasets_table_->setColumnWidth(4, fincept::ui::scaled_px(100));
     configure_table(datasets_table_);
     connect(datasets_table_, &QTableWidget::cellDoubleClicked, this,
             &GovDataFrancePanel::on_dataset_row_double_clicked);
@@ -108,11 +108,11 @@ void GovDataFrancePanel::build_ui() {
     geo_table_->horizontalHeader()->setSectionResizeMode(3, QHeaderView::Fixed);
     geo_table_->horizontalHeader()->setSectionResizeMode(4, QHeaderView::Fixed);
     geo_table_->horizontalHeader()->setSectionResizeMode(5, QHeaderView::Fixed);
-    geo_table_->setColumnWidth(1, 70);
-    geo_table_->setColumnWidth(2, 110);
-    geo_table_->setColumnWidth(3, 55);
-    geo_table_->setColumnWidth(4, 65);
-    geo_table_->setColumnWidth(5, 95);
+    geo_table_->setColumnWidth(1, fincept::ui::scaled_px(70));
+    geo_table_->setColumnWidth(2, fincept::ui::scaled_px(110));
+    geo_table_->setColumnWidth(3, fincept::ui::scaled_px(55));
+    geo_table_->setColumnWidth(4, fincept::ui::scaled_px(65));
+    geo_table_->setColumnWidth(5, fincept::ui::scaled_px(95));
     configure_table(geo_table_);
     content_stack_->addWidget(geo_table_); // index 2
 
@@ -121,7 +121,7 @@ void GovDataFrancePanel::build_ui() {
     resources_table_->setColumnCount(2);
     resources_table_->horizontalHeader()->setSectionResizeMode(0, QHeaderView::Stretch);
     resources_table_->horizontalHeader()->setSectionResizeMode(1, QHeaderView::Fixed);
-    resources_table_->setColumnWidth(1, 120);
+    resources_table_->setColumnWidth(1, fincept::ui::scaled_px(120));
     configure_table(resources_table_);
     content_stack_->addWidget(resources_table_); // index 3
 

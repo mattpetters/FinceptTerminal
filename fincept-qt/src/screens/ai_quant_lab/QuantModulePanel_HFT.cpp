@@ -239,8 +239,8 @@ QWidget* QuantModulePanel::build_hft_panel() {
     bid_table->setStyleSheet(
         QString("QTableWidget { background:%1; border:none; }"
                 "QHeaderView::section { background:%2; color:%3; font-size:" + fincept::ui::fs(9) + "; font-weight:700;"
-                "  padding:3px 6px; border:none; border-bottom:1px solid %4; }"
-                "QTableWidget::item { padding:2px 6px; font-family:'Courier New'; font-size:" + fincept::ui::fs(10) + "; border:none; }")
+                "  padding:3px " + fincept::ui::pxs(6) + "; border:none; border-bottom:1px solid %4; }"
+                "QTableWidget::item { padding:2px " + fincept::ui::pxs(6) + "; font-family:'Courier New'; font-size:" + fincept::ui::fs(10) + "; border:none; }")
             .arg(ui::colors::BG_RAISED(), ui::colors::BG_SURFACE(), ui::colors::TEXT_TERTIARY(),
                  ui::colors::BORDER_DIM()));
     bids_vl->addWidget(bids_hdr);
@@ -497,8 +497,8 @@ QWidget* QuantModulePanel::build_hft_panel() {
     fills_table->setStyleSheet(
         QString("QTableWidget { background:%1; border:1px solid %2; }"
                 "QHeaderView::section { background:%3; color:%4; font-size:" + fincept::ui::fs(9) + "; font-weight:700;"
-                "  padding:3px 6px; border:none; border-bottom:1px solid %2; }"
-                "QTableWidget::item { padding:2px 6px; font-family:'Courier New'; font-size:" + fincept::ui::fs(10) + "; }")
+                "  padding:3px " + fincept::ui::pxs(6) + "; border:none; border-bottom:1px solid %2; }"
+                "QTableWidget::item { padding:2px " + fincept::ui::pxs(6) + "; font-family:'Courier New'; font-size:" + fincept::ui::fs(10) + "; }")
             .arg(ui::colors::BG_BASE(), ui::colors::BORDER_DIM(), ui::colors::BG_SURFACE(),
                  ui::colors::TEXT_TERTIARY()));
     slip_vl->addWidget(fills_table);

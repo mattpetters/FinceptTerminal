@@ -98,8 +98,8 @@ QWidget* PolymarketDetailPanel::create_overview_page() {
     auto* scroll = new QScrollArea;
     scroll->setWidgetResizable(true);
     scroll->setStyleSheet(QString("QScrollArea { border: none; background: %1; }"
-                                  "QScrollBar:vertical { background: %2; width: 4px; border: none; }"
-                                  "QScrollBar::handle:vertical { background: %3; min-height: 20px; }"
+                                  "QScrollBar:vertical { background: %2; width:" + fincept::ui::pxs(4) + "; border: none; }"
+                                  "QScrollBar::handle:vertical { background: %3; min-height:" + fincept::ui::pxs(20) + "; }"
                                   "QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical { height: 0; }")
                               .arg(colors::BG_BASE(), colors::BG_SURFACE(), colors::BORDER_BRIGHT()));
 
@@ -336,7 +336,7 @@ QWidget* PolymarketDetailPanel::create_trade_page() {
     const QString input_ss =
         QString("QComboBox, QLineEdit {"
                 "  background: %1; color: %2; border: 1px solid %3;"
-                "  border-radius: 2px; padding: 4px 8px; font-size:" + fincept::ui::fs(11) + ";"
+                "  border-radius: 2px; padding:" + fincept::ui::pxs(4) + " " + fincept::ui::pxs(8) + "; font-size:" + fincept::ui::fs(11) + ";"
                 "}"
                 "QComboBox::drop-down { border: none; }"
                 "QComboBox QAbstractItemView {"
@@ -691,15 +691,15 @@ QWidget* PolymarketDetailPanel::create_holders_page() {
     holders_table_->setSelectionBehavior(QAbstractItemView::SelectRows);
     holders_table_->setShowGrid(false);
     holders_table_->setStyleSheet(QString("QTableWidget { background: %1; color: %2; border: none; font-size:" + fincept::ui::fs(10) + "; }"
-                                          "QTableWidget::item { padding: 4px 8px; border-bottom: 1px solid %3; }"
+                                          "QTableWidget::item { padding:" + fincept::ui::pxs(4) + " " + fincept::ui::pxs(8) + "; border-bottom: 1px solid %3; }"
                                           "QTableWidget::item:selected { background: %4; color: %2; }"
                                           "QHeaderView::section {"
                                           "  background: %5; color: %6; border: none;"
                                           "  border-bottom: 1px solid %3;"
-                                          "  padding: 5px 8px; font-size:" + fincept::ui::fs(8) + "; font-weight: 700; letter-spacing: 0.5px;"
+                                          "  padding:" + fincept::ui::pxs(5) + " " + fincept::ui::pxs(8) + "; font-size:" + fincept::ui::fs(8) + "; font-weight: 700; letter-spacing: 0.5px;"
                                           "}"
-                                          "QScrollBar:vertical { background: %1; width: 4px; border: none; }"
-                                          "QScrollBar::handle:vertical { background: %3; min-height: 20px; }"
+                                          "QScrollBar:vertical { background: %1; width:" + fincept::ui::pxs(4) + "; border: none; }"
+                                          "QScrollBar::handle:vertical { background: %3; min-height:" + fincept::ui::pxs(20) + "; }"
                                           "QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical { height: 0; }")
                                       .arg(colors::BG_BASE(), colors::TEXT_PRIMARY(), colors::BORDER_DIM(),
                                            colors::BG_HOVER(), colors::BG_RAISED(), colors::TEXT_SECONDARY()));
@@ -710,8 +710,8 @@ QWidget* PolymarketDetailPanel::create_comments_page() {
     auto* scroll = new QScrollArea;
     scroll->setWidgetResizable(true);
     scroll->setStyleSheet(QString("QScrollArea { border: none; background: %1; }"
-                                  "QScrollBar:vertical { background: %1; width: 4px; border: none; }"
-                                  "QScrollBar::handle:vertical { background: %2; min-height: 20px; }"
+                                  "QScrollBar:vertical { background: %1; width:" + fincept::ui::pxs(4) + "; border: none; }"
+                                  "QScrollBar::handle:vertical { background: %2; min-height:" + fincept::ui::pxs(20) + "; }"
                                   "QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical { height: 0; }")
                               .arg(colors::BG_BASE(), colors::BORDER_BRIGHT()));
     comments_container_ = new QWidget;
@@ -732,8 +732,8 @@ QWidget* PolymarketDetailPanel::create_related_page() {
     auto* scroll = new QScrollArea;
     scroll->setWidgetResizable(true);
     scroll->setStyleSheet(QString("QScrollArea { border: none; background: %1; }"
-                                  "QScrollBar:vertical { background: %1; width: 4px; border: none; }"
-                                  "QScrollBar::handle:vertical { background: %2; min-height: 20px; }"
+                                  "QScrollBar:vertical { background: %1; width:" + fincept::ui::pxs(4) + "; border: none; }"
+                                  "QScrollBar::handle:vertical { background: %2; min-height:" + fincept::ui::pxs(20) + "; }"
                                   "QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical { height: 0; }")
                               .arg(colors::BG_BASE(), colors::BORDER_BRIGHT()));
     related_container_ = new QWidget;
@@ -1054,7 +1054,7 @@ void PolymarketDetailPanel::set_related_markets(const QVector<PredictionMarket>&
                                         "  color: %2;"
                                         "  border: 1px solid %3;"
                                         "  text-align: left;"
-                                        "  padding: 8px 12px;"
+                                        "  padding:" + fincept::ui::pxs(8) + " " + fincept::ui::pxs(12) + ";"
                                         "  font-size:" + fincept::ui::fs(10) + ";"
                                         "  font-weight: 600;"
                                         "}"
@@ -1197,7 +1197,7 @@ void PolymarketDetailPanel::apply_accent_to_tabs() {
                                        "  font-weight: 700;"
                                        "  letter-spacing: 0.5px;"
                                        "  padding: 0 14px;"
-                                       "  min-height: 34px;"
+                                       "  min-height:" + fincept::ui::pxs(34) + ";"
                                        "}"
                                        "QPushButton:hover {"
                                        "  color: %2;"
@@ -1294,7 +1294,7 @@ void PolymarketDetailPanel::render_status_badge(const PredictionMarket& market) 
                                                 : QStringLiteral("transparent");
 
     status_label_->setStyleSheet(QString("color: %1; background: %2; font-size:" + fincept::ui::fs(8) + "; font-weight: 700; "
-                                         "padding: 2px 8px; border: 1px solid %3; letter-spacing: 0.5px;")
+                                         "padding:2px " + fincept::ui::pxs(8) + "; border: 1px solid %3; letter-spacing: 0.5px;")
                                      .arg(badge.fg.name(), bg_css, badge.fg.name()));
 }
 

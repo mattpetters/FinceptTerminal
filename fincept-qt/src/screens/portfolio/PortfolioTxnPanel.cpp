@@ -77,21 +77,21 @@ void PortfolioTxnPanel::build_ui() {
                                   "  background:%1; color:%2; border:none;"
                                   "  font-size:" + fincept::ui::fs(11) + "; font-family:%3; gridline-color:%4;"
                                   "}"
-                                  "QTableWidget::item { padding:4px 8px; border-bottom:1px solid %4; }"
+                                  "QTableWidget::item { padding:" + fincept::ui::pxs(4) + " " + fincept::ui::pxs(8) + "; border-bottom:1px solid %4; }"
                                   "QTableWidget::item:selected { background:%5; color:%2; }"
                                   "QHeaderView::section {"
                                   "  background:%6; color:%7; border:none;"
                                   "  border-bottom:2px solid %4; border-right:1px solid %4;"
                                   "  font-size:" + fincept::ui::fs(10) + "; font-weight:700;"
-                                  "  letter-spacing:0.5px; padding:4px 8px; }"
-                                  "QScrollBar:vertical { background:%1; width:5px; }"
-                                  "QScrollBar::handle:vertical { background:%4; min-height:20px; }"
+                                  "  letter-spacing:0.5px; padding:" + fincept::ui::pxs(4) + " " + fincept::ui::pxs(8) + "; }"
+                                  "QScrollBar:vertical { background:%1; width:" + fincept::ui::pxs(5) + "; }"
+                                  "QScrollBar::handle:vertical { background:%4; min-height:" + fincept::ui::pxs(20) + "; }"
                                   "QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical { height:0px; }")
                               .arg(ui::colors::BG_BASE(), ui::colors::TEXT_PRIMARY(), ui::fonts::DATA_FAMILY,
                                    ui::colors::BORDER_DIM(), ui::colors::BG_HOVER(), ui::colors::BG_SURFACE(),
                                    ui::colors::TEXT_TERTIARY()));
 
-    table_->verticalHeader()->setDefaultSectionSize(24);
+    table_->verticalHeader()->setDefaultSectionSize(fincept::ui::scaled_px(24));
 
     layout->addWidget(table_, 1);
 }
@@ -233,7 +233,7 @@ void PortfolioTxnPanel::refresh_theme() {
                                   bsz +
                                   "px; font-family:%3; gridline-color:%4;"
                                   "}"
-                                  "QTableWidget::item { padding:4px 8px; border-bottom:1px solid %4; }"
+                                  "QTableWidget::item { padding:" + fincept::ui::pxs(4) + " " + fincept::ui::pxs(8) + "; border-bottom:1px solid %4; }"
                                   "QTableWidget::item:selected { background:%5; color:%2; }"
                                   "QHeaderView::section {"
                                   "  background:%6; color:%7; border:none;"
@@ -241,9 +241,9 @@ void PortfolioTxnPanel::refresh_theme() {
                                   "  font-size:" +
                                   hsz +
                                   "px; font-weight:700;"
-                                  "  letter-spacing:0.5px; padding:4px 8px; }"
-                                  "QScrollBar:vertical { background:%1; width:5px; }"
-                                  "QScrollBar::handle:vertical { background:%4; min-height:20px; }"
+                                  "  letter-spacing:0.5px; padding:" + fincept::ui::pxs(4) + " " + fincept::ui::pxs(8) + "; }"
+                                  "QScrollBar:vertical { background:%1; width:" + fincept::ui::pxs(5) + "; }"
+                                  "QScrollBar::handle:vertical { background:%4; min-height:" + fincept::ui::pxs(20) + "; }"
                                   "QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical { height:0px; }")
                               .arg(ui::colors::BG_BASE(), ui::colors::TEXT_PRIMARY(), ui::fonts::DATA_FAMILY,
                                    ui::colors::BORDER_DIM(), ui::colors::BG_HOVER(), ui::colors::BG_SURFACE(),

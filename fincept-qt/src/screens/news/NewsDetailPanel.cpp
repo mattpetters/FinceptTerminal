@@ -518,13 +518,13 @@ void NewsDetailPanel::show_article(const services::NewsArticle& article) {
     QString pcolor = services::priority_color(article.priority);
     priority_badge_->setText(pstr);
     priority_badge_->setStyleSheet(
-        QString("background: %1; color: %2; padding: 1px 6px;").arg(pcolor, ui::colors::TEXT_PRIMARY()));
+        QString("background: %1; color: %2; padding:1px " + fincept::ui::pxs(6) + ";").arg(pcolor, ui::colors::TEXT_PRIMARY()));
 
     // Sentiment badge
     QString sstr = services::sentiment_string(article.sentiment);
     QString scolor = services::sentiment_color(article.sentiment);
     sentiment_badge_->setText(sstr);
-    sentiment_badge_->setStyleSheet(QString("color: %1; padding: 1px 4px;").arg(scolor));
+    sentiment_badge_->setStyleSheet(QString("color: %1; padding:1px " + fincept::ui::pxs(4) + ";").arg(scolor));
 
     // Tier badge
     QStringList tier_names = {"", "WIRE", "MAJOR", "SPECIALTY", "BLOG"};

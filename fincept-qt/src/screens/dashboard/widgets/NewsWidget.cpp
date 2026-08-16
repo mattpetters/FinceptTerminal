@@ -38,7 +38,7 @@ NewsWidget::NewsWidget(QWidget* parent) : BaseWidget(tr("MARKET NEWS"), parent, 
 
 void NewsWidget::apply_styles() {
     scroll_area_->setStyleSheet(QString("QScrollArea { border: none; background: transparent; }"
-                                        "QScrollBar:vertical { width: 6px; background: transparent; }"
+                                        "QScrollBar:vertical { width:" + fincept::ui::pxs(6) + "; background: transparent; }"
                                         "QScrollBar::handle:vertical { background: %1; border-radius: 3px; }"
                                         "QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical { height: 0; }")
                                     .arg(ui::colors::BORDER_MED()));
@@ -102,7 +102,7 @@ void NewsWidget::populate(const QVector<services::NewsArticle>& articles) {
     if (articles.isEmpty()) {
         auto* empty = new QLabel(tr("No news available."));
         empty->setAlignment(Qt::AlignCenter);
-        empty->setStyleSheet(QString("color: %1; font-size:" + fincept::ui::fs(11) + "; padding: 12px; background: transparent;")
+        empty->setStyleSheet(QString("color: %1; font-size:" + fincept::ui::fs(11) + "; padding:" + fincept::ui::pxs(12) + "; background: transparent;")
                                  .arg(ui::colors::TEXT_TERTIARY()));
         news_layout_->insertWidget(0, empty);
         return;

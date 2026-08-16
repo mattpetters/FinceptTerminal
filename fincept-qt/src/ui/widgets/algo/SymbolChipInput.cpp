@@ -126,11 +126,11 @@ SymbolChipInput::SymbolChipInput(QWidget* parent) : QFrame(parent) {
         popup->setStyleSheet(
             QString("QListView { background:%1; color:%2; border:1px solid %3; outline:none;"
                     " font-family:%4; font-size:%5px; padding:3px; }"
-                    "QListView::item { padding:5px 10px; border:none; border-radius:2px; }"
+                    "QListView::item { padding:" + fincept::ui::pxs(5) + " " + fincept::ui::pxs(10) + "; border:none; border-radius:2px; }"
                     "QListView::item:hover { background:%6; }"
                     "QListView::item:selected { background:%6; color:%7; }"
-                    "QScrollBar:vertical { background:%1; width:8px; margin:0; }"
-                    "QScrollBar::handle:vertical { background:%3; border-radius:4px; min-height:20px; }"
+                    "QScrollBar:vertical { background:%1; width:" + fincept::ui::pxs(8) + "; margin:0; }"
+                    "QScrollBar::handle:vertical { background:%3; border-radius:4px; min-height:" + fincept::ui::pxs(20) + "; }"
                     "QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical { height:0; }")
                 .arg(fincept::ui::colors::BG_SURFACE(), fincept::ui::colors::TEXT_PRIMARY(),
                      fincept::ui::colors::BORDER_MED(), fincept::ui::fonts::DATA_FAMILY())

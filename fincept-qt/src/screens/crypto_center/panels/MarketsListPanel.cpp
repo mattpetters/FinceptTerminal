@@ -135,11 +135,11 @@ void MarketsListPanel::apply_theme() {
                                       "  font-weight:700; letter-spacing:1.2px; background:transparent; }"
                                       "QTableWidget#marketsListTable { background:%1; color:%9;"
                                       "  font-family:%5; font-size:" + fincept::ui::fs(11) + "; gridline-color:%3; border:none; }"
-                                      "QTableWidget#marketsListTable::item { padding:6px 10px; }"
+                                      "QTableWidget#marketsListTable::item { padding:" + fincept::ui::pxs(6) + " " + fincept::ui::pxs(10) + "; }"
                                       "QTableWidget#marketsListTable::item:selected { background:rgba(217,119,6,0.10);"
                                       "  color:%4; }"
                                       "QHeaderView::section { background:%2; color:%7; font-family:%5;"
-                                      "  font-size:" + fincept::ui::fs(10) + "; font-weight:700; letter-spacing:1.2px; padding:6px 10px;"
+                                      "  font-size:" + fincept::ui::fs(10) + "; font-weight:700; letter-spacing:1.2px; padding:" + fincept::ui::pxs(6) + " " + fincept::ui::pxs(10) + ";"
                                       "  border:none; border-bottom:1px solid %3; }"
                                       "QLabel#marketsListFooter { color:%7; font-family:%5; font-size:" + fincept::ui::fs(10) + ";"
                                       "  background:transparent; }")

@@ -53,12 +53,12 @@ PolymarketBrowsePanel::PolymarketBrowsePanel(QWidget* parent) : QWidget(parent) 
                                       "QListView::item { border: none; }"
                                       "QScrollBar:vertical {"
                                       "  background: %2;"
-                                      "  width: 4px;"
+                                      "  width:" + fincept::ui::pxs(4) + ";"
                                       "  border: none;"
                                       "}"
                                       "QScrollBar::handle:vertical {"
                                       "  background: %3;"
-                                      "  min-height: 20px;"
+                                      "  min-height:" + fincept::ui::pxs(20) + ";"
                                       "}"
                                       "QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical { height: 0; }")
                                   .arg(colors::BG_BASE(), colors::BG_SURFACE(), colors::BORDER_BRIGHT()));
@@ -83,7 +83,7 @@ PolymarketBrowsePanel::PolymarketBrowsePanel(QWidget* parent) : QWidget(parent) 
                                         "  background: transparent;"
                                         "  color: %1;"
                                         "  border: 1px solid %2;"
-                                        "  padding: 3px 12px;"
+                                        "  padding:3px " + fincept::ui::pxs(12) + ";"
                                         "  font-size:" + fincept::ui::fs(9) + ";"
                                         "  font-weight: 700;"
                                         "}"
@@ -102,7 +102,7 @@ PolymarketBrowsePanel::PolymarketBrowsePanel(QWidget* parent) : QWidget(parent) 
 
     page_label_ = new QLabel("1 / 1");
     page_label_->setStyleSheet(
-        QString("color: %1; font-size:" + fincept::ui::fs(9) + "; background: transparent; min-width: 40px;").arg(colors::TEXT_SECONDARY()));
+        QString("color: %1; font-size:" + fincept::ui::fs(9) + "; background: transparent; min-width:" + fincept::ui::pxs(40) + ";").arg(colors::TEXT_SECONDARY()));
     page_label_->setAlignment(Qt::AlignCenter);
 
     next_btn_ = new QPushButton("▶");

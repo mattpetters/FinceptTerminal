@@ -129,8 +129,8 @@ void ForumThreadPanel::build_ui() {
     scroll->setWidgetResizable(true);
     scroll->setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
     scroll->setStyleSheet(QString("QScrollArea{border:none;background:%1;}"
-                                  "QScrollBar:vertical{width:6px;background:transparent;margin:0;}"
-                                  "QScrollBar::handle:vertical{background:%2;min-height:40px;"
+                                  "QScrollBar:vertical{width:" + fincept::ui::pxs(6) + ";background:transparent;margin:0;}"
+                                  "QScrollBar::handle:vertical{background:%2;min-height:" + fincept::ui::pxs(40) + ";"
                                   "border-radius:3px;}"
                                   "QScrollBar::add-line:vertical,QScrollBar::sub-line:vertical"
                                   "{height:0;}")
@@ -168,7 +168,7 @@ void ForumThreadPanel::build_ui() {
     t_cat_chip_->setFixedHeight(fincept::ui::scaled_px(20));
     t_cat_chip_->setStyleSheet(QString("color:%1;font-size:" + fincept::ui::fs(9) + ";font-weight:700;letter-spacing:1px;"
                                        "background:transparent;border:1px solid %1;"
-                                       "padding:2px 10px;border-radius:10px;%2")
+                                       "padding:2px " + fincept::ui::pxs(10) + ";border-radius:10px;%2")
                                    .arg(ui::colors::AMBER(), M(9)));
 
     t_meta_lbl_ = new QLabel;
@@ -228,7 +228,7 @@ void ForumThreadPanel::build_ui() {
     t_body_lbl_->setAlignment(Qt::AlignTop | Qt::AlignLeft);
     t_body_lbl_->setMaximumWidth(fincept::ui::scaled_px(860));
     t_body_lbl_->setStyleSheet(QString("color:%1;font-size:" + fincept::ui::fs(13) + ";line-height:1.8;background:transparent;"
-                                       "padding:20px 32px;%2")
+                                       "padding:" + fincept::ui::pxs(20) + " " + fincept::ui::pxs(32) + ";%2")
                                    .arg(ui::colors::TEXT_SECONDARY(), M(13)));
 
     body_outer_hl->addStretch();
@@ -380,7 +380,7 @@ void ForumThreadPanel::build_ui() {
     t_reply_input_->setPlaceholderText(tr("Write a reply..."));
     t_reply_input_->setFixedHeight(fincept::ui::scaled_px(34));
     t_reply_input_->setStyleSheet(QString("QLineEdit{background:rgba(255,255,255,0.03);color:%1;"
-                                          "border:1px solid %2;padding:6px 14px;font-size:" + fincept::ui::fs(12) + ";"
+                                          "border:1px solid %2;padding:" + fincept::ui::pxs(6) + " " + fincept::ui::pxs(14) + ";font-size:" + fincept::ui::fs(12) + ";"
                                           "border-radius:4px;%3}"
                                           "QLineEdit:focus{border-color:%4;color:%5;"
                                           "background:rgba(255,255,255,0.05);}"
@@ -455,7 +455,7 @@ void ForumThreadPanel::show_post(const services::ForumPostDetail& detail) {
     t_cat_chip_->setText(detail.post.category_name.toUpper());
     t_cat_chip_->setStyleSheet(QString("color:%1;font-size:" + fincept::ui::fs(9) + ";font-weight:700;letter-spacing:1px;"
                                        "background:transparent;border:1px solid %1;"
-                                       "padding:2px 10px;border-radius:10px;%2")
+                                       "padding:2px " + fincept::ui::pxs(10) + ";border-radius:10px;%2")
                                    .arg(cc, M(9)));
 
     t_meta_lbl_->setText(rel_time(detail.post.created_at));
@@ -468,7 +468,7 @@ void ForumThreadPanel::show_post(const services::ForumPostDetail& detail) {
     QString avc = det_color(detail.post.author_display_name);
     QString ini = detail.post.author_display_name.isEmpty() ? "?" : detail.post.author_display_name.left(2).toUpper();
     t_author_lbl_->setText(QString("<span style='background:%1;color:%2;font-size:" + fincept::ui::fs(10) + ";"
-                                   "font-family:Consolas;padding:3px 6px;font-weight:700;"
+                                   "font-family:Consolas;padding:3px " + fincept::ui::pxs(6) + ";font-weight:700;"
                                    "border-radius:12px;'>%3</span>"
                                    "&nbsp;&nbsp;"
                                    "<a href='author:%4' style='color:%5;text-decoration:none;"

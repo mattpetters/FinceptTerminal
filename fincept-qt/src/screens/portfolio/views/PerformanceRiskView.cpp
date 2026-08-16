@@ -94,7 +94,7 @@ void PerformanceRiskView::build_ui() {
     rf_hint_ = new QLabel;
     rf_hint_->setWordWrap(true);
     rf_hint_->setStyleSheet(
-        QString("color:%1; font-size:" + fincept::ui::fs(9) + "; padding:2px 12px; background:transparent;").arg(ui::colors::WARNING()));
+        QString("color:%1; font-size:" + fincept::ui::fs(9) + "; padding:2px " + fincept::ui::pxs(12) + "; background:transparent;").arg(ui::colors::WARNING()));
     rf_hint_->setVisible(false);
     layout->addWidget(rf_hint_);
 
@@ -127,7 +127,7 @@ PerformanceRiskView::MetricCard PerformanceRiskView::add_metric_card(QLayout* pa
                                                                      const QString& desc, const char* color) {
 
     auto* card = new QWidget(this);
-    card->setStyleSheet(QString("background:%1; border:1px solid %2; padding:8px;")
+    card->setStyleSheet(QString("background:%1; border:1px solid %2; padding:" + fincept::ui::pxs(8) + ";")
                             .arg(ui::colors::BG_RAISED(), ui::colors::BORDER_DIM()));
 
     auto* cl = new QVBoxLayout(card);

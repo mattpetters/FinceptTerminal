@@ -355,8 +355,8 @@ void BrokerHoldingsWidget::apply_styles() {
     table_->setStyleSheet(
         QString("QTableWidget{background:transparent;color:%1;gridline-color:%2;font-size:" + fincept::ui::fs(10) + ";border:none;}"
                 "QHeaderView::section{background:%3;color:%4;border:none;border-bottom:1px solid %2;"
-                "padding:2px 4px;font-size:" + fincept::ui::fs(9) + ";font-weight:bold;}"
-                "QTableWidget::item{padding:2px 4px;}"
+                "padding:2px " + fincept::ui::pxs(4) + ";font-size:" + fincept::ui::fs(9) + ";font-weight:bold;}"
+                "QTableWidget::item{padding:2px " + fincept::ui::pxs(4) + ";}"
                 "QPushButton[holdingsExit=\"true\"]{color:%5;background:transparent;border:1px solid %5;"
                 "border-radius:2px;padding:0 6px;font-size:" + fincept::ui::fs(9) + ";font-weight:bold;}"
                 "QPushButton[holdingsExit=\"true\"]:hover{color:%6;background:%5;}"
@@ -367,7 +367,7 @@ void BrokerHoldingsWidget::apply_styles() {
     if (square_off_all_btn_)
         square_off_all_btn_->setStyleSheet(
             QString("QPushButton{color:%1;background:transparent;border:1px solid %1;border-radius:2px;"
-                    "padding:2px 8px;font-size:" + fincept::ui::fs(9) + ";font-weight:bold;}"
+                    "padding:2px " + fincept::ui::pxs(8) + ";font-size:" + fincept::ui::fs(9) + ";font-weight:bold;}"
                     "QPushButton:hover{color:%2;background:%1;}"
                     "QPushButton:disabled{color:%3;border-color:%3;}")
                 .arg(ui::colors::NEGATIVE(), ui::colors::BG_BASE(), ui::colors::BORDER_DIM()));

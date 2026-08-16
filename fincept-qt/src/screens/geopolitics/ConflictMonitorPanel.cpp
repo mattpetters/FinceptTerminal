@@ -73,9 +73,9 @@ void ConflictMonitorPanel::build_ui() {
     map_type_combo_->setFixedWidth(fincept::ui::scaled_px(132));
     map_type_combo_->setStyleSheet(
         QString("QComboBox { background:%1; color:%2; border:1px solid %3; border-radius:2px;"
-                "font-family:%6; font-size:%7px; font-weight:700; padding:3px 8px; }"
+                "font-family:%6; font-size:%7px; font-weight:700; padding:3px " + fincept::ui::pxs(8) + "; }"
                 "QComboBox:hover, QComboBox:focus { border-color:%4; }"
-                "QComboBox::drop-down { border:none; width:16px; }"
+                "QComboBox::drop-down { border:none; width:" + fincept::ui::pxs(16) + "; }"
                 "QComboBox::down-arrow { image:none; width:0; height:0;"
                 "border-left:3px solid transparent; border-right:3px solid transparent;"
                 "border-top:4px solid %4; margin-right:6px; }"
@@ -144,7 +144,7 @@ void ConflictMonitorPanel::build_ui() {
 
     events_table_->setColumnHidden(5, true);
     events_table_->setColumnHidden(6, true);
-    events_table_->verticalHeader()->setDefaultSectionSize(26);
+    events_table_->verticalHeader()->setDefaultSectionSize(fincept::ui::scaled_px(26));
     events_table_->setAccessibleName(tr("Conflict events"));
     events_table_->setAccessibleDescription(
         tr("Geopolitical events from the news-events API. Arrow keys move between events; the detail panel and the "
@@ -164,10 +164,10 @@ void ConflictMonitorPanel::build_ui() {
     events_table_->setStyleSheet(
         QString("QTableWidget { background:%1; color:%2; gridline-color:%3;"
                 "font-family:%4; font-size:%5px; border:none; }"
-                "QTableWidget::item { padding:3px 8px; }"
+                "QTableWidget::item { padding:3px " + fincept::ui::pxs(8) + "; }"
                 "QTableWidget::item:selected { background:rgba(255,0,0,0.15); }"
                 "QHeaderView::section { background:%6; color:%7; font-weight:700;"
-                "padding:5px 8px; border:1px solid %3; font-family:%4; font-size:%5px; }"
+                "padding:" + fincept::ui::pxs(5) + " " + fincept::ui::pxs(8) + "; border:1px solid %3; font-family:%4; font-size:%5px; }"
                 "QTableWidget::item:alternate { background:%8; }")
             .arg(ui::colors::BG_SURFACE(), ui::colors::TEXT_PRIMARY(), ui::colors::BORDER_DIM())
             .arg(ui::fonts::DATA_FAMILY)
@@ -216,7 +216,7 @@ void ConflictMonitorPanel::build_ui() {
         const QString cat_rgb = QString("%1,%2,%3").arg(cat_color.red()).arg(cat_color.green()).arg(cat_color.blue());
         detail_category_->setStyleSheet(QString("color:%1; background:rgba(%2,0.12);"
                                                 "border:1px solid rgba(%2,0.45);"
-                                                "padding:3px 8px; font-size:%3px; font-weight:700;"
+                                                "padding:3px " + fincept::ui::pxs(8) + "; font-size:%3px; font-weight:700;"
                                                 "font-family:%4; letter-spacing:1px;")
                                             .arg(cat_hex)
                                             .arg(cat_rgb)
@@ -257,7 +257,7 @@ QWidget* ConflictMonitorPanel::build_sidebar() {
     scroll->setFrameShape(QFrame::NoFrame);
     scroll->setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
     scroll->setStyleSheet(QString("QScrollArea { background:transparent; border:none; }"
-                                  "QScrollBar:vertical { background:%1; width:6px; }"
+                                  "QScrollBar:vertical { background:%1; width:" + fincept::ui::pxs(6) + "; }"
                                   "QScrollBar::handle:vertical { background:%2; border-radius:3px; }"
                                   "QScrollBar::add-line, QScrollBar::sub-line { height:0px; }")
                               .arg(ui::colors::BG_SURFACE(), ui::colors::BORDER_MED()));
@@ -432,7 +432,7 @@ QWidget* ConflictMonitorPanel::build_event_details_section(QWidget* parent) {
     empty_state_->setAlignment(Qt::AlignLeft | Qt::AlignVCenter);
     empty_state_->setStyleSheet(QString("color:%1; font-size:%2px; font-family:%3;"
                                         "background:%4; border:1px dashed %5;"
-                                        "padding:14px 12px;")
+                                        "padding:" + fincept::ui::pxs(14) + " " + fincept::ui::pxs(12) + ";")
                                     .arg(ui::colors::TEXT_TERTIARY())
                                     .arg(ui::fonts::SMALL())
                                     .arg(ui::fonts::DATA_FAMILY())
@@ -540,7 +540,7 @@ QWidget* ConflictMonitorPanel::build_event_details_section(QWidget* parent) {
         QColor neg(ui::colors::NEGATIVE());
         detail_open_btn_->setStyleSheet(QString("QPushButton { background:%1; color:%2;"
                                                 "font-family:%3; font-size:%4px; font-weight:700;"
-                                                "border:none; padding:7px 12px; letter-spacing:1px; }"
+                                                "border:none; padding:" + fincept::ui::pxs(7) + " " + fincept::ui::pxs(12) + "; letter-spacing:1px; }"
                                                 "QPushButton:hover { background:%5; }")
                                             .arg(ui::colors::NEGATIVE())
                                             .arg(ui::colors::BG_BASE())

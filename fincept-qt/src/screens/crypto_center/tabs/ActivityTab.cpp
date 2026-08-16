@@ -166,8 +166,8 @@ void ActivityTab::apply_theme() {
                        "QTableWidget#activityTabTable { background:%1; color:%5; gridline-color:%3;"
                        "  border:1px solid %3; selection-background-color:%8; selection-color:%5;"
                        "  font-family:%4; font-size:" + fincept::ui::fs(11) + "; }"
-                       "QTableWidget#activityTabTable::item { padding:6px 10px; border-bottom:1px solid %3; }"
-                       "QHeaderView::section { background:%9; color:%2; padding:6px 10px;"
+                       "QTableWidget#activityTabTable::item { padding:" + fincept::ui::pxs(6) + " " + fincept::ui::pxs(10) + "; border-bottom:1px solid %3; }"
+                       "QHeaderView::section { background:%9; color:%2; padding:" + fincept::ui::pxs(6) + " " + fincept::ui::pxs(10) + ";"
                        "  border:none; border-bottom:1px solid %3; font-family:%4;"
                        "  font-size:" + fincept::ui::fs(9) + "; font-weight:700; letter-spacing:1.4px; }"
 

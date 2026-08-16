@@ -164,7 +164,7 @@ QWidget* AIQuantLabScreen::build_left_sidebar() {
     scroll->setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
     scroll->setFrameShape(QFrame::NoFrame);
     scroll->setStyleSheet("QScrollArea { border:none; background:transparent; }"
-                          "QScrollBar:vertical { width:4px; }"
+                          "QScrollBar:vertical { width:" + fincept::ui::pxs(4) + "; }"
                           "QScrollBar::handle:vertical { border-radius:2px; }");
 
     auto* list = new QWidget(scroll);
@@ -317,7 +317,7 @@ void AIQuantLabScreen::refresh_theme() {
     // findChild is safe here — it's a named child of top_bar_
     if (auto* brand = top_bar_->findChild<QLabel*>("aqBrand"))
         brand->setStyleSheet(QString("color:%1; font-weight:700; font-size:%2px;"
-                                     "padding:3px 10px; background:rgba(157,78,221,0.10);"
+                                     "padding:3px " + fincept::ui::pxs(10) + "; background:rgba(157,78,221,0.10);"
                                      "border:1px solid rgba(157,78,221,0.28); border-radius:2px;")
                                  .arg(INFO(), TINY()));
 
@@ -332,7 +332,7 @@ void AIQuantLabScreen::refresh_theme() {
 
     if (auto* lbl = top_bar_->findChild<QLabel*>("aqModuleCount"))
         lbl->setStyleSheet(QString("color:%1; font-size:%2px; font-weight:700;"
-                                   "padding:3px 8px; background:rgba(22,163,74,0.08);"
+                                   "padding:3px " + fincept::ui::pxs(8) + "; background:rgba(22,163,74,0.08);"
                                    "border:1px solid rgba(22,163,74,0.25); border-radius:2px;")
                                .arg(POSITIVE(), TINY()));
 
@@ -348,7 +348,7 @@ void AIQuantLabScreen::refresh_theme() {
     // Category labels
     for (auto* lbl : left_panel_->findChildren<QLabel*>("aqCatLabel"))
         lbl->setStyleSheet(QString("color:%1; font-weight:700; font-size:%2px;"
-                                   "padding:8px 12px 4px 12px; letter-spacing:1px; background:transparent;")
+                                   "padding:" + fincept::ui::pxs(8) + " " + fincept::ui::pxs(12) + " " + fincept::ui::pxs(4) + " " + fincept::ui::pxs(12) + "; letter-spacing:1px; background:transparent;")
                                .arg(TEXT_TERTIARY(), TINY()));
 
     // Right sidebar
@@ -362,7 +362,7 @@ void AIQuantLabScreen::refresh_theme() {
 
     right_desc_->setStyleSheet(QString("color:%1; font-size:%2px; background:transparent;").arg(TEXT_PRIMARY(), TINY()));
 
-    right_script_->setStyleSheet(QString("color:%1; font-size:%2px; padding:6px;"
+    right_script_->setStyleSheet(QString("color:%1; font-size:%2px; padding:" + fincept::ui::pxs(6) + ";"
                                          "background:%3; border:1px solid %4; border-radius:2px;")
                                      .arg(TEXT_TERTIARY(), QString::number(TINY()), BG_RAISED(), BORDER_DIM()));
 
@@ -431,7 +431,7 @@ void AIQuantLabScreen::update_sidebar_selection() {
         const bool active = (i == active_index_);
         const QString rgb = QString("%1,%2,%3").arg(mod.color.red()).arg(mod.color.green()).arg(mod.color.blue());
 
-        module_buttons_[i]->setStyleSheet(QString("QPushButton { text-align:left; padding:6px 12px; border:none;"
+        module_buttons_[i]->setStyleSheet(QString("QPushButton { text-align:left; padding:" + fincept::ui::pxs(6) + " " + fincept::ui::pxs(12) + "; border:none;"
                                                   "border-left:2px solid %1; color:%2; font-size:" + fincept::ui::fs(10) + ";"
                                                   "font-weight:%3; background:%4; }"
                                                   "QPushButton:hover { background:rgba(%5,0.08); color:%6; }")

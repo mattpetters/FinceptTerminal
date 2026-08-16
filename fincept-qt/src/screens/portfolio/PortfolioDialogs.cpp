@@ -36,10 +36,10 @@ CreatePortfolioDialog::CreatePortfolioDialog(QWidget* parent) : QDialog(parent) 
     setStyleSheet(QString("QDialog { background:%1; color:%2; }"
                           "QLabel { color:%3; font-size:" + fincept::ui::fs(11) + "; }"
                           "QLineEdit { background:%4; color:%2; border:1px solid %5;"
-                          "  padding:6px 10px; font-size:" + fincept::ui::fs(12) + "; }"
+                          "  padding:" + fincept::ui::pxs(6) + " " + fincept::ui::pxs(10) + "; font-size:" + fincept::ui::fs(12) + "; }"
                           "QLineEdit:focus { border-color:%6; }"
                           "QComboBox { background:%4; color:%2; border:1px solid %5;"
-                          "  padding:6px 10px; font-size:" + fincept::ui::fs(12) + "; }"
+                          "  padding:" + fincept::ui::pxs(6) + " " + fincept::ui::pxs(10) + "; font-size:" + fincept::ui::fs(12) + "; }"
                           "QComboBox::drop-down { border:none; }"
                           "QComboBox QAbstractItemView { background:%4; color:%2;"
                           "  selection-background-color:%7; }")
@@ -263,7 +263,7 @@ AddAssetDialog::AddAssetDialog(QWidget* parent) : QDialog(parent) {
     setStyleSheet(QString("QDialog { background:%1; color:%2; }"
                           "QLabel { color:%3; font-size:" + fincept::ui::fs(11) + "; }"
                           "QLineEdit { background:%4; color:%2; border:1px solid %5;"
-                          "  padding:6px 10px; font-size:" + fincept::ui::fs(12) + "; }"
+                          "  padding:" + fincept::ui::pxs(6) + " " + fincept::ui::pxs(10) + "; font-size:" + fincept::ui::fs(12) + "; }"
                           "QLineEdit:focus { border-color:%6; }")
                       .arg(ui::colors::BG_SURFACE(), ui::colors::TEXT_PRIMARY(), ui::colors::TEXT_SECONDARY(),
                            ui::colors::BG_BASE(), ui::colors::BORDER_MED(), ui::colors::AMBER()));
@@ -378,8 +378,8 @@ AddAssetDialog::AddAssetDialog(QWidget* parent) : QDialog(parent) {
     search_list_->setStyleSheet(QString("QListWidget { background:%1; border:none; outline:none; }"
                                         "QListWidget::item { padding:0; border:none; background:transparent; }"
                                         "QListWidget::item:selected { background:%2; border-left:3px solid %3; }"
-                                        "QScrollBar:vertical { background:%1; width:6px; margin:0; }"
-                                        "QScrollBar::handle:vertical { background:%2; min-height:15px; }"
+                                        "QScrollBar:vertical { background:%1; width:" + fincept::ui::pxs(6) + "; margin:0; }"
+                                        "QScrollBar::handle:vertical { background:%2; min-height:" + fincept::ui::pxs(15) + "; }"
                                         "QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical { height:0; }")
                                     .arg(ui::colors::BG_SURFACE(), ui::colors::BORDER_DIM(), ui::colors::AMBER()));
     search_list_->setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
@@ -526,7 +526,7 @@ void AddAssetDialog::show_results(const QList<fincept::services::MarketSearchSer
         auto* type_lbl = new QLabel(type.toUpper());
         type_lbl->setStyleSheet(QString("color:%1; font-size:" + fincept::ui::fs(9) + "; font-weight:700;"
                                         "font-family:'Consolas',monospace; background:%2;"
-                                        "padding:1px 4px;")
+                                        "padding:1px " + fincept::ui::pxs(4) + ";")
                                     .arg(ui::colors::AMBER(), ui::colors::BORDER_DIM()));
         hl->addWidget(type_lbl);
 
@@ -663,7 +663,7 @@ SellAssetDialog::SellAssetDialog(const QString& symbol, double held_qty, QWidget
     setStyleSheet(QString("QDialog { background:%1; color:%2; }"
                           "QLabel { color:%3; font-size:" + fincept::ui::fs(11) + "; }"
                           "QLineEdit { background:%4; color:%2; border:1px solid %5;"
-                          "  padding:6px 10px; font-size:" + fincept::ui::fs(12) + "; }"
+                          "  padding:" + fincept::ui::pxs(6) + " " + fincept::ui::pxs(10) + "; font-size:" + fincept::ui::fs(12) + "; }"
                           "QLineEdit:focus { border-color:%6; }")
                       .arg(ui::colors::BG_SURFACE(), ui::colors::TEXT_PRIMARY(), ui::colors::TEXT_SECONDARY(),
                            ui::colors::BG_BASE(), ui::colors::BORDER_MED(), ui::colors::AMBER()));
@@ -804,12 +804,12 @@ ImportPortfolioDialog::ImportPortfolioDialog(const QVector<portfolio::Portfolio>
     setStyleSheet(QString("QDialog { background:%1; color:%2; }"
                           "QLabel { color:%3; font-size:" + fincept::ui::fs(11) + "; }"
                           "QLineEdit { background:%4; color:%2; border:1px solid %5;"
-                          "  padding:6px 10px; font-size:" + fincept::ui::fs(12) + "; }"
+                          "  padding:" + fincept::ui::pxs(6) + " " + fincept::ui::pxs(10) + "; font-size:" + fincept::ui::fs(12) + "; }"
                           "QLineEdit:focus { border-color:%6; }"
                           "QRadioButton { color:%2; font-size:" + fincept::ui::fs(11) + "; spacing:6px; }"
-                          "QRadioButton::indicator { width:14px; height:14px; }"
+                          "QRadioButton::indicator { width:" + fincept::ui::pxs(14) + "; height:" + fincept::ui::pxs(14) + "; }"
                           "QComboBox { background:%4; color:%2; border:1px solid %5;"
-                          "  padding:6px 10px; font-size:" + fincept::ui::fs(12) + "; }"
+                          "  padding:" + fincept::ui::pxs(6) + " " + fincept::ui::pxs(10) + "; font-size:" + fincept::ui::fs(12) + "; }"
                           "QComboBox::drop-down { border:none; }"
                           "QComboBox QAbstractItemView { background:%4; color:%2; }")
                       .arg(ui::colors::BG_SURFACE(), ui::colors::TEXT_PRIMARY(), ui::colors::TEXT_SECONDARY(),
@@ -1050,7 +1050,7 @@ EditTransactionDialog::EditTransactionDialog(const portfolio::Transaction& txn, 
     setStyleSheet(QString("QDialog { background:%1; color:%2; }"
                           "QLabel { color:%3; font-size:" + fincept::ui::fs(11) + "; }"
                           "QLineEdit { background:%4; color:%2; border:1px solid %5;"
-                          "  padding:6px 10px; font-size:" + fincept::ui::fs(12) + "; }"
+                          "  padding:" + fincept::ui::pxs(6) + " " + fincept::ui::pxs(10) + "; font-size:" + fincept::ui::fs(12) + "; }"
                           "QLineEdit:focus { border-color:%6; }")
                       .arg(ui::colors::BG_SURFACE(), ui::colors::TEXT_PRIMARY(), ui::colors::TEXT_SECONDARY(),
                            ui::colors::BG_BASE(), ui::colors::BORDER_MED(), ui::colors::AMBER()));
@@ -1084,9 +1084,9 @@ EditTransactionDialog::EditTransactionDialog(const portfolio::Transaction& txn, 
     }
     date_edit_->setStyleSheet(
         QString("QDateEdit { background:%1; color:%2; border:1px solid %3;"
-                "  padding:6px 10px; font-size:" + fincept::ui::fs(12) + "; }"
+                "  padding:" + fincept::ui::pxs(6) + " " + fincept::ui::pxs(10) + "; font-size:" + fincept::ui::fs(12) + "; }"
                 "QDateEdit:focus { border-color:%4; }"
-                "QDateEdit::drop-down { border:none; width:18px; }"
+                "QDateEdit::drop-down { border:none; width:" + fincept::ui::pxs(18) + "; }"
                 "QCalendarWidget { background:%1; color:%2; }")
             .arg(ui::colors::BG_BASE(), ui::colors::TEXT_PRIMARY(), ui::colors::BORDER_MED(), ui::colors::AMBER()));
     date_row_label_ = new QLabel(tr("Date:"));
@@ -1210,7 +1210,7 @@ SectorMappingDialog::SectorMappingDialog(const QVector<portfolio::HoldingWithQuo
     setStyleSheet(QString("QDialog { background:%1; color:%2; }"
                           "QLabel { color:%3; font-size:" + fincept::ui::fs(11) + "; }"
                           "QComboBox { background:%4; color:%2; border:1px solid %5;"
-                          "  padding:4px 8px; font-size:" + fincept::ui::fs(11) + "; }"
+                          "  padding:" + fincept::ui::pxs(4) + " " + fincept::ui::pxs(8) + "; font-size:" + fincept::ui::fs(11) + "; }"
                           "QComboBox::drop-down { border:none; }"
                           "QComboBox QAbstractItemView { background:%4; color:%2; }")
                       .arg(ui::colors::BG_SURFACE(), ui::colors::TEXT_PRIMARY(), ui::colors::TEXT_SECONDARY(),
@@ -1233,7 +1233,7 @@ SectorMappingDialog::SectorMappingDialog(const QVector<portfolio::HoldingWithQuo
     auto* scroll = new QScrollArea;
     scroll->setWidgetResizable(true);
     scroll->setStyleSheet(QString("QScrollArea { border:none; }"
-                                  "QScrollBar:vertical { width:4px; background:transparent; }"
+                                  "QScrollBar:vertical { width:" + fincept::ui::pxs(4) + "; background:transparent; }"
                                   "QScrollBar::handle:vertical { background:%1; }")
                               .arg(ui::colors::BORDER_BRIGHT()));
 
@@ -1321,7 +1321,7 @@ static QString kDividendStyle(const QString& accent) {
                    "QLabel { color:%3; font-size:" + fincept::ui::fs(11) + "; }"
                    "QLineEdit, QDateEdit, QComboBox {"
                    "  background:%4; color:%2; border:1px solid %5;"
-                   "  padding:5px 8px; font-size:" + fincept::ui::fs(12) + "; }"
+                   "  padding:" + fincept::ui::pxs(5) + " " + fincept::ui::pxs(8) + "; font-size:" + fincept::ui::fs(12) + "; }"
                    "QLineEdit:focus, QDateEdit:focus { border-color:%6; }"
                    "QComboBox::drop-down { border:none; }"
                    "QComboBox QAbstractItemView { background:%4; color:%2;"

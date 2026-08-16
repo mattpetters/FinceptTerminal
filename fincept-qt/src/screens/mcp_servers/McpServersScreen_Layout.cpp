@@ -233,7 +233,7 @@ QWidget* McpServersScreen::create_tools_view() {
     tools_table_->setColumnCount(5);
     tools_table_->horizontalHeader()->setStretchLastSection(true);
     tools_table_->horizontalHeader()->setSectionResizeMode(0, QHeaderView::Fixed);
-    tools_table_->setColumnWidth(0, 42);
+    tools_table_->setColumnWidth(0, fincept::ui::scaled_px(42));
     tools_table_->verticalHeader()->setVisible(false);
     tools_table_->setEditTriggers(QAbstractItemView::NoEditTriggers);
     tools_table_->setSelectionBehavior(QAbstractItemView::SelectRows);

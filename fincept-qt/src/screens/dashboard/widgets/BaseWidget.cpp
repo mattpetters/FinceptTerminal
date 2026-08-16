@@ -234,7 +234,7 @@ void BaseWidget::set_error(const QString& error) {
     err_label->setAlignment(Qt::AlignCenter);
     err_label->setWordWrap(true);
     err_label->setStyleSheet(
-        QString("color: %1; font-size:" + fincept::ui::fs(9) + "; padding: 16px; background: transparent;").arg(ui::colors::NEGATIVE()));
+        QString("color: %1; font-size:" + fincept::ui::fs(9) + "; padding:" + fincept::ui::pxs(16) + "; background: transparent;").arg(ui::colors::NEGATIVE()));
     content_layout_->addWidget(err_label);
 }
 

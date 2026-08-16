@@ -63,7 +63,7 @@ QWidget* MAModulePanel::build_deals_panel() {
     search_box->setEditable(true);
     search_box->setPlaceholderText(tr("Search deals by target, acquirer, or industry..."));
     search_box->setStyleSheet(QString("QComboBox { background:%1; color:%2; border:1px solid %3;"
-                                      "font-family:%4; font-size:%5px; padding:6px 10px; }")
+                                      "font-family:%4; font-size:%5px; padding:" + fincept::ui::pxs(6) + " " + fincept::ui::pxs(10) + "; }")
                                   .arg(ui::colors::BG_RAISED(), ui::colors::TEXT_PRIMARY(), ui::colors::BORDER_MED())
                                   .arg(ui::fonts::DATA_FAMILY)
                                   .arg(ui::fonts::SMALL()));

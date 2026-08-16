@@ -32,7 +32,7 @@ static QString SIDEBAR_SS() {
     return QString("QTreeWidget { background: %1; color: %2; border: none;"
                    "  font-size:" + fincept::ui::fs(12) + "; font-family: 'Consolas','Courier New',monospace;"
                    "  outline: none; }"
-                   "QTreeWidget::item { height: 26px; padding-left: 6px; border: none; }"
+                   "QTreeWidget::item { height:" + fincept::ui::pxs(26) + "; padding-left: 6px; border: none; }"
                    "QTreeWidget::item:hover { background: %3; color: %4; }"
                    "QTreeWidget::item:selected { background: %5; color: %6; }"
                    "QTreeWidget::branch { background: %1; }"
@@ -43,7 +43,7 @@ static QString SIDEBAR_SS() {
                    "QTreeWidget::branch:open:has-children:!has-siblings,"
                    "QTreeWidget::branch:open:has-children:has-siblings"
                    " { border-image: none; image: none; }"
-                   "QScrollBar:vertical { width: 5px; background: transparent; }"
+                   "QScrollBar:vertical { width:" + fincept::ui::pxs(5) + "; background: transparent; }"
                    "QScrollBar::handle:vertical { background: %7; }"
                    "QScrollBar::handle:vertical:hover { background: %8; }"
                    "QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical { height: 0; }")
@@ -62,7 +62,7 @@ QLabel* DocsScreen::make_heading(const QString& text) {
     auto* lbl = new QLabel(text);
     lbl->setStyleSheet(QString("color: %1; font-size:" + fincept::ui::fs(14) + "; font-weight: bold; letter-spacing: 0.5px;"
                                " background: transparent; font-family: 'Consolas','Courier New',monospace;"
-                               " padding: 4px 0;")
+                               " padding:" + fincept::ui::pxs(4) + " 0;")
                            .arg(ui::colors::AMBER()));
     lbl->setWordWrap(true);
     return lbl;
@@ -98,14 +98,14 @@ QWidget* DocsScreen::make_section_panel(const QString& icon, const QString& titl
     // Header
     auto* hdr = new QLabel(QString("%1  %2").arg(icon, title));
     hdr->setStyleSheet(QString("color: %1; font-size:" + fincept::ui::fs(11) + "; font-weight: bold; letter-spacing: 0.5px;"
-                               " background: %2; padding: 8px 12px; border-bottom: 1px solid %3;"
+                               " background: %2; padding:" + fincept::ui::pxs(8) + " " + fincept::ui::pxs(12) + "; border-bottom: 1px solid %3;"
                                " font-family: 'Consolas','Courier New',monospace;")
                            .arg(accent_color, ui::colors::BG_RAISED(), ui::colors::BORDER_DIM()));
     vl->addWidget(hdr);
 
     // Body
     auto* content = new QLabel(body);
-    content->setStyleSheet(QString("color: %1; font-size:" + fincept::ui::fs(12) + "; background: transparent; padding: 10px 12px;"
+    content->setStyleSheet(QString("color: %1; font-size:" + fincept::ui::fs(12) + "; background: transparent; padding:" + fincept::ui::pxs(10) + " " + fincept::ui::pxs(12) + ";"
                                    " font-family: 'Consolas','Courier New',monospace; line-height: 1.6;")
                                .arg(ui::colors::TEXT_PRIMARY()));
     content->setWordWrap(true);
@@ -125,7 +125,7 @@ QWidget* DocsScreen::make_skill_panel(const QString& beginner, const QString& in
 
     auto* hdr = new QLabel(tr("SKILL LEVELS"));
     hdr->setStyleSheet(QString("color: %1; font-size:" + fincept::ui::fs(11) + "; font-weight: bold; letter-spacing: 0.5px;"
-                               " background: %2; padding: 8px 12px; border-bottom: 1px solid %3;"
+                               " background: %2; padding:" + fincept::ui::pxs(8) + " " + fincept::ui::pxs(12) + "; border-bottom: 1px solid %3;"
                                " font-family: 'Consolas','Courier New',monospace;")
                            .arg(ui::colors::AMBER(), ui::colors::BG_RAISED(), ui::colors::BORDER_DIM()));
     vl->addWidget(hdr);
@@ -172,7 +172,7 @@ QWidget* DocsScreen::make_skill_panel(const QString& beginner, const QString& in
 QWidget* DocsScreen::make_tip_box(const QString& text, const QString& color) {
     auto* box = new QLabel(text);
     box->setStyleSheet(QString("color: %1; font-size:" + fincept::ui::fs(11) + "; background: rgba(%2, 0.08);"
-                               " border: 1px solid rgba(%2, 0.3); padding: 8px 12px;"
+                               " border: 1px solid rgba(%2, 0.3); padding:" + fincept::ui::pxs(8) + " " + fincept::ui::pxs(12) + ";"
                                " font-family: 'Consolas','Courier New',monospace;")
                            .arg(color, color));
     box->setWordWrap(true);
@@ -491,7 +491,7 @@ DocsScreen::DocsScreen(QWidget* parent) : QWidget(parent) {
     search_input_->setPlaceholderText(tr("Search topics…  (Ctrl+F)"));
     search_input_->setAccessibleName(tr("Search documentation topics"));
     search_input_->setStyleSheet(QString("QLineEdit { background: %1; color: %2; border: 1px solid %3;"
-                                         "  padding: 2px 6px; font-size:" + fincept::ui::fs(11) + ";"
+                                         "  padding:2px " + fincept::ui::pxs(6) + "; font-size:" + fincept::ui::fs(11) + ";"
                                          "  font-family: 'Consolas','Courier New',monospace; }"
                                          "QLineEdit:focus { border-color: %4; }")
                                      .arg(ui::colors::BG_BASE(), ui::colors::TEXT_PRIMARY(),

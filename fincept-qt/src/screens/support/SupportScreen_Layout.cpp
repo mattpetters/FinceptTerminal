@@ -120,7 +120,7 @@ QWidget* SupportScreen::build_sidebar() {
     list_scroll_->setWidgetResizable(true);
     list_scroll_->setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
     list_scroll_->setStyleSheet("QScrollArea { border:none; background:transparent; }"
-                                "QScrollBar:vertical { background:transparent; width:4px; }"
+                                "QScrollBar:vertical { background:transparent; width:" + fincept::ui::pxs(4) + "; }"
                                 "QScrollBar::handle:vertical { background:#444; border-radius:2px; }"
                                 "QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical { height:0; }");
 
@@ -171,7 +171,7 @@ QWidget* SupportScreen::build_create_page() {
     auto* outer = new QScrollArea;
     outer->setWidgetResizable(true);
     outer->setStyleSheet("QScrollArea { border:none; background:transparent; }"
-                         "QScrollBar:vertical { background:transparent; width:4px; }"
+                         "QScrollBar:vertical { background:transparent; width:" + fincept::ui::pxs(4) + "; }"
                          "QScrollBar::handle:vertical { background:#444; border-radius:2px; }"
                          "QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical { height:0; }");
 
@@ -452,7 +452,7 @@ QWidget* SupportScreen::build_detail_page() {
     detail_scroll_->setWidgetResizable(true);
     detail_scroll_->setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
     detail_scroll_->setStyleSheet("QScrollArea { border:none; background:transparent; }"
-                                  "QScrollBar:vertical { background:transparent; width:4px; }"
+                                  "QScrollBar:vertical { background:transparent; width:" + fincept::ui::pxs(4) + "; }"
                                   "QScrollBar::handle:vertical { background:#444; border-radius:2px; }"
                                   "QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical { height:0; }");
 

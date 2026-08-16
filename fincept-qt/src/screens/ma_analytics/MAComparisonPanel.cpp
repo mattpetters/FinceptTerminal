@@ -56,7 +56,7 @@ QWidget* MAModulePanel::build_comparison_panel() {
                                  "\"ev_revenue\":8.7,\"ev_ebitda\":23.1}]");
     cmp_text->setMaximumHeight(fincept::ui::scaled_px(120));
     cmp_text->setStyleSheet(QString("QTextEdit { background:%1; color:%2; border:1px solid %3;"
-                                    "font-family:%4; font-size:%5px; padding:8px; }")
+                                    "font-family:%4; font-size:%5px; padding:" + fincept::ui::pxs(8) + "; }")
                                 .arg(ui::colors::BG_RAISED(), ui::colors::TEXT_PRIMARY(), ui::colors::BORDER_MED())
                                 .arg(ui::fonts::DATA_FAMILY)
                                 .arg(ui::fonts::SMALL()));
@@ -83,7 +83,7 @@ QWidget* MAModulePanel::build_comparison_panel() {
     auto* rank_criteria = new QComboBox(rank);
     rank_criteria->addItems({"premium", "deal_value", "ev_revenue", "ev_ebitda", "synergies"});
     rank_criteria->setStyleSheet(QString("QComboBox { background:%1; color:%2; border:1px solid %3;"
-                                         "font-family:%4; font-size:%5px; padding:4px 6px; }")
+                                         "font-family:%4; font-size:%5px; padding:" + fincept::ui::pxs(4) + " " + fincept::ui::pxs(6) + "; }")
                                      .arg(ui::colors::BG_RAISED(), ui::colors::TEXT_PRIMARY(), ui::colors::BORDER_MED())
                                      .arg(ui::fonts::DATA_FAMILY)
                                      .arg(ui::fonts::SMALL()));

@@ -5,6 +5,7 @@
 #include "core/logging/Logger.h"
 #include "screens/settings/SettingsRowHelpers.h"
 #include "screens/settings/SettingsStyles.h"
+#include "core/config/CreditGuard.h"
 #include "storage/repositories/SettingsRepository.h"
 #include "ui/theme/Theme.h"
 #include "ui/theme/ThemeManager.h"
@@ -72,7 +73,7 @@ void AppearanceSection::build_ui() {
     auto* scroll = new QScrollArea;
     scroll->setWidgetResizable(true);
     scroll->setStyleSheet(QString("QScrollArea { border: none; background: transparent; }"
-                                  "QScrollBar:vertical { background: %1; width: 6px; }"
+                                  "QScrollBar:vertical { background: %1; width:" + fincept::ui::pxs(6) + "; }"
                                   "QScrollBar::handle:vertical { background: %2; }"
                                   "QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical { height: 0; }")
                               .arg(ui::colors::BG_SURFACE(), ui::colors::BORDER_MED()));
@@ -234,6 +235,22 @@ void AppearanceSection::build_ui() {
     capture_row_labels(ticker_bar_row, &ticker_bar_label_, &ticker_bar_desc_);
     vl->addWidget(ticker_bar_row);
 
+    // Off by default. Some Fincept endpoints are metered against the account's
+    // credit balance, and several sit behind background producers on a TTL —
+    // so an idle terminal spends credits with nothing in the UI saying so.
+    credit_spend_toggle_ = new QCheckBox(tr("Allow credit-consuming API calls"));
+    credit_spend_toggle_->setChecked(false);
+    credit_spend_toggle_->setStyleSheet(check_ss());
+    auto* credit_row = make_row(tr("Account Credits"), credit_spend_toggle_,
+                                tr("Some Fincept data endpoints bill your credit balance per request "
+                                   "(economic calendar, news analysis). Off keeps those features quiet "
+                                   "and your balance untouched."));
+    capture_row_labels(credit_row, &credit_label_, &credit_desc_);
+    vl->addWidget(credit_row);
+
+    connect(credit_spend_toggle_, &QCheckBox::toggled, this,
+            [](bool on) { fincept::CreditGuard::set_allowed(on); });
+
     animations_toggle_ = new QCheckBox(tr("Enable Animations"));
     animations_toggle_->setChecked(true);
     animations_toggle_->setStyleSheet(check_ss());
@@ -364,6 +381,7 @@ void AppearanceSection::reload() {
     load_check(chat_bubble_toggle_, "appearance.show_chat_bubble", true);
     load_check(ticker_bar_toggle_, "appearance.show_ticker_bar", true);
     load_check(animations_toggle_, "appearance.animations", true);
+    load_check(credit_spend_toggle_, fincept::CreditGuard::setting_key(), false);
 
     setProperty(kAppearanceReadFailedProp, read_failed);
     if (save_btn_) {

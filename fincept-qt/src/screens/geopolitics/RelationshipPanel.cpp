@@ -80,7 +80,7 @@ void RelationshipPanel::build_ui() {
     sample_badge_ = new QLabel(tr("SAMPLE DATA"), header);
     sample_badge_->setToolTip(tr("Illustrative network — not sourced from a live data feed."));
     sample_badge_->setStyleSheet(QString("color:#000; background:%1; font-size:%2px; font-weight:700;"
-                                         "font-family:%3; padding:2px 6px; border-radius:2px; letter-spacing:1px;")
+                                         "font-family:%3; padding:2px " + fincept::ui::pxs(6) + "; border-radius:2px; letter-spacing:1px;")
                                      .arg(ui::colors::WARNING())
                                      .arg(ui::fonts::TINY())
                                      .arg(ui::fonts::DATA_FAMILY));
@@ -102,7 +102,7 @@ void RelationshipPanel::build_ui() {
 
     stats_lbl_ = new QLabel(
         tr("NODES: %1  |  CONFLICTS: %2  |  ORGANIZATIONS: %3").arg(nodes.size()).arg(conflicts).arg(orgs), header);
-    stats_lbl_->setStyleSheet(QString("color:%1; font-size:%2px; font-family:%3; padding:2px 8px;"
+    stats_lbl_->setStyleSheet(QString("color:%1; font-size:%2px; font-family:%3; padding:2px " + fincept::ui::pxs(8) + ";"
                                       "background:rgba(255,255,255,0.04); border:1px solid %4;")
                                   .arg(ui::colors::TEXT_TERTIARY())
                                   .arg(ui::fonts::TINY())
@@ -115,7 +115,7 @@ void RelationshipPanel::build_ui() {
     auto* scroll = new QScrollArea(this);
     scroll->setWidgetResizable(true);
     scroll->setStyleSheet(QString("QScrollArea { border:none; background:%1; }"
-                                  "QScrollBar:vertical { background:%1; width:6px; }"
+                                  "QScrollBar:vertical { background:%1; width:" + fincept::ui::pxs(6) + "; }"
                                   "QScrollBar::handle:vertical { background:%2; border-radius:3px; }"
                                   "QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical { height:0; }")
                               .arg(ui::colors::BG_BASE(), ui::colors::BORDER_MED()));
@@ -135,7 +135,7 @@ void RelationshipPanel::build_ui() {
                           "feed. Node counts and connections are placeholders, not real-time conflict metrics."),
                        content);
         sample_note_->setWordWrap(true);
-        sample_note_->setStyleSheet(QString("color:%1; font-size:%2px; font-family:%3; padding:8px 10px;"
+        sample_note_->setStyleSheet(QString("color:%1; font-size:%2px; font-family:%3; padding:" + fincept::ui::pxs(8) + " " + fincept::ui::pxs(10) + ";"
                                             "background:rgba(%4,0.10); border:1px solid %1;")
                                         .arg(ui::colors::WARNING())
                                         .arg(ui::fonts::SMALL())
@@ -230,7 +230,7 @@ QWidget* RelationshipPanel::build_node_card(const RelationshipNode& node, QWidge
     const QString badge_text = node.severity.isEmpty() ? node.type.toUpper() : node.severity.toUpper();
     auto* badge = new QLabel(badge_text, name_row);
     badge->setStyleSheet(QString("color:%1; font-size:%2px; font-weight:700; font-family:%3;"
-                                 "padding:2px 6px; background:rgba(%4,0.12); border:1px solid rgba(%4,0.3);"
+                                 "padding:2px " + fincept::ui::pxs(6) + "; background:rgba(%4,0.12); border:1px solid rgba(%4,0.3);"
                                  "border-radius:8px; letter-spacing:1px;")
                              .arg(col_hex)
                              .arg(ui::fonts::TINY())
@@ -280,7 +280,7 @@ QWidget* RelationshipPanel::build_node_card(const RelationshipNode& node, QWidge
         int shown = qMin(node.connections.size(), max_pills);
         for (int i = 0; i < shown; ++i) {
             auto* pill = new QLabel(node.connections[i], pills_row);
-            pill->setStyleSheet(QString("color:%1; font-size:%2px; padding:1px 6px;"
+            pill->setStyleSheet(QString("color:%1; font-size:%2px; padding:1px " + fincept::ui::pxs(6) + ";"
                                         "background:rgba(255,255,255,0.05); border:1px solid %3;"
                                         "border-radius:8px; font-family:%4;")
                                     .arg(ui::colors::TEXT_SECONDARY())
@@ -292,7 +292,7 @@ QWidget* RelationshipPanel::build_node_card(const RelationshipNode& node, QWidge
 
         if (node.connections.size() > max_pills) {
             auto* more = new QLabel(QString("+%1").arg(node.connections.size() - max_pills), pills_row);
-            more->setStyleSheet(QString("color:%1; font-size:%2px; padding:1px 6px;"
+            more->setStyleSheet(QString("color:%1; font-size:%2px; padding:1px " + fincept::ui::pxs(6) + ";"
                                         "background:rgba(255,255,255,0.05); border:1px solid %3;"
                                         "border-radius:8px; font-family:%4;")
                                     .arg(ui::colors::TEXT_TERTIARY())

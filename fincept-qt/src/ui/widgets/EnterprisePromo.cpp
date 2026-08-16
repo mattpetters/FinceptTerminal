@@ -28,7 +28,7 @@ bool ent_headless_platform() {
 
 QString ent_accent_button_ss() {
     return QString("QPushButton{background:%1;color:%2;border:1px solid %1;"
-                   "padding:7px 18px;font-weight:700;}"
+                   "padding:" + fincept::ui::pxs(7) + " " + fincept::ui::pxs(18) + ";font-weight:700;}"
                    "QPushButton:hover{background:%3;border-color:%3;}")
         .arg(colors::AMBER())
         .arg(colors::BG_BASE())
@@ -37,7 +37,7 @@ QString ent_accent_button_ss() {
 
 QString ent_ghost_button_ss() {
     return QString("QPushButton{background:transparent;color:%1;border:1px solid %2;"
-                   "padding:7px 18px;font-weight:700;}"
+                   "padding:" + fincept::ui::pxs(7) + " " + fincept::ui::pxs(18) + ";font-weight:700;}"
                    "QPushButton:hover{color:%3;border-color:%3;}")
         .arg(colors::TEXT_SECONDARY())
         .arg(colors::BORDER_DIM())

@@ -51,13 +51,13 @@ FiiDiiSubTab::FiiDiiSubTab(QWidget* parent) : QWidget(parent) {
     setStyleSheet(QString("#fnoFiiDiiTab { background:%1; }"
                           "#fnoFiiHeader { background:%2; border-bottom:1px solid %3; }"
                           "#fnoFiiStatus { color:%4; font-size:" + fincept::ui::fs(10) + "; background:transparent; }"
-                          "#fnoFiiRefresh { background:%5; color:%2; border:none; padding:5px 12px; "
+                          "#fnoFiiRefresh { background:%5; color:%2; border:none; padding:" + fincept::ui::pxs(5) + " " + fincept::ui::pxs(12) + "; "
                           "                  font-size:" + fincept::ui::fs(9) + "; font-weight:700; letter-spacing:0.5px; }"
                           "#fnoFiiRefresh:hover { background:%6; color:%2; }"
                           "QTableWidget { background:%1; color:%6; border:1px solid %3; "
                           "                gridline-color:%3; selection-background-color:%7; }"
                           "QHeaderView::section { background:%2; color:%4; border:none; "
-                          "                       border-bottom:1px solid %3; padding:5px 8px; "
+                          "                       border-bottom:1px solid %3; padding:" + fincept::ui::pxs(5) + " " + fincept::ui::pxs(8) + "; "
                           "                       font-size:" + fincept::ui::fs(9) + "; font-weight:700; letter-spacing:0.4px; }")
                       .arg(colors::BG_BASE(),        // %1
                            colors::BG_RAISED(),      // %2
@@ -113,7 +113,7 @@ void FiiDiiSubTab::setup_ui() {
     table_->setFocusPolicy(Qt::NoFocus);
     table_->horizontalHeader()->setSectionResizeMode(QHeaderView::Stretch);
     table_->horizontalHeader()->setSectionResizeMode(0, QHeaderView::ResizeToContents);
-    table_->verticalHeader()->setDefaultSectionSize(22);
+    table_->verticalHeader()->setDefaultSectionSize(fincept::ui::scaled_px(22));
 
     chart_ = new FiiDiiChart(split);
 

@@ -422,7 +422,7 @@ void EquityBottomPanel::setup_positions_tab() {
     close_all_btn_->setCursor(Qt::PointingHandCursor);
     close_all_btn_->setStyleSheet(
         QString("QPushButton{background:rgba(220,38,38,0.12);color:%1;border:1px solid %2;"
-                "padding:4px 14px;font-size:" + fincept::ui::fs(11) + ";font-weight:700;letter-spacing:0.5px;border-radius:2px;}"
+                "padding:" + fincept::ui::pxs(4) + " " + fincept::ui::pxs(14) + ";font-size:" + fincept::ui::fs(11) + ";font-weight:700;letter-spacing:0.5px;border-radius:2px;}"
                 "QPushButton:hover{background:rgba(220,38,38,0.25);}")
             .arg(fincept::ui::colors::NEGATIVE(), fincept::ui::colors::NEGATIVE_DIM()));
     connect(close_all_btn_, &QPushButton::clicked, this, [this]() {
@@ -448,7 +448,7 @@ void EquityBottomPanel::setup_positions_tab() {
     positions_table_->setEditTriggers(QAbstractItemView::NoEditTriggers);
     positions_table_->setShowGrid(false);
     positions_table_->horizontalHeader()->setStretchLastSection(true);
-    positions_table_->verticalHeader()->setDefaultSectionSize(22);
+    positions_table_->verticalHeader()->setDefaultSectionSize(fincept::ui::scaled_px(22));
 
     // Right-click a row → Buy (add) / Sell (reduce) for that symbol. Symbol +
     // product are read from the row items so it stays correct regardless of order.
@@ -547,7 +547,7 @@ void EquityBottomPanel::setup_holdings_tab() {
     holdings_import_btn_->setCursor(Qt::PointingHandCursor);
     holdings_import_btn_->setEnabled(false);
     holdings_import_btn_->setStyleSheet(
-        QString("QPushButton{background:%1;color:%2;border:1px solid %3;padding:4px 12px;"
+        QString("QPushButton{background:%1;color:%2;border:1px solid %3;padding:" + fincept::ui::pxs(4) + " " + fincept::ui::pxs(12) + ";"
                 "font-size:" + fincept::ui::fs(11) + ";font-weight:700;letter-spacing:0.5px;}"
                 "QPushButton:hover{background:%4;color:#000;}"
                 "QPushButton:disabled{color:%5;border-color:%3;}")
@@ -572,7 +572,7 @@ void EquityBottomPanel::setup_holdings_tab() {
     holdings_square_off_btn_->setEnabled(false);
     holdings_square_off_btn_->setStyleSheet(
         QString("QPushButton{background:rgba(220,38,38,0.12);color:%1;border:1px solid %2;"
-                "padding:4px 14px;font-size:" + fincept::ui::fs(11) + ";font-weight:700;letter-spacing:0.5px;border-radius:2px;}"
+                "padding:" + fincept::ui::pxs(4) + " " + fincept::ui::pxs(14) + ";font-size:" + fincept::ui::fs(11) + ";font-weight:700;letter-spacing:0.5px;border-radius:2px;}"
                 "QPushButton:hover{background:rgba(220,38,38,0.25);}"
                 "QPushButton:disabled{color:%3;border-color:%2;}")
             .arg(fincept::ui::colors::NEGATIVE(), fincept::ui::colors::NEGATIVE_DIM(),
@@ -606,7 +606,7 @@ void EquityBottomPanel::setup_holdings_tab() {
     holdings_table_->setEditTriggers(QAbstractItemView::NoEditTriggers);
     holdings_table_->setShowGrid(false);
     holdings_table_->horizontalHeader()->setStretchLastSection(true);
-    holdings_table_->verticalHeader()->setDefaultSectionSize(22);
+    holdings_table_->verticalHeader()->setDefaultSectionSize(fincept::ui::scaled_px(22));
     holdings_table_->setAlternatingRowColors(true);
     holdings_table_->setSortingEnabled(true);
     // Smooth pixel-based scrolling (default is per-item, which feels janky).
@@ -671,7 +671,7 @@ void EquityBottomPanel::setup_orders_tab() {
     orders_date_edit_->setMaximumDate(QDate::currentDate());
     orders_date_edit_->setStyleSheet(
         QString(
-            "QDateEdit{background:%1;color:%2;border:1px solid %3;padding:2px 6px;font-size:" + fincept::ui::fs(11) + ";border-radius:2px;}")
+            "QDateEdit{background:%1;color:%2;border:1px solid %3;padding:2px " + fincept::ui::pxs(6) + ";font-size:" + fincept::ui::fs(11) + ";border-radius:2px;}")
             .arg(fincept::ui::colors::BG_BASE(), fincept::ui::colors::TEXT_PRIMARY(), fincept::ui::colors::BORDER()));
     connect(orders_date_edit_, &QDateEdit::dateChanged, this, [this](const QDate& d) {
         if (!suppress_orders_date_signal_)
@@ -685,7 +685,7 @@ void EquityBottomPanel::setup_orders_tab() {
     cancel_all_btn_->setCursor(Qt::PointingHandCursor);
     cancel_all_btn_->setStyleSheet(
         QString("QPushButton{background:rgba(217,119,6,0.12);color:%1;border:1px solid %2;"
-                "padding:4px 14px;font-size:" + fincept::ui::fs(11) + ";font-weight:700;letter-spacing:0.5px;border-radius:2px;}"
+                "padding:" + fincept::ui::pxs(4) + " " + fincept::ui::pxs(14) + ";font-size:" + fincept::ui::fs(11) + ";font-weight:700;letter-spacing:0.5px;border-radius:2px;}"
                 "QPushButton:hover{background:rgba(217,119,6,0.25);}")
             .arg(fincept::ui::colors::AMBER(), fincept::ui::colors::AMBER_DIM()));
     connect(cancel_all_btn_, &QPushButton::clicked, this, [this]() {
@@ -711,7 +711,7 @@ void EquityBottomPanel::setup_orders_tab() {
     orders_table_->setEditTriggers(QAbstractItemView::NoEditTriggers);
     orders_table_->setShowGrid(false);
     orders_table_->horizontalHeader()->setStretchLastSection(true);
-    orders_table_->verticalHeader()->setDefaultSectionSize(22);
+    orders_table_->verticalHeader()->setDefaultSectionSize(fincept::ui::scaled_px(22));
     vlay->addWidget(orders_table_, 1);
 
     orders_tab_idx_ = tabs_->addTab(container, tr("ORDERS"));
@@ -1481,9 +1481,9 @@ void EquityBottomPanel::set_orders(const QVector<trading::BrokerOrderInfo>& orde
                 dlg->setStyleSheet(QString("QDialog { background: %1; color: %2; }"
                                            "QLabel { color: %3; font-size:" + fincept::ui::fs(11) + "; }"
                                            "QLineEdit { background: %4; border: 1px solid %5; "
-                                           "  color: %2; padding: 5px; border-radius: 2px; }"
+                                           "  color: %2; padding:" + fincept::ui::pxs(5) + "; border-radius: 2px; }"
                                            "QLineEdit:focus { border-color: %6; }"
-                                           "QPushButton { padding: 6px 14px; font-weight: 700; border-radius: 2px; }")
+                                           "QPushButton { padding:" + fincept::ui::pxs(6) + " " + fincept::ui::pxs(14) + "; font-weight: 700; border-radius: 2px; }")
                                        .arg(fincept::ui::colors::BG_SURFACE())
                                        .arg(fincept::ui::colors::TEXT_PRIMARY())
                                        .arg(fincept::ui::colors::TEXT_SECONDARY())
@@ -1583,7 +1583,7 @@ void EquityBottomPanel::setup_auctions_tab() {
     auctions_table_->setEditTriggers(QAbstractItemView::NoEditTriggers);
     auctions_table_->setShowGrid(false);
     auctions_table_->horizontalHeader()->setStretchLastSection(true);
-    auctions_table_->verticalHeader()->setDefaultSectionSize(20);
+    auctions_table_->verticalHeader()->setDefaultSectionSize(fincept::ui::scaled_px(20));
     auctions_table_->setVerticalScrollMode(QAbstractItemView::ScrollPerPixel);
     auctions_tab_idx_ = tabs_->addTab(auctions_table_, tr("AUCTIONS"));
 }
@@ -1637,7 +1637,7 @@ void EquityBottomPanel::setup_time_sales_tab() {
     time_sales_table_->setEditTriggers(QAbstractItemView::NoEditTriggers);
     time_sales_table_->setShowGrid(false);
     time_sales_table_->horizontalHeader()->setStretchLastSection(true);
-    time_sales_table_->verticalHeader()->setDefaultSectionSize(20);
+    time_sales_table_->verticalHeader()->setDefaultSectionSize(fincept::ui::scaled_px(20));
     time_sales_table_->setVerticalScrollMode(QAbstractItemView::ScrollPerPixel);
     time_sales_table_->setHorizontalScrollMode(QAbstractItemView::ScrollPerPixel);
     time_sales_tab_idx_ = tabs_->addTab(time_sales_table_, tr("TIME & SALES"));
@@ -1731,7 +1731,7 @@ void EquityBottomPanel::setup_calendar_tab() {
     calendar_table_->setEditTriggers(QAbstractItemView::NoEditTriggers);
     calendar_table_->setShowGrid(false);
     calendar_table_->horizontalHeader()->setStretchLastSection(true);
-    calendar_table_->verticalHeader()->setDefaultSectionSize(22);
+    calendar_table_->verticalHeader()->setDefaultSectionSize(fincept::ui::scaled_px(22));
     // Pixel-level smooth scrolling
     calendar_table_->setVerticalScrollMode(QAbstractItemView::ScrollPerPixel);
     calendar_table_->setHorizontalScrollMode(QAbstractItemView::ScrollPerPixel);

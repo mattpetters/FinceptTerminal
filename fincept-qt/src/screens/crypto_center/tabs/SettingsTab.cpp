@@ -290,9 +290,9 @@ void SettingsTab::apply_theme() {
 
                        // Slider
                        "QSlider#settingsTabSlider::groove:horizontal { background:%4; border:1px solid %3;"
-                       "  height:6px; border-radius:0; }"
+                       "  height:" + fincept::ui::pxs(6) + "; border-radius:0; }"
                        "QSlider#settingsTabSlider::handle:horizontal { background:%5; border:1px solid %5;"
-                       "  width:14px; margin:-6px 0; }"
+                       "  width:" + fincept::ui::pxs(14) + "; margin:-6px 0; }"
                        "QSlider#settingsTabSlider::sub-page:horizontal { background:rgba(217,119,6,0.30); }"
                        "QLabel#settingsTabSliderValue { color:%5; font-family:%6; font-size:" + fincept::ui::fs(14) + ";"
                        "  font-weight:700; background:transparent; }"
@@ -300,7 +300,7 @@ void SettingsTab::apply_theme() {
                        // Checkbox (asset filter)
                        "QCheckBox#settingsTabCheckbox { color:%9; font-family:%6; font-size:" + fincept::ui::fs(12) + ";"
                        "  background:transparent; spacing:8px; }"
-                       "QCheckBox#settingsTabCheckbox::indicator { width:14px; height:14px;"
+                       "QCheckBox#settingsTabCheckbox::indicator { width:" + fincept::ui::pxs(14) + "; height:" + fincept::ui::pxs(14) + ";"
                        "  border:1px solid %3; background:%4; }"
                        "QCheckBox#settingsTabCheckbox::indicator:checked { background:%5;"
                        "  border-color:%5; }")

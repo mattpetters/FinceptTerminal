@@ -91,13 +91,13 @@ TemplateToolbar::TemplateToolbar(QWidget* parent) : QWidget(parent) {
                           "#fnoToolbarLabel { color:%3; font-size:" + fincept::ui::fs(9) + "; font-weight:700; "
                           "  letter-spacing:0.6px; background:transparent; }"
                           "#fnoToolbarCombo { background:%4; color:%5; border:1px solid %2; "
-                          "  padding:1px 4px; font-size:" + fincept::ui::fs(11) + "; min-width:200px; }"
+                          "  padding:1px " + fincept::ui::pxs(4) + "; font-size:" + fincept::ui::fs(11) + "; min-width:" + fincept::ui::pxs(200) + "; }"
                           "#fnoToolbarCombo QAbstractItemView { background:%4; color:%5; "
                           "  border:1px solid %2; selection-background-color:%6; }"
                           "#fnoToolbarSpin { background:%4; color:%5; border:1px solid %2; "
-                          "  padding:1px 4px; font-size:" + fincept::ui::fs(11) + "; }"
+                          "  padding:1px " + fincept::ui::pxs(4) + "; font-size:" + fincept::ui::fs(11) + "; }"
                           "#fnoToolbarAccentBtn { background:%1; color:%7; border:1px solid %2; "
-                          "  padding:2px 10px; font-size:" + fincept::ui::fs(10) + "; font-weight:700; }"
+                          "  padding:2px " + fincept::ui::pxs(10) + "; font-size:" + fincept::ui::fs(10) + "; font-weight:700; }"
                           "#fnoToolbarAccentBtn:hover { background:%6; color:%5; }")
                       .arg(colors::BG_RAISED(),      // %1
                            colors::BORDER_DIM(),     // %2

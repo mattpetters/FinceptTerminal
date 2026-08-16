@@ -428,7 +428,7 @@ QWidget* MarketsScreen::build_header_bar() {
     interval_combo_ = iv;
     iv->setStyleSheet(QString("QComboBox{background:transparent;color:%1;border:none;"
                               "font-size:%6px;font-family:'%7';padding:0 4px;}"
-                              "QComboBox::drop-down{border:none;width:12px;}"
+                              "QComboBox::drop-down{border:none;width:" + fincept::ui::pxs(12) + ";}"
                               "QComboBox QAbstractItemView{background:%2;color:%3;border:1px solid %4;"
                               "selection-background-color:%5;font-size:%6px;font-family:'%7';}")
                           .arg(ui::colors::TEXT_DIM(), ui::colors::BG_RAISED(), ui::colors::TEXT_PRIMARY(),
@@ -448,7 +448,7 @@ QWidget* MarketsScreen::build_header_bar() {
         auto* menu = new QMenu(this);
         menu->setStyleSheet(QString("QMenu{background:%1;border:1px solid %2;color:%3;"
                                     "font-size:%5px;font-family:'%6';}"
-                                    "QMenu::item{padding:4px 16px;}"
+                                    "QMenu::item{padding:" + fincept::ui::pxs(4) + " " + fincept::ui::pxs(16) + ";}"
                                     "QMenu::item:selected{background:%4;}")
                                 .arg(ui::colors::BG_RAISED(), ui::colors::BORDER_MED(), ui::colors::TEXT_PRIMARY(),
                                      ui::colors::BG_HOVER())

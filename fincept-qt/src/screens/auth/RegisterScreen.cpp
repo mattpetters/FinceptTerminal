@@ -26,7 +26,7 @@ static QString input_style() {
     return QString("QLineEdit {"
                    "  background: %1; color: %2;"
                    "  border: 1px solid %3;"
-                   "  padding: 4px 8px; font-size:" + fincept::ui::fs(14) + ";"
+                   "  padding:" + fincept::ui::pxs(4) + " " + fincept::ui::pxs(8) + "; font-size:" + fincept::ui::fs(14) + ";"
                    "  font-family: 'Consolas','Courier New',monospace;"
                    "  selection-background-color: %4; selection-color: %5;"
                    "}"
@@ -334,7 +334,7 @@ void RegisterScreen::build_form_page() {
     error_label_->setWordWrap(true);
     error_label_->setStyleSheet(QString("color: %1; font-size:" + fincept::ui::fs(12) + ";"
                                         "background: rgba(220,38,38,0.08);"
-                                        "border: 1px solid #7f1d1d; padding: 4px 8px;"
+                                        "border: 1px solid #7f1d1d; padding:" + fincept::ui::pxs(4) + " " + fincept::ui::pxs(8) + ";"
                                         "font-family: 'Consolas','Courier New',monospace;")
                                     .arg(ui::colors::NEGATIVE()));
     error_label_->hide();
@@ -457,7 +457,7 @@ void RegisterScreen::build_otp_page() {
     otp_input_->setStyleSheet(QString("QLineEdit {"
                                       "  background: %1; color: %2;"
                                       "  border: 1px solid %3;"
-                                      "  padding: 6px 10px; font-size:" + fincept::ui::fs(15) + ";"
+                                      "  padding:" + fincept::ui::pxs(6) + " " + fincept::ui::pxs(10) + "; font-size:" + fincept::ui::fs(15) + ";"
                                       "  font-family: 'Consolas','Courier New',monospace;"
                                       "  selection-background-color: %4; selection-color: %5;"
                                       "}"
@@ -470,7 +470,7 @@ void RegisterScreen::build_otp_page() {
     otp_error_->setWordWrap(true);
     otp_error_->setStyleSheet(QString("color: %1; font-size:" + fincept::ui::fs(12) + ";"
                                       "background: rgba(220,38,38,0.08);"
-                                      "border: 1px solid #7f1d1d; padding: 4px 8px;"
+                                      "border: 1px solid #7f1d1d; padding:" + fincept::ui::pxs(4) + " " + fincept::ui::pxs(8) + ";"
                                       "font-family: 'Consolas','Courier New',monospace;")
                                   .arg(ui::colors::NEGATIVE()));
     otp_error_->hide();

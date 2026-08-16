@@ -74,13 +74,13 @@ void EquityChartPanel::build_kline_ui() {
     h->setSpacing(4);
 
     const QString inactive = QString("QPushButton{background:transparent;color:%1;border:1px solid %2;"
-                                     "border-radius:2px;padding:2px 9px;font-size:" + fincept::ui::fs(11) + ";font-weight:700;"
+                                     "border-radius:2px;padding:2px " + fincept::ui::pxs(9) + ";font-size:" + fincept::ui::fs(11) + ";font-weight:700;"
                                      "font-family:'Consolas',monospace;}"
                                      "QPushButton:hover{border-color:%3;color:%4;}")
                                  .arg(fincept::ui::colors::TEXT_SECONDARY(), fincept::ui::colors::BORDER_DIM(),
                                       fincept::ui::colors::AMBER(), fincept::ui::colors::TEXT_PRIMARY());
     const QString active = QString("QPushButton{background:%1;color:%2;border:1px solid %1;border-radius:2px;"
-                                   "padding:2px 9px;font-size:" + fincept::ui::fs(11) + ";font-weight:700;font-family:'Consolas',monospace;}")
+                                   "padding:2px " + fincept::ui::pxs(9) + ";font-size:" + fincept::ui::fs(11) + ";font-weight:700;font-family:'Consolas',monospace;}")
                                .arg(fincept::ui::colors::AMBER(), fincept::ui::colors::BG_BASE());
 
     for (int i = 0; i < 6; ++i) {
@@ -265,7 +265,7 @@ void EquityChartPanel::build_position_card() {
     pos_exit_btn_->setCursor(Qt::PointingHandCursor);
     pos_exit_btn_->setStyleSheet(
         QString("QPushButton{background:transparent;color:%1;border:1px solid %1;border-radius:2px;"
-                "padding:3px 14px;font-weight:700;font-size:%2px;font-family:%3;}"
+                "padding:3px " + fincept::ui::pxs(14) + ";font-weight:700;font-size:%2px;font-family:%3;}"
                 "QPushButton:hover{background:rgba(220,38,38,0.16);}")
             .arg(c::NEGATIVE())
             .arg(f::TINY())

@@ -243,7 +243,7 @@ void WebScraperWidget::build_ui() {
 
 void WebScraperWidget::apply_styles() {
     const QString badge_css = QString("color:%1;background:%2;border-radius:3px;"
-                                      "padding:2px 6px;font-size:" + fincept::ui::fs(10) + ";font-weight:700;")
+                                      "padding:2px " + fincept::ui::pxs(6) + ";font-size:" + fincept::ui::fs(10) + ";font-weight:700;")
                                   .arg(ui::colors::TEXT_ON_ACCENT())
                                   .arg(ui::colors::AMBER());
     if (format_badge_)

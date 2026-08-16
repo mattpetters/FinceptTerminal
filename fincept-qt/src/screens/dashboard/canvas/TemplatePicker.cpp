@@ -64,7 +64,7 @@ TemplatePicker::TemplatePicker(QWidget* parent) : QDialog(parent) {
     setFixedSize(fincept::ui::scaled_px(640), fincept::ui::scaled_px(400));
     setStyleSheet(QString("QDialog { background: %1; }"
                           "QPushButton { background: %2; border: 1px solid %3; color: %4; "
-                          "  padding: 4px 12px; font-size:" + fincept::ui::fs(10) + "; }"
+                          "  padding:" + fincept::ui::pxs(4) + " " + fincept::ui::pxs(12) + "; font-size:" + fincept::ui::fs(10) + "; }"
                           "QPushButton:hover { border-color: %5; color: %5; }")
                       .arg(ui::colors::BG_BASE(), ui::colors::BG_SURFACE(), ui::colors::BORDER_MED(),
                            ui::colors::TEXT_PRIMARY(), ui::colors::AMBER()));

@@ -630,11 +630,11 @@ RelationshipGraphView::RelationshipGraphView(QGraphicsScene* scene, QWidget* par
     setHorizontalScrollBarPolicy(Qt::ScrollBarAsNeeded);
     setVerticalScrollBarPolicy(Qt::ScrollBarAsNeeded);
     horizontalScrollBar()->setStyleSheet(
-        "QScrollBar:horizontal { height: 6px; background: #0a0a0a; }"
-        "QScrollBar::handle:horizontal { background: #2a2a2a; min-width: 40px; }"
+        "QScrollBar:horizontal { height:" + fincept::ui::pxs(6) + "; background: #0a0a0a; }"
+        "QScrollBar::handle:horizontal { background: #2a2a2a; min-width:" + fincept::ui::pxs(40) + "; }"
         "QScrollBar::add-line:horizontal, QScrollBar::sub-line:horizontal { width: 0; }");
-    verticalScrollBar()->setStyleSheet("QScrollBar:vertical { width: 6px; background: #0a0a0a; }"
-                                       "QScrollBar::handle:vertical { background: #2a2a2a; min-height: 40px; }"
+    verticalScrollBar()->setStyleSheet("QScrollBar:vertical { width:" + fincept::ui::pxs(6) + "; background: #0a0a0a; }"
+                                       "QScrollBar::handle:vertical { background: #2a2a2a; min-height:" + fincept::ui::pxs(40) + "; }"
                                        "QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical { height: 0; }");
 }
 

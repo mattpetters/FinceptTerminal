@@ -36,7 +36,7 @@ static QString build_treasury_style() {
     s += QString("#govTreasuryToolbar { background:%1; border-bottom:1px solid %2; }").arg(t.bg_raised, t.border_dim);
 
     s += QString("#govTreasTab { background:transparent; color:%1; border:1px solid %2;"
-                 "  font-size:" + fincept::ui::fs(10) + "; font-weight:700; padding:4px 12px; letter-spacing:0.5px; }")
+                 "  font-size:" + fincept::ui::fs(10) + "; font-weight:700; padding:" + fincept::ui::pxs(4) + " " + fincept::ui::pxs(12) + "; letter-spacing:0.5px; }")
              .arg(t.text_secondary, t.border_dim);
     s += QString("#govTreasTab:hover { color:%1; background:%2; }").arg(t.text_primary, t.bg_hover);
     s += QString("#govTreasTab:checked { background:rgba(%1,%2,%3,0.12); color:%4;"
@@ -44,12 +44,12 @@ static QString build_treasury_style() {
              .arg(cr, cg, cb, c);
 
     s += QString("#govFetchBtn { background:%1; color:%2; border:none;"
-                 "  font-size:" + fincept::ui::fs(10) + "; font-weight:700; padding:4px 14px; }")
+                 "  font-size:" + fincept::ui::fs(10) + "; font-weight:700; padding:" + fincept::ui::pxs(4) + " " + fincept::ui::pxs(14) + "; }")
              .arg(c, t.bg_base);
     s += QString("#govFetchBtn:hover { background:%1; }").arg(cc.lighter(120).name());
     s += QString("#govFetchBtn:disabled { background:%1; color:%2; }").arg(t.border_dim, t.text_dim);
     s += QString("#govCsvBtn { background:transparent; color:%1; border:1px solid %2;"
-                 "  font-size:" + fincept::ui::fs(10) + "; font-weight:700; padding:4px 10px; }")
+                 "  font-size:" + fincept::ui::fs(10) + "; font-weight:700; padding:" + fincept::ui::pxs(4) + " " + fincept::ui::pxs(10) + "; }")
              .arg(t.text_secondary, t.border_dim);
     s += QString("#govCsvBtn:hover { color:%1; background:%2; }").arg(t.text_primary, t.bg_hover);
 
@@ -61,11 +61,11 @@ static QString build_treasury_style() {
              .arg(t.text_secondary);
 
     s += QString("QDateEdit { background:%1; color:%2; border:1px solid %3;"
-                 "  font-size:" + fincept::ui::fs(11) + "; padding:2px 6px; }")
+                 "  font-size:" + fincept::ui::fs(11) + "; padding:2px " + fincept::ui::pxs(6) + "; }")
              .arg(t.bg_base, t.text_primary, t.border_dim);
     s += "QDateEdit::drop-down { border:none; }";
     s += QString("QComboBox { background:%1; color:%2; border:1px solid %3;"
-                 "  font-size:" + fincept::ui::fs(11) + "; padding:2px 6px; }")
+                 "  font-size:" + fincept::ui::fs(11) + "; padding:2px " + fincept::ui::pxs(6) + "; }")
              .arg(t.bg_base, t.text_primary, t.border_dim);
     s += "QComboBox::drop-down { border:none; }";
     s += QString("QComboBox QAbstractItemView { background:%1; color:%2;"
@@ -75,11 +75,11 @@ static QString build_treasury_style() {
     s += QString("QTableWidget { background:%1; color:%2; border:none;"
                  "  gridline-color:%3; font-size:" + fincept::ui::fs(11) + "; alternate-background-color:%4; }")
              .arg(t.bg_base, t.text_primary, t.border_dim, t.bg_surface);
-    s += QString("QTableWidget::item { padding:5px 8px; border-bottom:1px solid %1; }").arg(t.border_dim);
+    s += QString("QTableWidget::item { padding:" + fincept::ui::pxs(5) + " " + fincept::ui::pxs(8) + "; border-bottom:1px solid %1; }").arg(t.border_dim);
     s += QString("QTableWidget::item:selected { background:rgba(%1,%2,%3,0.1); color:%4; }").arg(cr, cg, cb, c);
     s += QString("QHeaderView::section { background:%1; color:%2; border:none;"
                  "  border-bottom:2px solid %3; border-right:1px solid %3;"
-                 "  padding:5px 8px; font-size:" + fincept::ui::fs(10) + "; font-weight:700; letter-spacing:0.5px; }")
+                 "  padding:" + fincept::ui::pxs(5) + " " + fincept::ui::pxs(8) + "; font-size:" + fincept::ui::fs(10) + "; font-weight:700; letter-spacing:0.5px; }")
              .arg(t.bg_raised, t.text_secondary, t.border_dim);
 
     // Summary cards
@@ -97,8 +97,8 @@ static QString build_treasury_style() {
     s += QString("#govStatusMsg { color:%1; font-size:" + fincept::ui::fs(13) + "; background:transparent; }").arg(t.text_secondary);
     s += QString("#govStatusErr { color:%1; font-size:" + fincept::ui::fs(12) + "; background:transparent; }").arg(t.negative);
 
-    s += QString("QScrollBar:vertical { background:%1; width:5px; }").arg(t.bg_base);
-    s += QString("QScrollBar::handle:vertical { background:%1; min-height:20px; }").arg(t.border_dim);
+    s += QString("QScrollBar:vertical { background:%1; width:" + fincept::ui::pxs(5) + "; }").arg(t.bg_base);
+    s += QString("QScrollBar::handle:vertical { background:%1; min-height:" + fincept::ui::pxs(20) + "; }").arg(t.border_dim);
     s += "QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical { height:0; }";
     return s;
 }

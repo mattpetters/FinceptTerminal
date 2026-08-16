@@ -241,7 +241,7 @@ void BacktestingScreen::set_status_state(const QString& text, const QString& col
                                      .arg(ui::fonts::DATA_FAMILY));
     status_dot_->setText(text);
     status_dot_->setStyleSheet(QString("color:%1; font-size:%2px; font-weight:700; font-family:%3;"
-                                       "padding:3px 8px; background:%4;"
+                                       "padding:3px " + fincept::ui::pxs(8) + "; background:%4;"
                                        "border:1px solid %5;")
                                    .arg(color)
                                    .arg(ui::fonts::TINY())

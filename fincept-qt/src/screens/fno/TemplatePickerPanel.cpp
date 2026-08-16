@@ -53,22 +53,22 @@ QString cat_label(int i) {
 TemplatePickerPanel::TemplatePickerPanel(QWidget* parent) : QWidget(parent) {
     setObjectName("fnoPickerPanel");
     setStyleSheet(QString("#fnoPickerPanel { background:%1; }"
-                                 "#fnoPickerCatBtn { background:%2; color:%3; border:none; padding:5px 12px; "
+                                 "#fnoPickerCatBtn { background:%2; color:%3; border:none; padding:" + fincept::ui::pxs(5) + " " + fincept::ui::pxs(12) + "; "
                                  "                    font-size:" + fincept::ui::fs(9) + "; font-weight:700; letter-spacing:0.5px; }"
                                  "#fnoPickerCatBtn:hover { background:%4; color:%5; }"
                                  "#fnoPickerCatBtn[active=\"true\"] { background:%6; color:%2; }"
                                  "#fnoPickerList { background:%1; color:%5; border:1px solid %7; }"
-                                 "#fnoPickerList::item { padding:6px 8px; border-bottom:1px solid %7; }"
+                                 "#fnoPickerList::item { padding:" + fincept::ui::pxs(6) + " " + fincept::ui::pxs(8) + "; border-bottom:1px solid %7; }"
                                  "#fnoPickerList::item:selected { background:%4; color:%5; }"
                                  "#fnoPickerList::item:hover { background:%4; }"
-                                 "#fnoUseBtn { background:%6; color:%2; border:none; padding:6px 16px; "
+                                 "#fnoUseBtn { background:%6; color:%2; border:none; padding:" + fincept::ui::pxs(6) + " " + fincept::ui::pxs(16) + "; "
                                  "             font-size:" + fincept::ui::fs(10) + "; font-weight:700; letter-spacing:0.5px; }"
                                  "#fnoUseBtn:hover { background:%5; color:%2; }"
                                  "#fnoUseBtn:disabled { background:%7; color:%3; }"
                                  "#fnoPickerLabel { color:%3; font-size:" + fincept::ui::fs(9) + "; font-weight:700; "
                                  "                  letter-spacing:0.4px; background:transparent; }"
-                                 "QSpinBox { background:%2; color:%5; border:1px solid %7; padding:2px 4px; "
-                                 "           font-size:" + fincept::ui::fs(11) + "; min-width:48px; }")
+                                 "QSpinBox { background:%2; color:%5; border:1px solid %7; padding:2px " + fincept::ui::pxs(4) + "; "
+                                 "           font-size:" + fincept::ui::fs(11) + "; min-width:" + fincept::ui::pxs(48) + "; }")
                       .arg(colors::BG_BASE(),        // %1 panel bg
                            colors::BG_RAISED(),      // %2 button bg
                            colors::TEXT_SECONDARY(), // %3 dim text

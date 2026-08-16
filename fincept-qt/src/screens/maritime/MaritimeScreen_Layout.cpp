@@ -833,7 +833,7 @@ QWidget* MaritimeScreen::build_right_panel() {
     not_found_label_->setVisible(false);
     not_found_label_->setWordWrap(true);
     not_found_label_->setStyleSheet(QString("color:%1; font-size:" + fincept::ui::fs(11) + "; font-family:%2;"
-                                            "padding:6px; border:1px solid %3; background:%4; border-radius:2px;")
+                                            "padding:" + fincept::ui::pxs(6) + "; border:1px solid %3; background:%4; border-radius:2px;")
                                         .arg(ui::colors::AMBER())
                                         .arg(ui::fonts::DATA_FAMILY)
                                         .arg(ui::colors::BORDER_MED())
@@ -849,7 +849,7 @@ QWidget* MaritimeScreen::build_right_panel() {
     classified_footer_->setWordWrap(true);
     classified_footer_->setAlignment(Qt::AlignCenter);
     classified_footer_->setStyleSheet(QString("color:%1; font-size:" + fincept::ui::fs(10) + "; font-family:%2; font-weight:700;"
-                                              "padding:8px; border:1px solid %3; background:%4; border-radius:2px;")
+                                              "padding:" + fincept::ui::pxs(8) + "; border:1px solid %3; background:%4; border-radius:2px;")
                                           .arg(ui::colors::TEXT_TERTIARY())
                                           .arg(ui::fonts::DATA_FAMILY)
                                           .arg(ui::colors::BORDER_MED())

@@ -25,7 +25,7 @@ AlgoDeployDialog::AlgoDeployDialog(const QString& strategy_id, const QString& st
     setStyleSheet(QString("QDialog { background: %1; color: %2; }"
                           "QLabel { color: %3; font-size:" + fincept::ui::fs(11) + "; background: transparent; }"
                           "QLineEdit, QComboBox, QDoubleSpinBox { background: %4; color: %2;"
-                          " border: 1px solid %5; padding: 4px 8px; font-size:" + fincept::ui::fs(11) + "; }"
+                          " border: 1px solid %5; padding:" + fincept::ui::pxs(4) + " " + fincept::ui::pxs(8) + "; font-size:" + fincept::ui::fs(11) + "; }"
                           "QLineEdit:focus, QComboBox:focus, QDoubleSpinBox:focus { border-color: %6; }")
                       .arg(colors::BG_SURFACE(), colors::TEXT_PRIMARY(), colors::TEXT_SECONDARY(), colors::BG_BASE(),
                            colors::BORDER_DIM(), colors::CYAN()));
@@ -110,7 +110,7 @@ void AlgoDeployDialog::build_ui() {
     live_warning_ = new QLabel(tr("⚠  LIVE MODE — this strategy will place REAL orders with REAL money."), this);
     live_warning_->setWordWrap(true);
     live_warning_->setStyleSheet(QString("color: %1; background: rgba(220,38,38,0.10);"
-                                         " border: 1px solid %1; padding: 6px 10px;"
+                                         " border: 1px solid %1; padding:" + fincept::ui::pxs(6) + " " + fincept::ui::pxs(10) + ";"
                                          " font-size:" + fincept::ui::fs(11) + "; font-weight: 700; font-family: %2;")
                                      .arg(colors::NEGATIVE(), fonts::DATA_FAMILY()));
     live_warning_->setVisible(false);
@@ -190,7 +190,7 @@ void AlgoDeployDialog::build_ui() {
     buttons_->button(QDialogButtonBox::Ok)->setText(tr("DEPLOY"));
     buttons_->setStyleSheet(
         QString("QPushButton { background: %1; color: %2; border: 1px solid %3;"
-                " font-size:" + fincept::ui::fs(11) + "; font-weight: 700; padding: 6px 20px; }"
+                " font-size:" + fincept::ui::fs(11) + "; font-weight: 700; padding:" + fincept::ui::pxs(6) + " " + fincept::ui::pxs(20) + "; }"
                 "QPushButton:hover { border-color: %4; color: %4; }")
             .arg(colors::BG_RAISED(), colors::TEXT_PRIMARY(), colors::BORDER_DIM(), colors::CYAN()));
     connect(buttons_, &QDialogButtonBox::accepted, this, &AlgoDeployDialog::on_ok);
@@ -261,11 +261,11 @@ void AlgoDeployDialog::on_mode_changed(int index) {
             ok_btn->setText(is_live ? tr("DEPLOY LIVE") : tr("DEPLOY (PAPER)"));
             ok_btn->setStyleSheet(
                 is_live ? QString("QPushButton { background: rgba(220,38,38,0.12); color: %1;"
-                                  " border: 1px solid %1; font-size:" + fincept::ui::fs(11) + "; font-weight: 700; padding: 6px 20px; }"
+                                  " border: 1px solid %1; font-size:" + fincept::ui::fs(11) + "; font-weight: 700; padding:" + fincept::ui::pxs(6) + " " + fincept::ui::pxs(20) + "; }"
                                   "QPushButton:hover { background: %1; color: %2; }")
                               .arg(colors::NEGATIVE(), colors::TEXT_PRIMARY())
                         : QString("QPushButton { background: %1; color: %2; border: 1px solid %3;"
-                                  " font-size:" + fincept::ui::fs(11) + "; font-weight: 700; padding: 6px 20px; }"
+                                  " font-size:" + fincept::ui::fs(11) + "; font-weight: 700; padding:" + fincept::ui::pxs(6) + " " + fincept::ui::pxs(20) + "; }"
                                   "QPushButton:hover { border-color: %4; color: %4; }")
                               .arg(colors::BG_RAISED(), colors::TEXT_PRIMARY(), colors::BORDER_DIM(), colors::CYAN()));
         }

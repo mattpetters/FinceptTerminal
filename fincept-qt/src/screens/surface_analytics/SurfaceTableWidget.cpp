@@ -30,10 +30,10 @@ SurfaceTableWidget::SurfaceTableWidget(QWidget* parent) : QWidget(parent) {
                                   "  font-family:'Consolas','Courier New',monospace; }"
                                   "QTableWidget::item {"
                                   "  padding:0 6px; border-bottom:1px solid %3; }"
-                                  "QScrollBar:vertical { width:5px; background:transparent; }"
+                                  "QScrollBar:vertical { width:" + fincept::ui::pxs(5) + "; background:transparent; }"
                                   "QScrollBar::handle:vertical { background:%7; }"
                                   "QScrollBar::handle:vertical:hover { background:%8; }"
-                                  "QScrollBar:horizontal { height:5px; background:transparent; }"
+                                  "QScrollBar:horizontal { height:" + fincept::ui::pxs(5) + "; background:transparent; }"
                                   "QScrollBar::handle:horizontal { background:%7; }"
                                   "QScrollBar::handle:horizontal:hover { background:%8; }")
                               .arg(colors::BG_BASE())
@@ -44,10 +44,10 @@ SurfaceTableWidget::SurfaceTableWidget(QWidget* parent) : QWidget(parent) {
                               .arg(colors::BORDER_DIM())
                               .arg(colors::BORDER_MED())
                               .arg(colors::BORDER_BRIGHT()));
-    table_->horizontalHeader()->setDefaultSectionSize(72);
-    table_->verticalHeader()->setDefaultSectionSize(22);
-    table_->horizontalHeader()->setMinimumSectionSize(48);
-    table_->verticalHeader()->setMinimumSectionSize(22);
+    table_->horizontalHeader()->setDefaultSectionSize(fincept::ui::scaled_px(72));
+    table_->verticalHeader()->setDefaultSectionSize(fincept::ui::scaled_px(22));
+    table_->horizontalHeader()->setMinimumSectionSize(fincept::ui::scaled_px(48));
+    table_->verticalHeader()->setMinimumSectionSize(fincept::ui::scaled_px(22));
     table_->setEditTriggers(QAbstractItemView::NoEditTriggers);
     table_->setSelectionMode(QAbstractItemView::NoSelection);
     table_->setFocusPolicy(Qt::NoFocus);

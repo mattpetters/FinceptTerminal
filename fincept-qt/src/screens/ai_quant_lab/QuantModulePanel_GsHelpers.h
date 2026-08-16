@@ -104,7 +104,7 @@ inline QString format_val(const QJsonValue& val) {
 inline QLabel* gs_section_header(const QString& text, const QString& accent) {
     auto* lbl = new QLabel(text);
     lbl->setStyleSheet(QString("color:%1; font-weight:700; font-size:" + fincept::ui::fs(10) + "; letter-spacing:1px;"
-                               "padding:6px 10px; background:%2; border-left:3px solid %1;")
+                               "padding:" + fincept::ui::pxs(6) + " " + fincept::ui::pxs(10) + "; background:%2; border-left:3px solid %1;")
                            .arg(accent, ui::colors::BG_RAISED()));
     return lbl;
 }

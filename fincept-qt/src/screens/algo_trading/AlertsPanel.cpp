@@ -39,7 +39,7 @@ inline QString kSectionLabel() {
         .arg(kMonoFont());
 }
 inline QString kComboStyle() {
-    return QString("QComboBox { background:%1; color:%2; border:1px solid %3; padding:4px 8px;"
+    return QString("QComboBox { background:%1; color:%2; border:1px solid %3; padding:" + fincept::ui::pxs(4) + " " + fincept::ui::pxs(8) + ";"
                    " font-size:%4px; %5 } QComboBox::drop-down { border:none; }"
                    "QComboBox QAbstractItemView { background:%1; color:%2; border:1px solid %3;"
                    " selection-background-color:%6; %5 }")
@@ -49,14 +49,14 @@ inline QString kComboStyle() {
         .arg(fincept::ui::colors::BG_HOVER());
 }
 inline QString kSpinStyle() {
-    return QString("QSpinBox { background:%1; color:%2; border:1px solid %3; padding:4px 8px;"
-                   " font-size:%4px; %5 } QSpinBox::up-button,QSpinBox::down-button { width:14px; }")
+    return QString("QSpinBox { background:%1; color:%2; border:1px solid %3; padding:" + fincept::ui::pxs(4) + " " + fincept::ui::pxs(8) + ";"
+                   " font-size:%4px; %5 } QSpinBox::up-button,QSpinBox::down-button { width:" + fincept::ui::pxs(14) + "; }")
         .arg(fincept::ui::colors::BG_SURFACE(), fincept::ui::colors::TEXT_PRIMARY(), fincept::ui::colors::BORDER_DIM())
         .arg(fincept::ui::fonts::SMALL())
         .arg(kMonoFont());
 }
 inline QString kEditStyle() {
-    return QString("QTextEdit,QLineEdit { background:%1; border:1px solid %2; color:%3; padding:6px;"
+    return QString("QTextEdit,QLineEdit { background:%1; border:1px solid %2; color:%3; padding:" + fincept::ui::pxs(6) + ";"
                    " font-size:%4px; %5 } QTextEdit:focus,QLineEdit:focus { border-color:%6; }")
         .arg(fincept::ui::colors::BG_SURFACE(), fincept::ui::colors::BORDER_DIM(), fincept::ui::colors::TEXT_PRIMARY())
         .arg(fincept::ui::fonts::SMALL())
@@ -137,7 +137,7 @@ void AlertsPanel::build_ui() {
     auto* nifty = new QPushButton("NIFTY 50", content);
     nifty->setCursor(Qt::PointingHandCursor);
     nifty->setStyleSheet(QString("QPushButton { background:%1; color:%2; border:1px solid %3;"
-                                 " font-size:%4px; font-weight:700; %5 padding:2px 10px; }"
+                                 " font-size:%4px; font-weight:700; %5 padding:2px " + fincept::ui::pxs(10) + "; }"
                                  "QPushButton:hover { background:%6; color:%7; }")
                              .arg(fincept::ui::colors::BG_RAISED(), fincept::ui::colors::TEXT_SECONDARY(),
                                   fincept::ui::colors::BORDER_DIM())
@@ -232,7 +232,7 @@ void AlertsPanel::build_ui() {
     save_btn_->setFixedHeight(fincept::ui::scaled_px(36));
     save_btn_->setStyleSheet(
         QString("QPushButton { background:rgba(255,196,0,0.1); color:#FFC400;"
-                " border:1px solid #FFC400; font-size:%1px; font-weight:700; %2 padding:6px 24px; }"
+                " border:1px solid #FFC400; font-size:%1px; font-weight:700; %2 padding:" + fincept::ui::pxs(6) + " " + fincept::ui::pxs(24) + "; }"
                 "QPushButton:hover { background:#FFC400; color:%3; }")
             .arg(fincept::ui::fonts::DATA())
             .arg(kMonoFont())
@@ -252,10 +252,10 @@ void AlertsPanel::build_ui() {
     watches_table_ = new QTableWidget(0, 5, content);
     watches_table_->setHorizontalHeaderLabels({tr("NAME"), tr("SYMBOLS"), tr("STATUS"), tr("ACTIVE"), tr("ACTIONS")});
     watches_table_->horizontalHeader()->setSectionResizeMode(1, QHeaderView::Stretch);
-    watches_table_->setColumnWidth(0, 140);
-    watches_table_->setColumnWidth(2, 90);
-    watches_table_->setColumnWidth(3, 70);
-    watches_table_->setColumnWidth(4, 130);
+    watches_table_->setColumnWidth(0, fincept::ui::scaled_px(140));
+    watches_table_->setColumnWidth(2, fincept::ui::scaled_px(90));
+    watches_table_->setColumnWidth(3, fincept::ui::scaled_px(70));
+    watches_table_->setColumnWidth(4, fincept::ui::scaled_px(130));
     watches_table_->setEditTriggers(QAbstractItemView::NoEditTriggers);
     watches_table_->verticalHeader()->setVisible(false);
     watches_table_->setMinimumHeight(fincept::ui::scaled_px(160));
@@ -263,17 +263,17 @@ void AlertsPanel::build_ui() {
         QString("QTableWidget { background:%1; border:1px solid %2;"
                 " gridline-color:%2; font-size:%3px; font-family:%4; color:%5; }"
                 "QHeaderView::section { background:%6; color:%7; font-size:%3px; font-weight:700;"
-                " font-family:%4; padding:4px 8px; border:none; border-bottom:1px solid %2; }")
+                " font-family:%4; padding:" + fincept::ui::pxs(4) + " " + fincept::ui::pxs(8) + "; border:none; border-bottom:1px solid %2; }")
             .arg(fincept::ui::colors::BG_BASE(), fincept::ui::colors::BORDER_DIM())
             .arg(fincept::ui::fonts::SMALL())
             .arg(fincept::ui::fonts::DATA_FAMILY)
             .arg(fincept::ui::colors::TEXT_PRIMARY(), fincept::ui::colors::BG_RAISED(),
                  fincept::ui::colors::TEXT_TERTIARY()) +
         QString("QPushButton#apRowBtn { background: transparent; color: %1; border: 1px solid %2;"
-                " font-size: %3px; font-weight: 700; %4 padding: 1px 8px; }"
+                " font-size: %3px; font-weight: 700; %4 padding:1px " + fincept::ui::pxs(8) + "; }"
                 "QPushButton#apRowBtn:hover { color: %5; border-color: %5; }"
                 "QPushButton#apRowDelete { background: transparent; color: %6; border: 1px solid %6;"
-                " font-size: %3px; font-weight: 700; %4 padding: 1px 8px; }"
+                " font-size: %3px; font-weight: 700; %4 padding:1px " + fincept::ui::pxs(8) + "; }"
                 "QPushButton#apRowDelete:hover { background: rgba(220,38,38,0.12); }")
             .arg(fincept::ui::colors::TEXT_SECONDARY(), fincept::ui::colors::BORDER_DIM())
             .arg(fincept::ui::fonts::TINY())
@@ -295,8 +295,8 @@ void AlertsPanel::build_ui() {
     history_table_ = new QTableWidget(0, 3, content);
     history_table_->setHorizontalHeaderLabels({tr("TIME"), tr("SYMBOL"), tr("DETAIL")});
     history_table_->horizontalHeader()->setSectionResizeMode(2, QHeaderView::Stretch);
-    history_table_->setColumnWidth(0, 150);
-    history_table_->setColumnWidth(1, 120);
+    history_table_->setColumnWidth(0, fincept::ui::scaled_px(150));
+    history_table_->setColumnWidth(1, fincept::ui::scaled_px(120));
     history_table_->setEditTriggers(QAbstractItemView::NoEditTriggers);
     history_table_->verticalHeader()->setVisible(false);
     history_table_->setMinimumHeight(fincept::ui::scaled_px(120));
@@ -370,7 +370,7 @@ void AlertsPanel::load_watch(const fincept::ScanWatch& w) {
 
 void AlertsPanel::on_refresh_watches() {
     watches_table_->setRowCount(0);
-    watches_table_->setColumnWidth(4, 200); // fit Edit / Test / Delete
+    watches_table_->setColumnWidth(4, fincept::ui::scaled_px(200)); // fit Edit / Test / Delete
     auto r = fincept::ScanWatchRepository::instance().list_all();
     if (r.is_err())
         return;

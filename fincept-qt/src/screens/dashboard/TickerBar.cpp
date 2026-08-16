@@ -74,7 +74,7 @@ TickerBar::TickerBar(QWidget* parent)
     edit_input_->setPlaceholderText(tr("AAPL, MSFT, ^GSPC, BTC-USD ..."));
     edit_input_->setStyleSheet(
         QString("QLineEdit { background:%1; color:%2; border:1px solid %3;"
-                " font-size:" + fincept::ui::fs(10) + "; padding:1px 6px; font-family:Consolas; }"
+                " font-size:" + fincept::ui::fs(10) + "; padding:1px " + fincept::ui::pxs(6) + "; font-family:Consolas; }"
                 "QLineEdit:focus { border-color:%4; }")
             .arg(ui::colors::BG_BASE(), ui::colors::TEXT_PRIMARY(), ui::colors::BORDER_DIM(), ui::colors::AMBER()));
     connect(edit_input_, &QLineEdit::returnPressed, this, &TickerBar::commit_edit);

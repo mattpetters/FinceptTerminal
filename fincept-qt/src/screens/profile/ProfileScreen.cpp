@@ -260,7 +260,7 @@ QWidget* ProfileScreen::build_overview() {
     eb->setFixedHeight(fincept::ui::scaled_px(26));
     eb->setCursor(Qt::PointingHandCursor);
     eb->setStyleSheet(
-        QString("QPushButton{background:%1;color:%2;border:1px solid %3;padding:0 12px;margin:8px 12px;"
+        QString("QPushButton{background:%1;color:%2;border:1px solid %3;padding:0 12px;margin:" + fincept::ui::pxs(8) + " " + fincept::ui::pxs(12) + ";"
                 "font-size:" + fincept::ui::fs(11) + ";font-weight:700;font-family:'Consolas',monospace;}QPushButton:hover{color:%4;}")
             .arg(ui::colors::BG_RAISED(), ui::colors::TEXT_SECONDARY(), ui::colors::BORDER_DIM(),
                  ui::colors::TEXT_PRIMARY()));
@@ -273,7 +273,7 @@ QWidget* ProfileScreen::build_overview() {
     ov_credits_big_ = new QLabel("0");
     ov_credits_big_->setAlignment(Qt::AlignCenter);
     ov_credits_big_->setStyleSheet(
-        QString("color:%1;font-size:" + fincept::ui::fs(42) + ";font-weight:700;background:transparent;padding:20px 0 4px 0;%2")
+        QString("color:%1;font-size:" + fincept::ui::fs(42) + ";font-weight:700;background:transparent;padding:" + fincept::ui::pxs(20) + " 0 4px 0;%2")
             .arg(ui::colors::CYAN(), MF));
     cvl2->addWidget(ov_credits_big_);
     auto* cl = new QLabel(tr("AVAILABLE CREDITS"));

@@ -92,7 +92,7 @@ QWidget* DataSourcesSection::build_content() {
     auto* scroll = new QScrollArea;
     scroll->setWidgetResizable(true);
     scroll->setStyleSheet(QString("QScrollArea{border:none;background:transparent;}"
-                                  "QScrollBar:vertical{width:6px;background:transparent;}"
+                                  "QScrollBar:vertical{width:" + fincept::ui::pxs(6) + ";background:transparent;}"
                                   "QScrollBar::handle:vertical{background:%1;border-radius:3px;}"
                                   "QScrollBar::add-line:vertical,QScrollBar::sub-line:vertical{height:0;}")
                               .arg(ui::colors::BORDER_MED()));

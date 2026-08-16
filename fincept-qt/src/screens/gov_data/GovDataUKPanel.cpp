@@ -38,7 +38,7 @@ GovDataUKPanel::GovDataUKPanel(QWidget* parent) : QWidget(parent) {
         const QString cb = QString::number(cc.blue());
         QString s;
         s += QString("#govPopularBtn { background:transparent; color:%1; border:1px solid %1;"
-                     "  font-size:" + fincept::ui::fs(10) + "; font-weight:700; padding:4px 10px; }")
+                     "  font-size:" + fincept::ui::fs(10) + "; font-weight:700; padding:" + fincept::ui::pxs(4) + " " + fincept::ui::pxs(10) + "; }")
                  .arg(c);
         s += QString("#govPopularBtn:hover { background:rgba(%1,%2,%3,0.12); }").arg(cr, cg, cb);
         return s;
@@ -114,9 +114,9 @@ void GovDataUKPanel::build_ui() {
     datasets_table_->horizontalHeader()->setSectionResizeMode(1, QHeaderView::Fixed);
     datasets_table_->horizontalHeader()->setSectionResizeMode(2, QHeaderView::Fixed);
     datasets_table_->horizontalHeader()->setSectionResizeMode(3, QHeaderView::Fixed);
-    datasets_table_->setColumnWidth(1, 55);
-    datasets_table_->setColumnWidth(2, 100);
-    datasets_table_->setColumnWidth(3, 200);
+    datasets_table_->setColumnWidth(1, fincept::ui::scaled_px(55));
+    datasets_table_->setColumnWidth(2, fincept::ui::scaled_px(100));
+    datasets_table_->setColumnWidth(3, fincept::ui::scaled_px(200));
     configure_table(datasets_table_);
     connect(datasets_table_, &QTableWidget::cellDoubleClicked, this, &GovDataUKPanel::on_dataset_doubleclicked);
     content_stack_->addWidget(wrap_with_pager(datasets_table_, ds_pager_, this)); // index 1
@@ -130,10 +130,10 @@ void GovDataUKPanel::build_ui() {
     resources_table_->horizontalHeader()->setSectionResizeMode(2, QHeaderView::Fixed);
     resources_table_->horizontalHeader()->setSectionResizeMode(3, QHeaderView::Fixed);
     resources_table_->horizontalHeader()->setSectionResizeMode(4, QHeaderView::Fixed);
-    resources_table_->setColumnWidth(1, 70);
-    resources_table_->setColumnWidth(2, 80);
-    resources_table_->setColumnWidth(3, 100);
-    resources_table_->setColumnWidth(4, 60);
+    resources_table_->setColumnWidth(1, fincept::ui::scaled_px(70));
+    resources_table_->setColumnWidth(2, fincept::ui::scaled_px(80));
+    resources_table_->setColumnWidth(3, fincept::ui::scaled_px(100));
+    resources_table_->setColumnWidth(4, fincept::ui::scaled_px(60));
     configure_table(resources_table_);
     connect(
         resources_table_, &QTableWidget::cellClicked, this,

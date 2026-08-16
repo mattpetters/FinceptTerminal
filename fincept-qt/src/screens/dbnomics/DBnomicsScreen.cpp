@@ -150,7 +150,7 @@ void DBnomicsScreen::build_ui() {
     toggle_hl->setSpacing(4);
 
     auto btn_style_checked = QString("QPushButton { background:rgba(217,119,6,0.15); color:%1; border:1px solid %2;"
-                                     " font-family:%3; font-size:" + fincept::ui::fs(12) + "; font-weight:700; padding:0 12px; height:26px; }"
+                                     " font-family:%3; font-size:" + fincept::ui::fs(12) + "; font-weight:700; padding:0 12px; height:" + fincept::ui::pxs(26) + "; }"
                                      "QPushButton:hover { background:rgba(217,119,6,0.25); }")
                                  .arg(ui::colors::AMBER())
                                  .arg(ui::colors::AMBER_DIM())
@@ -158,7 +158,7 @@ void DBnomicsScreen::build_ui() {
 
     auto btn_style_unchecked =
         QString("QPushButton { background:transparent; color:%1; border:1px solid %2;"
-                " font-family:%3; font-size:" + fincept::ui::fs(12) + "; font-weight:700; padding:0 12px; height:26px; }"
+                " font-family:%3; font-size:" + fincept::ui::fs(12) + "; font-weight:700; padding:0 12px; height:" + fincept::ui::pxs(26) + "; }"
                 "QPushButton:hover { background:%4; }")
             .arg(ui::colors::TEXT_SECONDARY())
             .arg(ui::colors::BORDER_DIM())
@@ -236,7 +236,7 @@ void DBnomicsScreen::build_ui() {
     single_splitter->setHandleWidth(5);
     single_splitter->setChildrenCollapsible(false);
     single_splitter->setStyleSheet(QString("QSplitter::handle:vertical {"
-                                           "  background: %1; height: 5px;"
+                                           "  background: %1; height:" + fincept::ui::pxs(5) + ";"
                                            "  border-top: 1px solid %2; border-bottom: 1px solid %2; }"
                                            "QSplitter::handle:vertical:hover { background: %3; }")
                                        .arg(ui::colors::BORDER_DIM(), ui::colors::BORDER_MED(), ui::colors::AMBER()));
@@ -266,7 +266,7 @@ void DBnomicsScreen::build_ui() {
     compare_scroll->setWidgetResizable(true);
     compare_scroll->setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
     compare_scroll->setStyleSheet(QString("QScrollArea { border: none; background: %1; }"
-                                          "QScrollBar:vertical { background: %1; width: 6px; }"
+                                          "QScrollBar:vertical { background: %1; width:" + fincept::ui::pxs(6) + "; }"
                                           "QScrollBar::handle:vertical { background: %2; }"
                                           "QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical { height: 0; }")
                                       .arg(ui::colors::BG_BASE())
@@ -363,7 +363,7 @@ QWidget* DBnomicsScreen::build_toolbar() {
 
     const QString btn_style = QString("QPushButton { background:rgba(217,119,6,0.1); color:%1;"
                                       " border:1px solid %2; font-family:%3; font-size:" + fincept::ui::fs(12) + "; font-weight:600;"
-                                      " padding:0 10px; height:28px; }"
+                                      " padding:0 10px; height:" + fincept::ui::pxs(28) + "; }"
                                       "QPushButton:hover { background:rgba(217,119,6,0.2); }"
                                       "QPushButton:pressed { background:rgba(217,119,6,0.3); }")
                                   .arg(ui::colors::AMBER())
@@ -976,7 +976,7 @@ void DBnomicsScreen::rebuild_comparison_view() {
         auto* card_splitter = new QSplitter(Qt::Vertical, card);
         card_splitter->setHandleWidth(4);
         card_splitter->setChildrenCollapsible(false);
-        card_splitter->setStyleSheet(QString("QSplitter::handle:vertical { background:%1; height:4px; }"
+        card_splitter->setStyleSheet(QString("QSplitter::handle:vertical { background:%1; height:" + fincept::ui::pxs(4) + "; }"
                                              "QSplitter::handle:vertical:hover { background:%2; }")
                                          .arg(ui::colors::BORDER_DIM(), ui::colors::AMBER()));
 

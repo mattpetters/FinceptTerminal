@@ -114,7 +114,7 @@ void RelationshipMapScreen::build_ui() {
     search_input_->setFixedWidth(fincept::ui::scaled_px(320));
     search_input_->setStyleSheet(
         QString("QLineEdit { background: %1; color: %2; border: 1px solid %3; "
-                "padding: 4px 10px; font-size:" + fincept::ui::fs(12) + "; %4 }"
+                "padding:" + fincept::ui::pxs(4) + " " + fincept::ui::pxs(10) + "; font-size:" + fincept::ui::fs(12) + "; %4 }"
                 "QLineEdit:focus { border-color: %5; }")
             .arg(colors::BG_SURFACE(), colors::TEXT_PRIMARY(), colors::BORDER_DIM(), MF(), colors::AMBER()));
     connect(search_input_, &QLineEdit::returnPressed, this, &RelationshipMapScreen::on_search);
@@ -135,7 +135,7 @@ void RelationshipMapScreen::build_ui() {
     // debounced keystroke of the search box).
     search_dropdown_->setStyleSheet(
         QString("QListWidget { background: %1; border: 1px solid %2; font-size:" + fincept::ui::fs(11) + "; %3 }"
-                "QListWidget::item { padding: 4px 8px; border-bottom: 1px solid %4; }"
+                "QListWidget::item { padding:" + fincept::ui::pxs(4) + " " + fincept::ui::pxs(8) + "; border-bottom: 1px solid %4; }"
                 "QListWidget::item:selected { background: %5; }"
                 "QListWidget::item:hover { background: %5; }"
                 "QWidget#relmapRow { background: transparent; }"
@@ -144,7 +144,7 @@ void RelationshipMapScreen::build_ui() {
                 "QLabel#relmapName { color: %7; font-size:" + fincept::ui::fs(11) + "; }"
                 "QLabel#relmapExch { color: %8; font-size:" + fincept::ui::fs(9) + "; }"
                 "QLabel#relmapType { color: %6; font-size:" + fincept::ui::fs(8) + "; font-weight: 700;"
-                "  background: %5; padding: 1px 4px; border-radius: 2px; }"
+                "  background: %5; padding:1px " + fincept::ui::pxs(4) + "; border-radius: 2px; }"
                 "QLabel#relmapEmpty { color: %8; font-size:" + fincept::ui::fs(11) + "; }")
             .arg(colors::BG_SURFACE(), colors::AMBER_DIM(), MF(), colors::BORDER_DIM(), colors::BG_RAISED(),
                  colors::AMBER(), colors::TEXT_SECONDARY(), colors::TEXT_TERTIARY()));
@@ -211,7 +211,7 @@ void RelationshipMapScreen::build_ui() {
     layout_combo_->addItem(tr("RADIAL"), (int)LayoutMode::Radial);
     layout_combo_->addItem(tr("FORCE"), (int)LayoutMode::Force);
     layout_combo_->setStyleSheet(QString("QComboBox { background: %1; color: %2; border: 1px solid %3; "
-                                         "padding: 3px 8px; font-size:" + fincept::ui::fs(10) + "; %4 }")
+                                         "padding:3px " + fincept::ui::pxs(8) + "; font-size:" + fincept::ui::fs(10) + "; %4 }")
                                      .arg(colors::BG_SURFACE(), colors::TEXT_SECONDARY(), colors::BORDER_DIM(), MF()));
     connect(layout_combo_, &QComboBox::currentIndexChanged, this, [this](int idx) {
         layout_mode_ = static_cast<LayoutMode>(layout_combo_->itemData(idx).toInt());
@@ -358,7 +358,7 @@ QWidget* RelationshipMapScreen::build_filter_panel() {
         cb->setChecked(state);
         QColor col = category_color(cat);
         cb->setStyleSheet(QString("QCheckBox { color: %1; font-size:" + fincept::ui::fs(11) + "; %2; spacing: 6px; }"
-                                  "QCheckBox::indicator { width: 12px; height: 12px; "
+                                  "QCheckBox::indicator { width:" + fincept::ui::pxs(12) + "; height:" + fincept::ui::pxs(12) + "; "
                                   "border: 1px solid %3; background: transparent; }"
                                   "QCheckBox::indicator:checked { background: %3; }")
                               .arg(colors::TEXT_SECONDARY(), MF(), col.name()));

@@ -138,7 +138,7 @@ void SurfaceAnalyticsScreen::setup_ui() {
     demo_banner_->setAlignment(Qt::AlignCenter);
     demo_banner_->setAccessibleName(tr("Synthetic data warning"));
     demo_banner_->setStyleSheet(QString("background:rgba(217,119,6,0.18); color:%1; border-bottom:1px solid %2;"
-                                        " font-size:" + fincept::ui::fs(10) + "; font-weight:bold; letter-spacing:0.4px; padding:5px 8px;")
+                                        " font-size:" + fincept::ui::fs(10) + "; font-weight:bold; letter-spacing:0.4px; padding:" + fincept::ui::pxs(5) + " " + fincept::ui::pxs(8) + ";")
                                     .arg(colors::AMBER())
                                     .arg(colors::AMBER_DIM()));
     rvl->addWidget(demo_banner_);

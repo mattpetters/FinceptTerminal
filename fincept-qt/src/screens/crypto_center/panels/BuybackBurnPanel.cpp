@@ -233,10 +233,10 @@ void BuybackBurnPanel::apply_theme() {
                                       "  font-weight:600; letter-spacing:0.8px; background:transparent; }"
                                       "QLabel#buybackBurnPill { color:%7; background:%8; border:1px solid %3;"
                                       "  font-family:%5; font-size:" + fincept::ui::fs(9) + "; font-weight:700; letter-spacing:1.2px;"
-                                      "  padding:2px 8px; }"
+                                      "  padding:2px " + fincept::ui::pxs(8) + "; }"
                                       "QLabel#buybackBurnPillDemo { color:%4; background:rgba(217,119,6,0.10);"
                                       "  border:1px solid %11; font-family:%5; font-size:" + fincept::ui::fs(9) + "; font-weight:700;"
-                                      "  letter-spacing:1.2px; padding:2px 8px; }"
+                                      "  letter-spacing:1.2px; padding:2px " + fincept::ui::pxs(8) + "; }"
 
                                       "QWidget#buybackBurnBody { background:%1; }"
                                       "QLabel#buybackBurnSectionTitle { color:%4; font-family:%5; font-size:" + fincept::ui::fs(10) + ";"

@@ -175,13 +175,13 @@ ScreenerSubTab::ScreenerSubTab(QWidget* parent) : QWidget(parent) {
                           "#fnoScreenerHeader { background:%2; border-bottom:1px solid %3; }"
                           "#fnoScreenerLabel { color:%4; font-size:" + fincept::ui::fs(9) + "; font-weight:700; "
                           "                     letter-spacing:0.4px; background:transparent; }"
-                          "#fnoScreenerCount { color:%4; font-size:" + fincept::ui::fs(10) + "; background:transparent; padding:6px 12px; }"
+                          "#fnoScreenerCount { color:%4; font-size:" + fincept::ui::fs(10) + "; background:transparent; padding:" + fincept::ui::pxs(6) + " " + fincept::ui::pxs(12) + "; }"
                           "QDoubleSpinBox, QSpinBox { background:%2; color:%5; border:1px solid %3; "
-                          "                            padding:2px 4px; font-size:" + fincept::ui::fs(11) + "; min-width:70px; }"
+                          "                            padding:2px " + fincept::ui::pxs(4) + "; font-size:" + fincept::ui::fs(11) + "; min-width:" + fincept::ui::pxs(70) + "; }"
                           "QTableView { background:%1; color:%5; border:1px solid %3; "
                           "              gridline-color:%3; selection-background-color:%6; }"
                           "QHeaderView::section { background:%2; color:%4; border:none; "
-                          "                       border-bottom:1px solid %3; padding:5px 8px; "
+                          "                       border-bottom:1px solid %3; padding:" + fincept::ui::pxs(5) + " " + fincept::ui::pxs(8) + "; "
                           "                       font-size:" + fincept::ui::fs(9) + "; font-weight:700; letter-spacing:0.4px; }")
                       .arg(colors::BG_BASE(),        // %1
                            colors::BG_RAISED(),      // %2
@@ -278,7 +278,7 @@ void ScreenerSubTab::setup_ui() {
     table_->setEditTriggers(QAbstractItemView::NoEditTriggers);
     table_->setFocusPolicy(Qt::NoFocus);
     table_->verticalHeader()->setVisible(false);
-    table_->verticalHeader()->setDefaultSectionSize(22);
+    table_->verticalHeader()->setDefaultSectionSize(fincept::ui::scaled_px(22));
     table_->horizontalHeader()->setSectionResizeMode(QHeaderView::Stretch);
     table_->horizontalHeader()->setHighlightSections(false);
     table_->horizontalHeader()->setDefaultAlignment(Qt::AlignCenter);

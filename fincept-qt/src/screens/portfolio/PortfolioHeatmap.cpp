@@ -96,7 +96,7 @@ void PortfolioHeatmap::build_ui() {
     scroll->setWidgetResizable(true);
     scroll->setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
     scroll->setStyleSheet(QString("QScrollArea { border:none; background:transparent; }"
-                                  "QScrollBar:vertical { width:4px; background:transparent; }"
+                                  "QScrollBar:vertical { width:" + fincept::ui::pxs(4) + "; background:transparent; }"
                                   "QScrollBar::handle:vertical { background:%1; }")
                               .arg(ui::colors::BORDER_BRIGHT()));
 
@@ -248,7 +248,7 @@ void PortfolioHeatmap::rebuild_blocks() {
 
         // Square corners (was border-radius:2px). Block label 11px (was 10px).
         const QString qss = QString("QPushButton { background:rgb(%1,%2,%3); %4"
-                                    "  text-align:left; padding:4px 6px;"
+                                    "  text-align:left; padding:" + fincept::ui::pxs(4) + " " + fincept::ui::pxs(6) + ";"
                                     "  color:%6; font-size:" + fincept::ui::fs(11) + "; font-weight:700; }"
                                     "QPushButton:hover { border-color:%5; }")
                                 .arg(bg.red())

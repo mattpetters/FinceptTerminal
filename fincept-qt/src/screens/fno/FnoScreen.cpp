@@ -95,7 +95,7 @@ FnoScreen::FnoScreen(QWidget* parent) : QWidget(parent) {
     setObjectName("fnoScreen");
     setStyleSheet(QString("#fnoScreen { background:%1; }"
                                  "#fnoTabBar { background:%1; border-bottom:1px solid %2; }"
-                                 "#fnoTabBtn { background:transparent; color:%3; border:none; padding:8px 18px; "
+                                 "#fnoTabBtn { background:transparent; color:%3; border:none; padding:" + fincept::ui::pxs(8) + " " + fincept::ui::pxs(18) + "; "
                                  "             font-size:" + fincept::ui::fs(10) + "; font-weight:700; letter-spacing:0.5px; }"
                                  "#fnoTabBtn:hover { background:%4; color:%5; }"
                                  "#fnoTabBtn[active=\"true\"] { color:%6; border-bottom:2px solid %6; }"

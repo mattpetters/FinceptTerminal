@@ -107,7 +107,7 @@ void EquitySentimentTab::build_ui() {
     refresh_btn_ = new QPushButton(tr("REFRESH"));
     refresh_btn_->setStyleSheet(
         QString("QPushButton { background:transparent; color:%1; border:1px solid %2; border-radius:3px; "
-                "padding:4px 12px; font-size:" + fincept::ui::fs(10) + "; font-weight:700; }"
+                "padding:" + fincept::ui::pxs(4) + " " + fincept::ui::pxs(12) + "; font-size:" + fincept::ui::fs(10) + "; font-weight:700; }"
                 "QPushButton:hover { border-color:%3; color:%3; }")
             .arg(ui::colors::TEXT_SECONDARY(), ui::colors::BORDER_DIM(), ui::colors::AMBER()));
     connect(refresh_btn_, &QPushButton::clicked, this, [this]() {
@@ -122,7 +122,7 @@ void EquitySentimentTab::build_ui() {
     status_label_->setAlignment(Qt::AlignCenter);
     status_label_->setWordWrap(true);
     status_label_->setStyleSheet(
-        QString("color:%1; font-size:" + fincept::ui::fs(12) + "; padding:20px; background:transparent;").arg(ui::colors::TEXT_SECONDARY()));
+        QString("color:%1; font-size:" + fincept::ui::fs(12) + "; padding:" + fincept::ui::pxs(20) + "; background:transparent;").arg(ui::colors::TEXT_SECONDARY()));
     root->addWidget(status_label_);
 
     // ── Scrollable content ────────────────────────────────────────────────────

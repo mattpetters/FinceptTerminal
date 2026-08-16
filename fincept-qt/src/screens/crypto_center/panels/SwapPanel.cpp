@@ -368,7 +368,7 @@ void SwapPanel::apply_theme() {
                        "QLineEdit#swapPanelInput:focus { border-color:%4; }"
                        "QComboBox#swapPanelCombo { background:%2; color:%7; border:1px solid %3;"
                        "  font-family:%5; font-size:" + fincept::ui::fs(11) + "; padding:0 8px; }"
-                       "QComboBox#swapPanelCombo::drop-down { border:none; width:18px; }"
+                       "QComboBox#swapPanelCombo::drop-down { border:none; width:" + fincept::ui::pxs(18) + "; }"
 
                        // Out amount
                        "QLabel#swapPanelOutAmount { background:%8; color:%7; border:1px solid %3;"

@@ -494,7 +494,7 @@ void ForumScreen::show_new_post_dialog(int category_id) {
                                "font-family:'Consolas','Courier New',monospace;}"
                                "QLineEdit,QTextEdit{background:%4;color:%5;"
                                "border:1px solid %2;font-size:" + fincept::ui::fs(13) + ";"
-                               "font-family:'Consolas','Courier New',monospace;padding:8px 12px;}"
+                               "font-family:'Consolas','Courier New',monospace;padding:" + fincept::ui::pxs(8) + " " + fincept::ui::pxs(12) + ";}"
                                "QLineEdit:focus,QTextEdit:focus{border-color:%6;}")
                            .arg(ui::colors::BG_SURFACE(), ui::colors::BORDER_DIM(), ui::colors::TEXT_SECONDARY(),
                                 ui::colors::BG_BASE(), ui::colors::TEXT_PRIMARY(), ui::colors::BORDER_BRIGHT()));
@@ -636,7 +636,7 @@ void ForumScreen::show_edit_profile_dialog(const services::ForumProfile& profile
                                "font-family:'Consolas','Courier New',monospace;}"
                                "QLineEdit{background:%4;color:%5;border:1px solid %2;"
                                "font-size:" + fincept::ui::fs(12) + ";font-family:'Consolas','Courier New',monospace;"
-                               "padding:6px 12px;}"
+                               "padding:" + fincept::ui::pxs(6) + " " + fincept::ui::pxs(12) + ";}"
                                "QLineEdit:focus{border-color:%6;}")
                            .arg(ui::colors::BG_SURFACE(), ui::colors::BORDER_DIM(), ui::colors::TEXT_SECONDARY(),
                                 ui::colors::BG_BASE(), ui::colors::TEXT_PRIMARY(), ui::colors::BORDER_BRIGHT()));

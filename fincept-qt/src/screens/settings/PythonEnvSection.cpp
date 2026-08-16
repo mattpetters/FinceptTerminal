@@ -31,14 +31,14 @@ static QString label_ss() {
     return QString("color:%1;background:transparent;").arg(ui::colors::TEXT_SECONDARY());
 }
 static QString input_ss() {
-    return QString("QLineEdit{background:%1;color:%2;border:1px solid %3;padding:5px 8px;}"
+    return QString("QLineEdit{background:%1;color:%2;border:1px solid %3;padding:" + fincept::ui::pxs(5) + " " + fincept::ui::pxs(8) + ";}"
                    "QLineEdit:focus{border:1px solid %4;}")
         .arg(ui::colors::BG_RAISED(), ui::colors::TEXT_PRIMARY(), ui::colors::BORDER_MED(), ui::colors::AMBER());
 }
 static QString combo_ss() {
-    return QString("QComboBox{background:%1;color:%2;border:1px solid %3;padding:5px 8px;min-width:120px;}"
+    return QString("QComboBox{background:%1;color:%2;border:1px solid %3;padding:" + fincept::ui::pxs(5) + " " + fincept::ui::pxs(8) + ";min-width:" + fincept::ui::pxs(120) + ";}"
                    "QComboBox:focus{border:1px solid %4;}"
-                   "QComboBox::drop-down{border:none;width:20px;}"
+                   "QComboBox::drop-down{border:none;width:" + fincept::ui::pxs(20) + ";}"
                    "QComboBox QAbstractItemView{background:%1;color:%2;"
                    "selection-background-color:%5;border:1px solid %3;}")
         .arg(ui::colors::BG_RAISED(), ui::colors::TEXT_PRIMARY(), ui::colors::BORDER_MED(), ui::colors::AMBER(),
@@ -46,7 +46,7 @@ static QString combo_ss() {
 }
 static QString btn_primary_ss() {
     return QString("QPushButton{background:%1;color:%2;border:none;font-weight:700;"
-                   "padding:0 14px;height:30px;}"
+                   "padding:0 14px;height:" + fincept::ui::pxs(30) + ";}"
                    "QPushButton:hover{background:%3;}"
                    "QPushButton:disabled{background:%4;color:%5;}")
         .arg(ui::colors::AMBER(), ui::colors::BG_BASE(), ui::colors::AMBER_DIM(), ui::colors::BG_RAISED(),
@@ -54,7 +54,7 @@ static QString btn_primary_ss() {
 }
 static QString btn_secondary_ss() {
     return QString("QPushButton{background:%1;color:%2;border:1px solid %3;"
-                   "padding:0 12px;height:30px;}"
+                   "padding:0 12px;height:" + fincept::ui::pxs(30) + ";}"
                    "QPushButton:hover{background:%4;}"
                    "QPushButton:disabled{color:%5;border-color:%6;}")
         .arg(ui::colors::BG_RAISED(), ui::colors::TEXT_PRIMARY(), ui::colors::BORDER_BRIGHT(), ui::colors::BG_HOVER(),
@@ -63,14 +63,14 @@ static QString btn_secondary_ss() {
 static QString table_ss() {
     return QString("QTableWidget{background:%1;color:%2;border:1px solid %3;"
                    "gridline-color:%3;outline:none;}"
-                   "QTableWidget::item{padding:4px 6px;border:none;}"
+                   "QTableWidget::item{padding:" + fincept::ui::pxs(4) + " " + fincept::ui::pxs(6) + ";border:none;}"
                    "QTableWidget::item:selected{background:%4;color:%2;}"
                    "QHeaderView::section{background:%5;color:%6;border:none;"
-                   "border-bottom:1px solid %3;padding:4px 6px;font-weight:600;}"
-                   "QScrollBar:vertical{width:6px;background:transparent;}"
+                   "border-bottom:1px solid %3;padding:" + fincept::ui::pxs(4) + " " + fincept::ui::pxs(6) + ";font-weight:600;}"
+                   "QScrollBar:vertical{width:" + fincept::ui::pxs(6) + ";background:transparent;}"
                    "QScrollBar::handle:vertical{background:%3;border-radius:3px;}"
                    "QScrollBar::add-line:vertical,QScrollBar::sub-line:vertical{height:0;}"
-                   "QScrollBar:horizontal{height:6px;background:transparent;}"
+                   "QScrollBar:horizontal{height:" + fincept::ui::pxs(6) + ";background:transparent;}"
                    "QScrollBar::handle:horizontal{background:%3;border-radius:3px;}"
                    "QScrollBar::add-line:horizontal,QScrollBar::sub-line:horizontal{width:0;}")
         .arg(ui::colors::BG_BASE(), ui::colors::TEXT_PRIMARY(), ui::colors::BORDER_DIM(), ui::colors::BG_HOVER(),
@@ -202,7 +202,7 @@ void PythonEnvSection::build_ui() {
     pkg_table_->setStyleSheet(
         table_ss() +
         QString("QCheckBox#pkgChk{background:transparent;}"
-                "QCheckBox#pkgChk::indicator{width:13px;height:13px;}"
+                "QCheckBox#pkgChk::indicator{width:" + fincept::ui::pxs(13) + ";height:" + fincept::ui::pxs(13) + ";}"
                 "QCheckBox#pkgChk::indicator:unchecked{border:1px solid %1;background:%2;}"
                 "QCheckBox#pkgChk::indicator:checked{border:1px solid %3;background:%3;}"
                 "QPushButton#pkgInstall{background:%3;color:%4;border:none;font-size:" + fincept::ui::fs(10) + ";font-weight:700;}"
@@ -223,10 +223,10 @@ void PythonEnvSection::build_ui() {
     pkg_table_->horizontalHeader()->setSectionResizeMode(4, QHeaderView::ResizeToContents);
     pkg_table_->horizontalHeader()->setSectionResizeMode(5, QHeaderView::Fixed);
     pkg_table_->horizontalHeader()->setSectionResizeMode(6, QHeaderView::Fixed);
-    pkg_table_->setColumnWidth(0, 30); // checkbox
-    pkg_table_->setColumnWidth(2, 90); // venv
-    pkg_table_->setColumnWidth(5, 76); // status
-    pkg_table_->setColumnWidth(6, 80); // action button
+    pkg_table_->setColumnWidth(0, fincept::ui::scaled_px(30)); // checkbox
+    pkg_table_->setColumnWidth(2, fincept::ui::scaled_px(90)); // venv
+    pkg_table_->setColumnWidth(5, fincept::ui::scaled_px(76)); // status
+    pkg_table_->setColumnWidth(6, fincept::ui::scaled_px(80)); // action button
     pkg_table_->setShowGrid(true);
     root->addWidget(pkg_table_, 1);
     root->addSpacing(8);
@@ -535,7 +535,7 @@ void PythonEnvSection::merge_and_populate_table() {
         const PackageRow& row = all_packages_[i];
 
         pkg_table_->insertRow(i);
-        pkg_table_->setRowHeight(i, 28);
+        pkg_table_->setRowHeight(i, fincept::ui::scaled_px(28));
 
         // Col 0: checkbox (styling comes from the table-level stylesheet)
         auto* chk = new QCheckBox(this);

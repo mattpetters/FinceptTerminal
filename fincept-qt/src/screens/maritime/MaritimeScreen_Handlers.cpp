@@ -549,7 +549,7 @@ void MaritimeScreen::update_credits(int remaining) {
     auto rgb = QString("%1,%2,%3").arg(cc.red()).arg(cc.green()).arg(cc.blue());
     credits_label_->setText(tr("CREDITS: %1").arg(remaining));
     credits_label_->setStyleSheet(QString("color:%1; font-size:" + fincept::ui::fs(9) + "; font-weight:700; font-family:%2;"
-                                          "padding:3px 10px; background:rgba(%3,0.08); border:1px solid rgba(%3,0.3);"
+                                          "padding:3px " + fincept::ui::pxs(10) + "; background:rgba(%3,0.08); border:1px solid rgba(%3,0.3);"
                                           "border-radius:2px;")
                                       .arg(c)
                                       .arg(ui::fonts::DATA_FAMILY)

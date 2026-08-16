@@ -166,7 +166,7 @@ void NotesWidget::refresh_data() {
         auto* err = new QLabel(tr("Failed to load notes: %1").arg(QString::fromStdString(result.error())));
         err->setAlignment(Qt::AlignCenter);
         err->setStyleSheet(
-            QString("color:%1;font-size:" + fincept::ui::fs(10) + ";background:transparent;padding:16px;").arg(ui::colors::NEGATIVE()));
+            QString("color:%1;font-size:" + fincept::ui::fs(10) + ";background:transparent;padding:" + fincept::ui::pxs(16) + ";").arg(ui::colors::NEGATIVE()));
         list_layout_->addWidget(err);
         list_layout_->addStretch();
         set_loading(false);
@@ -200,7 +200,7 @@ void NotesWidget::refresh_data() {
         auto* empty = new QLabel(msg);
         empty->setAlignment(Qt::AlignCenter);
         empty->setStyleSheet(
-            QString("color:%1;font-size:" + fincept::ui::fs(10) + ";background:transparent;padding:16px;").arg(ui::colors::TEXT_TERTIARY()));
+            QString("color:%1;font-size:" + fincept::ui::fs(10) + ";background:transparent;padding:" + fincept::ui::pxs(16) + ";").arg(ui::colors::TEXT_TERTIARY()));
         list_layout_->addWidget(empty);
         list_layout_->addStretch();
         set_loading(false);
@@ -362,8 +362,8 @@ void NotesWidget::on_theme_changed() {
 
 void NotesWidget::apply_styles() {
     scroll_->setStyleSheet(QString("QScrollArea{border:none;background:transparent;}"
-                                   "QScrollBar:vertical{width:4px;background:transparent;}"
-                                   "QScrollBar::handle:vertical{background:%1;border-radius:2px;min-height:20px;}"
+                                   "QScrollBar:vertical{width:" + fincept::ui::pxs(4) + ";background:transparent;}"
+                                   "QScrollBar::handle:vertical{background:%1;border-radius:2px;min-height:" + fincept::ui::pxs(20) + ";}"
                                    "QScrollBar::add-line:vertical,QScrollBar::sub-line:vertical{height:0;}")
                                .arg(ui::colors::BORDER_MED()));
 }

@@ -110,7 +110,7 @@ void LlmConfigSection::build_ui() {
                                ";}"
                                "QTabBar::tab{background:" +
                                QString(ui::colors::BG_SURFACE()) + ";color:" + QString(ui::colors::TEXT_SECONDARY()) +
-                               ";padding:8px 20px;"
+                               ";padding:" + fincept::ui::pxs(8) + " " + fincept::ui::pxs(20) + ";"
                                "font-weight:600;letter-spacing:1px;border-bottom:2px solid transparent;}"
                                "QTabBar::tab:selected{color:" +
                                QString(ui::colors::AMBER()) + ";border-bottom:2px solid " +

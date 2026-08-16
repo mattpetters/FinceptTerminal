@@ -17,7 +17,7 @@ PendingOrdersBadge::PendingOrdersBadge(QWidget* parent) : QLabel(parent) {
     setCursor(Qt::PointingHandCursor);
     setToolTip(tr("Orders awaiting approval — click to review"));
     setStyleSheet(QString("#pendingOrdersBadge{color:#000;background:%1;font-weight:700;"
-                          "padding:1px 8px;border-radius:8px;}")
+                          "padding:1px " + fincept::ui::pxs(8) + ";border-radius:8px;}")
                       .arg(ui::colors::AMBER()));
 
     auto& ac = ActionCenter::instance();

@@ -182,7 +182,7 @@ QWidget* GeopoliticsScreen::build_top_bar() {
         auto* btn = new QPushButton(tabs[i].label, bar);
         btn->setCursor(Qt::PointingHandCursor);
         btn->setStyleSheet(QString("QPushButton { color:%1; font-size:%2px; font-family:%3;"
-                                   "padding:4px 14px; border:none;"
+                                   "padding:" + fincept::ui::pxs(4) + " " + fincept::ui::pxs(14) + "; border:none;"
                                    "background:transparent; font-weight:400; }"
                                    "QPushButton:hover { color:%4; background:rgba(%5,0.06); }")
                                .arg(ui::colors::TEXT_TERTIARY())
@@ -198,7 +198,7 @@ QWidget* GeopoliticsScreen::build_top_bar() {
     hl->addStretch(1);
 
     clock_label_ = new QLabel(tr("UTC --:--"), bar);
-    clock_label_->setStyleSheet(QString("color:%1; font-size:%2px; font-family:%3; min-width:68px;")
+    clock_label_->setStyleSheet(QString("color:%1; font-size:%2px; font-family:%3; min-width:" + fincept::ui::pxs(68) + ";")
                                     .arg(ui::colors::TEXT_TERTIARY())
                                     .arg(ui::fonts::TINY())
                                     .arg(ui::fonts::DATA_FAMILY));
@@ -221,7 +221,7 @@ QWidget* GeopoliticsScreen::build_top_bar() {
         QColor neg(ui::colors::NEGATIVE());
         auto neg_rgb = QString("%1,%2,%3").arg(neg.red()).arg(neg.green()).arg(neg.blue());
         event_count_label_->setStyleSheet(
-            QString("color:%1; font-size:%2px; font-family:%3; padding:2px 6px;"
+            QString("color:%1; font-size:%2px; font-family:%3; padding:2px " + fincept::ui::pxs(6) + ";"
                     "background:rgba(%4,0.08); border:1px solid rgba(%4,0.25); font-weight:700;")
                 .arg(ui::colors::NEGATIVE())
                 .arg(ui::fonts::TINY())
@@ -254,7 +254,7 @@ QWidget* GeopoliticsScreen::build_filter_panel() {
     vl->addWidget(filters_title_);
 
     auto input_style = QString("QLineEdit, QComboBox { background:%1; color:%2; border:1px solid %3;"
-                               "font-family:%4; font-size:%5px; padding:5px 8px; }"
+                               "font-family:%4; font-size:%5px; padding:" + fincept::ui::pxs(5) + " " + fincept::ui::pxs(8) + "; }"
                                "QLineEdit:focus, QComboBox:focus { border-color:%6; }")
                            .arg(ui::colors::BG_RAISED(), ui::colors::TEXT_PRIMARY(), ui::colors::BORDER_MED())
                            .arg(ui::fonts::DATA_FAMILY())
@@ -310,7 +310,7 @@ QWidget* GeopoliticsScreen::build_filter_panel() {
     {
         QColor neg(ui::colors::NEGATIVE());
         apply_btn_->setStyleSheet(QString("QPushButton { background:%1; color:%2; font-family:%3; font-size:%4px;"
-                                          "font-weight:700; border:none; padding:6px 12px; }"
+                                          "font-weight:700; border:none; padding:" + fincept::ui::pxs(6) + " " + fincept::ui::pxs(12) + "; }"
                                           "QPushButton:hover { background:%5; }")
                                       .arg(ui::colors::NEGATIVE())
                                       .arg(ui::colors::BG_BASE())
@@ -324,7 +324,7 @@ QWidget* GeopoliticsScreen::build_filter_panel() {
     clear_btn_ = new QPushButton(tr("CLEAR"), panel);
     clear_btn_->setCursor(Qt::PointingHandCursor);
     clear_btn_->setStyleSheet(QString("QPushButton { background:transparent; color:%1; font-family:%2; font-size:%3px;"
-                                      "border:1px solid %4; padding:5px 12px; }"
+                                      "border:1px solid %4; padding:" + fincept::ui::pxs(5) + " " + fincept::ui::pxs(12) + "; }"
                                       "QPushButton:hover { background:%5; }")
                                   .arg(ui::colors::TEXT_SECONDARY())
                                   .arg(ui::fonts::DATA_FAMILY)
@@ -360,7 +360,7 @@ QWidget* GeopoliticsScreen::build_filter_panel() {
     legend_scroll->setFrameShape(QFrame::NoFrame);
     legend_scroll->setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
     legend_scroll->setStyleSheet(QString("QScrollArea { background:transparent; border:none; }"
-                                         "QScrollBar:vertical { background:%1; width:6px; }"
+                                         "QScrollBar:vertical { background:%1; width:" + fincept::ui::pxs(6) + "; }"
                                          "QScrollBar::handle:vertical { background:%2; border-radius:3px; }"
                                          "QScrollBar::add-line, QScrollBar::sub-line { height:0px; }")
                                      .arg(ui::colors::BG_SURFACE(), ui::colors::BORDER_MED()));
@@ -470,7 +470,7 @@ void GeopoliticsScreen::on_tab_changed(int index) {
         if (active) {
             tab_buttons_[i]->setStyleSheet(
                 QString("QPushButton { color:%1; font-size:%2px; font-family:%3;"
-                        "padding:4px 14px;"
+                        "padding:" + fincept::ui::pxs(4) + " " + fincept::ui::pxs(14) + ";"
                         "border-bottom:2px solid %1; border-top:none; border-left:none; border-right:none;"
                         "background:rgba(%4,0.06); font-weight:700; }"
                         "QPushButton:hover { background:rgba(%4,0.10); }")
@@ -480,7 +480,7 @@ void GeopoliticsScreen::on_tab_changed(int index) {
                     .arg(rgb));
         } else {
             tab_buttons_[i]->setStyleSheet(QString("QPushButton { color:%1; font-size:%2px; font-family:%3;"
-                                                   "padding:4px 14px; border:none;"
+                                                   "padding:" + fincept::ui::pxs(4) + " " + fincept::ui::pxs(14) + "; border:none;"
                                                    "background:transparent; font-weight:400; }"
                                                    "QPushButton:hover { color:%4; background:rgba(%5,0.06); }")
                                                .arg(ui::colors::TEXT_TERTIARY())
@@ -516,7 +516,7 @@ void GeopoliticsScreen::on_events_loaded(services::geo::EventsPage page) {
     QColor clr(color);
     auto clr_rgb = QString("%1,%2,%3").arg(clr.red()).arg(clr.green()).arg(clr.blue());
     event_count_label_->setStyleSheet(
-        QString("color:%1; font-size:%2px; font-family:%3; padding:2px 6px;"
+        QString("color:%1; font-size:%2px; font-family:%3; padding:2px " + fincept::ui::pxs(6) + ";"
                 "background:rgba(%4,0.08); border:1px solid rgba(%4,0.25); font-weight:700;")
             .arg(color)
             .arg(ui::fonts::TINY())
@@ -611,7 +611,7 @@ void GeopoliticsScreen::rebuild_legend(const QVector<services::geo::UniqueCatego
             auto* cnt = new QLabel(QString::number(c.event_count), row);
             cnt->setStyleSheet(QString("color:%1; font-size:%2px; font-family:%3; font-weight:700;"
                                        "background:rgba(%4,0.10); border:1px solid rgba(%4,0.30);"
-                                       "padding:1px 5px;")
+                                       "padding:1px " + fincept::ui::pxs(5) + ";")
                                    .arg(col_hex)
                                    .arg(ui::fonts::TINY())
                                    .arg(ui::fonts::DATA_FAMILY())

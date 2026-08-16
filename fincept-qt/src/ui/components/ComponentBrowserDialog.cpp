@@ -77,7 +77,7 @@ void ComponentBrowserDialog::build_ui() {
     search_->setPlaceholderText(tr("Search components…"));
     search_->setClearButtonEnabled(true);
     search_->setStyleSheet(QString("QLineEdit{background:%1;border:1px solid %2;border-radius:2px;"
-                                   "color:%3;padding:6px 10px;min-width:280px;}"
+                                   "color:%3;padding:" + fincept::ui::pxs(6) + " " + fincept::ui::pxs(10) + ";min-width:" + fincept::ui::pxs(280) + ";}"
                                    "QLineEdit:focus{border-color:%4;}")
                                .arg(colors::BG_SURFACE())
                                .arg(colors::BORDER_MED())
@@ -103,7 +103,7 @@ void ComponentBrowserDialog::build_ui() {
     category_list_ = new QListWidget(split);
     category_list_->setFixedWidth(fincept::ui::scaled_px(180));
     category_list_->setStyleSheet(QString("QListWidget{background:%1;border:none;border-right:1px solid %2;color:%3;}"
-                                          "QListWidget::item{padding:8px 14px;border:none;}"
+                                          "QListWidget::item{padding:" + fincept::ui::pxs(8) + " " + fincept::ui::pxs(14) + ";border:none;}"
                                           "QListWidget::item:selected{background:%4;color:%5;border-left:3px solid %5;}"
                                           "QListWidget::item:hover{background:%6;}")
                                       .arg(colors::BG_SURFACE())

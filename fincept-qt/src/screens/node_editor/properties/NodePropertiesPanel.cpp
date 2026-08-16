@@ -46,10 +46,10 @@ void NodePropertiesPanel::build_ui() {
     scroll->setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
     scroll->setStyleSheet(QString("QScrollArea { background: %1; border: none; }"
                                   "QScrollBar:vertical {"
-                                  "  background: %1; width: 6px; margin: 0;"
+                                  "  background: %1; width:" + fincept::ui::pxs(6) + "; margin: 0;"
                                   "}"
                                   "QScrollBar::handle:vertical {"
-                                  "  background: %2; min-height: 20px;"
+                                  "  background: %2; min-height:" + fincept::ui::pxs(20) + ";"
                                   "}"
                                   "QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical {"
                                   "  height: 0; background: none;"
@@ -149,7 +149,7 @@ void NodePropertiesPanel::build_editor(const NodeDef& node, const NodeTypeDef& t
     name_edit->setStyleSheet(
         QString("QLineEdit {"
                 "  background: %1; color: %2; border: 1px solid %3;"
-                "  font-family: Consolas; font-size:" + fincept::ui::fs(12) + "; padding: 4px 6px;"
+                "  font-family: Consolas; font-size:" + fincept::ui::fs(12) + "; padding:" + fincept::ui::pxs(4) + " " + fincept::ui::pxs(6) + ";"
                 "}"
                 "QLineEdit:focus { border: 1px solid %4; }")
             .arg(ui::colors::BG_HOVER(), ui::colors::TEXT_PRIMARY(), ui::colors::BORDER_MED(), ui::colors::AMBER()));
@@ -178,7 +178,7 @@ void NodePropertiesPanel::build_editor(const NodeDef& node, const NodeTypeDef& t
     if (!type_def.parameters.isEmpty()) {
         param_header_ = new QLabel(tr("PARAMETERS"));
         param_header_->setStyleSheet(QString("color: %1; font-family: Consolas; font-size:" + fincept::ui::fs(11) + ";"
-                                             "font-weight: bold; padding: 8px 0 4px 0; letter-spacing: 0.5px;")
+                                             "font-weight: bold; padding:" + fincept::ui::pxs(8) + " 0 4px 0; letter-spacing: 0.5px;")
                                          .arg(ui::colors::AMBER()));
         editor_layout_->insertWidget(pos++, param_header_);
 
@@ -203,7 +203,7 @@ void NodePropertiesPanel::build_editor(const NodeDef& node, const NodeTypeDef& t
 
     settings_header_ = new QLabel(tr("SETTINGS"));
     settings_header_->setStyleSheet(QString("color: %1; font-family: Consolas; font-size:" + fincept::ui::fs(11) + ";"
-                                            "font-weight: bold; padding: 8px 0 4px 0; letter-spacing: 0.5px;")
+                                            "font-weight: bold; padding:" + fincept::ui::pxs(8) + " 0 4px 0; letter-spacing: 0.5px;")
                                         .arg(ui::colors::AMBER()));
     editor_layout_->insertWidget(pos++, settings_header_);
 
@@ -212,7 +212,7 @@ void NodePropertiesPanel::build_editor(const NodeDef& node, const NodeTypeDef& t
     disabled_check_->setChecked(node.disabled);
     disabled_check_->setStyleSheet(
         QString("QCheckBox { color: %1; font-family: Consolas; font-size:" + fincept::ui::fs(12) + "; }"
-                "QCheckBox::indicator { width: 14px; height: 14px; background: %2; border: 1px solid %3; }"
+                "QCheckBox::indicator { width:" + fincept::ui::pxs(14) + "; height:" + fincept::ui::pxs(14) + "; background: %2; border: 1px solid %3; }"
                 "QCheckBox::indicator:checked { background: %4; }")
             .arg(ui::colors::TEXT_PRIMARY(), ui::colors::BG_HOVER(), ui::colors::BORDER_MED(), ui::colors::AMBER()));
     disabled_check_->setToolTip(tr("Skip this node during execution"));

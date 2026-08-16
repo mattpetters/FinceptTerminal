@@ -57,9 +57,9 @@ static void style_table(QTableWidget* t) {
     t->verticalHeader()->setVisible(false);
     t->horizontalHeader()->setStretchLastSection(true);
     t->setStyleSheet(QString("QTableWidget { background:%1; color:%2; border:none; font-size:" + fincept::ui::fs(11) + "; }"
-                             "QTableWidget::item { padding:4px 8px; border-bottom:1px solid %3; }"
+                             "QTableWidget::item { padding:" + fincept::ui::pxs(4) + " " + fincept::ui::pxs(8) + "; border-bottom:1px solid %3; }"
                              "QHeaderView::section { background:%4; color:%5; border:none;"
-                             "  border-bottom:2px solid %6; padding:4px 8px; font-size:" + fincept::ui::fs(9) + ";"
+                             "  border-bottom:2px solid %6; padding:" + fincept::ui::pxs(4) + " " + fincept::ui::pxs(8) + "; font-size:" + fincept::ui::fs(9) + ";"
                              "  font-weight:700; letter-spacing:0.5px; }")
                          .arg(ui::colors::BG_BASE(), ui::colors::TEXT_PRIMARY(), ui::colors::BORDER_DIM(),
                               ui::colors::BG_SURFACE(), ui::colors::TEXT_SECONDARY(), ui::colors::AMBER()));
@@ -137,7 +137,7 @@ void QuantStatsView::build_ui() {
     tabs_->tabBar()->setUsesScrollButtons(false);
     tabs_->setDocumentMode(true);
     tabs_->setStyleSheet(QString("QTabWidget::pane { border:0; background:%1; }"
-                                 "QTabBar::tab { background:%2; color:%3; padding:6px 14px; border:0;"
+                                 "QTabBar::tab { background:%2; color:%3; padding:" + fincept::ui::pxs(6) + " " + fincept::ui::pxs(14) + "; border:0;"
                                  "  border-bottom:2px solid transparent; font-size:" + fincept::ui::fs(9) + "; font-weight:700;"
                                  "  letter-spacing:0.5px; }"
                                  "QTabBar::tab:selected { color:%4; border-bottom:2px solid %4; }"
@@ -160,8 +160,8 @@ void QuantStatsView::build_ui() {
         metrics_table_ = new QTableWidget;
         metrics_table_->setColumnCount(3);
         metrics_table_->setHorizontalHeaderLabels({tr("METRIC"), tr("VALUE"), tr("BENCHMARK")});
-        metrics_table_->setColumnWidth(0, 220);
-        metrics_table_->setColumnWidth(1, 130);
+        metrics_table_->setColumnWidth(0, fincept::ui::scaled_px(220));
+        metrics_table_->setColumnWidth(1, fincept::ui::scaled_px(130));
         style_table(metrics_table_);
         ml->addWidget(metrics_table_, 1);
 
@@ -433,7 +433,7 @@ void QuantStatsView::update_metrics() {
     metrics_table_->setRowCount(rows.size());
 
     for (int r = 0; r < rows.size(); ++r) {
-        metrics_table_->setRowHeight(r, 26);
+        metrics_table_->setRowHeight(r, fincept::ui::scaled_px(26));
         const auto& row = rows[r];
 
         if (row.is_section) {
@@ -557,7 +557,7 @@ void QuantStatsView::update_returns() {
     auto* dist_table = new QTableWidget;
     dist_table->setColumnCount(2);
     dist_table->setHorizontalHeaderLabels({tr("METRIC"), tr("VALUE")});
-    dist_table->setColumnWidth(0, 200);
+    dist_table->setColumnWidth(0, fincept::ui::scaled_px(200));
     style_table(dist_table);
 
     const QJsonObject perf = qs_data_["performance"].toObject();
@@ -579,7 +579,7 @@ void QuantStatsView::update_returns() {
     };
     dist_table->setRowCount(trows.size());
     for (int i = 0; i < trows.size(); ++i) {
-        dist_table->setRowHeight(i, 26);
+        dist_table->setRowHeight(i, fincept::ui::scaled_px(26));
         dist_table->setItem(
             i, 0, make_item(trows[i].name, Qt::AlignLeft | Qt::AlignVCenter, QColor(ui::colors::TEXT_SECONDARY())));
         dist_table->setItem(i, 1,
@@ -642,7 +642,7 @@ void QuantStatsView::update_drawdown() {
     auto* dd_table = new QTableWidget;
     dd_table->setColumnCount(2);
     dd_table->setHorizontalHeaderLabels({tr("RISK METRIC"), tr("VALUE")});
-    dd_table->setColumnWidth(0, 220);
+    dd_table->setColumnWidth(0, fincept::ui::scaled_px(220));
     style_table(dd_table);
 
     struct DdRow {
@@ -664,7 +664,7 @@ void QuantStatsView::update_drawdown() {
     };
     dd_table->setRowCount(drows.size());
     for (int i = 0; i < drows.size(); ++i) {
-        dd_table->setRowHeight(i, 26);
+        dd_table->setRowHeight(i, fincept::ui::scaled_px(26));
         dd_table->setItem(
             i, 0, make_item(drows[i].name, Qt::AlignLeft | Qt::AlignVCenter, QColor(ui::colors::TEXT_SECONDARY())));
         dd_table->setItem(i, 1,
@@ -705,7 +705,7 @@ void QuantStatsView::update_rolling() {
     auto* ratios_table = new QTableWidget;
     ratios_table->setColumnCount(2);
     ratios_table->setHorizontalHeaderLabels({tr("RATIO"), tr("VALUE")});
-    ratios_table->setColumnWidth(0, 220);
+    ratios_table->setColumnWidth(0, fincept::ui::scaled_px(220));
     style_table(ratios_table);
 
     const QJsonObject ratios = qs_data_["ratios"].toObject();
@@ -727,7 +727,7 @@ void QuantStatsView::update_rolling() {
     };
     ratios_table->setRowCount(rrows.size());
     for (int i = 0; i < rrows.size(); ++i) {
-        ratios_table->setRowHeight(i, 26);
+        ratios_table->setRowHeight(i, fincept::ui::scaled_px(26));
         ratios_table->setItem(
             i, 0, make_item(rrows[i].name, Qt::AlignLeft | Qt::AlignVCenter, QColor(ui::colors::TEXT_SECONDARY())));
         ratios_table->setItem(i, 1,
@@ -753,7 +753,7 @@ void QuantStatsView::update_rolling() {
     auto* wl_table = new QTableWidget;
     wl_table->setColumnCount(2);
     wl_table->setHorizontalHeaderLabels({tr("METRIC"), tr("VALUE")});
-    wl_table->setColumnWidth(0, 220);
+    wl_table->setColumnWidth(0, fincept::ui::scaled_px(220));
     style_table(wl_table);
 
     QVector<RatioRow> wrows = {
@@ -765,7 +765,7 @@ void QuantStatsView::update_rolling() {
     };
     wl_table->setRowCount(wrows.size());
     for (int i = 0; i < wrows.size(); ++i) {
-        wl_table->setRowHeight(i, 26);
+        wl_table->setRowHeight(i, fincept::ui::scaled_px(26));
         wl_table->setItem(
             i, 0, make_item(wrows[i].name, Qt::AlignLeft | Qt::AlignVCenter, QColor(ui::colors::TEXT_SECONDARY())));
         const char* vc = (wrows[i].name.contains("Days") || wrows[i].name == "Win Days")
@@ -950,7 +950,7 @@ void QuantStatsView::update_monte_carlo_chart() {
     auto* caption = new QLabel(tr("Showing %1 of 1000 simulated paths over 252 trading days (GBM)."
                                   " Bright line = median path.")
                                    .arg(n_shown));
-    caption->setStyleSheet(QString("color:%1; font-size:" + fincept::ui::fs(9) + "; padding:4px 16px;").arg(ui::colors::TEXT_TERTIARY()));
+    caption->setStyleSheet(QString("color:%1; font-size:" + fincept::ui::fs(9) + "; padding:" + fincept::ui::pxs(4) + " " + fincept::ui::pxs(16) + ";").arg(ui::colors::TEXT_TERTIARY()));
     cl->addWidget(caption);
 
     mc_stack_->addWidget(content);

@@ -53,7 +53,7 @@ static QString PANEL() {
 
 static QString LINK_BTN() {
     return QString("QPushButton { background: %1; color: %2; border: 1px solid %3; "
-                   "border-radius: 2px; padding: 8px 12px; font-size:" + fincept::ui::fs(12) + "; text-align: left; "
+                   "border-radius: 2px; padding:" + fincept::ui::pxs(8) + " " + fincept::ui::pxs(12) + "; font-size:" + fincept::ui::fs(12) + "; text-align: left; "
                    "font-family: 'Consolas','Courier New',monospace; }"
                    "QPushButton:hover { background: %4; color: #38bdf8; }")
         .arg(ui::colors::BG_RAISED(), ui::colors::CYAN(), ui::colors::BORDER_DIM(), ui::colors::BG_HOVER());
@@ -70,7 +70,7 @@ static QWidget* makePanel() {
 static QLabel* makePanelHeader(const QString& icon, const QString& title, const QString& iconColor) {
     auto* lbl = new QLabel(icon.isEmpty() ? title : QString("%1  %2").arg(icon, title));
     lbl->setStyleSheet(QString("color: %1; font-size:" + fincept::ui::fs(11) + "; font-weight: bold; letter-spacing: 0.5px; "
-                               "background: %2; padding: 10px 14px; border-bottom: 1px solid %3; "
+                               "background: %2; padding:" + fincept::ui::pxs(10) + " " + fincept::ui::pxs(14) + "; border-bottom: 1px solid %3; "
                                "font-family: 'Consolas','Courier New',monospace;")
                            .arg(iconColor, ui::colors::BG_RAISED(), ui::colors::BORDER_DIM()));
     return lbl;
@@ -187,7 +187,7 @@ AboutScreen::AboutScreen(QWidget* parent) : QWidget(parent) {
         copyright_ = new QLabel(tr("© 2024-2026 Fincept Corporation. All rights reserved."));
         copyright_->setStyleSheet(
             QString("color: %1; font-size:" + fincept::ui::fs(11) + "; background: %2; "
-                    "padding: 6px 14px; border-top: 1px solid %3; "
+                    "padding:" + fincept::ui::pxs(6) + " " + fincept::ui::pxs(14) + "; border-top: 1px solid %3; "
                     "font-family: 'Consolas','Courier New',monospace;")
                 .arg(ui::colors::TEXT_TERTIARY(), ui::colors::BG_RAISED(), ui::colors::BORDER_DIM()));
         pvl->addWidget(copyright_);
@@ -229,7 +229,7 @@ AboutScreen::AboutScreen(QWidget* parent) : QWidget(parent) {
             // Footer link
             auto* foot = new QLabel("gnu.org/licenses/agpl-3.0");
             foot->setStyleSheet(QString("color: %1; font-size:" + fincept::ui::fs(11) + "; background: transparent; "
-                                        "padding: 6px 14px; border-top: 1px solid %2; "
+                                        "padding:" + fincept::ui::pxs(6) + " " + fincept::ui::pxs(14) + "; border-top: 1px solid %2; "
                                         "font-family: 'Consolas','Courier New',monospace;")
                                     .arg(ui::colors::CYAN(), ui::colors::BORDER_DIM()));
             pvl->addWidget(foot);
@@ -264,7 +264,7 @@ AboutScreen::AboutScreen(QWidget* parent) : QWidget(parent) {
             // Footer link
             auto* foot = new QLabel("fincept.in/enterprise");
             foot->setStyleSheet(QString("color: %1; font-size:" + fincept::ui::fs(11) + "; background: transparent; "
-                                        "padding: 6px 14px; border-top: 1px solid %2; "
+                                        "padding:" + fincept::ui::pxs(6) + " " + fincept::ui::pxs(14) + "; border-top: 1px solid %2; "
                                         "font-family: 'Consolas','Courier New',monospace;")
                                     .arg(ui::colors::CYAN(), ui::colors::BORDER_DIM()));
             pvl->addWidget(foot);

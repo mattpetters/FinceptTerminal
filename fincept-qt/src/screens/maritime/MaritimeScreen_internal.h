@@ -26,11 +26,11 @@ inline QString table_ss() {
     // amber selection, monospace data. Matches the look of the trading screens.
     return QString("QTableWidget { background:%1; color:%2; gridline-color:%3;"
                    "font-family:%4; font-size:%5px; border:none; outline:none; }"
-                   "QTableWidget::item { padding:3px 8px; border:none; }"
+                   "QTableWidget::item { padding:3px " + fincept::ui::pxs(8) + "; border:none; }"
                    "QTableWidget::item:selected { background:%6; color:%7; }"
                    "QTableWidget::item:alternate { background:%8; }"
                    "QHeaderView::section { background:%9; color:%10; font-weight:700;"
-                   "padding:5px 8px; border:none; border-bottom:1px solid %11;"
+                   "padding:" + fincept::ui::pxs(5) + " " + fincept::ui::pxs(8) + "; border:none; border-bottom:1px solid %11;"
                    "font-family:%4; font-size:%5px; letter-spacing:0.5px; }")
         .arg(C(fincept::ui::colors::BG_BASE), C(fincept::ui::colors::TEXT_PRIMARY), C(fincept::ui::colors::BG_RAISED),
              F(fincept::ui::fonts::DATA_FAMILY))
@@ -42,10 +42,10 @@ inline QString table_ss() {
 
 inline QString combo_ss() {
     return QString("QComboBox { background:%1; color:%2; border:1px solid %3; border-radius:2px;"
-                   "font-family:%4; font-size:%5px; font-weight:700; padding:3px 8px; }"
+                   "font-family:%4; font-size:%5px; font-weight:700; padding:3px " + fincept::ui::pxs(8) + "; }"
                    "QComboBox:hover { border-color:%6; }"
                    "QComboBox:focus { border-color:%6; }"
-                   "QComboBox::drop-down { border:none; width:16px; }"
+                   "QComboBox::drop-down { border:none; width:" + fincept::ui::pxs(16) + "; }"
                    "QComboBox::down-arrow { image:none; width:0; height:0;"
                    "border-left:3px solid transparent; border-right:3px solid transparent;"
                    "border-top:4px solid %6; margin-right:6px; }"
@@ -60,7 +60,7 @@ inline QString combo_ss() {
 
 inline QString input_ss() {
     return QString("QLineEdit, QDoubleSpinBox { background:%1; color:%2; border:1px solid %3;"
-                   "font-family:%4; font-size:%5px; padding:6px 8px; border-radius:2px; }"
+                   "font-family:%4; font-size:%5px; padding:" + fincept::ui::pxs(6) + " " + fincept::ui::pxs(8) + "; border-radius:2px; }"
                    "QLineEdit:focus, QDoubleSpinBox:focus { border-color:%6; }")
         .arg(C(fincept::ui::colors::BG_SURFACE), C(fincept::ui::colors::TEXT_PRIMARY),
              C(fincept::ui::colors::BORDER_MED), F(fincept::ui::fonts::DATA_FAMILY))
@@ -70,7 +70,7 @@ inline QString input_ss() {
 
 inline QString btn_primary_ss() {
     return QString("QPushButton { background:%1; color:%2; font-family:%3; font-size:%4px;"
-                   "font-weight:700; border:none; padding:8px; border-radius:2px; letter-spacing:1px; }"
+                   "font-weight:700; border:none; padding:" + fincept::ui::pxs(8) + "; border-radius:2px; letter-spacing:1px; }"
                    "QPushButton:hover { background:%5; }")
         .arg(C(fincept::ui::colors::AMBER), C(fincept::ui::colors::BG_BASE), F(fincept::ui::fonts::DATA_FAMILY))
         .arg(fincept::ui::fonts::SMALL())
@@ -80,7 +80,7 @@ inline QString btn_primary_ss() {
 inline QString btn_outline_ss() {
     // Neutral grey outline that lights up amber on hover/checked — no yellow.
     return QString("QPushButton { background:transparent; color:%1; font-family:%2; font-size:%3px;"
-                   "font-weight:700; border:1px solid %4; padding:7px; border-radius:2px; }"
+                   "font-weight:700; border:1px solid %4; padding:" + fincept::ui::pxs(7) + "; border-radius:2px; }"
                    "QPushButton:hover { background:%5; color:%6; border-color:%6; }"
                    "QPushButton:checked { background:%5; color:%6; border-color:%6; }")
         .arg(C(fincept::ui::colors::TEXT_SECONDARY), F(fincept::ui::fonts::DATA_FAMILY))
@@ -92,7 +92,7 @@ inline QString toolbar_btn_ss() {
     // Borderless map-toolbar button so the strip reads as one flat surface
     // (no patchy bordered boxes). Amber text on hover / when active.
     return QString("QPushButton { background:transparent; color:%1; border:none;"
-                   "font-family:%2; font-size:%3px; font-weight:700; padding:3px 8px; }"
+                   "font-family:%2; font-size:%3px; font-weight:700; padding:3px " + fincept::ui::pxs(8) + "; }"
                    "QPushButton:hover { color:%4; }"
                    "QPushButton:checked { color:%4; }")
         .arg(C(fincept::ui::colors::TEXT_SECONDARY), F(fincept::ui::fonts::DATA_FAMILY))

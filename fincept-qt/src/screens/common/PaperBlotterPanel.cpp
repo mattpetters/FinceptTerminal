@@ -120,16 +120,16 @@ void PaperBlotterPanel::build_ui() {
                                  "QTableWidget { background:%1; color:%2; border:none; "
                                  "  gridline-color:%3; font-size:" + fincept::ui::fs(11) + "; } "
                                  "QHeaderView::section { background:%1; color:%4; border:none; "
-                                 "  border-bottom:1px solid %3; padding:5px 8px; font-size:" + fincept::ui::fs(10) + "; "
+                                 "  border-bottom:1px solid %3; padding:" + fincept::ui::pxs(5) + " " + fincept::ui::pxs(8) + "; font-size:" + fincept::ui::fs(10) + "; "
                                  "  font-weight:700; } "
                                  "QTabWidget::pane { border:none; } "
-                                 "QTabBar::tab { background:transparent; color:%4; padding:6px 14px; "
+                                 "QTabBar::tab { background:transparent; color:%4; padding:" + fincept::ui::pxs(6) + " " + fincept::ui::pxs(14) + "; "
                                  "  font-size:" + fincept::ui::fs(10) + "; font-weight:700; } "
                                  "QTabBar::tab:selected { color:%5; border-bottom:2px solid %6; } "
                                  // Per-row Exit button styling lives HERE, applied once, instead of
                                  // a setStyleSheet() (== full CSS reparse) per button per refresh.
                                  "QPushButton#blotterExitBtn { background:transparent; color:%7; "
-                                 "  border:1px solid %7; padding:2px 10px; font-size:" + fincept::ui::fs(10) + "; font-weight:700; } "
+                                 "  border:1px solid %7; padding:2px " + fincept::ui::pxs(10) + "; font-size:" + fincept::ui::fs(10) + "; font-weight:700; } "
                                  "QPushButton#blotterExitBtn:hover { background:%7; color:%5; }")
                       .arg(colors::BG_BASE(), colors::TEXT_PRIMARY(), colors::BORDER_DIM(), colors::TEXT_SECONDARY(),
                            colors::TEXT_PRIMARY(), colors::AMBER(), colors::NEGATIVE()));
@@ -152,7 +152,7 @@ void PaperBlotterPanel::build_ui() {
     square_all_btn_ = new QPushButton(tr("SQUARE OFF ALL"), bar);
     square_all_btn_->setCursor(Qt::PointingHandCursor);
     square_all_btn_->setStyleSheet(QString("QPushButton { background:%1; color:#fff; border:none; "
-                                                  "  padding:5px 14px; font-size:" + fincept::ui::fs(10) + "; font-weight:700; } "
+                                                  "  padding:" + fincept::ui::pxs(5) + " " + fincept::ui::pxs(14) + "; font-size:" + fincept::ui::fs(10) + "; font-weight:700; } "
                                                   "QPushButton:disabled { background:%2; color:%3; }")
                                        .arg(colors::NEGATIVE(), colors::BG_HOVER(), colors::TEXT_DIM()));
     square_all_btn_->setAccessibleName(tr("Square off all open paper positions"));

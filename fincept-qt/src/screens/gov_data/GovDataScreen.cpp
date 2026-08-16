@@ -60,7 +60,7 @@ static QString build_screen_style() {
                  "  letter-spacing:1px; background:transparent; }")
              .arg(sec);
     s += "#govProviderList { background:transparent; border:none; outline:none; }";
-    s += QString("#govProviderList::item { color:%1; padding:7px 14px;"
+    s += QString("#govProviderList::item { color:%1; padding:" + fincept::ui::pxs(7) + " " + fincept::ui::pxs(14) + ";"
                  "  border-bottom:1px solid %2; font-size:" + fincept::ui::fs(11) + "; }")
              .arg(sec, bdim);
     s += QString("#govProviderList::item:hover { color:%1; background:%2; }").arg(text, hover);
@@ -76,8 +76,8 @@ static QString build_screen_style() {
     s += QString("#govStatusHigh { color:%1; font-size:" + fincept::ui::fs(9) + "; font-weight:700; background:transparent; }").arg(accent);
 
     // Scrollbar
-    s += QString("QScrollBar:vertical { background:%1; width:5px; }").arg(bg);
-    s += QString("QScrollBar::handle:vertical { background:%1; min-height:20px; }").arg(bdim);
+    s += QString("QScrollBar:vertical { background:%1; width:" + fincept::ui::pxs(5) + "; }").arg(bg);
+    s += QString("QScrollBar::handle:vertical { background:%1; min-height:" + fincept::ui::pxs(20) + "; }").arg(bdim);
     s += "QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical { height:0; }";
     return s;
 }
@@ -384,7 +384,7 @@ void GovDataScreen::refresh_theme() {
     if (provider_badge_) {
         provider_badge_->setStyleSheet(
             QString("color:%1; background:rgba(%2,0.1); border:1px solid rgba(%2,0.3);"
-                    " font-size:" + fincept::ui::fs(9) + "; font-weight:700; padding:2px 8px; letter-spacing:0.5px;")
+                    " font-size:" + fincept::ui::fs(9) + "; font-weight:700; padding:2px " + fincept::ui::pxs(8) + "; letter-spacing:0.5px;")
                 .arg(accent_color, ar));
     }
 
@@ -394,7 +394,7 @@ void GovDataScreen::refresh_theme() {
         const auto ac2 = QColor(tk.accent);
         const QString ar2 = QString("%1,%2,%3").arg(ac2.red()).arg(ac2.green()).arg(ac2.blue());
         sidebar_count_->setStyleSheet(QString("color:%1; background:rgba(%2,0.12); font-size:" + fincept::ui::fs(9) + ";"
-                                              " font-weight:700; padding:1px 5px;")
+                                              " font-weight:700; padding:1px " + fincept::ui::pxs(5) + ";")
                                           .arg(tk.accent, ar2));
     }
 

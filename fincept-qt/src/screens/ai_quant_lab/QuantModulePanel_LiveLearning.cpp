@@ -562,7 +562,7 @@ QWidget* QuantModulePanel::build_rolling_retraining_panel() {
     scroll->setWidgetResizable(true);
     scroll->setFrameShape(QFrame::NoFrame);
     scroll->setStyleSheet(QString("QScrollArea{background:transparent;border:none;}"
-                                  "QScrollBar:vertical{background:%1;width:6px;border-radius:3px;}"
+                                  "QScrollBar:vertical{background:%1;width:" + fincept::ui::pxs(6) + ";border-radius:3px;}"
                                   "QScrollBar::handle:vertical{background:%2;border-radius:3px;}")
                               .arg(ui::colors::BG_BASE(), ui::colors::BORDER_MED()));
     auto* cards_w = new QWidget;
@@ -637,7 +637,7 @@ QWidget* QuantModulePanel::build_rolling_retraining_panel() {
 
     auto* rr_preview = make_run_button(tr("PREVIEW WINDOWS"), btn_row);
     rr_preview->setStyleSheet(QString("QPushButton{background:%1;color:%2;border:1px solid %1;border-radius:4px;"
-                                      "font-size:" + fincept::ui::fs(11) + ";font-weight:700;padding:6px 14px;}"
+                                      "font-size:" + fincept::ui::fs(11) + ";font-weight:700;padding:" + fincept::ui::pxs(6) + " " + fincept::ui::pxs(14) + ";}"
                                       "QPushButton:hover{background:%3;}")
                                   .arg(ui::colors::BG_RAISED(), accent, ui::colors::BG_HOVER()));
     connect(rr_preview, &QPushButton::clicked, this, [this]() {
@@ -752,7 +752,7 @@ QWidget* QuantModulePanel::build_rolling_retraining_panel() {
     rr_progress->setFormat(tr("Idle"));
     rr_progress->setStyleSheet(
         QString("QProgressBar{background:%1;border:1px solid %2;border-radius:4px;"
-                "color:%3;font-size:" + fincept::ui::fs(11) + ";font-weight:600;text-align:center;height:20px;}"
+                "color:%3;font-size:" + fincept::ui::fs(11) + ";font-weight:600;text-align:center;height:" + fincept::ui::pxs(20) + ";}"
                 "QProgressBar::chunk{background:%4;border-radius:3px;}")
             .arg(ui::colors::BG_RAISED(), ui::colors::BORDER_MED(), ui::colors::TEXT_PRIMARY(), accent));
     retrainvl->addWidget(rr_progress);

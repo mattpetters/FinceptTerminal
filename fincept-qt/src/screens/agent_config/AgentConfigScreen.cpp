@@ -129,7 +129,7 @@ void AgentConfigScreen::build_nav_bar(QVBoxLayout* root) {
 
     agent_count_label_ = new QLabel;
     agent_count_label_->setStyleSheet(
-        QString("color:%1;font-size:" + fincept::ui::fs(11) + ";padding:2px 8px;background:%2;border-radius:2px;")
+        QString("color:%1;font-size:" + fincept::ui::fs(11) + ";padding:2px " + fincept::ui::pxs(8) + ";background:%2;border-radius:2px;")
             .arg(ui::colors::AMBER(), ui::colors::BG_SURFACE()));
     hl->addWidget(agent_count_label_);
 
@@ -203,7 +203,7 @@ QPushButton* AgentConfigScreen::make_nav_btn(const QString& text, services::Agen
     btn->setCursor(Qt::PointingHandCursor);
     btn->setStyleSheet(
         QString("QPushButton { background: transparent; color: %1; font-size:" + fincept::ui::fs(11) + "; font-weight: 600; "
-                "letter-spacing: 1px; padding: 8px 12px; border: none; border-bottom: 2px solid transparent; }"
+                "letter-spacing: 1px; padding:" + fincept::ui::pxs(8) + " " + fincept::ui::pxs(12) + "; border: none; border-bottom: 2px solid transparent; }"
                 "QPushButton:hover { color: %2; }"
                 "QPushButton:checked { color: %2; border-bottom: 2px solid %2; }")
             .arg(ui::colors::TEXT_SECONDARY(), ui::colors::AMBER()));

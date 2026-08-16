@@ -85,7 +85,7 @@ void OperandEditor::build_ui() {
     // clear hover/selection states.
     const QString list_qss = QString("QAbstractItemView { background:%1; color:%2; border:1px solid %3; "
                                      "outline:0; selection-background-color:%4; selection-color:%5; }"
-                                     "QAbstractItemView::item { min-height:22px; padding:3px 8px; border:0; }"
+                                     "QAbstractItemView::item { min-height:" + fincept::ui::pxs(22) + "; padding:3px " + fincept::ui::pxs(8) + "; border:0; }"
                                      "QAbstractItemView::item:hover { background:%6; }")
                                  .arg(ui::colors::BG_RAISED(), ui::colors::TEXT_PRIMARY(), ui::colors::BORDER_MED())
                                  .arg(ui::colors::ACCENT_BG(), ui::colors::TEXT_PRIMARY(), ui::colors::BG_HOVER());

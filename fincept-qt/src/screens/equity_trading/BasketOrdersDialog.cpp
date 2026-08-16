@@ -52,7 +52,7 @@ BasketOrdersDialog::BasketOrdersDialog(QWidget* parent) : QDialog(parent) {
     lv->addWidget(title);
     basket_list_ = new QListWidget;
     basket_list_->setStyleSheet("QListWidget{background:#080808;border:1px solid #1a1a1a;font-size:" + fincept::ui::fs(12) + ";}"
-                                "QListWidget::item{padding:6px 8px;}"
+                                "QListWidget::item{padding:" + fincept::ui::pxs(6) + " " + fincept::ui::pxs(8) + ";}"
                                 "QListWidget::item:selected{background:rgba(217,119,6,0.15);color:#d97706;}");
     connect(basket_list_, &QListWidget::currentRowChanged, this, &BasketOrdersDialog::on_basket_selected);
     lv->addWidget(basket_list_, 1);
@@ -62,7 +62,7 @@ BasketOrdersDialog::BasketOrdersDialog(QWidget* parent) : QDialog(parent) {
     for (auto* b : {new_btn_, delete_btn_}) {
         b->setCursor(Qt::PointingHandCursor);
         b->setStyleSheet("QPushButton{background:#111;border:1px solid #2a2a2a;color:#d97706;"
-                         "padding:5px 10px;font-size:" + fincept::ui::fs(11) + ";font-weight:600;}"
+                         "padding:" + fincept::ui::pxs(5) + " " + fincept::ui::pxs(10) + ";font-size:" + fincept::ui::fs(11) + ";font-weight:600;}"
                          "QPushButton:hover{border-color:#d97706;}");
         lbtns->addWidget(b);
     }
@@ -84,7 +84,7 @@ BasketOrdersDialog::BasketOrdersDialog(QWidget* parent) : QDialog(parent) {
     save_btn_ = new QPushButton(tr("SAVE BASKET"));
     save_btn_->setCursor(Qt::PointingHandCursor);
     save_btn_->setStyleSheet("QPushButton{background:#111;border:1px solid #d97706;color:#d97706;"
-                             "padding:5px 12px;font-size:" + fincept::ui::fs(11) + ";font-weight:700;}"
+                             "padding:" + fincept::ui::pxs(5) + " " + fincept::ui::pxs(12) + ";font-size:" + fincept::ui::fs(11) + ";font-weight:700;}"
                              "QPushButton:hover{background:#d97706;color:#080808;}");
     connect(save_btn_, &QPushButton::clicked, this, &BasketOrdersDialog::on_save_basket);
     name_row->addWidget(save_btn_);
@@ -95,8 +95,8 @@ BasketOrdersDialog::BasketOrdersDialog(QWidget* parent) : QDialog(parent) {
         {tr("Symbol"), tr("Exch"), tr("Side"), tr("Qty"), tr("Type"), tr("Price"), tr("Product"), QString()});
     legs_table_->horizontalHeader()->setSectionResizeMode(QHeaderView::Interactive);
     legs_table_->horizontalHeader()->setStretchLastSection(false);
-    legs_table_->setColumnWidth(LSymbol, 140);
-    legs_table_->setColumnWidth(LRemove, 36);
+    legs_table_->setColumnWidth(LSymbol, fincept::ui::scaled_px(140));
+    legs_table_->setColumnWidth(LRemove, fincept::ui::scaled_px(36));
     legs_table_->verticalHeader()->setVisible(false);
     legs_table_->setEditTriggers(QAbstractItemView::NoEditTriggers);
     legs_table_->setStyleSheet("QTableWidget{background:#080808;border:1px solid #1a1a1a;font-size:" + fincept::ui::fs(12) + ";}");
@@ -126,7 +126,7 @@ BasketOrdersDialog::BasketOrdersDialog(QWidget* parent) : QDialog(parent) {
     auto* add_btn = new QPushButton(tr("+ ADD"));
     add_btn->setCursor(Qt::PointingHandCursor);
     add_btn->setStyleSheet("QPushButton{background:#111;border:1px solid #2a2a2a;color:#d97706;"
-                           "padding:4px 10px;font-size:" + fincept::ui::fs(11) + ";font-weight:600;}"
+                           "padding:" + fincept::ui::pxs(4) + " " + fincept::ui::pxs(10) + ";font-size:" + fincept::ui::fs(11) + ";font-weight:600;}"
                            "QPushButton:hover{border-color:#d97706;}");
     connect(add_btn, &QPushButton::clicked, this, &BasketOrdersDialog::on_add_leg);
     connect(leg_symbol_, &QLineEdit::returnPressed, this, &BasketOrdersDialog::on_add_leg);
@@ -173,7 +173,7 @@ void BasketOrdersDialog::build_accounts_box(QVBoxLayout* into) {
     execute_btn_ = new QPushButton(tr("EXECUTE BASKET"));
     execute_btn_->setCursor(Qt::PointingHandCursor);
     execute_btn_->setStyleSheet("QPushButton{background:#052e16;border:1px solid #16a34a;color:#22c55e;"
-                                "padding:6px 16px;font-size:" + fincept::ui::fs(12) + ";font-weight:700;}"
+                                "padding:" + fincept::ui::pxs(6) + " " + fincept::ui::pxs(16) + ";font-size:" + fincept::ui::fs(12) + ";font-weight:700;}"
                                 "QPushButton:hover{background:#16a34a;color:#080808;}");
     connect(execute_btn_, &QPushButton::clicked, this, &BasketOrdersDialog::on_execute);
     row->addWidget(execute_btn_);

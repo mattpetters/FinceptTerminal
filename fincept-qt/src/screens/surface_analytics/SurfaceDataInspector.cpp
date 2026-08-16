@@ -26,7 +26,7 @@ namespace {
 
 QString section_header_qss() {
     return QString("background:%1; color:%2; font-size:" + fincept::ui::fs(9) + "; font-weight:bold; "
-                   "padding:4px 8px; border-bottom:1px solid %3;")
+                   "padding:" + fincept::ui::pxs(4) + " " + fincept::ui::pxs(8) + "; border-bottom:1px solid %3;")
         .arg(colors::BG_SURFACE())
         .arg(colors::TEXT_SECONDARY())
         .arg(colors::BORDER_DIM());
@@ -36,7 +36,7 @@ QString table_qss() {
     return QString("QTableView { background:%1; color:%2; gridline-color:%3; "
                    "border:none; font-size:" + fincept::ui::fs(10) + "; font-family:Consolas; "
                    "selection-background-color:%4; selection-color:%5; }"
-                   "QHeaderView::section { background:%6; color:%7; padding:3px 6px; "
+                   "QHeaderView::section { background:%6; color:%7; padding:3px " + fincept::ui::pxs(6) + "; "
                    "border:none; border-right:1px solid %3; border-bottom:1px solid %3; "
                    "font-size:" + fincept::ui::fs(9) + "; font-weight:bold; }")
         .arg(colors::BG_BASE())
@@ -49,7 +49,7 @@ QString table_qss() {
 }
 
 QString tab_qss() {
-    return QString("QTabBar::tab { background:%1; color:%2; padding:4px 12px; "
+    return QString("QTabBar::tab { background:%1; color:%2; padding:" + fincept::ui::pxs(4) + " " + fincept::ui::pxs(12) + "; "
                    "border:1px solid %3; border-bottom:none; font-size:" + fincept::ui::fs(9) + "; }"
                    "QTabBar::tab:selected { background:%4; color:%5; }")
         .arg(colors::BG_BASE())
@@ -61,7 +61,7 @@ QString tab_qss() {
 
 QString small_btn_qss() {
     return QString("QPushButton { background:%1; color:%2; border:1px solid %3; "
-                   "padding:3px 10px; font-size:" + fincept::ui::fs(9) + "; border-radius:2px; }"
+                   "padding:3px " + fincept::ui::pxs(10) + "; font-size:" + fincept::ui::fs(9) + "; border-radius:2px; }"
                    "QPushButton:hover { background:%3; color:%4; }")
         .arg(colors::BG_RAISED())
         .arg(colors::TEXT_SECONDARY())
@@ -117,7 +117,7 @@ void SurfaceDataInspector::setup_ui() {
     table_view_->setEditTriggers(QAbstractItemView::NoEditTriggers);
     table_view_->setSortingEnabled(true);
     table_view_->verticalHeader()->setVisible(false);
-    table_view_->verticalHeader()->setDefaultSectionSize(18);
+    table_view_->verticalHeader()->setDefaultSectionSize(fincept::ui::scaled_px(18));
     col1_layout->addWidget(table_view_, 1);
 
     outer->addWidget(col1, 6);

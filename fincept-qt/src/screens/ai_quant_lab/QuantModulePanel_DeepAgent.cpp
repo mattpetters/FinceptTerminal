@@ -80,7 +80,7 @@ QWidget* QuantModulePanel::build_deep_agent_panel() {
                                      "assess risks, and give a buy/sell/hold recommendation with price target\""));
     task_edit->setFixedHeight(fincept::ui::scaled_px(90));
     task_edit->setStyleSheet(QString("QTextEdit { background:%1; color:%2; border:1px solid %3;"
-                                     "font-family:%4; font-size:%5px; padding:6px; }")
+                                     "font-family:%4; font-size:%5px; padding:" + fincept::ui::pxs(6) + "; }")
                                  .arg(ui::colors::BG_RAISED(), ui::colors::TEXT_PRIMARY(), ui::colors::BORDER_MED())
                                  .arg(ui::fonts::DATA_FAMILY)
                                  .arg(ui::fonts::SMALL()));
@@ -95,7 +95,7 @@ QWidget* QuantModulePanel::build_deep_agent_panel() {
     auto* thread_id = new QLineEdit(da_w);
     thread_id->setPlaceholderText(tr("Optional — leave blank to auto-generate"));
     thread_id->setStyleSheet(QString("QLineEdit { background:%1; color:%2; border:1px solid %3;"
-                                     "font-family:%4; font-size:%5px; padding:6px 8px; }")
+                                     "font-family:%4; font-size:%5px; padding:" + fincept::ui::pxs(6) + " " + fincept::ui::pxs(8) + "; }")
                                  .arg(ui::colors::BG_RAISED(), ui::colors::TEXT_PRIMARY(), ui::colors::BORDER_MED())
                                  .arg(ui::fonts::DATA_FAMILY)
                                  .arg(ui::fonts::SMALL()));
@@ -195,7 +195,7 @@ QWidget* QuantModulePanel::build_rd_agent_tab(QComboBox* llm_combo) {
     auto* check_btn = new QPushButton(tr("CHECK STATUS"), status_bar);
     check_btn->setCursor(Qt::PointingHandCursor);
     check_btn->setStyleSheet(QString("QPushButton { background:transparent; color:%1; border:1px solid %1;"
-                                     "font-family:%2; font-size:%3px; padding:2px 8px; border-radius:2px; }"
+                                     "font-family:%2; font-size:%3px; padding:2px " + fincept::ui::pxs(8) + "; border-radius:2px; }"
                                      "QPushButton:hover { background:%1; color:%4; }")
                                  .arg(module_.color.name())
                                  .arg(ui::fonts::DATA_FAMILY)
@@ -210,7 +210,7 @@ QWidget* QuantModulePanel::build_rd_agent_tab(QComboBox* llm_combo) {
     auto* ui_btn = new QPushButton(tr("OPEN LOG VIEWER"), status_bar);
     ui_btn->setCursor(Qt::PointingHandCursor);
     ui_btn->setStyleSheet(QString("QPushButton { background:transparent; color:%1; border:1px solid %1;"
-                                  "font-family:%2; font-size:%3px; padding:2px 8px; border-radius:2px; }"
+                                  "font-family:%2; font-size:%3px; padding:2px " + fincept::ui::pxs(8) + "; border-radius:2px; }"
                                   "QPushButton:hover { background:%1; color:%4; }")
                               .arg(ui::colors::TEXT_TERTIARY())
                               .arg(ui::fonts::DATA_FAMILY)
@@ -232,7 +232,7 @@ QWidget* QuantModulePanel::build_rd_agent_tab(QComboBox* llm_combo) {
                            "financial news and economics tools.\n"
                            "The server keeps running until the terminal exits."));
     mcp_btn->setStyleSheet(QString("QPushButton { background:transparent; color:%1; border:1px solid %1;"
-                                   "font-family:%2; font-size:%3px; padding:2px 8px; border-radius:2px; }"
+                                   "font-family:%2; font-size:%3px; padding:2px " + fincept::ui::pxs(8) + "; border-radius:2px; }"
                                    "QPushButton:hover { background:%1; color:%4; }")
                                .arg(ui::colors::TEXT_TERTIARY())
                                .arg(ui::fonts::DATA_FAMILY)
@@ -471,7 +471,7 @@ QWidget* QuantModulePanel::build_rd_agent_tab(QComboBox* llm_combo) {
     refresh_btn->setCursor(Qt::PointingHandCursor);
     refresh_btn->setStyleSheet(
         QString("QPushButton { background:%1; color:%2; border:none;"
-                "font-family:%3; font-size:%4px; font-weight:700; padding:5px 12px; border-radius:2px; }"
+                "font-family:%3; font-size:%4px; font-weight:700; padding:" + fincept::ui::pxs(5) + " " + fincept::ui::pxs(12) + "; border-radius:2px; }"
                 "QPushButton:hover { background:%5; }")
             .arg(module_.color.name())
             .arg(ui::colors::BG_BASE())
@@ -492,7 +492,7 @@ QWidget* QuantModulePanel::build_rd_agent_tab(QComboBox* llm_combo) {
         QString("QPushButton { background:" + QString(ui::colors::NEGATIVE()) +
                 "; color:" + QString(ui::colors::TEXT_PRIMARY()) +
                 "; border:none;"
-                "font-family:%1; font-size:%2px; font-weight:700; padding:5px 12px; border-radius:2px; }"
+                "font-family:%1; font-size:%2px; font-weight:700; padding:" + fincept::ui::pxs(5) + " " + fincept::ui::pxs(12) + "; border-radius:2px; }"
                 "QPushButton:hover { background:" +
                 QString(ui::colors::NEGATIVE()) + "; }")
             .arg(ui::fonts::DATA_FAMILY)
@@ -505,7 +505,7 @@ QWidget* QuantModulePanel::build_rd_agent_tab(QComboBox* llm_combo) {
         QString("QPushButton { background:" + QString(ui::colors::POSITIVE()) +
                 "; color:" + QString(ui::colors::TEXT_PRIMARY()) +
                 "; border:none;"
-                "font-family:%1; font-size:%2px; font-weight:700; padding:5px 12px; border-radius:2px; }"
+                "font-family:%1; font-size:%2px; font-weight:700; padding:" + fincept::ui::pxs(5) + " " + fincept::ui::pxs(12) + "; border-radius:2px; }"
                 "QPushButton:hover { background:" +
                 QString(ui::colors::POSITIVE()) + "; }")
             .arg(ui::fonts::DATA_FAMILY)
@@ -516,7 +516,7 @@ QWidget* QuantModulePanel::build_rd_agent_tab(QComboBox* llm_combo) {
     factors_btn->setCursor(Qt::PointingHandCursor);
     factors_btn->setStyleSheet(
         QString("QPushButton { background:transparent; color:%1; border:1px solid %1;"
-                "font-family:%2; font-size:%3px; font-weight:700; padding:5px 10px; border-radius:2px; }"
+                "font-family:%2; font-size:%3px; font-weight:700; padding:" + fincept::ui::pxs(5) + " " + fincept::ui::pxs(10) + "; border-radius:2px; }"
                 "QPushButton:hover { background:%1; color:%4; }")
             .arg(module_.color.name())
             .arg(ui::fonts::DATA_FAMILY)

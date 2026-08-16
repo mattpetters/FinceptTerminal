@@ -1,6 +1,7 @@
 #include "services/economics/MacroCalendarService.h"
 
 #include "core/config/AppConfig.h"
+#include "core/config/CreditGuard.h"
 #include "core/logging/Logger.h"
 #include "datahub/DataHub.h"
 #include "datahub/TopicPolicy.h"
@@ -77,6 +78,13 @@ void MacroCalendarService::refresh(const QStringList& topics) {
     // but there's only ever one fetch to do.
     if (!topics.contains(QString::fromLatin1(kTopic)))
         return;
+
+    // Metered endpoint. This producer sits on a 5-minute TTL, so leaving the
+    // terminal open quietly spends credits with no user action at all.
+    if (!CreditGuard::allowed()) {
+        CreditGuard::log_skip(QString::fromLatin1(kPath));
+        return;
+    }
 
     // Route through the shared HttpClient so the signed-in user's session key
     // is attached automatically (same-host auth), matching the other Fincept

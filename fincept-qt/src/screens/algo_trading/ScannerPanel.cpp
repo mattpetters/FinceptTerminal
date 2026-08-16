@@ -43,7 +43,7 @@ inline QString kSectionLabel() {
 }
 
 inline QString kComboStyle() {
-    return QString("QComboBox { background: %1; color: %2; border: 1px solid %3; padding: 4px 8px;"
+    return QString("QComboBox { background: %1; color: %2; border: 1px solid %3; padding:" + fincept::ui::pxs(4) + " " + fincept::ui::pxs(8) + ";"
                    " font-size: %4px; %5 }"
                    "QComboBox::drop-down { border: none; }"
                    "QComboBox QAbstractItemView { background: %1; color: %2; border: 1px solid %3;"
@@ -137,7 +137,7 @@ void ScannerPanel::build_ui() {
     scroll->setWidgetResizable(true);
     scroll->setFrameShape(QFrame::NoFrame);
     scroll->setStyleSheet(QString("QScrollArea { background: %1; border: none; }"
-                                  "QScrollBar:vertical { background: %1; width: 6px; }"
+                                  "QScrollBar:vertical { background: %1; width:" + fincept::ui::pxs(6) + "; }"
                                   "QScrollBar::handle:vertical { background: %2; }"
                                   "QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical { height: 0; }")
                               .arg(fincept::ui::colors::BG_BASE(), fincept::ui::colors::BORDER_MED()));
@@ -214,7 +214,7 @@ void ScannerPanel::build_ui() {
     nifty_btn->setCursor(Qt::PointingHandCursor);
     nifty_btn->setFixedHeight(fincept::ui::scaled_px(26));
     nifty_btn->setStyleSheet(QString("QPushButton { background: %1; color: %2; border: 1px solid %3;"
-                                     " font-size: %4px; font-weight: 700; %5 padding: 2px 10px; }"
+                                     " font-size: %4px; font-weight: 700; %5 padding:2px " + fincept::ui::pxs(10) + "; }"
                                      "QPushButton:hover { background: %6; color: %7; }")
                                  .arg(fincept::ui::colors::BG_RAISED(), fincept::ui::colors::TEXT_SECONDARY(),
                                       fincept::ui::colors::BORDER_DIM())
@@ -308,7 +308,7 @@ void ScannerPanel::build_ui() {
     scan_btn_->setFixedHeight(fincept::ui::scaled_px(38));
     scan_btn_->setStyleSheet(QString("QPushButton { background: rgba(255,196,0,0.1); color: #FFC400;"
                                      " border: 1px solid #FFC400; font-size: %1px; font-weight: 700; %2"
-                                     " padding: 6px 24px; }"
+                                     " padding:" + fincept::ui::pxs(6) + " " + fincept::ui::pxs(24) + "; }"
                                      "QPushButton:hover { background: #FFC400; color: %3; }")
                                  .arg(fincept::ui::fonts::DATA())
                                  .arg(kMonoFont())
@@ -322,7 +322,7 @@ void ScannerPanel::build_ui() {
     create_alert_btn->setFixedHeight(fincept::ui::scaled_px(38));
     create_alert_btn->setStyleSheet(
         QString("QPushButton { background:transparent; color:%1;"
-                " border:1px solid %2; font-size:%3px; font-weight:700; %4 padding:6px 24px; }"
+                " border:1px solid %2; font-size:%3px; font-weight:700; %4 padding:" + fincept::ui::pxs(6) + " " + fincept::ui::pxs(24) + "; }"
                 "QPushButton:hover { color:%5; border-color:%5; }")
             .arg(fincept::ui::colors::TEXT_SECONDARY(), fincept::ui::colors::BORDER_DIM())
             .arg(fincept::ui::fonts::DATA())
@@ -363,10 +363,10 @@ void ScannerPanel::build_ui() {
     results_table_->horizontalHeader()->setSectionResizeMode(2, QHeaderView::Fixed);
     results_table_->horizontalHeader()->setSectionResizeMode(3, QHeaderView::Fixed);
     results_table_->horizontalHeader()->setSectionResizeMode(4, QHeaderView::Stretch);
-    results_table_->setColumnWidth(0, 100);
-    results_table_->setColumnWidth(1, 90);
-    results_table_->setColumnWidth(2, 80);
-    results_table_->setColumnWidth(3, 90);
+    results_table_->setColumnWidth(0, fincept::ui::scaled_px(100));
+    results_table_->setColumnWidth(1, fincept::ui::scaled_px(90));
+    results_table_->setColumnWidth(2, fincept::ui::scaled_px(80));
+    results_table_->setColumnWidth(3, fincept::ui::scaled_px(90));
     results_table_->setSortingEnabled(true);
     results_table_->setEditTriggers(QAbstractItemView::NoEditTriggers);
     results_table_->setSelectionBehavior(QAbstractItemView::SelectRows);
@@ -376,9 +376,9 @@ void ScannerPanel::build_ui() {
     results_table_->setStyleSheet(QString("QTableWidget { background: %1; border: 1px solid %2; gridline-color: %2;"
                                           " font-size: %3px; font-family: %4; color: %5;"
                                           " alternate-background-color: %6; }"
-                                          "QTableWidget::item { padding: 4px 8px; border: none; }"
+                                          "QTableWidget::item { padding:" + fincept::ui::pxs(4) + " " + fincept::ui::pxs(8) + "; border: none; }"
                                           "QHeaderView::section { background: %7; color: %8; font-size: %3px;"
-                                          " font-weight: 700; font-family: %4; padding: 4px 8px;"
+                                          " font-weight: 700; font-family: %4; padding:" + fincept::ui::pxs(4) + " " + fincept::ui::pxs(8) + ";"
                                           " border: none; border-bottom: 1px solid %2; }"
                                           "QTableWidget::item:selected { background: %9; color: %5; }")
                                       .arg(fincept::ui::colors::BG_BASE(), fincept::ui::colors::BORDER_DIM())

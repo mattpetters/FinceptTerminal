@@ -382,7 +382,7 @@ void VideoPlayerWidget::set_loading(bool loading) {
 void VideoPlayerWidget::apply_styles() {
     // Channel list page
     scroll_->setStyleSheet(QString("QScrollArea { border: none; background: transparent; }"
-                                   "QScrollBar:vertical { width: 5px; background: transparent; }"
+                                   "QScrollBar:vertical { width:" + fincept::ui::pxs(5) + "; background: transparent; }"
                                    "QScrollBar::handle:vertical { background: %1; border-radius: 2px; }"
                                    "QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical { height: 0; }")
                                .arg(ui::colors::BORDER_MED()));
@@ -416,12 +416,12 @@ void VideoPlayerWidget::apply_styles() {
 
     url_input_->setStyleSheet(
         QString("QLineEdit { background: %1; color: %2; border: 1px solid %3; "
-                "border-radius: 2px; padding: 4px 8px; font-size:" + fincept::ui::fs(10) + "; }"
+                "border-radius: 2px; padding:" + fincept::ui::pxs(4) + " " + fincept::ui::pxs(8) + "; font-size:" + fincept::ui::fs(10) + "; }"
                 "QLineEdit:focus { border-color: %4; }")
             .arg(ui::colors::BG_BASE(), ui::colors::TEXT_PRIMARY(), ui::colors::BORDER_DIM(), ui::colors::AMBER()));
 
     play_btn_->setStyleSheet(QString("QPushButton { background: %1; color: %2; border: none; border-radius: 2px; "
-                                     "font-size:" + fincept::ui::fs(9) + "; font-weight: bold; padding: 5px; }"
+                                     "font-size:" + fincept::ui::fs(9) + "; font-weight: bold; padding:" + fincept::ui::pxs(5) + "; }"
                                      "QPushButton:hover { background: %3; }")
                                  .arg(ui::colors::AMBER(), ui::colors::TEXT_ON_ACCENT(), ui::colors::AMBER_DIM()));
 

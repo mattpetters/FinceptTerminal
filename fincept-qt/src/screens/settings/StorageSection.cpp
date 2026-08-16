@@ -205,7 +205,7 @@ void StorageSection::build_ui() {
     auto* scroll = new QScrollArea;
     scroll->setWidgetResizable(true);
     scroll->setStyleSheet(QString("QScrollArea{border:none;background:transparent;}"
-                                  "QScrollBar:vertical{width:6px;background:transparent;}"
+                                  "QScrollBar:vertical{width:" + fincept::ui::pxs(6) + ";background:transparent;}"
                                   "QScrollBar::handle:vertical{background:%1;border-radius:3px;}"
                                   "QScrollBar::add-line:vertical,QScrollBar::sub-line:vertical{height:0;}")
                               .arg(ui::colors::BORDER_MED()));
@@ -546,10 +546,10 @@ void StorageSection::build_ui() {
         results_scroll->setFixedHeight(fincept::ui::scaled_px(200));
         results_scroll->setStyleSheet(
             QString("QScrollArea{border:1px solid %1;background:%2;}"
-                    "QScrollBar:vertical{width:5px;background:transparent;}"
+                    "QScrollBar:vertical{width:" + fincept::ui::pxs(5) + ";background:transparent;}"
                     "QScrollBar::handle:vertical{background:%3;}"
                     "QScrollBar::add-line:vertical,QScrollBar::sub-line:vertical{height:0;}"
-                    "QScrollBar:horizontal{height:5px;background:transparent;}"
+                    "QScrollBar:horizontal{height:" + fincept::ui::pxs(5) + ";background:transparent;}"
                     "QScrollBar::handle:horizontal{background:%3;}"
                     "QScrollBar::add-line:horizontal,QScrollBar::sub-line:horizontal{width:0;}")
                 .arg(ui::colors::BORDER_DIM(), ui::colors::BG_BASE(), ui::colors::BORDER_MED()));

@@ -155,7 +155,7 @@ QWidget* QuantModulePanel::build_backtesting_panel() {
 
     auto* open_terminal = make_run_button(tr("OPEN IN BACKTESTING TERMINAL"), w);
     open_terminal->setStyleSheet(QString("QPushButton { background:transparent; color:%1; border:1px solid %2;"
-                                         "padding:8px 16px; font-size:" + fincept::ui::fs(11) + "; font-weight:700; }"
+                                         "padding:" + fincept::ui::pxs(8) + " " + fincept::ui::pxs(16) + "; font-size:" + fincept::ui::fs(11) + "; font-weight:700; }"
                                          "QPushButton:hover { background:%1; color:%3; }")
                                      .arg(ui::colors::AMBER(), ui::colors::AMBER_DIM(), ui::colors::BG_BASE()));
     connect(open_terminal, &QPushButton::clicked, this, [this]() {
@@ -243,7 +243,7 @@ void QuantModulePanel::display_backtest_result(const QJsonObject& payload) {
 
     auto make_chip = [&](const QString& text, const QString& fg, const QString& bg_hex) -> QLabel* {
         auto* c = new QLabel(text);
-        c->setStyleSheet(QString("color:%1; background:%2; border-radius:3px; padding:2px 8px;"
+        c->setStyleSheet(QString("color:%1; background:%2; border-radius:3px; padding:2px " + fincept::ui::pxs(8) + ";"
                                  "font-size:%3px; font-family:%4; font-weight:600;")
                              .arg(fg, bg_hex)
                              .arg(fs_sm)
@@ -431,7 +431,7 @@ void QuantModulePanel::display_backtest_result(const QJsonObject& payload) {
         // Chart title label above
         auto* chart_title = new QLabel(tr("EQUITY CURVE"));
         chart_title->setStyleSheet(QString("color:%1; font-size:%2px; font-family:%3; font-weight:700;"
-                                           "letter-spacing:1px; padding:8px 0 2px 0;")
+                                           "letter-spacing:1px; padding:" + fincept::ui::pxs(8) + " 0 2px 0;")
                                        .arg(text_s)
                                        .arg(fs_sm)
                                        .arg(font_data));

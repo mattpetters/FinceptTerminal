@@ -43,7 +43,7 @@ AlphaArenaScreen::AlphaArenaScreen(QWidget* parent) : QWidget(parent) {
 
     disclaimer_ = new QLabel(tr("⚠ LIVE MODE — orders are sent to Hyperliquid with real funds. "
                                 "Past performance ≠ future results. Not financial advice."));
-    disclaimer_->setStyleSheet("background:#5C1F1F;color:#FFD;padding:4px 12px;font-weight:700;"
+    disclaimer_->setStyleSheet("background:#5C1F1F;color:#FFD;padding:" + fincept::ui::pxs(4) + " " + fincept::ui::pxs(12) + ";font-weight:700;"
                                "font-size:" + fincept::ui::fs(11) + ";");
     disclaimer_->hide();
     root->addWidget(disclaimer_);
@@ -78,7 +78,7 @@ QWidget* AlphaArenaScreen::build_header() {
     round_label_ = new QLabel(tr("ROUND 0"));
     countdown_label_ = new QLabel(QStringLiteral("--"));
     for (auto* b : {venue_badge_, status_badge_})
-        b->setStyleSheet("background:#222;color:#888;padding:1px 7px;font-weight:700;font-size:" + fincept::ui::fs(10) + ";");
+        b->setStyleSheet("background:#222;color:#888;padding:1px " + fincept::ui::pxs(7) + ";font-weight:700;font-size:" + fincept::ui::fs(10) + ";");
     round_label_->setStyleSheet("color:#BBB;font-size:" + fincept::ui::fs(11) + ";border:none;"
                                 "font-family:'Consolas','Courier New',monospace;");
     countdown_label_->setStyleSheet("color:#888;font-size:" + fincept::ui::fs(11) + ";border:none;"
@@ -417,8 +417,8 @@ void AlphaArenaScreen::show_competition(const QString& id) {
     last_mids_.clear(); // fresh ticker baseline for the new competition
     venue_badge_->setText(comp.value().live_mode ? tr("HYPERLIQUID • LIVE") : tr("PAPER"));
     venue_badge_->setStyleSheet(comp.value().live_mode
-                                    ? "background:#5C1F1F;color:#FFD;padding:1px 7px;font-weight:700;font-size:" + fincept::ui::fs(10) + ";"
-                                    : "background:#222;color:#0F0;padding:1px 7px;font-weight:700;font-size:" + fincept::ui::fs(10) + ";");
+                                    ? "background:#5C1F1F;color:#FFD;padding:1px " + fincept::ui::pxs(7) + ";font-weight:700;font-size:" + fincept::ui::fs(10) + ";"
+                                    : "background:#222;color:#0F0;padding:1px " + fincept::ui::pxs(7) + ";font-weight:700;font-size:" + fincept::ui::fs(10) + ";");
     update_badges(comp.value().status);
     refresh_dashboard();
     reload_competitions();
@@ -561,10 +561,10 @@ void AlphaArenaScreen::on_new_competition() {
 void AlphaArenaScreen::update_badges(const QString& status) {
     status_badge_->setText(status.isEmpty() ? tr("IDLE") : status.toUpper());
     if (status == QLatin1String("running")) {
-        status_badge_->setStyleSheet("background:#0A4A18;color:#0F0;padding:1px 7px;font-weight:700;font-size:" + fincept::ui::fs(10) + ";");
+        status_badge_->setStyleSheet("background:#0A4A18;color:#0F0;padding:1px " + fincept::ui::pxs(7) + ";font-weight:700;font-size:" + fincept::ui::fs(10) + ";");
         pause_btn_->setText(tr("⏸ PAUSE"));
     } else {
-        status_badge_->setStyleSheet("background:#222;color:#888;padding:1px 7px;font-weight:700;font-size:" + fincept::ui::fs(10) + ";");
+        status_badge_->setStyleSheet("background:#222;color:#888;padding:1px " + fincept::ui::pxs(7) + ";font-weight:700;font-size:" + fincept::ui::fs(10) + ";");
         pause_btn_->setText(tr("▶ RESUME"));
     }
 }

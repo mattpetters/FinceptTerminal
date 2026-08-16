@@ -125,7 +125,7 @@ void MaritimeScreen::apply_theme() {
     if (credits_label_)
         credits_label_->setStyleSheet(
             QString("color:%1; font-size:" + fincept::ui::fs(11) + "; font-weight:700; font-family:%2;"
-                    "padding:4px 10px; background:%3; border:1px solid %4; border-radius:2px;")
+                    "padding:" + fincept::ui::pxs(4) + " " + fincept::ui::pxs(10) + "; background:%3; border:1px solid %4; border-radius:2px;")
                 .arg(ui::colors::TEXT_SECONDARY())
                 .arg(ui::fonts::DATA_FAMILY)
                 .arg(ui::colors::BG_SURFACE())
@@ -134,7 +134,7 @@ void MaritimeScreen::apply_theme() {
     if (vessel_count_label_)
         vessel_count_label_->setStyleSheet(
             QString("color:%1; font-size:" + fincept::ui::fs(11) + "; font-weight:700; font-family:%2;"
-                    "padding:4px 10px; background:%3; border:1px solid %4; border-radius:2px;")
+                    "padding:" + fincept::ui::pxs(4) + " " + fincept::ui::pxs(10) + "; background:%3; border:1px solid %4; border-radius:2px;")
                 .arg(ui::colors::AMBER())
                 .arg(ui::fonts::DATA_FAMILY)
                 .arg(ui::colors::BG_SURFACE())

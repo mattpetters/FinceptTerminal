@@ -187,16 +187,16 @@ AccountManagementDialog::AccountManagementDialog(QWidget* parent) : QDialog(pare
                           "QLabel#titleLabel { color: %4; font-size:" + fincept::ui::fs(14) + "; font-weight: 700; }"
                           "QLabel#statusLabel { font-size:" + fincept::ui::fs(11) + "; }"
                           "QLineEdit { background: %5; border: 1px solid %6; color: %2;"
-                          "  padding: 6px; font-size:" + fincept::ui::fs(12) + "; border-radius: 2px; }"
+                          "  padding:" + fincept::ui::pxs(6) + "; font-size:" + fincept::ui::fs(12) + "; border-radius: 2px; }"
                           "QLineEdit:focus { border-color: %4; }"
                           "QComboBox { background: %5; border: 1px solid %6; color: %2;"
-                          "  padding: 4px 6px; font-size:" + fincept::ui::fs(12) + "; }"
+                          "  padding:" + fincept::ui::pxs(4) + " " + fincept::ui::pxs(6) + "; font-size:" + fincept::ui::fs(12) + "; }"
                           "QComboBox::drop-down { border: none; }"
                           "QComboBox QAbstractItemView { background: %7; color: %2;"
                           "  selection-background-color: rgba(217,119,6,0.3); }"
-                          "QPushButton { padding: 8px 16px; font-weight: 700; font-size:" + fincept::ui::fs(12) + "; border-radius: 2px; }"
+                          "QPushButton { padding:" + fincept::ui::pxs(8) + " " + fincept::ui::pxs(16) + "; font-weight: 700; font-size:" + fincept::ui::fs(12) + "; border-radius: 2px; }"
                           "QListWidget { background: %5; border: 1px solid %6; color: %2; font-size:" + fincept::ui::fs(12) + "; }"
-                          "QListWidget::item { padding: 6px 8px; }"
+                          "QListWidget::item { padding:" + fincept::ui::pxs(6) + " " + fincept::ui::pxs(8) + "; }"
                           "QListWidget::item:selected { background: rgba(217,119,6,0.2); color: %4; }")
                       .arg(colors::BG_SURFACE(), colors::TEXT_PRIMARY(), colors::TEXT_SECONDARY(), colors::AMBER(),
                            colors::BG_BASE(), colors::BORDER_MED(), colors::BG_RAISED()));
@@ -961,7 +961,7 @@ void AccountManagementDialog::build_zerodha_form() {
     // Collapsible "First-time setup" panel
     z_setup_toggle_ = new QPushButton(QString::fromUtf8("\xe2\x96\xb8") + tr(" First-time setup (4 steps)"));
     z_setup_toggle_->setStyleSheet(QString("text-align:left;background:transparent;color:%1;"
-                                           "border:none;padding:4px 0;font-weight:700;")
+                                           "border:none;padding:" + fincept::ui::pxs(4) + " 0;font-weight:700;")
                                        .arg(colors::AMBER()));
     v->addWidget(z_setup_toggle_);
 
@@ -1044,12 +1044,12 @@ void AccountManagementDialog::build_zerodha_form() {
     bv->setContentsMargins(0, 0, 0, 0);
     bv->setSpacing(6);
     z_browser_btn_ = new QPushButton(tr("Open Kite login in browser"));
-    z_browser_btn_->setStyleSheet(QString("QPushButton { background: %1; color: %2; padding: 10px; font-weight: 700; }")
+    z_browser_btn_->setStyleSheet(QString("QPushButton { background: %1; color: %2; padding:" + fincept::ui::pxs(10) + "; font-weight: 700; }")
                                       .arg(colors::AMBER(), colors::BG_BASE()));
     bv->addWidget(z_browser_btn_);
     z_manual_toggle_ = new QPushButton(tr("Redirect didn't work? Paste request_token manually"));
     z_manual_toggle_->setStyleSheet(QString("text-align:left;background:transparent;color:%1;"
-                                            "border:none;padding:4px 0;font-size:" + fincept::ui::fs(11) + ";")
+                                            "border:none;padding:" + fincept::ui::pxs(4) + " 0;font-size:" + fincept::ui::fs(11) + ";")
                                         .arg(colors::TEXT_SECONDARY()));
     bv->addWidget(z_manual_toggle_);
     z_manual_panel_ = new QWidget;
@@ -1082,7 +1082,7 @@ void AccountManagementDialog::build_zerodha_form() {
         QString("QPushButton { background: %1; color: %2; }").arg(colors::BG_RAISED(), colors::TEXT_PRIMARY()));
     btn_row->addWidget(z_rename_btn_);
     z_connect_btn_ = new QPushButton(tr("CONNECT"));
-    z_connect_btn_->setStyleSheet(QString("QPushButton { background: %1; color: %2; padding: 8px 24px; }")
+    z_connect_btn_->setStyleSheet(QString("QPushButton { background: %1; color: %2; padding:" + fincept::ui::pxs(8) + " " + fincept::ui::pxs(24) + "; }")
                                       .arg(colors::AMBER(), colors::BG_BASE()));
     btn_row->addWidget(z_connect_btn_);
     v->addLayout(btn_row);
@@ -1408,7 +1408,7 @@ void AccountManagementDialog::build_fyers_form() {
     // Collapsible "First-time setup" panel
     f_setup_toggle_ = new QPushButton(QString::fromUtf8("\xe2\x96\xb8") + tr(" First-time setup (3 steps)"));
     f_setup_toggle_->setStyleSheet(QString("text-align:left;background:transparent;color:%1;"
-                                           "border:none;padding:4px 0;font-weight:700;")
+                                           "border:none;padding:" + fincept::ui::pxs(4) + " 0;font-weight:700;")
                                        .arg(colors::AMBER()));
     v->addWidget(f_setup_toggle_);
 
@@ -1460,14 +1460,14 @@ void AccountManagementDialog::build_fyers_form() {
 
     // Browser login
     f_browser_btn_ = new QPushButton(tr("Open Fyers login in browser"));
-    f_browser_btn_->setStyleSheet(QString("QPushButton { background: %1; color: %2; padding: 10px; font-weight: 700; }")
+    f_browser_btn_->setStyleSheet(QString("QPushButton { background: %1; color: %2; padding:" + fincept::ui::pxs(10) + "; font-weight: 700; }")
                                       .arg(colors::AMBER(), colors::BG_BASE()));
     v->addWidget(f_browser_btn_);
 
     // Manual paste fallback
     f_manual_toggle_ = new QPushButton(tr("Redirect didn't work? Paste auth_code manually"));
     f_manual_toggle_->setStyleSheet(QString("text-align:left;background:transparent;color:%1;"
-                                            "border:none;padding:4px 0;font-size:" + fincept::ui::fs(11) + ";")
+                                            "border:none;padding:" + fincept::ui::pxs(4) + " 0;font-size:" + fincept::ui::fs(11) + ";")
                                         .arg(colors::TEXT_SECONDARY()));
     v->addWidget(f_manual_toggle_);
 
@@ -1709,7 +1709,7 @@ void AccountManagementDialog::build_mt4_form() {
     // Collapsible setup instructions
     mt4_setup_toggle_ = new QPushButton(QString::fromUtf8("\xe2\x96\xb8") + tr(" First-time setup (3 steps)"));
     mt4_setup_toggle_->setStyleSheet(QString("text-align:left;background:transparent;color:%1;"
-                                             "border:none;padding:4px 0;font-weight:700;")
+                                             "border:none;padding:" + fincept::ui::pxs(4) + " 0;font-weight:700;")
                                          .arg(colors::AMBER()));
     v->addWidget(mt4_setup_toggle_);
 
@@ -1791,7 +1791,7 @@ void AccountManagementDialog::build_mt4_form() {
     // Connect button
     mt4_connect_btn_ = new QPushButton(tr("CONNECT MT4 ACCOUNT"));
     mt4_connect_btn_->setStyleSheet(
-        QString("QPushButton { background: %1; color: %2; padding: 10px; font-weight: 700; }")
+        QString("QPushButton { background: %1; color: %2; padding:" + fincept::ui::pxs(10) + "; font-weight: 700; }")
             .arg(colors::AMBER(), colors::BG_BASE()));
     v->addWidget(mt4_connect_btn_);
 

@@ -89,7 +89,7 @@ AddWidgetDialog::AddWidgetDialog(QWidget* parent) : QDialog(parent) {
     search_bar_->setFixedHeight(fincept::ui::scaled_px(30));
     search_bar_->setStyleSheet(
         QString("QLineEdit { background: %1; border: 1px solid %2; color: %3; "
-                "padding: 4px 10px; font-size:" + fincept::ui::fs(11) + "; border-radius: 2px; }"
+                "padding:" + fincept::ui::pxs(4) + " " + fincept::ui::pxs(10) + "; font-size:" + fincept::ui::fs(11) + "; border-radius: 2px; }"
                 "QLineEdit:focus { border-color: %4; }")
             .arg(ui::colors::BG_SURFACE(), ui::colors::BORDER_MED(), ui::colors::TEXT_PRIMARY(), ui::colors::AMBER()));
     connect(search_bar_, &QLineEdit::textChanged, this, &AddWidgetDialog::filter_changed);
@@ -103,8 +103,8 @@ AddWidgetDialog::AddWidgetDialog(QWidget* parent) : QDialog(parent) {
     scroll->setWidgetResizable(true);
     scroll->setStyleSheet(
         QString("QScrollArea { border: none; background: transparent; }"
-                "QScrollBar:vertical { width: 5px; background: transparent; }"
-                "QScrollBar::handle:vertical { background: %1; border-radius: 2px; min-height: 20px; }"
+                "QScrollBar:vertical { width:" + fincept::ui::pxs(5) + "; background: transparent; }"
+                "QScrollBar::handle:vertical { background: %1; border-radius: 2px; min-height:" + fincept::ui::pxs(20) + "; }"
                 "QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical { height: 0; }"
                 "QScrollBar::add-page:vertical, QScrollBar::sub-page:vertical { background: transparent; }")
             .arg(ui::colors::BORDER_BRIGHT()));
@@ -205,7 +205,7 @@ void AddWidgetDialog::build_category_bar(QVBoxLayout* root) {
 
         QString accent = (cat == QLatin1String("All")) ? ui::colors::AMBER() : accent_for_category(cat);
         btn->setStyleSheet(QString("QPushButton { background: %1; border: 1px solid %2; color: %3; "
-                                   "padding: 2px 12px; font-size:" + fincept::ui::fs(10) + "; font-weight: bold; "
+                                   "padding:2px " + fincept::ui::pxs(12) + "; font-size:" + fincept::ui::fs(10) + "; font-weight: bold; "
                                    "letter-spacing: 0.5px; border-radius: 2px; }"
                                    "QPushButton:hover { border-color: %4; color: %4; }"
                                    "QPushButton:checked { background: %4; color: %5; border-color: %4; }")
@@ -433,7 +433,7 @@ void AddWidgetDialog::populate_cards(const QString& filter, const QString& categ
         badge->setFixedHeight(fincept::ui::scaled_px(16));
         badge->setStyleSheet(QString("color: %1; font-size:" + fincept::ui::fs(8) + "; font-weight: bold; letter-spacing: 0.5px; "
                                      "background: %2; border: 1px solid %1; border-radius: 2px; "
-                                     "padding: 1px 6px;")
+                                     "padding:1px " + fincept::ui::pxs(6) + ";")
                                  .arg(accent, ui::colors::BG_BASE()));
 
         cl->addWidget(badge, 0, Qt::AlignTop);
@@ -477,7 +477,7 @@ void AddWidgetDialog::populate_cards(const QString& filter, const QString& categ
                                                   : tr("No widgets match \"%1\".").arg(filter));
         empty->setAlignment(Qt::AlignCenter);
         empty->setWordWrap(true);
-        empty->setStyleSheet(QString("color: %1; font-size:" + fincept::ui::fs(11) + "; padding: 24px; background: transparent;")
+        empty->setStyleSheet(QString("color: %1; font-size:" + fincept::ui::fs(11) + "; padding:" + fincept::ui::pxs(24) + "; background: transparent;")
                                  .arg(ui::colors::TEXT_TERTIARY()));
         card_grid_->addWidget(empty, 0, 0, 1, 2);
         ++row;

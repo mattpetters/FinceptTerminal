@@ -30,8 +30,8 @@ PolymarketPriceChart::PolymarketPriceChart(QWidget* parent) : QWidget(parent) {
 
     const QString combo_css =
         QString("QComboBox { background: %1; color: %2; border: 1px solid %3; "
-                "  padding: 2px 6px; font-size:" + fincept::ui::fs(9) + "; font-weight: 600; }"
-                "QComboBox::drop-down { border: none; width: 12px; }"
+                "  padding:2px " + fincept::ui::pxs(6) + "; font-size:" + fincept::ui::fs(9) + "; font-weight: 600; }"
+                "QComboBox::drop-down { border: none; width:" + fincept::ui::pxs(12) + "; }"
                 "QComboBox QAbstractItemView { background: %1; color: %2; border: 1px solid %3; }")
             .arg(colors::BG_BASE(), colors::TEXT_PRIMARY(), colors::BORDER_MED());
 

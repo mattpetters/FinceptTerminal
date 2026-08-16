@@ -35,7 +35,7 @@ using namespace fincept::ui::colors;
 static QString kListItem() {
     return QString("QListWidget { background: %1; border: none; font-family: 'Consolas','Courier New',monospace; "
                    "font-size:" + fincept::ui::fs(12) + "; }"
-                   "QListWidget::item { padding: 6px 12px; color: %3; border-bottom: 1px solid %2; height: 26px; }"
+                   "QListWidget::item { padding:" + fincept::ui::pxs(6) + " " + fincept::ui::pxs(12) + "; color: %3; border-bottom: 1px solid %2; height:" + fincept::ui::pxs(26) + "; }"
                    "QListWidget::item:selected { background: %4; color: %3; }"
                    "QListWidget::item:hover { background: %4; }")
         .arg(BG_SURFACE(), BORDER_DIM(), TEXT_PRIMARY(), BG_HOVER());
@@ -44,7 +44,7 @@ static QString kListItem() {
 // §5.6 — Input fields
 static QString kInput() {
     return QString("QLineEdit { background: %1; color: %2; border: 1px solid %3; "
-                   "padding: 3px 6px; font-size:" + fincept::ui::fs(13) + "; font-family: 'Consolas','Courier New',monospace; height: 28px; }"
+                   "padding:3px " + fincept::ui::pxs(6) + "; font-size:" + fincept::ui::fs(13) + "; font-family: 'Consolas','Courier New',monospace; height:" + fincept::ui::pxs(28) + "; }"
                    "QLineEdit:focus { border-color: %4; }"
                    "QLineEdit::selection { background: %5; color: %6; }")
         .arg(BG_BASE(), TEXT_PRIMARY(), BORDER_DIM(), BORDER_BRIGHT(), AMBER(), BG_BASE());
@@ -53,7 +53,7 @@ static QString kInput() {
 // §5.6 — Combo: same input style
 static QString kCombo() {
     return QString("QComboBox { background: %1; color: %2; border: 1px solid %3; "
-                   "padding: 3px 6px; font-size:" + fincept::ui::fs(12) + "; font-family: 'Consolas','Courier New',monospace; }"
+                   "padding:3px " + fincept::ui::pxs(6) + "; font-size:" + fincept::ui::fs(12) + "; font-family: 'Consolas','Courier New',monospace; }"
                    "QComboBox:focus { border-color: %4; }"
                    "QComboBox QAbstractItemView { background: %1; color: %2; "
                    "selection-background-color: %3; border: 1px solid %3; }")
@@ -63,7 +63,7 @@ static QString kCombo() {
 // §5.6 — Text editor: same as input
 static QString kTextEdit() {
     return QString("QTextEdit { background: %1; color: %2; border: 1px solid %3; "
-                   "padding: 6px; font-size:" + fincept::ui::fs(14) + "; font-family: 'Consolas','Courier New',monospace; }"
+                   "padding:" + fincept::ui::pxs(6) + "; font-size:" + fincept::ui::fs(14) + "; font-family: 'Consolas','Courier New',monospace; }"
                    "QTextEdit:focus { border-color: %4; }"
                    "QTextEdit::selection { background: %5; color: %6; }")
         .arg(BG_BASE(), TEXT_PRIMARY(), BORDER_DIM(), BORDER_BRIGHT(), AMBER(), BG_BASE());
@@ -72,7 +72,7 @@ static QString kTextEdit() {
 // §5.5 — Accent button (amber): rgba bg + amber text + amber_dim border
 static QString kActionBtn() {
     return QString("QPushButton { background: rgba(217,119,6,0.1); color: %1; "
-                   "border: 1px solid %2; padding: 0 12px; height: 24px; "
+                   "border: 1px solid %2; padding: 0 12px; height:" + fincept::ui::pxs(24) + "; "
                    "font-size:" + fincept::ui::fs(12) + "; font-weight: 700; font-family: 'Consolas','Courier New',monospace; }"
                    "QPushButton:hover { background: %1; color: %3; }")
         .arg(AMBER(), AMBER_DIM(), BG_BASE());
@@ -81,7 +81,7 @@ static QString kActionBtn() {
 // §5.5 — Standard button
 static QString kSecondaryBtn() {
     return QString("QPushButton { background: %1; color: %2; border: 1px solid %3; "
-                   "padding: 0 10px; height: 24px; "
+                   "padding: 0 10px; height:" + fincept::ui::pxs(24) + "; "
                    "font-size:" + fincept::ui::fs(11) + "; font-weight: 700; font-family: 'Consolas','Courier New',monospace; }"
                    "QPushButton:hover { color: %4; background: %5; }")
         .arg(BG_RAISED(), TEXT_SECONDARY(), BORDER_DIM(), TEXT_PRIMARY(), BG_HOVER());
@@ -90,7 +90,7 @@ static QString kSecondaryBtn() {
 // §5.5 — Danger button (red): rgba bg + red text + dark red border
 static QString kDangerBtn() {
     return QString("QPushButton { background: rgba(220,38,38,0.1); color: %1; "
-                   "border: 1px solid #7f1d1d; padding: 0 10px; height: 24px; "
+                   "border: 1px solid #7f1d1d; padding: 0 10px; height:" + fincept::ui::pxs(24) + "; "
                    "font-size:" + fincept::ui::fs(11) + "; font-weight: 700; font-family: 'Consolas','Courier New',monospace; }"
                    "QPushButton:hover { background: %1; color: %2; }")
         .arg(NEGATIVE(), TEXT_PRIMARY());
@@ -383,7 +383,7 @@ QWidget* NotesScreen::build_editor_panel() {
     view_scroll->setStyleSheet("QScrollArea { background: transparent; border: none; }");
     view_content_ = new QLabel;
     view_content_->setStyleSheet(QString("color: %1; font-size:" + fincept::ui::fs(14) + "; font-family: 'Consolas','Courier New',monospace; "
-                                         "line-height: 1.6; background: transparent; padding: 4px;")
+                                         "line-height: 1.6; background: transparent; padding:" + fincept::ui::pxs(4) + ";")
                                      .arg(TEXT_PRIMARY()));
     view_content_->setWordWrap(true);
     view_content_->setTextFormat(Qt::PlainText);

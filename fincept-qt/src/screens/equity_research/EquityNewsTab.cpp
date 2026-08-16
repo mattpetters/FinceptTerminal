@@ -125,8 +125,8 @@ void EquityNewsTab::build_ui() {
     provider_combo_->setToolTip(tr("News source"));
     provider_combo_->setStyleSheet(
         QString("QComboBox { background:%1; color:%2; border:1px solid %3; border-radius:3px; "
-                "padding:3px 8px; font-size:" + fincept::ui::fs(10) + "; font-weight:700; }"
-                "QComboBox::drop-down { border:0; width:14px; }"
+                "padding:3px " + fincept::ui::pxs(8) + "; font-size:" + fincept::ui::fs(10) + "; font-weight:700; }"
+                "QComboBox::drop-down { border:0; width:" + fincept::ui::pxs(14) + "; }"
                 "QComboBox QAbstractItemView { background:%1; color:%2; border:1px solid %3; "
                 "selection-background-color:%4; }")
             .arg(ui::colors::BG_SURFACE(), ui::colors::TEXT_SECONDARY(), ui::colors::BORDER_DIM(),
@@ -141,7 +141,7 @@ void EquityNewsTab::build_ui() {
 
     refresh_btn_ = new QPushButton(tr("REFRESH"));
     refresh_btn_->setStyleSheet(QString("QPushButton { background:transparent; color:%1; border:1px solid %2; "
-                                        "border-radius:3px; padding:4px 12px; font-size:" + fincept::ui::fs(10) + "; font-weight:700; }"
+                                        "border-radius:3px; padding:" + fincept::ui::pxs(4) + " " + fincept::ui::pxs(12) + "; font-size:" + fincept::ui::fs(10) + "; font-weight:700; }"
                                         "QPushButton:hover { border-color:%3; color:%3; }")
                                     .arg(ui::colors::TEXT_SECONDARY(), ui::colors::BORDER_DIM(), ui::colors::AMBER()));
     connect(refresh_btn_, &QPushButton::clicked, this, [this]() { start_fetch(); });
@@ -154,7 +154,7 @@ void EquityNewsTab::build_ui() {
     status_label_ = new QLabel(tr("Search for a symbol to load news."));
     status_label_->setAlignment(Qt::AlignCenter);
     status_label_->setStyleSheet(
-        QString("color:%1; font-size:" + fincept::ui::fs(12) + "; padding:20px; background:transparent;").arg(ui::colors::TEXT_SECONDARY()));
+        QString("color:%1; font-size:" + fincept::ui::fs(12) + "; padding:" + fincept::ui::pxs(20) + "; background:transparent;").arg(ui::colors::TEXT_SECONDARY()));
     vl->addWidget(status_label_);
 
     // ── Scrollable card list ──────────────────────────────────────────────────

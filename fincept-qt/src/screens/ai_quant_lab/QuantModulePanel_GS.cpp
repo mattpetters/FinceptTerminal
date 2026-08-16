@@ -473,7 +473,7 @@ void QuantModulePanel::display_gs_result(const QString& command, const QJsonObje
                                .arg(peak, trough, recov.isEmpty() || recov == "None" ? QStringLiteral("—") : recov));
             dd_lbl->setStyleSheet(
                 QString("color:%1; font-size:" + fincept::ui::fs(10) + "; font-family:'Courier New';"
-                        "padding:6px 10px; background:%2; border:1px solid %3;")
+                        "padding:" + fincept::ui::pxs(6) + " " + fincept::ui::pxs(10) + "; background:%2; border:1px solid %3;")
                     .arg(ui::colors::TEXT_SECONDARY(), ui::colors::BG_SURFACE(), ui::colors::BORDER_DIM()));
             results_layout_->addWidget(dd_lbl);
         }
@@ -561,7 +561,7 @@ void QuantModulePanel::display_gs_result(const QString& command, const QJsonObje
                                        .arg(d.value("expiry_years").toDouble(), 0, 'f', 3));
         summary->setStyleSheet(
             QString("color:%1; font-size:" + fincept::ui::fs(11) + "; font-family:'Courier New'; font-weight:700;"
-                    "padding:8px 10px; background:%2; border:1px solid %3;")
+                    "padding:" + fincept::ui::pxs(8) + " " + fincept::ui::pxs(10) + "; background:%2; border:1px solid %3;")
                 .arg(ui::colors::TEXT_PRIMARY(), ui::colors::BG_SURFACE(), ui::colors::BORDER_DIM()));
         results_layout_->addWidget(summary);
 
@@ -614,7 +614,7 @@ void QuantModulePanel::display_gs_result(const QString& command, const QJsonObje
         auto* hdr = new QLabel(
             tr("Position %1  |  Confidence %2%  |  1-day horizon").arg(gs_fmt_money(pos)).arg(conf * 100, 0, 'f', 1));
         hdr->setStyleSheet(QString("color:%1; font-size:" + fincept::ui::fs(11) + "; font-family:'Courier New'; font-weight:700;"
-                                   "padding:8px 10px; background:%2; border:1px solid %3;")
+                                   "padding:" + fincept::ui::pxs(8) + " " + fincept::ui::pxs(10) + "; background:%2; border:1px solid %3;")
                                .arg(ui::colors::TEXT_PRIMARY(), ui::colors::BG_SURFACE(), ui::colors::BORDER_DIM()));
         results_layout_->addWidget(hdr);
 
@@ -678,7 +678,7 @@ void QuantModulePanel::display_gs_result(const QString& command, const QJsonObje
             pct_item->setTextAlignment(Qt::AlignRight | Qt::AlignVCenter);
             table->setItem(r, 2, pct_item);
             table->setItem(r, 3, new QTableWidgetItem(obj.value("method").toString()));
-            table->setRowHeight(r, 24);
+            table->setRowHeight(r, fincept::ui::scaled_px(24));
         }
         results_layout_->addWidget(table);
 
@@ -703,7 +703,7 @@ void QuantModulePanel::display_gs_result(const QString& command, const QJsonObje
             parts << QString("%1: %2").arg(it.key(), gs_fmt_money(it.value().toDouble()));
         auto* alloc = new QLabel(tr("Portfolio %1  |  %2").arg(gs_fmt_money(pos), parts.join("  •  ")));
         alloc->setStyleSheet(QString("color:%1; font-size:" + fincept::ui::fs(11) + "; font-family:'Courier New';"
-                                     "padding:8px 10px; background:%2; border:1px solid %3;")
+                                     "padding:" + fincept::ui::pxs(8) + " " + fincept::ui::pxs(10) + "; background:%2; border:1px solid %3;")
                                  .arg(ui::colors::TEXT_PRIMARY(), ui::colors::BG_SURFACE(), ui::colors::BORDER_DIM()));
         results_layout_->addWidget(alloc);
 
@@ -742,7 +742,7 @@ void QuantModulePanel::display_gs_result(const QString& command, const QJsonObje
         // Worst/best name strip
         auto* wb = new QLabel(tr("Worst:  %1   |   Best:  %2").arg(worst_name, best_name));
         wb->setStyleSheet(QString("color:%1; font-size:" + fincept::ui::fs(10) + "; font-family:'Courier New';"
-                                  "padding:6px 10px; background:%2; border-left:3px solid %3;")
+                                  "padding:" + fincept::ui::pxs(6) + " " + fincept::ui::pxs(10) + "; background:%2; border-left:3px solid %3;")
                               .arg(ui::colors::TEXT_SECONDARY(), ui::colors::BG_SURFACE(), ui::colors::WARNING()));
         results_layout_->addWidget(wb);
 
@@ -776,7 +776,7 @@ void QuantModulePanel::display_gs_result(const QString& command, const QJsonObje
             auto* sv_item = new QTableWidgetItem(gs_fmt_money(shocked));
             sv_item->setTextAlignment(Qt::AlignRight | Qt::AlignVCenter);
             table->setItem(i, 3, sv_item);
-            table->setRowHeight(i, 24);
+            table->setRowHeight(i, fincept::ui::scaled_px(24));
         }
         results_layout_->addWidget(table);
 
@@ -808,7 +808,7 @@ void QuantModulePanel::display_gs_result(const QString& command, const QJsonObje
             new QLabel(tr("%1  |  %2  |  %3  →  %4  |  Initial %5")
                            .arg(strategy.toUpper().replace('_', ' '), ticker, start, end, gs_fmt_money(init_cap)));
         hdr->setStyleSheet(QString("color:%1; font-size:" + fincept::ui::fs(11) + "; font-family:'Courier New'; font-weight:700;"
-                                   "padding:8px 10px; background:%2; border:1px solid %3;")
+                                   "padding:" + fincept::ui::pxs(8) + " " + fincept::ui::pxs(10) + "; background:%2; border:1px solid %3;")
                                .arg(ui::colors::TEXT_PRIMARY(), ui::colors::BG_SURFACE(), ui::colors::BORDER_DIM()));
         results_layout_->addWidget(hdr);
 
@@ -854,7 +854,7 @@ void QuantModulePanel::display_gs_result(const QString& command, const QJsonObje
                                              .arg(curve.size())
                                              .arg(gs_fmt_money(curve_min), gs_fmt_money(curve_max)));
             curve_lbl->setStyleSheet(QString("color:%1; font-size:" + fincept::ui::fs(10) + "; font-family:'Courier New';"
-                                             "padding:6px 10px; background:%2; border-left:3px solid %3;")
+                                             "padding:" + fincept::ui::pxs(6) + " " + fincept::ui::pxs(10) + "; background:%2; border-left:3px solid %3;")
                                          .arg(ui::colors::TEXT_SECONDARY(), ui::colors::BG_SURFACE(), accent));
             results_layout_->addWidget(curve_lbl);
 
@@ -883,7 +883,7 @@ void QuantModulePanel::display_gs_result(const QString& command, const QJsonObje
                 ret_item->setForeground(QColor(gs_pos_neg_color(ret)));
                 ret_item->setTextAlignment(Qt::AlignRight | Qt::AlignVCenter);
                 eq_table->setItem(row, 2, ret_item);
-                eq_table->setRowHeight(row, 22);
+                eq_table->setRowHeight(row, fincept::ui::scaled_px(22));
                 ++row;
             }
             results_layout_->addWidget(eq_table);
@@ -947,7 +947,7 @@ void QuantModulePanel::display_gs_result(const QString& command, const QJsonObje
                 auto* v_item = new QTableWidgetItem(gs_fmt_num(pcts.value(QString::number(k)).toDouble(), 4));
                 v_item->setTextAlignment(Qt::AlignRight | Qt::AlignVCenter);
                 table->setItem(i, 1, v_item);
-                table->setRowHeight(i, 22);
+                table->setRowHeight(i, fincept::ui::scaled_px(22));
             }
             results_layout_->addWidget(table);
         }

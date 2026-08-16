@@ -186,7 +186,7 @@ void PortfolioFFNView::build_ui() {
     tabs_->tabBar()->setUsesScrollButtons(false);
     tabs_->setDocumentMode(true);
     tabs_->setStyleSheet(QString("QTabWidget::pane { border:0; background:%1; }"
-                                 "QTabBar::tab { background:%2; color:%3; padding:6px 14px; border:0;"
+                                 "QTabBar::tab { background:%2; color:%3; padding:" + fincept::ui::pxs(6) + " " + fincept::ui::pxs(14) + "; border:0;"
                                  "  border-bottom:2px solid transparent; font-size:" + fincept::ui::fs(9) + "; font-weight:700;"
                                  "  letter-spacing:0.5px; }"
                                  "QTabBar::tab:selected { color:%4; border-bottom:2px solid %4; }"
@@ -195,9 +195,9 @@ void PortfolioFFNView::build_ui() {
                                   ui::colors::AMBER(), ui::colors::TEXT_PRIMARY()));
 
     const QString table_ss = QString("QTableWidget { background:%1; color:%2; border:none; font-size:" + fincept::ui::fs(11) + "; }"
-                                     "QTableWidget::item { padding:3px 8px; border-bottom:1px solid %3; }"
+                                     "QTableWidget::item { padding:3px " + fincept::ui::pxs(8) + "; border-bottom:1px solid %3; }"
                                      "QHeaderView::section { background:%4; color:%5; border:none;"
-                                     "  border-bottom:2px solid %6; padding:3px 8px;"
+                                     "  border-bottom:2px solid %6; padding:3px " + fincept::ui::pxs(8) + ";"
                                      "  font-size:" + fincept::ui::fs(9) + "; font-weight:700; }")
                                  .arg(ui::colors::BG_BASE(), ui::colors::TEXT_PRIMARY(), ui::colors::BORDER_DIM(),
                                       ui::colors::BG_SURFACE(), ui::colors::TEXT_SECONDARY(), ui::colors::AMBER());
@@ -237,8 +237,8 @@ void PortfolioFFNView::build_ui() {
         vl->addWidget(overview_hdr_);
 
         overview_table_ = make_table(3, {tr("METRIC"), tr("PORTFOLIO"), tr("BENCHMARK (SPY)")});
-        overview_table_->setColumnWidth(0, 220);
-        overview_table_->setColumnWidth(1, 140);
+        overview_table_->setColumnWidth(0, fincept::ui::scaled_px(220));
+        overview_table_->setColumnWidth(1, fincept::ui::scaled_px(140));
         vl->addWidget(overview_table_, 1);
 
         tabs_->addTab(w, tr("OVERVIEW"));
@@ -258,15 +258,15 @@ void PortfolioFFNView::build_ui() {
         vl->addWidget(benchmark_hdr_);
 
         benchmark_table_ = make_table(3, {tr("METRIC"), tr("PORTFOLIO"), tr("BENCHMARK")});
-        benchmark_table_->setColumnWidth(0, 200);
-        benchmark_table_->setColumnWidth(1, 150);
+        benchmark_table_->setColumnWidth(0, fincept::ui::scaled_px(200));
+        benchmark_table_->setColumnWidth(1, fincept::ui::scaled_px(150));
         vl->addWidget(benchmark_table_);
 
         benchmark_info_label_ = new QLabel(tr("Portfolio metrics computed from 1-year price history via yfinance.\n"
                                               "Benchmark column: SPY (S&P 500), computed from 1-year daily closes."));
         benchmark_info_label_->setWordWrap(true);
         benchmark_info_label_->setStyleSheet(
-            QString("color:%1; font-size:" + fincept::ui::fs(10) + "; padding:6px 0;").arg(ui::colors::TEXT_TERTIARY()));
+            QString("color:%1; font-size:" + fincept::ui::fs(10) + "; padding:" + fincept::ui::pxs(6) + " 0;").arg(ui::colors::TEXT_TERTIARY()));
         vl->addWidget(benchmark_info_label_);
 
         vl->addStretch();
@@ -310,7 +310,7 @@ void PortfolioFFNView::build_ui() {
         tvl->addWidget(weights_hdr_);
 
         opt_weights_table_ = make_table(5, {tr("SYMBOL"), tr("CURRENT"), tr("ERC"), tr("INV-VOL"), tr("EQUAL")});
-        opt_weights_table_->setColumnWidth(0, 100);
+        opt_weights_table_->setColumnWidth(0, fincept::ui::scaled_px(100));
         tvl->addWidget(opt_weights_table_);
 
         stats_hdr_ = new QLabel(tr("STRATEGY PERFORMANCE STATS"));
@@ -320,7 +320,7 @@ void PortfolioFFNView::build_ui() {
 
         opt_stats_table_ =
             make_table(5, {tr("STRATEGY"), tr("TOTAL RETURN"), tr("VOLATILITY"), tr("SHARPE"), tr("MAX DRAWDOWN")});
-        opt_stats_table_->setColumnWidth(0, 120);
+        opt_stats_table_->setColumnWidth(0, fincept::ui::scaled_px(120));
         tvl->addWidget(opt_stats_table_);
 
         opt_stack_->addWidget(tables_w);
@@ -570,7 +570,7 @@ void PortfolioFFNView::update_overview() {
     overview_table_->setRowCount(rows.size());
     for (int r = 0; r < rows.size(); ++r) {
         const auto& row = rows[r];
-        overview_table_->setRowHeight(r, 28);
+        overview_table_->setRowHeight(r, fincept::ui::scaled_px(28));
         overview_table_->setItem(
             r, 0, make_item(row.name, Qt::AlignLeft | Qt::AlignVCenter, QColor(ui::colors::TEXT_SECONDARY())));
         overview_table_->setItem(r, 1, make_item(row.value, Qt::AlignRight | Qt::AlignVCenter, QColor(row.color)));
@@ -625,7 +625,7 @@ void PortfolioFFNView::update_benchmark() {
     benchmark_table_->setRowCount(rows.size());
     for (int r = 0; r < rows.size(); ++r) {
         const auto& row = rows[r];
-        benchmark_table_->setRowHeight(r, 28);
+        benchmark_table_->setRowHeight(r, fincept::ui::scaled_px(28));
         benchmark_table_->setItem(
             r, 0, make_item(row.metric, Qt::AlignLeft | Qt::AlignVCenter, QColor(ui::colors::TEXT_SECONDARY())));
         benchmark_table_->setItem(
@@ -660,7 +660,7 @@ void PortfolioFFNView::update_optimization() {
     opt_weights_table_->setRowCount(syms.size());
     for (int r = 0; r < syms.size(); ++r) {
         const QString& sym = syms[r];
-        opt_weights_table_->setRowHeight(r, 28);
+        opt_weights_table_->setRowHeight(r, fincept::ui::scaled_px(28));
 
         auto pct = [](double v) { return fmt(v * 100.0, 1) + "%"; };
 
@@ -689,7 +689,7 @@ void PortfolioFFNView::update_optimization() {
         const QString& key = strategy_keys[r];
         const QString& name = strategy_names[r];
         auto s = stats_obj[key].toObject();
-        opt_stats_table_->setRowHeight(r, 28);
+        opt_stats_table_->setRowHeight(r, fincept::ui::scaled_px(28));
 
         // Named `total_ret`, not `tr` — a local called `tr` shadows QObject::tr()
         // for the rest of the scope, so any future tr("…") added here would fail

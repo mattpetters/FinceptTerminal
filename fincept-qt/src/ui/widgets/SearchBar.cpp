@@ -15,7 +15,7 @@ SearchBar::SearchBar(QWidget* parent) : QWidget(parent) {
     input_ = new QLineEdit;
     input_->setPlaceholderText(tr("Enter command or search..."));
     input_->setStyleSheet(QString("QLineEdit { background: %1; color: %2; border: 1px solid %3; "
-                                  "padding: 4px 12px; font-size:" + fincept::ui::fs(13) + "; } "
+                                  "padding:" + fincept::ui::pxs(4) + " " + fincept::ui::pxs(12) + "; font-size:" + fincept::ui::fs(13) + "; } "
                                   "QLineEdit:focus { border-color: %4; }")
                               .arg(colors::PANEL(), colors::WHITE(), colors::BORDER(), colors::ORANGE()));
 

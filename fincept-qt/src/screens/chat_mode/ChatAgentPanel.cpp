@@ -44,10 +44,10 @@ static QString list_ss() {
     return QString("QListWidget{background:%1;border:1px solid %2;color:%3;"
                    "font-size:" + fincept::ui::fs(12) + ";font-family:'Consolas','Courier New',monospace;"
                    "border-radius:0px;outline:none;}"
-                   "QListWidget::item{padding:6px 8px;border-bottom:1px solid %4;}"
+                   "QListWidget::item{padding:" + fincept::ui::pxs(6) + " " + fincept::ui::pxs(8) + ";border-bottom:1px solid %4;}"
                    "QListWidget::item:selected{background:%4;color:%5;}"
                    "QListWidget::item:hover{background:%7;}"
-                   "QScrollBar:vertical{background:transparent;width:4px;}"
+                   "QScrollBar:vertical{background:transparent;width:" + fincept::ui::pxs(4) + ";}"
                    "QScrollBar::handle:vertical{background:%6;border-radius:0px;}"
                    "QScrollBar::add-line:vertical,QScrollBar::sub-line:vertical{height:0;}")
         .arg(ui::colors::BG_SURFACE(), ui::colors::BORDER_DIM(), ui::colors::TEXT_PRIMARY(), ui::colors::BG_RAISED(),
@@ -106,7 +106,7 @@ void ChatAgentPanel::build_ui() {
     tab_bar_->addTab(tr("MCP"));
     tab_bar_->addTab(tr("Monitor"));
     tab_bar_->setStyleSheet(QString("QTabBar{background:%1;border-bottom:1px solid %2;}"
-                                    "QTabBar::tab{background:%1;color:%3;padding:6px 0;"
+                                    "QTabBar::tab{background:%1;color:%3;padding:" + fincept::ui::pxs(6) + " 0;"
                                     "font-size:" + fincept::ui::fs(11) + ";font-family:'Consolas','Courier New',monospace;"
                                     "border:none;border-bottom:2px solid transparent;}"
                                     "QTabBar::tab:selected{color:%4;border-bottom:2px solid %4;}"

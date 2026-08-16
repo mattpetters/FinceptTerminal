@@ -159,7 +159,7 @@ QWidget* DataMappingScreen::create_left_panel() {
         auto* btn = new QPushButton(step_icons[i] + "  " + step_labels[i]);
         btn->setObjectName("dmSecondaryBtn");
         btn->setCursor(Qt::PointingHandCursor);
-        btn->setStyleSheet("text-align: left; padding: 6px 10px; border: none; border-bottom: 1px solid " +
+        btn->setStyleSheet("text-align: left; padding:" + fincept::ui::pxs(6) + " " + fincept::ui::pxs(10) + "; border: none; border-bottom: 1px solid " +
                            QLatin1String(colors::BORDER_DIM()) + ";");
         connect(btn, &QPushButton::clicked, this, [this, i]() {
             on_view_changed(2); // switch to create view
@@ -491,8 +491,8 @@ QWidget* DataMappingScreen::create_field_mapping_panel() {
 
     json_tree_ = new QTreeWidget;
     json_tree_->setHeaderLabels({tr("Key"), tr("Value"), tr("Type")});
-    json_tree_->setColumnWidth(0, 160);
-    json_tree_->setColumnWidth(1, 200);
+    json_tree_->setColumnWidth(0, fincept::ui::scaled_px(160));
+    json_tree_->setColumnWidth(1, fincept::ui::scaled_px(200));
     json_tree_->setMinimumWidth(fincept::ui::scaled_px(250));
     split->addWidget(json_tree_);
 
@@ -555,7 +555,7 @@ QWidget* DataMappingScreen::create_cache_panel() {
     // data_mappings table verbatim. Never advertise a control that isn't there.
     auto* sec_box = new QWidget(this);
     sec_box->setStyleSheet(
-        QString("background: rgba(217,119,6,0.05); border: 1px solid %1; padding: 8px;").arg(colors::BORDER_DIM()));
+        QString("background: rgba(217,119,6,0.05); border: 1px solid %1; padding:" + fincept::ui::pxs(8) + ";").arg(colors::BORDER_DIM()));
     auto* sbl = new QVBoxLayout(sec_box);
     sbl->setSpacing(4);
     encryption_title_ = new QLabel(tr("CREDENTIAL STORAGE"));

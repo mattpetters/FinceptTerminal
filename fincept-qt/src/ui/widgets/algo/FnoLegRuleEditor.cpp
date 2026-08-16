@@ -110,13 +110,13 @@ FnoLegRuleEditor::FnoLegRuleEditor(QWidget* parent) : QWidget(parent) {
     table_->setObjectName(QStringLiteral("fnoLegTable"));
     table_->setHorizontalHeaderLabels({tr("B/S"), tr("Type"), tr("Strike"), tr("Value"), tr("Lots"), tr("")});
     table_->horizontalHeader()->setStretchLastSection(false);
-    table_->horizontalHeader()->setDefaultSectionSize(90);
-    table_->setColumnWidth(kColSide, 70);
-    table_->setColumnWidth(kColType, 60);
-    table_->setColumnWidth(kColStrike, 100);
-    table_->setColumnWidth(kColValue, 90);
-    table_->setColumnWidth(kColLots, 70);
-    table_->setColumnWidth(kColDelete, 32);
+    table_->horizontalHeader()->setDefaultSectionSize(fincept::ui::scaled_px(90));
+    table_->setColumnWidth(kColSide, fincept::ui::scaled_px(70));
+    table_->setColumnWidth(kColType, fincept::ui::scaled_px(60));
+    table_->setColumnWidth(kColStrike, fincept::ui::scaled_px(100));
+    table_->setColumnWidth(kColValue, fincept::ui::scaled_px(90));
+    table_->setColumnWidth(kColLots, fincept::ui::scaled_px(70));
+    table_->setColumnWidth(kColDelete, fincept::ui::scaled_px(32));
     table_->verticalHeader()->setVisible(false);
     table_->setSelectionBehavior(QAbstractItemView::SelectRows);
     table_->setEditTriggers(QAbstractItemView::NoEditTriggers);
@@ -149,7 +149,7 @@ FnoLegRuleEditor::FnoLegRuleEditor(QWidget* parent) : QWidget(parent) {
 void FnoLegRuleEditor::add_row(const fincept::algo::fno::AlgoFnoLeg& leg) {
     const int row = table_->rowCount();
     table_->insertRow(row);
-    table_->setRowHeight(row, 28);
+    table_->setRowHeight(row, fincept::ui::scaled_px(28));
 
     // B/S combo
     auto* side_cb = new QComboBox(this);

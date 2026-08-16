@@ -46,28 +46,28 @@ static QString subtitle_ss() {
         .arg(ui::colors::TEXT_SECONDARY());
 }
 static QString input_ss() {
-    return QString("QLineEdit{background:%1;color:%2;border:1px solid %3;padding:6px;}"
+    return QString("QLineEdit{background:%1;color:%2;border:1px solid %3;padding:" + fincept::ui::pxs(6) + ";}"
                    "QLineEdit:focus{border:1px solid %4;}"
-                   "QDoubleSpinBox{background:%1;color:%2;border:1px solid %3;padding:6px;}"
+                   "QDoubleSpinBox{background:%1;color:%2;border:1px solid %3;padding:" + fincept::ui::pxs(6) + ";}"
                    "QDoubleSpinBox:focus{border:1px solid %4;}")
         .arg(ui::colors::BG_RAISED(), ui::colors::TEXT_PRIMARY(), ui::colors::BORDER_MED(), ui::colors::AMBER());
 }
 static QString combo_ss() {
     return QString(
-               "QComboBox{background:%1;color:%2;border:1px solid %3;padding:5px 8px;min-width:180px;}"
+               "QComboBox{background:%1;color:%2;border:1px solid %3;padding:" + fincept::ui::pxs(5) + " " + fincept::ui::pxs(8) + ";min-width:" + fincept::ui::pxs(180) + ";}"
                "QComboBox:focus{border:1px solid %4;}"
-               "QComboBox::drop-down{border:none;width:20px;}"
+               "QComboBox::drop-down{border:none;width:" + fincept::ui::pxs(20) + ";}"
                "QComboBox QAbstractItemView{background:%1;color:%2;selection-background-color:%5;border:1px solid %3;}")
         .arg(ui::colors::BG_RAISED(), ui::colors::TEXT_PRIMARY(), ui::colors::BORDER_MED(), ui::colors::AMBER(),
              ui::colors::BG_HOVER());
 }
 static QString btn_primary_ss() {
-    return QString("QPushButton{background:%1;color:%2;border:none;font-weight:700;padding:0 16px;height:32px;}"
+    return QString("QPushButton{background:%1;color:%2;border:none;font-weight:700;padding:0 16px;height:" + fincept::ui::pxs(32) + ";}"
                    "QPushButton:hover{background:%3;}")
         .arg(ui::colors::AMBER(), ui::colors::BG_BASE(), ui::colors::AMBER_DIM());
 }
 static QString btn_secondary_ss() {
-    return QString("QPushButton{background:%1;color:%2;border:1px solid %3;padding:0 12px;height:32px;}"
+    return QString("QPushButton{background:%1;color:%2;border:1px solid %3;padding:0 12px;height:" + fincept::ui::pxs(32) + ";}"
                    "QPushButton:hover{background:%4;}")
         .arg(ui::colors::BG_RAISED(), ui::colors::TEXT_PRIMARY(), ui::colors::BORDER_BRIGHT(), ui::colors::BG_HOVER());
 }
@@ -100,7 +100,7 @@ void VoiceConfigSection::build_ui() {
     auto* scroll = new QScrollArea(this);
     scroll->setWidgetResizable(true);
     scroll->setStyleSheet(QString("QScrollArea{border:none;background:transparent;}"
-                                  "QScrollBar:vertical{width:6px;background:transparent;}"
+                                  "QScrollBar:vertical{width:" + fincept::ui::pxs(6) + ";background:transparent;}"
                                   "QScrollBar::handle:vertical{background:%1;border-radius:3px;}"
                                   "QScrollBar::add-line:vertical,QScrollBar::sub-line:vertical{height:0;}")
                               .arg(ui::colors::BORDER_MED()));
@@ -257,7 +257,7 @@ void VoiceConfigSection::build_ui() {
     clap_enabled_cb_ = new QCheckBox(tr("Clap to open mic"));
     clap_enabled_cb_->setStyleSheet(
         QString("QCheckBox{color:%1;background:transparent;}"
-                "QCheckBox::indicator{width:14px;height:14px;}"
+                "QCheckBox::indicator{width:" + fincept::ui::pxs(14) + ";height:" + fincept::ui::pxs(14) + ";}"
                 "QCheckBox::indicator:unchecked{border:1px solid %2;background:%3;}"
                 "QCheckBox::indicator:checked{border:1px solid %4;background:%4;}")
             .arg(ui::colors::TEXT_PRIMARY(), ui::colors::BORDER_MED(), ui::colors::BG_RAISED(), ui::colors::AMBER()));

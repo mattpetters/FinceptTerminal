@@ -71,7 +71,7 @@ LiveModeGateDialog::LiveModeGateDialog(const QString& competition_id, QWidget* p
     cancel_btn_ = new QPushButton(tr("Cancel"));
     confirm_btn_ = new QPushButton(tr("ENABLE LIVE MODE"));
     confirm_btn_->setEnabled(false);
-    confirm_btn_->setStyleSheet("background:#C72020;color:#fff;font-weight:700;padding:6px 14px;");
+    confirm_btn_->setStyleSheet("background:#C72020;color:#fff;font-weight:700;padding:" + fincept::ui::pxs(6) + " " + fincept::ui::pxs(14) + ";");
     btn_row->addWidget(cancel_btn_);
     btn_row->addWidget(confirm_btn_);
     root->addLayout(btn_row);

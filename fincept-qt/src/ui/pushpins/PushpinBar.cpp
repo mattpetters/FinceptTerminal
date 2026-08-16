@@ -26,7 +26,7 @@ PushpinBar::PushpinBar(QWidget* parent) : QWidget(parent) {
     scroll_->setFrameShape(QFrame::NoFrame);
     scroll_->setWidgetResizable(true);
     scroll_->setStyleSheet("QScrollArea{background:transparent;}"
-                           "QScrollBar:horizontal{height:6px;}");
+                           "QScrollBar:horizontal{height:" + fincept::ui::pxs(6) + ";}");
     outer->addWidget(scroll_, 1);
 
     strip_ = new QWidget;

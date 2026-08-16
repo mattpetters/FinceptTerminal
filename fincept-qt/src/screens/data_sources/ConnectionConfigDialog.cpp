@@ -62,10 +62,10 @@ QString show_connection_config_dialog(QWidget* parent, const ConnectorConfig& co
                 "QLabel { color:%3; font-size:" + fincept::ui::fs(12) + "; background:transparent; font-family:'Consolas','Courier "
                 "New',monospace; }"
                 "QLineEdit, QTextEdit, QComboBox { background:%4; border:1px solid %5; color:%2;"
-                "  padding:6px 10px; font-size:" + fincept::ui::fs(13) + "; font-family:'Consolas','Courier New',monospace; }"
+                "  padding:" + fincept::ui::pxs(6) + " " + fincept::ui::pxs(10) + "; font-size:" + fincept::ui::fs(13) + "; font-family:'Consolas','Courier New',monospace; }"
                 "QLineEdit:focus, QTextEdit:focus, QComboBox:focus { border-color:%6; }"
                 "QCheckBox { color:%2; font-size:" + fincept::ui::fs(13) + "; font-family:'Consolas','Courier New',monospace; }"
-                "QPushButton { padding:7px 18px; font-size:" + fincept::ui::fs(12) + "; font-weight:700;"
+                "QPushButton { padding:" + fincept::ui::pxs(7) + " " + fincept::ui::pxs(18) + "; font-size:" + fincept::ui::fs(12) + "; font-weight:700;"
                 "  font-family:'Consolas','Courier New',monospace; }")
             .arg(col::BG_SURFACE(), col::TEXT_PRIMARY(), col::TEXT_SECONDARY(), col::BG_BASE(), col::BORDER_DIM(),
                  col::AMBER()));

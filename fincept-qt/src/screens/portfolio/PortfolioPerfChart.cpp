@@ -43,7 +43,7 @@ CrosshairChartView::CrosshairChartView(QChart* chart, QWidget* parent) : QChartV
     tooltip_ = new QLabel(this);
     tooltip_->setWindowFlags(Qt::ToolTip);
     tooltip_->setStyleSheet(QString("QLabel { background:%1; color:%2; border:1px solid %3;"
-                                    " font-size:" + fincept::ui::fs(11) + "; font-weight:600; padding:3px 6px; }")
+                                    " font-size:" + fincept::ui::fs(11) + "; font-weight:600; padding:3px " + fincept::ui::pxs(6) + "; }")
                                 .arg(ui::colors::BG_RAISED(), ui::colors::TEXT_PRIMARY(), ui::colors::BORDER_MED()));
     tooltip_->hide();
 }

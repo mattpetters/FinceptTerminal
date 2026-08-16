@@ -101,7 +101,7 @@ void EquityPeersTab::build_ui() {
     peer_table_->setAlternatingRowColors(true);
     peer_table_->setEditTriggers(QAbstractItemView::NoEditTriggers);
     peer_table_->setSelectionBehavior(QAbstractItemView::SelectRows);
-    peer_table_->verticalHeader()->setDefaultSectionSize(26);
+    peer_table_->verticalHeader()->setDefaultSectionSize(fincept::ui::scaled_px(26));
     peer_table_->verticalHeader()->hide();
     peer_table_->horizontalHeader()->setStretchLastSection(false);
     peer_table_->setSortingEnabled(true);

@@ -74,8 +74,8 @@ void ForumFeedPanel::build_ui() {
     scroll_->setWidgetResizable(true);
     scroll_->setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
     scroll_->setStyleSheet(QString("QScrollArea{border:none;background:%1;}"
-                                   "QScrollBar:vertical{width:6px;background:transparent;margin:0;}"
-                                   "QScrollBar::handle:vertical{background:%2;min-height:40px;"
+                                   "QScrollBar:vertical{width:" + fincept::ui::pxs(6) + ";background:transparent;margin:0;}"
+                                   "QScrollBar::handle:vertical{background:%2;min-height:" + fincept::ui::pxs(40) + ";"
                                    "border-radius:3px;}"
                                    "QScrollBar::add-line:vertical,QScrollBar::sub-line:vertical"
                                    "{height:0;}")
@@ -398,7 +398,7 @@ void ForumFeedPanel::rebuild_posts() {
         // Category chip (pill style)
         auto* chip = new QLabel(p.category_name.toUpper());
         chip->setStyleSheet(QString("color:%1;font-size:" + fincept::ui::fs(9) + ";font-weight:700;background:transparent;"
-                                    "border:1px solid %1;padding:2px 8px;letter-spacing:0.5px;"
+                                    "border:1px solid %1;padding:2px " + fincept::ui::pxs(8) + ";letter-spacing:0.5px;"
                                     "border-radius:10px;%2")
                                 .arg(cc, M(9)));
         chip->setFixedHeight(fincept::ui::scaled_px(18));
@@ -480,7 +480,7 @@ void ForumFeedPanel::rebuild_posts() {
         if (voted_up) {
             auto* voted = new QLabel(tr("✓ VOTED"));
             voted->setStyleSheet(QString("color:%1;font-size:" + fincept::ui::fs(9) + ";font-weight:700;"
-                                         "background:rgba(217,119,6,0.08);padding:2px 6px;"
+                                         "background:rgba(217,119,6,0.08);padding:2px " + fincept::ui::pxs(6) + ";"
                                          "border-radius:8px;%2")
                                      .arg(ui::colors::AMBER(), M(9)));
             eng_hl->addWidget(voted);
@@ -488,14 +488,14 @@ void ForumFeedPanel::rebuild_posts() {
         if (p.reply_count > 5) {
             auto* hot = new QLabel(tr("● HOT"));
             hot->setStyleSheet(QString("color:%1;font-size:" + fincept::ui::fs(9) + ";font-weight:700;"
-                                       "background:rgba(220,38,38,0.08);padding:2px 6px;"
+                                       "background:rgba(220,38,38,0.08);padding:2px " + fincept::ui::pxs(6) + ";"
                                        "border-radius:8px;%2")
                                    .arg(ui::colors::NEGATIVE(), M(9)));
             eng_hl->addWidget(hot);
         } else if (p.reply_count > 2) {
             auto* active_badge = new QLabel(tr("● ACTIVE"));
             active_badge->setStyleSheet(QString("color:%1;font-size:" + fincept::ui::fs(9) + ";font-weight:700;"
-                                                "background:rgba(16,185,129,0.08);padding:2px 6px;"
+                                                "background:rgba(16,185,129,0.08);padding:2px " + fincept::ui::pxs(6) + ";"
                                                 "border-radius:8px;%2")
                                             .arg(ui::colors::POSITIVE(), M(9)));
             eng_hl->addWidget(active_badge);
@@ -530,7 +530,7 @@ void ForumFeedPanel::rebuild_posts() {
         more->setCursor(Qt::PointingHandCursor);
         more->setStyleSheet(QString("QPushButton{background:%1;color:%2;"
                                     "border:1px solid %3;font-size:" + fincept::ui::fs(12) + ";font-weight:600;"
-                                    "margin:8px 16px;border-radius:4px;%4}"
+                                    "margin:" + fincept::ui::pxs(8) + " " + fincept::ui::pxs(16) + ";border-radius:4px;%4}"
                                     "QPushButton:hover{color:%5;border-color:%6;"
                                     "background:rgba(217,119,6,0.05);}")
                                 .arg(ui::colors::BG_SURFACE(), ui::colors::TEXT_TERTIARY(), ui::colors::BORDER_DIM(),

@@ -522,7 +522,7 @@ void QuantModulePanel::on_result(const QString& module_id, const QString& comman
                 tbl->setItem(i, 0, pi);
                 tbl->setItem(i, 1, si);
                 tbl->setItem(i, 2, ci);
-                tbl->setRowHeight(i, 22);
+                tbl->setRowHeight(i, fincept::ui::scaled_px(22));
             }
         };
 
@@ -647,7 +647,7 @@ void QuantModulePanel::on_result(const QString& module_id, const QString& comman
                     tbl->setItem(i, 0, new QTableWidgetItem(QString::number(f["price"].toDouble(), 'f', 4)));
                     tbl->setItem(i, 1, new QTableWidgetItem(QString::number(f["quantity"].toDouble(), 'g', 6)));
                     tbl->setItem(i, 2, new QTableWidgetItem(QString::number(f["cost"].toDouble(), 'f', 4)));
-                    tbl->setRowHeight(i, 20);
+                    tbl->setRowHeight(i, fincept::ui::scaled_px(20));
                 }
             }
             status_label_->setText(tr("Avg fill: %1  |  Slippage: %2 bps  |  %3")
@@ -812,7 +812,7 @@ void QuantModulePanel::on_result(const QString& module_id, const QString& comman
                         tr("No schedules configured yet.\nUse the Create Schedule tab to add one."), cards_w);
                     empty->setAlignment(Qt::AlignCenter);
                     empty->setStyleSheet(
-                        QString("color:%1; font-size:" + fincept::ui::fs(12) + "; padding:24px;").arg(ui::colors::TEXT_SECONDARY()));
+                        QString("color:%1; font-size:" + fincept::ui::fs(12) + "; padding:" + fincept::ui::pxs(24) + ";").arg(ui::colors::TEXT_SECONDARY()));
                     cards_vl->insertWidget(0, empty);
                 } else {
                     int i = 0;
@@ -880,7 +880,7 @@ void QuantModulePanel::on_result(const QString& module_id, const QString& comman
                         auto* run_btn = new QPushButton(tr("Run Now"), acts);
                         run_btn->setStyleSheet(
                             QString("QPushButton{background:%1;color:%2;border:1px solid %1;"
-                                    "border-radius:3px;font-size:" + fincept::ui::fs(10) + ";font-weight:700;padding:3px 10px;}"
+                                    "border-radius:3px;font-size:" + fincept::ui::fs(10) + ";font-weight:700;padding:3px " + fincept::ui::pxs(10) + ";}"
                                     "QPushButton:hover{background:%3;}")
                                 .arg(module_.color.name(), "#000000", module_.color.lighter(115).name()));
                         connect(run_btn, &QPushButton::clicked, this, [this, mid]() {
@@ -900,7 +900,7 @@ void QuantModulePanel::on_result(const QString& module_id, const QString& comman
                         auto* del_btn = new QPushButton(tr("Delete"), acts);
                         del_btn->setStyleSheet(
                             QString("QPushButton{background:transparent;color:#ef4444;border:1px solid #ef4444;"
-                                    "border-radius:3px;font-size:" + fincept::ui::fs(10) + ";font-weight:700;padding:3px 10px;}"
+                                    "border-radius:3px;font-size:" + fincept::ui::fs(10) + ";font-weight:700;padding:3px " + fincept::ui::pxs(10) + ";}"
                                     "QPushButton:hover{background:#7f1d1d;}"));
                         connect(del_btn, &QPushButton::clicked, this, [this, mid]() {
                             status_label_->setText(tr("Deleting %1...").arg(mid));

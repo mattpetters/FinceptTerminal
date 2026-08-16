@@ -563,7 +563,7 @@ void EquityTechnicalsTab::populate(const services::equity::TechnicalsData& paylo
                 return;
             auto* badge = new QLabel(QString("%1 %2").arg(count).arg(label));
             badge->setStyleSheet(
-                QString("color:%1;font-size:" + fincept::ui::fs(10) + ";font-weight:700;padding:2px 6px;background:transparent;border:0;")
+                QString("color:%1;font-size:" + fincept::ui::fs(10) + ";font-weight:700;padding:2px " + fincept::ui::pxs(6) + ";background:transparent;border:0;")
                     .arg(color));
             hl->addWidget(badge);
         };
@@ -632,7 +632,7 @@ void EquityTechnicalsTab::populate(const services::equity::TechnicalsData& paylo
             sig_lbl->setAlignment(Qt::AlignCenter);
             sig_lbl->setFixedWidth(fincept::ui::scaled_px(90));
             sig_lbl->setStyleSheet(QString("color:%1;font-size:" + fincept::ui::fs(10) + ";font-weight:700;background:%2;"
-                                           "border-radius:2px;padding:2px 6px;border:0;")
+                                           "border-radius:2px;padding:2px " + fincept::ui::pxs(6) + ";border:0;")
                                        .arg(sc, ui::colors::BG_RAISED()));
             sig_hl->addWidget(sig_lbl);
             rl->addWidget(sig_w, 1);

@@ -180,8 +180,8 @@ void PortfolioSummaryWidget::apply_styles() {
                 .arg(ui::colors::TEXT_SECONDARY()));
     scroll_area_->setStyleSheet(
         QString("QScrollArea { border: none; background: transparent; }"
-                "QScrollBar:vertical { width: 4px; background: transparent; }"
-                "QScrollBar::handle:vertical { background: %1; border-radius: 2px; min-height: 20px; }"
+                "QScrollBar:vertical { width:" + fincept::ui::pxs(4) + "; background: transparent; }"
+                "QScrollBar::handle:vertical { background: %1; border-radius: 2px; min-height:" + fincept::ui::pxs(20) + "; }"
                 "QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical { height: 0; }")
             .arg(ui::colors::BORDER_MED()));
 
@@ -197,7 +197,7 @@ void PortfolioSummaryWidget::apply_styles() {
                                             "#psList QLabel#psNum{color:%2;}"
                                             "#psList QLabel#psPnlPos{color:%4;}"
                                             "#psList QLabel#psPnlNeg{color:%5;}"
-                                            "#psList QLabel#psEmpty{color:%6;font-size:" + fincept::ui::fs(11) + ";padding:20px;}")
+                                            "#psList QLabel#psEmpty{color:%6;font-size:" + fincept::ui::fs(11) + ";padding:" + fincept::ui::pxs(20) + ";}")
                                         .arg(ui::colors::BG_RAISED(), ui::colors::TEXT_PRIMARY(),
                                              ui::colors::TEXT_SECONDARY(), ui::colors::POSITIVE(),
                                              ui::colors::NEGATIVE(), ui::colors::TEXT_TERTIARY()));

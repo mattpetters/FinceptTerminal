@@ -54,9 +54,9 @@ void PlanningView::build_ui() {
     tabs_->tabBar()->setExpanding(false);
     tabs_->tabBar()->setUsesScrollButtons(false);
     tabs_->setStyleSheet(QString("QTabWidget::pane { border:0; background:%1; }"
-                                 "QTabBar::tab { background:%2; color:%3; padding:6px 16px; border:0;"
+                                 "QTabBar::tab { background:%2; color:%3; padding:" + fincept::ui::pxs(6) + " " + fincept::ui::pxs(16) + "; border:0;"
                                  "  border-bottom:2px solid transparent; font-size:" + fincept::ui::fs(9) + "; font-weight:700;"
-                                 "  letter-spacing:0.5px; min-width:72px; }"
+                                 "  letter-spacing:0.5px; min-width:" + fincept::ui::pxs(72) + "; }"
                                  "QTabBar::tab:selected { color:%4; border-bottom:2px solid %4; }"
                                  "QTabBar::tab:hover { color:%5; }")
                              .arg(ui::colors::BG_BASE(), ui::colors::BG_SURFACE(), ui::colors::TEXT_SECONDARY(),
@@ -239,7 +239,7 @@ QWidget* PlanningView::build_retirement_tab() {
     retire_mc_label_ = new QLabel;
     retire_mc_label_->setWordWrap(true);
     retire_mc_label_->setStyleSheet(
-        QString("color:%1; font-size:" + fincept::ui::fs(11) + "; padding:8px 12px 0 12px; background:transparent;")
+        QString("color:%1; font-size:" + fincept::ui::fs(11) + "; padding:" + fincept::ui::pxs(8) + " " + fincept::ui::pxs(12) + " 0 12px; background:transparent;")
             .arg(ui::colors::TEXT_PRIMARY()));
     res_layout->addWidget(retire_mc_label_);
 
@@ -247,13 +247,13 @@ QWidget* PlanningView::build_retirement_tab() {
     retire_stress_label_ = new QLabel;
     retire_stress_label_->setWordWrap(true);
     retire_stress_label_->setStyleSheet(
-        QString("color:%1; font-size:" + fincept::ui::fs(11) + "; padding:2px 12px 0 12px; background:transparent;")
+        QString("color:%1; font-size:" + fincept::ui::fs(11) + "; padding:2px " + fincept::ui::pxs(12) + " 0 12px; background:transparent;")
             .arg(ui::colors::NEGATIVE()));
     res_layout->addWidget(retire_stress_label_);
 
     status_label_ = new QLabel;
     status_label_->setWordWrap(true);
-    status_label_->setStyleSheet(QString("color:%1; font-size:" + fincept::ui::fs(12) + "; padding:12px;").arg(ui::colors::TEXT_SECONDARY()));
+    status_label_->setStyleSheet(QString("color:%1; font-size:" + fincept::ui::fs(12) + "; padding:" + fincept::ui::pxs(12) + ";").arg(ui::colors::TEXT_SECONDARY()));
     res_layout->addWidget(status_label_);
 
     // Cross-link: optimize the portfolio for the return this plan needs.
@@ -448,7 +448,7 @@ QWidget* PlanningView::build_goals_tab() {
     goal_status_label_ = new QLabel;
     goal_status_label_->setWordWrap(true);
     goal_status_label_->setStyleSheet(
-        QString("color:%1; font-size:" + fincept::ui::fs(12) + "; padding:12px;").arg(ui::colors::TEXT_SECONDARY()));
+        QString("color:%1; font-size:" + fincept::ui::fs(12) + "; padding:" + fincept::ui::pxs(12) + ";").arg(ui::colors::TEXT_SECONDARY()));
     res_layout->addWidget(goal_status_label_);
 
     // ── Saved goals list (per-portfolio, with funding %) ─────────────────────
@@ -468,7 +468,7 @@ QWidget* PlanningView::build_goals_tab() {
     goals_list_->setSelectionMode(QAbstractItemView::SingleSelection);
     goals_list_->setStyleSheet(
         QString("QTableWidget { background:%1; color:%2; border:1px solid %3; gridline-color:%3; font-size:" + fincept::ui::fs(11) + "; }"
-                "QHeaderView::section { background:%4; color:%5; border:0; padding:5px; font-size:" + fincept::ui::fs(9) + ";"
+                "QHeaderView::section { background:%4; color:%5; border:0; padding:" + fincept::ui::pxs(5) + "; font-size:" + fincept::ui::fs(9) + ";"
                 "  font-weight:700; letter-spacing:0.5px; }")
             .arg(ui::colors::BG_BASE(), ui::colors::TEXT_PRIMARY(), ui::colors::BORDER_DIM(), ui::colors::BG_SURFACE(),
                  ui::colors::TEXT_SECONDARY()));
@@ -625,7 +625,7 @@ QWidget* PlanningView::build_savings_tab() {
     savings_table_->setSelectionMode(QAbstractItemView::NoSelection);
     savings_table_->setStyleSheet(
         QString("QTableWidget { background:%1; color:%2; border:1px solid %3; gridline-color:%3; font-size:" + fincept::ui::fs(11) + "; }"
-                "QHeaderView::section { background:%4; color:%5; border:0; padding:6px; font-size:" + fincept::ui::fs(9) + ";"
+                "QHeaderView::section { background:%4; color:%5; border:0; padding:" + fincept::ui::pxs(6) + "; font-size:" + fincept::ui::fs(9) + ";"
                 "  font-weight:700; letter-spacing:0.5px; }")
             .arg(ui::colors::BG_BASE(), ui::colors::TEXT_PRIMARY(), ui::colors::BORDER_DIM(), ui::colors::BG_SURFACE(),
                  ui::colors::TEXT_SECONDARY()));
@@ -634,7 +634,7 @@ QWidget* PlanningView::build_savings_tab() {
     savings_status_label_ = new QLabel;
     savings_status_label_->setWordWrap(true);
     savings_status_label_->setStyleSheet(
-        QString("color:%1; font-size:" + fincept::ui::fs(12) + "; padding:8px;").arg(ui::colors::TEXT_SECONDARY()));
+        QString("color:%1; font-size:" + fincept::ui::fs(12) + "; padding:" + fincept::ui::pxs(8) + ";").arg(ui::colors::TEXT_SECONDARY()));
     res_layout->addWidget(savings_status_label_);
 
     layout->addWidget(results, 1);
@@ -688,7 +688,7 @@ void PlanningView::recalculate_goals() {
                                         .arg(QString::number(progress, 'f', 0))
                                         .arg(QString::number(target, 'f', 0)));
         goal_status_label_->setStyleSheet(
-            QString("color:%1; font-size:" + fincept::ui::fs(12) + "; padding:12px;").arg(ui::colors::POSITIVE()));
+            QString("color:%1; font-size:" + fincept::ui::fs(12) + "; padding:" + fincept::ui::pxs(12) + ";").arg(ui::colors::POSITIVE()));
     } else {
         goal_status_label_->setText(tr("⚠ Short of %1. At %2 %3/month you reach %2 %4 (%5%). "
                                        "Save %2 %6/month to hit the %2 %7 target in %8 years.")
@@ -701,7 +701,7 @@ void PlanningView::recalculate_goals() {
                                         .arg(QString::number(target, 'f', 0))
                                         .arg(years));
         goal_status_label_->setStyleSheet(
-            QString("color:%1; font-size:" + fincept::ui::fs(12) + "; padding:12px;").arg(ui::colors::WARNING()));
+            QString("color:%1; font-size:" + fincept::ui::fs(12) + "; padding:" + fincept::ui::pxs(12) + ";").arg(ui::colors::WARNING()));
     }
 
     // Monte Carlo probability of hitting this goal, calibrated to portfolio vol.
@@ -1216,7 +1216,7 @@ void PlanningView::recalculate() {
                                    .arg(QString::number(projected, 'f', 0))
                                    .arg(QString::number(target, 'f', 0))
                                    .arg(QString::number(gap, 'f', 0)));
-        status_label_->setStyleSheet(QString("color:%1; font-size:" + fincept::ui::fs(12) + "; padding:12px;").arg(ui::colors::POSITIVE()));
+        status_label_->setStyleSheet(QString("color:%1; font-size:" + fincept::ui::fs(12) + "; padding:" + fincept::ui::pxs(12) + ";").arg(ui::colors::POSITIVE()));
     } else {
         // Annuity factor. Guard both degenerate inputs: a zero real return
         // (expected return == inflation, a perfectly plausible entry) made the
@@ -1232,7 +1232,7 @@ void PlanningView::recalculate() {
                                    .arg(currency_)
                                    .arg(QString::number(std::abs(gap), 'f', 0))
                                    .arg(QString::number(needed_monthly, 'f', 0)));
-        status_label_->setStyleSheet(QString("color:%1; font-size:" + fincept::ui::fs(12) + "; padding:12px;").arg(ui::colors::WARNING()));
+        status_label_->setStyleSheet(QString("color:%1; font-size:" + fincept::ui::fs(12) + "; padding:" + fincept::ui::pxs(12) + ";").arg(ui::colors::WARNING()));
     }
 
     // \u2500\u2500 Monte Carlo (probabilistic, calibrated to portfolio vol)

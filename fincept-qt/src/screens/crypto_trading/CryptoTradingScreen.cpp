@@ -207,7 +207,7 @@ void CryptoTradingScreen::setup_ui() {
         popup->setObjectName("cryptoSymbolCompleterPopup");
         popup->setStyleSheet(QString("QListView { background:%1; color:%2; border:1px solid %3; outline:none;"
                                      " font-family:%4; font-size:%5px; }"
-                                     "QListView::item { padding:4px 8px; border:none; }"
+                                     "QListView::item { padding:" + fincept::ui::pxs(4) + " " + fincept::ui::pxs(8) + "; border:none; }"
                                      "QListView::item:selected { background:%6; color:%2; }")
                                  .arg(fincept::ui::colors::BG_SURFACE(), fincept::ui::colors::TEXT_PRIMARY(),
                                       fincept::ui::colors::BORDER_MED(), fincept::ui::fonts::DATA_FAMILY())

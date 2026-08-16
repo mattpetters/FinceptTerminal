@@ -188,13 +188,13 @@ void CellWidget::build_ui() {
     editor_->setLineWrapMode(QTextEdit::NoWrap);
     editor_->setStyleSheet(QString("QTextEdit { background:%1; color:%2; border:none;"
                                    " font-family:%3, 'Menlo', 'SF Mono', 'Courier New', monospace;"
-                                   " font-size:%4px; padding:8px 12px;"
+                                   " font-size:%4px; padding:" + fincept::ui::pxs(8) + " " + fincept::ui::pxs(12) + ";"
                                    " selection-background-color:%5; }"
-                                   "QScrollBar:vertical { background:%1; width:5px; }"
-                                   "QScrollBar::handle:vertical { background:%6; min-height:20px; }"
+                                   "QScrollBar:vertical { background:%1; width:" + fincept::ui::pxs(5) + "; }"
+                                   "QScrollBar::handle:vertical { background:%6; min-height:" + fincept::ui::pxs(20) + "; }"
                                    "QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical { height:0; }"
-                                   "QScrollBar:horizontal { background:%1; height:5px; }"
-                                   "QScrollBar::handle:horizontal { background:%6; min-width:20px; }"
+                                   "QScrollBar:horizontal { background:%1; height:" + fincept::ui::pxs(5) + "; }"
+                                   "QScrollBar::handle:horizontal { background:%6; min-width:" + fincept::ui::pxs(20) + "; }"
                                    "QScrollBar::add-line:horizontal, QScrollBar::sub-line:horizontal { width:0; }")
                                .arg(colors::BG_SURFACE(), colors::TEXT_PRIMARY(), fonts::DATA_FAMILY)
                                .arg(fonts::DATA())
@@ -220,9 +220,9 @@ void CellWidget::build_ui() {
     md_preview_->setReadOnly(true);
     md_preview_->setVisible(false);
     md_preview_->setStyleSheet(QString("QTextBrowser { background:%1; color:%2; border:none;"
-                                       " font-family:%3; font-size:%4px; padding:10px 12px; }"
-                                       "QScrollBar:vertical { background:%1; width:5px; }"
-                                       "QScrollBar::handle:vertical { background:%5; min-height:20px; }"
+                                       " font-family:%3; font-size:%4px; padding:" + fincept::ui::pxs(10) + " " + fincept::ui::pxs(12) + "; }"
+                                       "QScrollBar:vertical { background:%1; width:" + fincept::ui::pxs(5) + "; }"
+                                       "QScrollBar::handle:vertical { background:%5; min-height:" + fincept::ui::pxs(20) + "; }"
                                        "QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical { height:0; }")
                                    .arg(colors::BG_SURFACE(), colors::TEXT_PRIMARY(), fonts::DATA_FAMILY)
                                    .arg(fonts::DATA())
@@ -469,7 +469,7 @@ void CellWidget::set_outputs(const QVector<CellOutput>& outputs, int exec_count)
             output_view->setStyleSheet(
                 QString("QTextEdit { background:transparent; color:%1; border:none;"
                         " font-family:%2, 'Menlo', 'SF Mono', monospace; font-size:%3px; padding:2px 0; }"
-                        "QScrollBar:vertical { background:transparent; width:4px; }"
+                        "QScrollBar:vertical { background:transparent; width:" + fincept::ui::pxs(4) + "; }"
                         "QScrollBar::handle:vertical { background:%4; }"
                         "QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical { height:0; }")
                     .arg(fg, fonts::DATA_FAMILY)
@@ -508,7 +508,7 @@ void CellWidget::set_outputs(const QVector<CellOutput>& outputs, int exec_count)
                 tb_view->setStyleSheet(
                     QString("QTextEdit { background:transparent; color:%1; border:none;"
                             " font-family:%2, 'Menlo', 'SF Mono', monospace; font-size:%3px; }"
-                            "QScrollBar:vertical { background:transparent; width:4px; }"
+                            "QScrollBar:vertical { background:transparent; width:" + fincept::ui::pxs(4) + "; }"
                             "QScrollBar::handle:vertical { background:%4; }"
                             "QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical { height:0; }")
                         .arg(colors::TEXT_SECONDARY(), fonts::DATA_FAMILY)
@@ -616,21 +616,21 @@ void CellWidget::render_markdown() {
     html +=
         QString("<style>"
                 "body { color:%1; font-family:%2; font-size:%3px; }"
-                "h1 { color:%4; font-size:" + fincept::ui::fs(20) + "; font-weight:700; margin:8px 0 4px; border-bottom:1px solid %5; "
+                "h1 { color:%4; font-size:" + fincept::ui::fs(20) + "; font-weight:700; margin:" + fincept::ui::pxs(8) + " 0 4px; border-bottom:1px solid %5; "
                 "padding-bottom:4px; }"
-                "h2 { color:%4; font-size:" + fincept::ui::fs(17) + "; font-weight:700; margin:8px 0 4px; }"
-                "h3 { color:%4; font-size:" + fincept::ui::fs(15) + "; font-weight:700; margin:6px 0 3px; }"
-                "h4 { color:%6; font-size:" + fincept::ui::fs(14) + "; font-weight:600; margin:4px 0 2px; }"
-                "code { background:%7; color:%4; padding:2px 4px; font-family:%2; }"
-                "pre { background:%7; color:%1; padding:8px; font-family:%2; font-size:" + fincept::ui::fs(13) + ";"
-                "      border-left:2px solid %5; margin:6px 0; }"
+                "h2 { color:%4; font-size:" + fincept::ui::fs(17) + "; font-weight:700; margin:" + fincept::ui::pxs(8) + " 0 4px; }"
+                "h3 { color:%4; font-size:" + fincept::ui::fs(15) + "; font-weight:700; margin:" + fincept::ui::pxs(6) + " 0 3px; }"
+                "h4 { color:%6; font-size:" + fincept::ui::fs(14) + "; font-weight:600; margin:" + fincept::ui::pxs(4) + " 0 2px; }"
+                "code { background:%7; color:%4; padding:2px " + fincept::ui::pxs(4) + "; font-family:%2; }"
+                "pre { background:%7; color:%1; padding:" + fincept::ui::pxs(8) + "; font-family:%2; font-size:" + fincept::ui::fs(13) + ";"
+                "      border-left:2px solid %5; margin:" + fincept::ui::pxs(6) + " 0; }"
                 "a { color:%8; }"
                 "strong { color:%1; font-weight:700; }"
                 "em { color:%6; font-style:italic; }"
-                "ul, ol { margin:4px 0; padding-left:20px; }"
+                "ul, ol { margin:" + fincept::ui::pxs(4) + " 0; padding-left:20px; }"
                 "li { margin:2px 0; }"
-                "hr { border:none; border-top:1px solid %5; margin:8px 0; }"
-                "blockquote { border-left:3px solid %4; padding-left:10px; color:%6; margin:6px 0; }"
+                "hr { border:none; border-top:1px solid %5; margin:" + fincept::ui::pxs(8) + " 0; }"
+                "blockquote { border-left:3px solid %4; padding-left:10px; color:%6; margin:" + fincept::ui::pxs(6) + " 0; }"
                 "</style>")
             .arg(colors::TEXT_PRIMARY(), fonts::DATA_FAMILY)
             .arg(fonts::DATA())

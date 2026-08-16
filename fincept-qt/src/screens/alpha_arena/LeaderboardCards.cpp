@@ -65,7 +65,7 @@ LeaderboardCards::LeaderboardCards(QWidget* parent) : QWidget(parent) {
                           " font-family:'Consolas','Courier New',monospace;}"
                           "QTableWidget::item{padding:0 6px;border-bottom:1px solid #1C1C1C;}"
                           "QHeaderView::section{background:#141414;color:#777;border:none;"
-                          " border-bottom:1px solid #2A2A2A;padding:2px 6px;font-size:" + fincept::ui::fs(10) + ";font-weight:700;}"
+                          " border-bottom:1px solid #2A2A2A;padding:2px " + fincept::ui::pxs(6) + ";font-size:" + fincept::ui::fs(10) + ";font-weight:700;}"
                           "QWidget#arenaAct{background:#0D0D0D;}"
                           "QWidget#arenaAct[sel=\"true\"]{background:#1F1A10;}"
                           "QPushButton#arenaActBtn{background:transparent;border:none;font-size:" + fincept::ui::fs(11) + ";padding:0;}"

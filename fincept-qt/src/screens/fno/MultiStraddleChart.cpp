@@ -78,7 +78,7 @@ MultiStraddleChart::MultiStraddleChart(QWidget* parent) : QChartView(parent) {
     tooltip_ = new QLabel(this);
     tooltip_->setWindowFlags(Qt::ToolTip);
     tooltip_->setStyleSheet(QString("QLabel { background:%1; color:%2; border:1px solid %3;"
-                                    " font-size:" + fincept::ui::fs(11) + "; font-weight:600; padding:4px 8px; }")
+                                    " font-size:" + fincept::ui::fs(11) + "; font-weight:600; padding:" + fincept::ui::pxs(4) + " " + fincept::ui::pxs(8) + "; }")
                                 .arg(colors::BG_RAISED(), colors::TEXT_PRIMARY(), colors::BORDER_MED()));
     tooltip_->hide();
 }

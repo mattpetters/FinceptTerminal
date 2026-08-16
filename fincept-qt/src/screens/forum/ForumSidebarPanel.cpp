@@ -134,7 +134,7 @@ void ForumSidebarPanel::build_ui() {
     search_input_ = new QLineEdit;
     search_input_->setPlaceholderText(tr("Search discussions..."));
     search_input_->setStyleSheet(QString("QLineEdit{background:rgba(255,255,255,0.03);color:%1;"
-                                         "border:1px solid %2;padding:3px 10px;"
+                                         "border:1px solid %2;padding:3px " + fincept::ui::pxs(10) + ";"
                                          "font-size:" + fincept::ui::fs(11) + ";border-radius:3px;%3}"
                                          "QLineEdit:focus{border-color:%4;color:%5;"
                                          "background:rgba(255,255,255,0.05);}"

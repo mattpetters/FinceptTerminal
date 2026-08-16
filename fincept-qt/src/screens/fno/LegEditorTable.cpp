@@ -315,21 +315,21 @@ LegEditorTable::LegEditorTable(QWidget* parent) : QTableView(parent) {
     horizontalHeader()->setSectionResizeMode(QHeaderView::Interactive);
     horizontalHeader()->setStretchLastSection(true);
     horizontalHeader()->setHighlightSections(false);
-    horizontalHeader()->setMinimumSectionSize(28);
-    horizontalHeader()->resizeSection(LegEditorModel::ColActive, 32);
-    horizontalHeader()->resizeSection(LegEditorModel::ColBuySell, 40);
-    horizontalHeader()->resizeSection(LegEditorModel::ColType, 36);
-    horizontalHeader()->resizeSection(LegEditorModel::ColStrike, 65);
-    horizontalHeader()->resizeSection(LegEditorModel::ColLots, 45);
-    horizontalHeader()->resizeSection(LegEditorModel::ColEntry, 65);
-    horizontalHeader()->resizeSection(LegEditorModel::ColIv, 52);
-    horizontalHeader()->resizeSection(LegEditorModel::ColLtp, 60);
-    horizontalHeader()->resizeSection(LegEditorModel::ColDelta, 52);
-    horizontalHeader()->resizeSection(LegEditorModel::ColPnl, 60);
-    horizontalHeader()->resizeSection(LegEditorModel::ColDelete, 28);
+    horizontalHeader()->setMinimumSectionSize(fincept::ui::scaled_px(28));
+    horizontalHeader()->resizeSection(LegEditorModel::ColActive, fincept::ui::scaled_px(32));
+    horizontalHeader()->resizeSection(LegEditorModel::ColBuySell, fincept::ui::scaled_px(40));
+    horizontalHeader()->resizeSection(LegEditorModel::ColType, fincept::ui::scaled_px(36));
+    horizontalHeader()->resizeSection(LegEditorModel::ColStrike, fincept::ui::scaled_px(65));
+    horizontalHeader()->resizeSection(LegEditorModel::ColLots, fincept::ui::scaled_px(45));
+    horizontalHeader()->resizeSection(LegEditorModel::ColEntry, fincept::ui::scaled_px(65));
+    horizontalHeader()->resizeSection(LegEditorModel::ColIv, fincept::ui::scaled_px(52));
+    horizontalHeader()->resizeSection(LegEditorModel::ColLtp, fincept::ui::scaled_px(60));
+    horizontalHeader()->resizeSection(LegEditorModel::ColDelta, fincept::ui::scaled_px(52));
+    horizontalHeader()->resizeSection(LegEditorModel::ColPnl, fincept::ui::scaled_px(60));
+    horizontalHeader()->resizeSection(LegEditorModel::ColDelete, fincept::ui::scaled_px(28));
     horizontalHeader()->setDefaultAlignment(Qt::AlignCenter);
     verticalHeader()->setVisible(false);
-    verticalHeader()->setDefaultSectionSize(24);
+    verticalHeader()->setDefaultSectionSize(fincept::ui::scaled_px(24));
 
     setStyleSheet(styles::fno_dense_table());
 }

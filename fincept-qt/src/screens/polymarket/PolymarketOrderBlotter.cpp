@@ -93,7 +93,7 @@ PolymarketOrderBlotter::PolymarketOrderBlotter(QWidget* parent) : QWidget(parent
     cancel_all_btn->setCursor(Qt::PointingHandCursor);
     cancel_all_btn->setStyleSheet(
         QString("QPushButton { background: transparent; color: %1; "
-                "  border: 1px solid %1; padding: 2px 8px; font-size:" + fincept::ui::fs(9) + "; font-weight: 700; }"
+                "  border: 1px solid %1; padding:2px " + fincept::ui::pxs(8) + "; font-size:" + fincept::ui::fs(9) + "; font-weight: 700; }"
                 "QPushButton:hover { background: rgba(239,68,68,0.15); }"
                 "QPushButton:disabled { color: %2; border-color: %2; }")
             .arg(colors::NEGATIVE(), colors::TEXT_DIM()));
@@ -129,13 +129,13 @@ void PolymarketOrderBlotter::apply_table_style() {
     // full CSS reparse each) on every set_orders()/update_order() rebuild.
     table_->setStyleSheet(
         QString("QTableWidget { background: %1; color: %2; border: none; font-size:" + fincept::ui::fs(10) + "; }"
-                "QTableWidget::item { padding: 3px 8px; border-bottom: 1px solid %3; }"
+                "QTableWidget::item { padding:3px " + fincept::ui::pxs(8) + "; border-bottom: 1px solid %3; }"
                 "QTableWidget::item:selected { background: %4; color: %2; }"
                 "QHeaderView::section { background: %5; color: %6; border: none;"
-                "  border-bottom: 1px solid %3; padding: 5px 8px;"
+                "  border-bottom: 1px solid %3; padding:" + fincept::ui::pxs(5) + " " + fincept::ui::pxs(8) + ";"
                 "  font-size:" + fincept::ui::fs(8) + "; font-weight: 700; letter-spacing: 0.5px; }"
-                "QScrollBar:vertical { background: %1; width: 4px; border: none; }"
-                "QScrollBar::handle:vertical { background: %3; min-height: 20px; }"
+                "QScrollBar:vertical { background: %1; width:" + fincept::ui::pxs(4) + "; border: none; }"
+                "QScrollBar::handle:vertical { background: %3; min-height:" + fincept::ui::pxs(20) + "; }"
                 "QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical { height: 0; }"
                 "QPushButton#blotterRowRefresh { background: transparent; color: %6; border: 1px solid %3;"
                 "  font-size:" + fincept::ui::fs(11) + "; }"

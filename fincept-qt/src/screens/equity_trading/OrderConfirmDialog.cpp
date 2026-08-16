@@ -197,7 +197,7 @@ OrderConfirmDialog::OrderConfirmDialog(QWidget* parent, const UnifiedOrder& orde
     send_btn_->setCursor(Qt::PointingHandCursor);
     send_btn_->setAccessibleName(tr("Send order to broker"));
     send_btn_->setStyleSheet(QString("QPushButton{background:%1;color:#000;font-weight:700;"
-                                     "padding:6px 20px;border:none;}")
+                                     "padding:" + fincept::ui::pxs(6) + " " + fincept::ui::pxs(20) + ";border:none;}")
                                  .arg(side_color));
     // CANCEL is the default and holds focus: a stray Enter (the trader just
     // pressed Enter in the quantity box) must never fire a live order. The send

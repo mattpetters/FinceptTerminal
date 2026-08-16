@@ -37,7 +37,19 @@ QString scaled_font_size(int design_px) {
 }
 
 QString scale_qss_font_sizes(const QString& qss) {
-    static const QRegularExpression re(QStringLiteral("font-size:\\s*(\\d+)px"));
+    // Scales every length that has to grow with the text: the font itself, the
+    // box metrics that constrain it, and the padding around it. A rule like
+    // `min-height: 24px; max-height: 24px` clips descenders at a 20px font no
+    // matter how correct the font-size is, so scaling font-size alone is not
+    // enough — that pair is exactly what cropped the dock tab labels.
+    //
+    // Values below 4px are left alone: those are hairlines, 1px borders and
+    // `height: 0` resets, none of which should grow.
+    static const QRegularExpression re(QStringLiteral(
+        "(font-size|min-height|max-height|min-width|max-width|height|width|padding|margin)"
+        ":\\s*([0-9]+px(?:\\s+[0-9]+px){0,3})"));
+    static const QRegularExpression num(QStringLiteral("([0-9]+)px"));
+
     QString out;
     out.reserve(qss.size());
     qsizetype last = 0;
@@ -45,7 +57,21 @@ QString scale_qss_font_sizes(const QString& qss) {
     while (it.hasNext()) {
         const auto m = it.next();
         out += qss.mid(last, m.capturedStart() - last);
-        out += QStringLiteral("font-size: ") + scaled_font_size(m.captured(1).toInt());
+
+        QString values = m.captured(2);
+        QString scaled;
+        qsizetype vlast = 0;
+        auto vit = num.globalMatch(values);
+        while (vit.hasNext()) {
+            const auto vm = vit.next();
+            scaled += values.mid(vlast, vm.capturedStart() - vlast);
+            const int v = vm.captured(1).toInt();
+            scaled += (v < 4 ? QString::number(v) : QString::number(scaled_px(v))) + QStringLiteral("px");
+            vlast = vm.capturedEnd();
+        }
+        scaled += values.mid(vlast);
+
+        out += m.captured(1) + QStringLiteral(": ") + scaled;
         last = m.capturedEnd();
     }
     out += qss.mid(last);

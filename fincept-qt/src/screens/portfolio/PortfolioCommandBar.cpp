@@ -158,7 +158,7 @@ void PortfolioCommandBar::build_portfolio_selector() {
     portfolio_list_ = new QListWidget;
     portfolio_list_->setFixedHeight(fincept::ui::scaled_px(180));
     portfolio_list_->setStyleSheet(QString("QListWidget { background:%1; color:%2; border:none; font-size:" + fincept::ui::fs(11) + "; }"
-                                           "QListWidget::item { padding:5px 8px; }"
+                                           "QListWidget::item { padding:" + fincept::ui::pxs(5) + " " + fincept::ui::pxs(8) + "; }"
                                            "QListWidget::item:selected { background:%3; color:%4; }"
                                            "QListWidget::item:hover { background:%5; }")
                                        .arg(ui::colors::BG_BASE(), ui::colors::TEXT_PRIMARY(), ui::colors::AMBER_DIM(),
@@ -232,10 +232,10 @@ void PortfolioCommandBar::build_overflow_menu() {
 
     overflow_menu_ = new QMenu(this);
     overflow_menu_->setStyleSheet(QString("QMenu { background:%1; color:%2; border:1px solid %3;"
-                                          "  padding:4px; font-size:" + fincept::ui::fs(11) + "; }"
-                                          "QMenu::item { padding:6px 16px; }"
+                                          "  padding:" + fincept::ui::pxs(4) + "; font-size:" + fincept::ui::fs(11) + "; }"
+                                          "QMenu::item { padding:" + fincept::ui::pxs(6) + " " + fincept::ui::pxs(16) + "; }"
                                           "QMenu::item:selected { background:%4; color:%5; }"
-                                          "QMenu::separator { height:1px; background:%3; margin:4px 8px; }")
+                                          "QMenu::separator { height:1px; background:%3; margin:" + fincept::ui::pxs(4) + " " + fincept::ui::pxs(8) + "; }")
                                       .arg(ui::colors::BG_SURFACE(), ui::colors::TEXT_PRIMARY(),
                                            ui::colors::BORDER_DIM(), ui::colors::AMBER_DIM(), ui::colors::AMBER()));
 
@@ -384,8 +384,8 @@ void PortfolioCommandBar::apply_row1_styles() {
 
     interval_cb_->setStyleSheet(
         QString("QComboBox { background:%1; color:%2; border:1px solid %3;"
-                "  padding:0 6px; font-size:" + fincept::ui::fs(11) + "; font-weight:600; min-width:42px; }"
-                "QComboBox::drop-down { border:none; width:14px; }"
+                "  padding:0 6px; font-size:" + fincept::ui::fs(11) + "; font-weight:600; min-width:" + fincept::ui::pxs(42) + "; }"
+                "QComboBox::drop-down { border:none; width:" + fincept::ui::pxs(14) + "; }"
                 "QComboBox QAbstractItemView { background:%1; color:%2; selection-background-color:%4; }")
             .arg(ui::colors::BG_RAISED(), ui::colors::TEXT_SECONDARY(), ui::colors::BORDER_DIM(),
                  ui::colors::AMBER_DIM()));

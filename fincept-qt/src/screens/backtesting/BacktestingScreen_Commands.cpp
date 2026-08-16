@@ -133,7 +133,7 @@ void BacktestingScreen::update_command_buttons() {
         // P7: only 2 of the 11 command pills change skin per command switch —
         // skip the identical 9 rather than reparsing every stylesheet each time.
         const QString cmd_ss =
-            QString("QPushButton { text-align:left; padding:6px 10px; border:none;"
+            QString("QPushButton { text-align:left; padding:" + fincept::ui::pxs(6) + " " + fincept::ui::pxs(10) + "; border:none;"
                     "border-left:1px solid %1; color:%2;"
                     "font-size:%3px; font-family:%4; font-weight:%5; background:%6; }"
                     "QPushButton:hover { background:rgba(%7,0.1); color:%8; }"

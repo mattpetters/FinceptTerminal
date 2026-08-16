@@ -63,13 +63,13 @@ FnoHeaderBar::FnoHeaderBar(QWidget* parent) : QWidget(parent) {
             "#fnoHdrValuePos { color:%5; font-size:" + fincept::ui::fs(13) + "; font-weight:700; background:transparent; }"
             "#fnoHdrValueNeg { color:%6; font-size:" + fincept::ui::fs(13) + "; font-weight:700; background:transparent; }"
             "#fnoHdrStatus { color:%3; font-size:" + fincept::ui::fs(9) + "; background:transparent; }"
-            "QComboBox { background:%7; color:%4; border:1px solid %8; padding:3px 8px; font-size:" + fincept::ui::fs(11) + "; "
-            "min-width:90px; }"
+            "QComboBox { background:%7; color:%4; border:1px solid %8; padding:3px " + fincept::ui::pxs(8) + "; font-size:" + fincept::ui::fs(11) + "; "
+            "min-width:" + fincept::ui::pxs(90) + "; }"
             "QComboBox:hover { border-color:%2; }"
-            "QComboBox::drop-down { border:none; width:18px; }"
+            "QComboBox::drop-down { border:none; width:" + fincept::ui::pxs(18) + "; }"
             "QComboBox QAbstractItemView { background:%1; color:%4; border:1px solid %8; "
             "selection-background-color:%2; }"
-            "#fnoRefreshBtn { background:%2; color:%7; border:none; padding:5px 12px; font-size:" + fincept::ui::fs(9) + "; "
+            "#fnoRefreshBtn { background:%2; color:%7; border:none; padding:" + fincept::ui::pxs(5) + " " + fincept::ui::pxs(12) + "; font-size:" + fincept::ui::fs(9) + "; "
             "                 font-weight:700; letter-spacing:0.5px; }"
             "#fnoRefreshBtn:hover { background:%4; color:%7; }")
             .arg(colors::BG_RAISED(), colors::AMBER(), colors::TEXT_SECONDARY(), colors::TEXT_PRIMARY(),

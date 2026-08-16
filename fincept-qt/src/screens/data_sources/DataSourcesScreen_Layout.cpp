@@ -127,7 +127,7 @@ QWidget* DataSourcesScreen::build_screen_header() {
     auto* sep = new QFrame;
     sep->setFrameShape(QFrame::VLine);
     sep->setFixedWidth(1);
-    sep->setStyleSheet(QString("background:%1;margin:8px 12px;").arg(col::BORDER_DIM()));
+    sep->setStyleSheet(QString("background:%1;margin:" + fincept::ui::pxs(8) + " " + fincept::ui::pxs(12) + ";").arg(col::BORDER_DIM()));
     hl->addWidget(sep);
 
     header_subtitle_ = new QLabel(tr("%1 CONNECTORS").arg(ConnectorRegistry::instance().count()));
@@ -181,7 +181,7 @@ QWidget* DataSourcesScreen::build_screen_header() {
     auto* sep2 = new QFrame;
     sep2->setFrameShape(QFrame::VLine);
     sep2->setFixedWidth(1);
-    sep2->setStyleSheet(QString("background:%1;margin:8px 0;").arg(col::BORDER_DIM()));
+    sep2->setStyleSheet(QString("background:%1;margin:" + fincept::ui::pxs(8) + " 0;").arg(col::BORDER_DIM()));
     hl->addWidget(sep2);
     hl->addSpacing(12);
 
@@ -420,13 +420,13 @@ QWidget* DataSourcesScreen::build_connector_panel() {
     connector_table_->horizontalHeader()->setSectionResizeMode(4, QHeaderView::Fixed);
     connector_table_->horizontalHeader()->setSectionResizeMode(5, QHeaderView::Fixed);
     connector_table_->horizontalHeader()->setSectionResizeMode(6, QHeaderView::Fixed);
-    connector_table_->setColumnWidth(0, 38);
-    connector_table_->setColumnWidth(3, 52);
-    connector_table_->setColumnWidth(4, 56);
-    connector_table_->setColumnWidth(5, 52);
-    connector_table_->setColumnWidth(6, 52);
+    connector_table_->setColumnWidth(0, fincept::ui::scaled_px(38));
+    connector_table_->setColumnWidth(3, fincept::ui::scaled_px(52));
+    connector_table_->setColumnWidth(4, fincept::ui::scaled_px(56));
+    connector_table_->setColumnWidth(5, fincept::ui::scaled_px(52));
+    connector_table_->setColumnWidth(6, fincept::ui::scaled_px(52));
     connector_table_->verticalHeader()->setVisible(false);
-    connector_table_->verticalHeader()->setDefaultSectionSize(26);
+    connector_table_->verticalHeader()->setDefaultSectionSize(fincept::ui::scaled_px(26));
     connector_table_->setShowGrid(false);
     connector_table_->setSelectionBehavior(QAbstractItemView::SelectRows);
     connector_table_->setSelectionMode(QAbstractItemView::SingleSelection);
@@ -558,10 +558,10 @@ QWidget* DataSourcesScreen::build_detail_panel() {
     field_table_->horizontalHeader()->setSectionResizeMode(0, QHeaderView::Stretch);
     field_table_->horizontalHeader()->setSectionResizeMode(1, QHeaderView::Fixed);
     field_table_->horizontalHeader()->setSectionResizeMode(2, QHeaderView::Fixed);
-    field_table_->setColumnWidth(1, 58);
-    field_table_->setColumnWidth(2, 38);
+    field_table_->setColumnWidth(1, fincept::ui::scaled_px(58));
+    field_table_->setColumnWidth(2, fincept::ui::scaled_px(38));
     field_table_->verticalHeader()->setVisible(false);
-    field_table_->verticalHeader()->setDefaultSectionSize(24);
+    field_table_->verticalHeader()->setDefaultSectionSize(fincept::ui::scaled_px(24));
     field_table_->setShowGrid(false);
     field_table_->setSelectionMode(QAbstractItemView::NoSelection);
     field_table_->setEditTriggers(QAbstractItemView::NoEditTriggers);
@@ -737,12 +737,12 @@ QWidget* DataSourcesScreen::build_connections_page() {
     connections_table_->horizontalHeader()->setSectionResizeMode(5, QHeaderView::Fixed);
     connections_table_->horizontalHeader()->setSectionResizeMode(6, QHeaderView::ResizeToContents);
     connections_table_->horizontalHeader()->setSectionResizeMode(7, QHeaderView::Fixed);
-    connections_table_->setColumnWidth(0, 32);
-    connections_table_->setColumnWidth(4, 54);
-    connections_table_->setColumnWidth(5, 54);
-    connections_table_->setColumnWidth(7, 140);
+    connections_table_->setColumnWidth(0, fincept::ui::scaled_px(32));
+    connections_table_->setColumnWidth(4, fincept::ui::scaled_px(54));
+    connections_table_->setColumnWidth(5, fincept::ui::scaled_px(54));
+    connections_table_->setColumnWidth(7, fincept::ui::scaled_px(140));
     connections_table_->verticalHeader()->setVisible(false);
-    connections_table_->verticalHeader()->setDefaultSectionSize(26);
+    connections_table_->verticalHeader()->setDefaultSectionSize(fincept::ui::scaled_px(26));
     connections_table_->setShowGrid(false);
     connections_table_->setSelectionBehavior(QAbstractItemView::SelectRows);
     connections_table_->setSelectionMode(QAbstractItemView::ExtendedSelection);

@@ -92,7 +92,7 @@ void ScreenerWidget::apply_styles() {
     filter_lbl_->setStyleSheet(QString("color: %1; font-size:" + fincept::ui::fs(9) + "; font-weight: bold; background: transparent;")
                                    .arg(ui::colors::TEXT_TERTIARY()));
     filter_combo_->setStyleSheet(
-        QString("QComboBox { background: %1; color: %2; border: 1px solid %3; font-size:" + fincept::ui::fs(10) + "; padding: 2px 6px; }"
+        QString("QComboBox { background: %1; color: %2; border: 1px solid %3; font-size:" + fincept::ui::fs(10) + "; padding:2px " + fincept::ui::pxs(6) + "; }"
                 "QComboBox::drop-down { border: none; }"
                 "QComboBox QAbstractItemView { background: %1; color: %2; border: 1px solid %3; }")
             .arg(ui::colors::BG_BASE())
@@ -111,8 +111,8 @@ void ScreenerWidget::apply_styles() {
 
     scroll_->setStyleSheet(
         "QScrollArea { border: none; background: transparent; }"
-        "QScrollBar:vertical { width: 4px; background: transparent; }" +
-        QString("QScrollBar::handle:vertical { background: %1; border-radius: 2px; min-height: 20px; }")
+        "QScrollBar:vertical { width:" + fincept::ui::pxs(4) + "; background: transparent; }" +
+        QString("QScrollBar::handle:vertical { background: %1; border-radius: 2px; min-height:" + fincept::ui::pxs(20) + "; }")
             .arg(ui::colors::BORDER_MED()) +
         "QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical { height: 0; }");
 
@@ -133,7 +133,7 @@ void ScreenerWidget::apply_styles() {
                     "#screenerList QLabel#scChgNeg{color:%5;font-weight:bold;}"
                     "#screenerList QLabel#scChgFlat{color:%3;font-weight:bold;}"
                     "#screenerList QLabel#scVol{color:%6;}"
-                    "#screenerList QLabel#scEmpty{color:%7;font-size:" + fincept::ui::fs(11) + ";padding:20px;}")
+                    "#screenerList QLabel#scEmpty{color:%7;font-size:" + fincept::ui::fs(11) + ";padding:" + fincept::ui::pxs(20) + ";}")
                 .arg(ui::colors::BG_RAISED(), ui::colors::INFO(), ui::colors::TEXT_PRIMARY(), ui::colors::POSITIVE(),
                      ui::colors::NEGATIVE(), ui::colors::TEXT_SECONDARY(), ui::colors::TEXT_TERTIARY()));
     }

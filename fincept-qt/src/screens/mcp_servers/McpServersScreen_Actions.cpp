@@ -500,7 +500,7 @@ void McpServersScreen::refresh_tools() {
         tools_table_->setItem(row, 2, si);
         tools_table_->setItem(row, 3, new QTableWidgetItem(tr("internal")));
         tools_table_->setItem(row, 4, new QTableWidgetItem(t.description));
-        tools_table_->setRowHeight(row, 26);
+        tools_table_->setRowHeight(row, fincept::ui::scaled_px(26));
         ++row;
     }
     for (const auto& t : external_tools) {
@@ -515,7 +515,7 @@ void McpServersScreen::refresh_tools() {
         tools_table_->setItem(row, 2, si);
         tools_table_->setItem(row, 3, new QTableWidgetItem(tr("external")));
         tools_table_->setItem(row, 4, new QTableWidgetItem(t.description));
-        tools_table_->setRowHeight(row, 26);
+        tools_table_->setRowHeight(row, fincept::ui::scaled_px(26));
         ++row;
     }
 

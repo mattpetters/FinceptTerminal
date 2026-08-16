@@ -401,7 +401,7 @@ void MAAnalyticsScreen::update_sidebar_selection() {
         const auto& mod = modules_[i];
         bool active = (i == active_index_);
         auto rgb = QString("%1,%2,%3").arg(mod.color.red()).arg(mod.color.green()).arg(mod.color.blue());
-        module_buttons_[i]->setStyleSheet(QString("QPushButton { text-align:left; padding:8px 12px; border:none;"
+        module_buttons_[i]->setStyleSheet(QString("QPushButton { text-align:left; padding:" + fincept::ui::pxs(8) + " " + fincept::ui::pxs(12) + "; border:none;"
                                                   "border-left:2px solid %1; color:%2;"
                                                   "font-size:%3px; font-family:%4; font-weight:%5;"
                                                   "background:%6; }"
@@ -423,7 +423,7 @@ void MAAnalyticsScreen::update_sidebar_selection() {
         bool active = (i == active_index_);
         auto rgb = QString("%1,%2,%3").arg(mod.color.red()).arg(mod.color.green()).arg(mod.color.blue());
         quick_buttons_[i]->setStyleSheet(QString("QPushButton { color:%1; font-size:%2px; font-family:%3;"
-                                                 "padding:4px 8px; border:1px solid %4;"
+                                                 "padding:" + fincept::ui::pxs(4) + " " + fincept::ui::pxs(8) + "; border:1px solid %4;"
                                                  "background:%5; font-weight:%6; }"
                                                  "QPushButton:hover { background:rgba(%7,0.1); color:%8; }")
                                              .arg(active ? mod.color.name() : ui::colors::TEXT_TERTIARY())
@@ -492,7 +492,7 @@ void MAAnalyticsScreen::refresh_theme() {
     // Brand badge — uses theme accent
     if (brand_label_)
         brand_label_->setStyleSheet(QString("color:%1; font-size:%2px; font-weight:700; font-family:%3;"
-                                            "padding:2px 6px; background:rgba(%4,0.08);"
+                                            "padding:2px " + fincept::ui::pxs(6) + "; background:rgba(%4,0.08);"
                                             "border:1px solid rgba(%4,0.25);")
                                         .arg(ui::colors::AMBER())
                                         .arg(ui::fonts::TINY())
@@ -510,7 +510,7 @@ void MAAnalyticsScreen::refresh_theme() {
     // Ready badge
     if (ready_label_) {
         QColor pos(ui::colors::POSITIVE());
-        ready_label_->setStyleSheet(QString("color:%1; font-size:%2px; font-family:%3; padding:2px 6px;"
+        ready_label_->setStyleSheet(QString("color:%1; font-size:%2px; font-family:%3; padding:2px " + fincept::ui::pxs(6) + ";"
                                             "background:rgba(%4,0.08); border:1px solid rgba(%4,0.25);")
                                         .arg(ui::colors::POSITIVE())
                                         .arg(ui::fonts::TINY())
@@ -548,7 +548,7 @@ void MAAnalyticsScreen::refresh_theme() {
         auto cat_labels = left_panel_->findChildren<QLabel*>("maCategoryLabel");
         for (auto* cat : cat_labels)
             cat->setStyleSheet(QString("color:%1; font-size:%2px; font-weight:700; font-family:%3;"
-                                       "padding:8px 12px 4px 12px; letter-spacing:1px;")
+                                       "padding:" + fincept::ui::pxs(8) + " " + fincept::ui::pxs(12) + " " + fincept::ui::pxs(4) + " " + fincept::ui::pxs(12) + "; letter-spacing:1px;")
                                    .arg(ui::colors::TEXT_TERTIARY())
                                    .arg(ui::fonts::TINY())
                                    .arg(ui::fonts::DATA_FAMILY()));
@@ -582,7 +582,7 @@ void MAAnalyticsScreen::refresh_theme() {
 
     // Stats card
     if (stats_card_)
-        stats_card_->setStyleSheet(QString("background:%1; border:1px solid %2; padding:8px;")
+        stats_card_->setStyleSheet(QString("background:%1; border:1px solid %2; padding:" + fincept::ui::pxs(8) + ";")
                                        .arg(ui::colors::BG_RAISED())
                                        .arg(ui::colors::BORDER_DIM()));
 
@@ -613,7 +613,7 @@ void MAAnalyticsScreen::refresh_theme() {
     // Tips label
     if (tips_label_)
         tips_label_->setStyleSheet(QString("color:%1; font-size:%2px; font-family:%3; line-height:1.4;"
-                                           "background:%4; border:1px solid %5; padding:8px;")
+                                           "background:%4; border:1px solid %5; padding:" + fincept::ui::pxs(8) + ";")
                                        .arg(ui::colors::TEXT_TERTIARY())
                                        .arg(ui::fonts::TINY())
                                        .arg(ui::fonts::DATA_FAMILY())

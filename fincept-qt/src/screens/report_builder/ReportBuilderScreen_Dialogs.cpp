@@ -58,9 +58,9 @@ void ReportBuilderScreen::show_recent_dialog() {
     dlg->setMinimumWidth(fincept::ui::scaled_px(500));
     dlg->setStyleSheet(QString("QDialog { background: %1; color: %2; }"
                                "QListWidget { background: %3; color: %2; border: 1px solid %4; }"
-                               "QListWidget::item { padding: 6px; }"
+                               "QListWidget::item { padding:" + fincept::ui::pxs(6) + "; }"
                                "QListWidget::item:selected { background: %5; }"
-                               "QPushButton { background: %3; color: %2; border: 1px solid %4; padding: 6px 16px; }"
+                               "QPushButton { background: %3; color: %2; border: 1px solid %4; padding:" + fincept::ui::pxs(6) + " " + fincept::ui::pxs(16) + "; }"
                                "QPushButton:hover { background: %5; }")
                            .arg(ui::colors::DARK(), ui::colors::WHITE(), ui::colors::PANEL(), ui::colors::BORDER(),
                                 ui::colors::BG_RAISED()));
@@ -159,9 +159,9 @@ void ReportBuilderScreen::show_template_dialog() {
     dlg->setMinimumSize(fincept::ui::scaled_px(680), fincept::ui::scaled_px(520));
     dlg->setStyleSheet(QString("QDialog    { background: %1; color: %2; }"
                                "QListWidget { background: %3; color: %2; border: 1px solid %4; }"
-                               "QListWidget::item { padding: 6px 8px; font-size:" + fincept::ui::fs(12) + "; }"
+                               "QListWidget::item { padding:" + fincept::ui::pxs(6) + " " + fincept::ui::pxs(8) + "; font-size:" + fincept::ui::fs(12) + "; }"
                                "QListWidget::item:selected { background: %5; color: %6; }"
-                               "QPushButton { background: %3; color: %2; border: 1px solid %4; padding: 6px 16px; }"
+                               "QPushButton { background: %3; color: %2; border: 1px solid %4; padding:" + fincept::ui::pxs(6) + " " + fincept::ui::pxs(16) + "; }"
                                "QPushButton:hover { background: %5; }"
                                "QLabel { background: transparent; }")
                            .arg(ui::colors::DARK(), ui::colors::WHITE(), ui::colors::PANEL(), ui::colors::BORDER(),
@@ -263,7 +263,7 @@ void ReportBuilderScreen::show_theme_dialog() {
     dlg->setMinimumWidth(fincept::ui::scaled_px(380));
     dlg->setStyleSheet(
         QString("QDialog { background: %1; color: %2; }"
-                "QComboBox, QPushButton { background: %3; color: %2; border: 1px solid %4; padding: 4px 8px; }"
+                "QComboBox, QPushButton { background: %3; color: %2; border: 1px solid %4; padding:" + fincept::ui::pxs(4) + " " + fincept::ui::pxs(8) + "; }"
                 "QLabel { background: transparent; color: %2; }")
             .arg(ui::colors::DARK(), ui::colors::WHITE(), ui::colors::PANEL(), ui::colors::BORDER()));
 
@@ -312,9 +312,9 @@ void ReportBuilderScreen::show_metadata_dialog() {
     dlg->setWindowTitle(tr("Report Metadata"));
     dlg->setMinimumWidth(fincept::ui::scaled_px(420));
     dlg->setStyleSheet(QString("QDialog { background: %1; color: %2; }"
-                               "QLineEdit { background: %3; color: %2; border: 1px solid %4; padding: 4px; }"
+                               "QLineEdit { background: %3; color: %2; border: 1px solid %4; padding:" + fincept::ui::pxs(4) + "; }"
                                "QLabel { background: transparent; color: %2; }"
-                               "QPushButton { background: %3; color: %2; border: 1px solid %4; padding: 6px 16px; }"
+                               "QPushButton { background: %3; color: %2; border: 1px solid %4; padding:" + fincept::ui::pxs(6) + " " + fincept::ui::pxs(16) + "; }"
                                "QPushButton:hover { background: %5; }")
                            .arg(ui::colors::DARK(), ui::colors::WHITE(), ui::colors::PANEL(), ui::colors::BORDER(),
                                 ui::colors::BG_RAISED()));

@@ -88,8 +88,8 @@ void AiChatScreen::refresh_theme() {
     if (scroll_area_)
         scroll_area_->setStyleSheet(
             QString("QScrollArea{background:%1;border:none;}"
-                    "QScrollBar:vertical{background:transparent;width:5px;margin:2px;}"
-                    "QScrollBar::handle:vertical{background:%2;border-radius:0px;min-height:30px;}"
+                    "QScrollBar:vertical{background:transparent;width:" + fincept::ui::pxs(5) + ";margin:2px;}"
+                    "QScrollBar::handle:vertical{background:%2;border-radius:0px;min-height:" + fincept::ui::pxs(30) + ";}"
                     "QScrollBar::handle:vertical:hover{background:%3;}"
                     "QScrollBar::add-line:vertical,QScrollBar::sub-line:vertical{height:0;}")
                 .arg(col::BG_BASE(), col::BORDER_MED(), col::BORDER_BRIGHT()));
@@ -97,7 +97,7 @@ void AiChatScreen::refresh_theme() {
     // Input box
     if (input_box_)
         input_box_->setStyleSheet(QString("QPlainTextEdit{background:%1;color:%2;border:1px solid %3;"
-                                          "border-radius:0px;padding:8px 14px;font-size:%4px;}"
+                                          "border-radius:0px;padding:" + fincept::ui::pxs(8) + " " + fincept::ui::pxs(14) + ";font-size:%4px;}"
                                           "QPlainTextEdit:focus{border-color:%5;}")
                                       .arg(col::BG_BASE(), col::TEXT_PRIMARY(), col::BORDER_MED())
                                       .arg(fnt::BODY())

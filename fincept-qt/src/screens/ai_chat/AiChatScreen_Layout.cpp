@@ -119,7 +119,7 @@ void AiChatScreen::build_sidebar() {
     search_edit_->setPlaceholderText(tr("Search sessions..."));
     search_edit_->setFixedHeight(fincept::ui::scaled_px(30));
     search_edit_->setStyleSheet(QString("QLineEdit{background:%1;color:%2;border:1px solid %3;"
-                                        "border-radius:0px;padding:2px 10px;font-size:%4px;}"
+                                        "border-radius:0px;padding:2px " + fincept::ui::pxs(10) + ";font-size:%4px;}"
                                         "QLineEdit:focus{border-color:%5;}")
                                     .arg(col::BG_BASE(), col::TEXT_PRIMARY(), col::BORDER_MED())
                                     .arg(fnt::SMALL())
@@ -133,12 +133,12 @@ void AiChatScreen::build_sidebar() {
     session_list_->setWordWrap(false);
     session_list_->setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
     session_list_->setStyleSheet(QString("QListWidget{background:%1;border:none;outline:none;}"
-                                         "QListWidget::item{padding:10px 14px;border-bottom:1px solid %2;"
+                                         "QListWidget::item{padding:" + fincept::ui::pxs(10) + " " + fincept::ui::pxs(14) + ";border-bottom:1px solid %2;"
                                          "color:%3;font-size:%4px;}"
                                          "QListWidget::item:selected{background:rgba(217,119,6,0.10);"
                                          "border-left:3px solid %5;color:%6;}"
                                          "QListWidget::item:hover:!selected{background:rgba(255,255,255,0.03);}"
-                                         "QScrollBar:vertical{background:transparent;width:4px;}"
+                                         "QScrollBar:vertical{background:transparent;width:" + fincept::ui::pxs(4) + ";}"
                                          "QScrollBar::handle:vertical{background:%7;border-radius:0px;}"
                                          "QScrollBar::add-line:vertical,QScrollBar::sub-line:vertical{height:0;}")
                                      .arg(col::BG_SURFACE(), col::BORDER_DIM(), col::TEXT_SECONDARY())
@@ -221,8 +221,8 @@ void AiChatScreen::build_chat_area() {
     scroll_area_->setWidgetResizable(true);
     scroll_area_->setFrameShape(QFrame::NoFrame);
     scroll_area_->setStyleSheet(QString("QScrollArea{background:%1;border:none;}"
-                                        "QScrollBar:vertical{background:transparent;width:5px;margin:2px;}"
-                                        "QScrollBar::handle:vertical{background:%2;border-radius:0px;min-height:30px;}"
+                                        "QScrollBar:vertical{background:transparent;width:" + fincept::ui::pxs(5) + ";margin:2px;}"
+                                        "QScrollBar::handle:vertical{background:%2;border-radius:0px;min-height:" + fincept::ui::pxs(30) + ";}"
                                         "QScrollBar::handle:vertical:hover{background:%3;}"
                                         "QScrollBar::add-line:vertical,QScrollBar::sub-line:vertical{height:0;}")
                                     .arg(col::BG_BASE(), col::BORDER_MED(), col::BORDER_BRIGHT()));
@@ -339,7 +339,7 @@ QWidget* AiChatScreen::build_header_bar() {
     // Active model pill
     hdr_model_lbl_ = new QLabel(tr("No model"));
     hdr_model_lbl_->setStyleSheet(QString("color:%1;font-size:%2px;background:%3;border:1px solid %4;"
-                                          "border-radius:0px;padding:2px 8px;")
+                                          "border-radius:0px;padding:2px " + fincept::ui::pxs(8) + ";")
                                       .arg(col::TEXT_SECONDARY())
                                       .arg(fnt::TINY())
                                       .arg(col::BG_BASE(), col::BORDER_MED()));
@@ -420,7 +420,7 @@ QWidget* AiChatScreen::build_welcome() {
         auto* btn = new QPushButton;
         btn->setCursor(Qt::PointingHandCursor);
         btn->setStyleSheet(QString("QPushButton{background:%1;border:1px solid %2;border-radius:0px;"
-                                   "padding:12px 14px;text-align:left;}"
+                                   "padding:" + fincept::ui::pxs(12) + " " + fincept::ui::pxs(14) + ";text-align:left;}"
                                    "QPushButton:hover{background:%3;border-color:%4;}")
                                .arg(col::BG_RAISED(), col::BORDER_DIM(), col::BG_HOVER(), col::BORDER_BRIGHT()));
 
@@ -467,7 +467,7 @@ QWidget* AiChatScreen::build_input_area() {
     input_box_->setFixedHeight(fincept::ui::scaled_px(44));
     input_box_->setVerticalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
     input_box_->setStyleSheet(QString("QPlainTextEdit{background:%1;color:%2;border:1px solid %3;"
-                                      "border-radius:0px;padding:8px 14px;font-size:%4px;}"
+                                      "border-radius:0px;padding:" + fincept::ui::pxs(8) + " " + fincept::ui::pxs(14) + ";font-size:%4px;}"
                                       "QPlainTextEdit:focus{border-color:%5;}")
                                   .arg(col::BG_BASE(), col::TEXT_PRIMARY(), col::BORDER_MED())
                                   .arg(fnt::BODY())
@@ -503,7 +503,7 @@ QWidget* AiChatScreen::build_input_area() {
     attach_badge_->setVisible(false);
     attach_badge_->setMaximumWidth(fincept::ui::scaled_px(160));
     attach_badge_->setStyleSheet(QString("color:%1;font-size:" + fincept::ui::fs(10) + ";background:rgba(217,119,6,0.12);"
-                                         "border:1px solid #78350f;border-radius:0px;padding:2px 6px;%2")
+                                         "border:1px solid #78350f;border-radius:0px;padding:2px " + fincept::ui::pxs(6) + ";%2")
                                      .arg(col::AMBER(), "font-family:'Consolas',monospace;"));
     hl->addWidget(attach_badge_);
 

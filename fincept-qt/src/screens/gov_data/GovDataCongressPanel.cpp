@@ -27,16 +27,16 @@ static QString congress_extra_qss() {
     const auto& t = ThemeManager::instance().tokens();
     QString s;
     s += QString("QSpinBox { background:%1; color:%2; border:1px solid %3;"
-                 "  font-size:" + fincept::ui::fs(11) + "; padding:2px 6px; }")
+                 "  font-size:" + fincept::ui::fs(11) + "; padding:2px " + fincept::ui::pxs(6) + "; }")
              .arg(t.bg_base, t.text_primary, t.border_dim);
-    s += "QSpinBox::up-button, QSpinBox::down-button { width:14px; }";
+    s += "QSpinBox::up-button, QSpinBox::down-button { width:" + fincept::ui::pxs(14) + "; }";
     s += QString("QComboBox { background:%1; color:%2; border:1px solid %3;"
-                 "  font-size:" + fincept::ui::fs(11) + "; padding:2px 6px; }")
+                 "  font-size:" + fincept::ui::fs(11) + "; padding:2px " + fincept::ui::pxs(6) + "; }")
              .arg(t.bg_base, t.text_primary, t.border_dim);
     s += "QComboBox::drop-down { border:none; }";
     s += QString("QComboBox QAbstractItemView { background:%1; color:%2; border:1px solid %3; }")
              .arg(t.bg_raised, t.text_primary, t.border_dim);
-    s += QString("QTextBrowser { background:%1; color:%2; border:none; padding:16px; font-size:" + fincept::ui::fs(12) + "; }")
+    s += QString("QTextBrowser { background:%1; color:%2; border:none; padding:" + fincept::ui::pxs(16) + "; font-size:" + fincept::ui::fs(12) + "; }")
              .arg(t.bg_base, t.text_primary);
     return s;
 }
@@ -78,10 +78,10 @@ void GovDataCongressPanel::build_ui() {
     bills_table_->horizontalHeader()->setSectionResizeMode(4, QHeaderView::Stretch);
     for (int c : {0, 1, 2, 5})
         bills_table_->horizontalHeader()->setSectionResizeMode(c, QHeaderView::Fixed);
-    bills_table_->setColumnWidth(0, 80);
-    bills_table_->setColumnWidth(1, 60);
-    bills_table_->setColumnWidth(2, 70);
-    bills_table_->setColumnWidth(5, 100);
+    bills_table_->setColumnWidth(0, fincept::ui::scaled_px(80));
+    bills_table_->setColumnWidth(1, fincept::ui::scaled_px(60));
+    bills_table_->setColumnWidth(2, fincept::ui::scaled_px(70));
+    bills_table_->setColumnWidth(5, fincept::ui::scaled_px(100));
     configure_table(bills_table_);
     connect(bills_table_, &QTableWidget::cellDoubleClicked, this, &GovDataCongressPanel::on_bill_clicked);
     content_stack_->addWidget(bills_table_);
@@ -378,7 +378,7 @@ void GovDataCongressPanel::populate_bill_detail(const QJsonObject& json) {
 
     const auto& tk = ThemeManager::instance().tokens();
     detail_browser_->setHtml(QString("<html><body style='background:%1; color:%2; font-family:%3,monospace;"
-                                     " font-size:" + fincept::ui::fs(12) + "; padding:16px;'>")
+                                     " font-size:" + fincept::ui::fs(12) + "; padding:" + fincept::ui::pxs(16) + ";'>")
                                  .arg(tk.bg_base, tk.text_primary, tk.font_family) +
                              html + "</body></html>");
     back_btn_->setVisible(true);

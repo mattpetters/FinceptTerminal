@@ -115,7 +115,7 @@ QTableWidget* fort_weights_table(const QJsonArray& weights, QWidget* parent) {
                                                : ui::colors::TEXT_SECONDARY()));
         pi->setTextAlignment(Qt::AlignRight | Qt::AlignVCenter);
         table->setItem(i, 2, pi);
-        table->setRowHeight(i, 24);
+        table->setRowHeight(i, fincept::ui::scaled_px(24));
     }
     return table;
 }
@@ -512,7 +512,7 @@ void QuantModulePanel::display_fortitudo_result(const QString& command, const QJ
         auto* lbl = new QLabel(tr("Operations: %1").arg(names.join(", ")));
         lbl->setWordWrap(true);
         lbl->setStyleSheet(QString("color:%1; font-size:" + fincept::ui::fs(10) + "; font-family:'Courier New';"
-                                   "padding:8px 10px; background:%2; border:1px solid %3;")
+                                   "padding:" + fincept::ui::pxs(8) + " " + fincept::ui::pxs(10) + "; background:%2; border:1px solid %3;")
                                .arg(ui::colors::TEXT_SECONDARY(), ui::colors::BG_SURFACE(), ui::colors::BORDER_DIM()));
         results_layout_->addWidget(lbl);
         status_label_->setText(tr("Fortitudo backend ready"));
@@ -623,10 +623,10 @@ void QuantModulePanel::display_fortitudo_result(const QString& command, const QJ
                     it->setTextAlignment(Qt::AlignRight | Qt::AlignVCenter);
                     mt->setItem(r, c + 1, it);
                 }
-                mt->setRowHeight(r, 22);
+                mt->setRowHeight(r, fincept::ui::scaled_px(22));
             }
             auto* mlbl = new QLabel(tr("PER-ASSET MOMENTS"));
-            mlbl->setStyleSheet(QString("color:%1; font-size:" + fincept::ui::fs(10) + "; font-weight:700; padding:4px 0 0 2px;")
+            mlbl->setStyleSheet(QString("color:%1; font-size:" + fincept::ui::fs(10) + "; font-weight:700; padding:" + fincept::ui::pxs(4) + " 0 0 2px;")
                                     .arg(ui::colors::TEXT_TERTIARY()));
             results_layout_->addWidget(mlbl);
             results_layout_->addWidget(mt);
@@ -667,10 +667,10 @@ void QuantModulePanel::display_fortitudo_result(const QString& command, const QJ
                     }
                     ct->setItem(r, c + 1, it);
                 }
-                ct->setRowHeight(r, 22);
+                ct->setRowHeight(r, fincept::ui::scaled_px(22));
             }
             auto* clbl = new QLabel(tr("CORRELATION MATRIX"));
-            clbl->setStyleSheet(QString("color:%1; font-size:" + fincept::ui::fs(10) + "; font-weight:700; padding:4px 0 0 2px;")
+            clbl->setStyleSheet(QString("color:%1; font-size:" + fincept::ui::fs(10) + "; font-weight:700; padding:" + fincept::ui::pxs(4) + " 0 0 2px;")
                                     .arg(ui::colors::TEXT_TERTIARY()));
             results_layout_->addWidget(clbl);
             results_layout_->addWidget(ct);
@@ -697,7 +697,7 @@ void QuantModulePanel::display_fortitudo_result(const QString& command, const QJ
                                    .arg(objective.toUpper().replace('_', ' '))
                                    .arg(d.value("long_only").toBool() ? tr("YES") : tr("NO")));
         hdr->setStyleSheet(QString("color:%1; font-size:" + fincept::ui::fs(11) + "; font-family:'Courier New'; font-weight:700;"
-                                   "padding:8px 10px; background:%2; border-left:3px solid %3;")
+                                   "padding:" + fincept::ui::pxs(8) + " " + fincept::ui::pxs(10) + "; background:%2; border-left:3px solid %3;")
                                .arg(ui::colors::TEXT_PRIMARY(), ui::colors::BG_SURFACE(), accent));
         results_layout_->addWidget(hdr);
 
@@ -740,7 +740,7 @@ void QuantModulePanel::display_fortitudo_result(const QString& command, const QJ
         const QJsonArray weights = d.value("weights").toArray();
         if (!weights.isEmpty()) {
             auto* wlbl = new QLabel(tr("OPTIMAL WEIGHTS"));
-            wlbl->setStyleSheet(QString("color:%1; font-size:" + fincept::ui::fs(10) + "; font-weight:700; padding:4px 0 0 2px;")
+            wlbl->setStyleSheet(QString("color:%1; font-size:" + fincept::ui::fs(10) + "; font-weight:700; padding:" + fincept::ui::pxs(4) + " 0 0 2px;")
                                     .arg(ui::colors::TEXT_TERTIARY()));
             results_layout_->addWidget(wlbl);
             results_layout_->addWidget(fort_weights_table(weights, this));
@@ -766,7 +766,7 @@ void QuantModulePanel::display_fortitudo_result(const QString& command, const QJ
                                    .arg(d.value("n_assets").toInt())
                                    .arg(d.value("long_only").toBool() ? tr("YES") : tr("NO")));
         hdr->setStyleSheet(QString("color:%1; font-size:" + fincept::ui::fs(11) + "; font-family:'Courier New'; font-weight:700;"
-                                   "padding:8px 10px; background:%2; border-left:3px solid %3;")
+                                   "padding:" + fincept::ui::pxs(8) + " " + fincept::ui::pxs(10) + "; background:%2; border-left:3px solid %3;")
                                .arg(ui::colors::TEXT_PRIMARY(), ui::colors::BG_SURFACE(), accent));
         results_layout_->addWidget(hdr);
 
@@ -835,7 +835,7 @@ void QuantModulePanel::display_fortitudo_result(const QString& command, const QJ
                                   : ui::colors::NEGATIVE());
                 add_num(4, QString::number(avol * 100, 'f', 2) + "%  →  " + QString::number(aret * 100, 'f', 2) + "%",
                         gs_pos_neg_color(aret));
-                table->setRowHeight(i, 24);
+                table->setRowHeight(i, fincept::ui::scaled_px(24));
             }
             results_layout_->addWidget(table);
 
@@ -851,7 +851,7 @@ void QuantModulePanel::display_fortitudo_result(const QString& command, const QJ
                         with_pct.append(o);
                     }
                     auto* lbl = new QLabel(tr("MAX-SHARPE PORTFOLIO WEIGHTS  (★ Point #%1)").arg(max_sharpe_idx + 1));
-                    lbl->setStyleSheet(QString("color:%1; font-size:" + fincept::ui::fs(10) + "; font-weight:700; padding:6px 0 0 2px;")
+                    lbl->setStyleSheet(QString("color:%1; font-size:" + fincept::ui::fs(10) + "; font-weight:700; padding:" + fincept::ui::pxs(6) + " 0 0 2px;")
                                            .arg(ui::colors::POSITIVE()));
                     results_layout_->addWidget(lbl);
                     results_layout_->addWidget(fort_weights_table(with_pct, this));
@@ -920,7 +920,7 @@ void QuantModulePanel::display_fortitudo_result(const QString& command, const QJ
                     wi->setForeground(QColor(ui::colors::TEXT_TERTIARY()));
                 }
                 table->setItem(i, 1, wi);
-                table->setRowHeight(i, 22);
+                table->setRowHeight(i, fincept::ui::scaled_px(22));
             }
             results_layout_->addWidget(table);
         }

@@ -43,7 +43,7 @@ QString make_gov_panel_style(const QString& color, const QString& extra_qss) {
 
     // Tab buttons
     s += QString("#govTabBtn { background:transparent; color:%1; border:1px solid %2;"
-                 "  font-size:" + fincept::ui::fs(10) + "; font-weight:700; padding:4px 12px; letter-spacing:0.5px; }")
+                 "  font-size:" + fincept::ui::fs(10) + "; font-weight:700; padding:" + fincept::ui::pxs(4) + " " + fincept::ui::pxs(12) + "; letter-spacing:0.5px; }")
              .arg(t.text_secondary, t.border_dim);
     s += QString("#govTabBtn:hover { color:%1; background:%2; }").arg(t.text_primary, t.bg_hover);
     s += QString("#govTabBtn:checked { background:rgba(%1,%2,%3,0.12); color:%4;"
@@ -52,18 +52,18 @@ QString make_gov_panel_style(const QString& color, const QString& extra_qss) {
 
     // Back button
     s += QString("#govBackBtn { background:transparent; color:%1; border:1px solid %2;"
-                 "  font-size:" + fincept::ui::fs(10) + "; font-weight:700; padding:4px 10px; }")
+                 "  font-size:" + fincept::ui::fs(10) + "; font-weight:700; padding:" + fincept::ui::pxs(4) + " " + fincept::ui::pxs(10) + "; }")
              .arg(t.text_secondary, t.border_dim);
     s += QString("#govBackBtn:hover { color:%1; background:%2; }").arg(t.text_primary, t.bg_hover);
 
     // Fetch / action buttons
     s += QString("#govFetchBtn { background:%1; color:%2; border:none;"
-                 "  font-size:" + fincept::ui::fs(10) + "; font-weight:700; padding:4px 14px; }")
+                 "  font-size:" + fincept::ui::fs(10) + "; font-weight:700; padding:" + fincept::ui::pxs(4) + " " + fincept::ui::pxs(14) + "; }")
              .arg(color, t.bg_base);
     s += QString("#govFetchBtn:hover { background:%1; }").arg(cc.lighter(120).name());
     s += QString("#govFetchBtn:disabled { background:%1; color:%2; }").arg(t.border_dim, t.text_dim);
     s += QString("#govCsvBtn { background:transparent; color:%1; border:1px solid %2;"
-                 "  font-size:" + fincept::ui::fs(10) + "; font-weight:700; padding:4px 10px; }")
+                 "  font-size:" + fincept::ui::fs(10) + "; font-weight:700; padding:" + fincept::ui::pxs(4) + " " + fincept::ui::pxs(10) + "; }")
              .arg(t.text_secondary, t.border_dim);
     s += QString("#govCsvBtn:hover { color:%1; background:%2; }").arg(t.text_primary, t.bg_hover);
 
@@ -72,13 +72,13 @@ QString make_gov_panel_style(const QString& color, const QString& extra_qss) {
     // setStyleSheet() once per row, forcing a full CSS reparse + repolish for
     // every resource in a dataset.
     s += QString("#govOpenBtn { color:%1; font-size:" + fincept::ui::fs(10) + "; font-weight:700;"
-                 "  background:transparent; border:none; padding:2px 6px; }"
+                 "  background:transparent; border:none; padding:2px " + fincept::ui::pxs(6) + "; }"
                  "#govOpenBtn:hover { color:%1; text-decoration:underline; }")
              .arg(color);
 
     // Search
     s += QString("#govSearch { background:%1; color:%2; border:none;"
-                 "  border-bottom:1px solid %3; padding:4px 10px; font-size:" + fincept::ui::fs(11) + "; }")
+                 "  border-bottom:1px solid %3; padding:" + fincept::ui::pxs(4) + " " + fincept::ui::pxs(10) + "; font-size:" + fincept::ui::fs(11) + "; }")
              .arg(t.bg_base, t.text_primary, t.border_dim);
     s += QString("#govSearch:focus { border-bottom:1px solid %1; }").arg(color);
 
@@ -86,11 +86,11 @@ QString make_gov_panel_style(const QString& color, const QString& extra_qss) {
     s += QString("QTableWidget { background:%1; color:%2; border:none;"
                  "  gridline-color:%3; font-size:" + fincept::ui::fs(11) + "; alternate-background-color:%4; }")
              .arg(t.bg_base, t.text_primary, t.border_dim, t.bg_surface);
-    s += QString("QTableWidget::item { padding:5px 8px; border-bottom:1px solid %1; }").arg(t.border_dim);
+    s += QString("QTableWidget::item { padding:" + fincept::ui::pxs(5) + " " + fincept::ui::pxs(8) + "; border-bottom:1px solid %1; }").arg(t.border_dim);
     s += QString("QTableWidget::item:selected { background:rgba(%1,%2,%3,0.1); color:%4; }").arg(cr, cg, cb, color);
     s += QString("QHeaderView::section { background:%1; color:%2; border:none;"
                  "  border-bottom:2px solid %3; border-right:1px solid %3;"
-                 "  padding:5px 8px; font-size:" + fincept::ui::fs(10) + "; font-weight:700; letter-spacing:0.5px; }")
+                 "  padding:" + fincept::ui::pxs(5) + " " + fincept::ui::pxs(8) + "; font-size:" + fincept::ui::fs(10) + "; font-weight:700; letter-spacing:0.5px; }")
              .arg(t.bg_raised, t.text_secondary, t.border_dim);
 
     // Status / empty state
@@ -105,8 +105,8 @@ QString make_gov_panel_style(const QString& color, const QString& extra_qss) {
              .arg(color);
 
     // Scrollbar
-    s += QString("QScrollBar:vertical { background:%1; width:5px; }").arg(t.bg_base);
-    s += QString("QScrollBar::handle:vertical { background:%1; min-height:20px; }").arg(t.border_dim);
+    s += QString("QScrollBar:vertical { background:%1; width:" + fincept::ui::pxs(5) + "; }").arg(t.bg_base);
+    s += QString("QScrollBar::handle:vertical { background:%1; min-height:" + fincept::ui::pxs(20) + "; }").arg(t.border_dim);
     s += "QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical { height:0; }";
     if (!extra_qss.isEmpty())
         s += extra_qss;
@@ -180,8 +180,8 @@ void GovDataProviderPanel::build_ui() {
             combo->setToolTip(tr("Portal switching is not yet functional — this panel "
                                  "queries data.gov.uk only."));
         combo->setStyleSheet(QString("QComboBox { background:%1; color:%2; border:1px solid %3;"
-                                     " font-size:" + fincept::ui::fs(10) + "; font-weight:700; padding:2px 8px; min-width:160px; }"
-                                     "QComboBox::drop-down { border:none; width:18px; }"
+                                     " font-size:" + fincept::ui::fs(10) + "; font-weight:700; padding:2px " + fincept::ui::pxs(8) + "; min-width:" + fincept::ui::pxs(160) + "; }"
+                                     "QComboBox::drop-down { border:none; width:" + fincept::ui::pxs(18) + "; }"
                                      "QComboBox QAbstractItemView { background:%1; color:%4;"
                                      " selection-background-color:rgba(%5,%6,%7,0.12); border:1px solid %3; }")
                                  .arg(bg_raised, color_, border_dim, text_pri)
@@ -220,7 +220,7 @@ void GovDataProviderPanel::build_ui() {
     orgs_table_->setColumnCount(2);
     orgs_table_->horizontalHeader()->setSectionResizeMode(0, QHeaderView::Stretch);
     orgs_table_->horizontalHeader()->setSectionResizeMode(1, QHeaderView::Fixed);
-    orgs_table_->setColumnWidth(1, 80);
+    orgs_table_->setColumnWidth(1, fincept::ui::scaled_px(80));
     configure_table(orgs_table_);
     connect(orgs_table_, &QTableWidget::cellDoubleClicked, this, &GovDataProviderPanel::on_org_clicked);
     content_stack_->addWidget(orgs_table_);
@@ -232,9 +232,9 @@ void GovDataProviderPanel::build_ui() {
     datasets_table_->horizontalHeader()->setSectionResizeMode(1, QHeaderView::Fixed);
     datasets_table_->horizontalHeader()->setSectionResizeMode(2, QHeaderView::Fixed);
     datasets_table_->horizontalHeader()->setSectionResizeMode(3, QHeaderView::Fixed);
-    datasets_table_->setColumnWidth(1, 60);
-    datasets_table_->setColumnWidth(2, 100);
-    datasets_table_->setColumnWidth(3, 200);
+    datasets_table_->setColumnWidth(1, fincept::ui::scaled_px(60));
+    datasets_table_->setColumnWidth(2, fincept::ui::scaled_px(100));
+    datasets_table_->setColumnWidth(3, fincept::ui::scaled_px(200));
     configure_table(datasets_table_);
     connect(datasets_table_, &QTableWidget::cellDoubleClicked, this, &GovDataProviderPanel::on_dataset_clicked);
     content_stack_->addWidget(datasets_table_);
@@ -247,10 +247,10 @@ void GovDataProviderPanel::build_ui() {
     resources_table_->horizontalHeader()->setSectionResizeMode(2, QHeaderView::Fixed);
     resources_table_->horizontalHeader()->setSectionResizeMode(3, QHeaderView::Fixed);
     resources_table_->horizontalHeader()->setSectionResizeMode(4, QHeaderView::Fixed);
-    resources_table_->setColumnWidth(1, 70);
-    resources_table_->setColumnWidth(2, 80);
-    resources_table_->setColumnWidth(3, 100);
-    resources_table_->setColumnWidth(4, 60);
+    resources_table_->setColumnWidth(1, fincept::ui::scaled_px(70));
+    resources_table_->setColumnWidth(2, fincept::ui::scaled_px(80));
+    resources_table_->setColumnWidth(3, fincept::ui::scaled_px(100));
+    resources_table_->setColumnWidth(4, fincept::ui::scaled_px(60));
     configure_table(resources_table_);
     content_stack_->addWidget(resources_table_);
 
@@ -928,8 +928,8 @@ void configure_table(QTableWidget* table) {
     table->setSelectionMode(QAbstractItemView::SingleSelection);
     table->setEditTriggers(QAbstractItemView::NoEditTriggers);
     table->verticalHeader()->setVisible(false);
-    table->verticalHeader()->setDefaultSectionSize(34);
-    table->verticalHeader()->setMinimumSectionSize(30);
+    table->verticalHeader()->setDefaultSectionSize(fincept::ui::scaled_px(34));
+    table->verticalHeader()->setMinimumSectionSize(fincept::ui::scaled_px(30));
     table->setAlternatingRowColors(true);
     table->setShowGrid(false);
     table->viewport()->setCursor(Qt::PointingHandCursor);

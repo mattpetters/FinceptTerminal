@@ -65,7 +65,7 @@ PolymarketStatusBar::PolymarketStatusBar(QWidget* parent) : QWidget(parent) {
     // Selected market (truncated)
     selected_label_ = new QLabel;
     selected_label_->setStyleSheet(QString("color: %1; font-size:" + fincept::ui::fs(8) + "; background: transparent; "
-                                           "max-width: 360px;")
+                                           "max-width:" + fincept::ui::pxs(360) + ";")
                                        .arg(accent_.name()));
     hl->addWidget(selected_label_);
 

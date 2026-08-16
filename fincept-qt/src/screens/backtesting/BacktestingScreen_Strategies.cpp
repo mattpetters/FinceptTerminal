@@ -70,7 +70,7 @@ void BacktestingScreen::rebuild_strategy_params() {
                            .arg(ui::fonts::TINY())
                            .arg(ui::fonts::DATA_FAMILY);
         auto combo_s = QString("QComboBox { background:%1; color:%2; border:1px solid %3;"
-                               "font-family:%4; font-size:%5px; padding:4px 6px; }"
+                               "font-family:%4; font-size:%5px; padding:" + fincept::ui::pxs(4) + " " + fincept::ui::pxs(6) + "; }"
                                "QComboBox::drop-down { border:none; }"
                                "QComboBox QAbstractItemView { background:%1; color:%2; border:1px solid %3;"
                                "selection-background-color:rgba(217,119,6,0.15); }")
@@ -78,7 +78,7 @@ void BacktestingScreen::rebuild_strategy_params() {
                            .arg(ui::fonts::DATA_FAMILY)
                            .arg(ui::fonts::SMALL());
         auto input_s = QString("QSpinBox, QDoubleSpinBox { background:%1; color:%2; border:1px solid %3;"
-                               "font-family:%4; font-size:%5px; padding:3px 4px; }")
+                               "font-family:%4; font-size:%5px; padding:3px " + fincept::ui::pxs(4) + "; }")
                            .arg(ui::colors::BG_RAISED(), ui::colors::TEXT_PRIMARY(), ui::colors::BORDER_MED())
                            .arg(ui::fonts::DATA_FAMILY)
                            .arg(ui::fonts::SMALL());
@@ -139,7 +139,7 @@ void BacktestingScreen::rebuild_strategy_params() {
 
         // Indicator 3 (optional, hidden by default)
         auto check_s = QString("QCheckBox { color:%1; font-family:%2; font-size:%3px; spacing:6px; }"
-                               "QCheckBox::indicator { width:14px; height:14px; border:1px solid %4; background:%5; }"
+                               "QCheckBox::indicator { width:" + fincept::ui::pxs(14) + "; height:" + fincept::ui::pxs(14) + "; border:1px solid %4; background:%5; }"
                                "QCheckBox::indicator:checked { background:%6; border-color:%6; }")
                            .arg(ui::colors::TEXT_SECONDARY(), ui::fonts::DATA_FAMILY)
                            .arg(ui::fonts::SMALL())
@@ -184,7 +184,7 @@ void BacktestingScreen::rebuild_strategy_params() {
         return;
 
     auto input_style = QString("QDoubleSpinBox { background:%1; color:%2; border:1px solid %3;"
-                               "font-family:%4; font-size:%5px; padding:3px 4px; }"
+                               "font-family:%4; font-size:%5px; padding:3px " + fincept::ui::pxs(4) + "; }"
                                "QDoubleSpinBox:focus { border-color:%6; }")
                            .arg(ui::colors::BG_RAISED(), ui::colors::TEXT_PRIMARY(), ui::colors::BORDER_MED())
                            .arg(ui::fonts::DATA_FAMILY)

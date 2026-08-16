@@ -103,7 +103,7 @@ QFrame* make_card(QWidget* child, const QString& accent) {
 // Primary "go live" — the module's signature orange.
 QString deploy_btn_style() {
     return QString("QPushButton{background:transparent;color:%1;border:1px solid %1;border-radius:2px;"
-                   "padding:5px 18px;font-weight:700;font-size:%2px;font-family:%3;}"
+                   "padding:" + fincept::ui::pxs(5) + " " + fincept::ui::pxs(18) + ";font-weight:700;font-size:%2px;font-family:%3;}"
                    "QPushButton:hover{background:rgba(255,107,53,0.12);}"
                    "QPushButton:pressed{background:rgba(255,107,53,0.22);}")
         .arg(kBuilderOrange)
@@ -114,7 +114,7 @@ QString deploy_btn_style() {
 // Secondary "save" — neutral gray outline.
 QString save_btn_style() {
     return QString("QPushButton{background:transparent;color:%1;border:1px solid %1;border-radius:2px;"
-                   "padding:5px 16px;font-weight:700;font-size:%2px;font-family:%3;}"
+                   "padding:" + fincept::ui::pxs(5) + " " + fincept::ui::pxs(16) + ";font-weight:700;font-size:%2px;font-family:%3;}"
                    "QPushButton:hover{background:rgba(128,128,128,0.14);}")
         .arg(ui::colors::TEXT_SECONDARY())
         .arg(ui::fonts::SMALL())
@@ -125,7 +125,7 @@ QString save_btn_style() {
 // and never adjacent to it since it lives in the right-hand setup card).
 QString run_btn_style() {
     return QString("QPushButton{background:transparent;color:%1;border:1px solid %1;border-radius:2px;"
-                   "padding:7px 16px;font-weight:700;font-size:%2px;font-family:%3;letter-spacing:1px;}"
+                   "padding:" + fincept::ui::pxs(7) + " " + fincept::ui::pxs(16) + ";font-weight:700;font-size:%2px;font-family:%3;letter-spacing:1px;}"
                    "QPushButton:hover{background:rgba(217,119,6,0.12);}"
                    "QPushButton:pressed{background:rgba(217,119,6,0.22);}"
                    "QPushButton:disabled{color:%4;border-color:%4;}")
@@ -137,7 +137,7 @@ QString run_btn_style() {
 
 QString chip_style() {
     return QString("color:%1;background:%2;border:1px solid %3;border-radius:2px;"
-                   "padding:3px 8px;font-size:" + fincept::ui::fs(9) + ";font-weight:700;letter-spacing:1px;font-family:%4;")
+                   "padding:3px " + fincept::ui::pxs(8) + ";font-size:" + fincept::ui::fs(9) + ";font-weight:700;letter-spacing:1px;font-family:%4;")
         .arg(ui::colors::AMBER(), ui::colors::ACCENT_BG(), ui::colors::AMBER_DIM())
         .arg(ui::fonts::DATA_FAMILY());
 }
@@ -268,7 +268,7 @@ void StrategyBuilderPanel::build_ui() {
     validation_banner_->setWordWrap(true);
     validation_banner_->setStyleSheet(
         QString("background:%1;color:%2;border:1px solid %3;border-left:3px solid %2;"
-                "padding:6px 12px;font-size:%4px;font-weight:600;font-family:%5;")
+                "padding:" + fincept::ui::pxs(6) + " " + fincept::ui::pxs(12) + ";font-size:%4px;font-weight:600;font-family:%5;")
             .arg(ui::colors::NEGATIVE_BG(), ui::colors::NEGATIVE(), ui::colors::NEGATIVE_DIM())
             .arg(ui::fonts::TINY())
             .arg(ui::fonts::DATA_FAMILY()));

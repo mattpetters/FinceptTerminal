@@ -378,7 +378,7 @@ QWidget* QuantModulePanel::build_generic_panel() {
 
     auto* script_lbl = new QLabel(tr("Python script: %1").arg(module_.script), w);
     script_lbl->setStyleSheet(QString("color:%1; font-family:%2;"
-                                      "padding:6px; background:%3; border:1px solid %4; border-radius:2px;")
+                                      "padding:" + fincept::ui::pxs(6) + "; background:%3; border:1px solid %4; border-radius:2px;")
                                   .arg(ui::colors::TEXT_TERTIARY())
                                   .arg(ui::fonts::DATA_FAMILY)
                                   .arg(ui::colors::BG_RAISED())
@@ -389,7 +389,7 @@ QWidget* QuantModulePanel::build_generic_panel() {
     auto* cmd = new QLineEdit(w);
     cmd->setPlaceholderText(tr("Command (e.g. analyze, train, list_models)"));
     cmd->setStyleSheet(QString("QLineEdit { background:%1; color:%2; border:1px solid %3;"
-                               "font-family:%4; font-size:%5px; padding:6px 8px; }")
+                               "font-family:%4; font-size:%5px; padding:" + fincept::ui::pxs(6) + " " + fincept::ui::pxs(8) + "; }")
                            .arg(ui::colors::BG_RAISED(), ui::colors::TEXT_PRIMARY(), ui::colors::BORDER_MED())
                            .arg(ui::fonts::DATA_FAMILY)
                            .arg(ui::fonts::SMALL()));
@@ -401,7 +401,7 @@ QWidget* QuantModulePanel::build_generic_panel() {
     params_edit->setPlaceholderText(tr("JSON parameters (optional)\ne.g. {\"ticker\":\"AAPL\"}"));
     params_edit->setMaximumHeight(fincept::ui::scaled_px(100));
     params_edit->setStyleSheet(QString("QTextEdit { background:%1; color:%2; border:1px solid %3;"
-                                       "font-family:%4; font-size:%5px; padding:6px; }")
+                                       "font-family:%4; font-size:%5px; padding:" + fincept::ui::pxs(6) + "; }")
                                    .arg(ui::colors::BG_RAISED(), ui::colors::TEXT_PRIMARY(), ui::colors::BORDER_MED())
                                    .arg(ui::fonts::DATA_FAMILY)
                                    .arg(ui::fonts::SMALL()));
@@ -474,7 +474,7 @@ void QuantModulePanel::display_error(const QString& msg) {
     // Selectable so the user can copy the traceback into a bug report.
     err->setTextInteractionFlags(Qt::TextSelectableByMouse | Qt::TextSelectableByKeyboard);
     err->setAccessibleName(tr("Error details"));
-    err->setStyleSheet(QString("color:%1; font-size:%2px; font-family:%3; padding:12px;"
+    err->setStyleSheet(QString("color:%1; font-size:%2px; font-family:%3; padding:" + fincept::ui::pxs(12) + ";"
                                "background:rgba(220,38,38,0.08); border:1px solid rgba(220,38,38,0.3);"
                                "border-radius:2px;")
                            .arg(ui::colors::NEGATIVE())

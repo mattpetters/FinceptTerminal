@@ -93,7 +93,7 @@ CellNavigator::CellNavigator(QWidget* parent) : QWidget(parent) {
     list_ = new QListWidget(this);
     list_->setStyleSheet(QString("QListWidget { background:%1; border:none; outline:none;"
                                  " font-family:%2, 'Menlo', 'SF Mono', monospace; font-size:%3px; }"
-                                 "QListWidget::item { color:%4; padding:7px 10px;"
+                                 "QListWidget::item { color:%4; padding:" + fincept::ui::pxs(7) + " " + fincept::ui::pxs(10) + ";"
                                  " border-bottom:1px solid %5; }"
                                  "QListWidget::item:selected { background:%6; color:%7;"
                                  " border-left:2px solid %7; }"

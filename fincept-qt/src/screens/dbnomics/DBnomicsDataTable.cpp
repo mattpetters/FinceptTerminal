@@ -34,7 +34,7 @@ void DBnomicsDataTable::build_ui() {
     header_label_ = new QLabel(tr("OBSERVATION DATA"), this);
     header_label_->setStyleSheet(QString("color: %1; font-size:" + fincept::ui::fs(11) + "; font-weight: 700; "
                                          "font-family: 'Consolas','Courier New',monospace; "
-                                         "padding: 6px 12px; background: %2; "
+                                         "padding:" + fincept::ui::pxs(6) + " " + fincept::ui::pxs(12) + "; background: %2; "
                                          "border-bottom: 1px solid %3;")
                                      .arg(ui::colors::AMBER())
                                      .arg(ui::colors::BG_RAISED())
@@ -62,24 +62,24 @@ void DBnomicsDataTable::build_ui() {
     table_->setAlternatingRowColors(true);
     table_->horizontalHeader()->setStretchLastSection(true);
     table_->horizontalHeader()->setDefaultAlignment(Qt::AlignRight | Qt::AlignVCenter);
-    table_->horizontalHeader()->setMinimumSectionSize(70);
+    table_->horizontalHeader()->setMinimumSectionSize(fincept::ui::scaled_px(70));
     table_->verticalHeader()->setVisible(false);
-    table_->verticalHeader()->setDefaultSectionSize(28);
+    table_->verticalHeader()->setDefaultSectionSize(fincept::ui::scaled_px(28));
     table_->setShowGrid(true);
     table_->setWordWrap(false);
     table_->setStyleSheet(QString("QTableWidget { background: %1; alternate-background-color: %7;"
                                   "  color: %2; font-family: 'Consolas','Courier New',monospace; font-size:" + fincept::ui::fs(12) + ";"
                                   "  border: none; gridline-color: %3; selection-background-color: %4; }"
-                                  "QTableWidget::item { padding: 4px 10px; border: none; }"
+                                  "QTableWidget::item { padding:" + fincept::ui::pxs(4) + " " + fincept::ui::pxs(10) + "; border: none; }"
                                   "QTableWidget::item:selected { background: %4; color: %2; }"
                                   "QHeaderView::section { background: %5; color: %6;"
                                   "  font-family: 'Consolas','Courier New',monospace;"
-                                  "  font-size:" + fincept::ui::fs(11) + "; font-weight: 700; padding: 6px 10px;"
+                                  "  font-size:" + fincept::ui::fs(11) + "; font-weight: 700; padding:" + fincept::ui::pxs(6) + " " + fincept::ui::pxs(10) + ";"
                                   "  border: none; border-bottom: 2px solid %3; border-right: 1px solid %3; }"
-                                  "QScrollBar:vertical { background: %1; width: 8px; border: none; }"
+                                  "QScrollBar:vertical { background: %1; width:" + fincept::ui::pxs(8) + "; border: none; }"
                                   "QScrollBar::handle:vertical { background: %3; border-radius: 4px; }"
                                   "QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical { height: 0; }"
-                                  "QScrollBar:horizontal { background: %1; height: 8px; border: none; }"
+                                  "QScrollBar:horizontal { background: %1; height:" + fincept::ui::pxs(8) + "; border: none; }"
                                   "QScrollBar::handle:horizontal { background: %3; border-radius: 4px; }"
                                   "QScrollBar::add-line:horizontal, QScrollBar::sub-line:horizontal { width: 0; }")
                               .arg(ui::colors::BG_BASE())        // %1

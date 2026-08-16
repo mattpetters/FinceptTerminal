@@ -253,7 +253,7 @@ void CodeEditorScreen::populate_library() {
                        cards_container_);
         empty->setObjectName("nbCardSummary");
         empty->setStyleSheet(
-            QString("font-family:%1; font-size:%2px; padding:24px;").arg(fonts::DATA_FAMILY).arg(fonts::SMALL()));
+            QString("font-family:%1; font-size:%2px; padding:" + fincept::ui::pxs(24) + ";").arg(fonts::DATA_FAMILY).arg(fonts::SMALL()));
         cards_layout_->addWidget(empty, 0, 0);
     }
 

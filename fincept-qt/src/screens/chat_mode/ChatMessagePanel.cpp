@@ -22,21 +22,21 @@ static constexpr const char* FONT = "'Consolas','Courier New',monospace";
 
 static QString user_bubble_ss() {
     return QString("background:rgba(120,53,15,0.35);color:%1;border:1px solid rgba(217,119,6,0.2);"
-                   "border-radius:0px;padding:8px 12px;font-size:" + fincept::ui::fs(14) + ";"
+                   "border-radius:0px;padding:" + fincept::ui::pxs(8) + " " + fincept::ui::pxs(12) + ";font-size:" + fincept::ui::fs(14) + ";"
                    "font-family:'Consolas','Courier New',monospace;")
         .arg(ui::colors::TEXT_PRIMARY());
 }
 
 static QString ai_bubble_ss() {
     return QString("background:%1;color:%2;border:1px solid %3;"
-                   "border-radius:0px;padding:8px 12px;font-size:" + fincept::ui::fs(14) + ";"
+                   "border-radius:0px;padding:" + fincept::ui::pxs(8) + " " + fincept::ui::pxs(12) + ";font-size:" + fincept::ui::fs(14) + ";"
                    "font-family:'Consolas','Courier New',monospace;")
         .arg(ui::colors::BG_SURFACE(), ui::colors::TEXT_PRIMARY(), ui::colors::BORDER_DIM());
 }
 
 static QString error_bubble_ss() {
     return QString("background:rgba(50,12,12,0.7);color:%1;border:1px solid rgba(220,38,38,0.2);"
-                   "border-radius:0px;padding:8px 12px;font-size:" + fincept::ui::fs(13) + ";"
+                   "border-radius:0px;padding:" + fincept::ui::pxs(8) + " " + fincept::ui::pxs(12) + ";font-size:" + fincept::ui::fs(13) + ";"
                    "font-family:'Consolas','Courier New',monospace;")
         .arg(ui::colors::NEGATIVE());
 }
@@ -137,8 +137,8 @@ QWidget* ChatMessagePanel::build_messages_area() {
     scroll_area_->setWidgetResizable(true);
     scroll_area_->setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
     scroll_area_->setStyleSheet(QString("QScrollArea{background:%1;border:none;}"
-                                        "QScrollBar:vertical{background:transparent;width:4px;margin:2px;}"
-                                        "QScrollBar::handle:vertical{background:%2;border-radius:0px;min-height:30px;}"
+                                        "QScrollBar:vertical{background:transparent;width:" + fincept::ui::pxs(4) + ";margin:2px;}"
+                                        "QScrollBar::handle:vertical{background:%2;border-radius:0px;min-height:" + fincept::ui::pxs(30) + ";}"
                                         "QScrollBar::handle:vertical:hover{background:%3;}"
                                         "QScrollBar::add-line:vertical,QScrollBar::sub-line:vertical{height:0;}")
                                     .arg(ui::colors::BG_BASE(), ui::colors::BORDER_MED(), ui::colors::BORDER_BRIGHT()));
@@ -205,7 +205,7 @@ QWidget* ChatMessagePanel::build_welcome() {
         auto* btn = new QPushButton(text);
         welcome_chips_.append(btn);
         btn->setStyleSheet(QString("QPushButton{background:%1;color:%2;border:1px solid %3;"
-                                   "border-radius:0px;padding:6px 12px;font-size:" + fincept::ui::fs(12) + ";"
+                                   "border-radius:0px;padding:" + fincept::ui::pxs(6) + " " + fincept::ui::pxs(12) + ";font-size:" + fincept::ui::fs(12) + ";"
                                    "font-family:%4;}"
                                    "QPushButton:hover{background:%5;color:%6;border-color:%7;}")
                                .arg(ui::colors::BG_RAISED(), ui::colors::TEXT_SECONDARY(), ui::colors::BORDER_DIM(),
@@ -266,9 +266,9 @@ QWidget* ChatMessagePanel::build_input_area() {
     input_box_->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Fixed);
     input_box_->setFixedHeight(fincept::ui::scaled_px(36));
     input_box_->setStyleSheet(QString("QPlainTextEdit{background:%1;color:%2;border:1px solid %3;"
-                                      "border-radius:0px;padding:6px 12px;font-size:" + fincept::ui::fs(14) + ";font-family:%4;}"
+                                      "border-radius:0px;padding:" + fincept::ui::pxs(6) + " " + fincept::ui::pxs(12) + ";font-size:" + fincept::ui::fs(14) + ";font-family:%4;}"
                                       "QPlainTextEdit:focus{border:1px solid %5;}"
-                                      "QScrollBar:vertical{background:%1;width:4px;}"
+                                      "QScrollBar:vertical{background:%1;width:" + fincept::ui::pxs(4) + ";}"
                                       "QScrollBar::handle:vertical{background:%6;}"
                                       "QScrollBar::add-line:vertical,QScrollBar::sub-line:vertical{height:0;}")
                                   .arg(ui::colors::BG_RAISED(), ui::colors::TEXT_PRIMARY(), ui::colors::BORDER_DIM(),

@@ -200,7 +200,7 @@ void BacktestingScreen::display_result(const QString& command, const QJsonObject
             new QLabel(tr("Using synthetic price data (yfinance unavailable). Results do not reflect real markets."),
                        summary_container_);
         warn->setWordWrap(true);
-        warn->setStyleSheet(QString("color:%1; font-size:%2px; font-family:%3; padding:8px 10px; "
+        warn->setStyleSheet(QString("color:%1; font-size:%2px; font-family:%3; padding:" + fincept::ui::pxs(8) + " " + fincept::ui::pxs(10) + "; "
                                     "background:rgba(245,158,11,0.10); border:1px solid %4;")
                                 .arg(ui::colors::WARNING())
                                 .arg(ui::fonts::SMALL())
@@ -242,7 +242,7 @@ void BacktestingScreen::display_result(const QString& command, const QJsonObject
             }
             auto* costs = new QLabel(cost_text, summary_container_);
             costs->setWordWrap(true);
-            costs->setStyleSheet(QString("color:%1; font-size:%2px; font-family:%3; padding:6px 10px; "
+            costs->setStyleSheet(QString("color:%1; font-size:%2px; font-family:%3; padding:" + fincept::ui::pxs(6) + " " + fincept::ui::pxs(10) + "; "
                                          "background:%4; border:1px solid %5;")
                                      .arg(cost_fg)
                                      .arg(ui::fonts::TINY())
@@ -261,7 +261,7 @@ void BacktestingScreen::display_result(const QString& command, const QJsonObject
                                      "loosen the entry rules, or check the symbol/interval."),
                                   summary_container_);
             nt->setWordWrap(true);
-            nt->setStyleSheet(QString("color:%1; font-size:%2px; font-family:%3; padding:8px 10px; "
+            nt->setStyleSheet(QString("color:%1; font-size:%2px; font-family:%3; padding:" + fincept::ui::pxs(8) + " " + fincept::ui::pxs(10) + "; "
                                       "background:rgba(220,38,38,0.08); border:1px solid %1;")
                                   .arg(ui::colors::NEGATIVE())
                                   .arg(ui::fonts::SMALL())
@@ -274,7 +274,7 @@ void BacktestingScreen::display_result(const QString& command, const QJsonObject
         if (payload.contains("status")) {
             auto status = payload["status"].toString();
             auto* sl = new QLabel(tr("Status: %1").arg(status), summary_container_);
-            sl->setStyleSheet(QString("color:%1; font-size:%2px; font-family:%3; padding:8px;")
+            sl->setStyleSheet(QString("color:%1; font-size:%2px; font-family:%3; padding:" + fincept::ui::pxs(8) + ";")
                                   .arg(status == "success" ? ui::colors::POSITIVE() : ui::colors::WARNING())
                                   .arg(ui::fonts::SMALL())
                                   .arg(ui::fonts::DATA_FAMILY));
@@ -589,7 +589,7 @@ void BacktestingScreen::display_result(const QString& command, const QJsonObject
                                      .arg(details_total),
                                  summary_container_);
         trunc->setWordWrap(true);
-        trunc->setStyleSheet(QString("color:%1; font-size:%2px; font-family:%3; padding:6px 10px; "
+        trunc->setStyleSheet(QString("color:%1; font-size:%2px; font-family:%3; padding:" + fincept::ui::pxs(6) + " " + fincept::ui::pxs(10) + "; "
                                      "background:rgba(245,158,11,0.10); border:1px solid %1;")
                                  .arg(ui::colors::WARNING())
                                  .arg(ui::fonts::TINY())
@@ -689,7 +689,7 @@ void BacktestingScreen::display_error(const QString& msg) {
 
     auto* err = new QLabel(msg, summary_container_);
     err->setWordWrap(true);
-    err->setStyleSheet(QString("color:%1; font-size:%2px; font-family:%3; padding:12px;"
+    err->setStyleSheet(QString("color:%1; font-size:%2px; font-family:%3; padding:" + fincept::ui::pxs(12) + ";"
                                "background:rgba(220,38,38,0.08); border:1px solid rgba(220,38,38,0.3);")
                            .arg(ui::colors::NEGATIVE())
                            .arg(ui::fonts::SMALL())

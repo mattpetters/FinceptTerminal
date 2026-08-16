@@ -77,7 +77,7 @@ void PolymarketPriceWidget::build_rows() {
     if (entries_.isEmpty()) {
         auto* hint = new QLabel(tr("No markets configured — click gear to add"));
         hint->setStyleSheet(
-            QString("color:%1;font-size:" + fincept::ui::fs(10) + ";background:transparent;padding:4px 0;").arg(ui::colors::TEXT_TERTIARY()));
+            QString("color:%1;font-size:" + fincept::ui::fs(10) + ";background:transparent;padding:" + fincept::ui::pxs(4) + " 0;").arg(ui::colors::TEXT_TERTIARY()));
         vl->addWidget(hint);
         vl->addStretch(1);
         return;

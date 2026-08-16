@@ -481,13 +481,13 @@ QWidget* EquityOverviewTab::build_chart_panel() {
 
     auto btn_style_inactive =
         QString("QPushButton{background:transparent;color:%1;border:1px solid %2;"
-                "border-radius:2px;padding:3px 10px;font-size:" + fincept::ui::fs(12) + ";font-weight:700;font-family:'Consolas',monospace;}"
+                "border-radius:2px;padding:3px " + fincept::ui::pxs(10) + ";font-size:" + fincept::ui::fs(12) + ";font-weight:700;font-family:'Consolas',monospace;}"
                 "QPushButton:hover{border-color:%3;background:%4;}")
             .arg(ui::colors::TEXT_SECONDARY(), ui::colors::BORDER_DIM(), ui::colors::AMBER(), ui::colors::BG_RAISED());
 
     auto btn_style_active =
         QString("QPushButton{background:%1;color:%2;border:1px solid %1;"
-                "border-radius:2px;padding:3px 10px;font-size:" + fincept::ui::fs(12) + ";font-weight:700;font-family:'Consolas',monospace;}")
+                "border-radius:2px;padding:3px " + fincept::ui::pxs(10) + ";font-size:" + fincept::ui::fs(12) + ";font-weight:700;font-family:'Consolas',monospace;}")
             .arg(ui::colors::AMBER(), ui::colors::BG_BASE());
 
     auto make_btn = [&](const QString& label, QPushButton*& out, const QString& period) {
@@ -535,13 +535,13 @@ void EquityOverviewTab::switch_period(QPushButton* btn, const QString& period) {
     // Update button styles
     auto inactive =
         QString("QPushButton{background:transparent;color:%1;border:1px solid %2;"
-                "border-radius:2px;padding:3px 10px;font-size:" + fincept::ui::fs(12) + ";font-weight:700;font-family:'Consolas',monospace;}"
+                "border-radius:2px;padding:3px " + fincept::ui::pxs(10) + ";font-size:" + fincept::ui::fs(12) + ";font-weight:700;font-family:'Consolas',monospace;}"
                 "QPushButton:hover{border-color:%3;background:%4;}")
             .arg(ui::colors::TEXT_SECONDARY(), ui::colors::BORDER_DIM(), ui::colors::AMBER(), ui::colors::BG_RAISED());
 
     auto active =
         QString("QPushButton{background:%1;color:%2;border:1px solid %1;"
-                "border-radius:2px;padding:3px 10px;font-size:" + fincept::ui::fs(12) + ";font-weight:700;font-family:'Consolas',monospace;}")
+                "border-radius:2px;padding:3px " + fincept::ui::pxs(10) + ";font-size:" + fincept::ui::fs(12) + ";font-weight:700;font-family:'Consolas',monospace;}")
             .arg(ui::colors::AMBER(), ui::colors::BG_BASE());
 
     for (auto* b : {btn_1m_, btn_3m_, btn_6m_, btn_1y_, btn_5y_})
@@ -578,7 +578,7 @@ QWidget* EquityOverviewTab::build_analyst_panel() {
 
     rec_key_label_ = new QLabel(QString::fromUtf8("\xe2\x80\x94"));
     rec_key_label_->setAlignment(Qt::AlignCenter);
-    rec_key_label_->setStyleSheet(QString("background:%1;color:%2;border-radius:2px;padding:3px 8px;"
+    rec_key_label_->setStyleSheet(QString("background:%1;color:%2;border-radius:2px;padding:3px " + fincept::ui::pxs(8) + ";"
                                           "font-size:" + fincept::ui::fs(12) + ";font-weight:700;")
                                       .arg(ui::colors::BG_RAISED(), ui::colors::TEXT_SECONDARY()));
     static_cast<QVBoxLayout*>(p->layout())->addWidget(rec_key_label_);
@@ -764,7 +764,7 @@ void EquityOverviewTab::render_info(const services::equity::StockInfo& info) {
         rec_color = ui::colors::NEGATIVE;
     }
     rec_key_label_->setText(rec_text.isEmpty() ? QString::fromUtf8("\xe2\x80\x94") : rec_text);
-    rec_key_label_->setStyleSheet(QString("background:%1;color:%2;border-radius:2px;padding:3px 8px;"
+    rec_key_label_->setStyleSheet(QString("background:%1;color:%2;border-radius:2px;padding:3px " + fincept::ui::pxs(8) + ";"
                                           "font-size:" + fincept::ui::fs(12) + ";font-weight:700;")
                                       .arg(ui::colors::BG_RAISED(), rec_color));
 

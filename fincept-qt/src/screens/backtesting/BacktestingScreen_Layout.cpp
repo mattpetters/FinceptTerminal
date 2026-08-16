@@ -105,7 +105,7 @@ QWidget* BacktestingScreen::build_left_panel() {
     auto* scroll = new QScrollArea(panel);
     scroll->setWidgetResizable(true);
     scroll->setStyleSheet(QString("QScrollArea { border:none; background:transparent; }"
-                                  "QScrollBar:vertical { width:5px; background:transparent; }"
+                                  "QScrollBar:vertical { width:" + fincept::ui::pxs(5) + "; background:transparent; }"
                                   "QScrollBar::handle:vertical { background:%1; }"
                                   "QScrollBar::handle:vertical:hover { background:%2; }"
                                   "QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical { height:0; }")
@@ -159,7 +159,7 @@ QWidget* BacktestingScreen::build_left_panel() {
     strat_outer->addWidget(strategy_title_);
 
     auto combo_style = QString("QComboBox { background:%1; color:%2; border:1px solid %3;"
-                               "font-family:%4; font-size:%5px; padding:4px 6px; }"
+                               "font-family:%4; font-size:%5px; padding:" + fincept::ui::pxs(4) + " " + fincept::ui::pxs(6) + "; }"
                                "QComboBox::drop-down { border:none; }"
                                "QComboBox QAbstractItemView { background:%1; color:%2; border:1px solid %3;"
                                "selection-background-color:rgba(217,119,6,0.15); }")
@@ -267,7 +267,7 @@ QWidget* BacktestingScreen::build_center_panel() {
     result_tabs_->setStyleSheet(
         QString("QTabWidget::pane { border:none; background:%1; }"
                 "QTabBar::tab { background:transparent; color:%2; font-family:%3; font-size:%4px;"
-                "font-weight:600; padding:6px 14px; border:none; letter-spacing:0.5px; }"
+                "font-weight:600; padding:" + fincept::ui::pxs(6) + " " + fincept::ui::pxs(14) + "; border:none; letter-spacing:0.5px; }"
                 "QTabBar::tab:selected { color:%5; background:%6; }"
                 "QTabBar::tab:hover { color:%7; background:%8; }")
             .arg(ui::colors::BG_BASE())
@@ -294,7 +294,7 @@ QWidget* BacktestingScreen::build_center_panel() {
                       "Commands: Backtest, Optimize, Walk-Forward, Indicators, ML Labels, CV Splits, Returns"));
     summary_hint_->setWordWrap(true);
     summary_hint_->setStyleSheet(QString("color:%1; font-size:%2px; font-family:%3; line-height:1.6;"
-                                         "padding:20px; background:%4; border:1px solid %5;")
+                                         "padding:" + fincept::ui::pxs(20) + "; background:%4; border:1px solid %5;")
                                      .arg(ui::colors::TEXT_SECONDARY())
                                      .arg(ui::fonts::SMALL())
                                      .arg(ui::fonts::DATA_FAMILY)
@@ -329,9 +329,9 @@ QWidget* BacktestingScreen::build_center_panel() {
     metrics_table_->setStyleSheet(
         QString("QTableWidget { background:%1; color:%2; gridline-color:%3;"
                 "font-family:%4; font-size:%5px; border:none; }"
-                "QTableWidget::item { padding:3px 8px; }"
+                "QTableWidget::item { padding:3px " + fincept::ui::pxs(8) + "; }"
                 "QHeaderView::section { background:%6; color:%7; font-weight:700;"
-                "padding:4px 8px; border:1px solid %3; font-family:%4; font-size:%5px; }"
+                "padding:" + fincept::ui::pxs(4) + " " + fincept::ui::pxs(8) + "; border:1px solid %3; font-family:%4; font-size:%5px; }"
                 "QTableWidget::item:alternate { background:%8; }")
             .arg(ui::colors::BG_SURFACE(), ui::colors::TEXT_PRIMARY(), ui::colors::BORDER_DIM())
             .arg(ui::fonts::DATA_FAMILY)
@@ -354,7 +354,7 @@ QWidget* BacktestingScreen::build_center_panel() {
     raw_json_edit_ = new QTextEdit;
     raw_json_edit_->setReadOnly(true);
     raw_json_edit_->setStyleSheet(QString("QTextEdit { background:%1; color:%2; border:none;"
-                                          "font-family:%3; font-size:%4px; padding:12px; }")
+                                          "font-family:%3; font-size:%4px; padding:" + fincept::ui::pxs(12) + "; }")
                                       .arg(ui::colors::BG_SURFACE(), ui::colors::TEXT_PRIMARY())
                                       .arg(ui::fonts::DATA_FAMILY)
                                       .arg(ui::fonts::SMALL()));
@@ -376,7 +376,7 @@ QWidget* BacktestingScreen::build_right_panel() {
     auto* scroll = new QScrollArea(panel);
     scroll->setWidgetResizable(true);
     scroll->setStyleSheet(QString("QScrollArea { border:none; background:transparent; }"
-                                  "QScrollBar:vertical { width:5px; background:transparent; }"
+                                  "QScrollBar:vertical { width:" + fincept::ui::pxs(5) + "; background:transparent; }"
                                   "QScrollBar::handle:vertical { background:%1; }"
                                   "QScrollBar::handle:vertical:hover { background:%2; }"
                                   "QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical { height:0; }")
@@ -403,7 +403,7 @@ QWidget* BacktestingScreen::build_right_panel() {
                              .arg(ui::colors::BORDER_DIM());
 
     auto input_style = QString("QLineEdit, QDoubleSpinBox, QSpinBox, QDateEdit { background:%1; color:%2;"
-                               "border:1px solid %3; font-family:%4; font-size:%5px; padding:4px 6px; }"
+                               "border:1px solid %3; font-family:%4; font-size:%5px; padding:" + fincept::ui::pxs(4) + " " + fincept::ui::pxs(6) + "; }"
                                "QLineEdit:focus, QDoubleSpinBox:focus, QSpinBox:focus, QDateEdit:focus"
                                "{ border-color:%6; }")
                            .arg(ui::colors::BG_RAISED(), ui::colors::TEXT_PRIMARY(), ui::colors::BORDER_MED())
@@ -412,7 +412,7 @@ QWidget* BacktestingScreen::build_right_panel() {
                            .arg(ui::colors::BORDER_BRIGHT());
 
     auto combo_style = QString("QComboBox { background:%1; color:%2; border:1px solid %3;"
-                               "font-family:%4; font-size:%5px; padding:4px 6px; }"
+                               "font-family:%4; font-size:%5px; padding:" + fincept::ui::pxs(4) + " " + fincept::ui::pxs(6) + "; }"
                                "QComboBox::drop-down { border:none; }"
                                "QComboBox QAbstractItemView { background:%1; color:%2; border:1px solid %3;"
                                "selection-background-color:rgba(217,119,6,0.15); }")
@@ -624,7 +624,7 @@ QWidget* BacktestingScreen::build_right_panel() {
     allow_short_check_ = new QCheckBox(tr("Allow Short Selling"), advanced_section_);
     allow_short_check_->setStyleSheet(
         QString("QCheckBox { color:%1; font-family:%2; font-size:%3px; spacing:6px; }"
-                "QCheckBox::indicator { width:14px; height:14px; border:1px solid %4; background:%5; }"
+                "QCheckBox::indicator { width:" + fincept::ui::pxs(14) + "; height:" + fincept::ui::pxs(14) + "; border:1px solid %4; background:%5; }"
                 "QCheckBox::indicator:checked { background:%6; border-color:%6; }")
             .arg(ui::colors::TEXT_SECONDARY())
             .arg(ui::fonts::DATA_FAMILY)

@@ -108,7 +108,7 @@ QWidget* WorkflowsViewPanel::build_catalog_panel() {
     hl->addWidget(catalog_title_);
     hl->addStretch();
     auto* cnt = new QLabel(QString::number(kWorkflowCount));
-    cnt->setStyleSheet(QString("color:%1;font-size:" + fincept::ui::fs(10) + ";background:%2;padding:1px 6px;")
+    cnt->setStyleSheet(QString("color:%1;font-size:" + fincept::ui::fs(10) + ";background:%2;padding:1px " + fincept::ui::pxs(6) + ";")
                            .arg(ui::colors::CYAN(), ui::colors::BG_BASE()));
     hl->addWidget(cnt);
     vl->addWidget(hdr);
@@ -116,7 +116,7 @@ QWidget* WorkflowsViewPanel::build_catalog_panel() {
     // List
     catalog_list_ = new QListWidget;
     catalog_list_->setStyleSheet(QString("QListWidget{background:%1;border:none;color:%2;font-size:" + fincept::ui::fs(11) + ";outline:none;}"
-                                         "QListWidget::item{padding:7px 10px;border-bottom:1px solid %3;}"
+                                         "QListWidget::item{padding:" + fincept::ui::pxs(7) + " " + fincept::ui::pxs(10) + ";border-bottom:1px solid %3;}"
                                          "QListWidget::item:selected{background:%4;color:%2;border-left:2px solid %5;}"
                                          "QListWidget::item:hover{background:%6;}")
                                      .arg(ui::colors::BG_SURFACE(), ui::colors::TEXT_PRIMARY(),
@@ -201,7 +201,7 @@ QWidget* WorkflowsViewPanel::build_params_panel() {
     llm_profile_combo_ = new QComboBox;
     llm_profile_combo_->setToolTip(tr("LLM profile used by this workflow run"));
     llm_profile_combo_->setStyleSheet(
-        QString("QComboBox{background:%1;color:%2;border:1px solid %3;padding:3px 6px;font-size:" + fincept::ui::fs(11) + ";}"
+        QString("QComboBox{background:%1;color:%2;border:1px solid %3;padding:3px " + fincept::ui::pxs(6) + ";font-size:" + fincept::ui::fs(11) + ";}"
                 "QComboBox::drop-down{border:none;}"
                 "QComboBox QAbstractItemView{background:%1;color:%2;selection-background-color:%4;}")
             .arg(ui::colors::BG_RAISED(), ui::colors::TEXT_PRIMARY(), ui::colors::BORDER_MED(),
@@ -226,14 +226,14 @@ QWidget* WorkflowsViewPanel::build_params_panel() {
         sl->setSpacing(6);
         symbol_label_ = new QLabel(tr("SYMBOL"));
         symbol_label_->setStyleSheet(
-            QString("color:%1;font-size:" + fincept::ui::fs(10) + ";font-weight:700;letter-spacing:1px;min-width:55px;")
+            QString("color:%1;font-size:" + fincept::ui::fs(10) + ";font-weight:700;letter-spacing:1px;min-width:" + fincept::ui::pxs(55) + ";")
                 .arg(ui::colors::TEXT_SECONDARY()));
         sl->addWidget(symbol_label_);
         symbol_input_ = new QLineEdit;
         symbol_input_->setPlaceholderText(tr("e.g. AAPL"));
         symbol_input_->setMaximumWidth(fincept::ui::scaled_px(110));
         symbol_input_->setStyleSheet(
-            QString("background:%1;color:%2;border:1px solid %3;padding:3px 6px;font-size:" + fincept::ui::fs(12) + ";")
+            QString("background:%1;color:%2;border:1px solid %3;padding:3px " + fincept::ui::pxs(6) + ";font-size:" + fincept::ui::fs(12) + ";")
                 .arg(ui::colors::BG_RAISED(), ui::colors::TEXT_PRIMARY(), ui::colors::BORDER_MED()));
         sl->addWidget(symbol_input_);
         sl->addStretch();
@@ -255,7 +255,7 @@ QWidget* WorkflowsViewPanel::build_params_panel() {
         query_input_->setPlaceholderText(tr("Enter query for this workflow..."));
         query_input_->setFixedHeight(fincept::ui::scaled_px(90));
         query_input_->setStyleSheet(
-            QString("QTextEdit{background:%1;color:%2;border:1px solid %3;padding:6px;font-size:" + fincept::ui::fs(12) + ";}")
+            QString("QTextEdit{background:%1;color:%2;border:1px solid %3;padding:" + fincept::ui::pxs(6) + ";font-size:" + fincept::ui::fs(12) + ";}")
                 .arg(ui::colors::BG_RAISED(), ui::colors::TEXT_PRIMARY(), ui::colors::BORDER_MED()));
         ql->addWidget(query_input_);
     }
@@ -268,7 +268,7 @@ QWidget* WorkflowsViewPanel::build_params_panel() {
     run_btn_ = new QPushButton(tr("RUN WORKFLOW"));
     run_btn_->setCursor(Qt::PointingHandCursor);
     run_btn_->setEnabled(false);
-    run_btn_->setStyleSheet(QString("QPushButton{background:%1;color:%2;border:none;padding:9px;"
+    run_btn_->setStyleSheet(QString("QPushButton{background:%1;color:%2;border:none;padding:" + fincept::ui::pxs(9) + ";"
                                     "font-size:" + fincept::ui::fs(11) + ";font-weight:700;letter-spacing:1px;}"
                                     "QPushButton:hover{background:%3;}"
                                     "QPushButton:disabled{background:%4;color:%5;}")
@@ -326,9 +326,9 @@ QWidget* WorkflowsViewPanel::build_output_panel() {
     log_display_->setReadOnly(true);
     log_display_->setFixedHeight(fincept::ui::scaled_px(110));
     log_display_->setStyleSheet(
-        QString("QTextEdit{background:%1;color:%2;border:1px solid %3;padding:6px;font-size:" + fincept::ui::fs(11) + ";}"
-                "QScrollBar:vertical{background:%1;width:5px;border:none;}"
-                "QScrollBar::handle:vertical{background:%4;min-height:20px;}"
+        QString("QTextEdit{background:%1;color:%2;border:1px solid %3;padding:" + fincept::ui::pxs(6) + ";font-size:" + fincept::ui::fs(11) + ";}"
+                "QScrollBar:vertical{background:%1;width:" + fincept::ui::pxs(5) + ";border:none;}"
+                "QScrollBar::handle:vertical{background:%4;min-height:" + fincept::ui::pxs(20) + ";}"
                 "QScrollBar::add-line:vertical,QScrollBar::sub-line:vertical{height:0;}")
             .arg(ui::colors::BG_RAISED(), ui::colors::TEXT_SECONDARY(), ui::colors::BORDER_DIM(),
                  ui::colors::BORDER_BRIGHT()));
@@ -343,17 +343,17 @@ QWidget* WorkflowsViewPanel::build_output_panel() {
     result_display_ = new QTextEdit;
     result_display_->setReadOnly(true);
     result_display_->setStyleSheet(
-        QString("QTextEdit{background:%1;color:%2;border:1px solid %3;padding:8px;font-size:" + fincept::ui::fs(12) + ";}"
-                "QScrollBar:vertical{background:%1;width:5px;border:none;}"
-                "QScrollBar::handle:vertical{background:%4;min-height:20px;}"
+        QString("QTextEdit{background:%1;color:%2;border:1px solid %3;padding:" + fincept::ui::pxs(8) + ";font-size:" + fincept::ui::fs(12) + ";}"
+                "QScrollBar:vertical{background:%1;width:" + fincept::ui::pxs(5) + ";border:none;}"
+                "QScrollBar::handle:vertical{background:%4;min-height:" + fincept::ui::pxs(20) + ";}"
                 "QScrollBar::add-line:vertical,QScrollBar::sub-line:vertical{height:0;}")
             .arg(ui::colors::BG_BASE(), ui::colors::TEXT_PRIMARY(), ui::colors::BORDER_DIM(),
                  ui::colors::BORDER_BRIGHT()));
     result_display_->document()->setDefaultStyleSheet(
         QString("body{color:%1;background:%2;font-size:" + fincept::ui::fs(12) + ";}"
-                "h1,h2,h3{color:%3;margin:6px 0 3px 0;}"
-                "code{background:%4;color:%1;padding:1px 4px;font-family:monospace;}"
-                "pre{background:%4;color:%1;padding:6px;font-family:monospace;}"
+                "h1,h2,h3{color:%3;margin:" + fincept::ui::pxs(6) + " 0 3px 0;}"
+                "code{background:%4;color:%1;padding:1px " + fincept::ui::pxs(4) + ";font-family:monospace;}"
+                "pre{background:%4;color:%1;padding:" + fincept::ui::pxs(6) + ";font-family:monospace;}"
                 "a{color:%5;} ul,ol{margin:3px 0;padding-left:18px;}"
                 "li{margin:2px 0;} strong{color:%1;}"
                 "hr{border:none;border-top:1px solid %6;}")

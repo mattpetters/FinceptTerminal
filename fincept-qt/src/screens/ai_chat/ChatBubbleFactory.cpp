@@ -22,7 +22,7 @@ namespace fincept::ai_chat {
 namespace col = fincept::ui::colors;
 namespace fnt = fincept::ui::fonts;
 
-// Horizontal CSS padding baked into bubble_style(): "padding:10px 14px".
+// Horizontal CSS padding baked into bubble_style(): "padding:" + fincept::ui::pxs(10) + " " + fincept::ui::pxs(14) + "".
 static constexpr int kBubblePadX = 14;
 
 static int bubble_inner_width(bool is_user, const ChatBubbleFactory::Options& opts) {
@@ -32,11 +32,11 @@ static int bubble_inner_width(bool is_user, const ChatBubbleFactory::Options& op
 static QString bubble_style(const QString& role) {
     if (role == "user")
         return "background:rgba(120,53,15,0.45);border:1px solid rgba(217,119,6,0.28);"
-               "border-radius:0px;padding:10px 14px;";
+               "border-radius:0px;padding:" + fincept::ui::pxs(10) + " " + fincept::ui::pxs(14) + ";";
     if (role == "system")
         return "background:rgba(50,12,12,0.85);border:1px solid rgba(220,38,38,0.22);"
-               "border-radius:0px;padding:10px 14px;";
-    return QString("background:%1;border:1px solid %2;border-radius:0px;padding:10px 14px;")
+               "border-radius:0px;padding:" + fincept::ui::pxs(10) + " " + fincept::ui::pxs(14) + ";";
+    return QString("background:%1;border:1px solid %2;border-radius:0px;padding:" + fincept::ui::pxs(10) + " " + fincept::ui::pxs(14) + ";")
         .arg(col::BG_SURFACE(), col::BORDER_DIM());
 }
 

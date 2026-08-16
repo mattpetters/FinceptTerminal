@@ -282,7 +282,7 @@ static QPushButton* make_cta_card(const QString& glyph, const QString& title, co
     btn->setProperty("accent", accent_hex);
     // Square corners — DESIGN_SYSTEM rule 9.1 forbids border-radius.
     btn->setStyleSheet(QString("QPushButton#pfCtaCard { background:%1; color:%2; border:1px solid %3;"
-                               "  text-align:left; padding:16px; }"
+                               "  text-align:left; padding:" + fincept::ui::pxs(16) + "; }"
                                "QPushButton#pfCtaCard:hover { border-color:%4; background:%5; }")
                            .arg(ui::colors::BG_SURFACE(), ui::colors::TEXT_PRIMARY(), ui::colors::BORDER_DIM(),
                                 accent_hex, ui::colors::BG_HOVER()));

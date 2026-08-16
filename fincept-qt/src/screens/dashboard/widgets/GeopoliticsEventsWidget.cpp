@@ -147,7 +147,7 @@ void GeopoliticsEventsWidget::populate(const QVariant& payload) {
         status_label_ = new QLabel(tr("Awaiting events…"));
         status_label_->setAlignment(Qt::AlignCenter);
         status_label_->setStyleSheet(
-            QString("color:%1;font-size:" + fincept::ui::fs(10) + ";padding:16px;background:transparent;").arg(ui::colors::TEXT_TERTIARY()));
+            QString("color:%1;font-size:" + fincept::ui::fs(10) + ";padding:" + fincept::ui::pxs(16) + ";background:transparent;").arg(ui::colors::TEXT_TERTIARY()));
         list_layout_->addWidget(status_label_);
         list_layout_->addStretch();
         return;
@@ -160,7 +160,7 @@ void GeopoliticsEventsWidget::populate(const QVariant& payload) {
         status_label_ = new QLabel(tr("No events available"));
         status_label_->setAlignment(Qt::AlignCenter);
         status_label_->setStyleSheet(
-            QString("color:%1;font-size:" + fincept::ui::fs(10) + ";padding:16px;background:transparent;").arg(ui::colors::TEXT_TERTIARY()));
+            QString("color:%1;font-size:" + fincept::ui::fs(10) + ";padding:" + fincept::ui::pxs(16) + ";background:transparent;").arg(ui::colors::TEXT_TERTIARY()));
         list_layout_->addWidget(status_label_);
         list_layout_->addStretch();
         set_loading(false);
@@ -283,13 +283,13 @@ void GeopoliticsEventsWidget::apply_styles() {
                                .arg(ui::colors::TEXT_TERTIARY()));
     header_sep_->setStyleSheet(QString("background:%1;").arg(ui::colors::BORDER_DIM()));
     scroll_area_->setStyleSheet(QString("QScrollArea{border:none;background:transparent;}"
-                                        "QScrollBar:vertical{width:4px;background:transparent;}"
-                                        "QScrollBar::handle:vertical{background:%1;border-radius:2px;min-height:20px;}"
+                                        "QScrollBar:vertical{width:" + fincept::ui::pxs(4) + ";background:transparent;}"
+                                        "QScrollBar::handle:vertical{background:%1;border-radius:2px;min-height:" + fincept::ui::pxs(20) + ";}"
                                         "QScrollBar::add-line:vertical,QScrollBar::sub-line:vertical{height:0;}")
                                     .arg(ui::colors::BORDER_MED()));
     if (status_label_)
         status_label_->setStyleSheet(
-            QString("color:%1;font-size:" + fincept::ui::fs(10) + ";padding:16px;background:transparent;").arg(ui::colors::TEXT_TERTIARY()));
+            QString("color:%1;font-size:" + fincept::ui::fs(10) + ";padding:" + fincept::ui::pxs(16) + ";background:transparent;").arg(ui::colors::TEXT_TERTIARY()));
 }
 
 void GeopoliticsEventsWidget::retranslateUi() {

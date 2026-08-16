@@ -104,7 +104,7 @@ void PortfolioBlotter::build_ui() {
 
     // Column widths — stretch all columns evenly, no last-section special treatment
     auto* hdr = table_->horizontalHeader();
-    hdr->setMinimumSectionSize(40);
+    hdr->setMinimumSectionSize(fincept::ui::scaled_px(40));
     hdr->setStretchLastSection(false);
     hdr->setSortIndicatorShown(false);
     hdr->setSectionResizeMode(QHeaderView::Stretch);
@@ -114,11 +114,11 @@ void PortfolioBlotter::build_ui() {
     // :hover and dropped BG_HOVER with an "Argument missing" warning.
     table_->setStyleSheet(QString("QTableWidget { background:%1; color:%2; border:none;"
                                   "  font-size:" + fincept::ui::fs(11) + "; font-family:%3; gridline-color:transparent; }"
-                                  "QTableWidget::item { padding:5px 8px; border-bottom:1px solid %4; }"
+                                  "QTableWidget::item { padding:" + fincept::ui::pxs(5) + " " + fincept::ui::pxs(8) + "; border-bottom:1px solid %4; }"
                                   "QTableWidget::item:selected { background:rgba(217,119,6,0.10); color:%5; }"
                                   "QTableWidget::item:hover { background:%6; }"
-                                  "QScrollBar:vertical { width:5px; background:%1; }"
-                                  "QScrollBar::handle:vertical { background:%4; min-height:20px; }")
+                                  "QScrollBar:vertical { width:" + fincept::ui::pxs(5) + "; background:%1; }"
+                                  "QScrollBar::handle:vertical { background:%4; min-height:" + fincept::ui::pxs(20) + "; }")
                               .arg(ui::colors::BG_BASE(), ui::colors::TEXT_PRIMARY(), ui::fonts::DATA_FAMILY,
                                    ui::colors::BORDER_DIM(), ui::colors::AMBER(), ui::colors::BG_HOVER()));
 
@@ -133,7 +133,7 @@ void PortfolioBlotter::build_ui() {
     // 11px font (was 10px) to match the unified type scale.
     hdr->setStyleSheet(QString("QHeaderView::section { background:%1; color:%2; border:none;"
                                "  border-bottom:1px solid %3; border-right:1px solid %4;"
-                               "  padding:5px 8px; font-size:" + fincept::ui::fs(11) + "; font-weight:700;"
+                               "  padding:" + fincept::ui::pxs(5) + " " + fincept::ui::pxs(8) + "; font-size:" + fincept::ui::fs(11) + "; font-weight:700;"
                                "  letter-spacing:0.5px; }")
                            .arg(ui::colors::BG_SURFACE(), ui::colors::TEXT_PRIMARY(), ui::colors::BORDER_MED(),
                                 ui::colors::BORDER_DIM()));
@@ -225,8 +225,8 @@ void PortfolioBlotter::build_pagination_footer() {
     page_size_combo_->addItem("50", 50);
     page_size_combo_->addItem("100", 100);
     page_size_combo_->setStyleSheet(QString("QComboBox { background:%1; color:%2; border:1px solid %3;"
-                                            "  padding:0 6px; font-size:" + fincept::ui::fs(11) + "; font-weight:700; min-width:48px; }"
-                                            "QComboBox::drop-down { border:none; width:14px; }"
+                                            "  padding:0 6px; font-size:" + fincept::ui::fs(11) + "; font-weight:700; min-width:" + fincept::ui::pxs(48) + "; }"
+                                            "QComboBox::drop-down { border:none; width:" + fincept::ui::pxs(14) + "; }"
                                             "QComboBox QAbstractItemView { background:%1; color:%2;"
                                             "  selection-background-color:%4; selection-color:%5; }")
                                         .arg(ui::colors::BG_RAISED(), ui::colors::TEXT_PRIMARY(),
@@ -651,7 +651,7 @@ void PortfolioBlotter::populate_table() {
 
     for (int r = 0; r < page_rows.size(); ++r) {
         const auto& h = page_rows[r];
-        table_->setRowHeight(r, 28);
+        table_->setRowHeight(r, fincept::ui::scaled_px(28));
 
         auto set_cell = [&](int col, const QString& text, const char* color = nullptr,
                             Qt::Alignment align = Qt::AlignRight | Qt::AlignVCenter) {
@@ -744,7 +744,7 @@ void PortfolioBlotter::populate_table() {
     table_->clearSpans();
     if (page_rows.isEmpty()) {
         table_->setRowCount(1);
-        table_->setRowHeight(0, 40);
+        table_->setRowHeight(0, fincept::ui::scaled_px(40));
         const bool filtered = !filter_text_.isEmpty() || !sector_symbols_.isEmpty();
         auto* msg = new QTableWidgetItem(filtered ? tr("No positions match the current filter.")
                                                   : tr("No positions yet — use BUY to add your first holding."));
@@ -805,8 +805,8 @@ void PortfolioBlotter::on_context_menu(const QPoint& pos) {
     const QString symbol = page[row].symbol;
 
     QMenu menu(this);
-    menu.setStyleSheet(QString("QMenu { background:%1; color:%2; border:1px solid %3; padding:4px; }"
-                               "QMenu::item { padding:6px 20px 6px 12px; font-size:" + fincept::ui::fs(11) + "; }"
+    menu.setStyleSheet(QString("QMenu { background:%1; color:%2; border:1px solid %3; padding:" + fincept::ui::pxs(4) + "; }"
+                               "QMenu::item { padding:" + fincept::ui::pxs(6) + " " + fincept::ui::pxs(20) + " " + fincept::ui::pxs(6) + " " + fincept::ui::pxs(12) + "; font-size:" + fincept::ui::fs(11) + "; }"
                                "QMenu::item:selected { background:%4; color:%5; }"
                                "QMenu::separator { height:1px; background:%3; margin:3px 0; }")
                            .arg(ui::colors::BG_SURFACE(), ui::colors::TEXT_PRIMARY(), ui::colors::BORDER_MED(),
@@ -849,18 +849,18 @@ void PortfolioBlotter::refresh_theme() {
                                   "  font-size:" +
                                   bsz +
                                   "px; font-family:%3; gridline-color:transparent; }"
-                                  "QTableWidget::item { padding:5px 8px; border-bottom:1px solid %4; }"
+                                  "QTableWidget::item { padding:" + fincept::ui::pxs(5) + " " + fincept::ui::pxs(8) + "; border-bottom:1px solid %4; }"
                                   "QTableWidget::item:selected { background:rgba(217,119,6,0.10); color:%5; }"
                                   "QTableWidget::item:hover { background:%6; }"
-                                  "QScrollBar:vertical { width:5px; background:%1; }"
-                                  "QScrollBar::handle:vertical { background:%4; min-height:20px; }")
+                                  "QScrollBar:vertical { width:" + fincept::ui::pxs(5) + "; background:%1; }"
+                                  "QScrollBar::handle:vertical { background:%4; min-height:" + fincept::ui::pxs(20) + "; }")
                               .arg(ui::colors::BG_BASE(), ui::colors::TEXT_PRIMARY(), ui::fonts::DATA_FAMILY,
                                    ui::colors::BORDER_DIM(), ui::colors::AMBER(), ui::colors::BG_HOVER()));
     // See note in build constructor — header rule must live on the header
     // widget itself or the global qApp stylesheet wins.
     table_->horizontalHeader()->setStyleSheet(QString("QHeaderView::section { background:%1; color:%2; border:none;"
                                                       "  border-bottom:1px solid %3; border-right:1px solid %4;"
-                                                      "  padding:5px 8px; font-size:" +
+                                                      "  padding:" + fincept::ui::pxs(5) + " " + fincept::ui::pxs(8) + "; font-size:" +
                                                       hsz + "px; font-weight:700; letter-spacing:0.5px; }")
                                                   .arg(ui::colors::BG_SURFACE(), ui::colors::TEXT_PRIMARY(),
                                                        ui::colors::BORDER_MED(), ui::colors::BORDER_DIM()));

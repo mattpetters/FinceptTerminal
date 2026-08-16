@@ -42,6 +42,7 @@
 #include <DockWidget.h>
 #include <DockWidgetTab.h>
 #include <algorithm>
+#include "ui/theme/Theme.h"
 
 namespace fincept {
 
@@ -176,11 +177,11 @@ void DockScreenRouter::show_tab_context_menu(const QString& id, const QPoint& gl
         return;
 
     QMenu menu;
-    menu.setStyleSheet("QMenu{background:#111827;color:#e5e7eb;border:1px solid #374151;padding:4px 0;}"
-                       "QMenu::item{padding:5px 24px 5px 12px;}"
+    menu.setStyleSheet("QMenu{background:#111827;color:#e5e7eb;border:1px solid #374151;padding:" + fincept::ui::pxs(4) + " 0;}"
+                       "QMenu::item{padding:" + fincept::ui::pxs(5) + " " + fincept::ui::pxs(24) + " " + fincept::ui::pxs(5) + " " + fincept::ui::pxs(12) + ";}"
                        "QMenu::item:selected{background:#1f2937;color:#d97706;}"
                        "QMenu::item:disabled{color:#6b7280;}"
-                       "QMenu::separator{background:#374151;height:1px;margin:4px 8px;}");
+                       "QMenu::separator{background:#374151;height:1px;margin:" + fincept::ui::pxs(4) + " " + fincept::ui::pxs(8) + ";}");
 
     // Rename — reuses the inline editor code path. Simpler to pop a modal
     // prompt here; the inline editor requires the label's geometry which is

@@ -399,7 +399,7 @@ void DataSourcesScreen::update_detail_panel() {
 
     if (!cfg) {
         detail_symbol_->setText("--");
-        detail_symbol_->setStyleSheet(QString("min-width:38px;max-width:38px;min-height:38px;max-height:38px;"
+        detail_symbol_->setStyleSheet(QString("min-width:" + fincept::ui::pxs(38) + ";max-width:" + fincept::ui::pxs(38) + ";min-height:" + fincept::ui::pxs(38) + ";max-height:" + fincept::ui::pxs(38) + ";"
                                               "font-size:" + fincept::ui::fs(13) + ";font-weight:700;color:%1;background:%2;"
                                               "border:1px solid %1;")
                                           .arg(col::AMBER(), col::BG_BASE()));
@@ -428,7 +428,7 @@ void DataSourcesScreen::update_detail_panel() {
 
     // Identity
     detail_symbol_->setText(connector_code(*cfg));
-    detail_symbol_->setStyleSheet(QString("min-width:38px;max-width:38px;min-height:38px;max-height:38px;"
+    detail_symbol_->setStyleSheet(QString("min-width:" + fincept::ui::pxs(38) + ";max-width:" + fincept::ui::pxs(38) + ";min-height:" + fincept::ui::pxs(38) + ";max-height:" + fincept::ui::pxs(38) + ";"
                                           "font-size:" + fincept::ui::fs(13) + ";font-weight:700;color:%1;background:%2;border:1px solid %1;")
                                       .arg(cfg->color, col::BG_BASE()));
     detail_title_->setText(cfg->name);

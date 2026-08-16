@@ -139,7 +139,7 @@ void AnalyticsSectorsView::build_ui() {
     tabs_->tabBar()->setUsesScrollButtons(false);
     tabs_->setDocumentMode(true);
     tabs_->setStyleSheet(QString("QTabWidget::pane { border:0; background:%1; }"
-                                 "QTabBar::tab { background:%2; color:%3; padding:8px 18px; border:0;"
+                                 "QTabBar::tab { background:%2; color:%3; padding:" + fincept::ui::pxs(8) + " " + fincept::ui::pxs(18) + "; border:0;"
                                  "  border-bottom:2px solid transparent; font-size:%6px; font-weight:700;"
                                  "  letter-spacing:1px; text-transform:uppercase; }"
                                  "QTabBar::tab:selected { color:%4; border-bottom:2px solid %4;"
@@ -159,8 +159,8 @@ QWidget* AnalyticsSectorsView::build_overview_tab() {
     scroll->setWidgetResizable(true);
     scroll->setFrameShape(QFrame::NoFrame);
     scroll->setStyleSheet(QString("QScrollArea { background:%1; border:none; }"
-                                  "QScrollBar:vertical { width:6px; background:%1; }"
-                                  "QScrollBar::handle:vertical { background:%2; min-height:20px; }")
+                                  "QScrollBar:vertical { width:" + fincept::ui::pxs(6) + "; background:%1; }"
+                                  "QScrollBar::handle:vertical { background:%2; min-height:" + fincept::ui::pxs(20) + "; }")
                               .arg(ui::colors::BG_BASE(), ui::colors::BORDER_DIM()));
 
     auto* page = new QWidget;
@@ -282,21 +282,21 @@ QWidget* AnalyticsSectorsView::build_overview_tab() {
     sector_table_->horizontalHeader()->setSectionResizeMode(1, QHeaderView::Stretch);
     sector_table_->setStyleSheet(QString("QTableWidget { background:%1; color:%2; border:none;"
                                          "  font-family:%3; font-size:%4px; gridline-color:transparent; }"
-                                         "QTableWidget::item { padding:6px 8px; border-bottom:1px solid %5; }"
+                                         "QTableWidget::item { padding:" + fincept::ui::pxs(6) + " " + fincept::ui::pxs(8) + "; border-bottom:1px solid %5; }"
                                          "QTableWidget::item:selected { background:rgba(217,119,6,0.10); color:%2; }"
                                          "QHeaderView::section { background:%6; color:%2; border:none;"
-                                         "  border-bottom:1px solid %7; padding:6px 8px;"
+                                         "  border-bottom:1px solid %7; padding:" + fincept::ui::pxs(6) + " " + fincept::ui::pxs(8) + ";"
                                          "  font-size:%8px; font-weight:700; letter-spacing:1px; }")
                                      .arg(surface, text1, ui::fonts::DATA_FAMILY)
                                      .arg(ui::fonts::font_px(-2))
                                      .arg(border, ui::colors::BG_BASE(), amber)
                                      .arg(ui::fonts::font_px(-4)));
-    sector_table_->setColumnWidth(0, 14);
-    sector_table_->setColumnWidth(2, 50);
-    sector_table_->setColumnWidth(3, 130);
-    sector_table_->setColumnWidth(4, 70);
-    sector_table_->setColumnWidth(5, 110);
-    sector_table_->setColumnWidth(6, 80);
+    sector_table_->setColumnWidth(0, fincept::ui::scaled_px(14));
+    sector_table_->setColumnWidth(2, fincept::ui::scaled_px(50));
+    sector_table_->setColumnWidth(3, fincept::ui::scaled_px(130));
+    sector_table_->setColumnWidth(4, fincept::ui::scaled_px(70));
+    sector_table_->setColumnWidth(5, fincept::ui::scaled_px(110));
+    sector_table_->setColumnWidth(6, fincept::ui::scaled_px(80));
     connect(sector_table_, &QTableWidget::cellClicked, this, [this](int row, int) {
         auto* item = sector_table_->item(row, 1);
         if (item)
@@ -565,7 +565,7 @@ void AnalyticsSectorsView::update_sector_table(const QVector<SectorInfo>& sector
 
     for (int r = 0; r < sectors.size(); ++r) {
         const auto& s = sectors[r];
-        sector_table_->setRowHeight(r, 30);
+        sector_table_->setRowHeight(r, fincept::ui::scaled_px(30));
 
         // Col 0 — color swatch. Construct only when the cell is empty: the colour
         // is a pure function of the row index and never changes, but setCellWidget()
@@ -773,7 +773,7 @@ void AnalyticsSectorsView::update_concentration(const QVector<SectorInfo>& secto
         auto* verdict = new QLabel(verdict_display, card);
         const QColor vc = verdict_color(b.verdict);
         verdict->setStyleSheet(QString("color:%1; font-size:%2px; font-weight:700;"
-                                       "letter-spacing:1.5px; padding:4px 10px;"
+                                       "letter-spacing:1.5px; padding:" + fincept::ui::pxs(4) + " " + fincept::ui::pxs(10) + ";"
                                        "background:rgba(%3,%4,%5,0.15); border:1px solid %1;")
                                    .arg(vc.name())
                                    .arg(ui::fonts::font_px(-3))
@@ -810,7 +810,7 @@ void AnalyticsSectorsView::update_correlation() {
     if (summary_.holdings.size() < 2) {
         auto* msg = new QLabel(tr("Need 2+ holdings for correlation analysis"), corr_panel_);
         msg->setAlignment(Qt::AlignCenter);
-        msg->setStyleSheet(QString("color:%1; font-size:%2px; padding:40px; background:transparent;")
+        msg->setStyleSheet(QString("color:%1; font-size:%2px; padding:" + fincept::ui::pxs(40) + "; background:transparent;")
                                .arg(ui::colors::TEXT_TERTIARY())
                                .arg(ui::fonts::font_px()));
         corr_grid_->addWidget(msg, 0, 0);
@@ -823,7 +823,7 @@ void AnalyticsSectorsView::update_correlation() {
     if (correlation_matrix_.isEmpty()) {
         auto* msg = new QLabel(tr("Computing correlations from price history…"), corr_panel_);
         msg->setAlignment(Qt::AlignCenter);
-        msg->setStyleSheet(QString("color:%1; font-size:%2px; padding:40px; background:transparent;")
+        msg->setStyleSheet(QString("color:%1; font-size:%2px; padding:" + fincept::ui::pxs(40) + "; background:transparent;")
                                .arg(ui::colors::TEXT_TERTIARY())
                                .arg(ui::fonts::font_px()));
         corr_grid_->addWidget(msg, 0, 0);

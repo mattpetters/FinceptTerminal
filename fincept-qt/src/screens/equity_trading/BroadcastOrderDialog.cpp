@@ -23,12 +23,12 @@ BroadcastOrderDialog::BroadcastOrderDialog(const trading::UnifiedOrder& order, Q
     setMinimumSize(fincept::ui::scaled_px(450), fincept::ui::scaled_px(380));
     setStyleSheet(QString("QDialog { background: %1; color: %2; }"
                           "QCheckBox { color: %2; font-size:" + fincept::ui::fs(12) + "; spacing: 6px; }"
-                          "QCheckBox::indicator { width: 14px; height: 14px; }"
+                          "QCheckBox::indicator { width:" + fincept::ui::pxs(14) + "; height:" + fincept::ui::pxs(14) + "; }"
                           "QLabel#header { color: %3; font-size:" + fincept::ui::fs(14) + "; font-weight: 700; }"
                           "QLabel#orderInfo { color: %4; font-size:" + fincept::ui::fs(11) + "; }"
                           "QLabel#resultOk { color: %5; font-size:" + fincept::ui::fs(11) + "; }"
                           "QLabel#resultErr { color: %6; font-size:" + fincept::ui::fs(11) + "; }"
-                          "QPushButton { padding: 8px 16px; font-weight: 700; font-size:" + fincept::ui::fs(12) + "; border-radius: 2px; }")
+                          "QPushButton { padding:" + fincept::ui::pxs(8) + " " + fincept::ui::pxs(16) + "; font-weight: 700; font-size:" + fincept::ui::fs(12) + "; border-radius: 2px; }")
                       .arg(colors::BG_SURFACE(), colors::TEXT_PRIMARY(), colors::AMBER(), colors::TEXT_SECONDARY(),
                            colors::POSITIVE(), colors::NEGATIVE()));
     setup_ui();

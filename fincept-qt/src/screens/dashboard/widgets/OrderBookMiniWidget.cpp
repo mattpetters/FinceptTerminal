@@ -45,7 +45,7 @@ OrderBookMiniWidget::OrderBookMiniWidget(const QJsonObject& cfg, QWidget* parent
     table_->horizontalHeader()->setSectionResizeMode(3, QHeaderView::ResizeToContents);
     table_->horizontalHeader()->setSectionResizeMode(4, QHeaderView::ResizeToContents);
     table_->horizontalHeader()->setSectionResizeMode(5, QHeaderView::Fixed);
-    table_->setColumnWidth(5, 52);
+    table_->setColumnWidth(5, fincept::ui::scaled_px(52));
     vl->addWidget(table_, 1);
 
     set_configurable(true);
@@ -247,8 +247,8 @@ void OrderBookMiniWidget::apply_styles() {
     table_->setStyleSheet(
         QString("QTableWidget{background:transparent;color:%1;gridline-color:%2;font-size:" + fincept::ui::fs(10) + ";border:none;}"
                 "QHeaderView::section{background:%3;color:%4;border:none;border-bottom:1px solid %2;"
-                "padding:2px 4px;font-size:" + fincept::ui::fs(9) + ";font-weight:bold;}"
-                "QTableWidget::item{padding:2px 4px;}"
+                "padding:2px " + fincept::ui::pxs(4) + ";font-size:" + fincept::ui::fs(9) + ";font-weight:bold;}"
+                "QTableWidget::item{padding:2px " + fincept::ui::pxs(4) + ";}"
                 "QPushButton[obCancel=\"true\"]{color:%4;background:transparent;border:1px solid %2;"
                 "border-radius:2px;font-size:" + fincept::ui::fs(11) + ";font-weight:bold;}"
                 "QPushButton[obCancel=\"true\"]:hover{color:%5;border-color:%5;}")

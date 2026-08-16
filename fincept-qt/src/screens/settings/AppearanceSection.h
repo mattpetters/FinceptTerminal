@@ -35,6 +35,7 @@ class AppearanceSection : public QWidget {
     QComboBox* app_font_family_ = nullptr;
     QComboBox* app_density_ = nullptr;
     QComboBox* app_theme_ = nullptr;
+    QCheckBox* credit_spend_toggle_ = nullptr;
     QCheckBox* chat_bubble_toggle_ = nullptr;
     QCheckBox* ticker_bar_toggle_ = nullptr;
     QCheckBox* animations_toggle_ = nullptr;
@@ -53,6 +54,8 @@ class AppearanceSection : public QWidget {
     QLabel* density_desc_ = nullptr;
     QLabel* theme_label_ = nullptr;
     QLabel* theme_desc_ = nullptr;
+    QLabel* credit_label_ = nullptr;
+    QLabel* credit_desc_ = nullptr;
     QLabel* chat_bubble_label_ = nullptr;
     QLabel* chat_bubble_desc_ = nullptr;
     QLabel* ticker_bar_label_ = nullptr;

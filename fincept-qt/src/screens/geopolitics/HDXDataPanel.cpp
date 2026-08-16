@@ -91,7 +91,7 @@ void HDXDataPanel::build_ui() {
         auto* btn = new QPushButton(views[i].toUpper(), header);
         btn->setCursor(Qt::PointingHandCursor);
         btn->setStyleSheet(QString("QPushButton { color:%1; font-size:%2px; font-family:%3;"
-                                   "padding:4px 12px; border:none; background:transparent;"
+                                   "padding:" + fincept::ui::pxs(4) + " " + fincept::ui::pxs(12) + "; border:none; background:transparent;"
                                    "font-weight:400; }"
                                    "QPushButton:hover { color:%4; background:rgba(%5,0.04); }")
                                .arg(ui::colors::TEXT_TERTIARY())
@@ -110,7 +110,7 @@ void HDXDataPanel::build_ui() {
     search_edit_->setPlaceholderText(tr("Search HDX datasets..."));
     search_edit_->setFixedWidth(fincept::ui::scaled_px(240));
     search_edit_->setStyleSheet(QString("QLineEdit { background:%1; color:%2; border:1px solid %3;"
-                                        "font-family:%4; font-size:%5px; padding:4px 8px; }"
+                                        "font-family:%4; font-size:%5px; padding:" + fincept::ui::pxs(4) + " " + fincept::ui::pxs(8) + "; }"
                                         "QLineEdit:focus { border-color:%6; }")
                                     .arg(ui::colors::BG_RAISED(), ui::colors::TEXT_PRIMARY(), ui::colors::BORDER_MED())
                                     .arg(ui::fonts::DATA_FAMILY)
@@ -127,7 +127,7 @@ void HDXDataPanel::build_ui() {
 
     dataset_count_ = new QLabel(tr("0 datasets"), header);
     dataset_count_->setFixedHeight(fincept::ui::scaled_px(22));
-    dataset_count_->setStyleSheet(QString("color:%1; font-size:%2px; font-family:%3; padding:2px 6px;"
+    dataset_count_->setStyleSheet(QString("color:%1; font-size:%2px; font-family:%3; padding:2px " + fincept::ui::pxs(6) + ";"
                                           "background:rgba(%4,0.08); border:1px solid rgba(%4,0.25); font-weight:700;")
                                       .arg(ui::colors::CYAN())
                                       .arg(ui::fonts::TINY())
@@ -154,15 +154,15 @@ void HDXDataPanel::build_ui() {
     datasets_table_->horizontalHeader()->setSectionResizeMode(3, QHeaderView::ResizeToContents);
     datasets_table_->horizontalHeader()->setSectionResizeMode(4, QHeaderView::ResizeToContents);
 
-    datasets_table_->verticalHeader()->setDefaultSectionSize(26);
+    datasets_table_->verticalHeader()->setDefaultSectionSize(fincept::ui::scaled_px(26));
 
     datasets_table_->setStyleSheet(
         QString("QTableWidget { background:%1; color:%2; gridline-color:%3;"
                 "font-family:%4; font-size:%5px; border:none; }"
-                "QTableWidget::item { padding:3px 8px; }"
+                "QTableWidget::item { padding:3px " + fincept::ui::pxs(8) + "; }"
                 "QTableWidget::item:selected { background:rgba(%6,0.15); }"
                 "QHeaderView::section { background:%7; color:%8; font-weight:700;"
-                "padding:5px 8px; border:1px solid %3; font-family:%4; font-size:%5px; }"
+                "padding:" + fincept::ui::pxs(5) + " " + fincept::ui::pxs(8) + "; border:1px solid %3; font-family:%4; font-size:%5px; }"
                 "QTableWidget::item:alternate { background:%9; }")
             .arg(ui::colors::BG_SURFACE(), ui::colors::TEXT_PRIMARY(), ui::colors::BORDER_DIM())
             .arg(ui::fonts::DATA_FAMILY)
@@ -210,7 +210,7 @@ void HDXDataPanel::build_ui() {
     ehl->setSpacing(8);
 
     auto combo_style = QString("QComboBox { background:%1; color:%2; border:1px solid %3;"
-                               "font-family:%4; font-size:%5px; padding:4px 6px; }")
+                               "font-family:%4; font-size:%5px; padding:" + fincept::ui::pxs(4) + " " + fincept::ui::pxs(6) + "; }")
                            .arg(ui::colors::BG_RAISED(), ui::colors::TEXT_PRIMARY(), ui::colors::BORDER_MED())
                            .arg(ui::fonts::DATA_FAMILY)
                            .arg(ui::fonts::SMALL());
@@ -246,7 +246,7 @@ void HDXDataPanel::build_ui() {
     {
         QColor cy(ui::colors::CYAN());
         explore_btn_->setStyleSheet(QString("QPushButton { background:%1; color:%2; font-family:%3;"
-                                            "font-size:%4px; font-weight:700; border:none; padding:6px 16px; }"
+                                            "font-size:%4px; font-weight:700; border:none; padding:" + fincept::ui::pxs(6) + " " + fincept::ui::pxs(16) + "; }"
                                             "QPushButton:hover { background:%5; }")
                                         .arg(ui::colors::CYAN())
                                         .arg(ui::colors::BG_BASE())
@@ -282,7 +282,7 @@ void HDXDataPanel::build_ui() {
     attribution_lbl_->setText(tr("Source: <a href=\"https://data.humdata.org\">Humanitarian Data Exchange (HDX)</a>, "
                                  "OCHA. Each dataset carries its own licence and attribution — open the dataset page "
                                  "before redistributing or citing it."));
-    attribution_lbl_->setStyleSheet(QString("color:%1; font-size:%2px; font-family:%3; padding:4px 16px;"
+    attribution_lbl_->setStyleSheet(QString("color:%1; font-size:%2px; font-family:%3; padding:" + fincept::ui::pxs(4) + " " + fincept::ui::pxs(16) + ";"
                                             "background:%4; border-top:1px solid %5;")
                                         .arg(ui::colors::TEXT_TERTIARY())
                                         .arg(ui::fonts::TINY())
@@ -302,7 +302,7 @@ void HDXDataPanel::on_view_changed(int index) {
         if (active) {
             view_buttons_[i]->setStyleSheet(
                 QString("QPushButton { color:%1; font-size:%2px; font-family:%3;"
-                        "padding:4px 12px;"
+                        "padding:" + fincept::ui::pxs(4) + " " + fincept::ui::pxs(12) + ";"
                         "border-bottom:2px solid %1; border-top:none; border-left:none; border-right:none;"
                         "background:rgba(%4,0.06); font-weight:700; }"
                         "QPushButton:hover { background:rgba(%4,0.10); }")
@@ -312,7 +312,7 @@ void HDXDataPanel::on_view_changed(int index) {
                     .arg(rgb));
         } else {
             view_buttons_[i]->setStyleSheet(QString("QPushButton { color:%1; font-size:%2px; font-family:%3;"
-                                                    "padding:4px 12px; border:none; background:transparent;"
+                                                    "padding:" + fincept::ui::pxs(4) + " " + fincept::ui::pxs(12) + "; border:none; background:transparent;"
                                                     "font-weight:400; }"
                                                     "QPushButton:hover { color:%4; background:rgba(%5,0.04); }")
                                                 .arg(ui::colors::TEXT_TERTIARY())

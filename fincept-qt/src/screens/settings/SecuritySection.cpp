@@ -95,7 +95,7 @@ void SecuritySection::build_ui() {
     auto* scroll = new QScrollArea;
     scroll->setWidgetResizable(true);
     scroll->setStyleSheet(QString("QScrollArea { border: none; background: transparent; }"
-                                  "QScrollBar:vertical { background: %1; width: 6px; }"
+                                  "QScrollBar:vertical { background: %1; width:" + fincept::ui::pxs(6) + "; }"
                                   "QScrollBar::handle:vertical { background: %2; }"
                                   "QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical { height: 0; }")
                               .arg(ui::colors::BG_SURFACE(), ui::colors::BORDER_MED()));
@@ -181,7 +181,7 @@ void SecuritySection::build_ui() {
     sec_pin_error_ = new QLabel;
     sec_pin_error_->setWordWrap(true);
     sec_pin_error_->setStyleSheet(
-        QString("color:%1;background:rgba(220,38,38,0.08);border:1px solid %2;padding:6px 8px;")
+        QString("color:%1;background:rgba(220,38,38,0.08);border:1px solid %2;padding:" + fincept::ui::pxs(6) + " " + fincept::ui::pxs(8) + ";")
             .arg(ui::colors::NEGATIVE(), ui::colors::NEGATIVE_DIM()));
     sec_pin_error_->hide();
     cpfl->addWidget(sec_pin_error_);
@@ -189,7 +189,7 @@ void SecuritySection::build_ui() {
     sec_pin_success_ = new QLabel;
     sec_pin_success_->setWordWrap(true);
     sec_pin_success_->setStyleSheet(
-        QString("color:%1;background:rgba(22,163,74,0.08);border:1px solid %2;padding:6px 8px;")
+        QString("color:%1;background:rgba(22,163,74,0.08);border:1px solid %2;padding:" + fincept::ui::pxs(6) + " " + fincept::ui::pxs(8) + ";")
             .arg(ui::colors::POSITIVE(), ui::colors::POSITIVE_DIM()));
     sec_pin_success_->hide();
     cpfl->addWidget(sec_pin_success_);
@@ -439,7 +439,7 @@ void SecuritySection::build_ui() {
     sec_audit_list_->setStyleSheet(
         QString("QListWidget { background:%1; color:%2; border:1px solid %3;"
                 "font-family:'Consolas','Courier New',monospace; font-size:" + fincept::ui::fs(12) + "; }"
-                "QListWidget::item { padding:2px 6px; }")
+                "QListWidget::item { padding:2px " + fincept::ui::pxs(6) + "; }")
             .arg(ui::colors::BG_SURFACE(), ui::colors::TEXT_PRIMARY(), ui::colors::BORDER_DIM()));
     vl->addWidget(sec_audit_list_);
 

@@ -151,7 +151,7 @@ QWidget* AlgoTradingScreen::build_top_bar() {
         auto* btn = new QPushButton(tabs[i], bar);
         btn->setCursor(Qt::PointingHandCursor);
         btn->setStyleSheet(QString("QPushButton { color:%1; font-size:" + fincept::ui::fs(10) + "; font-family:%2;"
-                                   "padding:4px 12px; border:none;"
+                                   "padding:" + fincept::ui::pxs(4) + " " + fincept::ui::pxs(12) + "; border:none;"
                                    "background:transparent; font-weight:400; }"
                                    "QPushButton:hover { color:%3; }")
                                .arg(ui::colors::TEXT_TERTIARY())
@@ -185,7 +185,7 @@ void AlgoTradingScreen::update_deploy_badge() {
     deploy_count_label_->setAccessibleName(deploy_count_label_->toolTip());
     deploy_count_label_->setStyleSheet(
         QString("color:%1; font-size:" + fincept::ui::fs(9) + "; font-weight:700; font-family:%2;"
-                "padding:3px 8px; background:rgba(%3,0.08);"
+                "padding:3px " + fincept::ui::pxs(8) + "; background:rgba(%3,0.08);"
                 "border:1px solid rgba(%3,0.25); border-radius:2px;")
             .arg(has_live ? ui::colors::NEGATIVE() : ui::colors::POSITIVE())
             .arg(ui::fonts::DATA_FAMILY())
@@ -240,12 +240,12 @@ void AlgoTradingScreen::update_tab_buttons() {
     for (int i = 0; i < tab_buttons_.size(); ++i) {
         bool active = (i == active_tab_);
         tab_buttons_[i]->setStyleSheet(active ? QString("QPushButton { color:%1; font-size:" + fincept::ui::fs(10) + "; font-family:%2;"
-                                                        " padding:4px 12px; border:none; border-bottom:2px solid %1;"
+                                                        " padding:" + fincept::ui::pxs(4) + " " + fincept::ui::pxs(12) + "; border:none; border-bottom:2px solid %1;"
                                                         " background:transparent; font-weight:700; }")
                                                     .arg(colors[i])
                                                     .arg(ui::fonts::DATA_FAMILY())
                                               : QString("QPushButton { color:%1; font-size:" + fincept::ui::fs(10) + "; font-family:%2;"
-                                                        " padding:4px 12px; border:none;"
+                                                        " padding:" + fincept::ui::pxs(4) + " " + fincept::ui::pxs(12) + "; border:none;"
                                                         " background:transparent; font-weight:400; }"
                                                         "QPushButton:hover { color:%3; }")
                                                     .arg(ui::colors::TEXT_TERTIARY())

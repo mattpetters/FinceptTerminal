@@ -44,10 +44,10 @@ void PolymarketCommandBar::apply_accent() {
                        "  border: 1px solid %5;"
                        "  font-size:" + fincept::ui::fs(10) + ";"
                        "  font-weight: 700;"
-                       "  padding: 3px 8px;"
-                       "  min-width: 110px;"
+                       "  padding:3px " + fincept::ui::pxs(8) + ";"
+                       "  min-width:" + fincept::ui::pxs(110) + ";"
                        "}"
-                       "QComboBox#polyExchangeCombo::drop-down { border: none; width: 18px; }"
+                       "QComboBox#polyExchangeCombo::drop-down { border: none; width:" + fincept::ui::pxs(18) + "; }"
                        "QComboBox#polyExchangeCombo QAbstractItemView {"
                        "  background: %3; color: %4; border: 1px solid %5;"
                        "  selection-background-color: %6;"
@@ -74,7 +74,7 @@ void PolymarketCommandBar::apply_accent() {
                        "  border: 1px solid %5;"
                        "  font-size:" + fincept::ui::fs(9) + ";"
                        "  font-weight: 600;"
-                       "  padding: 2px 10px;"
+                       "  padding:2px " + fincept::ui::pxs(10) + ";"
                        "  letter-spacing: 0.3px;"
                        "}"
                        "#polyCatBtn:hover { color: %4; border-color: %9; }"
@@ -84,7 +84,7 @@ void PolymarketCommandBar::apply_accent() {
                        "  background: %3;"
                        "  color: %4;"
                        "  border: 1px solid %5;"
-                       "  padding: 4px 10px;"
+                       "  padding:" + fincept::ui::pxs(4) + " " + fincept::ui::pxs(10) + ";"
                        "  font-size:" + fincept::ui::fs(10) + ";"
                        "}"
                        "#polySearchInput:focus { border-color: %8; }"
@@ -93,11 +93,11 @@ void PolymarketCommandBar::apply_accent() {
                        "  background: %3;"
                        "  color: %7;"
                        "  border: 1px solid %5;"
-                       "  padding: 3px 6px;"
+                       "  padding:3px " + fincept::ui::pxs(6) + ";"
                        "  font-size:" + fincept::ui::fs(9) + ";"
                        "  font-weight: 600;"
                        "}"
-                       "QComboBox#polySortCombo::drop-down { border: none; width: 14px; }"
+                       "QComboBox#polySortCombo::drop-down { border: none; width:" + fincept::ui::pxs(14) + "; }"
                        "QComboBox#polySortCombo QAbstractItemView {"
                        "  background: %3; color: %4; border: 1px solid %5;"
                        "}"
@@ -106,14 +106,14 @@ void PolymarketCommandBar::apply_accent() {
                        "  background: transparent;"
                        "  color: %7;"
                        "  border: 1px solid %5;"
-                       "  padding: 3px 10px;"
+                       "  padding:3px " + fincept::ui::pxs(10) + ";"
                        "  font-size:" + fincept::ui::fs(9) + ";"
                        "  font-weight: 700;"
                        "}"
                        "#polyRefreshBtn:hover { color: %4; border-color: %9; }"
                        "#polyRefreshBtn:disabled { color: %10; }"
                        // WS indicator
-                       "#polyWsIndicator { font-size:" + fincept::ui::fs(9) + "; font-weight: 700; padding: 2px 8px; }"
+                       "#polyWsIndicator { font-size:" + fincept::ui::fs(9) + "; font-weight: 700; padding:2px " + fincept::ui::pxs(8) + "; }"
                        // Count label
                        "#polyCountLabel { color: %7; font-size:" + fincept::ui::fs(9) + "; background: transparent; padding: 0 4px; }"
                        // Account chip
@@ -123,7 +123,7 @@ void PolymarketCommandBar::apply_accent() {
                        "  border: 1px solid %5;"
                        "  font-size:" + fincept::ui::fs(9) + ";"
                        "  font-weight: 700;"
-                       "  padding: 3px 10px;"
+                       "  padding:3px " + fincept::ui::pxs(10) + ";"
                        "}"
                        "#polyAccountChip:hover { color: %4; border-color: %9; }")
             .arg(colors::BG_RAISED())      // %1
@@ -326,8 +326,8 @@ void PolymarketCommandBar::rebuild_categories() {
         category_combo_->setFixedSize(fincept::ui::scaled_px(190), fincept::ui::scaled_px(26));
         category_combo_->setStyleSheet(
             QString("QComboBox { background: %1; color: %2; border: 1px solid %3; "
-                    "padding: 3px 8px; font-size:" + fincept::ui::fs(9) + "; font-weight: 600; }"
-                    "QComboBox::drop-down { border: none; width: 14px; }"
+                    "padding:3px " + fincept::ui::pxs(8) + "; font-size:" + fincept::ui::fs(9) + "; font-weight: 600; }"
+                    "QComboBox::drop-down { border: none; width:" + fincept::ui::pxs(14) + "; }"
                     "QComboBox QAbstractItemView { background: %1; color: %2; border: 1px solid %3; "
                     "selection-background-color: rgba(%4,%5,%6,0.2); }")
                 .arg(colors::BG_BASE(), colors::TEXT_PRIMARY(), colors::BORDER_MED())
@@ -420,12 +420,12 @@ void PolymarketCommandBar::set_ws_status(bool connected) {
         ws_indicator_->setText(tr("● LIVE"));
         ws_indicator_->setStyleSheet(
             QString("color: %1; background: rgba(22,163,74,0.15); font-size:" + fincept::ui::fs(9) + "; "
-                    "font-weight: 700; padding: 2px 8px; border: 1px solid rgba(22,163,74,0.40);")
+                    "font-weight: 700; padding:2px " + fincept::ui::pxs(8) + "; border: 1px solid rgba(22,163,74,0.40);")
                 .arg(colors::POSITIVE()));
     } else {
         ws_indicator_->setText(tr("○ OFF"));
         ws_indicator_->setStyleSheet(QString("color: %1; background: transparent; font-size:" + fincept::ui::fs(9) + "; "
-                                             "font-weight: 700; padding: 2px 8px; border: 1px solid %2;")
+                                             "font-weight: 700; padding:2px " + fincept::ui::pxs(8) + "; border: 1px solid %2;")
                                          .arg(colors::TEXT_DIM(), colors::BORDER_DIM()));
     }
 }
@@ -443,14 +443,14 @@ void PolymarketCommandBar::set_account_status(bool connected, const QString& lab
         account_chip_->setText(QString("✓ %1").arg(label.isEmpty() ? tr("Account") : label));
         account_chip_->setStyleSheet(QString("#polyAccountChip { background: rgba(22,163,74,0.12); color: %1; "
                                              "border: 1px solid rgba(22,163,74,0.40); font-size:" + fincept::ui::fs(9) + "; "
-                                             "font-weight: 700; padding: 3px 10px; }"
+                                             "font-weight: 700; padding:3px " + fincept::ui::pxs(10) + "; }"
                                              "#polyAccountChip:hover { background: rgba(22,163,74,0.22); }")
                                          .arg(colors::POSITIVE()));
     } else {
         account_chip_->setText(tr("CONNECT"));
         account_chip_->setStyleSheet(
             QString("#polyAccountChip { background: transparent; color: %1; "
-                    "border: 1px solid %2; font-size:" + fincept::ui::fs(9) + "; font-weight: 700; padding: 3px 10px; }"
+                    "border: 1px solid %2; font-size:" + fincept::ui::fs(9) + "; font-weight: 700; padding:3px " + fincept::ui::pxs(10) + "; }"
                     "#polyAccountChip:hover { color: %3; border-color: %4; }")
                 .arg(colors::TEXT_DIM(), colors::BORDER_DIM(), colors::TEXT_PRIMARY(), colors::BORDER_BRIGHT()));
     }

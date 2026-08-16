@@ -24,10 +24,10 @@ static const char* FONT = "'Consolas','Courier New',monospace";
 
 static QString combo_ss() {
     return QString("QComboBox { background: %1; color: %2; border: 1px solid %3;"
-                   "  padding: 2px 8px; font-size:" + fincept::ui::fs(11) + "; font-family: 'Consolas','Courier New',monospace;"
-                   "  min-width: 100px; }"
+                   "  padding:2px " + fincept::ui::pxs(8) + "; font-size:" + fincept::ui::fs(11) + "; font-family: 'Consolas','Courier New',monospace;"
+                   "  min-width:" + fincept::ui::pxs(100) + "; }"
                    "QComboBox:hover { border-color: %4; }"
-                   "QComboBox::drop-down { border: none; width: 16px; }"
+                   "QComboBox::drop-down { border: none; width:" + fincept::ui::pxs(16) + "; }"
                    "QComboBox::down-arrow { image: none; border-left: 4px solid transparent;"
                    "  border-right: 4px solid transparent; border-top: 5px solid %5; }"
                    "QComboBox QAbstractItemView { background: %6; color: %2;"
@@ -40,12 +40,12 @@ static QString combo_ss() {
 static QString table_ss() {
     return QString("QTableWidget { background: %1; color: %2; border: none;"
                    "  gridline-color: %3; font-size:" + fincept::ui::fs(13) + "; font-family: 'Consolas','Courier New',monospace; }"
-                   "QTableWidget::item { padding: 3px 10px; border-bottom: 1px solid %3; }"
+                   "QTableWidget::item { padding:3px " + fincept::ui::pxs(10) + "; border-bottom: 1px solid %3; }"
                    "QTableWidget::item:selected { background: %4; color: %2; }"
                    "QHeaderView::section { background: %5; color: %6; font-size:" + fincept::ui::fs(12) + ";"
                    "  font-weight: bold; border: none; border-bottom: 1px solid %7;"
-                   "  padding: 6px 10px; font-family: 'Consolas','Courier New',monospace; }"
-                   "QScrollBar:vertical { width: 5px; background: transparent; }"
+                   "  padding:" + fincept::ui::pxs(6) + " " + fincept::ui::pxs(10) + "; font-family: 'Consolas','Courier New',monospace; }"
+                   "QScrollBar:vertical { width:" + fincept::ui::pxs(5) + "; background: transparent; }"
                    "QScrollBar::handle:vertical { background: %8; }"
                    "QScrollBar::handle:vertical:hover { background: %9; }"
                    "QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical { height: 0; }")
@@ -475,10 +475,10 @@ QWidget* TradeVizScreen::build_partner_table() {
 
     auto* hdr = partner_table_->horizontalHeader();
     hdr->setSectionResizeMode(0, QHeaderView::Fixed);
-    hdr->resizeSection(0, 35);
+    hdr->resizeSection(0, fincept::ui::scaled_px(35));
     hdr->setSectionResizeMode(1, QHeaderView::Stretch);
     hdr->setSectionResizeMode(2, QHeaderView::ResizeToContents);
-    partner_table_->verticalHeader()->setDefaultSectionSize(28);
+    partner_table_->verticalHeader()->setDefaultSectionSize(fincept::ui::scaled_px(28));
 
     vl->addWidget(partner_table_, 1);
     return panel;

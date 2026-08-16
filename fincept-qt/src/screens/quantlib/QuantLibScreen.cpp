@@ -31,17 +31,17 @@ namespace {
 using namespace fincept::ui;
 
 inline QString kStyle() {
-    return QStringLiteral("#qlScreen { background: %1; }"
+    return QString("#qlScreen { background: %1; }"
 
                           "#qlHeader { background: %2; border-bottom: 2px solid %3; }"
                           "#qlHeaderTitle { color: %4; font-weight: 700; background: transparent; }"
                           "#qlHeaderSub { color: %5; letter-spacing: 0.5px; background: transparent; }"
                           "#qlHeaderBadge { color: %6; font-weight: 700; "
-                          "  background: rgba(22,163,74,0.2); padding: 2px 6px; }"
+                          "  background: rgba(22,163,74,0.2); padding:2px " + fincept::ui::pxs(6) + "; }"
 
                           "#qlSidebar { background: %7; border-right: 1px solid %8; }"
                           "QTreeWidget { background: %1; color: %5; border: none; }"
-                          "QTreeWidget::item { padding: 4px 8px; border-bottom: 1px solid %8; }"
+                          "QTreeWidget::item { padding:" + fincept::ui::pxs(4) + " " + fincept::ui::pxs(8) + "; border-bottom: 1px solid %8; }"
                           "QTreeWidget::item:hover { color: %4; background: %12; }"
                           "QTreeWidget::item:selected { color: %3; background: rgba(217,119,6,0.1); "
                           "  border-left: 2px solid %3; }"
@@ -56,15 +56,15 @@ inline QString kStyle() {
                           "  letter-spacing: 0.5px; background: transparent; }"
 
                           "QLineEdit { background: %1; color: %4; border: 1px solid %8; "
-                          "  padding: 4px 8px; }"
+                          "  padding:" + fincept::ui::pxs(4) + " " + fincept::ui::pxs(8) + "; }"
                           "QLineEdit:focus { border-color: %9; }"
                           "QComboBox { background: %1; color: %4; border: 1px solid %8; "
-                          "  padding: 4px 8px; }"
-                          "QComboBox::drop-down { border: none; width: 16px; }"
+                          "  padding:" + fincept::ui::pxs(4) + " " + fincept::ui::pxs(8) + "; }"
+                          "QComboBox::drop-down { border: none; width:" + fincept::ui::pxs(16) + "; }"
                           "QComboBox QAbstractItemView { background: %2; color: %4; border: 1px solid %8; "
                           "  selection-background-color: %3; }"
 
-                          "#qlExecBtn { background: %3; color: %1; border: none; padding: 6px 20px; "
+                          "#qlExecBtn { background: %3; color: %1; border: none; padding:" + fincept::ui::pxs(6) + " " + fincept::ui::pxs(20) + "; "
                           "  font-weight: 700; }"
                           "#qlExecBtn:hover { background: %10; }"
                           "#qlExecBtn:disabled { background: %10; color: %11; }"
@@ -74,18 +74,18 @@ inline QString kStyle() {
                           "QTextEdit { background: %1; color: %13; border: none; }"
                           "QTableWidget { background: %1; color: %4; border: none; gridline-color: %8; "
                           "  }"
-                          "QTableWidget::item { padding: 2px 6px; border-bottom: 1px solid %8; }"
+                          "QTableWidget::item { padding:2px " + fincept::ui::pxs(6) + "; border-bottom: 1px solid %8; }"
                           "QHeaderView::section { background: %2; color: %5; border: none; "
                           "  border-bottom: 1px solid %8; border-right: 1px solid %8; "
-                          "  padding: 4px 6px; font-weight: 700; }"
+                          "  padding:" + fincept::ui::pxs(4) + " " + fincept::ui::pxs(6) + "; font-weight: 700; }"
 
                           "#qlStatusBar { background: %2; border-top: 1px solid %8; }"
                           "#qlStatusText { color: %5; background: transparent; }"
                           "#qlStatusHighlight { color: %13; background: transparent; }"
 
                           "QSplitter::handle { background: %8; }"
-                          "QScrollBar:vertical { background: %1; width: 6px; }"
-                          "QScrollBar::handle:vertical { background: %8; min-height: 20px; }"
+                          "QScrollBar:vertical { background: %1; width:" + fincept::ui::pxs(6) + "; }"
+                          "QScrollBar::handle:vertical { background: %8; min-height:" + fincept::ui::pxs(20) + "; }"
                           "QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical { height: 0; }")
         .arg(colors::BG_BASE())        // %1
         .arg(colors::BG_RAISED())      // %2
@@ -300,7 +300,7 @@ QWidget* QuantLibScreen::create_sidebar() {
     sidebar_title_ = new QLabel(tr("MODULES"));
     sidebar_title_->setStyleSheet(QString("color: %1; font-weight: 700; "
                                           "letter-spacing: 0.5px; background: transparent; "
-                                          "padding: 8px 12px; border-bottom: 1px solid %2;")
+                                          "padding:" + fincept::ui::pxs(8) + " " + fincept::ui::pxs(12) + "; border-bottom: 1px solid %2;")
                                       .arg(colors::TEXT_SECONDARY(), colors::BORDER_DIM()));
     vl->addWidget(sidebar_title_);
 
@@ -410,7 +410,7 @@ QWidget* QuantLibScreen::create_center_panel() {
         btn->setCursor(Qt::PointingHandCursor);
         btn->setStyleSheet(
             QString("QPushButton { background: %1; color: %2; border: 1px solid %3; "
-                    "padding: 2px 8px; font-weight: 700; } "
+                    "padding:2px " + fincept::ui::pxs(8) + "; font-weight: 700; } "
                     "QPushButton:hover { color: %4; }")
                 .arg(colors::BG_SURFACE(), colors::TEXT_SECONDARY(), colors::BORDER_DIM(), colors::TEXT_PRIMARY()));
         connect(btn, &QPushButton::clicked, param_input1_, [this, json_text]() { param_input1_->setText(json_text); });

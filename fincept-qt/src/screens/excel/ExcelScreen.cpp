@@ -84,7 +84,7 @@ void ExcelScreen::build_ui() {
     sheet_tabs_->setStyleSheet(QString("QTabWidget::pane { border:none; background:%3; }"
                                        "QTabBar { background:%4; }"
                                        "QTabBar::tab { background:%5; color:%6; border:1px solid %7;"
-                                       "  padding:4px 14px; font-family:%1; font-size:" + fincept::ui::fs(10) + "; margin-right:2px; }"
+                                       "  padding:" + fincept::ui::pxs(4) + " " + fincept::ui::pxs(14) + "; font-family:%1; font-size:" + fincept::ui::fs(10) + "; margin-right:2px; }"
                                        "QTabBar::tab:selected { background:%2; color:%8; border-color:%2; }"
                                        "QTabBar::tab:hover { background:%7; }")
                                    .arg(fonts::DATA_FAMILY, kAccent(), colors::BG_HOVER(), colors::BORDER_MED(),
@@ -150,7 +150,7 @@ QWidget* ExcelScreen::build_toolbar() {
         auto* btn = new QPushButton(text, bar);
         btn->setToolTip(tooltip);
         btn->setStyleSheet(QString("QPushButton { background:%3; color:%4; border:none;"
-                                   " font-family:%1; font-size:" + fincept::ui::fs(10) + "; font-weight:600; padding:6px 12px; }"
+                                   " font-family:%1; font-size:" + fincept::ui::fs(10) + "; font-weight:600; padding:" + fincept::ui::pxs(6) + " " + fincept::ui::pxs(12) + "; }"
                                    "QPushButton:hover { background:%5; }"
                                    "QPushButton:pressed { background:%2; }")
                                .arg(fonts::DATA_FAMILY, kAccent(), colors::TEXT_DIM(), colors::TEXT_PRIMARY(),
@@ -187,7 +187,7 @@ QWidget* ExcelScreen::build_toolbar() {
     delete_btn_ = make_btn(tr("DELETE"), tr("Delete current sheet"));
     delete_btn_->setStyleSheet(
         QString("QPushButton { background:%2; color:%3; border:none;"
-                " font-family:%1; font-size:" + fincept::ui::fs(10) + "; font-weight:600; padding:6px 12px; }"
+                " font-family:%1; font-size:" + fincept::ui::fs(10) + "; font-weight:600; padding:" + fincept::ui::pxs(6) + " " + fincept::ui::pxs(12) + "; }"
                 "QPushButton:hover { background:%4; }")
             .arg(fonts::DATA_FAMILY, colors::TEXT_DIM(), colors::TEXT_PRIMARY(), colors::NEGATIVE()));
     connect(delete_btn_, &QPushButton::clicked, this, &ExcelScreen::on_delete_sheet);

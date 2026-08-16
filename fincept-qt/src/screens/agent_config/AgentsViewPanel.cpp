@@ -21,12 +21,12 @@ namespace fincept::screens {
 
 static QLabel* section_hdr(const QString& text) {
     auto* lbl = new QLabel(text);
-    lbl->setStyleSheet(QString("color:%1;font-size:" + fincept::ui::fs(10) + ";font-weight:700;letter-spacing:1px;padding:6px 0 2px 0;")
+    lbl->setStyleSheet(QString("color:%1;font-size:" + fincept::ui::fs(10) + ";font-weight:700;letter-spacing:1px;padding:" + fincept::ui::pxs(6) + " 0 2px 0;")
                            .arg(ui::colors::AMBER()));
     return lbl;
 }
 
-static const QString kInput = QString("background:%1;color:%2;border:1px solid %3;padding:4px 8px;font-size:" + fincept::ui::fs(12) + ";")
+static const QString kInput = QString("background:%1;color:%2;border:1px solid %3;padding:" + fincept::ui::pxs(4) + " " + fincept::ui::pxs(8) + ";font-size:" + fincept::ui::fs(12) + ";")
                                   .arg(ui::colors::BG_RAISED(), ui::colors::TEXT_PRIMARY(), ui::colors::BORDER_MED());
 
 AgentsViewPanel::AgentsViewPanel(QWidget* parent) : QWidget(parent) {
@@ -69,7 +69,7 @@ QWidget* AgentsViewPanel::build_agent_list_panel() {
         QString("color:%1;font-size:" + fincept::ui::fs(11) + ";font-weight:700;letter-spacing:1px;").arg(ui::colors::AMBER()));
     hdr->addWidget(list_title_);
     list_count_label_ = new QLabel("0");
-    list_count_label_->setStyleSheet(QString("color:%1;font-size:" + fincept::ui::fs(10) + ";background:%2;padding:1px 6px;border-radius:2px;")
+    list_count_label_->setStyleSheet(QString("color:%1;font-size:" + fincept::ui::fs(10) + ";background:%2;padding:1px " + fincept::ui::pxs(6) + ";border-radius:2px;")
                                          .arg(ui::colors::CYAN(), ui::colors::BG_RAISED()));
     hdr->addWidget(list_count_label_);
     hdr->addStretch();
@@ -85,7 +85,7 @@ QWidget* AgentsViewPanel::build_agent_list_panel() {
 
     agent_list_ = new QListWidget;
     agent_list_->setStyleSheet(QString("QListWidget{background:%1;border:1px solid %2;color:%3;font-size:" + fincept::ui::fs(12) + ";}"
-                                       "QListWidget::item{padding:6px 8px;border-bottom:1px solid %2;}"
+                                       "QListWidget::item{padding:" + fincept::ui::pxs(6) + " " + fincept::ui::pxs(8) + ";border-bottom:1px solid %2;}"
                                        "QListWidget::item:selected{background:%4;}"
                                        "QListWidget::item:hover{background:%5;}")
                                    .arg(ui::colors::BG_BASE(), ui::colors::BORDER_DIM(), ui::colors::TEXT_PRIMARY(),
@@ -94,7 +94,7 @@ QWidget* AgentsViewPanel::build_agent_list_panel() {
 
     list_refresh_btn_ = new QPushButton(tr("REFRESH"));
     list_refresh_btn_->setCursor(Qt::PointingHandCursor);
-    list_refresh_btn_->setStyleSheet(QString("QPushButton{background:%1;color:%2;border:1px solid %3;padding:6px;"
+    list_refresh_btn_->setStyleSheet(QString("QPushButton{background:%1;color:%2;border:1px solid %3;padding:" + fincept::ui::pxs(6) + ";"
                                              "font-size:" + fincept::ui::fs(10) + ";font-weight:600;letter-spacing:1px;}"
                                              "QPushButton:hover{background:%3;}")
                                          .arg(ui::colors::BG_RAISED(), ui::colors::AMBER(), ui::colors::AMBER_DIM()));
@@ -127,7 +127,7 @@ QWidget* AgentsViewPanel::build_config_panel() {
     json_toggle_btn_->setCursor(Qt::PointingHandCursor);
     json_toggle_btn_->setStyleSheet(
         QString(
-            "QPushButton{background:transparent;color:%1;border:none;font-size:" + fincept::ui::fs(10) + ";font-weight:600;padding:4px 8px;}"
+            "QPushButton{background:transparent;color:%1;border:none;font-size:" + fincept::ui::fs(10) + ";font-weight:600;padding:" + fincept::ui::pxs(4) + " " + fincept::ui::pxs(8) + ";}"
             "QPushButton:checked{color:%2;}")
             .arg(ui::colors::TEXT_SECONDARY(), ui::colors::AMBER()));
     tbl->addWidget(json_toggle_btn_);
@@ -137,7 +137,7 @@ QWidget* AgentsViewPanel::build_config_panel() {
     add_team_btn_->setCursor(Qt::PointingHandCursor);
     add_team_btn_->setStyleSheet(
         QString("QPushButton{background:transparent;color:%1;border:1px solid %1;font-size:" + fincept::ui::fs(9) + ";"
-                "font-weight:600;padding:3px 8px;}QPushButton:hover{background:%2;}")
+                "font-weight:600;padding:3px " + fincept::ui::pxs(8) + ";}QPushButton:hover{background:%2;}")
             .arg(ui::colors::CYAN(), ui::colors::BG_HOVER()));
     tbl->addWidget(add_team_btn_);
     wl->addWidget(toggle_bar);
@@ -150,8 +150,8 @@ QWidget* AgentsViewPanel::build_config_panel() {
     scroll->setWidgetResizable(true);
     scroll->setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
     scroll->setStyleSheet(QString("QScrollArea{background:%1;border:none;}"
-                                  "QScrollBar:vertical{background:%1;width:6px;}"
-                                  "QScrollBar::handle:vertical{background:%2;min-height:30px;}")
+                                  "QScrollBar:vertical{background:%1;width:" + fincept::ui::pxs(6) + ";}"
+                                  "QScrollBar::handle:vertical{background:%2;min-height:" + fincept::ui::pxs(30) + ";}")
                               .arg(ui::colors::BG_BASE(), ui::colors::BORDER_BRIGHT()));
 
     form_widget_ = new QWidget(this);
@@ -178,7 +178,7 @@ QWidget* AgentsViewPanel::build_config_panel() {
     llm_profile_combo_->setToolTip(
         tr("Select which LLM profile this agent uses. Create profiles in Settings > LLM Config > Profiles."));
     llm_profile_combo_->setStyleSheet(
-        QString("QComboBox{background:%1;color:%2;border:1px solid %3;padding:5px 10px;font-size:" + fincept::ui::fs(12) + ";}"
+        QString("QComboBox{background:%1;color:%2;border:1px solid %3;padding:" + fincept::ui::pxs(5) + " " + fincept::ui::pxs(10) + ";font-size:" + fincept::ui::fs(12) + ";}"
                 "QComboBox::drop-down{border:none;}")
             .arg(ui::colors::BG_RAISED(), ui::colors::TEXT_PRIMARY(), ui::colors::BORDER_MED()));
     vl->addWidget(llm_profile_combo_);
@@ -203,7 +203,7 @@ QWidget* AgentsViewPanel::build_config_panel() {
     tools_list_ = new QListWidget;
     tools_list_->setMaximumHeight(fincept::ui::scaled_px(100));
     tools_list_->setStyleSheet(QString("QListWidget{background:%1;border:1px solid %2;color:%3;font-size:" + fincept::ui::fs(11) + ";}"
-                                       "QListWidget::item{padding:2px 6px;}")
+                                       "QListWidget::item{padding:2px " + fincept::ui::pxs(6) + ";}")
                                    .arg(ui::colors::BG_RAISED(), ui::colors::BORDER_DIM(), ui::colors::TEXT_PRIMARY()));
     vl->addWidget(tools_list_);
 
@@ -239,14 +239,14 @@ QWidget* AgentsViewPanel::build_config_panel() {
     save_btn_ = new QPushButton(tr("SAVE CONFIG"));
     save_btn_->setCursor(Qt::PointingHandCursor);
     save_btn_->setStyleSheet(
-        QString("QPushButton{background:%1;color:%2;border:none;padding:8px 16px;"
+        QString("QPushButton{background:%1;color:%2;border:none;padding:" + fincept::ui::pxs(8) + " " + fincept::ui::pxs(16) + ";"
                 "font-size:" + fincept::ui::fs(11) + ";font-weight:600;letter-spacing:1px;}QPushButton:hover{background:%3;}")
             .arg(ui::colors::AMBER(), ui::colors::BG_BASE(), ui::colors::ORANGE()));
     acts->addWidget(save_btn_);
     delete_btn_ = new QPushButton(tr("DELETE"));
     delete_btn_->setCursor(Qt::PointingHandCursor);
     delete_btn_->setStyleSheet(
-        QString("QPushButton{background:transparent;color:%1;border:1px solid %1;padding:8px 16px;"
+        QString("QPushButton{background:transparent;color:%1;border:1px solid %1;padding:" + fincept::ui::pxs(8) + " " + fincept::ui::pxs(16) + ";"
                 "font-size:" + fincept::ui::fs(11) + ";font-weight:600;}QPushButton:hover{background:%2;}")
             .arg(ui::colors::NEGATIVE(), ui::colors::BG_HOVER()));
     acts->addWidget(delete_btn_);
@@ -262,13 +262,13 @@ QWidget* AgentsViewPanel::build_config_panel() {
     auto* jl = new QVBoxLayout(json_widget_);
     jl->setContentsMargins(8, 8, 8, 8);
     json_editor_ = new QPlainTextEdit;
-    json_editor_->setStyleSheet(QString("QPlainTextEdit{background:%1;color:%2;border:1px solid %3;padding:8px;"
+    json_editor_->setStyleSheet(QString("QPlainTextEdit{background:%1;color:%2;border:1px solid %3;padding:" + fincept::ui::pxs(8) + ";"
                                         "font-size:" + fincept::ui::fs(12) + ";font-family:'Consolas','Courier New',monospace;}")
                                     .arg(ui::colors::BG_BASE(), ui::colors::TEXT_PRIMARY(), ui::colors::BORDER_DIM()));
     jl->addWidget(json_editor_);
     json_apply_btn_ = new QPushButton(tr("APPLY JSON"));
     json_apply_btn_->setCursor(Qt::PointingHandCursor);
-    json_apply_btn_->setStyleSheet(QString("QPushButton{background:%1;color:%2;border:none;padding:8px;font-size:" + fincept::ui::fs(11) + ";"
+    json_apply_btn_->setStyleSheet(QString("QPushButton{background:%1;color:%2;border:none;padding:" + fincept::ui::pxs(8) + ";font-size:" + fincept::ui::fs(11) + ";"
                                            "font-weight:700;}QPushButton:hover{background:%3;}")
                                        .arg(ui::colors::AMBER(), ui::colors::BG_BASE(), ui::colors::ORANGE()));
     connect(json_apply_btn_, &QPushButton::clicked, this, [this, stack]() {
@@ -331,7 +331,7 @@ QWidget* AgentsViewPanel::build_query_panel() {
     output_model_combo_ = new QComboBox;
     output_model_combo_->addItems({"text", "InvestmentReport", "StockAnalysis", "RiskAssessment", "TradeSignal"});
     output_model_combo_->setStyleSheet(
-        QString("QComboBox{background:%1;color:%2;border:1px solid %3;padding:2px 6px;font-size:" + fincept::ui::fs(10) + ";}"
+        QString("QComboBox{background:%1;color:%2;border:1px solid %3;padding:2px " + fincept::ui::pxs(6) + ";font-size:" + fincept::ui::fs(10) + ";}"
                 "QComboBox::drop-down{border:none;}"
                 "QComboBox QAbstractItemView{background:%1;color:%2;selection-background-color:%4;}")
             .arg(ui::colors::BG_RAISED(), ui::colors::TEXT_PRIMARY(), ui::colors::BORDER_MED(),
@@ -344,13 +344,13 @@ QWidget* AgentsViewPanel::build_query_panel() {
     query_input_->setPlaceholderText(tr("Enter a query to test this agent..."));
     query_input_->setMaximumHeight(fincept::ui::scaled_px(80));
     query_input_->setStyleSheet(
-        QString("QPlainTextEdit{background:%1;color:%2;border:1px solid %3;padding:8px;font-size:" + fincept::ui::fs(12) + ";}")
+        QString("QPlainTextEdit{background:%1;color:%2;border:1px solid %3;padding:" + fincept::ui::pxs(8) + ";font-size:" + fincept::ui::fs(12) + ";}")
             .arg(ui::colors::BG_RAISED(), ui::colors::TEXT_PRIMARY(), ui::colors::BORDER_MED()));
     vl->addWidget(query_input_);
 
     run_btn_ = new QPushButton(tr("RUN AGENT"));
     run_btn_->setCursor(Qt::PointingHandCursor);
-    run_btn_->setStyleSheet(QString("QPushButton{background:%1;color:%2;border:none;padding:8px;font-size:" + fincept::ui::fs(11) + ";"
+    run_btn_->setStyleSheet(QString("QPushButton{background:%1;color:%2;border:none;padding:" + fincept::ui::pxs(8) + ";font-size:" + fincept::ui::fs(11) + ";"
                                     "font-weight:700;letter-spacing:1px;}QPushButton:hover{background:%3;}"
                                     "QPushButton:disabled{background:%4;color:%5;}")
                                 .arg(ui::colors::AMBER(), ui::colors::BG_BASE(), ui::colors::ORANGE(),
@@ -375,23 +375,23 @@ QWidget* AgentsViewPanel::build_query_panel() {
     result_display_ = new QTextEdit;
     result_display_->setReadOnly(true);
     result_display_->setStyleSheet(
-        QString("QTextEdit{background:%1;color:%2;border:1px solid %3;padding:8px;font-size:" + fincept::ui::fs(12) + ";}"
-                "QScrollBar:vertical{background:%1;width:6px;}"
-                "QScrollBar::handle:vertical{background:%4;min-height:20px;}")
+        QString("QTextEdit{background:%1;color:%2;border:1px solid %3;padding:" + fincept::ui::pxs(8) + ";font-size:" + fincept::ui::fs(12) + ";}"
+                "QScrollBar:vertical{background:%1;width:" + fincept::ui::pxs(6) + ";}"
+                "QScrollBar::handle:vertical{background:%4;min-height:" + fincept::ui::pxs(20) + ";}")
             .arg(ui::colors::BG_BASE(), ui::colors::TEXT_PRIMARY(), ui::colors::BORDER_DIM(),
                  ui::colors::BORDER_BRIGHT()));
     // Document stylesheet controls rendered markdown colors (headers, code, links, etc.)
     result_display_->document()->setDefaultStyleSheet(
         QString("body { color: %1; background: %2; font-size:" + fincept::ui::fs(12) + "; }"
-                "h1, h2, h3, h4 { color: %3; margin: 8px 0 4px 0; }"
+                "h1, h2, h3, h4 { color: %3; margin:" + fincept::ui::pxs(8) + " 0 4px 0; }"
                 "h1 { font-size:" + fincept::ui::fs(16) + "; border-bottom: 1px solid %4; padding-bottom: 4px; }"
                 "h2 { font-size:" + fincept::ui::fs(14) + "; }"
                 "h3 { font-size:" + fincept::ui::fs(13) + "; color: %5; }"
-                "code { background: %6; color: %7; padding: 1px 4px; border-radius: 3px; font-family: monospace; }"
-                "pre  { background: %6; color: %7; padding: 8px; border-radius: 4px; font-family: monospace; }"
-                "blockquote { border-left: 3px solid %3; margin: 4px 0; padding-left: 10px; color: %8; }"
+                "code { background: %6; color: %7; padding:1px " + fincept::ui::pxs(4) + "; border-radius: 3px; font-family: monospace; }"
+                "pre  { background: %6; color: %7; padding:" + fincept::ui::pxs(8) + "; border-radius: 4px; font-family: monospace; }"
+                "blockquote { border-left: 3px solid %3; margin:" + fincept::ui::pxs(4) + " 0; padding-left: 10px; color: %8; }"
                 "a { color: %5; }"
-                "ul, ol { margin: 4px 0; padding-left: 20px; }"
+                "ul, ol { margin:" + fincept::ui::pxs(4) + " 0; padding-left: 20px; }"
                 "li { margin: 2px 0; }"
                 "strong { color: %1; }"
                 "hr { border: none; border-top: 1px solid %4; }")

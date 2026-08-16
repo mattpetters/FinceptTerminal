@@ -8,7 +8,7 @@ namespace fincept::ui {
 
 static QString nav_btn_style() {
     return QString("QPushButton { background:%1; color:%2; border:1px solid %3;"
-                   "  padding:2px 8px; font-size:%4px; font-weight:700; font-family:%5; }"
+                   "  padding:2px " + fincept::ui::pxs(8) + "; font-size:%4px; font-weight:700; font-family:%5; }"
                    "QPushButton:hover { background:%6; color:%7; }"
                    "QPushButton:disabled { color:%8; background:%9; border-color:%10; }")
         .arg(colors::BG_RAISED(), colors::TEXT_SECONDARY(), colors::BORDER_DIM())
@@ -91,7 +91,7 @@ PaginationBar::PaginationBar(QWidget* parent) : QWidget(parent) {
     size_combo_->setCurrentIndex(1);
     size_combo_->setFixedWidth(fincept::ui::scaled_px(55));
     size_combo_->setStyleSheet(QString("QComboBox { background:%1; color:%2; border:1px solid %3;"
-                                       "  font-size:%4px; font-family:%5; padding:1px 4px; }"
+                                       "  font-size:%4px; font-family:%5; padding:1px " + fincept::ui::pxs(4) + "; }"
                                        "QComboBox::drop-down { border:none; }")
                                    .arg(colors::BG_SURFACE(), colors::TEXT_PRIMARY(), colors::BORDER_DIM())
                                    .arg(fonts::TINY())

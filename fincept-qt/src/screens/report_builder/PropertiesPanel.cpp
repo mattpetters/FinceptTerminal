@@ -114,7 +114,7 @@ void PropertiesPanel::show_properties(const ReportComponent* component, int inde
     auto* title = new QLabel(QString("— %1 —").arg(component->type.toUpper()));
     title->setAlignment(Qt::AlignCenter);
     title->setStyleSheet(QString("color: %1; font-size:" + fincept::ui::fs(12) + "; font-weight: bold; background: %2; "
-                                 "padding: 6px; border-bottom: 1px solid %3;")
+                                 "padding:" + fincept::ui::pxs(6) + "; border-bottom: 1px solid %3;")
                              .arg(ui::colors::AMBER(), ui::colors::BG_RAISED(), ui::colors::BORDER()));
     editor_layout_->addWidget(title);
 

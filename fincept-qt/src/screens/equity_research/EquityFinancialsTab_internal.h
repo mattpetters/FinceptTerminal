@@ -128,7 +128,7 @@ inline QTableWidget* make_table() {
                          .arg(ui::colors::BG_SURFACE(), ui::colors::BG_BASE(), ui::colors::BORDER_DIM(),
                               ui::colors::TEXT_PRIMARY(), ui::colors::BG_RAISED(), ui::colors::TEXT_SECONDARY())));
     t->horizontalHeader()->setStretchLastSection(false);
-    t->verticalHeader()->setDefaultSectionSize(24);
+    t->verticalHeader()->setDefaultSectionSize(fincept::ui::scaled_px(24));
     t->verticalHeader()->hide();
     t->setEditTriggers(QAbstractItemView::NoEditTriggers);
     t->setSelectionBehavior(QAbstractItemView::SelectRows);

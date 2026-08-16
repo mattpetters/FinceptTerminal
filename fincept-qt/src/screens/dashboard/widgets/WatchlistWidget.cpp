@@ -107,7 +107,7 @@ void WatchlistWidget::apply_styles() {
                                       .arg(ui::colors::TEXT_TERTIARY()));
     symbols_input_->setStyleSheet(
         QString("QLineEdit { background: %1; color: %2; border: 1px solid %3; "
-                "font-size:" + fincept::ui::fs(10) + "; padding: 2px 6px; font-family: Consolas; }"
+                "font-size:" + fincept::ui::fs(10) + "; padding:2px " + fincept::ui::pxs(6) + "; font-family: Consolas; }"
                 "QLineEdit:focus { border-color: %4; }")
             .arg(ui::colors::BG_BASE(), ui::colors::TEXT_PRIMARY(), ui::colors::BORDER_DIM(), ui::colors::AMBER()));
     go_btn_->setStyleSheet(QString("QPushButton { background: %1; color: %2; border: none; "

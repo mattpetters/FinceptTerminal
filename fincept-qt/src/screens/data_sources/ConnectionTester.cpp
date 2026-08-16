@@ -358,7 +358,7 @@ QString simple_dialog_qss() {
     return QString("QDialog{background:%1;color:%2;font-family:'Consolas','Courier New',monospace;}"
                    "QLabel{font-size:" + fincept::ui::fs(13) + ";background:transparent;}"
                    "QPushButton{background:%3;color:%2;border:1px solid %4;"
-                   "padding:6px 18px;font-size:" + fincept::ui::fs(12) + ";font-weight:700;}"
+                   "padding:" + fincept::ui::pxs(6) + " " + fincept::ui::pxs(18) + ";font-size:" + fincept::ui::fs(12) + ";font-weight:700;}"
                    "QPushButton:hover{background:%4;}")
         .arg(col::BG_SURFACE(), col::TEXT_PRIMARY(), col::BG_RAISED(), col::BORDER_DIM());
 }

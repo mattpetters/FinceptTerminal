@@ -58,7 +58,7 @@ void NodePalette::build_ui() {
     search_input_->setStyleSheet(
         QString("QLineEdit {"
                 "  background: %1; color: %2; border: 1px solid %3;"
-                "  font-family: Consolas; font-size:" + fincept::ui::fs(12) + "; padding: 4px 8px;"
+                "  font-family: Consolas; font-size:" + fincept::ui::fs(12) + "; padding:" + fincept::ui::pxs(4) + " " + fincept::ui::pxs(8) + ";"
                 "}"
                 "QLineEdit:focus { border: 1px solid %4; }")
             .arg(ui::colors::BG_HOVER(), ui::colors::TEXT_PRIMARY(), ui::colors::BORDER_MED(), ui::colors::AMBER()));
@@ -73,10 +73,10 @@ void NodePalette::build_ui() {
     scroll->setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
     scroll->setStyleSheet(QString("QScrollArea { background: %1; border: none; }"
                                   "QScrollBar:vertical {"
-                                  "  background: %1; width: 6px; margin: 0;"
+                                  "  background: %1; width:" + fincept::ui::pxs(6) + "; margin: 0;"
                                   "}"
                                   "QScrollBar::handle:vertical {"
-                                  "  background: %2; min-height: 20px;"
+                                  "  background: %2; min-height:" + fincept::ui::pxs(20) + ";"
                                   "}"
                                   "QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical {"
                                   "  height: 0; background: none;"

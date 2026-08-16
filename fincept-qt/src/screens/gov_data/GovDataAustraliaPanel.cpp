@@ -77,8 +77,8 @@ void GovDataAustraliaPanel::build_ui() {
     agencies_table_->horizontalHeader()->setSectionResizeMode(0, QHeaderView::Fixed);
     agencies_table_->horizontalHeader()->setSectionResizeMode(1, QHeaderView::Stretch);
     agencies_table_->horizontalHeader()->setSectionResizeMode(2, QHeaderView::Fixed);
-    agencies_table_->setColumnWidth(0, 220);
-    agencies_table_->setColumnWidth(2, 100);
+    agencies_table_->setColumnWidth(0, fincept::ui::scaled_px(220));
+    agencies_table_->setColumnWidth(2, fincept::ui::scaled_px(100));
     configure_table(agencies_table_);
     connect(agencies_table_, &QTableWidget::cellDoubleClicked, this, &GovDataAustraliaPanel::on_agency_doubleclicked);
     content_stack_->addWidget(agencies_table_); // index 0
@@ -91,10 +91,10 @@ void GovDataAustraliaPanel::build_ui() {
     datasets_table_->horizontalHeader()->setSectionResizeMode(2, QHeaderView::Fixed);
     datasets_table_->horizontalHeader()->setSectionResizeMode(3, QHeaderView::Fixed);
     datasets_table_->horizontalHeader()->setSectionResizeMode(4, QHeaderView::Fixed);
-    datasets_table_->setColumnWidth(1, 130);
-    datasets_table_->setColumnWidth(2, 140);
-    datasets_table_->setColumnWidth(3, 75);
-    datasets_table_->setColumnWidth(4, 100);
+    datasets_table_->setColumnWidth(1, fincept::ui::scaled_px(130));
+    datasets_table_->setColumnWidth(2, fincept::ui::scaled_px(140));
+    datasets_table_->setColumnWidth(3, fincept::ui::scaled_px(75));
+    datasets_table_->setColumnWidth(4, fincept::ui::scaled_px(100));
     configure_table(datasets_table_);
     connect(datasets_table_, &QTableWidget::cellDoubleClicked, this, &GovDataAustraliaPanel::on_dataset_doubleclicked);
     content_stack_->addWidget(datasets_table_); // index 1
@@ -106,9 +106,9 @@ void GovDataAustraliaPanel::build_ui() {
     resources_table_->horizontalHeader()->setSectionResizeMode(1, QHeaderView::Fixed);
     resources_table_->horizontalHeader()->setSectionResizeMode(2, QHeaderView::Fixed);
     resources_table_->horizontalHeader()->setSectionResizeMode(3, QHeaderView::Fixed);
-    resources_table_->setColumnWidth(1, 80);
-    resources_table_->setColumnWidth(2, 90);
-    resources_table_->setColumnWidth(3, 60);
+    resources_table_->setColumnWidth(1, fincept::ui::scaled_px(80));
+    resources_table_->setColumnWidth(2, fincept::ui::scaled_px(90));
+    resources_table_->setColumnWidth(3, fincept::ui::scaled_px(60));
     configure_table(resources_table_);
     connect(
         resources_table_, &QTableWidget::cellClicked, this,

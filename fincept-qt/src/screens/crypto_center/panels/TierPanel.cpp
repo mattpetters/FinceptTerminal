@@ -146,10 +146,10 @@ void TierPanel::apply_theme() {
                                       "  background:transparent; }"
                                       "QLabel#tierRowChipAchieved { color:%4; background:rgba(217,119,6,0.10);"
                                       "  border:1px solid %9; font-family:%5; font-size:" + fincept::ui::fs(9) + "; font-weight:700;"
-                                      "  letter-spacing:1.2px; padding:2px 6px; }"
+                                      "  letter-spacing:1.2px; padding:2px " + fincept::ui::pxs(6) + "; }"
                                       "QLabel#tierRowChipLocked { color:%6; background:transparent;"
                                       "  border:1px solid %3; font-family:%5; font-size:" + fincept::ui::fs(9) + "; font-weight:700;"
-                                      "  letter-spacing:1.2px; padding:2px 6px; }"
+                                      "  letter-spacing:1.2px; padding:2px " + fincept::ui::pxs(6) + "; }"
                                       "QLabel#tierFooter { color:%6; font-family:%5; font-size:" + fincept::ui::fs(10) + ";"
                                       "  background:transparent; padding-top:6px; }")
                            // One arg per marker, in ascending marker order.

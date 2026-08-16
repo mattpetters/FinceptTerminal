@@ -88,8 +88,8 @@ void GovDataHKPanel::build_ui() {
     datasets_table_->horizontalHeader()->setSectionResizeMode(0, QHeaderView::Stretch);
     datasets_table_->horizontalHeader()->setSectionResizeMode(1, QHeaderView::Fixed);
     datasets_table_->horizontalHeader()->setSectionResizeMode(2, QHeaderView::Fixed);
-    datasets_table_->setColumnWidth(1, 90);
-    datasets_table_->setColumnWidth(2, 110);
+    datasets_table_->setColumnWidth(1, fincept::ui::scaled_px(90));
+    datasets_table_->setColumnWidth(2, fincept::ui::scaled_px(110));
     configure_table(datasets_table_);
     connect(datasets_table_, &QTableWidget::cellDoubleClicked, this, &GovDataHKPanel::on_dataset_clicked);
     content_stack_->addWidget(datasets_table_); // index 1
@@ -100,8 +100,8 @@ void GovDataHKPanel::build_ui() {
     resources_table_->horizontalHeader()->setSectionResizeMode(0, QHeaderView::Stretch);
     resources_table_->horizontalHeader()->setSectionResizeMode(1, QHeaderView::Fixed);
     resources_table_->horizontalHeader()->setSectionResizeMode(2, QHeaderView::Fixed);
-    resources_table_->setColumnWidth(1, 80);
-    resources_table_->setColumnWidth(2, 110);
+    resources_table_->setColumnWidth(1, fincept::ui::scaled_px(80));
+    resources_table_->setColumnWidth(2, fincept::ui::scaled_px(110));
     configure_table(resources_table_);
 
     // OPEN button column

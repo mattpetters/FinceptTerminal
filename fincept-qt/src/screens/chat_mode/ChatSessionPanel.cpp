@@ -64,7 +64,7 @@ void ChatSessionPanel::build_ui() {
     search_edit_->setPlaceholderText(tr("Search..."));
     search_edit_->setFixedHeight(fincept::ui::scaled_px(28));
     search_edit_->setStyleSheet(QString("QLineEdit{background:%1;color:%2;border:1px solid %3;"
-                                        "border-radius:0px;padding:4px 8px;font-size:" + fincept::ui::fs(12) + ";"
+                                        "border-radius:0px;padding:" + fincept::ui::pxs(4) + " " + fincept::ui::pxs(8) + ";font-size:" + fincept::ui::fs(12) + ";"
                                         "font-family:'Consolas','Courier New',monospace;}"
                                         "QLineEdit:focus{border:1px solid %4;}")
                                     .arg(ui::colors::BG_RAISED(), ui::colors::TEXT_PRIMARY(), ui::colors::BORDER_DIM(),
@@ -82,11 +82,11 @@ void ChatSessionPanel::build_ui() {
     session_list_ = new QListWidget;
     session_list_->setStyleSheet(QString("QListWidget{background:%1;border:none;color:%2;"
                                          "font-size:" + fincept::ui::fs(12) + ";font-family:'Consolas','Courier New',monospace;outline:none;}"
-                                         "QListWidget::item{padding:6px 6px;border-bottom:1px solid %3;}"
+                                         "QListWidget::item{padding:" + fincept::ui::pxs(6) + " " + fincept::ui::pxs(6) + ";border-bottom:1px solid %3;}"
                                          "QListWidget::item:selected{background:%3;color:%4;"
                                          "border-left:2px solid %4;}"
                                          "QListWidget::item:hover:!selected{background:%5;}"
-                                         "QScrollBar:vertical{background:transparent;width:4px;}"
+                                         "QScrollBar:vertical{background:transparent;width:" + fincept::ui::pxs(4) + ";}"
                                          "QScrollBar::handle:vertical{background:%6;border-radius:0px;}"
                                          "QScrollBar::add-line:vertical,QScrollBar::sub-line:vertical{height:0;}")
                                      .arg(ui::colors::BG_SURFACE(), ui::colors::TEXT_PRIMARY(), ui::colors::BG_RAISED(),

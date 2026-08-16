@@ -51,55 +51,55 @@ inline QString kStyle() {
 
                // Tab buttons
                "#mcpViewBtn { background:transparent; color:%5; border:1px solid %8; "
-               "  font-weight:700; padding:4px 14px; }"
+               "  font-weight:700; padding:" + fincept::ui::pxs(4) + " " + fincept::ui::pxs(14) + "; }"
                "#mcpViewBtn:hover { color:%4; border-color:%9; }"
                "#mcpViewBtn[active=\"true\"] { background:%3; color:%1; border-color:%3; }"
 
                // Search / refresh
                "#mcpSearchInput { background:%1; color:%4; border:1px solid %8; "
-               "  padding:4px 8px; min-width:200px; }"
+               "  padding:" + fincept::ui::pxs(4) + " " + fincept::ui::pxs(8) + "; min-width:" + fincept::ui::pxs(200) + "; }"
                "#mcpSearchInput:focus { border-color:%9; }"
                "#mcpRefreshBtn { background:%7; color:%5; border:1px solid %8; "
-               "  padding:4px 10px; font-weight:700; }"
+               "  padding:" + fincept::ui::pxs(4) + " " + fincept::ui::pxs(10) + "; font-weight:700; }"
                "#mcpRefreshBtn:hover { color:%4; }"
 
                // ── Marketplace cards ──
-               "#mktCard { background:%7; border:1px solid %8; min-height:130px; }"
+               "#mktCard { background:%7; border:1px solid %8; min-height:" + fincept::ui::pxs(130) + "; }"
                "#mktCard:hover { border-color:%9; }"
                "#mktCardName  { color:%4; font-weight:700; background:transparent; }"
                "#mktCardDesc  { color:%5; background:transparent; }"
                "#mktCardCmd   { color:%13; font-family:monospace; background:transparent; }"
                "#mktCardEnv   { color:%3; background:transparent; }"
                "#mktCatBadge  { color:%3; font-weight:700; "
-               "  background:rgba(217,119,6,0.12); padding:1px 6px; border:1px solid rgba(217,119,6,0.3); }"
-               "#mktAddBtn    { background:%3; color:%1; border:none; padding:5px 16px; "
+               "  background:rgba(217,119,6,0.12); padding:1px " + fincept::ui::pxs(6) + "; border:1px solid rgba(217,119,6,0.3); }"
+               "#mktAddBtn    { background:%3; color:%1; border:none; padding:" + fincept::ui::pxs(5) + " " + fincept::ui::pxs(16) + "; "
                "  font-weight:700; }"
                "#mktAddBtn:hover { background:%10; }"
                "#mktInstalledBadge { color:%6; font-weight:700; "
-               "  background:rgba(22,163,74,0.12); padding:5px 12px; border:1px solid rgba(22,163,74,0.3); }"
+               "  background:rgba(22,163,74,0.12); padding:" + fincept::ui::pxs(5) + " " + fincept::ui::pxs(12) + "; border:1px solid rgba(22,163,74,0.3); }"
 
                // Category filter sidebar
                "#catList { background:%2; border:none; outline:none; }"
-               "#catList::item { color:%5; font-weight:700; padding:6px 12px; }"
+               "#catList::item { color:%5; font-weight:700; padding:" + fincept::ui::pxs(6) + " " + fincept::ui::pxs(12) + "; }"
                "#catList::item:hover { color:%4; background:%12; }"
                "#catList::item:selected { color:%3; background:rgba(217,119,6,0.1); "
                "  border-left:2px solid %3; }"
 
                // ── Installed server cards ──
-               "#srvCard { background:%7; border:1px solid %8; margin:4px 0px; }"
+               "#srvCard { background:%7; border:1px solid %8; margin:" + fincept::ui::pxs(4) + " 0px; }"
                "#srvCard:hover { border-color:%9; }"
                "#srvCardName  { color:%4; font-weight:700; background:transparent; }"
                "#srvCardDesc  { color:%5; background:transparent; }"
                "#srvCardCmd   { color:%13; font-family:monospace; background:transparent; }"
                "#srvCardCat   { color:%5; background:transparent; }"
                "#pillRunning  { color:%6; font-weight:700; "
-               "  background:rgba(22,163,74,0.15); padding:2px 10px; "
+               "  background:rgba(22,163,74,0.15); padding:2px " + fincept::ui::pxs(10) + "; "
                "  border:1px solid rgba(22,163,74,0.4); }"
                "#pillStopped  { color:%14; font-weight:700; "
-               "  background:rgba(220,38,38,0.10); padding:2px 10px; "
+               "  background:rgba(220,38,38,0.10); padding:2px " + fincept::ui::pxs(10) + "; "
                "  border:1px solid rgba(220,38,38,0.4); }"
                "#pillError    { color:%14; font-weight:700; "
-               "  background:rgba(220,38,38,0.10); padding:2px 10px; "
+               "  background:rgba(220,38,38,0.10); padding:2px " + fincept::ui::pxs(10) + "; "
                "  border:1px solid rgba(220,38,38,0.4); }"
                "#pillAutoOn   { color:%6; background:transparent; }"
                "#pillAutoOff  { color:%11; background:transparent; }"
@@ -107,21 +107,21 @@ inline QString kStyle() {
                // Inline card buttons
                "#cardToggleOn  { background:rgba(22,163,74,0.15); color:%6; "
                "  border:1px solid rgba(22,163,74,0.5); "
-               "  padding:4px 12px; font-weight:700; }"
+               "  padding:" + fincept::ui::pxs(4) + " " + fincept::ui::pxs(12) + "; font-weight:700; }"
                "#cardToggleOn:hover  { background:rgba(22,163,74,0.25); }"
                "#cardToggleOff { background:%7; color:%5; border:1px solid %8; "
-               "  padding:4px 12px; font-weight:700; }"
+               "  padding:" + fincept::ui::pxs(4) + " " + fincept::ui::pxs(12) + "; font-weight:700; }"
                "#cardToggleOff:hover { color:%4; border-color:%9; }"
                "#cardLogsBtn   { background:transparent; color:%5; border:1px solid %8; "
-               "  padding:4px 12px; font-weight:700; }"
+               "  padding:" + fincept::ui::pxs(4) + " " + fincept::ui::pxs(12) + "; font-weight:700; }"
                "#cardLogsBtn:hover   { color:%4; }"
                "#cardRemoveBtn { background:transparent; color:%14; border:1px solid %14; "
-               "  padding:4px 12px; font-weight:700; }"
+               "  padding:" + fincept::ui::pxs(4) + " " + fincept::ui::pxs(12) + "; font-weight:700; }"
                "#cardRemoveBtn:hover { background:rgba(220,38,38,0.12); }"
 
                // Add server button (full-width sticky)
                "#addSrvBtn { background:%3; color:%1; border:none; "
-               "  padding:8px; font-weight:700; }"
+               "  padding:" + fincept::ui::pxs(8) + "; font-weight:700; }"
                "#addSrvBtn:hover { background:%10; }"
 
                // Log expander inside card
@@ -129,10 +129,10 @@ inline QString kStyle() {
 
                // Tools table
                "QTableWidget { background:%1; color:%4; border:none; gridline-color:%8; }"
-               "QTableWidget::item { padding:2px 6px; border-bottom:1px solid %8; }"
+               "QTableWidget::item { padding:2px " + fincept::ui::pxs(6) + "; border-bottom:1px solid %8; }"
                "QHeaderView::section { background:%2; color:%5; border:none; "
                "  border-bottom:1px solid %8; border-right:1px solid %8; "
-               "  padding:4px 6px; font-weight:700; }"
+               "  padding:" + fincept::ui::pxs(4) + " " + fincept::ui::pxs(6) + "; font-weight:700; }"
 
                // Status bar
                "#mcpStatusBar { background:%2; border-top:1px solid %8; }"
@@ -140,8 +140,8 @@ inline QString kStyle() {
                "#mcpStatusHighlight { color:%13; background:transparent; }"
 
                // Scroll
-               "QScrollBar:vertical { background:%1; width:6px; }"
-               "QScrollBar::handle:vertical { background:%8; min-height:20px; }"
+               "QScrollBar:vertical { background:%1; width:" + fincept::ui::pxs(6) + "; }"
+               "QScrollBar::handle:vertical { background:%8; min-height:" + fincept::ui::pxs(20) + "; }"
                "QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical { height:0; }"
                "QScrollArea { border:none; background:transparent; }")
         .arg(colors::BG_BASE())        // %1

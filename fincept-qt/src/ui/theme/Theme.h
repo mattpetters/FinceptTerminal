@@ -119,6 +119,10 @@ QString scale_qss_font_sizes(const QString& qss);
 /// Prefer deleting a fixed size outright when the widget can size itself.
 int scaled_px(int design_px);
 
+/// scaled_px as a QSS length, e.g. "24px". For splicing box metrics into
+/// stylesheet literals the way fs() does for font sizes.
+inline QString pxs(int design_px) { return QString::number(scaled_px(design_px)) + QStringLiteral("px"); }
+
 /// Fonts — read from active theme tokens.
 namespace fonts {
 

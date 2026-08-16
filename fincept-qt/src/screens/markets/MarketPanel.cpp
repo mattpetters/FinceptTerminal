@@ -223,9 +223,9 @@ void MarketPanel::open_cols_dropdown() {
     auto* menu = new QMenu(this);
     menu->setStyleSheet(
         QString("QMenu{background:%1;border:1px solid %2;color:%3;font-size:" + fincept::ui::fs(11) + ";font-family:monospace;}"
-                "QMenu::item{padding:4px 16px;}"
+                "QMenu::item{padding:" + fincept::ui::pxs(4) + " " + fincept::ui::pxs(16) + ";}"
                 "QMenu::item:selected{background:%4;}"
-                "QMenu::indicator{width:12px;height:12px;}")
+                "QMenu::indicator{width:" + fincept::ui::pxs(12) + ";height:" + fincept::ui::pxs(12) + ";}")
             .arg(ui::colors::BG_RAISED(), ui::colors::BORDER_MED(), ui::colors::TEXT_PRIMARY(),
                  ui::colors::BG_HOVER()));
 

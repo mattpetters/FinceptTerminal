@@ -40,7 +40,7 @@ static QWidget* make_faq(const QString& question, const QString& answer, const Q
     q_btn->setCursor(Qt::PointingHandCursor);
     q_btn->setAccessibleName(question);
     q_btn->setStyleSheet(QString("QPushButton { color: %1; background: %2; border: 1px solid %3;"
-                                 " padding: 11px 14px; text-align: left;"
+                                 " padding:" + fincept::ui::pxs(11) + " " + fincept::ui::pxs(14) + "; text-align: left;"
                                  " font-size:" + fincept::ui::fs(12) + "; font-weight: 600; %4 }"
                                  "QPushButton:hover { background: %5; border-color: %6; color: %7; }")
                              .arg(colors::TEXT_PRIMARY(), colors::BG_SURFACE(), colors::BORDER_DIM(), MF,
@@ -52,7 +52,7 @@ static QWidget* make_faq(const QString& question, const QString& answer, const Q
         QString("color: %1; font-size:" + fincept::ui::fs(12) + "; background: %2;"
                 " border: 1px solid %3; border-top: none;"
                 " border-left: 3px solid %4;"
-                " padding: 12px 16px 12px 18px; %5")
+                " padding:" + fincept::ui::pxs(12) + " " + fincept::ui::pxs(16) + " " + fincept::ui::pxs(12) + " " + fincept::ui::pxs(18) + "; %5")
             .arg(colors::TEXT_SECONDARY(), colors::BG_SURFACE(), colors::BORDER_DIM(), colors::AMBER(), MF));
     a_lbl->setVisible(false);
 
@@ -64,7 +64,7 @@ static QWidget* make_faq(const QString& question, const QString& answer, const Q
         q_btn->setStyleSheet(
             QString("QPushButton { color: %1; background: %2; border: 1px solid %3;"
                     " border-left: 3px solid %3;"
-                    " padding: 11px 14px; text-align: left;"
+                    " padding:" + fincept::ui::pxs(11) + " " + fincept::ui::pxs(14) + "; text-align: left;"
                     " font-size:" + fincept::ui::fs(12) + "; font-weight: 600; font-family:'Consolas','Courier New',monospace; }"
                     "QPushButton:hover { background: %4; }")
                 .arg(show ? colors::AMBER() : colors::TEXT_PRIMARY(), show ? colors::BG_RAISED() : colors::BG_SURFACE(),

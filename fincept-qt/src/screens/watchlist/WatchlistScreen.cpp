@@ -40,7 +40,7 @@ static QString accent_btn_style() {
     QColor acc(colors::AMBER());
     auto rgb = QString("%1,%2,%3").arg(acc.red()).arg(acc.green()).arg(acc.blue());
     return QString("QPushButton { background:rgba(%1,0.1); color:%2; "
-                   "border:1px solid %3; padding:0 12px; height:24px; "
+                   "border:1px solid %3; padding:0 12px; height:" + fincept::ui::pxs(24) + "; "
                    "font-size:%4px; font-weight:700; font-family:%5; }"
                    "QPushButton:hover { background:%2; color:%6; }")
         .arg(rgb)
@@ -53,7 +53,7 @@ static QString accent_btn_style() {
 
 static QString std_btn_style() {
     return QString("QPushButton { background:%1; color:%2; border:1px solid %3; "
-                   "padding:0 10px; height:24px; "
+                   "padding:0 10px; height:" + fincept::ui::pxs(24) + "; "
                    "font-size:%4px; font-weight:700; font-family:%5; }"
                    "QPushButton:hover { color:%6; background:%7; }")
         .arg(colors::BG_RAISED())
@@ -69,7 +69,7 @@ static QString danger_btn_style() {
     QColor neg(colors::NEGATIVE());
     auto rgb = QString("%1,%2,%3").arg(neg.red()).arg(neg.green()).arg(neg.blue());
     return QString("QPushButton { background:rgba(%1,0.1); color:%2; "
-                   "border:1px solid rgba(%1,0.3); padding:0 10px; height:24px; "
+                   "border:1px solid rgba(%1,0.3); padding:0 10px; height:" + fincept::ui::pxs(24) + "; "
                    "font-size:%3px; font-weight:700; font-family:%4; }"
                    "QPushButton:hover { background:%2; color:%5; }")
         .arg(rgb)
@@ -83,7 +83,7 @@ static QString input_style() {
     QColor acc(colors::AMBER());
     auto acc_rgb = QString("%1,%2,%3").arg(acc.red()).arg(acc.green()).arg(acc.blue());
     return QString("QLineEdit { background:%1; color:%2; border:1px solid %3; "
-                   "padding:3px 6px; font-size:%4px; font-family:%5; height:28px; }"
+                   "padding:3px " + fincept::ui::pxs(6) + "; font-size:%4px; font-family:%5; height:" + fincept::ui::pxs(28) + "; }"
                    "QLineEdit:focus { border-color:%6; }"
                    "QLineEdit::selection { background:%7; color:%8; }")
         .arg(colors::BG_BASE())
@@ -98,7 +98,7 @@ static QString input_style() {
 
 static QString list_style() {
     return QString("QListWidget { background:%1; border:none; font-family:%2; font-size:%3px; }"
-                   "QListWidget::item { padding:6px 12px; color:%4; border-bottom:1px solid %5; height:26px; }"
+                   "QListWidget::item { padding:" + fincept::ui::pxs(6) + " " + fincept::ui::pxs(12) + "; color:%4; border-bottom:1px solid %5; height:" + fincept::ui::pxs(26) + "; }"
                    "QListWidget::item:selected { background:%6; }"
                    "QListWidget::item:hover { background:%6; }")
         .arg(colors::BG_SURFACE())

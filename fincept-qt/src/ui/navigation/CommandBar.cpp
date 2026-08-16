@@ -39,7 +39,7 @@ static QString input_ss() {
                    "  background:%1;"
                    "  color:%2;"
                    "  border:1px solid %3;"
-                   "  padding:2px 8px 2px 24px;"
+                   "  padding:2px " + fincept::ui::pxs(8) + " 2px " + fincept::ui::pxs(24) + ";"
                    "  font-size:" + fincept::ui::fs(12) + ";"
                    "  font-family:'Consolas',monospace;"
                    "}"

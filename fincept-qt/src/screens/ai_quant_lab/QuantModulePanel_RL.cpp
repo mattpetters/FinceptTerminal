@@ -130,7 +130,7 @@ QWidget* QuantModulePanel::build_rl_trading_panel() {
     rl_log_console_->setVisible(false);
     rl_log_console_->setStyleSheet(
         QString("QPlainTextEdit { background:%1; color:%2; border:1px solid %3; border-radius:2px;"
-                "font-family:%4; font-size:%5px; padding:6px; }")
+                "font-family:%4; font-size:%5px; padding:" + fincept::ui::pxs(6) + "; }")
             .arg(ui::colors::BG_BASE())
             .arg(ui::colors::TEXT_PRIMARY())
             .arg(ui::colors::BORDER_MED())

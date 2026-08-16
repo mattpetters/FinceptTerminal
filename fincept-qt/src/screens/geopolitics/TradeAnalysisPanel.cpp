@@ -36,9 +36,9 @@ static QString warn_rgb() {
 
 static QString combo_style() {
     return QString("QComboBox { background:%1; color:%2; border:1px solid %3;"
-                   "font-family:%4; font-size:%5px; padding:4px 8px; }"
+                   "font-family:%4; font-size:%5px; padding:" + fincept::ui::pxs(4) + " " + fincept::ui::pxs(8) + "; }"
                    "QComboBox:focus { border-color:%6; }"
-                   "QComboBox::drop-down { border:none; width:18px; }"
+                   "QComboBox::drop-down { border:none; width:" + fincept::ui::pxs(18) + "; }"
                    "QComboBox QAbstractItemView { background:%1; color:%2; "
                    "selection-background-color:rgba(%7,0.15); border:1px solid %3; }")
         .arg(ui::colors::BG_RAISED(), ui::colors::TEXT_PRIMARY(), ui::colors::BORDER_MED())
@@ -50,7 +50,7 @@ static QString combo_style() {
 
 static QString spin_style() {
     return QString("QDoubleSpinBox { background:%1; color:%2; border:1px solid %3;"
-                   "font-family:%4; font-size:%5px; padding:4px 6px; }"
+                   "font-family:%4; font-size:%5px; padding:" + fincept::ui::pxs(4) + " " + fincept::ui::pxs(6) + "; }"
                    "QDoubleSpinBox:focus { border-color:%6; }")
         .arg(ui::colors::BG_RAISED(), ui::colors::TEXT_PRIMARY(), ui::colors::BORDER_MED())
         .arg(ui::fonts::DATA_FAMILY)
@@ -80,7 +80,7 @@ QString TradeAnalysisPanel::kBarrierNotice() {
 QLabel* TradeAnalysisPanel::make_routing_notice(QWidget* parent) {
     auto* lbl = new QLabel(parent);
     lbl->setWordWrap(true);
-    lbl->setStyleSheet(QString("color:%1; font-size:%2px; font-family:%3; padding:6px 8px;"
+    lbl->setStyleSheet(QString("color:%1; font-size:%2px; font-family:%3; padding:" + fincept::ui::pxs(6) + " " + fincept::ui::pxs(8) + ";"
                                "background:rgba(%4,0.10); border:1px solid %1;")
                            .arg(ui::colors::WARNING())
                            .arg(ui::fonts::TINY())
@@ -167,7 +167,7 @@ void TradeAnalysisPanel::build_ui() {
     // ── Tab widget for params per analysis type ───────────────────────────────
     tabs_ = new QTabWidget(content);
     tabs_->setStyleSheet(QString("QTabWidget::pane { border:1px solid %1; background:%2; }"
-                                 "QTabBar::tab { background:%3; color:%4; padding:5px 16px;"
+                                 "QTabBar::tab { background:%3; color:%4; padding:" + fincept::ui::pxs(5) + " " + fincept::ui::pxs(16) + ";"
                                  "font-family:%5; font-size:%6px; border:1px solid %1; border-bottom:none; }"
                                  "QTabBar::tab:selected { background:%2; color:%7; font-weight:700;"
                                  "border-bottom:2px solid %7; }")
@@ -226,7 +226,7 @@ void TradeAnalysisPanel::build_ui() {
     run0->setStyleSheet([&]() {
         QColor w(ui::colors::WARNING());
         return QString("QPushButton { background:%1; color:%2; font-family:%3; font-size:%4px;"
-                       "font-weight:700; border:none; padding:6px 16px; }"
+                       "font-weight:700; border:none; padding:" + fincept::ui::pxs(6) + " " + fincept::ui::pxs(16) + "; }"
                        "QPushButton:hover { background:%5; }")
             .arg(ui::colors::WARNING())
             .arg(ui::colors::BG_BASE())
@@ -308,7 +308,7 @@ void TradeAnalysisPanel::build_ui() {
     run1->setStyleSheet([&]() {
         QColor w(ui::colors::WARNING());
         return QString("QPushButton { background:%1; color:%2; font-family:%3; font-size:%4px;"
-                       "font-weight:700; border:none; padding:6px 16px; }"
+                       "font-weight:700; border:none; padding:" + fincept::ui::pxs(6) + " " + fincept::ui::pxs(16) + "; }"
                        "QPushButton:hover { background:%5; }")
             .arg(ui::colors::WARNING())
             .arg(ui::colors::BG_BASE())
@@ -383,7 +383,7 @@ void TradeAnalysisPanel::build_ui() {
     run2->setStyleSheet([&]() {
         QColor w(ui::colors::WARNING());
         return QString("QPushButton { background:%1; color:%2; font-family:%3; font-size:%4px;"
-                       "font-weight:700; border:none; padding:6px 16px; }"
+                       "font-weight:700; border:none; padding:" + fincept::ui::pxs(6) + " " + fincept::ui::pxs(16) + "; }"
                        "QPushButton:hover { background:%5; }")
             .arg(ui::colors::WARNING())
             .arg(ui::colors::BG_BASE())
@@ -454,7 +454,7 @@ void TradeAnalysisPanel::build_ui() {
     run3->setStyleSheet([&]() {
         QColor w(ui::colors::WARNING());
         return QString("QPushButton { background:%1; color:%2; font-family:%3; font-size:%4px;"
-                       "font-weight:700; border:none; padding:6px 16px; }"
+                       "font-weight:700; border:none; padding:" + fincept::ui::pxs(6) + " " + fincept::ui::pxs(16) + "; }"
                        "QPushButton:hover { background:%5; }")
             .arg(ui::colors::WARNING())
             .arg(ui::colors::BG_BASE())
@@ -511,7 +511,7 @@ void TradeAnalysisPanel::display_result(const QJsonObject& payload) {
 
     auto* hdr = new QLabel(tr("ANALYSIS RESULTS"));
     hdr->setStyleSheet(QString("color:%1; font-size:%2px; font-weight:700; font-family:%3;"
-                               "letter-spacing:1px; padding:8px 0 4px 0;")
+                               "letter-spacing:1px; padding:" + fincept::ui::pxs(8) + " 0 4px 0;")
                            .arg(ui::colors::WARNING())
                            .arg(ui::fonts::TINY())
                            .arg(ui::fonts::DATA_FAMILY()));
@@ -548,12 +548,12 @@ void TradeAnalysisPanel::display_result(const QJsonObject& payload) {
     table->horizontalHeader()->setSectionResizeMode(0, QHeaderView::ResizeToContents);
     table->horizontalHeader()->setSectionResizeMode(1, QHeaderView::Stretch);
     table->verticalHeader()->setVisible(false);
-    table->verticalHeader()->setDefaultSectionSize(24);
+    table->verticalHeader()->setDefaultSectionSize(fincept::ui::scaled_px(24));
     table->setStyleSheet(QString("QTableWidget { background:%1; color:%2; gridline-color:%3;"
                                  "font-family:%4; font-size:%5px; border:1px solid %3; }"
-                                 "QTableWidget::item { padding:3px 8px; }"
+                                 "QTableWidget::item { padding:3px " + fincept::ui::pxs(8) + "; }"
                                  "QHeaderView::section { background:%6; color:%7; font-weight:700;"
-                                 "padding:4px 8px; border:1px solid %3; font-family:%4; font-size:%5px; }"
+                                 "padding:" + fincept::ui::pxs(4) + " " + fincept::ui::pxs(8) + "; border:1px solid %3; font-family:%4; font-size:%5px; }"
                                  "QTableWidget::item:alternate { background:%8; }")
                              .arg(ui::colors::BG_SURFACE(), ui::colors::TEXT_PRIMARY(), ui::colors::BORDER_DIM())
                              .arg(ui::fonts::DATA_FAMILY)
@@ -594,7 +594,7 @@ void TradeAnalysisPanel::on_error(const QString& context, const QString& message
     err->setStyleSheet([&]() {
         QColor neg(ui::colors::NEGATIVE());
         auto neg_rgb = QString("%1,%2,%3").arg(neg.red()).arg(neg.green()).arg(neg.blue());
-        return QString("color:%1; font-size:%2px; font-family:%3; padding:12px;"
+        return QString("color:%1; font-size:%2px; font-family:%3; padding:" + fincept::ui::pxs(12) + ";"
                        "background:rgba(%4,0.08); border:1px solid rgba(%4,0.3);")
             .arg(ui::colors::NEGATIVE())
             .arg(ui::fonts::SMALL())

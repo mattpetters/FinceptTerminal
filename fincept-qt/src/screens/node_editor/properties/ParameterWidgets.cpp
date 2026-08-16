@@ -23,7 +23,7 @@ namespace fincept::workflow {
 
 static QString input_style() {
     return QString("background: %1; color: %2; border: 1px solid %3;"
-                   "font-family: Consolas; font-size:" + fincept::ui::fs(12) + "; padding: 4px 6px;")
+                   "font-family: Consolas; font-size:" + fincept::ui::fs(12) + "; padding:" + fincept::ui::pxs(4) + " " + fincept::ui::pxs(6) + ";")
         .arg(ui::colors::BG_HOVER(), ui::colors::TEXT_PRIMARY(), ui::colors::BORDER_MED());
 }
 
@@ -64,7 +64,7 @@ QWidget* ParameterWidgetFactory::create(const ParamDef& param, const QJsonValue&
         spin->setValue(current_value.toDouble(param.default_value.toDouble()));
         spin->setStyleSheet(QString("QDoubleSpinBox { %1 }"
                                     "QDoubleSpinBox::up-button, QDoubleSpinBox::down-button {"
-                                    "  background: %2; border: 1px solid %2; width: 14px;"
+                                    "  background: %2; border: 1px solid %2; width:" + fincept::ui::pxs(14) + ";"
                                     "}")
                                 .arg(input_style(), ui::colors::BORDER_MED()));
         layout->addWidget(spin);
@@ -76,7 +76,7 @@ QWidget* ParameterWidgetFactory::create(const ParamDef& param, const QJsonValue&
         check->setChecked(current_value.toBool(param.default_value.toBool()));
         check->setStyleSheet(QString("QCheckBox { color: %1; font-family: Consolas; font-size:" + fincept::ui::fs(12) + "; }"
                                      "QCheckBox::indicator {"
-                                     "  width: 14px; height: 14px; background: %2; border: 1px solid %3;"
+                                     "  width:" + fincept::ui::pxs(14) + "; height:" + fincept::ui::pxs(14) + "; background: %2; border: 1px solid %3;"
                                      "}"
                                      "QCheckBox::indicator:checked { background: %4; }")
                                  .arg(ui::colors::TEXT_PRIMARY(), ui::colors::BG_HOVER(), ui::colors::BORDER_MED(),
@@ -94,7 +94,7 @@ QWidget* ParameterWidgetFactory::create(const ParamDef& param, const QJsonValue&
         combo->setCurrentText(current_value.toString(param.default_value.toString()));
         combo->setStyleSheet(QString("QComboBox { %1 }"
                                      "QComboBox::drop-down {"
-                                     "  background: %2; border: 1px solid %2; width: 18px;"
+                                     "  background: %2; border: 1px solid %2; width:" + fincept::ui::pxs(18) + ";"
                                      "}"
                                      "QComboBox QAbstractItemView {"
                                      "  background: %3; color: %4; border: 1px solid %2;"
@@ -154,7 +154,7 @@ QWidget* ParameterWidgetFactory::create(const ParamDef& param, const QJsonValue&
         auto* combo = new QComboBox;
         combo->setStyleSheet(QString("QComboBox { %1 }"
                                      "QComboBox::drop-down {"
-                                     "  background: %2; border: 1px solid %2; width: 18px;"
+                                     "  background: %2; border: 1px solid %2; width:" + fincept::ui::pxs(18) + ";"
                                      "}"
                                      "QComboBox QAbstractItemView {"
                                      "  background: %3; color: %4; border: 1px solid %2;"
@@ -258,7 +258,7 @@ QWidget* ParameterWidgetFactory::create(const ParamDef& param, const QJsonValue&
         auto* combo = new QComboBox;
         combo->setStyleSheet(
             QString("QComboBox { %1 }"
-                    "QComboBox::drop-down { background:%2; border:1px solid %2; width:18px; }"
+                    "QComboBox::drop-down { background:%2; border:1px solid %2; width:" + fincept::ui::pxs(18) + "; }"
                     "QComboBox QAbstractItemView { background:%3; color:%4;"
                     "  border:1px solid %2; selection-background-color:#7c3aed;"
                     "  font-family:Consolas; }")
@@ -333,7 +333,7 @@ QWidget* ParameterWidgetFactory::create(const ParamDef& param, const QJsonValue&
         combo->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Fixed);
         combo->setStyleSheet(
             QString("QComboBox { %1 }"
-                    "QComboBox::drop-down { background:%2; border:1px solid %2; width:18px; }"
+                    "QComboBox::drop-down { background:%2; border:1px solid %2; width:" + fincept::ui::pxs(18) + "; }"
                     "QComboBox QAbstractItemView { background:%3; color:%4;"
                     "  border:1px solid %2; selection-background-color:#7c3aed;"
                     "  font-family:Consolas; }")
@@ -375,7 +375,7 @@ QWidget* ParameterWidgetFactory::create(const ParamDef& param, const QJsonValue&
         combo->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Fixed);
         combo->setStyleSheet(
             QString("QComboBox { %1 }"
-                    "QComboBox::drop-down { background:%2; border:1px solid %2; width:18px; }"
+                    "QComboBox::drop-down { background:%2; border:1px solid %2; width:" + fincept::ui::pxs(18) + "; }"
                     "QComboBox QAbstractItemView { background:%3; color:%4;"
                     "  border:1px solid %2; selection-background-color:#6366f1;"
                     "  font-family:Consolas; }")

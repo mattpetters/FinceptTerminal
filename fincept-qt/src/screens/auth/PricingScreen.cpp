@@ -65,7 +65,7 @@ void PricingScreen::build_ui() {
     scroll->setWidgetResizable(true);
     scroll->setFrameShape(QFrame::NoFrame);
     scroll->setStyleSheet(QString("QScrollArea { background: transparent; border: none; }"
-                                  "QScrollBar:vertical { background: transparent; width: 6px; }"
+                                  "QScrollBar:vertical { background: transparent; width:" + fincept::ui::pxs(6) + "; }"
                                   "QScrollBar::handle:vertical { background: %1; }"
                                   "QScrollBar::handle:vertical:hover { background: %2; }"
                                   "QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical { height: 0; }")
@@ -123,7 +123,7 @@ void PricingScreen::build_ui() {
     error_label_->setWordWrap(true);
     error_label_->setAlignment(Qt::AlignCenter);
     error_label_->setStyleSheet(QString("color: %1; font-size:" + fincept::ui::fs(12) + "; background: rgba(220,38,38,0.1); "
-                                        "border: 1px solid #7f1d1d; padding: 6px 12px; %2")
+                                        "border: 1px solid #7f1d1d; padding:" + fincept::ui::pxs(6) + " " + fincept::ui::pxs(12) + "; %2")
                                     .arg(ui::colors::NEGATIVE())
                                     .arg(MF));
     error_label_->hide();

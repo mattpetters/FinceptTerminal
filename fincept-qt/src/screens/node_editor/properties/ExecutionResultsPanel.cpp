@@ -293,8 +293,8 @@ void ExecutionResultsPanel::build_ui() {
     scroll_area_->setVerticalScrollBarPolicy(Qt::ScrollBarAsNeeded);
     scroll_area_->setStyleSheet(
         QString("QScrollArea { background: %1; border: none; }"
-                "QScrollBar:vertical { background: %1; width: 5px; border: none; }"
-                "QScrollBar::handle:vertical { background: %2; min-height: 20px; border-radius: 2px; }"
+                "QScrollBar:vertical { background: %1; width:" + fincept::ui::pxs(5) + "; border: none; }"
+                "QScrollBar::handle:vertical { background: %2; min-height:" + fincept::ui::pxs(20) + "; border-radius: 2px; }"
                 "QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical { height: 0; }")
             .arg(ui::colors::BG_RAISED(), ui::colors::BORDER_BRIGHT()));
 

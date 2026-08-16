@@ -19,7 +19,7 @@ namespace fincept::ui {
 
 static QString menu_ss() {
     return QString("QMenuBar{background:transparent;color:%1;border:none;spacing:0;}"
-                   "QMenuBar::item{background:transparent;padding:4px 10px;}"
+                   "QMenuBar::item{background:transparent;padding:" + fincept::ui::pxs(4) + " " + fincept::ui::pxs(10) + ";}"
                    "QMenuBar::item:selected{background:%2;color:%3;}")
         .arg(colors::TEXT_SECONDARY())
         .arg(colors::BG_RAISED())
@@ -27,11 +27,11 @@ static QString menu_ss() {
 }
 
 static QString popup_ss() {
-    return QString("QMenu{background:%1;color:%2;border:1px solid %3;padding:4px 0;}"
-                   "QMenu::item{padding:5px 24px 5px 12px;}"
+    return QString("QMenu{background:%1;color:%2;border:1px solid %3;padding:" + fincept::ui::pxs(4) + " 0;}"
+                   "QMenu::item{padding:" + fincept::ui::pxs(5) + " " + fincept::ui::pxs(24) + " " + fincept::ui::pxs(5) + " " + fincept::ui::pxs(12) + ";}"
                    "QMenu::item:selected{background:%4;}"
                    "QMenu::item:disabled{color:%5;}"
-                   "QMenu::separator{background:%3;height:1px;margin:4px 8px;}")
+                   "QMenu::separator{background:%3;height:1px;margin:" + fincept::ui::pxs(4) + " " + fincept::ui::pxs(8) + ";}")
         .arg(colors::BG_SURFACE())
         .arg(colors::TEXT_PRIMARY())
         .arg(colors::BORDER_DIM())
@@ -380,11 +380,11 @@ QMenu* ToolBar::build_file_menu() {
 QMenu* ToolBar::build_navigate_menu() {
     auto* m = new QMenu(tr("Navigate"), this);
     m->setStyleSheet(QString("QMenu{background:%1;color:%2;border:1px solid %3;padding:2px 0;}"
-                             "QMenu::item{padding:3px 20px 3px 10px;}"
+                             "QMenu::item{padding:3px " + fincept::ui::pxs(20) + " 3px " + fincept::ui::pxs(10) + ";}"
                              "QMenu::item:selected{background:%4;}"
-                             "QMenu::item:disabled{color:%5;font-weight:700;padding:6px 10px 2px 10px;}"
-                             "QMenu::separator{background:%3;height:1px;margin:2px 6px;}"
-                             "QMenu::scroller{background:%1;height:14px;}"
+                             "QMenu::item:disabled{color:%5;font-weight:700;padding:" + fincept::ui::pxs(6) + " " + fincept::ui::pxs(10) + " 2px " + fincept::ui::pxs(10) + ";}"
+                             "QMenu::separator{background:%3;height:1px;margin:2px " + fincept::ui::pxs(6) + ";}"
+                             "QMenu::scroller{background:%1;height:" + fincept::ui::pxs(14) + ";}"
                              "QMenu::scroller:hover{background:%4;}")
                          .arg(colors::BG_SURFACE())
                          .arg(colors::TEXT_PRIMARY())

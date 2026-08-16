@@ -64,7 +64,7 @@ static QWidget* make_section_card(const QString& title, QVBoxLayout** content_la
         (*action_btn)->setCursor(Qt::PointingHandCursor);
         (*action_btn)
             ->setStyleSheet(QString("QPushButton { background:transparent;color:%1;border:1px solid %2;"
-                                    "padding:2px 8px;font-size:" + fincept::ui::fs(9) + ";font-weight:600; }"
+                                    "padding:2px " + fincept::ui::pxs(8) + ";font-size:" + fincept::ui::fs(9) + ";font-weight:600; }"
                                     "QPushButton:hover { background:%2; }")
                                 .arg(ui::colors::TEXT_SECONDARY(), ui::colors::BORDER_MED()));
         hdr_layout->addWidget(*action_btn);
@@ -99,8 +99,8 @@ void SystemViewPanel::build_ui() {
     scroll->setWidgetResizable(true);
     scroll->setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
     scroll->setStyleSheet(QString("QScrollArea { background:%1;border:none; }"
-                                  "QScrollBar:vertical { background:%1;width:6px; }"
-                                  "QScrollBar::handle:vertical { background:%2;min-height:30px; }")
+                                  "QScrollBar:vertical { background:%1;width:" + fincept::ui::pxs(6) + "; }"
+                                  "QScrollBar::handle:vertical { background:%2;min-height:" + fincept::ui::pxs(30) + "; }")
                               .arg(ui::colors::BG_BASE(), ui::colors::BORDER_BRIGHT()));
 
     auto* content = new QWidget(this);
@@ -119,7 +119,7 @@ void SystemViewPanel::build_ui() {
     header_refresh_btn_ = new QPushButton(tr("REFRESH"));
     header_refresh_btn_->setCursor(Qt::PointingHandCursor);
     header_refresh_btn_->setStyleSheet(QString("QPushButton { background:transparent;color:%1;border:1px solid %2;"
-                                               "padding:4px 12px;font-size:" + fincept::ui::fs(10) + ";font-weight:600;letter-spacing:1px; }"
+                                               "padding:" + fincept::ui::pxs(4) + " " + fincept::ui::pxs(12) + ";font-size:" + fincept::ui::fs(10) + ";font-weight:600;letter-spacing:1px; }"
                                                "QPushButton:hover { background:%2; }")
                                            .arg(ui::colors::TEXT_SECONDARY(), ui::colors::BORDER_MED()));
     connect(header_refresh_btn_, &QPushButton::clicked, this, [this]() {
@@ -157,7 +157,7 @@ QWidget* SystemViewPanel::build_stats_row() {
 
     auto make_stat_card = [&](int col, const QString& label, const char* color, QLabel** caption_out) -> QLabel* {
         auto* card = new QFrame;
-        card->setStyleSheet(QString("QFrame { background:%1;border:1px solid %2;padding:8px; }")
+        card->setStyleSheet(QString("QFrame { background:%1;border:1px solid %2;padding:" + fincept::ui::pxs(8) + "; }")
                                 .arg(ui::colors::BG_SURFACE(), ui::colors::BORDER_DIM()));
 
         auto* cvl = new QVBoxLayout(card);
@@ -288,7 +288,7 @@ void SystemViewPanel::populate_llm_list() {
 
         if (p.is_active) {
             auto* badge = new QLabel(tr("ACTIVE"));
-            badge->setStyleSheet(QString("color:%1;font-size:" + fincept::ui::fs(8) + ";font-weight:700;background:%2;padding:1px 5px;")
+            badge->setStyleSheet(QString("color:%1;font-size:" + fincept::ui::fs(8) + ";font-weight:700;background:%2;padding:1px " + fincept::ui::pxs(5) + ";")
                                      .arg(ui::colors::POSITIVE(), ui::colors::BG_RAISED()));
             hl->addWidget(badge);
         }
@@ -391,7 +391,7 @@ void SystemViewPanel::setup_connections() {
 
             for (const auto& feat : info.features) {
                 auto* badge = new QLabel(feat.toUpper().replace('_', ' '));
-                badge->setStyleSheet(QString("color:%1;font-size:" + fincept::ui::fs(9) + ";background:%2;padding:2px 6px;")
+                badge->setStyleSheet(QString("color:%1;font-size:" + fincept::ui::fs(9) + ";background:%2;padding:2px " + fincept::ui::pxs(6) + ";")
                                          .arg(ui::colors::TEXT_PRIMARY(), ui::colors::BG_RAISED()));
                 flow_layout->addWidget(badge);
             }

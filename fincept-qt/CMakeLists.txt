@@ -835,6 +835,7 @@ set(CORE_SOURCES
     src/core/actions/ActionRegistry.cpp
     src/core/actions/builtin_actions.cpp
     src/core/config/AppConfig.cpp
+    src/core/config/CreditGuard.cpp
     src/core/config/AppPaths.cpp
     src/core/config/ProfileManager.cpp
     src/core/logging/Logger.cpp

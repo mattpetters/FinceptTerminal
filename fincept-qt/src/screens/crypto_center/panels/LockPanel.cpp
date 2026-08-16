@@ -313,7 +313,7 @@ void LockPanel::apply_theme() {
 
                        "QRadioButton#lockPanelDurationRadio { color:%7; font-family:%5;"
                        "  font-size:" + fincept::ui::fs(11) + "; font-weight:700; letter-spacing:1px;"
-                       "  background:transparent; padding:6px 10px; border:1px solid %3; }"
+                       "  background:transparent; padding:" + fincept::ui::pxs(6) + " " + fincept::ui::pxs(10) + "; border:1px solid %3; }"
                        "QRadioButton#lockPanelDurationRadio:checked { color:%4; border-color:%12;"
                        "  background:rgba(217,119,6,0.10); }"
                        "QRadioButton#lockPanelDurationRadio::indicator { width:0; height:0; }"

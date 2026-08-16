@@ -14,7 +14,7 @@ static QString btn_style() {
     return QString("QPushButton {"
                    "  background: %1; color: %2; border: 1px solid %3;"
                    "  font-family: Consolas; font-size:" + fincept::ui::fs(11) + "; font-weight: bold;"
-                   "  padding: 0 10px; min-height: 22px;"
+                   "  padding: 0 10px; min-height:" + fincept::ui::pxs(22) + ";"
                    "}"
                    "QPushButton:hover { color: %4; background: %5; }"
                    "QPushButton:disabled { color: %6; }")
@@ -39,7 +39,7 @@ static QString accent_btn_style() {
     return QString("QPushButton {"
                    "  background: %1; color: %2;"
                    "  border: 1px solid %3; font-family: Consolas;"
-                   "  font-size:" + fincept::ui::fs(11) + "; font-weight: bold; padding: 0 12px; min-height: 22px;"
+                   "  font-size:" + fincept::ui::fs(11) + "; font-weight: bold; padding: 0 12px; min-height:" + fincept::ui::pxs(22) + ";"
                    "}"
                    "QPushButton:hover { background: %2; color: %4; }")
         .arg(ui::colors::ACCENT_BG(), ui::colors::AMBER(), ui::colors::AMBER_DIM(), ui::colors::BG_BASE());
@@ -85,7 +85,7 @@ void NodeEditorToolbar::set_executing(bool running) {
     QString stop_style = QString("QPushButton {"
                                  "  background: %1; color: %2;"
                                  "  border: 1px solid rgba(220,38,38,0.4); font-family: Consolas;"
-                                 "  font-size:" + fincept::ui::fs(11) + "; font-weight: bold; padding: 0 12px; min-height: 22px;"
+                                 "  font-size:" + fincept::ui::fs(11) + "; font-weight: bold; padding: 0 12px; min-height:" + fincept::ui::pxs(22) + ";"
                                  "}"
                                  "QPushButton:hover { background: %2; color: %3; }")
                              .arg(ui::colors::NEGATIVE_BG(), ui::colors::NEGATIVE(), ui::colors::TEXT_PRIMARY());
@@ -149,7 +149,7 @@ void NodeEditorToolbar::build_ui() {
     name_edit_->setStyleSheet(QString("QLineEdit {"
                                       "  background: transparent; color: %1; border: none;"
                                       "  border-bottom: 1px solid %2; font-family: Consolas;"
-                                      "  font-size:" + fincept::ui::fs(13) + "; font-weight: bold; padding: 2px 4px;"
+                                      "  font-size:" + fincept::ui::fs(13) + "; font-weight: bold; padding:2px " + fincept::ui::pxs(4) + ";"
                                       "}"
                                       "QLineEdit:focus { border-bottom: 1px solid %3; }")
                                   .arg(ui::colors::TEXT_PRIMARY(), ui::colors::TEXT_DIM(), ui::colors::AMBER()));

@@ -30,34 +30,34 @@ inline QString nav_btn_ss() {
 }
 
 inline QString input_ss() {
-    return QString("QLineEdit{background:%1;color:%2;border:1px solid %3;padding:6px;}"
+    return QString("QLineEdit{background:%1;color:%2;border:1px solid %3;padding:" + fincept::ui::pxs(6) + ";}"
                    "QLineEdit:focus{border:1px solid %4;}")
         .arg(ui::colors::BG_RAISED(), ui::colors::TEXT_PRIMARY(), ui::colors::BORDER_MED(), ui::colors::AMBER());
 }
 
 inline QString btn_primary_ss() {
-    return QString("QPushButton{background:%1;color:%2;border:none;font-weight:700;padding:0 16px;height:32px;}"
+    return QString("QPushButton{background:%1;color:%2;border:none;font-weight:700;padding:0 16px;height:" + fincept::ui::pxs(32) + ";}"
                    "QPushButton:hover{background:%3;}")
         .arg(ui::colors::AMBER(), ui::colors::BG_BASE(), ui::colors::AMBER_DIM());
 }
 
 inline QString btn_secondary_ss() {
-    return QString("QPushButton{background:%1;color:%2;border:1px solid %3;padding:0 12px;height:32px;}"
+    return QString("QPushButton{background:%1;color:%2;border:1px solid %3;padding:0 12px;height:" + fincept::ui::pxs(32) + ";}"
                    "QPushButton:hover{background:%4;}")
         .arg(ui::colors::BG_RAISED(), ui::colors::TEXT_PRIMARY(), ui::colors::BORDER_BRIGHT(), ui::colors::BG_HOVER());
 }
 
 inline QString btn_danger_ss() {
-    return QString("QPushButton{background:%1;color:%2;border:1px solid %3;padding:4px 12px;}"
+    return QString("QPushButton{background:%1;color:%2;border:1px solid %3;padding:" + fincept::ui::pxs(4) + " " + fincept::ui::pxs(12) + ";}"
                    "QPushButton:hover{background:%4;}")
         .arg(ui::colors::BG_RAISED(), ui::colors::NEGATIVE(), ui::colors::BORDER_DIM(), ui::colors::BG_HOVER());
 }
 
 inline QString combo_ss() {
     return QString(
-               "QComboBox{background:%1;color:%2;border:1px solid %3;padding:5px 8px;min-width:160px;}"
+               "QComboBox{background:%1;color:%2;border:1px solid %3;padding:" + fincept::ui::pxs(5) + " " + fincept::ui::pxs(8) + ";min-width:" + fincept::ui::pxs(160) + ";}"
                "QComboBox:focus{border:1px solid %4;}"
-               "QComboBox::drop-down{border:none;width:20px;}"
+               "QComboBox::drop-down{border:none;width:" + fincept::ui::pxs(20) + ";}"
                "QComboBox QAbstractItemView{background:%1;color:%2;selection-background-color:%5;border:1px solid %3;}")
         .arg(ui::colors::BG_RAISED(), ui::colors::TEXT_PRIMARY(), ui::colors::BORDER_MED(), ui::colors::AMBER(),
              ui::colors::BG_HOVER());
@@ -65,7 +65,7 @@ inline QString combo_ss() {
 
 inline QString check_ss() {
     return QString("QCheckBox{color:%1;background:transparent;}"
-                   "QCheckBox::indicator{width:14px;height:14px;}"
+                   "QCheckBox::indicator{width:" + fincept::ui::pxs(14) + ";height:" + fincept::ui::pxs(14) + ";}"
                    "QCheckBox::indicator:unchecked{border:1px solid %2;background:%3;}"
                    "QCheckBox::indicator:checked{border:1px solid %4;background:%4;}")
         .arg(ui::colors::TEXT_SECONDARY(), ui::colors::BORDER_BRIGHT(), ui::colors::BG_RAISED(), ui::colors::AMBER());

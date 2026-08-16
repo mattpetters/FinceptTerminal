@@ -25,7 +25,7 @@ QuickCommandBar::QuickCommandBar(QWidget* parent) : QFrame(parent) {
                   "}"
                   "QLineEdit {"
                   "  background: #111827; color: #e5e7eb;"
-                  "  border: 1px solid #374151; padding: 4px 8px;"
+                  "  border: 1px solid #374151; padding:" + fincept::ui::pxs(4) + " " + fincept::ui::pxs(8) + ";"
                   "  font-family: 'Consolas', monospace;"
                   "}"
                   "QLabel { color: #9ca3af; }");

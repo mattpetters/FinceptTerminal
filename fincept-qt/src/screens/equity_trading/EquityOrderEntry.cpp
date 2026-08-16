@@ -414,7 +414,7 @@ EquityOrderEntry::EquityOrderEntry(QWidget* parent) : QWidget(parent) {
     baskets_btn->setCursor(Qt::PointingHandCursor);
     baskets_btn->setStyleSheet(
         QString("QToolButton{background:%1;border:1px solid %2;color:%3;font-size:" + fincept::ui::fs(10) + ";font-weight:700;"
-                "padding:2px 10px;}QToolButton:hover{border-color:%4;color:%4;}")
+                "padding:2px " + fincept::ui::pxs(10) + ";}QToolButton:hover{border-color:%4;color:%4;}")
             .arg(colors::BG_RAISED(), colors::BORDER_MED(), colors::TEXT_TERTIARY(), colors::AMBER()));
     connect(baskets_btn, &QToolButton::clicked, this, [this]() {
         BasketOrdersDialog dlg(this);
@@ -862,7 +862,7 @@ void EquityOrderEntry::rebuild_brokers_menu() {
 
         auto* cb = new QCheckBox(text, brokers_menu_);
         cb->setChecked(broadcast_ids_.contains(account.account_id));
-        cb->setStyleSheet("QCheckBox{padding:4px 10px;font-size:" + fincept::ui::fs(11) + ";}");
+        cb->setStyleSheet("QCheckBox{padding:" + fincept::ui::pxs(4) + " " + fincept::ui::pxs(10) + ";font-size:" + fincept::ui::fs(11) + ";}");
         const QString id = account.account_id;
         connect(cb, &QCheckBox::toggled, this, [this, id](bool on) {
             if (on)
@@ -895,7 +895,7 @@ void EquityOrderEntry::update_brokers_btn() {
     // Amber accent when armed so a multi-broker submit is never a surprise.
     brokers_btn_->setStyleSheet(
         QString("QToolButton{background:%1;border:1px solid %2;color:%3;font-size:" + fincept::ui::fs(10) + ";font-weight:700;"
-                "padding:2px 8px;}QToolButton::menu-indicator{image:none;}")
+                "padding:2px " + fincept::ui::pxs(8) + ";}QToolButton::menu-indicator{image:none;}")
             .arg(colors::BG_RAISED(), n == 0 ? colors::BORDER_MED() : colors::AMBER(),
                  n == 0 ? colors::TEXT_TERTIARY() : colors::AMBER()));
 }

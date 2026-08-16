@@ -24,7 +24,7 @@ static constexpr int kMaxResults = 15;
 
 static QString input_ss() {
     return QString("QLineEdit{background:%1;color:%2;border:1px solid %3;"
-                   "padding:4px 8px;selection-background-color:%4;}"
+                   "padding:" + fincept::ui::pxs(4) + " " + fincept::ui::pxs(8) + ";selection-background-color:%4;}"
                    "QLineEdit:focus{border-color:%5;}")
         .arg(ui::colors::BG_RAISED(), ui::colors::TEXT_PRIMARY(), ui::colors::BORDER_MED(), ui::colors::BG_HOVER(),
              ui::colors::AMBER());
@@ -32,7 +32,7 @@ static QString input_ss() {
 
 static QString list_ss() {
     return QString("QListWidget{background:%1;border:1px solid %2;outline:none;}"
-                   "QListWidget::item{padding:5px 10px;border-bottom:1px solid %3;color:%4;}"
+                   "QListWidget::item{padding:" + fincept::ui::pxs(5) + " " + fincept::ui::pxs(10) + ";border-bottom:1px solid %3;color:%4;}"
                    "QListWidget::item:hover{background:%5;color:%6;}"
                    "QListWidget::item:selected{background:%5;color:%6;}")
         .arg(ui::colors::BG_RAISED(), ui::colors::BORDER_MED(), ui::colors::BORDER_DIM(), ui::colors::TEXT_PRIMARY(),
@@ -145,7 +145,7 @@ void MarketPanelEditor::build_ui() {
     // Dialog buttons
     auto* btns = new QDialogButtonBox(QDialogButtonBox::Ok | QDialogButtonBox::Cancel);
     btns->setStyleSheet(
-        QString("QPushButton{background:%1;color:%2;border:1px solid %3;padding:4px 16px;font-weight:bold;}"
+        QString("QPushButton{background:%1;color:%2;border:1px solid %3;padding:" + fincept::ui::pxs(4) + " " + fincept::ui::pxs(16) + ";font-weight:bold;}"
                 "QPushButton:hover{border-color:%4;color:%4;}")
             .arg(ui::colors::BG_RAISED(), ui::colors::TEXT_SECONDARY(), ui::colors::BORDER_MED(), ui::colors::AMBER()));
     connect(btns, &QDialogButtonBox::accepted, this, [this]() {

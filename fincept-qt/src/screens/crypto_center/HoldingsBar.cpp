@@ -174,29 +174,29 @@ void HoldingsBar::apply_theme() {
                                       // Discount chip
                                       "QLabel#holdingsBarDiscountChip { color:%8; font-family:%4; font-size:" + fincept::ui::fs(10) + ";"
                                       "  font-weight:700; letter-spacing:1.2px; background:rgba(34,197,94,0.10);"
-                                      "  border:1px solid %8; padding:2px 8px; }"
+                                      "  border:1px solid %8; padding:2px " + fincept::ui::pxs(8) + "; }"
 
                                       // Feed status (5 variants)
                                       "QLabel#holdingsBarFeedIdle { color:%3; font-family:%4; font-size:" + fincept::ui::fs(10) + ";"
                                       "  font-weight:700; letter-spacing:1.2px; background:transparent;"
-                                      "  padding:2px 6px; }"
+                                      "  padding:2px " + fincept::ui::pxs(6) + "; }"
                                       "QLabel#holdingsBarFeedConnecting { color:%6; font-family:%4; font-size:" + fincept::ui::fs(10) + ";"
                                       "  font-weight:700; letter-spacing:1.2px; background:transparent;"
-                                      "  padding:2px 6px; }"
+                                      "  padding:2px " + fincept::ui::pxs(6) + "; }"
                                       "QLabel#holdingsBarFeedLive { color:%8; font-family:%4; font-size:" + fincept::ui::fs(10) + ";"
                                       "  font-weight:700; letter-spacing:1.2px; background:transparent;"
-                                      "  padding:2px 6px; }"
+                                      "  padding:2px " + fincept::ui::pxs(6) + "; }"
                                       "QLabel#holdingsBarFeedStale { color:%6; font-family:%4; font-size:" + fincept::ui::fs(10) + ";"
                                       "  font-weight:700; letter-spacing:1.2px; background:transparent;"
-                                      "  padding:2px 6px; }"
+                                      "  padding:2px " + fincept::ui::pxs(6) + "; }"
                                       "QLabel#holdingsBarFeedError { color:%9; font-family:%4; font-size:" + fincept::ui::fs(10) + ";"
                                       "  font-weight:700; letter-spacing:1.2px; background:transparent;"
-                                      "  padding:2px 6px; }"
+                                      "  padding:2px " + fincept::ui::pxs(6) + "; }"
 
                                       // RPC chip
                                       "QLabel#holdingsBarRpcChip { color:%3; font-family:%4; font-size:" + fincept::ui::fs(9) + ";"
                                       "  font-weight:700; letter-spacing:1.2px; background:%10;"
-                                      "  border:1px solid %2; padding:2px 6px; }")
+                                      "  border:1px solid %2; padding:2px " + fincept::ui::pxs(6) + "; }")
                            .arg(BG_SURFACE(),     // %1
                                 BORDER_DIM(),     // %2
                                 TEXT_TERTIARY(),  // %3

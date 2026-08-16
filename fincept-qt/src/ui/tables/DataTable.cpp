@@ -8,7 +8,7 @@ namespace fincept::ui {
 
 namespace {
 /// Uniform row height, applied once on the vertical header in the constructor
-/// rather than per row. Kept in sync with the `height: 26px` item rule in the
+/// rather than per row. Kept in sync with the `height:" + fincept::ui::pxs(26) + "` item rule in the
 /// stylesheet below.
 constexpr int kRowHeightPx = 26;
 } // namespace
@@ -35,7 +35,7 @@ DataTable::DataTable(QWidget* parent) : QTableWidget(parent) {
     // use setText() — e.g. "$10" sorts before "$2", "100K" before "2M".
     setStyleSheet(QString("QTableWidget { background: %1; alternate-background-color: %2; "
                           "gridline-color: %3; border: none; }"
-                          "QTableWidget::item { padding: 4px 8px; height: 26px; }"
+                          "QTableWidget::item { padding:" + fincept::ui::pxs(4) + " " + fincept::ui::pxs(8) + "; height:" + fincept::ui::pxs(26) + "; }"
                           "QTableWidget::item:selected { background: #111111; }")
                       .arg(colors::DARK(), colors::ROW_ALT(), colors::BORDER()));
 }

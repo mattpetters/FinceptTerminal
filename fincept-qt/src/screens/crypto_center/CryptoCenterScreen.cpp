@@ -286,7 +286,7 @@ void CryptoCenterScreen::apply_theme() {
                            "  border-top:1px solid %3; }"
                            "QTabWidget#cryptoCenterTabs QTabBar::tab { background:%2; color:%8;"
                            "  font-family:%5; font-size:" + fincept::ui::fs(10) + "; font-weight:700; letter-spacing:1.4px;"
-                           "  padding:8px 14px; border-right:1px solid %3; }"
+                           "  padding:" + fincept::ui::pxs(8) + " " + fincept::ui::pxs(14) + "; border-right:1px solid %3; }"
                            "QTabWidget#cryptoCenterTabs QTabBar::tab:hover { background:%10; color:%7; }"
                            "QTabWidget#cryptoCenterTabs QTabBar::tab:selected { background:%1; color:%4;"
                            "  border-bottom:2px solid %4; }"

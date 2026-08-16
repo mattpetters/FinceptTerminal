@@ -19,7 +19,7 @@
 
 namespace {
 static const QString kIn =
-    QString("background:%1;color:%2;border:1px solid %3;padding:4px 8px;font-size:" + fincept::ui::fs(11) + ";")
+    QString("background:%1;color:%2;border:1px solid %3;padding:" + fincept::ui::pxs(4) + " " + fincept::ui::pxs(8) + ";font-size:" + fincept::ui::fs(11) + ";")
         .arg(fincept::ui::colors::BG_RAISED(), fincept::ui::colors::TEXT_PRIMARY(), fincept::ui::colors::BORDER_MED());
 } // namespace
 
@@ -84,7 +84,7 @@ QWidget* TeamsViewPanel::build_team_panel() {
         QString("color:%1;font-size:" + fincept::ui::fs(11) + ";font-weight:700;letter-spacing:1px;").arg(ui::colors::AMBER()));
     hdr->addWidget(team_title_);
     team_count_ = new QLabel("0");
-    team_count_->setStyleSheet(QString("color:%1;font-size:" + fincept::ui::fs(10) + ";background:%2;padding:1px 6px;border-radius:2px;")
+    team_count_->setStyleSheet(QString("color:%1;font-size:" + fincept::ui::fs(10) + ";background:%2;padding:1px " + fincept::ui::pxs(6) + ";border-radius:2px;")
                                    .arg(ui::colors::CYAN(), ui::colors::BG_RAISED()));
     hdr->addWidget(team_count_);
     hdr->addStretch();
@@ -122,7 +122,7 @@ QWidget* TeamsViewPanel::build_team_panel() {
     // Team list
     team_list_ = new QListWidget;
     team_list_->setStyleSheet(QString("QListWidget{background:%1;border:1px solid %2;color:%3;font-size:" + fincept::ui::fs(12) + ";}"
-                                      "QListWidget::item{padding:6px 8px;border-bottom:1px solid %2;}"
+                                      "QListWidget::item{padding:" + fincept::ui::pxs(6) + " " + fincept::ui::pxs(8) + ";border-bottom:1px solid %2;}"
                                       "QListWidget::item:selected{background:%4;}"
                                       "QListWidget::item:hover{background:%5;}")
                                   .arg(ui::colors::BG_BASE(), ui::colors::BORDER_DIM(), ui::colors::TEXT_PRIMARY(),
@@ -132,7 +132,7 @@ QWidget* TeamsViewPanel::build_team_panel() {
     team_remove_btn_ = new QPushButton(tr("REMOVE"));
     team_remove_btn_->setCursor(Qt::PointingHandCursor);
     team_remove_btn_->setStyleSheet(
-        QString("QPushButton{background:transparent;color:%1;border:1px solid %1;padding:5px;"
+        QString("QPushButton{background:transparent;color:%1;border:1px solid %1;padding:" + fincept::ui::pxs(5) + ";"
                 "font-size:" + fincept::ui::fs(10) + ";font-weight:600;}QPushButton:hover{background:%2;}")
             .arg(ui::colors::NEGATIVE(), ui::colors::BG_HOVER()));
     connect(team_remove_btn_, &QPushButton::clicked, this, [this]() {
@@ -160,7 +160,7 @@ QWidget* TeamsViewPanel::build_agents_panel() {
         QString("color:%1;font-size:" + fincept::ui::fs(10) + ";font-weight:700;letter-spacing:1px;").arg(ui::colors::TEXT_SECONDARY()));
     hdr->addWidget(available_title_);
     available_count_ = new QLabel("0");
-    available_count_->setStyleSheet(QString("color:%1;font-size:" + fincept::ui::fs(10) + ";background:%2;padding:1px 6px;border-radius:2px;")
+    available_count_->setStyleSheet(QString("color:%1;font-size:" + fincept::ui::fs(10) + ";background:%2;padding:1px " + fincept::ui::pxs(6) + ";border-radius:2px;")
                                         .arg(ui::colors::CYAN(), ui::colors::BG_RAISED()));
     hdr->addWidget(available_count_);
     hdr->addStretch();
@@ -168,7 +168,7 @@ QWidget* TeamsViewPanel::build_agents_panel() {
 
     available_list_ = new QListWidget;
     available_list_->setStyleSheet(QString("QListWidget{background:%1;border:1px solid %2;color:%3;font-size:" + fincept::ui::fs(12) + ";}"
-                                           "QListWidget::item{padding:6px 8px;border-bottom:1px solid %2;}"
+                                           "QListWidget::item{padding:" + fincept::ui::pxs(6) + " " + fincept::ui::pxs(8) + ";border-bottom:1px solid %2;}"
                                            "QListWidget::item:selected{background:%4;}"
                                            "QListWidget::item:hover{background:%5;}")
                                        .arg(ui::colors::BG_BASE(), ui::colors::BORDER_DIM(), ui::colors::TEXT_PRIMARY(),
@@ -178,7 +178,7 @@ QWidget* TeamsViewPanel::build_agents_panel() {
     add_to_team_btn_ = new QPushButton(tr("ADD TO TEAM"));
     add_to_team_btn_->setCursor(Qt::PointingHandCursor);
     add_to_team_btn_->setStyleSheet(
-        QString("QPushButton{background:%1;color:%2;border:none;padding:6px;"
+        QString("QPushButton{background:%1;color:%2;border:none;padding:" + fincept::ui::pxs(6) + ";"
                 "font-size:" + fincept::ui::fs(10) + ";font-weight:700;letter-spacing:1px;}QPushButton:hover{background:%3;}")
             .arg(ui::colors::AMBER(), ui::colors::BG_BASE(), ui::colors::ORANGE()));
     connect(add_to_team_btn_, &QPushButton::clicked, this, [this]() {
@@ -226,13 +226,13 @@ QWidget* TeamsViewPanel::build_execution_panel() {
     query_input_->setPlaceholderText(tr("Enter a query for the team..."));
     query_input_->setMaximumHeight(fincept::ui::scaled_px(80));
     query_input_->setStyleSheet(
-        QString("QPlainTextEdit{background:%1;color:%2;border:1px solid %3;padding:8px;font-size:" + fincept::ui::fs(12) + ";}")
+        QString("QPlainTextEdit{background:%1;color:%2;border:1px solid %3;padding:" + fincept::ui::pxs(8) + ";font-size:" + fincept::ui::fs(12) + ";}")
             .arg(ui::colors::BG_RAISED(), ui::colors::TEXT_PRIMARY(), ui::colors::BORDER_MED()));
     vl->addWidget(query_input_);
 
     run_btn_ = new QPushButton(tr("RUN TEAM"));
     run_btn_->setCursor(Qt::PointingHandCursor);
-    run_btn_->setStyleSheet(QString("QPushButton{background:%1;color:%2;border:none;padding:8px;font-size:" + fincept::ui::fs(11) + ";"
+    run_btn_->setStyleSheet(QString("QPushButton{background:%1;color:%2;border:none;padding:" + fincept::ui::pxs(8) + ";font-size:" + fincept::ui::fs(11) + ";"
                                     "font-weight:700;letter-spacing:1px;}QPushButton:hover{background:%3;}"
                                     "QPushButton:disabled{background:%4;color:%5;}")
                                 .arg(ui::colors::AMBER(), ui::colors::BG_BASE(), ui::colors::ORANGE(),
@@ -251,7 +251,7 @@ QWidget* TeamsViewPanel::build_execution_panel() {
     log_display_->setReadOnly(true);
     log_display_->setMaximumHeight(fincept::ui::scaled_px(120));
     log_display_->setStyleSheet(
-        QString("QTextEdit{background:%1;color:%2;border:1px solid %3;padding:6px;font-size:" + fincept::ui::fs(11) + ";}")
+        QString("QTextEdit{background:%1;color:%2;border:1px solid %3;padding:" + fincept::ui::pxs(6) + ";font-size:" + fincept::ui::fs(11) + ";}")
             .arg(ui::colors::BG_RAISED(), ui::colors::TEXT_PRIMARY(), ui::colors::BORDER_DIM()));
     vl->addWidget(log_display_);
 
@@ -262,21 +262,21 @@ QWidget* TeamsViewPanel::build_execution_panel() {
     result_display_ = new QTextEdit;
     result_display_->setReadOnly(true);
     result_display_->setStyleSheet(
-        QString("QTextEdit{background:%1;color:%2;border:1px solid %3;padding:8px;font-size:" + fincept::ui::fs(12) + ";}"
-                "QScrollBar:vertical{background:%1;width:6px;}"
-                "QScrollBar::handle:vertical{background:%4;min-height:20px;}")
+        QString("QTextEdit{background:%1;color:%2;border:1px solid %3;padding:" + fincept::ui::pxs(8) + ";font-size:" + fincept::ui::fs(12) + ";}"
+                "QScrollBar:vertical{background:%1;width:" + fincept::ui::pxs(6) + ";}"
+                "QScrollBar::handle:vertical{background:%4;min-height:" + fincept::ui::pxs(20) + ";}")
             .arg(ui::colors::BG_BASE(), ui::colors::TEXT_PRIMARY(), ui::colors::BORDER_DIM(),
                  ui::colors::BORDER_BRIGHT()));
     result_display_->document()->setDefaultStyleSheet(
         QString("body { color: %1; background: %2; font-size:" + fincept::ui::fs(12) + "; }"
-                "h1, h2, h3, h4 { color: %3; margin: 8px 0 4px 0; }"
+                "h1, h2, h3, h4 { color: %3; margin:" + fincept::ui::pxs(8) + " 0 4px 0; }"
                 "h1 { font-size:" + fincept::ui::fs(16) + "; border-bottom: 1px solid %4; padding-bottom: 4px; }"
                 "h2 { font-size:" + fincept::ui::fs(14) + "; }"
                 "h3 { font-size:" + fincept::ui::fs(13) + "; color: %5; }"
-                "code { background: %6; color: %7; padding: 1px 4px; border-radius: 3px; font-family: monospace; }"
-                "pre  { background: %6; color: %7; padding: 8px; border-radius: 4px; font-family: monospace; }"
-                "blockquote { border-left: 3px solid %3; margin: 4px 0; padding-left: 10px; color: %8; }"
-                "a { color: %5; } ul, ol { margin: 4px 0; padding-left: 20px; }"
+                "code { background: %6; color: %7; padding:1px " + fincept::ui::pxs(4) + "; border-radius: 3px; font-family: monospace; }"
+                "pre  { background: %6; color: %7; padding:" + fincept::ui::pxs(8) + "; border-radius: 4px; font-family: monospace; }"
+                "blockquote { border-left: 3px solid %3; margin:" + fincept::ui::pxs(4) + " 0; padding-left: 10px; color: %8; }"
+                "a { color: %5; } ul, ol { margin:" + fincept::ui::pxs(4) + " 0; padding-left: 20px; }"
                 "li { margin: 2px 0; } strong { color: %1; }"
                 "hr { border: none; border-top: 1px solid %4; }")
             .arg(ui::colors::TEXT_PRIMARY(), ui::colors::BG_BASE(), ui::colors::AMBER(), ui::colors::BORDER_DIM(),

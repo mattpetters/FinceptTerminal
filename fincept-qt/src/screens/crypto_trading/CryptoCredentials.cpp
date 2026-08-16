@@ -22,7 +22,7 @@ static QString kDialogStyle() {
                // Dialog background
                "QDialog { background: %1; color: %2; font-family: %13; }"
                // Inputs (API key/secret/password/TOTP)
-               "QLineEdit { background: %3; border: 1px solid %4; color: %2; padding: 6px; "
+               "QLineEdit { background: %3; border: 1px solid %4; color: %2; padding:" + fincept::ui::pxs(6) + "; "
                "           font-size:" + fincept::ui::fs(13) + "; font-family: %13; }"
                "QLineEdit:focus { border-color: %5; }"
                // Labels by role
@@ -39,10 +39,10 @@ static QString kDialogStyle() {
                "QLabel#credStatusWarn { color: %11; font-size:" + fincept::ui::fs(12) + "; font-family: %13; }"
                // Buttons
                "QPushButton#credClearBtn { background: rgba(220,38,38,0.1); color: %9; border: 1px solid %12; "
-               "                          padding: 6px 16px; font-weight: 700; font-size:" + fincept::ui::fs(12) + "; font-family: %13; }"
+               "                          padding:" + fincept::ui::pxs(6) + " " + fincept::ui::pxs(16) + "; font-weight: 700; font-size:" + fincept::ui::fs(12) + "; font-family: %13; }"
                "QPushButton#credClearBtn:hover { background: %9; color: %2; }"
                "QPushButton#credSaveBtn { background: rgba(217,119,6,0.1); color: %6; border: 1px solid %14; "
-               "                         padding: 6px 16px; font-weight: 700; font-size:" + fincept::ui::fs(12) + "; font-family: %13; }"
+               "                         padding:" + fincept::ui::pxs(6) + " " + fincept::ui::pxs(16) + "; font-weight: 700; font-size:" + fincept::ui::fs(12) + "; font-family: %13; }"
                "QPushButton#credSaveBtn:hover { background: %6; color: %1; }")
         .arg(colors::BG_BASE(),        // %1
              colors::TEXT_PRIMARY(),   // %2

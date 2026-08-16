@@ -58,7 +58,7 @@ QString lp_muted_ss() {
 }
 QString lp_banner_ss() {
     return QString("QLabel#launchpadCrashBanner{background:%1;color:%2;border:1px solid %3;"
-                   "padding:8px 10px;font-weight:600;}")
+                   "padding:" + fincept::ui::pxs(8) + " " + fincept::ui::pxs(10) + ";font-weight:600;}")
         .arg(ui::colors::BG_RAISED(), ui::colors::WARNING(), ui::colors::AMBER_DIM());
 }
 QString lp_primary_btn_ss() {
@@ -67,20 +67,20 @@ QString lp_primary_btn_ss() {
         .arg(ui::colors::AMBER(), ui::colors::BG_BASE(), ui::colors::AMBER_DIM());
 }
 QString lp_input_ss() {
-    return QString("QLineEdit{background:%1;border:1px solid %2;color:%3;padding:4px 6px;}"
+    return QString("QLineEdit{background:%1;border:1px solid %2;color:%3;padding:" + fincept::ui::pxs(4) + " " + fincept::ui::pxs(6) + ";}"
                    "QLineEdit:focus{border-color:%4;}")
         .arg(ui::colors::BG_SURFACE(), ui::colors::BORDER_MED(), ui::colors::TEXT_PRIMARY(), ui::colors::AMBER());
 }
 QString lp_list_ss() {
     return QString("QListWidget{background:%1;border:1px solid %2;color:%3;}"
-                   "QListWidget::item{padding:6px 8px;}"
+                   "QListWidget::item{padding:" + fincept::ui::pxs(6) + " " + fincept::ui::pxs(8) + ";}"
                    "QListWidget::item:hover{background:%4;}"
                    "QListWidget::item:selected{background:%4;color:%5;}")
         .arg(ui::colors::BG_SURFACE(), ui::colors::BORDER_MED(), ui::colors::TEXT_PRIMARY(), ui::colors::BG_HOVER(),
              ui::colors::AMBER());
 }
 QString lp_card_ss() {
-    return QString("QPushButton{background:%1;border:1px solid %2;color:%3;padding:10px;text-align:left;"
+    return QString("QPushButton{background:%1;border:1px solid %2;color:%3;padding:" + fincept::ui::pxs(10) + ";text-align:left;"
                    "font-weight:600;}"
                    "QPushButton:hover{border-color:%4;color:%4;}")
         .arg(ui::colors::BG_SURFACE(), ui::colors::BORDER_MED(), ui::colors::TEXT_PRIMARY(), ui::colors::AMBER());

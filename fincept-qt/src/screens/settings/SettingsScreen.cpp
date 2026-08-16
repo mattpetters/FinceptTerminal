@@ -120,7 +120,7 @@ SettingsScreen::SettingsScreen(QWidget* parent) : QWidget(parent) {
     auto add_scope_header = [&](const QString& key) {
         auto* h = new QLabel;
         h->setStyleSheet(QString("color:%1;font-size:" + fincept::ui::fs(10) + ";font-weight:700;"
-                                 "letter-spacing:1.2px;padding:8px 6px 4px 6px;")
+                                 "letter-spacing:1.2px;padding:" + fincept::ui::pxs(8) + " " + fincept::ui::pxs(6) + " " + fincept::ui::pxs(4) + " " + fincept::ui::pxs(6) + ";")
                              .arg(ui::colors::TEXT_DIM()));
         nvl->addWidget(h);
         scope_headers_.append(h);
@@ -287,7 +287,7 @@ void SettingsScreen::refresh_theme() {
             if (!lbl)
                 continue;
             lbl->setStyleSheet(QString("color:%1;font-size:" + fincept::ui::fs(10) + ";font-weight:700;"
-                                       "letter-spacing:1.2px;padding:8px 6px 4px 6px;")
+                                       "letter-spacing:1.2px;padding:" + fincept::ui::pxs(8) + " " + fincept::ui::pxs(6) + " " + fincept::ui::pxs(4) + " " + fincept::ui::pxs(6) + ";")
                                    .arg(ui::colors::TEXT_DIM()));
         }
     }

@@ -160,7 +160,7 @@ void TodayPnLWidget::populate(const QVector<trading::BrokerPosition>& rows) {
     const QColor total_col = total_pnl >= 0 ? ui::colors::POSITIVE() : ui::colors::NEGATIVE();
     total_pnl_label_->setText(fmt_pnl(total_pnl));
     total_pnl_label_->setStyleSheet(
-        QString("color:%1;font-size:" + fincept::ui::fs(24) + ";font-weight:700;background:transparent;padding:4px 0;").arg(total_col.name()));
+        QString("color:%1;font-size:" + fincept::ui::fs(24) + ";font-weight:700;background:transparent;padding:" + fincept::ui::pxs(4) + " 0;").arg(total_col.name()));
 
     day_pnl_value_->setText(fmt_pnl(day_pnl));
     day_pnl_value_->setStyleSheet(QString("color:%1;font-size:" + fincept::ui::fs(12) + ";font-weight:600;background:transparent;")

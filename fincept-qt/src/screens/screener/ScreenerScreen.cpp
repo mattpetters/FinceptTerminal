@@ -116,12 +116,12 @@ void ScreenerScreen::apply_styles() {
         QString("#screenerTitle { color: %1; font-size:" + fincept::ui::fs(16) + "; font-weight: 700; }").arg(ui::colors::TEXT_PRIMARY()) +
         QString("#screenerSubtitle { color: %1; font-size:" + fincept::ui::fs(11) + "; }").arg(ui::colors::TEXT_TERTIARY()) +
         QString("#screenerCount { color: %1; font-size:" + fincept::ui::fs(11) + "; }").arg(ui::colors::TEXT_TERTIARY()) +
-        QString("QLineEdit { background: %1; color: %2; border: 1px solid %3; border-radius: 3px; padding: 4px 8px; }")
+        QString("QLineEdit { background: %1; color: %2; border: 1px solid %3; border-radius: 3px; padding:" + fincept::ui::pxs(4) + " " + fincept::ui::pxs(8) + "; }")
             .arg(ui::colors::BG_RAISED(), ui::colors::TEXT_PRIMARY(), ui::colors::BORDER_MED()) +
-        QString("QComboBox { background: %1; color: %2; border: 1px solid %3; border-radius: 3px; padding: 4px 8px; }"
+        QString("QComboBox { background: %1; color: %2; border: 1px solid %3; border-radius: 3px; padding:" + fincept::ui::pxs(4) + " " + fincept::ui::pxs(8) + "; }"
                 "QComboBox QAbstractItemView { background: %1; color: %2; border: 1px solid %3; }")
             .arg(ui::colors::BG_RAISED(), ui::colors::TEXT_PRIMARY(), ui::colors::BORDER_MED()) +
-        QString("QPushButton { background: %1; color: %2; border: 1px solid %3; border-radius: 3px; padding: 4px 12px; }"
+        QString("QPushButton { background: %1; color: %2; border: 1px solid %3; border-radius: 3px; padding:" + fincept::ui::pxs(4) + " " + fincept::ui::pxs(12) + "; }"
                 "QPushButton:hover { border-color: %4; }")
             .arg(ui::colors::BG_RAISED(), ui::colors::TEXT_PRIMARY(), ui::colors::BORDER_MED(), ui::colors::INFO()));
 
@@ -133,10 +133,10 @@ void ScreenerScreen::apply_styles() {
         table_->setStyleSheet(
             QString("QTableWidget { background: %1; color: %2; border: none; gridline-color: %3; }")
                 .arg(ui::colors::BG_BASE(), ui::colors::TEXT_PRIMARY(), ui::colors::BORDER_DIM()) +
-            QString("QTableWidget::item { padding: 6px 8px; }") +
+            QString("QTableWidget::item { padding:" + fincept::ui::pxs(6) + " " + fincept::ui::pxs(8) + "; }") +
             QString("QTableWidget::item:alternate { background: %1; }").arg(ui::colors::BG_RAISED()) +
             QString("QHeaderView::section { background: %1; color: %2; border: none; border-bottom: 1px solid %3; "
-                    "padding: 6px 8px; font-size:" + fincept::ui::fs(10) + "; font-weight: 700; }")
+                    "padding:" + fincept::ui::pxs(6) + " " + fincept::ui::pxs(8) + "; font-size:" + fincept::ui::fs(10) + "; font-weight: 700; }")
                 .arg(ui::colors::BG_SURFACE(), ui::colors::TEXT_TERTIARY(), ui::colors::BORDER_MED()));
 }
 

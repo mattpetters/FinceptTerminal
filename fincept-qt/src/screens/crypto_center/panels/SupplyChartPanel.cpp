@@ -176,10 +176,10 @@ void SupplyChartPanel::apply_theme() {
                                       "  font-weight:600; letter-spacing:0.8px; background:transparent; }"
                                       "QLabel#supplyChartPill { color:%7; background:%8; border:1px solid %3;"
                                       "  font-family:%5; font-size:" + fincept::ui::fs(9) + "; font-weight:700; letter-spacing:1.2px;"
-                                      "  padding:2px 8px; }"
+                                      "  padding:2px " + fincept::ui::pxs(8) + "; }"
                                       "QLabel#supplyChartPillDemo { color:%4; background:rgba(217,119,6,0.10);"
                                       "  border:1px solid %10; font-family:%5; font-size:" + fincept::ui::fs(9) + "; font-weight:700;"
-                                      "  letter-spacing:1.2px; padding:2px 8px; }"
+                                      "  letter-spacing:1.2px; padding:2px " + fincept::ui::pxs(8) + "; }"
                                       "QWidget#supplyChartBody { background:%1; }"
 
                                       "QFrame#supplyChartErrorStrip { background:rgba(220,38,38,0.10);"

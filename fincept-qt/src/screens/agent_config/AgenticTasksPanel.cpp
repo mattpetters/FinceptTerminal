@@ -69,14 +69,14 @@ void AgenticTasksPanel::build_ui() {
     filter_combo_->addItem(tr("Failed"), "failed");
     filter_combo_->addItem(tr("Cancelled"), "cancelled");
     filter_combo_->setStyleSheet(
-        QString("QComboBox { background:%1; color:%2; border:1px solid %3; padding:3px 8px; font-size:" + fincept::ui::fs(11) + "; }")
+        QString("QComboBox { background:%1; color:%2; border:1px solid %3; padding:3px " + fincept::ui::pxs(8) + "; font-size:" + fincept::ui::fs(11) + "; }")
             .arg(ui::colors::BG_SURFACE(), ui::colors::TEXT_PRIMARY(), ui::colors::BORDER_DIM()));
     filter_bar->addWidget(filter_combo_);
 
     refresh_btn_ = new QPushButton(tr("REFRESH"));
     refresh_btn_->setCursor(Qt::PointingHandCursor);
     refresh_btn_->setStyleSheet(
-        QString("QPushButton { background:%1; color:%2; border:1px solid %3; padding:4px 12px; font-size:" + fincept::ui::fs(10) + "; "
+        QString("QPushButton { background:%1; color:%2; border:1px solid %3; padding:" + fincept::ui::pxs(4) + " " + fincept::ui::pxs(12) + "; font-size:" + fincept::ui::fs(10) + "; "
                 "font-weight:600; letter-spacing:1px; }"
                 "QPushButton:hover { color:%4; border-color:%4; }")
             .arg(ui::colors::BG_SURFACE(), ui::colors::TEXT_SECONDARY(), ui::colors::BORDER_DIM(),
@@ -91,7 +91,7 @@ void AgenticTasksPanel::build_ui() {
 
     task_list_ = new QListWidget;
     task_list_->setStyleSheet(QString("QListWidget { background:%1; color:%2; border:1px solid %3; font-size:" + fincept::ui::fs(11) + "; }"
-                                      "QListWidget::item { padding:6px 8px; border-bottom:1px solid %4; }"
+                                      "QListWidget::item { padding:" + fincept::ui::pxs(6) + " " + fincept::ui::pxs(8) + "; border-bottom:1px solid %4; }"
                                       "QListWidget::item:selected { background:%5; color:%6; }")
                                   .arg(ui::colors::BG_SURFACE(), ui::colors::TEXT_PRIMARY(), ui::colors::BORDER_DIM(),
                                        ui::colors::BORDER_DIM(), ui::colors::BG_RAISED(), ui::colors::AMBER()));
@@ -183,11 +183,11 @@ void AgenticTasksPanel::build_ui() {
     reply_edit_ = new QLineEdit;
     reply_edit_->setPlaceholderText(tr("Type your reply…"));
     reply_edit_->setStyleSheet(
-        QString("QLineEdit { background:%1; color:%2; border:1px solid %3; padding:4px 8px; font-size:" + fincept::ui::fs(11) + "; }")
+        QString("QLineEdit { background:%1; color:%2; border:1px solid %3; padding:" + fincept::ui::pxs(4) + " " + fincept::ui::pxs(8) + "; font-size:" + fincept::ui::fs(11) + "; }")
             .arg(ui::colors::BG_RAISED(), ui::colors::TEXT_PRIMARY(), ui::colors::BORDER_DIM()));
     reply_btn_ = new QPushButton(tr("REPLY"));
     reply_btn_->setCursor(Qt::PointingHandCursor);
-    reply_btn_->setStyleSheet(QString("QPushButton { background:%1; color:%2; border:1px solid %2; padding:4px 14px; "
+    reply_btn_->setStyleSheet(QString("QPushButton { background:%1; color:%2; border:1px solid %2; padding:" + fincept::ui::pxs(4) + " " + fincept::ui::pxs(14) + "; "
                                       "font-size:" + fincept::ui::fs(10) + "; font-weight:600; letter-spacing:1px; }"
                                       "QPushButton:hover { background:%2; color:%1; }")
                                   .arg(ui::colors::BG_SURFACE(), ui::colors::AMBER()));
@@ -217,7 +217,7 @@ void AgenticTasksPanel::build_ui() {
         auto* b = new QPushButton(text);
         b->setEnabled(false);
         b->setCursor(Qt::PointingHandCursor);
-        b->setStyleSheet(QString("QPushButton { background:%1; color:%2; border:1px solid %2; padding:5px 14px; "
+        b->setStyleSheet(QString("QPushButton { background:%1; color:%2; border:1px solid %2; padding:" + fincept::ui::pxs(5) + " " + fincept::ui::pxs(14) + "; "
                                  "font-size:" + fincept::ui::fs(10) + "; font-weight:600; letter-spacing:1px; }"
                                  "QPushButton:hover { background:%2; color:%1; }"
                                  "QPushButton:disabled { color:%3; border-color:%3; background:%1; }")
@@ -567,7 +567,7 @@ QTableWidget* make_table(QWidget* parent, const QStringList& headers) {
     t->setSelectionBehavior(QAbstractItemView::SelectRows);
     t->setEditTriggers(QAbstractItemView::NoEditTriggers);
     t->setStyleSheet(QString("QTableWidget { background:%1; color:%2; border:1px solid %3; font-size:" + fincept::ui::fs(11) + "; }"
-                             "QHeaderView::section { background:%4; color:%5; padding:4px; border:none; "
+                             "QHeaderView::section { background:%4; color:%5; padding:" + fincept::ui::pxs(4) + "; border:none; "
                              "border-right:1px solid %3; font-size:" + fincept::ui::fs(9) + "; font-weight:700; letter-spacing:1px; }")
                          .arg(ui::colors::BG_SURFACE(), ui::colors::TEXT_PRIMARY(), ui::colors::BORDER_DIM(),
                               ui::colors::BG_RAISED(), ui::colors::TEXT_TERTIARY()));

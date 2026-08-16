@@ -36,14 +36,14 @@ QString data_value() {
 
 QString accent_button() {
     return QString("QPushButton { background: %1; color: %2; border: 1px solid %3; "
-                   "padding: 4px 12px; font-size:" + fincept::ui::fs(12) + "; font-weight: bold; }"
+                   "padding:" + pxs(4) + " " + pxs(12) + "; font-size:" + fincept::ui::fs(12) + "; font-weight: bold; }"
                    "QPushButton:hover { background: %4; color: %2; }")
         .arg(colors::PANEL(), colors::ORANGE(), colors::BORDER(), colors::BG_RAISED());
 }
 
 QString muted_button() {
     return QString("QPushButton { background: %1; color: %2; border: 1px solid %3; "
-                   "padding: 4px 12px; font-size:" + fincept::ui::fs(12) + "; }"
+                   "padding:" + pxs(4) + " " + pxs(12) + "; font-size:" + fincept::ui::fs(12) + "; }"
                    "QPushButton:hover { background: %4; color: %5; }")
         .arg(colors::PANEL(), colors::MUTED(), colors::BORDER(), colors::BG_RAISED(), colors::GRAY());
 }
@@ -55,10 +55,10 @@ QString fno_dense_table() {
                    "QTableView::item { padding:0 6px; border:none; }"
                    "QTableView::item:hover { background:%4; }"
                    "QHeaderView::section { background:%5; color:%6; border:none; "
-                   "  border-bottom:1px solid %7; padding:2px 6px; "
+                   "  border-bottom:1px solid %7; padding:2px " + pxs(6) + "; "
                    "  font-size:" + fincept::ui::fs(9) + "; font-weight:700; letter-spacing:0.4px; }"
-                   "QScrollBar:vertical { background:%1; width:6px; margin:0; }"
-                   "QScrollBar::handle:vertical { background:%7; min-height:20px; border-radius:3px; }"
+                   "QScrollBar:vertical { background:%1; width:" + pxs(6) + "; margin:0; }"
+                   "QScrollBar::handle:vertical { background:%7; min-height:" + pxs(20) + "; border-radius:3px; }"
                    "QScrollBar::handle:vertical:hover { background:%6; }"
                    "QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical { height:0; }")
         .arg(colors::BG_BASE(),        // %1
@@ -79,7 +79,7 @@ QString news_screen_styles() {
                "#newsCommandBar { background: %2; border-bottom: 1px solid %3; }"
                "#newsCommandRow { background: %2; border-bottom: 1px solid %3; }"
                "#newsCommandBarSearch { background: %1; color: %4; border: 1px solid %3; "
-               "  padding: 2px 8px; font-size:" + fincept::ui::fs(12) + "; }"
+               "  padding:2px " + pxs(8) + "; font-size:" + fincept::ui::fs(12) + "; }"
                "#newsCommandBarSearch:focus { border-color: %5; }"
                "#newsCommandBarPill { background: transparent; color: %6; border: 1px solid %3; "
                "  padding: 0 5px; font-size:" + fincept::ui::fs(10) + "; font-weight: 600; letter-spacing: 0.3px; }"
@@ -97,7 +97,7 @@ QString news_screen_styles() {
                "#newsCommandBarRefresh:hover { color: %4; background: %13; }"
                "#newsCommandBarRefresh:disabled { color: %6; }"
                "#newsCommandBarCombo { background: %1; color: %7; border: 1px solid %3; "
-               "  padding: 1px 4px; font-size:" + fincept::ui::fs(11) + "; }"
+               "  padding:1px " + pxs(4) + "; font-size:" + fincept::ui::fs(11) + "; }"
 
                "#newsCommandRowScroll { background: transparent; border: none; }"
 
@@ -133,7 +133,7 @@ QString news_screen_styles() {
                /* ── Breaking banner ── */
                "#newsBreakingBanner { background: %17; border-bottom: 1px solid %11; }"
                "#newsBreakingTag { color: %4; background: %11; font-size:" + fincept::ui::fs(10) + "; font-weight: 700; "
-               "  letter-spacing: 1px; padding: 1px 4px; }"
+               "  letter-spacing: 1px; padding:1px " + pxs(4) + "; }"
                "#newsBreakingHeadline { color: %4; font-size:" + fincept::ui::fs(12) + "; font-weight: 700; background: transparent; }"
                "#newsBreakingSource { color: %14; font-size:" + fincept::ui::fs(11) + "; background: transparent; }"
                "#newsBreakingDismiss { color: %6; background: transparent; border: none; font-size:" + fincept::ui::fs(12) + "; }"
@@ -150,24 +150,24 @@ QString news_screen_styles() {
                "#newsDrawerScroll { background: transparent; }"
                "#newsDrawerContent { background: transparent; }"
                "#newsDrawerSectionTitle { color: %12; font-size:" + fincept::ui::fs(11) + "; font-weight: 700; "
-               "  letter-spacing: 0.5px; background: transparent; padding: 4px 0 2px; "
+               "  letter-spacing: 0.5px; background: transparent; padding:" + pxs(4) + " 0 2px; "
                "  border-bottom: 1px solid %3; }"
 
                /* ── Top stories ── */
                "#newsTopStoryBtn { background: transparent; color: %7; font-size:" + fincept::ui::fs(11) + "; "
-               "  text-align: left; border: none; border-bottom: 1px solid %3; padding: 3px 4px; }"
+               "  text-align: left; border: none; border-bottom: 1px solid %3; padding:3px " + pxs(4) + "; }"
                "#newsTopStoryBtn:hover { color: %4; background: %8; }"
 
                /* ── Categories ── */
                "#newsCategoryBtn { background: transparent; color: %7; font-size:" + fincept::ui::fs(11) + "; "
-               "  text-align: left; border: none; border-bottom: 1px solid %3; padding: 2px 4px; }"
+               "  text-align: left; border: none; border-bottom: 1px solid %3; padding:2px " + pxs(4) + "; }"
                "#newsCategoryBtn:hover { color: %4; background: %8; }"
 
                /* ── Monitors ── */
                "#newsMonitorRow { background: transparent; }"
                "#newsMonitorLabel { color: %7; font-size:" + fincept::ui::fs(11) + "; background: transparent; }"
                "#newsMonitorInput { background: %1; color: %4; border: 1px solid %3; "
-               "  padding: 2px 6px; font-size:" + fincept::ui::fs(11) + "; }"
+               "  padding:2px " + pxs(6) + "; font-size:" + fincept::ui::fs(11) + "; }"
                "#newsMonitorInput:focus { border-color: %5; }"
                "#newsMonitorAddBtn { background: %8; color: %12; border: 1px solid %3; "
                "  font-size:" + fincept::ui::fs(12) + "; font-weight: 700; }"
@@ -194,7 +194,7 @@ QString news_screen_styles() {
                "#newsDetailContent { background: transparent; }"
                "#newsDetailEmpty { color: %6; font-size:" + fincept::ui::fs(13) + "; background: transparent; }"
                "#newsDetailHeadline { color: %4; font-size:" + fincept::ui::fs(15) + "; font-weight: 700; background: transparent; }"
-               "#newsDetailPriorityBadge { font-size:" + fincept::ui::fs(10) + "; font-weight: 700; padding: 1px 6px; }"
+               "#newsDetailPriorityBadge { font-size:" + fincept::ui::fs(10) + "; font-weight: 700; padding:1px " + pxs(6) + "; }"
                "#newsDetailSentimentBadge { font-size:" + fincept::ui::fs(11) + "; background: transparent; }"
                "#newsDetailTierBadge { color: %12; font-size:" + fincept::ui::fs(10) + "; font-weight: 700; background: transparent; }"
                "#newsDetailCategory { color: %7; font-size:" + fincept::ui::fs(11) + "; background: transparent; }"
@@ -218,7 +218,7 @@ QString news_screen_styles() {
                "#newsDetailAnalyzeBtn:hover { background: %12; color: %1; }"
                "#newsDetailAnalyzeBtn:disabled { color: %6; background: %8; border-color: %3; }"
                "#newsDetailAiFetchNote { color: %16; font-size:" + fincept::ui::fs(10) + "; background: rgba(217,119,6,0.08); "
-               "  border-left: 2px solid %16; padding: 3px 6px; }"
+               "  border-left: 2px solid %16; padding:3px " + pxs(6) + "; }"
                "#newsDetailAiSummary { color: %7; font-size:" + fincept::ui::fs(12) + "; line-height: 1.4; background: transparent; }"
                "#newsDetailAiSentiment { font-size:" + fincept::ui::fs(12) + "; font-weight: 700; background: transparent; }"
                "#newsDetailAiUrgency { color: %16; font-size:" + fincept::ui::fs(12) + "; background: transparent; }"
@@ -228,9 +228,9 @@ QString news_screen_styles() {
                "#newsDetailRiskDetail { color: %6; font-size:" + fincept::ui::fs(10) + "; background: transparent; padding-left: 8px; }"
                "#newsDetailEntity { color: %14; font-size:" + fincept::ui::fs(11) + "; background: transparent; }"
                "#newsDetailTopicBadge { color: %14; font-size:" + fincept::ui::fs(10) + "; background: %8; "
-               "  border: 1px solid %3; padding: 1px 6px; }"
+               "  border: 1px solid %3; padding:1px " + pxs(6) + "; }"
                "#newsRelatedBtn { background: transparent; color: %7; font-size:" + fincept::ui::fs(11) + "; "
-               "  text-align: left; border: none; border-bottom: 1px solid %3; padding: 3px 4px; }"
+               "  text-align: left; border: none; border-bottom: 1px solid %3; padding:3px " + pxs(4) + "; }"
                "#newsRelatedBtn:hover { color: %4; background: %8; }"
                "#newsMonitorMatchLabel { color: %7; font-size:" + fincept::ui::fs(11) + "; background: transparent; }"
 
@@ -277,13 +277,13 @@ QString crypto_trading_styles() {
                "#cryptoCommandBarSep { color: %3; font-size:" + fincept::ui::fs(14) + "; background: transparent; border: none; }"
 
                "#cryptoExchangeBtn { background: %16; color: %12; "
-               "  border: 1px solid %10; padding: 2px 10px; font-size:" + fincept::ui::fs(11) + "; "
+               "  border: 1px solid %10; padding:2px " + pxs(10) + "; font-size:" + fincept::ui::fs(11) + "; "
                "  font-weight: 700; letter-spacing: 0.5px; }"
                "#cryptoExchangeBtn:hover { background: %12; color: %1; }"
                "#cryptoExchangeBtn::menu-indicator { width: 0; height: 0; }"
 
                "#cryptoSymbolInput { background: %2; color: %12; border: 1px solid %3; "
-               "  padding: 2px 8px; font-size:" + fincept::ui::fs(13) + "; font-weight: 700; }"
+               "  padding:2px " + pxs(8) + "; font-size:" + fincept::ui::fs(13) + "; font-weight: 700; }"
                "#cryptoSymbolInput:focus { border-color: %12; }"
 
                /* ── Price ribbon ── */
@@ -296,19 +296,19 @@ QString crypto_trading_styles() {
                "#cryptoSpreadInline { color: %6; font-size:" + fincept::ui::fs(11) + "; background: transparent; border: none; }"
                "#cryptoStatLabel { color: %6; font-size:" + fincept::ui::fs(11) + "; background: transparent; border: none; }"
 
-               "#cryptoModeBtn { padding: 2px 10px; font-weight: 700; font-size:" + fincept::ui::fs(11) + "; letter-spacing: 0.5px; }"
+               "#cryptoModeBtn { padding:2px " + pxs(10) + "; font-weight: 700; font-size:" + fincept::ui::fs(11) + "; letter-spacing: 0.5px; }"
                "#cryptoModeBtn[mode=\"paper\"] { background: %17; color: %15; border: 1px solid "
                "%19; }"
                "#cryptoModeBtn[mode=\"live\"] { background: %18; color: %11; border: 1px solid "
                "%20; }"
                "#cryptoApiBtn { background: %8; color: %7; border: 1px solid %3; "
-               "  padding: 2px 10px; font-size:" + fincept::ui::fs(11) + "; font-weight: 700; }"
+               "  padding:2px " + pxs(10) + "; font-size:" + fincept::ui::fs(11) + "; font-weight: 700; }"
                "#cryptoApiBtn:hover { color: %4; background: %13; }"
 
                /* ── WS status pill ── */
                "#cryptoWsStatus { font-size:" + fincept::ui::fs(10) + "; font-weight: 700; letter-spacing: 0.5px; "
                "  background: transparent; border: 1px solid %3; border-radius: 9px; "
-               "  padding: 2px 8px; }"
+               "  padding:2px " + pxs(8) + "; }"
                "#cryptoWsStatus[ws=\"live\"] { color: %15; border-color: %19; "
                "  background: %17; }"
                "#cryptoWsStatus[ws=\"connecting\"] { color: %12; border-color: %10; "
@@ -333,7 +333,7 @@ QString crypto_trading_styles() {
                "  letter-spacing: 0.5px; background: transparent; border: none; }"
                "#cryptoWatchlistCount { color: %6; font-size:" + fincept::ui::fs(11) + "; background: transparent; border: none; }"
                "#cryptoWatchlistSearch { background: %1; border: none; border-bottom: 1px solid %3; "
-               "  color: %4; padding: 3px 10px; font-size:" + fincept::ui::fs(12) + "; }"
+               "  color: %4; padding:3px " + pxs(10) + "; font-size:" + fincept::ui::fs(12) + "; }"
                "#cryptoWatchlistSearch:focus { border-bottom-color: %5; }"
                "#cryptoWatchlistTable { background: %1; border: none; color: %4; font-size:" + fincept::ui::fs(12) + "; }"
                "#cryptoWatchlistTable::item { padding: 0 4px; border-bottom: 1px solid %3; }"
@@ -347,15 +347,15 @@ QString crypto_trading_styles() {
                "#cryptoChartTitle { color: %12; font-weight: 700; font-size:" + fincept::ui::fs(11) + "; "
                "  letter-spacing: 0.8px; background: transparent; border: none; }"
                "#cryptoTfBtn { background: transparent; color: %7; border: none; "
-               "  border-bottom: 2px solid transparent; padding: 4px 10px; "
+               "  border-bottom: 2px solid transparent; padding:" + pxs(4) + " " + pxs(10) + "; "
                "  font-size:" + fincept::ui::fs(11) + "; font-weight: 700; letter-spacing: 0.5px; }"
                "#cryptoTfBtn:hover { color: %4; background: %13; }"
                "#cryptoTfBtn[active=\"true\"] { color: %12; border-bottom-color: %12; "
                "  background: %16; }"
                "#cryptoChartOhlc { background: rgba(8,8,8,220); color: %4; "
                "  border: 1px solid %10; border-radius: 4px; "
-               "  padding: 8px 12px; font-family: 'Consolas','Courier New',monospace; "
-               "  min-width: 130px; }"
+               "  padding:" + pxs(8) + " " + pxs(12) + "; font-family: 'Consolas','Courier New',monospace; "
+               "  min-width:" + pxs(130) + "; }"
 
                /* ── Order book ── */
                "#cryptoOrderBook { background: %2; border: 1px solid %3; }"
@@ -363,7 +363,7 @@ QString crypto_trading_styles() {
                "#cryptoObTitle { color: %12; font-weight: 700; font-size:" + fincept::ui::fs(11) + "; "
                "  letter-spacing: 0.5px; background: transparent; border: none; }"
                "#cryptoObModeBtn { background: transparent; color: %6; border: none; "
-               "  border-bottom: 2px solid transparent; padding: 1px 6px; "
+               "  border-bottom: 2px solid transparent; padding:1px " + pxs(6) + "; "
                "  font-size:" + fincept::ui::fs(10) + "; font-weight: 700; }"
                "#cryptoObModeBtn:hover { color: %7; }"
                "#cryptoObModeBtn[active=\"true\"] { color: %4; border-bottom-color: %12; }"
@@ -376,7 +376,7 @@ QString crypto_trading_styles() {
                "#cryptoOeTitle { color: %12; font-weight: 700; font-size:" + fincept::ui::fs(11) + "; "
                "  letter-spacing: 0.8px; background: transparent; border: none; }"
                "#cryptoOeMode { font-weight: 700; font-size:" + fincept::ui::fs(10) + "; letter-spacing: 0.8px; "
-               "  padding: 2px 8px; border-radius: 8px; }"
+               "  padding:2px " + pxs(8) + "; border-radius: 8px; }"
                "#cryptoOeMode[mode=\"paper\"] { color: %15; background: %17; border: 1px solid %19; }"
                "#cryptoOeMode[mode=\"live\"]  { color: %11; background: %18; border: 1px solid %20; }"
 
@@ -394,21 +394,21 @@ QString crypto_trading_styles() {
 
                /* BUY / SELL side tabs — full pill buttons rather than the old underline. */
                "#cryptoBuyTab { background: %2; color: %7; border: 1px solid %3; "
-               "  padding: 8px 0; font-size:" + fincept::ui::fs(12) + "; font-weight: 700; letter-spacing: 1px; "
+               "  padding:" + pxs(8) + " 0; font-size:" + fincept::ui::fs(12) + "; font-weight: 700; letter-spacing: 1px; "
                "  border-top-left-radius: 4px; border-bottom-left-radius: 4px; "
                "  border-right: none; }"
                "#cryptoBuyTab:hover { color: %15; background: %17; }"
                "#cryptoBuyTab[active=\"true\"] { color: %1; background: %15; "
                "  border-color: %15; }"
                "#cryptoSellTab { background: %2; color: %7; border: 1px solid %3; "
-               "  padding: 8px 0; font-size:" + fincept::ui::fs(12) + "; font-weight: 700; letter-spacing: 1px; "
+               "  padding:" + pxs(8) + " 0; font-size:" + fincept::ui::fs(12) + "; font-weight: 700; letter-spacing: 1px; "
                "  border-top-right-radius: 4px; border-bottom-right-radius: 4px; }"
                "#cryptoSellTab:hover { color: %11; background: %18; }"
                "#cryptoSellTab[active=\"true\"] { color: %1; background: %11; "
                "  border-color: %11; }"
 
                "#cryptoOeTypeBtn { background: %1; color: %7; border: 1px solid %3; "
-               "  border-right: none; padding: 6px 0; "
+               "  border-right: none; padding:" + pxs(6) + " 0; "
                "  font-size:" + fincept::ui::fs(10) + "; font-weight: 700; letter-spacing: 0.5px; }"
                "#cryptoOeTypeBtn:hover { color: %4; background: %13; }"
                "#cryptoOeTypeBtn[active=\"true\"] { color: %12; background: %16; "
@@ -418,7 +418,7 @@ QString crypto_trading_styles() {
                "  letter-spacing: 0.8px; background: transparent; border: none; "
                "  padding-bottom: 2px; }"
                "#cryptoOeInput { background: %1; border: 1px solid %3; color: %4; "
-               "  padding: 7px 10px; font-size:" + fincept::ui::fs(13) + "; font-weight: 600; "
+               "  padding:" + pxs(7) + " " + pxs(10) + "; font-size:" + fincept::ui::fs(13) + "; font-weight: 600; "
                "  selection-background-color: %13; }"
                "#cryptoOeInput:focus { border-color: %12; }"
                "#cryptoOeInput:disabled { color: %9; background: %2; }"
@@ -429,21 +429,21 @@ QString crypto_trading_styles() {
                "  letter-spacing: 0.5px; padding: 0 6px; }"
 
                "#cryptoOePctBtn { background: %1; color: %7; border: 1px solid %3; "
-               "  font-size:" + fincept::ui::fs(11) + "; font-weight: 700; padding: 5px 0; }"
+               "  font-size:" + fincept::ui::fs(11) + "; font-weight: 700; padding:" + pxs(5) + " 0; }"
                "#cryptoOePctBtn:hover { color: %12; background: %13; border-color: %10; }"
                "#cryptoOePctBtn:pressed { background: %16; color: %12; }"
 
                "#cryptoOeSpinBox, #cryptoOeCombo { background: %1; border: 1px solid %3; "
-               "  color: %4; padding: 6px 10px; font-size:" + fincept::ui::fs(12) + "; font-weight: 700; "
+               "  color: %4; padding:" + pxs(6) + " " + pxs(10) + "; font-size:" + fincept::ui::fs(12) + "; font-weight: 700; "
                "  selection-background-color: %13; }"
                "#cryptoOeSpinBox:focus, #cryptoOeCombo:focus { border-color: %12; }"
-               "#cryptoOeCombo::drop-down { border: none; width: 18px; }"
+               "#cryptoOeCombo::drop-down { border: none; width:" + pxs(18) + "; }"
                "#cryptoOeCombo QAbstractItemView { background: %2; color: %4; "
                "  border: 1px solid %3; selection-background-color: %13; }"
 
                "#cryptoOeStatus { font-size:" + fincept::ui::fs(11) + "; font-weight: 600; "
                "  background: transparent; border: 1px solid %3; "
-               "  border-radius: 3px; padding: 6px 8px; }"
+               "  border-radius: 3px; padding:" + pxs(6) + " " + pxs(8) + "; }"
                "#cryptoOeStatus[severity=\"error\"]   { color: %11; background: %18; "
                "  border-color: %20; }"
                "#cryptoOeStatus[severity=\"warning\"] { color: %12; background: %16; "
@@ -453,13 +453,13 @@ QString crypto_trading_styles() {
                "#cryptoOeStatus[error=\"true\"] { color: %11; background: %18; border-color: %20; }"
 
                "#cryptoBuySubmit { background: %15; color: %1; "
-               "  border: 1px solid %15; padding: 12px 8px; "
+               "  border: 1px solid %15; padding:" + pxs(12) + " " + pxs(8) + "; "
                "  font-weight: 800; font-size:" + fincept::ui::fs(14) + "; letter-spacing: 1px; "
                "  border-radius: 4px; }"
                "#cryptoBuySubmit:hover { background: %19; color: %15; border-color: %19; }"
                "#cryptoBuySubmit:pressed { background: %15; color: %1; }"
                "#cryptoSellSubmit { background: %11; color: %1; "
-               "  border: 1px solid %11; padding: 12px 8px; "
+               "  border: 1px solid %11; padding:" + pxs(12) + " " + pxs(8) + "; "
                "  font-weight: 800; font-size:" + fincept::ui::fs(14) + "; letter-spacing: 1px; "
                "  border-radius: 4px; }"
                "#cryptoSellSubmit:hover { background: %20; color: %11; border-color: %20; }"
@@ -467,11 +467,11 @@ QString crypto_trading_styles() {
 
                "#cryptoOeSubmitSubtitle { color: %9; font-size:" + fincept::ui::fs(10) + "; font-weight: 600; "
                "  letter-spacing: 0.4px; background: transparent; border: none; "
-               "  padding: 2px 4px 0 4px; }"
+               "  padding:2px " + pxs(4) + " 0 4px; }"
 
                "#cryptoAdvToggle { background: transparent; color: %7; border: none; "
                "  font-size:" + fincept::ui::fs(10) + "; font-weight: 700; letter-spacing: 0.6px; "
-               "  padding: 4px 0; text-align: left; }"
+               "  padding:" + pxs(4) + " 0; text-align: left; }"
                "#cryptoAdvToggle:hover { color: %12; }"
 
                /* Legacy aliases — kept so any other code referencing the old
@@ -486,9 +486,9 @@ QString crypto_trading_styles() {
                "#cryptoBottomTabs::pane { border: none; background: %2; }"
                "#cryptoBottomTabs QTabBar { background: %8; border-bottom: 1px solid %3; }"
                "#cryptoBottomTabs QTabBar::tab { background: transparent; color: %7; "
-               "  padding: 7px 14px; border: none; border-bottom: 2px solid transparent; "
+               "  padding:" + pxs(7) + " " + pxs(14) + "; border: none; border-bottom: 2px solid transparent; "
                "  font-size:" + fincept::ui::fs(11) + "; font-weight: 700; letter-spacing: 0.6px; "
-               "  min-width: 60px; }"
+               "  min-width:" + pxs(60) + "; }"
                "#cryptoBottomTabs QTabBar::tab:selected { color: %12; "
                "  border-bottom-color: %12; background: %2; }"
                "#cryptoBottomTabs QTabBar::tab:hover:!selected { color: %4; background: %13; }"
@@ -503,16 +503,16 @@ QString crypto_trading_styles() {
                "#cryptoBottomTable QHeaderView { background: %2; }"
                "#cryptoBottomTable QHeaderView::section { background: %2; color: %9; "
                "  font-size:" + fincept::ui::fs(10) + "; font-weight: 700; letter-spacing: 0.5px; "
-               "  border: none; border-bottom: 1px solid %3; padding: 6px 8px; }"
+               "  border: none; border-bottom: 1px solid %3; padding:" + pxs(6) + " " + pxs(8) + "; }"
                "#cryptoBottomTable QHeaderView::section:first { padding-left: 12px; }"
-               "#cryptoBottomTable QScrollBar:vertical { background: %2; width: 8px; margin: 0; }"
-               "#cryptoBottomTable QScrollBar::handle:vertical { background: %3; min-height: 24px; "
+               "#cryptoBottomTable QScrollBar:vertical { background: %2; width:" + pxs(8) + "; margin: 0; }"
+               "#cryptoBottomTable QScrollBar::handle:vertical { background: %3; min-height:" + pxs(24) + "; "
                "  border-radius: 3px; }"
                "#cryptoBottomTable QScrollBar::handle:vertical:hover { background: %10; }"
                "#cryptoBottomTable QScrollBar::add-line:vertical, "
                "#cryptoBottomTable QScrollBar::sub-line:vertical { height: 0; }"
-               "#cryptoBottomTable QScrollBar:horizontal { background: %2; height: 8px; margin: 0; }"
-               "#cryptoBottomTable QScrollBar::handle:horizontal { background: %3; min-width: 24px; "
+               "#cryptoBottomTable QScrollBar:horizontal { background: %2; height:" + pxs(8) + "; margin: 0; }"
+               "#cryptoBottomTable QScrollBar::handle:horizontal { background: %3; min-width:" + pxs(24) + "; "
                "  border-radius: 3px; }"
                "#cryptoBottomTable QScrollBar::handle:horizontal:hover { background: %10; }"
                "#cryptoBottomTable QScrollBar::add-line:horizontal, "
@@ -520,7 +520,7 @@ QString crypto_trading_styles() {
 
                "#cryptoCancelBtn { background: %18; color: %11; "
                "  border: 1px solid %20; border-radius: 3px; padding: 0; "
-               "  min-width: 22px; min-height: 22px; max-width: 22px; max-height: 22px; "
+               "  min-width:" + pxs(22) + "; min-height:" + pxs(22) + "; max-width:" + pxs(22) + "; max-height:" + pxs(22) + "; "
                "  font-size:" + fincept::ui::fs(12) + "; font-weight: 700; }"
                "#cryptoCancelBtn:hover { background: %11; color: %1; border-color: %11; }"
                "#cryptoCancelBtn:pressed { background: %20; color: %4; }"
@@ -528,7 +528,7 @@ QString crypto_trading_styles() {
                "#cryptoEmptyHost { background: %1; }"
                "#cryptoEmptyState { color: %9; font-size:" + fincept::ui::fs(12) + "; font-weight: 600; "
                "  letter-spacing: 0.4px; background: transparent; border: none; "
-               "  padding: 24px; }"
+               "  padding:" + pxs(24) + "; }"
 
                /* Card-grid layout used by MARKET and STATS tabs. */
                "#cryptoCardHost { background: %1; }"
@@ -593,7 +593,7 @@ QString equity_trading_styles() {
                "#eqCommandBarSep { color: %3; font-size:" + fincept::ui::fs(14) + "; background: transparent; border: none; }"
 
                "#eqBrokerBtn { background: %16; color: %12; "
-               "  border: 1px solid %10; padding: 2px 10px; font-size:" + fincept::ui::fs(11) + "; "
+               "  border: 1px solid %10; padding:2px " + pxs(10) + "; font-size:" + fincept::ui::fs(11) + "; "
                "  font-weight: 700; letter-spacing: 0.5px; }"
                "#eqBrokerBtn:hover { background: %12; color: %1; }"
                "#eqBrokerBtn::menu-indicator { width: 0; height: 0; }"
@@ -602,7 +602,7 @@ QString equity_trading_styles() {
                "  letter-spacing: 0.5px; background: transparent; border: none; }"
 
                "#eqSymbolInput { background: %2; color: %12; border: 1px solid %3; "
-               "  padding: 2px 8px; font-size:" + fincept::ui::fs(13) + "; font-weight: 700; }"
+               "  padding:2px " + pxs(8) + "; font-size:" + fincept::ui::fs(13) + "; font-weight: 700; }"
                "#eqSymbolInput:focus { border-color: %12; }"
 
                /* ── Price ribbon ── */
@@ -617,11 +617,11 @@ QString equity_trading_styles() {
                "#eqSpreadInline { color: %6; font-size:" + fincept::ui::fs(11) + "; background: transparent; border: none; }"
                "#eqStatLabel { color: %6; font-size:" + fincept::ui::fs(11) + "; background: transparent; border: none; }"
 
-               "#eqModeBtn { padding: 2px 10px; font-weight: 700; font-size:" + fincept::ui::fs(11) + "; letter-spacing: 0.5px; }"
+               "#eqModeBtn { padding:2px " + pxs(10) + "; font-weight: 700; font-size:" + fincept::ui::fs(11) + "; letter-spacing: 0.5px; }"
                "#eqModeBtn[mode=\"paper\"] { background: %17; color: %15; border: 1px solid %19; }"
                "#eqModeBtn[mode=\"live\"] { background: %18; color: %11; border: 1px solid %20; }"
                "#eqApiBtn { background: %8; color: %7; border: 1px solid %3; "
-               "  padding: 2px 10px; font-size:" + fincept::ui::fs(11) + "; font-weight: 700; }"
+               "  padding:2px " + pxs(10) + "; font-size:" + fincept::ui::fs(11) + "; font-weight: 700; }"
                "#eqApiBtn:hover { color: %4; background: %13; }"
 
                "#eqClock { color: %6; font-size:" + fincept::ui::fs(11) + "; font-weight: 600; "
@@ -639,7 +639,7 @@ QString equity_trading_styles() {
                "  letter-spacing: 0.5px; background: transparent; border: none; }"
                "#eqWatchlistCount { color: %6; font-size:" + fincept::ui::fs(11) + "; background: transparent; border: none; }"
                "#eqWatchlistSearch { background: %1; border: none; border-bottom: 1px solid %3; "
-               "  color: %4; padding: 3px 10px; font-size:" + fincept::ui::fs(12) + "; }"
+               "  color: %4; padding:3px " + pxs(10) + "; font-size:" + fincept::ui::fs(12) + "; }"
                "#eqWatchlistSearch:focus { border-bottom-color: %5; }"
                "#eqWatchlistTable { background: %1; border: none; color: %4; font-size:" + fincept::ui::fs(12) + "; }"
                "#eqWatchlistTable::item { padding: 0 4px; border-bottom: 1px solid %3; }"
@@ -653,7 +653,7 @@ QString equity_trading_styles() {
                "#eqChartTitle { color: %12; font-weight: 700; font-size:" + fincept::ui::fs(11) + "; "
                "  letter-spacing: 0.5px; background: transparent; border: none; }"
                "#eqTfBtn { background: transparent; color: %6; border: none; "
-               "  border-bottom: 2px solid transparent; padding: 2px 8px; "
+               "  border-bottom: 2px solid transparent; padding:2px " + pxs(8) + "; "
                "  font-size:" + fincept::ui::fs(11) + "; font-weight: 700; }"
                "#eqTfBtn:hover { color: %7; }"
                "#eqTfBtn[active=\"true\"] { color: %12; border-bottom-color: %12; }"
@@ -673,7 +673,7 @@ QString equity_trading_styles() {
                "#eqOeTitle { color: %12; font-weight: 700; font-size:" + fincept::ui::fs(11) + "; "
                "  letter-spacing: 0.5px; background: transparent; border: none; }"
                "#eqOeMode { font-weight: 700; font-size:" + fincept::ui::fs(10) + "; letter-spacing: 0.5px; "
-               "  background: %1; border: 1px solid %3; border-radius: 3px; padding: 2px 8px; }"
+               "  background: %1; border: 1px solid %3; border-radius: 3px; padding:2px " + pxs(8) + "; }"
                "#eqOeScroll { background: %2; border: none; }"
                "#eqOeContent { background: %2; }"
                "#eqOeSep { background: %3; border: none; }"
@@ -692,7 +692,7 @@ QString equity_trading_styles() {
 
                /* Order type — filled chips */
                "#eqOeTypeBtn { background: %1; color: %7; border: 1px solid %3; border-radius: 3px; "
-               "  padding: 2px 4px; font-size:" + fincept::ui::fs(11) + "; font-weight: 700; }"
+               "  padding:2px " + pxs(4) + "; font-size:" + fincept::ui::fs(11) + "; font-weight: 700; }"
                "#eqOeTypeBtn:hover { color: %4; border-color: %5; }"
                "#eqOeTypeBtn[active=\"true\"] { background: %12; color: #ffffff; border-color: %12; }"
 
@@ -710,13 +710,13 @@ QString equity_trading_styles() {
                "#eqOeLabel { color: %7; font-size:" + fincept::ui::fs(11) + "; font-weight: 700; "
                "  letter-spacing: 0.5px; background: transparent; border: none; }"
                "#eqOeInput { background: %1; border: 1px solid %3; color: %4; "
-               "  border-radius: 3px; padding: 4px 6px; font-size:" + fincept::ui::fs(13) + "; }"
+               "  border-radius: 3px; padding:" + pxs(4) + " " + pxs(6) + "; font-size:" + fincept::ui::fs(13) + "; }"
                "#eqOeInput:focus { border-color: %5; }"
                "#eqOeInput:disabled { color: %9; background: %2; }"
                "#eqOeCombo { background: %1; border: 1px solid %3; color: %4; "
-               "  border-radius: 3px; padding: 4px 6px; font-size:" + fincept::ui::fs(13) + "; }"
+               "  border-radius: 3px; padding:" + pxs(4) + " " + pxs(6) + "; font-size:" + fincept::ui::fs(13) + "; }"
                "#eqOeCombo:focus { border-color: %5; }"
-               "#eqOeCombo::drop-down { border: none; width: 18px; }"
+               "#eqOeCombo::drop-down { border: none; width:" + pxs(18) + "; }"
                "#eqOeCombo QAbstractItemView { background: %2; color: %4; "
                "  selection-background-color: %13; border: 1px solid %3; }"
 
@@ -731,11 +731,11 @@ QString equity_trading_styles() {
 
                /* Submit — filled buy/sell */
                "#eqBuySubmit { background: %15; color: #ffffff; "
-               "  border: 1px solid %15; border-radius: 4px; padding: 10px; "
+               "  border: 1px solid %15; border-radius: 4px; padding:" + pxs(10) + "; "
                "  font-weight: 800; font-size:" + fincept::ui::fs(13) + "; letter-spacing: 0.5px; }"
                "#eqBuySubmit:hover { background: %15; border-color: %4; }"
                "#eqSellSubmit { background: %11; color: #ffffff; "
-               "  border: 1px solid %11; border-radius: 4px; padding: 10px; "
+               "  border: 1px solid %11; border-radius: 4px; padding:" + pxs(10) + "; "
                "  font-weight: 800; font-size:" + fincept::ui::fs(13) + "; letter-spacing: 0.5px; }"
                "#eqSellSubmit:hover { background: %11; border-color: %4; }"
 
@@ -747,7 +747,7 @@ QString equity_trading_styles() {
                "#eqBottomPanel { background: %2; border: 1px solid %3; }"
                "#eqBottomTabs::pane { border: none; background: %2; }"
                "#eqBottomTabs QTabBar::tab { background: transparent; color: %6; "
-               "  padding: 3px 10px; border: none; border-bottom: 2px solid transparent; "
+               "  padding:3px " + pxs(10) + "; border: none; border-bottom: 2px solid transparent; "
                "  font-size:" + fincept::ui::fs(11) + "; font-weight: 700; letter-spacing: 0.5px; }"
                "#eqBottomTabs QTabBar::tab:selected { color: %12; border-bottom-color: %12; }"
                "#eqBottomTabs QTabBar::tab:hover:!selected { color: %7; }"

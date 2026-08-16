@@ -112,7 +112,7 @@ void EdgeItem::contextMenuEvent(QGraphicsSceneContextMenuEvent* event) {
     QMenu menu;
     menu.setStyleSheet(QString("QMenu { background: %1; color: %2; border: 1px solid %3;"
                                "  font-family: Consolas; font-size:" + fincept::ui::fs(12) + "; }"
-                               "QMenu::item { padding: 4px 20px; }"
+                               "QMenu::item { padding:" + fincept::ui::pxs(4) + " " + fincept::ui::pxs(20) + "; }"
                                "QMenu::item:selected { background: %4; color: %5; }")
                            .arg(tm.bg_raised, tm.text_primary, tm.border_dim, tm.negative, tm.text_primary));
     auto* del = menu.addAction(tr("Delete Connection"));

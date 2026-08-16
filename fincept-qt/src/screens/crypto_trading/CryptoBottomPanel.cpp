@@ -114,7 +114,7 @@ QTableWidget* make_table(const QList<ColSpec>& cols) {
     hh->setHighlightSections(false);
     hh->setStretchLastSection(false);
     // Don't let any column collapse below ~48px or text becomes ellipsis-only.
-    hh->setMinimumSectionSize(48);
+    hh->setMinimumSectionSize(fincept::ui::scaled_px(48));
     hh->setDefaultAlignment(Qt::AlignLeft | Qt::AlignVCenter);
 
     const QFontMetrics fm(hh->font());
@@ -366,7 +366,7 @@ void CryptoBottomPanel::setup_positions_tab() {
     close_all_btn_->setAccessibleName(tr("Close every open position at market"));
     close_all_btn_->setStyleSheet(
         QString("QPushButton{background:rgba(220,38,38,0.12);color:%1;border:1px solid %2;"
-                "padding:3px 12px;font-size:" + fincept::ui::fs(10) + ";font-weight:700;letter-spacing:0.5px;border-radius:2px;}"
+                "padding:3px " + fincept::ui::pxs(12) + ";font-size:" + fincept::ui::fs(10) + ";font-weight:700;letter-spacing:0.5px;border-radius:2px;}"
                 "QPushButton:hover{background:rgba(220,38,38,0.25);}")
             .arg(colors::NEGATIVE(), colors::NEGATIVE_DIM()));
     connect(close_all_btn_, &QPushButton::clicked, this, [this]() {
@@ -421,7 +421,7 @@ void CryptoBottomPanel::setup_orders_tab() {
     cancel_all_btn_->setAccessibleName(tr("Cancel every pending order"));
     cancel_all_btn_->setStyleSheet(
         QString("QPushButton{background:rgba(217,119,6,0.12);color:%1;border:1px solid %2;"
-                "padding:3px 12px;font-size:" + fincept::ui::fs(10) + ";font-weight:700;letter-spacing:0.5px;border-radius:2px;}"
+                "padding:3px " + fincept::ui::pxs(12) + ";font-size:" + fincept::ui::fs(10) + ";font-weight:700;letter-spacing:0.5px;border-radius:2px;}"
                 "QPushButton:hover{background:rgba(217,119,6,0.25);}")
             .arg(colors::AMBER(), colors::AMBER_DIM()));
     connect(cancel_all_btn_, &QPushButton::clicked, this, [this]() {

@@ -13,7 +13,7 @@ namespace fincept::screens::widgets {
 static QString input_style(const QString& border_color = "") {
     QString bc = border_color.isEmpty() ? ui::colors::BORDER_MED() : border_color;
     return QString("QLineEdit { background: %1; color: %2; border: 1px solid %3; "
-                   "font-size:" + fincept::ui::fs(11) + "; padding: 4px 6px; }"
+                   "font-size:" + fincept::ui::fs(11) + "; padding:" + fincept::ui::pxs(4) + " " + fincept::ui::pxs(6) + "; }"
                    "QLineEdit:focus { border-color: %4; }")
         .arg(ui::colors::BG_BASE())
         .arg(ui::colors::TEXT_PRIMARY())
@@ -23,8 +23,8 @@ static QString input_style(const QString& border_color = "") {
 
 static QString combo_style() {
     return QString("QComboBox { background: %1; color: %2; border: 1px solid %3; "
-                   "font-size:" + fincept::ui::fs(11) + "; padding: 4px 6px; }"
-                   "QComboBox::drop-down { border: none; width: 16px; }"
+                   "font-size:" + fincept::ui::fs(11) + "; padding:" + fincept::ui::pxs(4) + " " + fincept::ui::pxs(6) + "; }"
+                   "QComboBox::drop-down { border: none; width:" + fincept::ui::pxs(16) + "; }"
                    "QComboBox QAbstractItemView { background: %1; color: %2; border: 1px solid %3; }")
         .arg(ui::colors::BG_BASE())
         .arg(ui::colors::TEXT_PRIMARY())
@@ -185,7 +185,7 @@ void QuickTradeWidget::hideEvent(QHideEvent* e) {
 void QuickTradeWidget::apply_styles() {
     symbol_input_->setStyleSheet(input_style());
     lookup_btn_->setStyleSheet(QString("QPushButton { background: %1; color: %2; border: 1px solid %3; "
-                                       "font-size:" + fincept::ui::fs(10) + "; font-weight: bold; padding: 4px 10px; }"
+                                       "font-size:" + fincept::ui::fs(10) + "; font-weight: bold; padding:" + fincept::ui::pxs(4) + " " + fincept::ui::pxs(10) + "; }"
                                        "QPushButton:hover { background: %4; }")
                                    .arg(ui::colors::BG_RAISED())
                                    .arg(ui::colors::AMBER())

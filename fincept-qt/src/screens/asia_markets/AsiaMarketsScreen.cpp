@@ -30,27 +30,27 @@ static const QString kStyle =
                    "#asiaHeaderSub { color: %5; font-size:" + fincept::ui::fs(9) + "; letter-spacing: 0.5px; background: transparent; }"
 
                    "#asiaRegionBtn { background: transparent; color: %5; border: 1px solid %8; "
-                   "  font-size:" + fincept::ui::fs(9) + "; font-weight: 700; padding: 3px 10px; }"
+                   "  font-size:" + fincept::ui::fs(9) + "; font-weight: 700; padding:3px " + fincept::ui::pxs(10) + "; }"
                    "#asiaRegionBtn:hover { color: %4; border-color: %9; }"
                    "#asiaRegionBtn[active=\"true\"] { background: %3; color: %1; border-color: %3; }"
 
                    "#asiaCatBar { background: %1; border-bottom: 1px solid %8; }"
                    "#asiaCatBtn { background: transparent; color: %5; border: none; "
-                   "  font-size:" + fincept::ui::fs(9) + "; font-weight: 700; padding: 6px 14px; border-bottom: 2px solid transparent; }"
+                   "  font-size:" + fincept::ui::fs(9) + "; font-weight: 700; padding:" + fincept::ui::pxs(6) + " " + fincept::ui::pxs(14) + "; border-bottom: 2px solid transparent; }"
                    "#asiaCatBtn:hover { color: %4; }"
                    "#asiaCatBtn[active=\"true\"] { color: %4; border-bottom-color: %3; }"
 
                    "#asiaLeftPanel { background: %7; border-right: 1px solid %8; }"
                    "#asiaSearchInput { background: %1; color: %4; border: 1px solid %8; "
-                   "  padding: 4px 8px; font-size:" + fincept::ui::fs(11) + "; }"
+                   "  padding:" + fincept::ui::pxs(4) + " " + fincept::ui::pxs(8) + "; font-size:" + fincept::ui::fs(11) + "; }"
                    "#asiaSearchInput:focus { border-color: %9; }"
                    "#asiaSymbolInput { background: %1; color: %13; border: 1px solid %8; "
-                   "  padding: 4px 8px; font-size:" + fincept::ui::fs(11) + "; font-weight: 700; }"
+                   "  padding:" + fincept::ui::pxs(4) + " " + fincept::ui::pxs(8) + "; font-size:" + fincept::ui::fs(11) + "; font-weight: 700; }"
                    "#asiaSymbolInput:focus { border-color: %9; }"
                    "#asiaEndpointCount { color: %5; font-size:" + fincept::ui::fs(9) + "; font-weight: 700; background: transparent; }"
 
                    "#asiaEndpointList { background: %1; border: none; outline: none; font-size:" + fincept::ui::fs(11) + "; }"
-                   "#asiaEndpointList::item { color: %5; padding: 4px 8px; border-bottom: 1px solid %8; }"
+                   "#asiaEndpointList::item { color: %5; padding:" + fincept::ui::pxs(4) + " " + fincept::ui::pxs(8) + "; border-bottom: 1px solid %8; }"
                    "#asiaEndpointList::item:hover { color: %4; background: %10; }"
                    "#asiaEndpointList::item:selected { color: %3; background: rgba(217,119,6,0.1); "
                    "  border-left: 2px solid %3; }"
@@ -60,30 +60,30 @@ static const QString kStyle =
                    "#asiaDataStatus { color: %5; font-size:" + fincept::ui::fs(11) + "; background: transparent; }"
                    "#asiaRecordCount { color: %13; font-size:" + fincept::ui::fs(9) + "; font-weight: 700; background: transparent; }"
 
-                   "#asiaExecBtn { background: %3; color: %1; border: none; padding: 4px 14px; "
+                   "#asiaExecBtn { background: %3; color: %1; border: none; padding:" + fincept::ui::pxs(4) + " " + fincept::ui::pxs(14) + "; "
                    "  font-size:" + fincept::ui::fs(9) + "; font-weight: 700; }"
                    "#asiaExecBtn:hover { background: #FF8800; }"
                    "#asiaExecBtn:disabled { background: %11; color: %12; }"
 
                    "#asiaViewToggle { background: %7; color: %5; border: 1px solid %8; "
-                   "  padding: 4px 10px; font-size:" + fincept::ui::fs(9) + "; font-weight: 700; }"
+                   "  padding:" + fincept::ui::pxs(4) + " " + fincept::ui::pxs(10) + "; font-size:" + fincept::ui::fs(9) + "; font-weight: 700; }"
                    "#asiaViewToggle:hover { color: %4; }"
 
                    "#asiaRefreshBtn { background: %7; color: %5; border: 1px solid %8; "
-                   "  padding: 4px 10px; font-size:" + fincept::ui::fs(9) + "; font-weight: 700; }"
+                   "  padding:" + fincept::ui::pxs(4) + " " + fincept::ui::pxs(10) + "; font-size:" + fincept::ui::fs(9) + "; font-weight: 700; }"
                    "#asiaRefreshBtn:hover { color: %4; }"
 
                    "QTableWidget { background: %1; color: %4; border: none; gridline-color: %8; "
                    "  font-size:" + fincept::ui::fs(11) + "; }"
-                   "QTableWidget::item { padding: 2px 6px; border-bottom: 1px solid %8; }"
+                   "QTableWidget::item { padding:2px " + fincept::ui::pxs(6) + "; border-bottom: 1px solid %8; }"
                    "QTableWidget::item:selected { background: rgba(217,119,6,0.1); color: %3; }"
                    "QHeaderView::section { background: %2; color: %5; border: none; "
                    "  border-bottom: 1px solid %8; border-right: 1px solid %8; "
-                   "  padding: 4px 6px; font-size:" + fincept::ui::fs(10) + "; font-weight: 700; }"
+                   "  padding:" + fincept::ui::pxs(4) + " " + fincept::ui::pxs(6) + "; font-size:" + fincept::ui::fs(10) + "; font-weight: 700; }"
 
                    "#asiaJsonView { background: %1; color: %13; border: none; font-size:" + fincept::ui::fs(11) + "; }"
 
-                   "#asiaErrorPanel { background: rgba(220,38,38,0.1); border: 1px solid %14; padding: 8px 12px; }"
+                   "#asiaErrorPanel { background: rgba(220,38,38,0.1); border: 1px solid %14; padding:" + fincept::ui::pxs(8) + " " + fincept::ui::pxs(12) + "; }"
                    "#asiaErrorText { color: %14; font-size:" + fincept::ui::fs(10) + "; background: transparent; }"
 
                    "#asiaStatusBar { background: %2; border-top: 1px solid %8; }"
@@ -94,11 +94,11 @@ static const QString kStyle =
                    "#asiaParamLabel { color: %5; font-size:" + fincept::ui::fs(9) + "; font-weight: 700; background: transparent; }"
 
                    "QSplitter::handle { background: %8; }"
-                   "QScrollBar:vertical { background: %1; width: 6px; }"
-                   "QScrollBar::handle:vertical { background: %8; min-height: 20px; }"
+                   "QScrollBar:vertical { background: %1; width:" + fincept::ui::pxs(6) + "; }"
+                   "QScrollBar::handle:vertical { background: %8; min-height:" + fincept::ui::pxs(20) + "; }"
                    "QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical { height: 0; }"
-                   "QScrollBar:horizontal { background: %1; height: 6px; }"
-                   "QScrollBar::handle:horizontal { background: %8; min-width: 20px; }"
+                   "QScrollBar:horizontal { background: %1; height:" + fincept::ui::pxs(6) + "; }"
+                   "QScrollBar::handle:horizontal { background: %8; min-width:" + fincept::ui::pxs(20) + "; }"
                    "QScrollBar::add-line:horizontal, QScrollBar::sub-line:horizontal { width: 0; }")
         .arg(colors::BG_BASE())        // %1
         .arg(colors::BG_RAISED())      // %2
@@ -762,8 +762,8 @@ void AsiaMarketsScreen::display_table(const QJsonArray& rows_json) {
     }
 
     // Fixed column width — much faster than resizeColumnsToContents
-    data_table_->horizontalHeader()->setDefaultSectionSize(110);
-    data_table_->verticalHeader()->setDefaultSectionSize(22);
+    data_table_->horizontalHeader()->setDefaultSectionSize(fincept::ui::scaled_px(110));
+    data_table_->verticalHeader()->setDefaultSectionSize(fincept::ui::scaled_px(22));
     data_table_->setUpdatesEnabled(true);
     data_table_->setSortingEnabled(true);
 

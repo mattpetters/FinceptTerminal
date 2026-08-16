@@ -65,21 +65,21 @@ inline QString kStyle() {
 
                // View tabs (LIBRARY / EDITOR)
                "#nbViewBtn { background:transparent; color:%5; border:1px solid %8; "
-               "  font-weight:700; padding:4px 14px; }"
+               "  font-weight:700; padding:" + fincept::ui::pxs(4) + " " + fincept::ui::pxs(14) + "; }"
                "#nbViewBtn:hover { color:%4; border-color:%9; }"
                "#nbViewBtn[active=\"true\"] { background:%3; color:%1; border-color:%3; }"
 
                // Search
-               "#nbSearchInput { background:%1; color:%4; border:1px solid %8; padding:4px 8px; min-width:200px; }"
+               "#nbSearchInput { background:%1; color:%4; border:1px solid %8; padding:" + fincept::ui::pxs(4) + " " + fincept::ui::pxs(8) + "; min-width:" + fincept::ui::pxs(200) + "; }"
                "#nbSearchInput:focus { border-color:%9; }"
 
                // Buttons
-               "#nbPrimaryBtn { background:%3; color:%1; border:none; padding:5px 16px; font-weight:700; }"
+               "#nbPrimaryBtn { background:%3; color:%1; border:none; padding:" + fincept::ui::pxs(5) + " " + fincept::ui::pxs(16) + "; font-weight:700; }"
                "#nbPrimaryBtn:hover { background:%10; }"
-               "#nbSecondaryBtn { background:transparent; color:%5; border:none; padding:4px 10px; font-weight:600; "
+               "#nbSecondaryBtn { background:transparent; color:%5; border:none; padding:" + fincept::ui::pxs(4) + " " + fincept::ui::pxs(10) + "; font-weight:600; "
                "  letter-spacing:0.5px; }"
                "#nbSecondaryBtn:hover { color:%4; background:%12; }"
-               "#nbAccentBtn { background:transparent; color:%13; border:none; padding:4px 10px; font-weight:600; "
+               "#nbAccentBtn { background:transparent; color:%13; border:none; padding:" + fincept::ui::pxs(4) + " " + fincept::ui::pxs(10) + "; font-weight:600; "
                "  letter-spacing:0.5px; }"
                "#nbAccentBtn:hover { color:%4; background:%12; }"
 
@@ -88,7 +88,7 @@ inline QString kStyle() {
                "#nbStatusBar { background:%2; border-top:1px solid %8; }"
 
                // Library filter chips
-               "#nbChip { background:transparent; color:%5; border:1px solid %8; font-weight:700; padding:3px 10px; }"
+               "#nbChip { background:transparent; color:%5; border:1px solid %8; font-weight:700; padding:3px " + fincept::ui::pxs(10) + "; }"
                "#nbChip:hover { color:%4; border-color:%9; }"
                "#nbChip[active=\"true\"] { background:rgba(217,119,6,0.12); color:%3; border-color:%3; }"
                "#nbLibLabel { color:%5; background:transparent; }"
@@ -100,19 +100,19 @@ inline QString kStyle() {
                "#nbCardSummary { color:%5; background:transparent; }"
                "#nbCardMeta { color:%11; background:transparent; }"
                "#nbCatBadge { color:%13; font-weight:700; background:rgba(8,145,178,0.12); "
-               "  padding:1px 7px; border:1px solid rgba(8,145,178,0.35); }"
+               "  padding:1px " + fincept::ui::pxs(7) + "; border:1px solid rgba(8,145,178,0.35); }"
                "#nbDiffBeginner { color:%6; font-weight:700; background:rgba(22,163,74,0.12); "
-               "  padding:1px 7px; border:1px solid rgba(22,163,74,0.35); }"
+               "  padding:1px " + fincept::ui::pxs(7) + "; border:1px solid rgba(22,163,74,0.35); }"
                "#nbDiffIntermediate { color:%3; font-weight:700; background:rgba(217,119,6,0.12); "
-               "  padding:1px 7px; border:1px solid rgba(217,119,6,0.35); }"
+               "  padding:1px " + fincept::ui::pxs(7) + "; border:1px solid rgba(217,119,6,0.35); }"
                "#nbDiffHard { color:%14; font-weight:700; background:rgba(220,38,38,0.12); "
-               "  padding:1px 7px; border:1px solid rgba(220,38,38,0.35); }"
-               "#nbCardOpenBtn { background:%3; color:%1; border:none; padding:5px 18px; font-weight:700; }"
+               "  padding:1px " + fincept::ui::pxs(7) + "; border:1px solid rgba(220,38,38,0.35); }"
+               "#nbCardOpenBtn { background:%3; color:%1; border:none; padding:" + fincept::ui::pxs(5) + " " + fincept::ui::pxs(18) + "; font-weight:700; }"
                "#nbCardOpenBtn:hover { background:%10; }"
 
                // Scroll
-               "QScrollBar:vertical { background:%1; width:6px; }"
-               "QScrollBar::handle:vertical { background:%8; min-height:24px; }"
+               "QScrollBar:vertical { background:%1; width:" + fincept::ui::pxs(6) + "; }"
+               "QScrollBar::handle:vertical { background:%8; min-height:" + fincept::ui::pxs(24) + "; }"
                "QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical { height:0; }")
         .arg(colors::BG_BASE())        // %1
         .arg(colors::BG_RAISED())      // %2
@@ -268,8 +268,8 @@ QWidget* CodeEditorScreen::build_editor_page() {
     scroll_area_->setWidgetResizable(true);
     scroll_area_->setStyleSheet(
         QString("QScrollArea { border:none; background:%1; }"
-                "QScrollBar:vertical { background:%2; width:6px; margin:0; }"
-                "QScrollBar::handle:vertical { background:%3; min-height:40px; }"
+                "QScrollBar:vertical { background:%2; width:" + fincept::ui::pxs(6) + "; margin:0; }"
+                "QScrollBar::handle:vertical { background:%3; min-height:" + fincept::ui::pxs(40) + "; }"
                 "QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical { height:0; }"
                 "QScrollBar::add-page:vertical, QScrollBar::sub-page:vertical { background:transparent; }")
             .arg(colors::BG_BASE(), colors::BG_SURFACE(), colors::BORDER_BRIGHT()));

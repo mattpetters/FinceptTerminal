@@ -78,7 +78,7 @@ void RecentFilesWidget::refresh_data() {
         auto* empty = new QLabel(tr("No files yet"));
         empty->setAlignment(Qt::AlignCenter);
         empty->setStyleSheet(
-            QString("color:%1;font-size:" + fincept::ui::fs(11) + ";background:transparent;padding:16px;%2").arg(colors::TEXT_DIM(), MF));
+            QString("color:%1;font-size:" + fincept::ui::fs(11) + ";background:transparent;padding:" + fincept::ui::pxs(16) + ";%2").arg(colors::TEXT_DIM(), MF));
         list_layout_->addWidget(empty);
         list_layout_->addStretch();
         return;
@@ -125,7 +125,7 @@ void RecentFilesWidget::refresh_data() {
 
 void RecentFilesWidget::apply_styles() {
     scroll_->setStyleSheet("QScrollArea{border:none;background:transparent;}"
-                           "QScrollBar:vertical{background:transparent;width:4px;}" +
+                           "QScrollBar:vertical{background:transparent;width:" + fincept::ui::pxs(4) + ";}" +
                            QString("QScrollBar::handle:vertical{background:%1;}").arg(ui::colors::BORDER_MED()));
 
     // Rows are built dynamically in refresh_data() using current tokens,

@@ -78,7 +78,7 @@ static QString muted_style() {
 static QString error_style() {
     return QString("color: %1; font-size:" + fincept::ui::fs(13) + ";"
                    "background: rgba(220,38,38,0.08);"
-                   "border: 1px solid #7f1d1d; padding: 6px 8px;"
+                   "border: 1px solid #7f1d1d; padding:" + fincept::ui::pxs(6) + " " + fincept::ui::pxs(8) + ";"
                    "font-family: 'Consolas','Courier New',monospace;")
         .arg(ui::colors::NEGATIVE());
 }
@@ -382,7 +382,7 @@ void LockScreen::build_unlock_page() {
     unlock_lockout_label_->setWordWrap(true);
     unlock_lockout_label_->setStyleSheet(QString("color: %1; font-size:" + fincept::ui::fs(12) + ";"
                                                  "background: rgba(202,138,4,0.08);"
-                                                 "border: 1px solid #713f12; padding: 6px 8px;"
+                                                 "border: 1px solid #713f12; padding:" + fincept::ui::pxs(6) + " " + fincept::ui::pxs(8) + ";"
                                                  "font-family: 'Consolas','Courier New',monospace;")
                                              .arg(ui::colors::WARNING()));
     unlock_lockout_label_->hide();

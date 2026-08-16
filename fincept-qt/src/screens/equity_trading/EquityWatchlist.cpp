@@ -134,7 +134,7 @@ EquityWatchlist::EquityWatchlist(QWidget* parent) : QWidget(parent) {
         popup->setObjectName("eqWatchlistCompleterPopup");
         popup->setStyleSheet(QString("QListView { background:%1; color:%2; border:1px solid %3; outline:none;"
                                      " font-family:%4; font-size:%5px; }"
-                                     "QListView::item { padding:4px 8px; border:none; }"
+                                     "QListView::item { padding:" + fincept::ui::pxs(4) + " " + fincept::ui::pxs(8) + "; border:none; }"
                                      "QListView::item:selected { background:%6; color:%2; }")
                                  .arg(fincept::ui::colors::BG_SURFACE(), fincept::ui::colors::TEXT_PRIMARY(),
                                       fincept::ui::colors::BORDER_MED(), fincept::ui::fonts::DATA_FAMILY())
@@ -200,10 +200,10 @@ EquityWatchlist::EquityWatchlist(QWidget* parent) : QWidget(parent) {
     table_->setStyleSheet(
         QString("QTableWidget { background:%1; color:%2; border:none; gridline-color:%3;"
                 " font-size:%4px; font-family:%5; }"
-                "QTableWidget::item { padding:1px 4px; border:none; }"
+                "QTableWidget::item { padding:1px " + fincept::ui::pxs(4) + "; border:none; }"
                 "QTableWidget::item:selected { background:%6; color:%2; }"
                 "QHeaderView::section { background:%7; color:%8; font-size:%4px; font-weight:700;"
-                " font-family:%5; border:none; border-bottom:1px solid %3; padding:2px 4px; }")
+                " font-family:%5; border:none; border-bottom:1px solid %3; padding:2px " + fincept::ui::pxs(4) + "; }")
             .arg(fincept::ui::colors::BG_BASE(), fincept::ui::colors::TEXT_PRIMARY(), fincept::ui::colors::BORDER_DIM())
             .arg(fincept::ui::fonts::SMALL())
             .arg(fincept::ui::fonts::DATA_FAMILY(), fincept::ui::colors::BG_HOVER(), fincept::ui::colors::BG_RAISED(),
@@ -228,8 +228,8 @@ EquityWatchlist::EquityWatchlist(QWidget* parent) : QWidget(parent) {
     // SYMBOL (the Stretch column) still absorbs all leftover width.
     table_->horizontalHeader()->setSectionResizeMode(1, QHeaderView::ResizeToContents);
     table_->horizontalHeader()->setSectionResizeMode(2, QHeaderView::ResizeToContents);
-    table_->horizontalHeader()->setMinimumSectionSize(40);
-    table_->verticalHeader()->setDefaultSectionSize(24);
+    table_->horizontalHeader()->setMinimumSectionSize(fincept::ui::scaled_px(40));
+    table_->verticalHeader()->setDefaultSectionSize(fincept::ui::scaled_px(24));
 
     connect(table_, &QTableWidget::cellClicked, this, &EquityWatchlist::on_cell_clicked);
     table_->setContextMenuPolicy(Qt::CustomContextMenu);

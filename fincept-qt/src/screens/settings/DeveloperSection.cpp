@@ -39,7 +39,7 @@ DeveloperSection::DeveloperSection(QWidget* parent) : QWidget(parent) {
     vl->addWidget(agentic_desc_);
 
     agentic_toggle_ = new QCheckBox(tr("Enable Agentic Mode"));
-    agentic_toggle_->setStyleSheet(QString("color:%1;font-size:" + fincept::ui::fs(12) + ";padding:4px 0;").arg(ui::colors::TEXT_PRIMARY()));
+    agentic_toggle_->setStyleSheet(QString("color:%1;font-size:" + fincept::ui::fs(12) + ";padding:" + fincept::ui::pxs(4) + " 0;").arg(ui::colors::TEXT_PRIMARY()));
     {
         auto r = SettingsRepository::instance().get(QStringLiteral("agentic_mode_enabled"), QStringLiteral("false"));
         agentic_toggle_->setChecked(r.is_ok() && r.value() == QStringLiteral("true"));

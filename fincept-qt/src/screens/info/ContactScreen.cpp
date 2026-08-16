@@ -28,7 +28,7 @@ static const char* MF = "font-family:'Consolas','Courier New',monospace;";
 static QLabel* make_header(const QString& icon, const QString& title, const QString& icon_color) {
     auto* lbl = new QLabel(QString("%1  %2").arg(icon, title));
     lbl->setStyleSheet(QString("color: %1; font-size:" + fincept::ui::fs(11) + "; font-weight: bold; letter-spacing: 0.5px; "
-                               "background: %2; padding: 10px 14px; border-bottom: 1px solid %3; %4")
+                               "background: %2; padding:" + fincept::ui::pxs(10) + " " + fincept::ui::pxs(14) + "; border-bottom: 1px solid %3; %4")
                            .arg(icon_color, colors::BG_RAISED(), colors::BORDER_DIM(), MF));
     return lbl;
 }
@@ -181,7 +181,7 @@ QWidget* ContactScreen::build_page() {
             btn->setFixedHeight(fincept::ui::scaled_px(36));
             btn->setCursor(Qt::PointingHandCursor);
             btn->setStyleSheet(QString("QPushButton { background: %1; color: %2; border: 1px solid %3; "
-                                       "border-radius: 2px; padding: 8px 16px; font-size:" + fincept::ui::fs(12) + "; "
+                                       "border-radius: 2px; padding:" + fincept::ui::pxs(8) + " " + fincept::ui::pxs(16) + "; font-size:" + fincept::ui::fs(12) + "; "
                                        "font-family:'Consolas','Courier New',monospace; }"
                                        "QPushButton:hover { background: %4; color: #38bdf8; }")
                                    .arg(colors::BG_RAISED(), colors::CYAN(), colors::BORDER_DIM(), colors::BG_HOVER()));

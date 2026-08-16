@@ -12,7 +12,7 @@ namespace fincept::workflow {
 
 static QString deploy_input_style() {
     return QString("background: %1; color: %2; border: 1px solid %3;"
-                   "font-family: Consolas; font-size:" + fincept::ui::fs(12) + "; padding: 6px 8px;")
+                   "font-family: Consolas; font-size:" + fincept::ui::fs(12) + "; padding:" + fincept::ui::pxs(6) + " " + fincept::ui::pxs(8) + ";")
         .arg(ui::colors::BG_HOVER(), ui::colors::TEXT_PRIMARY(), ui::colors::BORDER_MED());
 }
 

@@ -36,14 +36,14 @@ static QString section_title_style() {
 }
 
 static QString badge_style(const QString& color = ui::colors::CYAN) {
-    return QString("color:%1;font-size:" + fincept::ui::fs(10) + ";background:%2;padding:1px 6px;"
+    return QString("color:%1;font-size:" + fincept::ui::fs(10) + ";background:%2;padding:1px " + fincept::ui::pxs(6) + ";"
                    "border-radius:2px;font-weight:600;")
         .arg(color, ui::colors::BG_RAISED());
 }
 
 static QString list_style() {
     return QString("QListWidget{background:%1;border:1px solid %2;color:%3;font-size:" + fincept::ui::fs(12) + ";}"
-                   "QListWidget::item{padding:5px 8px;border-bottom:1px solid %2;}"
+                   "QListWidget::item{padding:" + fincept::ui::pxs(5) + " " + fincept::ui::pxs(8) + ";border-bottom:1px solid %2;}"
                    "QListWidget::item:selected{background:%4;color:%3;}"
                    "QListWidget::item:hover{background:%5;}")
         .arg(ui::colors::BG_BASE(), ui::colors::BORDER_DIM(), ui::colors::TEXT_PRIMARY(), ui::colors::AMBER_DIM(),
@@ -52,7 +52,7 @@ static QString list_style() {
 
 static QString tree_style() {
     return QString("QTreeWidget{background:%1;border:1px solid %2;color:%3;font-size:" + fincept::ui::fs(12) + ";}"
-                   "QTreeWidget::item{padding:4px 6px;}"
+                   "QTreeWidget::item{padding:" + fincept::ui::pxs(4) + " " + fincept::ui::pxs(6) + ";}"
                    "QTreeWidget::item:selected{background:%4;color:%3;}"
                    "QTreeWidget::item:hover{background:%5;}"
                    "QTreeWidget::branch{background:%1;}")
@@ -61,7 +61,7 @@ static QString tree_style() {
 }
 
 static QString btn_primary_style() {
-    return QString("QPushButton{background:%1;color:%2;border:none;padding:7px;"
+    return QString("QPushButton{background:%1;color:%2;border:none;padding:" + fincept::ui::pxs(7) + ";"
                    "font-size:" + fincept::ui::fs(11) + ";font-weight:700;letter-spacing:1px;}"
                    "QPushButton:hover{background:%3;}"
                    "QPushButton:disabled{background:%4;color:%5;}")
@@ -71,7 +71,7 @@ static QString btn_primary_style() {
 
 static QString btn_secondary_style() {
     return QString("QPushButton{background:transparent;color:%1;border:1px solid %2;"
-                   "padding:5px 10px;font-size:" + fincept::ui::fs(10) + ";font-weight:600;}"
+                   "padding:" + fincept::ui::pxs(5) + " " + fincept::ui::pxs(10) + ";font-size:" + fincept::ui::fs(10) + ";font-weight:600;}"
                    "QPushButton:hover{background:%3;color:%4;}"
                    "QPushButton:disabled{color:%5;border-color:%6;}")
         .arg(ui::colors::TEXT_SECONDARY(), ui::colors::BORDER_MED(), ui::colors::BG_HOVER(), ui::colors::TEXT_PRIMARY(),
@@ -80,21 +80,21 @@ static QString btn_secondary_style() {
 
 static QString btn_danger_style() {
     return QString("QPushButton{background:transparent;color:%1;border:1px solid %1;"
-                   "padding:5px 10px;font-size:" + fincept::ui::fs(10) + ";font-weight:600;}"
+                   "padding:" + fincept::ui::pxs(5) + " " + fincept::ui::pxs(10) + ";font-size:" + fincept::ui::fs(10) + ";font-weight:600;}"
                    "QPushButton:hover{background:%1;color:%2;}")
         .arg(ui::colors::NEGATIVE(), ui::colors::TEXT_PRIMARY());
 }
 
 static QString input_style() {
     return QString("QLineEdit{background:%1;color:%2;border:1px solid %3;"
-                   "padding:6px 10px;font-size:" + fincept::ui::fs(12) + ";}"
+                   "padding:" + fincept::ui::pxs(6) + " " + fincept::ui::pxs(10) + ";font-size:" + fincept::ui::fs(12) + ";}"
                    "QLineEdit:focus{border-color:%4;}")
         .arg(ui::colors::BG_RAISED(), ui::colors::TEXT_PRIMARY(), ui::colors::BORDER_MED(), ui::colors::AMBER());
 }
 
 static QString radio_style() {
     return QString("QRadioButton{color:%1;font-size:" + fincept::ui::fs(11) + ";spacing:6px;}"
-                   "QRadioButton::indicator{width:12px;height:12px;border:1px solid %2;"
+                   "QRadioButton::indicator{width:" + fincept::ui::pxs(12) + ";height:" + fincept::ui::pxs(12) + ";border:1px solid %2;"
                    "background:%3;}"
                    "QRadioButton::indicator:checked{background:%4;border-color:%4;}")
         .arg(ui::colors::TEXT_SECONDARY(), ui::colors::BORDER_MED(), ui::colors::BG_RAISED(), ui::colors::AMBER());
@@ -102,9 +102,9 @@ static QString radio_style() {
 
 static QString combo_style() {
     return QString("QComboBox{background:%1;color:%2;border:1px solid %3;"
-                   "padding:5px 8px;font-size:" + fincept::ui::fs(11) + ";}"
+                   "padding:" + fincept::ui::pxs(5) + " " + fincept::ui::pxs(8) + ";font-size:" + fincept::ui::fs(11) + ";}"
                    "QComboBox:focus{border-color:%4;}"
-                   "QComboBox::drop-down{border:none;width:20px;}"
+                   "QComboBox::drop-down{border:none;width:" + fincept::ui::pxs(20) + ";}"
                    "QComboBox QAbstractItemView{background:%1;color:%2;"
                    "border:1px solid %3;selection-background-color:%5;}")
         .arg(ui::colors::BG_RAISED(), ui::colors::TEXT_PRIMARY(), ui::colors::BORDER_MED(), ui::colors::AMBER(),
@@ -113,8 +113,8 @@ static QString combo_style() {
 
 static QString textedit_style() {
     return QString("QTextEdit{background:%1;color:%2;border:1px solid %3;"
-                   "font-size:" + fincept::ui::fs(12) + ";padding:4px;}"
-                   "QScrollBar:vertical{background:%1;width:6px;}"
+                   "font-size:" + fincept::ui::fs(12) + ";padding:" + fincept::ui::pxs(4) + ";}"
+                   "QScrollBar:vertical{background:%1;width:" + fincept::ui::pxs(6) + ";}"
                    "QScrollBar::handle:vertical{background:%3;}")
         .arg(ui::colors::BG_BASE(), ui::colors::TEXT_PRIMARY(), ui::colors::BORDER_DIM());
 }
@@ -206,7 +206,7 @@ QWidget* ToolsViewPanel::build_left_panel() {
     vl->addWidget(target_combo_);
 
     target_status_ = new QLabel(tr("No target selected"));
-    target_status_->setStyleSheet(QString("color:%1;font-size:" + fincept::ui::fs(10) + ";padding:4px 0;").arg(ui::colors::TEXT_TERTIARY()));
+    target_status_->setStyleSheet(QString("color:%1;font-size:" + fincept::ui::fs(10) + ";padding:" + fincept::ui::pxs(4) + " 0;").arg(ui::colors::TEXT_TERTIARY()));
     target_status_->setWordWrap(true);
     vl->addWidget(target_status_);
 

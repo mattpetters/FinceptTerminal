@@ -230,7 +230,7 @@ void CommandBar::on_asset_results(const QJsonArray& results) {
         auto* type_lbl = new QLabel(type.toUpper());
         type_lbl->setStyleSheet(QString("color:%1;font-size:" + fincept::ui::fs(9) + ";font-weight:700;"
                                         "font-family:'Consolas',monospace;background:%2;"
-                                        "padding:1px 4px;border-radius:2px;")
+                                        "padding:1px " + fincept::ui::pxs(4) + ";border-radius:2px;")
                                     .arg(colors::AMBER.get())
                                     .arg(colors::BG_RAISED.get()));
         hl->addWidget(type_lbl);

@@ -296,7 +296,7 @@ void EquityTradingScreen::setup_ui() {
         popup->setStyleSheet(
             QString("QAbstractItemView{background:%1;color:%2;border:1px solid %3;outline:0;padding:2px;"
                     "font-size:" + fincept::ui::fs(11) + ";}"
-                    "QAbstractItemView::item{padding:4px 8px;border-radius:2px;}"
+                    "QAbstractItemView::item{padding:" + fincept::ui::pxs(4) + " " + fincept::ui::pxs(8) + ";border-radius:2px;}"
                     "QAbstractItemView::item:selected,QAbstractItemView::item:hover{background:%4;color:%2;}")
                 .arg(fincept::ui::colors::BG_SURFACE(), fincept::ui::colors::TEXT_PRIMARY(),
                      fincept::ui::colors::BORDER_MED(), fincept::ui::colors::BG_HOVER()));

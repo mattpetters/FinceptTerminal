@@ -34,7 +34,7 @@ QDoubleSpinBox* MAModulePanel::make_double_spin(double min, double max, double v
     if (!suffix.isEmpty())
         spin->setSuffix(suffix);
     spin->setStyleSheet(QString("QDoubleSpinBox { background:%1; color:%2; border:1px solid %3;"
-                                "font-family:%4; font-size:%5px; padding:4px 6px; }"
+                                "font-family:%4; font-size:%5px; padding:" + fincept::ui::pxs(4) + " " + fincept::ui::pxs(6) + "; }"
                                 "QDoubleSpinBox:focus { border-color:%6; }")
                             .arg(ui::colors::BG_RAISED(), ui::colors::TEXT_PRIMARY(), ui::colors::BORDER_MED())
                             .arg(ui::fonts::DATA_FAMILY)
@@ -48,7 +48,7 @@ QSpinBox* MAModulePanel::make_int_spin(int min, int max, int val, QWidget* paren
     spin->setRange(min, max);
     spin->setValue(val);
     spin->setStyleSheet(QString("QSpinBox { background:%1; color:%2; border:1px solid %3;"
-                                "font-family:%4; font-size:%5px; padding:4px 6px; }"
+                                "font-family:%4; font-size:%5px; padding:" + fincept::ui::pxs(4) + " " + fincept::ui::pxs(6) + "; }"
                                 "QSpinBox:focus { border-color:%6; }")
                             .arg(ui::colors::BG_RAISED(), ui::colors::TEXT_PRIMARY(), ui::colors::BORDER_MED())
                             .arg(ui::fonts::DATA_FAMILY)
@@ -61,7 +61,7 @@ QPushButton* MAModulePanel::make_run_button(const QString& text, QWidget* parent
     auto* btn = new QPushButton(text, parent);
     btn->setCursor(Qt::PointingHandCursor);
     btn->setStyleSheet(QString("QPushButton { background:%1; color:%2; font-family:%3; font-size:%4px;"
-                               "font-weight:700; border:none; padding:8px 20px;"
+                               "font-weight:700; border:none; padding:" + fincept::ui::pxs(8) + " " + fincept::ui::pxs(20) + ";"
                                "letter-spacing:1px; }"
                                "QPushButton:hover { background:%5; }"
                                "QPushButton:pressed { background:%6; }")
@@ -102,7 +102,7 @@ QWidget* MAModulePanel::build_input_row(const QString& label, QWidget* input, QW
 QWidget* MAModulePanel::build_metric_card(const QString& label, const QString& value, const QString& color,
                                           QWidget* parent) {
     auto* card = new QWidget(parent);
-    card->setStyleSheet(QString("background:%1; border:1px solid %2; padding:10px;")
+    card->setStyleSheet(QString("background:%1; border:1px solid %2; padding:" + fincept::ui::pxs(10) + ";")
                             .arg(ui::colors::BG_RAISED())
                             .arg(ui::colors::BORDER_DIM()));
     auto* vl = new QVBoxLayout(card);
@@ -221,7 +221,7 @@ void MAModulePanel::display_error(const QString& msg) {
     err->setWordWrap(true);
     QColor neg(ui::colors::NEGATIVE());
     auto neg_rgb = QString("%1,%2,%3").arg(neg.red()).arg(neg.green()).arg(neg.blue());
-    err->setStyleSheet(QString("color:%1; font-size:%2px; font-family:%3; padding:12px;"
+    err->setStyleSheet(QString("color:%1; font-size:%2px; font-family:%3; padding:" + fincept::ui::pxs(12) + ";"
                                "background:rgba(%4,0.08); border:1px solid rgba(%4,0.3);")
                            .arg(ui::colors::NEGATIVE())
                            .arg(ui::fonts::SMALL())
@@ -273,10 +273,10 @@ static QTableWidget* build_json_table(const QJsonArray& arr, const QString& acce
     table->setMaximumHeight(fincept::ui::scaled_px(300));
     table->setStyleSheet(QString("QTableWidget { background:%1; color:%2; gridline-color:%3;"
                                  "font-family:%4; font-size:%5px; border:1px solid %3; }"
-                                 "QTableWidget::item { padding:4px 8px; }"
+                                 "QTableWidget::item { padding:" + fincept::ui::pxs(4) + " " + fincept::ui::pxs(8) + "; }"
                                  "QTableWidget::item:selected { background:%6; }"
                                  "QHeaderView::section { background:%7; color:%8; font-weight:700;"
-                                 "padding:4px 8px; border:1px solid %3; font-family:%4; font-size:%5px; }"
+                                 "padding:" + fincept::ui::pxs(4) + " " + fincept::ui::pxs(8) + "; border:1px solid %3; font-family:%4; font-size:%5px; }"
                                  "QTableWidget::item:alternate { background:%9; }")
                              .arg(ui::colors::BG_SURFACE(), ui::colors::TEXT_PRIMARY(), ui::colors::BORDER_DIM())
                              .arg(ui::fonts::DATA_FAMILY)
@@ -319,10 +319,10 @@ static QTableWidget* build_kv_table(const QJsonObject& obj, const QString& accen
     table->setMaximumHeight(fincept::ui::scaled_px(400));
     table->setStyleSheet(QString("QTableWidget { background:%1; color:%2; gridline-color:%3;"
                                  "font-family:%4; font-size:%5px; border:1px solid %3; }"
-                                 "QTableWidget::item { padding:4px 8px; }"
+                                 "QTableWidget::item { padding:" + fincept::ui::pxs(4) + " " + fincept::ui::pxs(8) + "; }"
                                  "QTableWidget::item:selected { background:%6; }"
                                  "QHeaderView::section { background:%7; color:%8; font-weight:700;"
-                                 "padding:4px 8px; border:1px solid %3; font-family:%4; font-size:%5px; }"
+                                 "padding:" + fincept::ui::pxs(4) + " " + fincept::ui::pxs(8) + "; border:1px solid %3; font-family:%4; font-size:%5px; }"
                                  "QTableWidget::item:alternate { background:%9; }")
                              .arg(ui::colors::BG_SURFACE(), ui::colors::TEXT_PRIMARY(), ui::colors::BORDER_DIM())
                              .arg(ui::fonts::DATA_FAMILY)
@@ -360,7 +360,7 @@ void MAModulePanel::display_result(const QJsonObject& payload) {
     // Section header
     auto* header = new QLabel(tr("RESULTS"));
     header->setStyleSheet(QString("color:%1; font-size:" + fincept::ui::fs(9) + "; font-weight:700; font-family:%2; letter-spacing:1px;"
-                                  "padding:4px 0;")
+                                  "padding:" + fincept::ui::pxs(4) + " 0;")
                               .arg(module_.color.name())
                               .arg(ui::fonts::DATA_FAMILY));
     results_layout_->addWidget(header);
@@ -404,7 +404,7 @@ void MAModulePanel::display_result(const QJsonObject& payload) {
             sec_label.replace('_', ' ');
             auto* sec = new QLabel(sec_label.toUpper());
             sec->setStyleSheet(QString("color:%1; font-size:" + fincept::ui::fs(9) + "; font-weight:700; font-family:%2;"
-                                       "letter-spacing:1px; padding:8px 0 4px 0;")
+                                       "letter-spacing:1px; padding:" + fincept::ui::pxs(8) + " 0 4px 0;")
                                    .arg(module_.color.name())
                                    .arg(ui::fonts::DATA_FAMILY));
             results_layout_->addWidget(sec);
@@ -421,7 +421,7 @@ void MAModulePanel::display_result(const QJsonObject& payload) {
                 auto* lbl = new QLabel(items.join(", "));
                 lbl->setWordWrap(true);
                 lbl->setStyleSheet(QString("color:%1; font-size:%2px; font-family:%3;"
-                                           "padding:4px; background:%4; border:1px solid %5;")
+                                           "padding:" + fincept::ui::pxs(4) + "; background:%4; border:1px solid %5;")
                                        .arg(ui::colors::TEXT_PRIMARY())
                                        .arg(ui::fonts::SMALL())
                                        .arg(ui::fonts::DATA_FAMILY)
@@ -438,7 +438,7 @@ void MAModulePanel::display_result(const QJsonObject& payload) {
             sec_label.replace('_', ' ');
             auto* sec = new QLabel(sec_label.toUpper());
             sec->setStyleSheet(QString("color:%1; font-size:" + fincept::ui::fs(9) + "; font-weight:700; font-family:%2;"
-                                       "letter-spacing:1px; padding:8px 0 4px 0;")
+                                       "letter-spacing:1px; padding:" + fincept::ui::pxs(8) + " 0 4px 0;")
                                    .arg(module_.color.name())
                                    .arg(ui::fonts::DATA_FAMILY));
             results_layout_->addWidget(sec);
@@ -453,7 +453,7 @@ void MAModulePanel::display_result(const QJsonObject& payload) {
     auto* raw_btn = new QPushButton(tr("Show Raw JSON"), this);
     raw_btn->setCursor(Qt::PointingHandCursor);
     raw_btn->setStyleSheet(QString("QPushButton { color:%1; font-size:%2px; font-family:%3;"
-                                   "background:transparent; border:1px solid %4; padding:4px 12px; }"
+                                   "background:transparent; border:1px solid %4; padding:" + fincept::ui::pxs(4) + " " + fincept::ui::pxs(12) + "; }"
                                    "QPushButton:hover { background:%5; }")
                                .arg(ui::colors::TEXT_SECONDARY())
                                .arg(ui::fonts::TINY())
@@ -467,7 +467,7 @@ void MAModulePanel::display_result(const QJsonObject& payload) {
     raw_text->setMaximumHeight(fincept::ui::scaled_px(300));
     raw_text->setPlainText(QJsonDocument(payload).toJson(QJsonDocument::Indented));
     raw_text->setStyleSheet(QString("QTextEdit { background:%1; color:%2; border:1px solid %3;"
-                                    "font-family:%4; font-size:%5px; padding:8px; }")
+                                    "font-family:%4; font-size:%5px; padding:" + fincept::ui::pxs(8) + "; }")
                                 .arg(ui::colors::BG_RAISED(), ui::colors::TEXT_PRIMARY(), ui::colors::BORDER_DIM())
                                 .arg(ui::fonts::DATA_FAMILY)
                                 .arg(ui::fonts::SMALL()));
@@ -556,7 +556,7 @@ void MAModulePanel::apply_tab_stylesheet() {
     sub_tabs_->setElideMode(Qt::ElideNone);
     sub_tabs_->setUsesScrollButtons(true);
     sub_tabs_->setStyleSheet(QString("QTabWidget::pane { border:1px solid %1; background:%2; }"
-                                     "QTabBar::tab { background:%3; color:%4; padding:6px 16px;"
+                                     "QTabBar::tab { background:%3; color:%4; padding:" + fincept::ui::pxs(6) + " " + fincept::ui::pxs(16) + ";"
                                      "font-family:%5; font-size:%6px; border:1px solid %1; border-bottom:none; }"
                                      "QTabBar::tab:selected { background:%2; color:%7; font-weight:700;"
                                      "border-bottom:2px solid %7; }")

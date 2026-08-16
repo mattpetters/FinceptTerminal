@@ -171,7 +171,7 @@ QWidget* DeploymentDashboard::build_deployment_card(const AlgoDeployment& d, QWi
 
     auto* tf_lbl = new QLabel(d.timeframe.toUpper(), card);
     tf_lbl->setStyleSheet(QString("color: %1; font-size: %2px; %3"
-                                  " padding: 2px 6px; background: rgba(8,145,178,0.08);"
+                                  " padding:2px " + fincept::ui::pxs(6) + "; background: rgba(8,145,178,0.08);"
                                   " border: 1px solid rgba(8,145,178,0.25);")
                               .arg(fincept::ui::colors::CYAN())
                               .arg(fincept::ui::fonts::TINY())
@@ -182,7 +182,7 @@ QWidget* DeploymentDashboard::build_deployment_card(const AlgoDeployment& d, QWi
     bool is_paper = (d.mode == "paper");
     auto* mode_badge = new QLabel(d.mode.toUpper(), card);
     mode_badge->setStyleSheet(QString("color: %1; font-size: %2px; font-weight: 700; %3"
-                                      " padding: 2px 6px; background: rgba(%4,0.08);"
+                                      " padding:2px " + fincept::ui::pxs(6) + "; background: rgba(%4,0.08);"
                                       " border: 1px solid rgba(%4,0.25);")
                                   .arg(is_paper ? fincept::ui::colors::POSITIVE() : fincept::ui::colors::AMBER())
                                   .arg(fincept::ui::fonts::TINY())
@@ -201,7 +201,7 @@ QWidget* DeploymentDashboard::build_deployment_card(const AlgoDeployment& d, QWi
                        card);
         const QString clr = connected ? fincept::ui::colors::POSITIVE() : fincept::ui::colors::NEGATIVE();
         broker_badge->setStyleSheet(QString("color: %1; font-size: %2px; font-weight: 700; %3"
-                                            " padding: 2px 6px; background: transparent;"
+                                            " padding:2px " + fincept::ui::pxs(6) + "; background: transparent;"
                                             " border: 1px solid %1;")
                                         .arg(clr)
                                         .arg(fincept::ui::fonts::TINY())
@@ -216,7 +216,7 @@ QWidget* DeploymentDashboard::build_deployment_card(const AlgoDeployment& d, QWi
     bool is_sell = (d.entry_side == "SELL");
     auto* side_badge = new QLabel(d.entry_side.isEmpty() ? "BUY" : d.entry_side, card);
     side_badge->setStyleSheet(QString("color: %1; font-size: %2px; font-weight: 700; %3"
-                                      " padding: 2px 6px; background: rgba(%4,0.08);"
+                                      " padding:2px " + fincept::ui::pxs(6) + "; background: rgba(%4,0.08);"
                                       " border: 1px solid rgba(%4,0.25);")
                                   .arg(is_sell ? fincept::ui::colors::NEGATIVE() : fincept::ui::colors::POSITIVE())
                                   .arg(fincept::ui::fonts::TINY())
@@ -233,7 +233,7 @@ QWidget* DeploymentDashboard::build_deployment_card(const AlgoDeployment& d, QWi
         status_dot = "● ";
     auto* status_badge = new QLabel(status_dot + d.status.toUpper(), card);
     status_badge->setStyleSheet(QString("color: %1; font-size: %2px; font-weight: 700; %3"
-                                        " padding: 2px 8px; background: rgba(%4,%5,%6,0.08);"
+                                        " padding:2px " + fincept::ui::pxs(8) + "; background: rgba(%4,%5,%6,0.08);"
                                         " border: 1px solid rgba(%4,%5,%6,0.25);")
                                     .arg(status_clr.name())
                                     .arg(fincept::ui::fonts::TINY())
@@ -343,7 +343,7 @@ QWidget* DeploymentDashboard::build_deployment_card(const AlgoDeployment& d, QWi
         auto* err = new QLabel(d.error_message, card);
         err->setWordWrap(true);
         err->setStyleSheet(QString("color: %1; font-size: %2px; %3 background: rgba(220,38,38,0.05);"
-                                   " border: none; padding: 4px;")
+                                   " border: none; padding:" + fincept::ui::pxs(4) + ";")
                                .arg(fincept::ui::colors::NEGATIVE())
                                .arg(fincept::ui::fonts::TINY())
                                .arg(kMonoFont()));
@@ -360,7 +360,7 @@ QWidget* DeploymentDashboard::build_deployment_card(const AlgoDeployment& d, QWi
         stop_btn->setFixedHeight(fincept::ui::scaled_px(26));
         stop_btn->setAccessibleName(tr("Stop deployment %1 on %2").arg(d.strategy_name, d.symbol));
         stop_btn->setStyleSheet(QString("QPushButton { background: transparent; color: %1; border: 1px solid %1;"
-                                        " font-size: %2px; font-weight: 700; %3 padding: 2px 16px; }"
+                                        " font-size: %2px; font-weight: 700; %3 padding:2px " + fincept::ui::pxs(16) + "; }"
                                         "QPushButton:hover { background: rgba(220,38,38,0.1); }"
                                         "QPushButton:disabled { color: %4; border-color: %4; }")
                                     .arg(fincept::ui::colors::NEGATIVE())
@@ -401,7 +401,7 @@ QWidget* DeploymentDashboard::build_deployment_card(const AlgoDeployment& d, QWi
         remove_btn->setFixedHeight(fincept::ui::scaled_px(26));
         remove_btn->setAccessibleName(tr("Remove deployment %1 on %2").arg(d.strategy_name, d.symbol));
         remove_btn->setStyleSheet(QString("QPushButton { background: transparent; color: %1; border: 1px solid %1;"
-                                          " font-size: %2px; font-weight: 700; %3 padding: 2px 16px; }"
+                                          " font-size: %2px; font-weight: 700; %3 padding:2px " + fincept::ui::pxs(16) + "; }"
                                           "QPushButton:hover { background: rgba(120,120,120,0.1); }")
                                       .arg(fincept::ui::colors::TEXT_TERTIARY())
                                       .arg(fincept::ui::fonts::TINY())
@@ -499,7 +499,7 @@ void DeploymentDashboard::build_ui() {
     scroll->setWidgetResizable(true);
     scroll->setFrameShape(QFrame::NoFrame);
     scroll->setStyleSheet(QString("QScrollArea { background: %1; border: none; }"
-                                  "QScrollBar:vertical { background: %1; width: 6px; }"
+                                  "QScrollBar:vertical { background: %1; width:" + fincept::ui::pxs(6) + "; }"
                                   "QScrollBar::handle:vertical { background: %2; }"
                                   "QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical { height: 0; }")
                               .arg(fincept::ui::colors::BG_BASE(), fincept::ui::colors::BORDER_MED()));
@@ -564,7 +564,7 @@ void DeploymentDashboard::build_ui() {
     refresh_btn_->setCursor(Qt::PointingHandCursor);
     refresh_btn_->setFixedHeight(fincept::ui::scaled_px(30));
     refresh_btn_->setStyleSheet(QString("QPushButton { background: %1; color: %2; border: 1px solid %3;"
-                                        " font-size: %4px; font-weight: 700; %5 padding: 4px 16px; }"
+                                        " font-size: %4px; font-weight: 700; %5 padding:" + fincept::ui::pxs(4) + " " + fincept::ui::pxs(16) + "; }"
                                         "QPushButton:hover { background: %6; color: %7; }")
                                     .arg(fincept::ui::colors::BG_RAISED(), fincept::ui::colors::TEXT_SECONDARY(),
                                          fincept::ui::colors::BORDER_DIM())
@@ -582,7 +582,7 @@ void DeploymentDashboard::build_ui() {
     stop_all_btn_->setFixedHeight(fincept::ui::scaled_px(30));
     stop_all_btn_->setStyleSheet(
         QString("QPushButton { background: rgba(220,38,38,0.1); color: %1; border: 1px solid %1;"
-                " font-size: %2px; font-weight: 700; %3 padding: 4px 16px; }"
+                " font-size: %2px; font-weight: 700; %3 padding:" + fincept::ui::pxs(4) + " " + fincept::ui::pxs(16) + "; }"
                 "QPushButton:hover { background: %1; color: %4; }")
             .arg(fincept::ui::colors::NEGATIVE())
             .arg(fincept::ui::fonts::TINY())

@@ -32,7 +32,7 @@ QString uLabel() {
         .arg(uMono());
 }
 QString uCombo() {
-    return QString("QComboBox { background: %1; color: %2; border: 1px solid %3; padding: 4px 8px;"
+    return QString("QComboBox { background: %1; color: %2; border: 1px solid %3; padding:" + fincept::ui::pxs(4) + " " + fincept::ui::pxs(8) + ";"
                    " font-size: %4px; %5 }"
                    "QComboBox QAbstractItemView { background: %1; color: %2; border: 1px solid %3;"
                    " selection-background-color: %6; %5 }")
@@ -155,7 +155,7 @@ void UniverseScannerPanel::build_ui() {
     start_btn_->setFixedHeight(fincept::ui::scaled_px(38));
     start_btn_->setStyleSheet(QString("QPushButton { background: rgba(167,139,250,0.12); color: #A78BFA;"
                                       " border: 1px solid #A78BFA; font-size: %1px; font-weight: 700; %2"
-                                      " padding: 6px 24px; } QPushButton:hover { background: #A78BFA;"
+                                      " padding:" + fincept::ui::pxs(6) + " " + fincept::ui::pxs(24) + "; } QPushButton:hover { background: #A78BFA;"
                                       " color: %3; }")
                                   .arg(fincept::ui::fonts::DATA())
                                   .arg(uMono())
@@ -183,10 +183,10 @@ void UniverseScannerPanel::build_ui() {
     matches_table_->setHorizontalHeaderLabels(
         {tr("SYMBOL"), tr("SIGNAL"), tr("PRICE"), tr("MATCHED RULES"), tr("DEPLOY")});
     matches_table_->horizontalHeader()->setSectionResizeMode(3, QHeaderView::Stretch);
-    matches_table_->setColumnWidth(0, 110);
-    matches_table_->setColumnWidth(1, 90);
-    matches_table_->setColumnWidth(2, 90);
-    matches_table_->setColumnWidth(4, 90);
+    matches_table_->setColumnWidth(0, fincept::ui::scaled_px(110));
+    matches_table_->setColumnWidth(1, fincept::ui::scaled_px(90));
+    matches_table_->setColumnWidth(2, fincept::ui::scaled_px(90));
+    matches_table_->setColumnWidth(4, fincept::ui::scaled_px(90));
     matches_table_->setEditTriggers(QAbstractItemView::NoEditTriggers);
     matches_table_->setSelectionBehavior(QAbstractItemView::SelectRows);
     matches_table_->verticalHeader()->setVisible(false);
@@ -194,7 +194,7 @@ void UniverseScannerPanel::build_ui() {
     matches_table_->setStyleSheet(QString("QTableWidget { background: %1; border: 1px solid %2; gridline-color: %2;"
                                           " font-size: %3px; font-family: %4; color: %5; }"
                                           "QHeaderView::section { background: %6; color: %7; font-size: %3px;"
-                                          " font-weight: 700; font-family: %4; padding: 4px 8px; border: none;"
+                                          " font-weight: 700; font-family: %4; padding:" + fincept::ui::pxs(4) + " " + fincept::ui::pxs(8) + "; border: none;"
                                           " border-bottom: 1px solid %2; }")
                                       .arg(fincept::ui::colors::BG_BASE(), fincept::ui::colors::BORDER_DIM())
                                       .arg(fincept::ui::fonts::SMALL())
@@ -205,7 +205,7 @@ void UniverseScannerPanel::build_ui() {
                                   // P7: per-row DEPLOY skin hoisted here so on_match()
                                   // doesn't reparse a stylesheet for every live match.
                                   QString("QPushButton#usRowDeploy { background: transparent; color: %1;"
-                                          " border: 1px solid %2; font-size: %3px; %4 padding: 2px 8px; }"
+                                          " border: 1px solid %2; font-size: %3px; %4 padding:2px " + fincept::ui::pxs(8) + "; }"
                                           "QPushButton#usRowDeploy:hover { color: %5; border-color: %5; }")
                                       .arg(fincept::ui::colors::TEXT_SECONDARY(), fincept::ui::colors::BORDER_DIM())
                                       .arg(fincept::ui::fonts::TINY())

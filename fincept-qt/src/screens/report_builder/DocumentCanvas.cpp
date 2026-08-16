@@ -252,11 +252,11 @@ DocumentCanvas::DocumentCanvas(QWidget* parent) : QWidget(parent) {
     scroll_->setVerticalScrollBarPolicy(Qt::ScrollBarAsNeeded);
     scroll_->setStyleSheet(
         QString("QScrollArea { background: %1; border: none; }"
-                "QScrollBar:vertical { background: %2; width: 10px; }"
-                "QScrollBar::handle:vertical { background: %3; border-radius: 5px; min-height: 20px; }"
+                "QScrollBar:vertical { background: %2; width:" + fincept::ui::pxs(10) + "; }"
+                "QScrollBar::handle:vertical { background: %3; border-radius: 5px; min-height:" + fincept::ui::pxs(20) + "; }"
                 "QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical { height: 0px; }"
-                "QScrollBar:horizontal { background: %2; height: 10px; }"
-                "QScrollBar::handle:horizontal { background: %3; border-radius: 5px; min-width: 20px; }"
+                "QScrollBar:horizontal { background: %2; height:" + fincept::ui::pxs(10) + "; }"
+                "QScrollBar::handle:horizontal { background: %3; border-radius: 5px; min-width:" + fincept::ui::pxs(20) + "; }"
                 "QScrollBar::add-line:horizontal, QScrollBar::sub-line:horizontal { width: 0px; }")
             .arg(ui::colors::BORDER_DIM(), ui::colors::BG_RAISED(), ui::colors::BORDER_BRIGHT()));
 
@@ -291,7 +291,7 @@ QTextEdit* DocumentCanvas::new_page(const ReportTheme& theme) {
                                 "  background: %1;"
                                 "  color: %2;"
                                 "  border: none;"
-                                "  padding: 72px 80px 72px 80px;"
+                                "  padding:" + fincept::ui::pxs(72) + " " + fincept::ui::pxs(80) + " " + fincept::ui::pxs(72) + " " + fincept::ui::pxs(80) + ";"
                                 "  font-family: 'Segoe UI', 'Arial', sans-serif;"
                                 "  font-size: 12pt;"
                                 "}"
