@@ -73,7 +73,7 @@ void FeeDiscountPanel::build_ui() {
     // Header bar
     auto* head = new QWidget(this);
     head->setObjectName(QStringLiteral("feeDiscountHead"));
-    head->setFixedHeight(34);
+    head->setFixedHeight(ui::scaled_px(34));
     auto* hl = new QHBoxLayout(head);
     hl->setContentsMargins(12, 0, 12, 0);
     hl->setSpacing(8);
@@ -121,7 +121,7 @@ void FeeDiscountPanel::build_ui() {
     progress_->setRange(0, 100);
     progress_->setValue(0);
     progress_->setTextVisible(false);
-    progress_->setFixedHeight(8);
+    progress_->setFixedHeight(ui::scaled_px(8));
     bl->addWidget(progress_);
 
     skus_caption_ = new QLabel(tr("APPLIED TO"), body);

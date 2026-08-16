@@ -1,4 +1,5 @@
 #include "ui/workspace/LayoutSaveAsDialog.h"
+#include "ui/theme/Theme.h"
 
 #include <QDialogButtonBox>
 #include <QEvent>
@@ -10,7 +11,7 @@ namespace fincept::ui {
 
 LayoutSaveAsDialog::LayoutSaveAsDialog(QWidget* parent, const QString& initial_name) : QDialog(parent) {
     setWindowTitle(tr("Save Layout As"));
-    setMinimumWidth(360);
+    setMinimumWidth(ui::scaled_px(360));
 
     auto* vl = new QVBoxLayout(this);
     name_label_ = new QLabel(tr("Layout name:"));

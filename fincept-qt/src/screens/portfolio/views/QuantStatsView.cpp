@@ -98,7 +98,7 @@ void QuantStatsView::build_ui() {
 
     // ── Header bar ────────────────────────────────────────────────────────────
     auto* header = new QWidget(this);
-    header->setFixedHeight(36);
+    header->setFixedHeight(ui::scaled_px(36));
     header->setStyleSheet(
         QString("background:%1; border-bottom:1px solid %2;").arg(ui::colors::BG_SURFACE(), ui::colors::AMBER()));
 
@@ -117,7 +117,7 @@ void QuantStatsView::build_ui() {
     h_lay->addWidget(qs_status_);
 
     qs_run_btn_ = new QPushButton(tr("\u25B6 RUN QUANTSTATS"));
-    qs_run_btn_->setFixedHeight(22);
+    qs_run_btn_->setFixedHeight(ui::scaled_px(22));
     qs_run_btn_->setCursor(Qt::PointingHandCursor);
     qs_run_btn_->setStyleSheet(
         QString("QPushButton { background:%1; color:#000; border:none;"
@@ -241,7 +241,7 @@ void QuantStatsView::build_ui() {
         mc_btn_row->setSpacing(8);
 
         mc_run_btn_ = new QPushButton(tr("\u25B6 RUN MONTE CARLO (1000 paths)"));
-        mc_run_btn_->setFixedHeight(28);
+        mc_run_btn_->setFixedHeight(ui::scaled_px(28));
         mc_run_btn_->setCursor(Qt::PointingHandCursor);
         mc_run_btn_->setStyleSheet(
             QString("QPushButton { background:%1; color:#000; border:none;"
@@ -802,7 +802,7 @@ void QuantStatsView::update_monte_carlo_chart() {
 
     // ── Summary stats strip ───────────────────────────────────────────────────
     auto* stats_bar = new QWidget(this);
-    stats_bar->setFixedHeight(56);
+    stats_bar->setFixedHeight(ui::scaled_px(56));
     stats_bar->setStyleSheet(
         QString("background:%1; border-bottom:1px solid %2;").arg(ui::colors::BG_RAISED(), ui::colors::BORDER_MED()));
     auto* sb_lay = new QHBoxLayout(stats_bar);

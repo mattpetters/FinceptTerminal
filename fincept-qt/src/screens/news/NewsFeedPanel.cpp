@@ -1,6 +1,7 @@
 #include "screens/news/NewsFeedPanel.h"
 
 #include "core/logging/Logger.h"
+#include "ui/theme/Theme.h"
 
 #include <QApplication>
 #include <QDateTime>
@@ -103,7 +104,7 @@ NewsFeedPanel::NewsFeedPanel(QWidget* parent) : QWidget(parent) {
 void NewsFeedPanel::build_breaking_banner() {
     banner_widget_ = new QWidget(this);
     banner_widget_->setObjectName("newsBreakingBanner");
-    banner_widget_->setFixedHeight(28);
+    banner_widget_->setFixedHeight(ui::scaled_px(28));
     banner_widget_->hide();
 
     auto* layout = new QHBoxLayout(banner_widget_);
@@ -112,7 +113,7 @@ void NewsFeedPanel::build_breaking_banner() {
 
     banner_tag_ = new QLabel(tr("FLASH"), banner_widget_);
     banner_tag_->setObjectName("newsBreakingTag");
-    banner_tag_->setFixedWidth(48);
+    banner_tag_->setFixedWidth(ui::scaled_px(48));
     banner_tag_->setAlignment(Qt::AlignCenter);
 
     banner_headline_ = new QLabel(banner_widget_);
@@ -120,12 +121,12 @@ void NewsFeedPanel::build_breaking_banner() {
 
     banner_source_ = new QLabel(banner_widget_);
     banner_source_->setObjectName("newsBreakingSource");
-    banner_source_->setFixedWidth(80);
+    banner_source_->setFixedWidth(ui::scaled_px(80));
     banner_source_->setAlignment(Qt::AlignRight | Qt::AlignVCenter);
 
     auto* dismiss_btn = new QPushButton("x", banner_widget_);
     dismiss_btn->setObjectName("newsBreakingDismiss");
-    dismiss_btn->setFixedSize(20, 20);
+    dismiss_btn->setFixedSize(ui::scaled_px(20), ui::scaled_px(20));
     connect(dismiss_btn, &QPushButton::clicked, this, &NewsFeedPanel::clear_breaking);
 
     layout->addWidget(banner_tag_);
@@ -212,7 +213,7 @@ void NewsFeedPanel::build_skeleton() {
 
     for (int i = 0; i < 20; ++i) {
         auto* row = new QWidget(skeleton_overlay_);
-        row->setFixedHeight(26);
+        row->setFixedHeight(ui::scaled_px(26));
         row->setObjectName("newsSkeletonRow");
         skel_layout->addWidget(row);
     }

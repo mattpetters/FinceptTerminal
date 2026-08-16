@@ -130,7 +130,7 @@ void NewsWidget::populate(const QVector<services::NewsArticle>& articles) {
 
         if (!time_str.isEmpty()) {
             auto* time_lbl = new QLabel(time_str);
-            time_lbl->setFixedWidth(36);
+            time_lbl->setFixedWidth(ui::scaled_px(36));
             time_lbl->setStyleSheet(
                 QString("color: %1; font-size:" + ui::fs(9) + "; background: transparent;").arg(ui::colors::CYAN()));
             rl->addWidget(time_lbl);

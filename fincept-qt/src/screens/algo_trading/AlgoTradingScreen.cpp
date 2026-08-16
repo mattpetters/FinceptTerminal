@@ -122,7 +122,7 @@ void AlgoTradingScreen::build_ui() {
 
 QWidget* AlgoTradingScreen::build_top_bar() {
     auto* bar = new QWidget(this);
-    bar->setFixedHeight(40);
+    bar->setFixedHeight(ui::scaled_px(40));
     bar->setStyleSheet(
         QString("background:%1; border-bottom:1px solid %2;").arg(ui::colors::BG_BASE(), ui::colors::BORDER_DIM()));
 
@@ -138,7 +138,7 @@ QWidget* AlgoTradingScreen::build_top_bar() {
     hl->addWidget(title_label_);
 
     auto* div = new QWidget(bar);
-    div->setFixedSize(1, 20);
+    div->setFixedSize(1, ui::scaled_px(20));
     div->setStyleSheet(QString("background:%1;").arg(ui::colors::BORDER_DIM()));
     hl->addWidget(div);
 
@@ -194,7 +194,7 @@ void AlgoTradingScreen::update_deploy_badge() {
 
 QWidget* AlgoTradingScreen::build_status_bar() {
     auto* bar = new QWidget(this);
-    bar->setFixedHeight(24);
+    bar->setFixedHeight(ui::scaled_px(24));
     bar->setStyleSheet(
         QString("background:%1; border-top:1px solid %2;").arg(ui::colors::BG_RAISED(), ui::colors::BORDER_DIM()));
     auto* hl = new QHBoxLayout(bar);

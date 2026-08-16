@@ -68,7 +68,7 @@ static QWidget* make_result_card(const NodeExecutionResult& result) {
 
     // Status badge
     auto* badge = new QLabel(ok ? "✓" : "✗");
-    badge->setFixedWidth(16);
+    badge->setFixedWidth(ui::scaled_px(16));
     badge->setAlignment(Qt::AlignCenter);
     badge->setStyleSheet(QString("color: %1; font-family: Consolas; font-size: 11px;"
                                  " font-weight: bold;")
@@ -154,7 +154,7 @@ static QWidget* make_result_card(const NodeExecutionResult& result) {
                 rl->setSpacing(8);
 
                 auto* key = new QLabel(it.key() + ":");
-                key->setFixedWidth(110);
+                key->setFixedWidth(ui::scaled_px(110));
                 key->setStyleSheet(
                     QString("color: %1; font-family: Consolas; font-size: 10px;").arg(ui::colors::TEXT_SECONDARY()));
                 rl->addWidget(key);
@@ -187,7 +187,7 @@ static QWidget* make_result_card(const NodeExecutionResult& result) {
 // ── ExecutionResultsPanel ──────────────────────────────────────────────────
 
 ExecutionResultsPanel::ExecutionResultsPanel(QWidget* parent) : QWidget(parent) {
-    setFixedHeight(34); // header-only until execution starts (collapsed by default)
+    setFixedHeight(ui::scaled_px(34)); // header-only until execution starts (collapsed by default)
     setObjectName("executionResultsPanel");
     build_ui();
     hide();
@@ -206,7 +206,7 @@ void ExecutionResultsPanel::build_ui() {
 
     // ── Header bar ────────────────────────────────────────────────
     auto* header = new QWidget(this);
-    header->setFixedHeight(32);
+    header->setFixedHeight(ui::scaled_px(32));
     header->setStyleSheet(QString("background: %1;").arg(ui::colors::BORDER_DIM()));
     auto* hl = new QHBoxLayout(header);
     hl->setContentsMargins(10, 0, 8, 0);
@@ -214,7 +214,7 @@ void ExecutionResultsPanel::build_ui() {
 
     // Collapse toggle
     collapse_btn_ = new QPushButton("▸");
-    collapse_btn_->setFixedSize(18, 18);
+    collapse_btn_->setFixedSize(ui::scaled_px(18), ui::scaled_px(18));
     collapse_btn_->setStyleSheet(QString("QPushButton { background: transparent; color: %1;"
                                          "  border: none; font-size: 10px; }"
                                          "QPushButton:hover { color: %2; }")
@@ -246,13 +246,13 @@ void ExecutionResultsPanel::build_ui() {
 
     // Separator
     auto* vsep = new QFrame;
-    vsep->setFixedSize(1, 16);
+    vsep->setFixedSize(1, ui::scaled_px(16));
     vsep->setStyleSheet(QString("background: %1; border: none;").arg(ui::colors::BORDER_MED()));
     hl->addWidget(vsep);
 
     // Clear button
     clear_btn_ = new QPushButton(tr("CLEAR"));
-    clear_btn_->setFixedHeight(20);
+    clear_btn_->setFixedHeight(ui::scaled_px(20));
     clear_btn_->setStyleSheet(QString("QPushButton { background: transparent; color: %1;"
                                       "  border: none; font-family: Consolas; font-size: 10px; }"
                                       "QPushButton:hover { color: %2; }")
@@ -262,7 +262,7 @@ void ExecutionResultsPanel::build_ui() {
 
     // Copy button
     copy_btn_ = new QPushButton(tr("COPY"));
-    copy_btn_->setFixedHeight(20);
+    copy_btn_->setFixedHeight(ui::scaled_px(20));
     copy_btn_->setStyleSheet(QString("QPushButton { background: transparent; color: %1;"
                                      "  border: none; font-family: Consolas; font-size: 10px; }"
                                      "QPushButton:hover { color: %2; }")

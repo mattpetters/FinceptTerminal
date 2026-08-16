@@ -359,7 +359,7 @@ EquityChart::EquityChart(QWidget* parent) : QWidget(parent) {
     ohlc_tooltip_->setAttribute(Qt::WA_TransparentForMouseEvents);
     ohlc_tooltip_->move(12, 12);
 
-    setMinimumHeight(280);
+    setMinimumHeight(ui::scaled_px(280));
 
     // --- Overlay engine ---
     overlay_mgr_ = new fincept::ui::ChartOverlayManager(this);

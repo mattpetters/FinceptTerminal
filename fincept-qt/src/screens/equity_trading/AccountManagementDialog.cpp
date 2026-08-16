@@ -181,7 +181,7 @@ static ExchangeArgs pack_custom_credentials(const QString& broker_id, const QMap
 
 AccountManagementDialog::AccountManagementDialog(QWidget* parent) : QDialog(parent) {
     setWindowTitle(tr("Manage Broker Accounts"));
-    setMinimumSize(700, 480);
+    setMinimumSize(ui::scaled_px(700), ui::scaled_px(480));
     setStyleSheet(QString("QDialog { background: %1; color: %2; }"
                           "QLabel#fieldLabel { color: %3; font-size: 11px; font-weight: 700; }"
                           "QLabel#titleLabel { color: %4; font-size: 14px; font-weight: 700; }"

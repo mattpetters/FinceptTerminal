@@ -316,7 +316,7 @@ QWidget* EquityFinancialsTab::build_income_view() {
     {
         auto* sec = section_frame(tr("INCOME STATEMENT"), kAmber);
         inc_table_ = make_table();
-        inc_table_->setFixedHeight(300);
+        inc_table_->setFixedHeight(ui::scaled_px(300));
         static_cast<QVBoxLayout*>(sec->layout())->addWidget(inc_table_);
         vl->addWidget(sec);
     }
@@ -414,7 +414,7 @@ QWidget* EquityFinancialsTab::build_balance_view() {
     {
         auto* sec = section_frame(tr("BALANCE SHEET"), kAmber);
         bal_table_ = make_table();
-        bal_table_->setFixedHeight(300);
+        bal_table_->setFixedHeight(ui::scaled_px(300));
         static_cast<QVBoxLayout*>(sec->layout())->addWidget(bal_table_);
         vl->addWidget(sec);
     }
@@ -476,7 +476,7 @@ QWidget* EquityFinancialsTab::build_cashflow_view() {
     {
         auto* sec = section_frame(tr("CASH FLOW STATEMENT"), kAmber);
         cf_table_ = make_table();
-        cf_table_->setFixedHeight(300);
+        cf_table_->setFixedHeight(ui::scaled_px(300));
         static_cast<QVBoxLayout*>(sec->layout())->addWidget(cf_table_);
         vl->addWidget(sec);
     }

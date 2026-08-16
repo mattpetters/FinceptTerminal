@@ -24,7 +24,7 @@
 // Sizing principles:
 //  • No pixel-pinned heights on the header buttons — uses QSS padding so
 //    the toolbar scales with the user's font size.
-//  • setMinimumHeight(280) to keep the chart usable on narrow splitters.
+//  • setMinimumHeight(ui::scaled_px(280)) to keep the chart usable on narrow splitters.
 
 #include "screens/crypto_trading/CryptoChart.h"
 
@@ -364,7 +364,7 @@ CryptoChart::CryptoChart(QWidget* parent) : QWidget(parent) {
     ohlc_tooltip_->setAttribute(Qt::WA_TransparentForMouseEvents);
     ohlc_tooltip_->move(12, 12);
 
-    setMinimumHeight(280);
+    setMinimumHeight(ui::scaled_px(280));
 
     // --- Overlay engine ---
     overlay_mgr_ = new fincept::ui::ChartOverlayManager(this);

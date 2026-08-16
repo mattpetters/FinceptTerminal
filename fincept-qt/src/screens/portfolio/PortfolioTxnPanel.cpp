@@ -40,7 +40,7 @@ void PortfolioTxnPanel::build_ui() {
     // Collapse chevron — ▼ when expanded (clicking will collapse), ▶ when
     // collapsed (clicking will expand).
     collapse_btn_ = new QPushButton("▾");
-    collapse_btn_->setFixedSize(22, 22);
+    collapse_btn_->setFixedSize(ui::scaled_px(22), ui::scaled_px(22));
     collapse_btn_->setCursor(Qt::PointingHandCursor);
     collapse_btn_->setToolTip(tr("Collapse / expand transaction history"));
     collapse_btn_->setStyleSheet(QString("QPushButton { background:transparent; color:%1; border:1px solid %2;"

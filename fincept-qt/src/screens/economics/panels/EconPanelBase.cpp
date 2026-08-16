@@ -178,7 +178,7 @@ void EconPanelBase::build_base_ui(QWidget* container) {
     // Toolbar
     auto* toolbar = new QWidget(this);
     toolbar->setObjectName("econToolbar");
-    toolbar->setFixedHeight(40);
+    toolbar->setFixedHeight(ui::scaled_px(40));
     auto* thl = new QHBoxLayout(toolbar);
     thl->setContentsMargins(10, 0, 10, 0);
     thl->setSpacing(6);
@@ -232,7 +232,7 @@ void EconPanelBase::build_base_ui(QWidget* container) {
     auto make_card = [&](const QString& label, QLabel*& out, QLabel*& title_out) {
         auto* card = new QWidget(this);
         card->setObjectName("econStatCard");
-        card->setMinimumWidth(90);
+        card->setMinimumWidth(ui::scaled_px(90));
         auto* vl = new QVBoxLayout(card);
         vl->setContentsMargins(10, 6, 10, 6);
         vl->setSpacing(1);

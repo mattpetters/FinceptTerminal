@@ -294,7 +294,7 @@ QWidget* TradeVizScreen::build_tab_bar() {
     auto* bar = new QWidget(this);
     bar->setStyleSheet(QString("background: %1; border-bottom: 1px solid %2;")
                            .arg(ui::colors::BG_BASE(), ui::colors::BORDER_BRIGHT()));
-    bar->setFixedHeight(28);
+    bar->setFixedHeight(ui::scaled_px(28));
     auto* hl = new QHBoxLayout(bar);
     hl->setContentsMargins(0, 0, 0, 0);
     hl->setSpacing(0);
@@ -316,7 +316,7 @@ QWidget* TradeVizScreen::build_tab_bar() {
 
     for (const auto& t : tabs) {
         auto* btn = new QWidget(this);
-        btn->setFixedHeight(28);
+        btn->setFixedHeight(ui::scaled_px(28));
         auto* bl = new QHBoxLayout(btn);
         bl->setContentsMargins(14, 0, 14, 0);
         bl->setSpacing(4);
@@ -357,7 +357,7 @@ QWidget* TradeVizScreen::build_filter_bar() {
     auto* bar = new QWidget(this);
     bar->setStyleSheet(
         QString("background: %1; border-bottom: 1px solid %2;").arg(ui::colors::BG_RAISED(), ui::colors::BORDER_DIM()));
-    bar->setFixedHeight(32);
+    bar->setFixedHeight(ui::scaled_px(32));
     auto* hl = new QHBoxLayout(bar);
     hl->setContentsMargins(10, 0, 10, 0);
     hl->setSpacing(10);
@@ -417,7 +417,7 @@ QWidget* TradeVizScreen::build_filter_bar() {
 
     year_combo_ = new QComboBox;
     year_combo_->setStyleSheet(combo_ss());
-    year_combo_->setFixedWidth(80);
+    year_combo_->setFixedWidth(ui::scaled_px(80));
     for (int y = 2024; y >= 2010; --y) {
         year_combo_->addItem(QString::number(y));
     }

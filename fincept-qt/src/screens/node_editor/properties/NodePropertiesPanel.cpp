@@ -12,7 +12,7 @@
 namespace fincept::workflow {
 
 NodePropertiesPanel::NodePropertiesPanel(QWidget* parent) : QWidget(parent) {
-    setFixedWidth(280);
+    setFixedWidth(ui::scaled_px(280));
     setObjectName("nodePropertiesPanel");
     build_ui();
 }
@@ -101,7 +101,7 @@ void NodePropertiesPanel::build_editor(const NodeDef& node, const NodeTypeDef& t
 
     // ── Header ─────────────────────────────────────────────────────
     auto* header = new QWidget(this);
-    header->setFixedHeight(34);
+    header->setFixedHeight(ui::scaled_px(34));
     header->setStyleSheet(QString("background: %1;").arg(ui::colors::BG_HOVER()));
     auto* hl = new QHBoxLayout(header);
     hl->setContentsMargins(10, 0, 10, 0);
@@ -114,7 +114,7 @@ void NodePropertiesPanel::build_editor(const NodeDef& node, const NodeTypeDef& t
     hl->addStretch();
 
     del_btn_ = new QPushButton(tr("DEL"));
-    del_btn_->setFixedSize(36, 22);
+    del_btn_->setFixedSize(ui::scaled_px(36), ui::scaled_px(22));
     del_btn_->setStyleSheet(QString("QPushButton {"
                                     "  background: %1; color: %2;"
                                     "  border: 1px solid rgba(220,38,38,0.3); font-family: Consolas;"

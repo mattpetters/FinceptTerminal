@@ -12,7 +12,7 @@
 namespace fincept::screens {
 
 PortfolioStatusBar::PortfolioStatusBar(QWidget* parent) : QWidget(parent) {
-    setFixedHeight(24);
+    setFixedHeight(ui::scaled_px(24));
     setObjectName("portfolioStatusBar");
     setStyleSheet(QString("#portfolioStatusBar { background:%1; border-top:1px solid %2; }")
                       .arg(ui::colors::BG_BASE(), ui::colors::BORDER_DIM()));

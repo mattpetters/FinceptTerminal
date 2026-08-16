@@ -73,7 +73,7 @@ void BuilderAnalyticsRibbon::setup_ui() {
 
     // Row 1
     auto* row1_w = new QWidget(this);
-    row1_w->setFixedHeight(22);
+    row1_w->setFixedHeight(ui::scaled_px(22));
     auto* row1 = new QHBoxLayout(row1_w);
     row1->setContentsMargins(6, 2, 6, 2);
     row1->setSpacing(0);
@@ -87,7 +87,7 @@ void BuilderAnalyticsRibbon::setup_ui() {
 
     // Row 2
     auto* row2_w = new QWidget(this);
-    row2_w->setFixedHeight(22);
+    row2_w->setFixedHeight(ui::scaled_px(22));
     auto* row2 = new QHBoxLayout(row2_w);
     row2->setContentsMargins(6, 2, 6, 2);
     row2->setSpacing(0);

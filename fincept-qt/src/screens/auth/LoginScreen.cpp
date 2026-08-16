@@ -180,8 +180,8 @@ LoginScreen::LoginScreen(QWidget* parent) : QWidget(parent) {
     root->addLayout(overlay, 1);
 
     pages_ = new QStackedWidget;
-    pages_->setMinimumWidth(480);
-    pages_->setMaximumWidth(620);
+    pages_->setMinimumWidth(ui::scaled_px(480));
+    pages_->setMaximumWidth(ui::scaled_px(620));
     pages_->setStyleSheet("background: transparent;");
 
     build_login_page();
@@ -284,7 +284,7 @@ void LoginScreen::build_login_page() {
 
     // Header bar
     auto* header = new QWidget(this);
-    header->setFixedHeight(38);
+    header->setFixedHeight(ui::scaled_px(38));
     header->setStyleSheet(QString("background: %1; border: none;").arg(ui::colors::BG_RAISED()));
     auto* hl = new QHBoxLayout(header);
     hl->setContentsMargins(14, 0, 14, 0);
@@ -318,7 +318,7 @@ void LoginScreen::build_login_page() {
     vl->addWidget(email_lbl_);
 
     email_input_ = new QLineEdit;
-    email_input_->setFixedHeight(34);
+    email_input_->setFixedHeight(ui::scaled_px(34));
     email_input_->setStyleSheet(input_style());
     vl->addWidget(email_input_);
 
@@ -335,12 +335,12 @@ void LoginScreen::build_login_page() {
 
     password_input_ = new QLineEdit;
     password_input_->setEchoMode(QLineEdit::Password);
-    password_input_->setFixedHeight(34);
+    password_input_->setFixedHeight(ui::scaled_px(34));
     password_input_->setStyleSheet(input_style());
     prl->addWidget(password_input_);
 
     show_pw_btn_ = new QPushButton;
-    show_pw_btn_->setFixedSize(58, 34);
+    show_pw_btn_->setFixedSize(ui::scaled_px(58), ui::scaled_px(34));
     show_pw_btn_->setStyleSheet(btn_standard());
     connect(show_pw_btn_, &QPushButton::clicked, this, [this]() {
         bool hidden = password_input_->echoMode() == QLineEdit::Password;
@@ -374,7 +374,7 @@ void LoginScreen::build_login_page() {
     brl->addStretch();
 
     login_btn_ = new QPushButton;
-    login_btn_->setFixedHeight(32);
+    login_btn_->setFixedHeight(ui::scaled_px(32));
     login_btn_->setStyleSheet(btn_primary());
     connect(login_btn_, &QPushButton::clicked, this, &LoginScreen::on_login);
     brl->addWidget(login_btn_);
@@ -387,7 +387,7 @@ void LoginScreen::build_login_page() {
     vl->addWidget(or_lbl_);
 
     google_btn_ = new QPushButton;
-    google_btn_->setFixedHeight(38);
+    google_btn_->setFixedHeight(ui::scaled_px(38));
     google_btn_->setStyleSheet(btn_google());
     google_btn_->setIcon(QIcon(google_g_pixmap(18)));
     google_btn_->setIconSize(QSize(18, 18));
@@ -461,7 +461,7 @@ void LoginScreen::build_mfa_page() {
     vl->setSpacing(10);
 
     auto* header = new QWidget(this);
-    header->setFixedHeight(38);
+    header->setFixedHeight(ui::scaled_px(38));
     header->setStyleSheet(QString("background: %1; border: none;").arg(ui::colors::BG_RAISED()));
     auto* hl = new QHBoxLayout(header);
     hl->setContentsMargins(14, 0, 14, 0);
@@ -497,7 +497,7 @@ void LoginScreen::build_mfa_page() {
     mfa_input_->setPlaceholderText(QStringLiteral("000000"));
     mfa_input_->setMaxLength(6);
     mfa_input_->setAlignment(Qt::AlignCenter);
-    mfa_input_->setFixedHeight(40);
+    mfa_input_->setFixedHeight(ui::scaled_px(40));
     mfa_input_->setStyleSheet(QString("QLineEdit {"
                                       "  background: %1; color: %2;"
                                       "  border: 1px solid %3;"
@@ -521,7 +521,7 @@ void LoginScreen::build_mfa_page() {
     vl->addWidget(mfa_error_);
 
     mfa_verify_btn_ = new QPushButton;
-    mfa_verify_btn_->setFixedHeight(32);
+    mfa_verify_btn_->setFixedHeight(ui::scaled_px(32));
     mfa_verify_btn_->setStyleSheet(btn_primary());
     connect(mfa_verify_btn_, &QPushButton::clicked, this, &LoginScreen::on_mfa_verify);
     vl->addWidget(mfa_verify_btn_);
@@ -559,7 +559,7 @@ void LoginScreen::build_conflict_page() {
     vl->setSpacing(10);
 
     auto* header = new QWidget(this);
-    header->setFixedHeight(38);
+    header->setFixedHeight(ui::scaled_px(38));
     header->setStyleSheet(QString("background: %1; border: none;").arg(ui::colors::BG_RAISED()));
     auto* hl = new QHBoxLayout(header);
     hl->setContentsMargins(14, 0, 14, 0);
@@ -590,13 +590,13 @@ void LoginScreen::build_conflict_page() {
     vl->addWidget(make_separator());
 
     force_login_btn_ = new QPushButton;
-    force_login_btn_->setFixedHeight(32);
+    force_login_btn_->setFixedHeight(ui::scaled_px(32));
     force_login_btn_->setStyleSheet(btn_danger());
     connect(force_login_btn_, &QPushButton::clicked, this, &LoginScreen::on_force_login);
     vl->addWidget(force_login_btn_);
 
     cancel_btn_ = new QPushButton;
-    cancel_btn_->setFixedHeight(32);
+    cancel_btn_->setFixedHeight(ui::scaled_px(32));
     cancel_btn_->setStyleSheet(btn_standard());
     connect(cancel_btn_, &QPushButton::clicked, this, [this]() { pages_->setCurrentIndex(0); });
     vl->addWidget(cancel_btn_);

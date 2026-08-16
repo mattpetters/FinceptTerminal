@@ -9,7 +9,7 @@ namespace fincept::screens::polymarket {
 using namespace fincept::ui;
 
 PolymarketStatusBar::PolymarketStatusBar(QWidget* parent) : QWidget(parent) {
-    setFixedHeight(22);
+    setFixedHeight(ui::scaled_px(22));
     setStyleSheet(QString("background: %1; border-top: 1px solid %2;").arg(colors::BG_RAISED(), colors::BORDER_DIM()));
 
     auto* hl = new QHBoxLayout(this);
@@ -25,7 +25,7 @@ PolymarketStatusBar::PolymarketStatusBar(QWidget* parent) : QWidget(parent) {
 
     // Divider
     auto* d1 = new QWidget;
-    d1->setFixedSize(1, 12);
+    d1->setFixedSize(1, ui::scaled_px(12));
     d1->setStyleSheet(QString("background: %1;").arg(colors::BORDER_DIM()));
     hl->addWidget(d1);
 
@@ -58,7 +58,7 @@ PolymarketStatusBar::PolymarketStatusBar(QWidget* parent) : QWidget(parent) {
 
     // Divider
     auto* d2 = new QWidget;
-    d2->setFixedSize(1, 12);
+    d2->setFixedSize(1, ui::scaled_px(12));
     d2->setStyleSheet(QString("background: %1;").arg(colors::BORDER_DIM()));
     hl->addWidget(d2);
 
@@ -71,7 +71,7 @@ PolymarketStatusBar::PolymarketStatusBar(QWidget* parent) : QWidget(parent) {
 
     // Divider
     auto* d3 = new QWidget;
-    d3->setFixedSize(1, 12);
+    d3->setFixedSize(1, ui::scaled_px(12));
     d3->setStyleSheet(QString("background: %1;").arg(colors::BORDER_DIM()));
     hl->addWidget(d3);
 

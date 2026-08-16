@@ -65,7 +65,7 @@ ads::CDockWidget* DockScreenRouter::create_dock_widget(const QString& id) {
     // Use dock-widget minimum size (not content size) so screens with large
     // internal canvases (like DashboardCanvas) don't prevent side-by-side splits.
     dw->setMinimumSizeHintMode(ads::CDockWidget::MinimumSizeHintFromDockWidget);
-    dw->setMinimumWidth(200);
+    dw->setMinimumWidth(ui::scaled_px(200));
 
     // Register the dock widget early so attach_group_badge_to_tab() (called
     // from wrap_with_group_badge below) can resolve the tab via dock_widgets_.

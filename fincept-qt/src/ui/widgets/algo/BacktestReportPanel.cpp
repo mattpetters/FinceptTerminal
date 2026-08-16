@@ -2,6 +2,7 @@
 #include "ui/widgets/algo/BacktestReportPanel.h"
 
 #include "core/currency/Currency.h"
+#include "ui/theme/Theme.h"
 
 #include <QChart>
 #include <QChartView>
@@ -38,7 +39,7 @@ QChartView* make_chart_view(QChart* chart) {
     chart->setMargins(QMargins(4, 4, 4, 4));
     auto* view = new QChartView(chart);
     view->setRenderHint(QPainter::Antialiasing);
-    view->setMinimumHeight(150);
+    view->setMinimumHeight(ui::scaled_px(150));
     return view;
 }
 
@@ -60,7 +61,7 @@ BacktestReportPanel::BacktestReportPanel(QWidget* parent) : QWidget(parent) {
     placeholder_->setObjectName(QStringLiteral("builderChartLabel"));
     placeholder_->setAlignment(Qt::AlignCenter);
     placeholder_->setWordWrap(true);
-    placeholder_->setMinimumHeight(120);
+    placeholder_->setMinimumHeight(ui::scaled_px(120));
     root->addWidget(placeholder_);
 
     body_ = new QWidget(this);
@@ -272,8 +273,8 @@ void BacktestReportPanel::populate_heatmap(const QJsonObject& payload) {
         for (int m = 1; m <= 12; ++m) {
             auto* cell = new QLabel();
             cell->setAlignment(Qt::AlignCenter);
-            cell->setFixedHeight(18);
-            cell->setMinimumWidth(32);
+            cell->setFixedHeight(ui::scaled_px(18));
+            cell->setMinimumWidth(ui::scaled_px(32));
             if (y.value().contains(m)) {
                 const double r = y.value().value(m);
                 cell->setText(QString::number(r, 'f', 1));
@@ -308,7 +309,7 @@ QWidget* BacktestReportPanel::build_trades() {
     trades_->setEditTriggers(QAbstractItemView::NoEditTriggers);
     trades_->setSelectionBehavior(QAbstractItemView::SelectRows);
     trades_->horizontalHeader()->setStretchLastSection(true);
-    trades_->setMinimumHeight(160);
+    trades_->setMinimumHeight(ui::scaled_px(160));
     return trades_;
 }
 

@@ -402,7 +402,7 @@ void SpreadsheetWidget::build_ui(int rows, int cols) {
 
     // Formula bar
     auto* formula_row = new QWidget(this);
-    formula_row->setFixedHeight(28);
+    formula_row->setFixedHeight(ui::scaled_px(28));
     formula_row->setStyleSheet(
         QString("background:%1; border-bottom:1px solid %2;").arg(colors::BG_RAISED(), colors::BORDER_MED()));
 
@@ -411,7 +411,7 @@ void SpreadsheetWidget::build_ui(int rows, int cols) {
     fhl->setSpacing(6);
 
     cell_ref_label_ = new QLabel("A1", formula_row);
-    cell_ref_label_->setFixedWidth(50);
+    cell_ref_label_->setFixedWidth(ui::scaled_px(50));
     cell_ref_label_->setAlignment(Qt::AlignCenter);
     cell_ref_label_->setStyleSheet(QString("color:%1; font-family:%2; font-size:11px; font-weight:700;"
                                            " border-right:1px solid %3; padding-right:6px;")

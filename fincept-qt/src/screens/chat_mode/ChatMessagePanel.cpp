@@ -82,7 +82,7 @@ void ChatMessagePanel::build_ui() {
 
 QWidget* ChatMessagePanel::build_header() {
     auto* hdr = new QWidget(this);
-    hdr->setFixedHeight(34);
+    hdr->setFixedHeight(ui::scaled_px(34));
     hdr->setStyleSheet(
         QString("background:%1;border-bottom:1px solid %2;").arg(ui::colors::BG_SURFACE(), ui::colors::BORDER_DIM()));
     auto* hl = new QHBoxLayout(hdr);
@@ -109,7 +109,7 @@ QWidget* ChatMessagePanel::build_header() {
 
     // "LITE"/"DEEP" are fixed mode identifiers (also used in logic) — not translated.
     mode_btn_ = new QPushButton("LITE");
-    mode_btn_->setFixedHeight(22);
+    mode_btn_->setFixedHeight(ui::scaled_px(22));
     mode_btn_->setToolTip(tr("Toggle Lite / Deep mode"));
     mode_btn_->setStyleSheet(
         QString("QPushButton{background:%1;color:%2;border:1px solid %3;"
@@ -222,7 +222,7 @@ QWidget* ChatMessagePanel::build_welcome() {
 
 QWidget* ChatMessagePanel::build_typing_indicator() {
     typing_indicator_ = new QWidget(this);
-    typing_indicator_->setFixedHeight(26);
+    typing_indicator_->setFixedHeight(ui::scaled_px(26));
     typing_indicator_->setStyleSheet(QString("background:%1;").arg(ui::colors::BG_BASE()));
     typing_indicator_->setVisible(false);
 
@@ -264,7 +264,7 @@ QWidget* ChatMessagePanel::build_input_area() {
     input_box_ = new QPlainTextEdit;
     input_box_->setPlaceholderText(tr("Ask anything... (Enter to send, Shift+Enter for new line)"));
     input_box_->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Fixed);
-    input_box_->setFixedHeight(36);
+    input_box_->setFixedHeight(ui::scaled_px(36));
     input_box_->setStyleSheet(QString("QPlainTextEdit{background:%1;color:%2;border:1px solid %3;"
                                       "border-radius:0px;padding:6px 12px;font-size:14px;font-family:%4;}"
                                       "QPlainTextEdit:focus{border:1px solid %5;}"
@@ -292,7 +292,7 @@ QWidget* ChatMessagePanel::build_input_area() {
         const QString text = input_box_->toPlainText();
         char_lbl_->setText(QString("%1 / 4000").arg(text.length()));
         if (text.isEmpty()) {
-            input_box_->setFixedHeight(36);
+            input_box_->setFixedHeight(ui::scaled_px(36));
             emit draft_changed();
             return;
         }
@@ -306,7 +306,7 @@ QWidget* ChatMessagePanel::build_input_area() {
     });
 
     optimize_btn_ = new QPushButton(tr("Optimize"));
-    optimize_btn_->setFixedHeight(26);
+    optimize_btn_->setFixedHeight(ui::scaled_px(26));
     optimize_btn_->setToolTip(tr("Optimize prompt with AI"));
     optimize_btn_->setStyleSheet(QString("QPushButton{background:%1;color:%2;border:1px solid %3;"
                                          "border-radius:0px;font-size:12px;padding:0 10px;font-family:%4;}"
@@ -319,7 +319,7 @@ QWidget* ChatMessagePanel::build_input_area() {
     bottom->addWidget(optimize_btn_);
 
     stop_btn_ = new QPushButton(tr("Stop"));
-    stop_btn_->setFixedHeight(26);
+    stop_btn_->setFixedHeight(ui::scaled_px(26));
     stop_btn_->setVisible(false);
     stop_btn_->setAccessibleName(tr("Stop generating"));
     stop_btn_->setToolTip(tr("Stop generating (Esc)"));
@@ -334,7 +334,7 @@ QWidget* ChatMessagePanel::build_input_area() {
     bottom->addWidget(stop_btn_);
 
     send_btn_ = new QPushButton(tr("Send"));
-    send_btn_->setFixedHeight(26);
+    send_btn_->setFixedHeight(ui::scaled_px(26));
     send_btn_->setAccessibleName(tr("Send message"));
     send_btn_->setStyleSheet(
         QString("QPushButton{background:%1;color:%2;border:none;"
@@ -488,7 +488,7 @@ QTextEdit* ChatMessagePanel::add_streaming_bubble() {
     bubble->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Fixed);
     bubble->setVerticalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
     bubble->setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
-    bubble->setFixedHeight(40);
+    bubble->setFixedHeight(ui::scaled_px(40));
 
     auto* row = new QWidget(this);
     auto* row_vl = new QVBoxLayout(row);

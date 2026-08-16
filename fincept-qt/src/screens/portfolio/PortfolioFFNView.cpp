@@ -125,7 +125,7 @@ void PortfolioFFNView::build_ui() {
 
     // ── Header ────────────────────────────────────────────────────────────────
     auto* header = new QWidget(this);
-    header->setFixedHeight(36);
+    header->setFixedHeight(ui::scaled_px(36));
     header->setStyleSheet(
         QString("background:%1; border-bottom:1px solid %2;").arg(ui::colors::BG_SURFACE(), ui::colors::AMBER()));
 
@@ -134,7 +134,7 @@ void PortfolioFFNView::build_ui() {
     h_layout->setSpacing(8);
 
     back_btn_ = new QPushButton(tr("\u2190 BACK"));
-    back_btn_->setFixedHeight(24);
+    back_btn_->setFixedHeight(ui::scaled_px(24));
     back_btn_->setCursor(Qt::PointingHandCursor);
     back_btn_->setStyleSheet(QString("QPushButton { background:transparent; color:%1; border:1px solid %1;"
                                      "  padding:0 10px; font-size:9px; font-weight:700; }"
@@ -150,7 +150,7 @@ void PortfolioFFNView::build_ui() {
     h_layout->addWidget(back_btn_);
 
     auto* sep = new QWidget(this);
-    sep->setFixedSize(1, 20);
+    sep->setFixedSize(1, ui::scaled_px(20));
     sep->setStyleSheet(QString("background:%1;").arg(ui::colors::BORDER_MED()));
     h_layout->addWidget(sep);
 
@@ -166,7 +166,7 @@ void PortfolioFFNView::build_ui() {
     h_layout->addWidget(status_label_);
 
     run_btn_ = new QPushButton(tr("RUN FFN ANALYSIS"));
-    run_btn_->setFixedHeight(24);
+    run_btn_->setFixedHeight(ui::scaled_px(24));
     run_btn_->setCursor(Qt::PointingHandCursor);
     run_btn_->setStyleSheet(
         QString("QPushButton { background:%1; color:%4; border:none;"

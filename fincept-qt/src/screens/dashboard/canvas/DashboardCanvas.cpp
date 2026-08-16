@@ -28,7 +28,7 @@ DashboardCanvas::DashboardCanvas(QWidget* parent) : QWidget(parent) {
     setAttribute(Qt::WA_StyledBackground, true);
     setAutoFillBackground(true);
     apply_bg();
-    setMinimumHeight(200);
+    setMinimumHeight(ui::scaled_px(200));
 
     connect(&ui::ThemeManager::instance(), &ui::ThemeManager::theme_changed, this, [this](const ui::ThemeTokens& t) {
         tokens_ = t;

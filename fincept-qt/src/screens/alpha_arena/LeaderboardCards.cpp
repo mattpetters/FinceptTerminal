@@ -1,4 +1,5 @@
 #include "screens/alpha_arena/LeaderboardCards.h"
+#include "ui/theme/Theme.h"
 
 #include <QHBoxLayout>
 #include <QHeaderView>
@@ -30,7 +31,7 @@ QPushButton* icon_btn(const QString& glyph, const QString& tip, const char* kind
     b->setToolTip(tip);
     b->setAccessibleName(tip);
     b->setCursor(Qt::PointingHandCursor);
-    b->setFixedSize(20, 18);
+    b->setFixedSize(ui::scaled_px(20), ui::scaled_px(18));
     b->setFlat(true);
     b->setObjectName(QStringLiteral("arenaActBtn"));
     b->setProperty("act", QString::fromLatin1(kind));

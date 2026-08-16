@@ -51,7 +51,7 @@ void PortfolioCommandBar::build_ui() {
 
     // ── Row 1: identity + stats + refresh cluster ────────────────────────────
     row1_ = new QWidget(this);
-    row1_->setFixedHeight(32);
+    row1_->setFixedHeight(ui::scaled_px(32));
     row1_->setObjectName("portfolioCmdRow1");
     row1_->setStyleSheet("#portfolioCmdRow1 { background:transparent; }");
     auto* row1_layout = new QHBoxLayout(row1_);
@@ -68,7 +68,7 @@ void PortfolioCommandBar::build_ui() {
 
     // ── Row 2: trade actions + detail tabs + AI/Agent ────────────────────────
     row2_ = new QWidget(this);
-    row2_->setFixedHeight(32);
+    row2_->setFixedHeight(ui::scaled_px(32));
     row2_->setObjectName("portfolioCmdRow2");
     row2_->setStyleSheet("#portfolioCmdRow2 { background:transparent; }");
     auto* row2_layout = new QHBoxLayout(row2_);
@@ -96,7 +96,7 @@ void PortfolioCommandBar::build_row1(QHBoxLayout* layout) {
 
     // Refresh + interval + overflow (right-aligned)
     refresh_btn_ = new QPushButton("\u21BB");
-    refresh_btn_->setFixedSize(24, 22);
+    refresh_btn_->setFixedSize(ui::scaled_px(24), ui::scaled_px(22));
     refresh_btn_->setCursor(Qt::PointingHandCursor);
     refresh_btn_->setToolTip(tr("Refresh portfolio data (F5)"));
     refresh_btn_->setAccessibleName(tr("Refresh portfolio data"));
@@ -106,7 +106,7 @@ void PortfolioCommandBar::build_row1(QHBoxLayout* layout) {
     layout->addWidget(refresh_btn_);
 
     interval_cb_ = new QComboBox;
-    interval_cb_->setFixedHeight(22);
+    interval_cb_->setFixedHeight(ui::scaled_px(22));
     interval_cb_->setToolTip(tr("Auto-refresh interval"));
     interval_cb_->addItem("1m", 60000);
     interval_cb_->addItem("5m", 300000);
@@ -128,16 +128,16 @@ void PortfolioCommandBar::build_row1(QHBoxLayout* layout) {
 
 void PortfolioCommandBar::build_portfolio_selector() {
     selector_btn_ = new QPushButton(tr("SELECT PORTFOLIO \u25BE"));
-    selector_btn_->setFixedHeight(24);
-    selector_btn_->setMinimumWidth(180);
-    selector_btn_->setMaximumWidth(260);
+    selector_btn_->setFixedHeight(ui::scaled_px(24));
+    selector_btn_->setMinimumWidth(ui::scaled_px(180));
+    selector_btn_->setMaximumWidth(ui::scaled_px(260));
     selector_btn_->setCursor(Qt::PointingHandCursor);
     connect(selector_btn_, &QPushButton::clicked, this, &PortfolioCommandBar::toggle_dropdown);
 
     // Dropdown panel
     dropdown_ = new QWidget(this);
     dropdown_->setWindowFlags(Qt::Popup);
-    dropdown_->setFixedWidth(280);
+    dropdown_->setFixedWidth(ui::scaled_px(280));
     dropdown_->setStyleSheet(
         QString("background:%1; border:1px solid %2;").arg(ui::colors::BG_SURFACE(), ui::colors::BORDER_MED()));
 
@@ -147,7 +147,7 @@ void PortfolioCommandBar::build_portfolio_selector() {
 
     search_edit_ = new QLineEdit;
     search_edit_->setPlaceholderText(tr("Search portfolios..."));
-    search_edit_->setFixedHeight(26);
+    search_edit_->setFixedHeight(ui::scaled_px(26));
     search_edit_->setStyleSheet(
         QString("QLineEdit { background:%1; color:%2; border:1px solid %3;"
                 "  padding:0 8px; font-size:11px; }"
@@ -156,7 +156,7 @@ void PortfolioCommandBar::build_portfolio_selector() {
     dd_layout->addWidget(search_edit_);
 
     portfolio_list_ = new QListWidget;
-    portfolio_list_->setFixedHeight(180);
+    portfolio_list_->setFixedHeight(ui::scaled_px(180));
     portfolio_list_->setStyleSheet(QString("QListWidget { background:%1; color:%2; border:none; font-size:11px; }"
                                            "QListWidget::item { padding:5px 8px; }"
                                            "QListWidget::item:selected { background:%3; color:%4; }"
@@ -188,7 +188,7 @@ void PortfolioCommandBar::build_portfolio_selector() {
     btn_row->setSpacing(4);
 
     create_btn_ = new QPushButton(tr("+ CREATE NEW"));
-    create_btn_->setFixedHeight(24);
+    create_btn_->setFixedHeight(ui::scaled_px(24));
     create_btn_->setCursor(Qt::PointingHandCursor);
     create_btn_->setStyleSheet(QString("QPushButton { background:%1; color:%3; border:none;"
                                        "  font-size:10px; font-weight:700; letter-spacing:0.5px; }"
@@ -202,7 +202,7 @@ void PortfolioCommandBar::build_portfolio_selector() {
     btn_row->addWidget(create_btn_);
 
     delete_btn_ = new QPushButton(tr("DELETE"));
-    delete_btn_->setFixedHeight(24);
+    delete_btn_->setFixedHeight(ui::scaled_px(24));
     delete_btn_->setCursor(Qt::PointingHandCursor);
     delete_btn_->setStyleSheet(QString("QPushButton { background:transparent; color:%1; border:1px solid %1;"
                                        "  font-size:10px; font-weight:700; letter-spacing:0.5px; }"
@@ -224,7 +224,7 @@ void PortfolioCommandBar::build_portfolio_selector() {
 void PortfolioCommandBar::build_overflow_menu() {
     overflow_btn_ = new QToolButton(this);
     overflow_btn_->setText("\u22EF"); // horizontal ellipsis
-    overflow_btn_->setFixedSize(24, 22);
+    overflow_btn_->setFixedSize(ui::scaled_px(24), ui::scaled_px(22));
     overflow_btn_->setCursor(Qt::PointingHandCursor);
     overflow_btn_->setToolTip(tr("More actions"));
     overflow_btn_->setPopupMode(QToolButton::InstantPopup);
@@ -272,7 +272,7 @@ void PortfolioCommandBar::build_row2(QHBoxLayout* layout) {
 
     // Vertical separator
     auto* sep = new QWidget(this);
-    sep->setFixedSize(1, 18);
+    sep->setFixedSize(1, ui::scaled_px(18));
     sep->setStyleSheet(QString("background:%1;").arg(ui::colors::BORDER_MED()));
     layout->addWidget(sep);
 
@@ -302,8 +302,8 @@ void PortfolioCommandBar::build_row2(QHBoxLayout* layout) {
 void PortfolioCommandBar::build_trade_cluster(QHBoxLayout* layout) {
     auto make_trade_btn = [&](QPushButton*& out, const QString& text, const char* accent, auto signal) {
         out = new QPushButton(text);
-        out->setFixedHeight(22);
-        out->setMinimumWidth(48);
+        out->setFixedHeight(ui::scaled_px(22));
+        out->setMinimumWidth(ui::scaled_px(48));
         out->setCursor(Qt::PointingHandCursor);
         out->setProperty("accent", QString(accent));
         connect(out, &QPushButton::clicked, this, signal);
@@ -333,7 +333,7 @@ void PortfolioCommandBar::build_detail_tabs(QHBoxLayout* layout) {
         // wiring (property("detailView") + signal).
         const QString label = tr(def.label);
         auto* btn = new QPushButton(label);
-        btn->setFixedHeight(22);
+        btn->setFixedHeight(ui::scaled_px(22));
         btn->setCursor(Qt::PointingHandCursor);
         btn->setProperty("detailView", static_cast<int>(def.view));
         btn->setObjectName("pfTab");
@@ -346,8 +346,8 @@ void PortfolioCommandBar::build_detail_tabs(QHBoxLayout* layout) {
 void PortfolioCommandBar::build_tools_cluster(QHBoxLayout* layout) {
     auto make_tool_btn = [&](QPushButton*& out, const QString& text, const char* accent, auto signal) {
         out = new QPushButton(text);
-        out->setFixedHeight(22);
-        out->setMinimumWidth(52);
+        out->setFixedHeight(ui::scaled_px(22));
+        out->setMinimumWidth(ui::scaled_px(52));
         out->setCursor(Qt::PointingHandCursor);
         out->setProperty("accent", QString(accent));
         out->setObjectName("pfToolBtn");

@@ -27,7 +27,7 @@ PolymarketLeaderboard::PolymarketLeaderboard(QWidget* parent) : QWidget(parent) 
     vl->setSpacing(0);
 
     auto* header_bar = new QWidget;
-    header_bar->setFixedHeight(30);
+    header_bar->setFixedHeight(ui::scaled_px(30));
     header_bar->setStyleSheet(
         QString("background: %1; border-bottom: 1px solid %2;").arg(colors::BG_RAISED(), colors::BORDER_DIM()));
     auto* hbl = new QHBoxLayout(header_bar);

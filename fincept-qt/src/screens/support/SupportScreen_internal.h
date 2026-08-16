@@ -100,7 +100,7 @@ inline QFrame* hsep() {
 inline QLabel* status_badge(const QString& text, const QString& bg, const QString& fg) {
     auto* b = new QLabel(text);
     b->setAlignment(Qt::AlignCenter);
-    b->setFixedHeight(20);
+    b->setFixedHeight(ui::scaled_px(20));
     b->setStyleSheet(QString("background:%1;color:%2;font-size:9px;font-weight:700;"
                              "padding:0 8px;letter-spacing:0.5px;%3")
                          .arg(bg, fg, MF));

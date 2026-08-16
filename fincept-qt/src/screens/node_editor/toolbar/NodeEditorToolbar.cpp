@@ -46,7 +46,7 @@ static QString accent_btn_style() {
 }
 
 NodeEditorToolbar::NodeEditorToolbar(QWidget* parent) : QWidget(parent) {
-    setFixedHeight(34);
+    setFixedHeight(ui::scaled_px(34));
     setObjectName("nodeEditorToolbar");
     setAutoFillBackground(true);
     QPalette pal = palette();
@@ -145,7 +145,7 @@ void NodeEditorToolbar::build_ui() {
 
     // ── Workflow name ──────────────────────────────────────────────
     name_edit_ = new QLineEdit(tr("Untitled Workflow"));
-    name_edit_->setFixedWidth(200);
+    name_edit_->setFixedWidth(ui::scaled_px(200));
     name_edit_->setStyleSheet(QString("QLineEdit {"
                                       "  background: transparent; color: %1; border: none;"
                                       "  border-bottom: 1px solid %2; font-family: Consolas;"
@@ -185,7 +185,7 @@ void NodeEditorToolbar::build_ui() {
 
     // ── Separator ──────────────────────────────────────────────────
     auto* sep1 = new QFrame;
-    sep1->setFixedSize(1, 18);
+    sep1->setFixedSize(1, ui::scaled_px(18));
     sep1->setStyleSheet(QString("background: %1; border: none;").arg(ui::colors::TEXT_DIM()));
     layout->addWidget(sep1);
 
@@ -211,7 +211,7 @@ void NodeEditorToolbar::build_ui() {
 
     // ── Separator ──────────────────────────────────────────────────
     auto* sep2 = new QFrame;
-    sep2->setFixedSize(1, 18);
+    sep2->setFixedSize(1, ui::scaled_px(18));
     sep2->setStyleSheet(QString("background: %1; border: none;").arg(ui::colors::TEXT_DIM()));
     layout->addWidget(sep2);
 
@@ -228,7 +228,7 @@ void NodeEditorToolbar::build_ui() {
 
     // ── Separator ──────────────────────────────────────────────────
     auto* sep3 = new QFrame;
-    sep3->setFixedSize(1, 18);
+    sep3->setFixedSize(1, ui::scaled_px(18));
     sep3->setStyleSheet(QString("background: %1; border: none;").arg(ui::colors::TEXT_DIM()));
     layout->addWidget(sep3);
 
@@ -246,7 +246,7 @@ void NodeEditorToolbar::build_ui() {
 
     // ── Separator ──────────────────────────────────────────────────
     auto* sep4 = new QFrame;
-    sep4->setFixedSize(1, 18);
+    sep4->setFixedSize(1, ui::scaled_px(18));
     sep4->setStyleSheet(QString("background: %1; border: none;").arg(ui::colors::TEXT_DIM()));
     layout->addWidget(sep4);
 

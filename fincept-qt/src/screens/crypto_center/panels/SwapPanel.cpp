@@ -163,7 +163,7 @@ void SwapPanel::build_ui() {
 
     auto* head = new QWidget(this);
     head->setObjectName(QStringLiteral("swapPanelHead"));
-    head->setFixedHeight(34);
+    head->setFixedHeight(ui::scaled_px(34));
     auto* head_l = new QHBoxLayout(head);
     head_l->setContentsMargins(12, 0, 12, 0);
     head_l->setSpacing(8);
@@ -194,7 +194,7 @@ void SwapPanel::build_ui() {
         col_l->addWidget(pay_caption_);
         amount_input_ = new QLineEdit(body);
         amount_input_->setObjectName(QStringLiteral("swapPanelInput"));
-        amount_input_->setFixedHeight(34);
+        amount_input_->setFixedHeight(ui::scaled_px(34));
         amount_input_->setPlaceholderText(QStringLiteral("0.00"));
         auto* validator = new QDoubleValidator(0.0, 1e12, 9, this);
         validator->setNotation(QDoubleValidator::StandardNotation);
@@ -209,14 +209,14 @@ void SwapPanel::build_ui() {
         col_t->addWidget(from_caption_);
         from_combo_ = new QComboBox(body);
         from_combo_->setObjectName(QStringLiteral("swapPanelCombo"));
-        from_combo_->setFixedHeight(34);
-        from_combo_->setMinimumWidth(140);
+        from_combo_->setFixedHeight(ui::scaled_px(34));
+        from_combo_->setMinimumWidth(ui::scaled_px(140));
         col_t->addWidget(from_combo_);
         row->addLayout(col_t);
 
         max_button_ = new QPushButton(tr("MAX"), body);
         max_button_->setObjectName(QStringLiteral("swapPanelButton"));
-        max_button_->setFixedHeight(34);
+        max_button_->setFixedHeight(ui::scaled_px(34));
         max_button_->setCursor(Qt::PointingHandCursor);
         row->addWidget(max_button_);
         bl->addLayout(row);
@@ -238,7 +238,7 @@ void SwapPanel::build_ui() {
         col_l->addWidget(receive_caption_);
         out_amount_label_ = new QLabel(QStringLiteral("—"), body);
         out_amount_label_->setObjectName(QStringLiteral("swapPanelOutAmount"));
-        out_amount_label_->setFixedHeight(34);
+        out_amount_label_->setFixedHeight(ui::scaled_px(34));
         col_l->addWidget(out_amount_label_);
         row->addLayout(col_l, 1);
 
@@ -249,8 +249,8 @@ void SwapPanel::build_ui() {
         col_t->addWidget(to_caption_);
         to_combo_ = new QComboBox(body);
         to_combo_->setObjectName(QStringLiteral("swapPanelCombo"));
-        to_combo_->setFixedHeight(34);
-        to_combo_->setMinimumWidth(140);
+        to_combo_->setFixedHeight(ui::scaled_px(34));
+        to_combo_->setMinimumWidth(ui::scaled_px(140));
         col_t->addWidget(to_combo_);
         row->addLayout(col_t);
         bl->addLayout(row);
@@ -306,7 +306,7 @@ void SwapPanel::build_ui() {
         status_label_->setObjectName(QStringLiteral("swapPanelMeta"));
         swap_button_ = new QPushButton(tr("SWAP"), body);
         swap_button_->setObjectName(QStringLiteral("swapPanelPrimaryButton"));
-        swap_button_->setFixedHeight(34);
+        swap_button_->setFixedHeight(ui::scaled_px(34));
         swap_button_->setCursor(Qt::PointingHandCursor);
         swap_button_->setEnabled(false);
         row->addWidget(status_label_, 1);

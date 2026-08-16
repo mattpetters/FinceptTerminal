@@ -120,7 +120,7 @@ void AgenticTasksPanel::build_ui() {
 
     plan_view_ = new QPlainTextEdit;
     plan_view_->setReadOnly(true);
-    plan_view_->setMaximumHeight(180);
+    plan_view_->setMaximumHeight(ui::scaled_px(180));
     plan_view_->setStyleSheet(
         QString("QPlainTextEdit { background:%1; color:%2; border:1px solid %3; font-family:monospace; "
                 "font-size:11px; }")
@@ -135,7 +135,7 @@ void AgenticTasksPanel::build_ui() {
 
     auto make_bar = [](const QString& color) {
         auto* b = new QProgressBar;
-        b->setMaximumHeight(10);
+        b->setMaximumHeight(ui::scaled_px(10));
         b->setTextVisible(false);
         b->setStyleSheet(QString("QProgressBar { background:%1; border:1px solid %2; border-radius:2px; }"
                                  "QProgressBar::chunk { background:%3; }")
@@ -151,7 +151,7 @@ void AgenticTasksPanel::build_ui() {
                            const QString& color) {
         label_out = new QLabel(label);
         label_out->setStyleSheet(QString("color:%1;font-size:9px;").arg(ui::colors::TEXT_TERTIARY()));
-        label_out->setFixedWidth(60);
+        label_out->setFixedWidth(ui::scaled_px(60));
         bar = make_bar(color);
         budget_grid->addWidget(label_out, row, 0);
         budget_grid->addWidget(bar, row, 1);
@@ -636,7 +636,7 @@ void fill_reflexion_table(QTableWidget* t, const QJsonArray& rows) {
 void AgenticTasksPanel::on_libraries_clicked() {
     QDialog dlg(this);
     dlg.setWindowTitle(tr("Agentic libraries"));
-    dlg.setMinimumSize(900, 500);
+    dlg.setMinimumSize(ui::scaled_px(900), ui::scaled_px(500));
 
     auto* tabs = new QTabWidget(&dlg);
 
@@ -734,7 +734,7 @@ void AgenticTasksPanel::on_schedule_clicked() {
     // inline so users don't need to read the README.
     QDialog dlg(this);
     dlg.setWindowTitle(tr("Schedule recurring task"));
-    dlg.setMinimumWidth(440);
+    dlg.setMinimumWidth(ui::scaled_px(440));
 
     auto* name_edit = new QLineEdit(&dlg);
     name_edit->setPlaceholderText(tr("e.g. morning portfolio scan"));
@@ -744,7 +744,7 @@ void AgenticTasksPanel::on_schedule_clicked() {
 
     auto* query_edit = new QPlainTextEdit(&dlg);
     query_edit->setPlainText(seed_query);
-    query_edit->setMinimumHeight(80);
+    query_edit->setMinimumHeight(ui::scaled_px(80));
 
     auto* help = new QLabel(tr("Forms: <i>every Nm</i>, <i>every Nh</i>, <i>every Nd</i>, "
                                "<i>hourly</i>, <i>daily HH:MM</i>, <i>weekday HH:MM</i> (UTC)"),

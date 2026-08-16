@@ -73,7 +73,7 @@ PolymarketOrderBlotter::PolymarketOrderBlotter(QWidget* parent) : QWidget(parent
     vl->setSpacing(0);
 
     auto* header_bar = new QWidget(this);
-    header_bar->setFixedHeight(30);
+    header_bar->setFixedHeight(ui::scaled_px(30));
     header_bar->setStyleSheet(
         QString("background: %1; border-bottom: 1px solid %2;").arg(colors::BG_RAISED(), colors::BORDER_DIM()));
     auto* hhl = new QHBoxLayout(header_bar);
@@ -260,7 +260,7 @@ void PolymarketOrderBlotter::install_row_controls(int row, const OpenOrder& orde
     // via these object names — no per-row setStyleSheet.
     auto* refresh_btn = new QPushButton(QStringLiteral("↻"), host);
     refresh_btn->setObjectName(QStringLiteral("blotterRowRefresh"));
-    refresh_btn->setFixedSize(22, 20);
+    refresh_btn->setFixedSize(ui::scaled_px(22), ui::scaled_px(20));
     refresh_btn->setCursor(Qt::PointingHandCursor);
     refresh_btn->setToolTip(tr("Refresh order state"));
     refresh_btn->setAccessibleName(tr("Refresh order %1").arg(order.order_id));
@@ -270,7 +270,7 @@ void PolymarketOrderBlotter::install_row_controls(int row, const OpenOrder& orde
 
     auto* cancel_btn = new QPushButton(QStringLiteral("✕"), host);
     cancel_btn->setObjectName(QStringLiteral("blotterRowCancel"));
-    cancel_btn->setFixedSize(22, 20);
+    cancel_btn->setFixedSize(ui::scaled_px(22), ui::scaled_px(20));
     cancel_btn->setCursor(Qt::PointingHandCursor);
     // Spell out exactly which order the ✕ targets — the row's own id, not the
     // selected row's.

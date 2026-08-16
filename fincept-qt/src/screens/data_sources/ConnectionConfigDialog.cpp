@@ -76,7 +76,7 @@ QString show_connection_config_dialog(QWidget* parent, const ConnectorConfig& co
 
     // Dialog header
     auto* dlg_hdr = new QWidget(&dlg);
-    dlg_hdr->setFixedHeight(56);
+    dlg_hdr->setFixedHeight(ui::scaled_px(56));
     dlg_hdr->setStyleSheet(
         QString("background:%1;border-bottom:1px solid %2;").arg(col::BG_RAISED(), col::BORDER_DIM()));
     auto* dlg_hdr_hl = new QHBoxLayout(dlg_hdr);
@@ -85,7 +85,7 @@ QString show_connection_config_dialog(QWidget* parent, const ConnectorConfig& co
 
     auto* code_lbl = new QLabel(connector_code(config));
     code_lbl->setAlignment(Qt::AlignCenter);
-    code_lbl->setFixedSize(36, 36);
+    code_lbl->setFixedSize(ui::scaled_px(36), ui::scaled_px(36));
     code_lbl->setStyleSheet(QString("background:%1;color:%2;border:1px solid %3;font-size:14px;font-weight:700;")
                                 .arg(config.color, col::TEXT_PRIMARY(), col::BORDER_DIM()));
     dlg_hdr_hl->addWidget(code_lbl);
@@ -137,7 +137,7 @@ QString show_connection_config_dialog(QWidget* parent, const ConnectorConfig& co
     name_edit->setText(existing_loaded
                            ? (duplicate ? QObject::tr("Copy of %1").arg(existing.display_name) : existing.display_name)
                            : "");
-    name_edit->setFixedHeight(34);
+    name_edit->setFixedHeight(ui::scaled_px(34));
     name_edit->setAccessibleName(QObject::tr("Connection name"));
     name_edit->setAccessibleDescription(QObject::tr("Display name for this %1 connection").arg(config.name));
     form->addWidget(name_edit, row, 1);
@@ -184,7 +184,7 @@ QString show_connection_config_dialog(QWidget* parent, const ConnectorConfig& co
             input = combo;
         } else if (field.type == FieldType::Textarea) {
             auto* edit = new QTextEdit;
-            edit->setMaximumHeight(90);
+            edit->setMaximumHeight(ui::scaled_px(90));
             edit->setPlaceholderText(field.placeholder);
             edit->setPlainText(existing_cfg.contains(field.name) ? existing_cfg.value(field.name).toString()
                                                                  : field.default_value);
@@ -192,7 +192,7 @@ QString show_connection_config_dialog(QWidget* parent, const ConnectorConfig& co
         } else {
             auto* edit = new QLineEdit;
             edit->setPlaceholderText(field.placeholder);
-            edit->setFixedHeight(34);
+            edit->setFixedHeight(ui::scaled_px(34));
             if (field.type == FieldType::Password)
                 edit->setEchoMode(QLineEdit::Password);
             if (field.type == FieldType::Number)
@@ -231,7 +231,7 @@ QString show_connection_config_dialog(QWidget* parent, const ConnectorConfig& co
 
     auto* tags_edit = new QLineEdit;
     tags_edit->setPlaceholderText(QObject::tr("Comma-separated tags, e.g. prod, live, trading"));
-    tags_edit->setFixedHeight(34);
+    tags_edit->setFixedHeight(ui::scaled_px(34));
     tags_edit->setText(existing_loaded ? existing.tags : "");
     tags_edit->setAccessibleName(QObject::tr("Tags"));
     tags_lbl->setBuddy(tags_edit);
@@ -266,7 +266,7 @@ QString show_connection_config_dialog(QWidget* parent, const ConnectorConfig& co
 
     // Dialog footer
     auto* footer = new QWidget(&dlg);
-    footer->setFixedHeight(54);
+    footer->setFixedHeight(ui::scaled_px(54));
     footer->setStyleSheet(QString("background:%1;border-top:1px solid %2;").arg(col::BG_RAISED(), col::BORDER_DIM()));
     auto* footer_hl = new QHBoxLayout(footer);
     footer_hl->setContentsMargins(16, 0, 16, 0);

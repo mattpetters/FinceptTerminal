@@ -18,7 +18,7 @@ static QString deploy_input_style() {
 
 DeployDialog::DeployDialog(const QString& current_name, QWidget* parent) : QDialog(parent) {
     setWindowTitle(tr("Save & Run Workflow"));
-    setFixedSize(420, 320);
+    setFixedSize(ui::scaled_px(420), ui::scaled_px(320));
     setStyleSheet(QString("QDialog { background: %1; }").arg(ui::colors::BG_SURFACE()));
     build_ui(current_name);
 }
@@ -67,7 +67,7 @@ void DeployDialog::build_ui(const QString& current_name) {
 
     desc_edit_ = new QPlainTextEdit;
     desc_edit_->setPlaceholderText(tr("Describe what this workflow does..."));
-    desc_edit_->setMaximumHeight(80);
+    desc_edit_->setMaximumHeight(ui::scaled_px(80));
     desc_edit_->setStyleSheet(QString("QPlainTextEdit { %1 } QPlainTextEdit:focus { border: 1px solid %2; }")
                                   .arg(deploy_input_style(), ui::colors::AMBER()));
     root->addWidget(desc_edit_);
@@ -79,7 +79,7 @@ void DeployDialog::build_ui(const QString& current_name) {
     btn_row->setSpacing(8);
 
     cancel_btn_ = new QPushButton(tr("CANCEL"));
-    cancel_btn_->setFixedHeight(28);
+    cancel_btn_->setFixedHeight(ui::scaled_px(28));
     cancel_btn_->setStyleSheet(QString("QPushButton {"
                                        "  background: %1; color: %2; border: 1px solid %3;"
                                        "  font-family: Consolas; font-size: 11px; font-weight: bold; padding: 0 16px;"
@@ -93,7 +93,7 @@ void DeployDialog::build_ui(const QString& current_name) {
     btn_row->addStretch();
 
     draft_btn_ = new QPushButton(tr("SAVE DRAFT"));
-    draft_btn_->setFixedHeight(28);
+    draft_btn_->setFixedHeight(ui::scaled_px(28));
     draft_btn_->setStyleSheet(
         QString("QPushButton {"
                 "  background: %1; color: %2; border: 1px solid %3;"
@@ -108,7 +108,7 @@ void DeployDialog::build_ui(const QString& current_name) {
     btn_row->addWidget(draft_btn_);
 
     deploy_btn_ = new QPushButton(tr("SAVE & RUN"));
-    deploy_btn_->setFixedHeight(28);
+    deploy_btn_->setFixedHeight(ui::scaled_px(28));
     deploy_btn_->setStyleSheet(
         QString("QPushButton {"
                 "  background: %1; color: %2;"

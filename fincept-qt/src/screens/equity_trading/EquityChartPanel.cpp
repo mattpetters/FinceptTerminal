@@ -28,7 +28,7 @@ EquityChartPanel::EquityChartPanel(QWidget* parent) : QWidget(parent) {
     // A QWebEngineView has a near-zero size hint until its page loads, so give
     // the panel a real minimum + expanding policy; otherwise the splitter
     // starves it and the bottom panel takes the whole center column.
-    setMinimumHeight(200);
+    setMinimumHeight(ui::scaled_px(200));
     setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Expanding);
 
     auto* root = new QVBoxLayout(this);

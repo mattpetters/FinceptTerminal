@@ -94,7 +94,7 @@ void CellWidget::build_ui() {
 
     // ── Gutter ──
     gutter_ = new QWidget(cell_row);
-    gutter_->setFixedWidth(56);
+    gutter_->setFixedWidth(ui::scaled_px(56));
     gutter_->setStyleSheet(QString("background:%1;").arg(colors::BG_RAISED()));
     auto* gutter_layout = new QVBoxLayout(gutter_);
     gutter_layout->setContentsMargins(0, 4, 6, 2);
@@ -127,7 +127,7 @@ void CellWidget::build_ui() {
 
     // Toolbar — always occupies 24px to prevent layout shift; buttons hide/show
     toolbar_ = new QWidget(editor_container_);
-    toolbar_->setFixedHeight(24);
+    toolbar_->setFixedHeight(ui::scaled_px(24));
     toolbar_->setStyleSheet(QString("background:%1;").arg(colors::BG_RAISED()));
     auto* tb_layout = new QHBoxLayout(toolbar_);
     tb_layout->setContentsMargins(8, 0, 8, 0);
@@ -135,7 +135,7 @@ void CellWidget::build_ui() {
 
     auto make_tool_btn = [&](const QString& text, const QString& fg_color) -> QPushButton* {
         auto* btn = new QPushButton(text, toolbar_);
-        btn->setFixedHeight(20);
+        btn->setFixedHeight(ui::scaled_px(20));
         btn->setCursor(Qt::PointingHandCursor);
         btn->setAccessibleName(text); // two-letter labels are opaque to a screen reader alone
         btn->setVisible(false);       // hidden until hover
@@ -247,7 +247,7 @@ void CellWidget::build_ui() {
     output_row_layout->setSpacing(0);
 
     auto* output_gutter = new QWidget(output_row);
-    output_gutter->setFixedWidth(56);
+    output_gutter->setFixedWidth(ui::scaled_px(56));
     output_row_layout->addWidget(output_gutter);
 
     output_area_ = new QWidget(output_row);
@@ -257,7 +257,7 @@ void CellWidget::build_ui() {
 
     // Output header with collapse toggle
     output_toggle_ = new QPushButton(tr("OUTPUT"), output_area_);
-    output_toggle_->setFixedHeight(22);
+    output_toggle_->setFixedHeight(ui::scaled_px(22));
     output_toggle_->setCursor(Qt::PointingHandCursor);
     output_toggle_->setStyleSheet(
         QString("QPushButton { background:%1; color:%2; border:none; border-left:3px solid %3;"
@@ -290,7 +290,7 @@ void CellWidget::build_ui() {
 
     // ── Insert-below: always-visible dim "+" centered between cells ──
     insert_hint_ = new QWidget(this);
-    insert_hint_->setFixedHeight(20);
+    insert_hint_->setFixedHeight(ui::scaled_px(20));
     auto* insert_layout = new QHBoxLayout(insert_hint_);
     insert_layout->setContentsMargins(56, 0, 0, 0);
     insert_layout->setSpacing(0);
@@ -301,7 +301,7 @@ void CellWidget::build_ui() {
     insert_layout->addWidget(insert_line, 1);
 
     auto* insert_btn = new QPushButton("+", insert_hint_);
-    insert_btn->setFixedSize(32, 18);
+    insert_btn->setFixedSize(ui::scaled_px(32), ui::scaled_px(18));
     insert_btn->setCursor(Qt::PointingHandCursor);
     insert_btn->setObjectName("insertBtn");
     insert_btn->setStyleSheet(QString("QPushButton { color:%1; font-family:%2; font-size:12px; font-weight:700;"
@@ -605,8 +605,8 @@ void CellWidget::render_markdown() {
         md_preview_->setHtml(
             QString("<p style='color:%1; font-style:italic;'>%2</p>")
                 .arg(colors::TEXT_TERTIARY(), tr("Empty markdown cell — click to edit").toHtmlEscaped()));
-        md_preview_->setMinimumHeight(48);
-        md_preview_->setMaximumHeight(48);
+        md_preview_->setMinimumHeight(ui::scaled_px(48));
+        md_preview_->setMaximumHeight(ui::scaled_px(48));
         return;
     }
 

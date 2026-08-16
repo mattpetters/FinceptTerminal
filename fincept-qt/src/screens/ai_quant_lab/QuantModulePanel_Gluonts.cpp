@@ -61,7 +61,7 @@ QWidget* QuantModulePanel::build_gluonts_panel() {
     auto add_sample_btn = [this](QLineEdit* edit, QWidget* parent, unsigned seed, const QString& tip) -> QPushButton* {
         auto* btn = new QPushButton(tr("LOAD SAMPLE"), parent);
         btn->setCursor(Qt::PointingHandCursor);
-        btn->setFixedHeight(22);
+        btn->setFixedHeight(ui::scaled_px(22));
         btn->setToolTip(tip);
         btn->setStyleSheet(
             QString("QPushButton { color:%1; background:transparent; border:1px solid %2;"

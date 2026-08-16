@@ -49,7 +49,7 @@ ComponentToolbar::ComponentToolbar(QWidget* parent) : QWidget(parent) {
     // Use min/max width pair (not setFixedWidth) so the parent splitter can
     // drive resize and the collapse animation can drive maximumWidth → 0.
     setMinimumWidth(0);
-    setMaximumWidth(240);
+    setMaximumWidth(ui::scaled_px(240));
     setStyleSheet(
         QString("background: %1; border-right: 1px solid %2;").arg(ui::colors::PANEL(), ui::colors::BORDER()));
 
@@ -77,7 +77,7 @@ ComponentToolbar::ComponentToolbar(QWidget* parent) : QWidget(parent) {
 
     auto make_action_btn = [&](const QString& text) -> QPushButton* {
         auto* b = new QPushButton(text);
-        b->setFixedHeight(26);
+        b->setFixedHeight(ui::scaled_px(26));
         b->setStyleSheet(QString("QPushButton { background: %1; color: %2; border: 1px solid %3; "
                                  "text-align: left; padding: 0 8px; font-size: 12px; }"
                                  "QPushButton:hover { background: %4; color: %5; }")
@@ -152,13 +152,13 @@ ComponentToolbar::ComponentToolbar(QWidget* parent) : QWidget(parent) {
 
     bold_btn_ = new QPushButton("B");
     bold_btn_->setCheckable(true);
-    bold_btn_->setFixedSize(28, 28);
+    bold_btn_->setFixedSize(ui::scaled_px(28), ui::scaled_px(28));
     bold_btn_->setStyleSheet("QPushButton { font-weight: bold; }");
     srl->addWidget(bold_btn_);
 
     italic_btn_ = new QPushButton("I");
     italic_btn_->setCheckable(true);
-    italic_btn_->setFixedSize(28, 28);
+    italic_btn_->setFixedSize(ui::scaled_px(28), ui::scaled_px(28));
     italic_btn_->setStyleSheet("QPushButton { font-style: italic; }");
     srl->addWidget(italic_btn_);
 
@@ -183,7 +183,7 @@ ComponentToolbar::ComponentToolbar(QWidget* parent) : QWidget(parent) {
     sec_structure_ = make_section(tr("STRUCTURE"));
 
     structure_list_ = new QListWidget;
-    structure_list_->setMinimumHeight(120);
+    structure_list_->setMinimumHeight(ui::scaled_px(120));
     structure_list_->setStyleSheet(QString("QListWidget { background: %1; border: 1px solid %2; } "
                                            "QListWidget::item { color: %3; padding: 3px; font-size: 11px; } "
                                            "QListWidget::item:selected { background: %4; color: %5; }")
@@ -201,7 +201,7 @@ ComponentToolbar::ComponentToolbar(QWidget* parent) : QWidget(parent) {
 
     auto make_small = [&](const QString& text) {
         auto* b = new QPushButton(text);
-        b->setFixedHeight(24);
+        b->setFixedHeight(ui::scaled_px(24));
         arl->addWidget(b);
         return b;
     };
@@ -244,7 +244,7 @@ ComponentToolbar::ComponentToolbar(QWidget* parent) : QWidget(parent) {
 
 void ComponentToolbar::add_type_button(QVBoxLayout* layout, const QString& type) {
     auto* btn = new QPushButton(component_type_label(type));
-    btn->setFixedHeight(26);
+    btn->setFixedHeight(ui::scaled_px(26));
     btn->setStyleSheet(QString("QPushButton { background: %1; color: %2; border: 1px solid %3; "
                                "text-align: left; padding: 0 8px; font-size: 12px; }"
                                "QPushButton:hover { background: %4; color: %5; }")

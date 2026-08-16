@@ -96,7 +96,7 @@ DashboardScreen::DashboardScreen(QWidget* parent) : QWidget(parent) {
     content_split_->setStretchFactor(1, 1);
     content_split_->setCollapsible(0, false);
     content_split_->setCollapsible(1, false);
-    market_pulse_->setMinimumWidth(180);
+    market_pulse_->setMinimumWidth(ui::scaled_px(180));
 
     vl->addWidget(content_split_, 1);
 

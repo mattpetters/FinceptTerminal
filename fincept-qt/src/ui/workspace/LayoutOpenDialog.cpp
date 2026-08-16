@@ -2,6 +2,7 @@
 
 #include "core/layout/LayoutCatalog.h"
 #include "core/profile/ProfilePaths.h"
+#include "ui/theme/Theme.h"
 
 #include <QDateTime>
 #include <QDialogButtonBox>
@@ -16,7 +17,7 @@ namespace fincept::ui {
 
 LayoutOpenDialog::LayoutOpenDialog(QWidget* parent) : QDialog(parent) {
     setWindowTitle(tr("Open Layout"));
-    setMinimumSize(560, 400);
+    setMinimumSize(ui::scaled_px(560), ui::scaled_px(400));
 
     auto* vl = new QVBoxLayout(this);
     list_ = new QListWidget;

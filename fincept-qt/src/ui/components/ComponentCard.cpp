@@ -61,7 +61,7 @@ QString popularity_stars(int count) {
 } // namespace
 
 ComponentCard::ComponentCard(ComponentMeta meta, QWidget* parent) : QFrame(parent), meta_(std::move(meta)) {
-    setFixedSize(260, 120);
+    setFixedSize(ui::scaled_px(260), ui::scaled_px(120));
     setCursor(Qt::PointingHandCursor);
     setObjectName("componentCard");
     setAttribute(Qt::WA_Hover, true);
@@ -75,7 +75,7 @@ void ComponentCard::build_ui() {
     root->setSpacing(0);
 
     auto* strip = new QWidget(this);
-    strip->setFixedHeight(6);
+    strip->setFixedHeight(ui::scaled_px(6));
     strip->setStyleSheet(QString("background:%1;").arg(category_color(meta_.category)));
     root->addWidget(strip);
 
@@ -107,7 +107,7 @@ void ComponentCard::build_ui() {
     desc->setStyleSheet(QString("color:%1;font-size:11px;").arg(colors::TEXT_SECONDARY()));
     const QString text = meta_.description.isEmpty() ? QStringLiteral(" ") : meta_.description;
     desc->setText(text);
-    desc->setMaximumHeight(36);
+    desc->setMaximumHeight(ui::scaled_px(36));
     bl->addWidget(desc);
     bl->addStretch(1);
 

@@ -213,8 +213,8 @@ void AsiaMarketsScreen::setup_ui() {
     splitter->setHandleWidth(1);
 
     auto* left = create_left_panel();
-    left->setMinimumWidth(240);
-    left->setMaximumWidth(360);
+    left->setMinimumWidth(ui::scaled_px(240));
+    left->setMaximumWidth(ui::scaled_px(360));
 
     auto* right = create_data_panel();
 
@@ -231,7 +231,7 @@ void AsiaMarketsScreen::setup_ui() {
 QWidget* AsiaMarketsScreen::create_header() {
     auto* bar = new QWidget(this);
     bar->setObjectName("asiaHeader");
-    bar->setFixedHeight(42);
+    bar->setFixedHeight(ui::scaled_px(42));
 
     auto* hl = new QHBoxLayout(bar);
     hl->setContentsMargins(16, 0, 16, 0);
@@ -270,7 +270,7 @@ QWidget* AsiaMarketsScreen::create_header() {
 QWidget* AsiaMarketsScreen::create_category_bar() {
     auto* bar = new QWidget(this);
     bar->setObjectName("asiaCatBar");
-    bar->setFixedHeight(32);
+    bar->setFixedHeight(ui::scaled_px(32));
 
     auto* hl = new QHBoxLayout(bar);
     hl->setContentsMargins(8, 0, 8, 0);
@@ -351,7 +351,7 @@ QWidget* AsiaMarketsScreen::create_data_panel() {
     // Toolbar
     auto* toolbar = new QWidget(this);
     toolbar->setObjectName("asiaToolbar");
-    toolbar->setFixedHeight(32);
+    toolbar->setFixedHeight(ui::scaled_px(32));
     auto* tbl = new QHBoxLayout(toolbar);
     tbl->setContentsMargins(12, 0, 12, 0);
     tbl->setSpacing(8);
@@ -366,20 +366,20 @@ QWidget* AsiaMarketsScreen::create_data_panel() {
     exec_btn_ = new QPushButton(tr("EXECUTE"));
     exec_btn_->setObjectName("asiaExecBtn");
     exec_btn_->setCursor(Qt::PointingHandCursor);
-    exec_btn_->setFixedWidth(70);
+    exec_btn_->setFixedWidth(ui::scaled_px(70));
     exec_btn_->setEnabled(false);
     connect(exec_btn_, &QPushButton::clicked, this, &AsiaMarketsScreen::on_execute);
 
     view_toggle_btn_ = new QPushButton(tr("JSON"));
     view_toggle_btn_->setObjectName("asiaViewToggle");
     view_toggle_btn_->setCursor(Qt::PointingHandCursor);
-    view_toggle_btn_->setFixedWidth(50);
+    view_toggle_btn_->setFixedWidth(ui::scaled_px(50));
     connect(view_toggle_btn_, &QPushButton::clicked, this, &AsiaMarketsScreen::on_view_toggle);
 
     refresh_btn_ = new QPushButton(tr("REFRESH"));
     refresh_btn_->setObjectName("asiaRefreshBtn");
     refresh_btn_->setCursor(Qt::PointingHandCursor);
-    refresh_btn_->setFixedWidth(65);
+    refresh_btn_->setFixedWidth(ui::scaled_px(65));
     connect(refresh_btn_, &QPushButton::clicked, this, &AsiaMarketsScreen::on_execute);
 
     tbl->addWidget(data_status_);
@@ -416,7 +416,7 @@ QWidget* AsiaMarketsScreen::create_data_panel() {
 QWidget* AsiaMarketsScreen::create_status_bar() {
     auto* bar = new QWidget(this);
     bar->setObjectName("asiaStatusBar");
-    bar->setFixedHeight(26);
+    bar->setFixedHeight(ui::scaled_px(26));
 
     auto* hl = new QHBoxLayout(bar);
     hl->setContentsMargins(16, 0, 16, 0);

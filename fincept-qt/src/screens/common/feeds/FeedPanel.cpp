@@ -25,7 +25,7 @@ FeedPanel::FeedPanel(QWidget* parent) : QWidget(parent) {
 
     auto* bar = new QWidget;
     bar->setObjectName("feedToolbar");
-    bar->setFixedHeight(30);
+    bar->setFixedHeight(ui::scaled_px(30));
     bar->setStyleSheet(QString("#feedToolbar{background:%1;border-bottom:1px solid %2;}")
                            .arg(fincept::ui::colors::BG_RAISED(), fincept::ui::colors::BORDER_DIM()));
     auto* bl = new QHBoxLayout(bar);

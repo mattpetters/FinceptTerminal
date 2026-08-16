@@ -127,7 +127,7 @@ QuickTradeWidget::QuickTradeWidget(QWidget* parent) : BaseWidget(tr("QUICK TRADE
 
     // Submit button
     submit_btn_ = new QPushButton(tr("PLACE ORDER"));
-    submit_btn_->setFixedHeight(32);
+    submit_btn_->setFixedHeight(ui::scaled_px(32));
     vl->addWidget(submit_btn_);
 
     // ── Accessibility ──

@@ -285,8 +285,8 @@ void DocumentCanvas::clear_pages() {
 QTextEdit* DocumentCanvas::new_page(const ReportTheme& theme) {
     auto* page = new QTextEdit(container_);
     page->setReadOnly(true);
-    page->setFixedWidth(794);     // A4 at 96 dpi
-    page->setMinimumHeight(1123); // A4 height
+    page->setFixedWidth(ui::scaled_px(794));     // A4 at 96 dpi
+    page->setMinimumHeight(ui::scaled_px(1123)); // A4 height
     page->setStyleSheet(QString("QTextEdit {"
                                 "  background: %1;"
                                 "  color: %2;"

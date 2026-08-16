@@ -44,7 +44,7 @@ NewsDetailPanel::NewsDetailPanel(QWidget* parent) : QWidget(parent) {
     // Panel header with close button
     auto* header = new QWidget(this);
     header->setObjectName("newsDetailHeader");
-    header->setFixedHeight(30);
+    header->setFixedHeight(ui::scaled_px(30));
     auto* header_layout = new QHBoxLayout(header);
     header_layout->setContentsMargins(10, 0, 6, 0);
     header_layout->setSpacing(0);
@@ -56,7 +56,7 @@ NewsDetailPanel::NewsDetailPanel(QWidget* parent) : QWidget(parent) {
 
     close_btn_ = new QPushButton("x", header);
     close_btn_->setObjectName("newsDetailCloseBtn");
-    close_btn_->setFixedSize(22, 22);
+    close_btn_->setFixedSize(ui::scaled_px(22), ui::scaled_px(22));
     close_btn_->setCursor(Qt::PointingHandCursor);
     connect(close_btn_, &QPushButton::clicked, this, &NewsDetailPanel::close_panel);
     header_layout->addWidget(close_btn_);
@@ -205,7 +205,7 @@ QWidget* NewsDetailPanel::build_content_view() {
     // cell — no fixed widths, so nothing can overflow the panel.
     for (QPushButton* b :
          {open_btn_, copy_btn_, copy_title_btn_, analyze_btn_, save_btn_, bookmark_btn_, translate_btn_}) {
-        b->setFixedHeight(24);
+        b->setFixedHeight(ui::scaled_px(24));
         b->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Fixed);
     }
 
@@ -865,7 +865,7 @@ void NewsDetailPanel::show_monitor_matches(const QVector<QPair<services::NewsMon
         hl->setSpacing(4);
 
         auto* dot = new QLabel(row);
-        dot->setFixedSize(6, 6);
+        dot->setFixedSize(ui::scaled_px(6), ui::scaled_px(6));
         dot->setStyleSheet(QString("background: %1;").arg(monitor.color));
         hl->addWidget(dot);
 

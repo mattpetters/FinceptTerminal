@@ -107,7 +107,7 @@ void BuybackBurnPanel::build_ui() {
     // Head
     auto* head = new QWidget(this);
     head->setObjectName(QStringLiteral("buybackBurnHead"));
-    head->setFixedHeight(34);
+    head->setFixedHeight(ui::scaled_px(34));
     auto* hl = new QHBoxLayout(head);
     hl->setContentsMargins(12, 0, 12, 0);
     hl->setSpacing(8);

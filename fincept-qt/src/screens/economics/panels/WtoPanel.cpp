@@ -76,27 +76,27 @@ void WtoPanel::build_controls(QHBoxLayout* thl) {
     section_combo_->addItem(tr("Trade Statistics (API key)"), "timeseries");
     section_combo_->addItem(tr("QR Members (free)"), "qr_members");
     section_combo_->addItem(tr("QR Notifications (free)"), "qr_notifications");
-    section_combo_->setFixedHeight(26);
-    section_combo_->setMinimumWidth(200);
+    section_combo_->setFixedHeight(ui::scaled_px(26));
+    section_combo_->setMinimumWidth(ui::scaled_px(200));
     connect(section_combo_, &QComboBox::currentIndexChanged, this, &WtoPanel::on_section_changed);
 
     indicator_combo_ = new QComboBox;
     for (const auto& ind : kWtoIndicators)
         indicator_combo_->addItem(ind.first, ind.second);
-    indicator_combo_->setFixedHeight(26);
-    indicator_combo_->setMinimumWidth(270);
+    indicator_combo_->setFixedHeight(ui::scaled_px(26));
+    indicator_combo_->setMinimumWidth(ui::scaled_px(270));
 
     reporter_input_ = new QLineEdit;
     reporter_input_->setPlaceholderText(tr("Reporter (e.g. US, CN, DE)"));
     reporter_input_->setText("US");
-    reporter_input_->setFixedHeight(26);
-    reporter_input_->setFixedWidth(130);
+    reporter_input_->setFixedHeight(ui::scaled_px(26));
+    reporter_input_->setFixedWidth(ui::scaled_px(130));
 
     years_input_ = new QLineEdit;
     years_input_->setPlaceholderText(tr("Years (e.g. 2015-2023)"));
     years_input_->setText("2015-2023");
-    years_input_->setFixedHeight(26);
-    years_input_->setFixedWidth(110);
+    years_input_->setFixedHeight(ui::scaled_px(26));
+    years_input_->setFixedWidth(ui::scaled_px(110));
 
     apikey_notice_ = new QLabel(tr("Requires WTO_API_KEY"));
     apikey_notice_->setStyleSheet(notice_style());

@@ -120,8 +120,8 @@ QWidget* ParameterWidgetFactory::create(const ParamDef& param, const QJsonValue&
             text_edit->setPlainText(current_value.toString(param.default_value.toString()));
         }
         text_edit->setPlaceholderText(param.placeholder);
-        text_edit->setMinimumHeight(80);
-        text_edit->setMaximumHeight(200);
+        text_edit->setMinimumHeight(ui::scaled_px(80));
+        text_edit->setMaximumHeight(ui::scaled_px(200));
         text_edit->setStyleSheet(QString("QPlainTextEdit { %1 }"
                                          "QPlainTextEdit:focus { border: 1px solid %2; }")
                                      .arg(input_style(), ui::colors::AMBER()));
@@ -203,7 +203,7 @@ QWidget* ParameterWidgetFactory::create(const ParamDef& param, const QJsonValue&
 
         // Import button — opens file dialog, imports into FileManagerService, auto-selects
         auto* import_btn = new QPushButton(QCoreApplication::translate("ParameterWidgetFactory", "+ Import"));
-        import_btn->setFixedHeight(24);
+        import_btn->setFixedHeight(ui::scaled_px(24));
         import_btn->setToolTip(
             QCoreApplication::translate("ParameterWidgetFactory", "Import a file from your PC into the File Manager"));
         import_btn->setStyleSheet(QString("QPushButton { background: %1; color: %2;"
@@ -265,7 +265,7 @@ QWidget* ParameterWidgetFactory::create(const ParamDef& param, const QJsonValue&
                 .arg(input_style(), ui::colors::BORDER_MED(), ui::colors::BG_HOVER(), ui::colors::TEXT_PRIMARY()));
 
         // Constrain combo so it never overflows the panel
-        combo->setMaximumWidth(260);
+        combo->setMaximumWidth(ui::scaled_px(260));
         combo->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Fixed);
 
         auto populate_agents = [combo, current_value]() {
@@ -312,7 +312,7 @@ QWidget* ParameterWidgetFactory::create(const ParamDef& param, const QJsonValue&
         rl->addWidget(combo, 1);
 
         auto* refresh_btn = new QPushButton("↻");
-        refresh_btn->setFixedSize(24, 24);
+        refresh_btn->setFixedSize(ui::scaled_px(24), ui::scaled_px(24));
         refresh_btn->setToolTip(QCoreApplication::translate("ParameterWidgetFactory", "Refresh agent list"));
         refresh_btn->setStyleSheet(QString("QPushButton { background:%1; color:#7c3aed;"
                                            " border:1px solid %1; font-size:13px; }"
@@ -329,7 +329,7 @@ QWidget* ParameterWidgetFactory::create(const ParamDef& param, const QJsonValue&
     } else if (param.type == "llm_select") {
         // Dropdown populated from LlmProfileRepository
         auto* combo = new QComboBox;
-        combo->setMaximumWidth(260);
+        combo->setMaximumWidth(ui::scaled_px(260));
         combo->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Fixed);
         combo->setStyleSheet(
             QString("QComboBox { %1 }"
@@ -371,7 +371,7 @@ QWidget* ParameterWidgetFactory::create(const ParamDef& param, const QJsonValue&
         rl->setSpacing(4);
 
         auto* combo = new QComboBox;
-        combo->setMaximumWidth(260);
+        combo->setMaximumWidth(ui::scaled_px(260));
         combo->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Fixed);
         combo->setStyleSheet(
             QString("QComboBox { %1 }"
@@ -419,7 +419,7 @@ QWidget* ParameterWidgetFactory::create(const ParamDef& param, const QJsonValue&
         rl->addWidget(combo, 1);
 
         auto* refresh_btn = new QPushButton("↻");
-        refresh_btn->setFixedSize(24, 24);
+        refresh_btn->setFixedSize(ui::scaled_px(24), ui::scaled_px(24));
         refresh_btn->setToolTip(QCoreApplication::translate("ParameterWidgetFactory", "Refresh tool list"));
         refresh_btn->setStyleSheet(QString("QPushButton { background:%1; color:#6366f1;"
                                            " border:1px solid %1; font-size:13px; }"
@@ -450,7 +450,7 @@ QWidget* ParameterWidgetFactory::create(const ParamDef& param, const QJsonValue&
 
         auto* combo = new QComboBox;
         combo->setObjectName("datasource_connection_select");
-        combo->setMaximumWidth(260);
+        combo->setMaximumWidth(ui::scaled_px(260));
         combo->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Fixed);
 
         // Get the connector ID from param placeholder
@@ -504,7 +504,7 @@ QWidget* ParameterWidgetFactory::create(const ParamDef& param, const QJsonValue&
 
         auto* refresh_btn = new QPushButton("↻");
         refresh_btn->setObjectName("datasource_connection_refresh");
-        refresh_btn->setFixedSize(24, 24);
+        refresh_btn->setFixedSize(ui::scaled_px(24), ui::scaled_px(24));
         refresh_btn->setToolTip(QCoreApplication::translate("ParameterWidgetFactory", "Refresh connection list"));
         rl->addWidget(refresh_btn);
 

@@ -80,7 +80,7 @@ void PortfolioSectorPanel::build_ui() {
 
     donut_view_ = new QChartView(chart);
     donut_view_->setRenderHint(QPainter::Antialiasing);
-    donut_view_->setFixedSize(130, 130);
+    donut_view_->setFixedSize(ui::scaled_px(130), ui::scaled_px(130));
     donut_view_->setStyleSheet("border:none; background:transparent;");
     donut_row->addWidget(donut_view_);
 
@@ -246,7 +246,7 @@ void PortfolioSectorPanel::update_donut() {
         row->setSpacing(4);
 
         auto* swatch = new QWidget(this);
-        swatch->setFixedSize(8, 8);
+        swatch->setFixedSize(ui::scaled_px(8), ui::scaled_px(8));
         swatch->setStyleSheet(QString("background:%1;").arg(sector_color(i).name()));
         row->addWidget(swatch);
 
@@ -379,7 +379,7 @@ void PortfolioSectorPanel::update_correlation() {
 
             auto* cell = new QLabel(label);
             cell->setAlignment(Qt::AlignCenter);
-            cell->setFixedSize(40, 22);
+            cell->setFixedSize(ui::scaled_px(40), ui::scaled_px(22));
 
             QColor bg;
             if (is_diag) {

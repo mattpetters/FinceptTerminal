@@ -66,7 +66,7 @@ namespace fincept::screens::crypto {
 CryptoCredentials::CryptoCredentials(const QString& exchange_id, QWidget* parent)
     : QDialog(parent), exchange_id_(exchange_id) {
     setWindowTitle(tr("API Credentials — %1").arg(exchange_id.toUpper()));
-    setMinimumWidth(400);
+    setMinimumWidth(ui::scaled_px(400));
     // ONE dialog-level stylesheet drives all widgets via objectName selectors.
     setStyleSheet(kDialogStyle());
 
@@ -93,7 +93,7 @@ CryptoCredentials::CryptoCredentials(const QString& exchange_id, QWidget* parent
     layout->addWidget(key_field_label_);
     key_edit_ = new QLineEdit;
     key_edit_->setPlaceholderText(tr("Enter API key"));
-    key_edit_->setFixedHeight(28);
+    key_edit_->setFixedHeight(ui::scaled_px(28));
     layout->addWidget(key_edit_);
 
     // API Secret
@@ -103,7 +103,7 @@ CryptoCredentials::CryptoCredentials(const QString& exchange_id, QWidget* parent
     secret_edit_ = new QLineEdit;
     secret_edit_->setPlaceholderText(tr("Enter API secret"));
     secret_edit_->setEchoMode(QLineEdit::Password);
-    secret_edit_->setFixedHeight(28);
+    secret_edit_->setFixedHeight(ui::scaled_px(28));
     layout->addWidget(secret_edit_);
 
     // Password / API passphrase — required by OKX, KuCoin, Bitget, Coinbase.
@@ -113,7 +113,7 @@ CryptoCredentials::CryptoCredentials(const QString& exchange_id, QWidget* parent
     password_edit_ = new QLineEdit;
     password_edit_->setPlaceholderText(tr("Optional"));
     password_edit_->setEchoMode(QLineEdit::Password);
-    password_edit_->setFixedHeight(28);
+    password_edit_->setFixedHeight(ui::scaled_px(28));
     layout->addWidget(password_edit_);
 
     // Wallet address + private key — required by Hyperliquid (DEX-style auth)
@@ -123,7 +123,7 @@ CryptoCredentials::CryptoCredentials(const QString& exchange_id, QWidget* parent
     layout->addWidget(wallet_field_label_);
     wallet_edit_ = new QLineEdit;
     wallet_edit_->setPlaceholderText(tr("Enter wallet address (0x…)"));
-    wallet_edit_->setFixedHeight(28);
+    wallet_edit_->setFixedHeight(ui::scaled_px(28));
     layout->addWidget(wallet_edit_);
 
     private_key_field_label_ = new QLabel(tr("PRIVATE KEY"));
@@ -132,7 +132,7 @@ CryptoCredentials::CryptoCredentials(const QString& exchange_id, QWidget* parent
     private_key_edit_ = new QLineEdit;
     private_key_edit_->setPlaceholderText(tr("Enter private key"));
     private_key_edit_->setEchoMode(QLineEdit::Password);
-    private_key_edit_->setFixedHeight(28);
+    private_key_edit_->setFixedHeight(ui::scaled_px(28));
     layout->addWidget(private_key_edit_);
 
     // TOTP section
@@ -144,7 +144,7 @@ CryptoCredentials::CryptoCredentials(const QString& exchange_id, QWidget* parent
     totp_secret_edit_ = new QLineEdit;
     totp_secret_edit_->setPlaceholderText(tr("Base32 secret (optional)"));
     totp_secret_edit_->setEchoMode(QLineEdit::Password);
-    totp_secret_edit_->setFixedHeight(28);
+    totp_secret_edit_->setFixedHeight(ui::scaled_px(28));
     layout->addWidget(totp_secret_edit_);
 
     auto* totp_row = new QHBoxLayout;

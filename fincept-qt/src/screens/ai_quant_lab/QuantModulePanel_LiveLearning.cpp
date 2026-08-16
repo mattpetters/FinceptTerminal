@@ -763,7 +763,7 @@ QWidget* QuantModulePanel::build_rolling_retraining_panel() {
     rr_log->setReadOnly(true);
     rr_log->setPlaceholderText(tr("Per-window training log appears here when the run completes..."));
     rr_log->setStyleSheet(output_ss());
-    rr_log->setMinimumHeight(140);
+    rr_log->setMinimumHeight(ui::scaled_px(140));
     retrainvl->addWidget(rr_log, 1);
 
     auto* rr_exec = make_run_button(tr("EXECUTE RETRAIN NOW"), retrain_tab);

@@ -117,22 +117,22 @@ void CftcPanel::build_controls(QHBoxLayout* thl) {
     market_combo_ = new QComboBox;
     for (const auto& m : kMarkets)
         market_combo_->addItem(m.first, m.second);
-    market_combo_->setFixedHeight(26);
-    market_combo_->setMinimumWidth(160);
+    market_combo_->setFixedHeight(ui::scaled_px(26));
+    market_combo_->setMinimumWidth(ui::scaled_px(160));
 
     // Report types and views are fixed UI labels — text set in retranslateUi();
     // only the code is meaningful as item data here.
     report_type_combo_ = new QComboBox;
     for (const auto& r : kReportTypes)
         report_type_combo_->addItem(r.first, r.second);
-    report_type_combo_->setFixedHeight(26);
-    report_type_combo_->setMinimumWidth(130);
+    report_type_combo_->setFixedHeight(ui::scaled_px(26));
+    report_type_combo_->setMinimumWidth(ui::scaled_px(130));
 
     view_combo_ = new QComboBox;
     for (const auto& v : kViews)
         view_combo_->addItem(v.first, v.second);
-    view_combo_->setFixedHeight(26);
-    view_combo_->setMinimumWidth(145);
+    view_combo_->setFixedHeight(ui::scaled_px(26));
+    view_combo_->setMinimumWidth(ui::scaled_px(145));
 
     thl->addWidget(market_lbl_ = make_lbl(tr("MARKET")));
     thl->addWidget(market_combo_);
@@ -190,7 +190,7 @@ void CftcPanel::build_sentiment_widget() {
                          QLabel*& title_out, QLabel*& desc_out) {
         auto* card = new QWidget(this);
         card->setStyleSheet(card_bg);
-        card->setMinimumHeight(120);
+        card->setMinimumHeight(ui::scaled_px(120));
         auto* cvl = new QVBoxLayout(card);
         cvl->setContentsMargins(14, 12, 14, 12);
         cvl->setSpacing(4);

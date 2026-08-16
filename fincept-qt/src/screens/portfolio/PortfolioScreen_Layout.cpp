@@ -277,7 +277,7 @@ static QPushButton* make_cta_card(const QString& glyph, const QString& title, co
                                   QLabel** out_subtitle = nullptr) {
     auto* btn = new QPushButton(parent);
     btn->setCursor(Qt::PointingHandCursor);
-    btn->setFixedSize(220, 140);
+    btn->setFixedSize(ui::scaled_px(220), ui::scaled_px(140));
     btn->setObjectName("pfCtaCard");
     btn->setProperty("accent", accent_hex);
     // Square corners — DESIGN_SYSTEM rule 9.1 forbids border-radius.
@@ -563,7 +563,7 @@ QWidget* PortfolioScreen::build_main_view() {
     top_split->setStretchFactor(0, 0); // heatmap fixed-ish (200-240 via setMin/MaxWidth)
     top_split->setStretchFactor(1, 7); // chart takes the lion's share
     top_split->setStretchFactor(2, 3); // sector ~30% of remaining
-    sector_panel_->setMinimumWidth(280);
+    sector_panel_->setMinimumWidth(ui::scaled_px(280));
     // Initial pixel sizes — splitter respects min/max so heatmap clamps to 220
     // even if we ask for 500. Without setSizes the splitter sometimes gives
     // the chart 100% on first paint until a layout tick fires.
@@ -592,8 +592,8 @@ QWidget* PortfolioScreen::build_main_view() {
     // Count badge — square hairline rectangle.
     positions_count_label_ = new QLabel("0");
     positions_count_label_->setAlignment(Qt::AlignCenter);
-    positions_count_label_->setMinimumWidth(22);
-    positions_count_label_->setFixedHeight(16);
+    positions_count_label_->setMinimumWidth(ui::scaled_px(22));
+    positions_count_label_->setFixedHeight(ui::scaled_px(16));
     positions_count_label_->setStyleSheet(
         QString("color:%1; background:%2; border:1px solid %3;"
                 "  font-size:10px; font-weight:700; padding:0 6px;")
@@ -602,8 +602,8 @@ QWidget* PortfolioScreen::build_main_view() {
 
     // Filter field — right-aligned, framed so it reads as an input. Square (rule 9.1).
     auto* filter_wrap = new QWidget(this);
-    filter_wrap->setFixedHeight(22);
-    filter_wrap->setMinimumWidth(200);
+    filter_wrap->setFixedHeight(ui::scaled_px(22));
+    filter_wrap->setMinimumWidth(ui::scaled_px(200));
     filter_wrap->setObjectName("pfFilterWrap");
     filter_wrap->setStyleSheet(QString("#pfFilterWrap { background:%1; border:1px solid %2; }"
                                        "#pfFilterWrap:focus-within { border-color:%3; }")
@@ -676,7 +676,7 @@ QWidget* PortfolioScreen::build_main_view() {
     // Guarantee the positions table is tall enough to read several rows even on
     // shorter windows (it still expands to fill the 60% stretch when space
     // allows). The table itself shows a vertical scrollbar as-needed.
-    blotter_->setMinimumHeight(300);
+    blotter_->setMinimumHeight(ui::scaled_px(300));
     blotter_layout->addWidget(blotter_, 1);
 
     root_layout->addWidget(blotter_section, 60); // 60% of vertical space
@@ -685,7 +685,7 @@ QWidget* PortfolioScreen::build_main_view() {
     // Sits at the bottom of the main view, full-width. Defaults open at 140px;
     // user can collapse via the chevron in its header.
     txn_panel_ = new PortfolioTxnPanel;
-    txn_panel_->setFixedHeight(240);
+    txn_panel_->setFixedHeight(ui::scaled_px(240));
     root_layout->addWidget(txn_panel_);
     connect(txn_panel_, &PortfolioTxnPanel::collapse_toggled, this, [this](bool collapsed) {
         // Header is 30px, table content is the rest. When collapsed, shrink

@@ -965,7 +965,7 @@ QDialog* WebScraperWidget::make_config_dialog(QWidget* parent) {
         hdr_text.append(QString("%1: %2\n").arg(it.key(), it.value()));
     headers_edit->setPlainText(hdr_text);
     headers_edit->setPlaceholderText(tr("One per line:\nAuthorization: Bearer abc\nX-API-Key: xyz"));
-    headers_edit->setMaximumHeight(100);
+    headers_edit->setMaximumHeight(ui::scaled_px(100));
     form->addRow(tr("Extra headers"), headers_edit);
 
     auto* help = new QLabel(tr("Auto-detects HTML tables, JSON arrays/objects, CSV/TSV, XML/RSS/Atom. "

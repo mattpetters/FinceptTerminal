@@ -2,6 +2,7 @@
 
 #include "screens/node_editor/canvas/NodeScene.h"
 #include "ui/theme/ThemeManager.h"
+#include "ui/theme/Theme.h"
 
 #include <QMouseEvent>
 #include <QPainter>
@@ -11,7 +12,7 @@ namespace fincept::workflow {
 
 MiniMap::MiniMap(NodeScene* scene, QGraphicsView* main_view, QWidget* parent)
     : QGraphicsView(scene, parent), main_view_(main_view), update_timer_(new QTimer(this)) {
-    setFixedSize(200, 150);
+    setFixedSize(ui::scaled_px(200), ui::scaled_px(150));
     setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
     setVerticalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
     setInteractive(false);

@@ -85,7 +85,7 @@ void UniverseScannerPanel::build_ui() {
     vl->addWidget(strat_lbl);
     strategy_combo_ = new QComboBox(content);
     strategy_combo_->setStyleSheet(uCombo());
-    strategy_combo_->setFixedHeight(30);
+    strategy_combo_->setFixedHeight(ui::scaled_px(30));
     vl->addWidget(strategy_combo_);
 
     // Universe selector
@@ -94,7 +94,7 @@ void UniverseScannerPanel::build_ui() {
     vl->addWidget(uni_lbl);
     universe_combo_ = new QComboBox(content);
     universe_combo_->setStyleSheet(uCombo());
-    universe_combo_->setFixedHeight(30);
+    universe_combo_->setFixedHeight(ui::scaled_px(30));
     universe_combo_->addItem(tr("All NSE Equity"), "NSE_EQ");
     universe_combo_->addItem(tr("All BSE Equity"), "BSE_EQ");
     universe_combo_->addItem(tr("NIFTY 50"), "NIFTY50");
@@ -108,7 +108,7 @@ void UniverseScannerPanel::build_ui() {
     symbols_label_->setStyleSheet(uLabel());
     vl->addWidget(symbols_label_);
     symbols_input_ = new fincept::ui::algo::SymbolChipInput(content);
-    symbols_input_->setMinimumHeight(48);
+    symbols_input_->setMinimumHeight(ui::scaled_px(48));
     vl->addWidget(symbols_input_);
     symbols_label_->setVisible(false);
     symbols_input_->setVisible(false);
@@ -119,7 +119,7 @@ void UniverseScannerPanel::build_ui() {
     vl->addWidget(acct_lbl);
     account_combo_ = new QComboBox(content);
     account_combo_->setStyleSheet(uCombo());
-    account_combo_->setFixedHeight(30);
+    account_combo_->setFixedHeight(ui::scaled_px(30));
     for (const auto& acct : fincept::trading::AccountManager::instance().list_accounts())
         account_combo_->addItem(QString("%1 (%2)").arg(acct.display_name, acct.broker_id), acct.account_id);
     vl->addWidget(account_combo_);
@@ -133,14 +133,14 @@ void UniverseScannerPanel::build_ui() {
     sweep_spin_->setRange(200, 5000);
     sweep_spin_->setSingleStep(100);
     sweep_spin_->setValue(500);
-    sweep_spin_->setFixedHeight(30);
+    sweep_spin_->setFixedHeight(ui::scaled_px(30));
     sweep_spin_->setStyleSheet(uCombo());
     auto* cd_lbl = new QLabel(tr("COOLDOWN (min)"), content);
     cd_lbl->setStyleSheet(uLabel());
     cooldown_spin_ = new QSpinBox(content);
     cooldown_spin_->setRange(0, 240);
     cooldown_spin_->setValue(5);
-    cooldown_spin_->setFixedHeight(30);
+    cooldown_spin_->setFixedHeight(ui::scaled_px(30));
     cooldown_spin_->setStyleSheet(uCombo());
     knobs->addWidget(sweep_lbl);
     knobs->addWidget(sweep_spin_);
@@ -152,7 +152,7 @@ void UniverseScannerPanel::build_ui() {
     // Start/Stop
     start_btn_ = new QPushButton(tr("START SCAN"), content);
     start_btn_->setCursor(Qt::PointingHandCursor);
-    start_btn_->setFixedHeight(38);
+    start_btn_->setFixedHeight(ui::scaled_px(38));
     start_btn_->setStyleSheet(QString("QPushButton { background: rgba(167,139,250,0.12); color: #A78BFA;"
                                       " border: 1px solid #A78BFA; font-size: %1px; font-weight: 700; %2"
                                       " padding: 6px 24px; } QPushButton:hover { background: #A78BFA;"
@@ -190,7 +190,7 @@ void UniverseScannerPanel::build_ui() {
     matches_table_->setEditTriggers(QAbstractItemView::NoEditTriggers);
     matches_table_->setSelectionBehavior(QAbstractItemView::SelectRows);
     matches_table_->verticalHeader()->setVisible(false);
-    matches_table_->setMinimumHeight(200);
+    matches_table_->setMinimumHeight(ui::scaled_px(200));
     matches_table_->setStyleSheet(QString("QTableWidget { background: %1; border: 1px solid %2; gridline-color: %2;"
                                           " font-size: %3px; font-family: %4; color: %5; }"
                                           "QHeaderView::section { background: %6; color: %7; font-size: %3px;"

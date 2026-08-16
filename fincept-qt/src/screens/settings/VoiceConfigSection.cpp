@@ -158,7 +158,7 @@ void VoiceConfigSection::build_ui() {
     keyterms_edit_ = new QLineEdit;
     keyterms_edit_->setPlaceholderText(tr("AAPL, BTCUSD, Nifty (comma-separated)"));
     keyterms_edit_->setStyleSheet(input_ss());
-    keyterms_edit_->setMinimumWidth(320);
+    keyterms_edit_->setMinimumWidth(ui::scaled_px(320));
     stt_dg_vl->addWidget(labelled_row(tr("Key terms"), keyterms_edit_, &keyterms_row_lbl_));
 
     gain_spin_ = new QDoubleSpinBox;
@@ -167,13 +167,13 @@ void VoiceConfigSection::build_ui() {
     gain_spin_->setDecimals(1);
     gain_spin_->setSuffix("x");
     gain_spin_->setStyleSheet(input_ss());
-    gain_spin_->setMinimumWidth(120);
+    gain_spin_->setMinimumWidth(ui::scaled_px(120));
     stt_dg_vl->addWidget(labelled_row(tr("Mic gain (raise if mic is quiet)"), gain_spin_, &gain_row_lbl_));
 
     device_edit_ = new QLineEdit;
     device_edit_->setPlaceholderText(tr("e.g. 'Headset' (substring match, blank = system default)"));
     device_edit_->setStyleSheet(input_ss());
-    device_edit_->setMinimumWidth(320);
+    device_edit_->setMinimumWidth(ui::scaled_px(320));
     stt_dg_vl->addWidget(labelled_row(tr("Mic device"), device_edit_, &device_row_lbl_));
 
     vl->addWidget(stt_dg_group_);
@@ -232,7 +232,7 @@ void VoiceConfigSection::build_ui() {
     api_key_edit_->setEchoMode(QLineEdit::Password);
     api_key_edit_->setPlaceholderText(tr("Paste your Deepgram API key"));
     api_key_edit_->setStyleSheet(input_ss());
-    api_key_edit_->setMinimumWidth(320);
+    api_key_edit_->setMinimumWidth(ui::scaled_px(320));
     api_key_edit_->setInputMethodHints(Qt::ImhSensitiveData | Qt::ImhNoPredictiveText | Qt::ImhNoAutoUppercase);
     api_key_edit_->setDragEnabled(false);
     api_key_edit_->setAcceptDrops(false);

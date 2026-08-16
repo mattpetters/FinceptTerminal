@@ -55,8 +55,8 @@ void AgentsViewPanel::showEvent(QShowEvent* event) {
 
 QWidget* AgentsViewPanel::build_agent_list_panel() {
     auto* panel = new QWidget(this);
-    panel->setMinimumWidth(200);
-    panel->setMaximumWidth(300);
+    panel->setMinimumWidth(ui::scaled_px(200));
+    panel->setMaximumWidth(ui::scaled_px(300));
     panel->setStyleSheet(
         QString("background:%1;border-right:1px solid %2;").arg(ui::colors::BG_SURFACE(), ui::colors::BORDER_DIM()));
     auto* vl = new QVBoxLayout(panel);
@@ -116,7 +116,7 @@ QWidget* AgentsViewPanel::build_config_panel() {
 
     // Toggle bar
     auto* toggle_bar = new QWidget(this);
-    toggle_bar->setFixedHeight(32);
+    toggle_bar->setFixedHeight(ui::scaled_px(32));
     toggle_bar->setStyleSheet(
         QString("background:%1;border-bottom:1px solid %2;").arg(ui::colors::BG_RAISED(), ui::colors::BORDER_DIM()));
     auto* tbl = new QHBoxLayout(toggle_bar);
@@ -193,7 +193,7 @@ QWidget* AgentsViewPanel::build_config_panel() {
     vl->addWidget(instructions_hdr_);
     instructions_edit_ = new QPlainTextEdit;
     instructions_edit_->setPlaceholderText(tr("System prompt / instructions..."));
-    instructions_edit_->setMaximumHeight(120);
+    instructions_edit_->setMaximumHeight(ui::scaled_px(120));
     instructions_edit_->setStyleSheet(QString("QPlainTextEdit{%1}").arg(kInput));
     vl->addWidget(instructions_edit_);
 
@@ -201,7 +201,7 @@ QWidget* AgentsViewPanel::build_config_panel() {
     tools_hdr_ = section_hdr(tr("TOOLS"));
     vl->addWidget(tools_hdr_);
     tools_list_ = new QListWidget;
-    tools_list_->setMaximumHeight(100);
+    tools_list_->setMaximumHeight(ui::scaled_px(100));
     tools_list_->setStyleSheet(QString("QListWidget{background:%1;border:1px solid %2;color:%3;font-size:11px;}"
                                        "QListWidget::item{padding:2px 6px;}")
                                    .arg(ui::colors::BG_RAISED(), ui::colors::BORDER_DIM(), ui::colors::TEXT_PRIMARY()));
@@ -308,8 +308,8 @@ QWidget* AgentsViewPanel::build_config_panel() {
 
 QWidget* AgentsViewPanel::build_query_panel() {
     auto* panel = new QWidget(this);
-    panel->setMinimumWidth(300);
-    panel->setMaximumWidth(450);
+    panel->setMinimumWidth(ui::scaled_px(300));
+    panel->setMaximumWidth(ui::scaled_px(450));
     panel->setStyleSheet(
         QString("background:%1;border-left:1px solid %2;").arg(ui::colors::BG_SURFACE(), ui::colors::BORDER_DIM()));
     auto* vl = new QVBoxLayout(panel);
@@ -342,7 +342,7 @@ QWidget* AgentsViewPanel::build_query_panel() {
 
     query_input_ = new QPlainTextEdit;
     query_input_->setPlaceholderText(tr("Enter a query to test this agent..."));
-    query_input_->setMaximumHeight(80);
+    query_input_->setMaximumHeight(ui::scaled_px(80));
     query_input_->setStyleSheet(
         QString("QPlainTextEdit{background:%1;color:%2;border:1px solid %3;padding:8px;font-size:12px;}")
             .arg(ui::colors::BG_RAISED(), ui::colors::TEXT_PRIMARY(), ui::colors::BORDER_MED()));

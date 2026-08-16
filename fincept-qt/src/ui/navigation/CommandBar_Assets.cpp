@@ -207,13 +207,13 @@ void CommandBar::on_asset_results(const QJsonArray& results) {
         sym_lbl->setStyleSheet(QString("color:%1;font-size:12px;font-weight:700;"
                                        "font-family:'Consolas',monospace;background:transparent;")
                                    .arg(colors::TEXT_PRIMARY.get()));
-        sym_lbl->setFixedWidth(110);
+        sym_lbl->setFixedWidth(ui::scaled_px(110));
 
         auto* name_lbl = new QLabel(name);
         name_lbl->setStyleSheet(QString("color:%1;font-size:11px;background:transparent;"
                                         "font-family:'Consolas',monospace;")
                                     .arg(colors::TEXT_SECONDARY.get()));
-        name_lbl->setMaximumWidth(200);
+        name_lbl->setMaximumWidth(ui::scaled_px(200));
 
         hl->addWidget(sym_lbl);
         hl->addWidget(name_lbl, 1);

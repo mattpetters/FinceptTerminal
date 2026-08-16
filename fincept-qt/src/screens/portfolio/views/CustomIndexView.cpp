@@ -120,7 +120,7 @@ QWidget* CustomIndexView::build_create_panel() {
 
     name_edit_ = new QLineEdit;
     name_edit_->setPlaceholderText(tr("My Custom Index"));
-    name_edit_->setFixedSize(160, 24);
+    name_edit_->setFixedSize(ui::scaled_px(160), ui::scaled_px(24));
     name_edit_->setStyleSheet(input_style());
     add_field(tr("NAME:"), name_field_label_, name_edit_);
 
@@ -128,7 +128,7 @@ QWidget* CustomIndexView::build_create_panel() {
     // Add localized method names; itemData() holds the English key for storage.
     for (const QString& m : kMethods)
         method_cb_->addItem(tr(m.toUtf8().constData()), m);
-    method_cb_->setFixedHeight(24);
+    method_cb_->setFixedHeight(ui::scaled_px(24));
     method_cb_->setStyleSheet(
         QString("QComboBox { background:%1; color:%2; border:1px solid %3; padding:0 8px; font-size:10px; }"
                 "QComboBox::drop-down { border:none; }"
@@ -137,14 +137,14 @@ QWidget* CustomIndexView::build_create_panel() {
     add_field(tr("METHOD:"), method_field_label_, method_cb_);
 
     base_edit_ = new QLineEdit("1000");
-    base_edit_->setFixedSize(80, 24);
+    base_edit_->setFixedSize(ui::scaled_px(80), ui::scaled_px(24));
     base_edit_->setStyleSheet(input_style());
     add_field(tr("BASE:"), base_field_label_, base_edit_);
 
     config->addStretch();
 
     create_btn_ = new QPushButton(tr("CREATE INDEX"));
-    create_btn_->setFixedHeight(26);
+    create_btn_->setFixedHeight(ui::scaled_px(26));
     create_btn_->setCursor(Qt::PointingHandCursor);
     create_btn_->setStyleSheet(QString("QPushButton { background:%1; color:%3; border:none;"
                                        "  padding:0 16px; font-size:10px; font-weight:700; }"
@@ -207,7 +207,7 @@ QWidget* CustomIndexView::build_index_list_panel() {
     header_row->addStretch();
 
     delete_btn_ = new QPushButton(tr("DELETE SELECTED"));
-    delete_btn_->setFixedHeight(26);
+    delete_btn_->setFixedHeight(ui::scaled_px(26));
     delete_btn_->setCursor(Qt::PointingHandCursor);
     delete_btn_->setStyleSheet(QString("QPushButton { background:%1; color:%2; border:none;"
                                        "  padding:0 14px; font-size:9px; font-weight:700; }"

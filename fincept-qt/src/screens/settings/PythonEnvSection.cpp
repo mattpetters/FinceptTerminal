@@ -163,7 +163,7 @@ void PythonEnvSection::build_ui() {
 
     search_input_ = new QLineEdit(this);
     search_input_->setPlaceholderText(tr("Filter packages..."));
-    search_input_->setFixedWidth(200);
+    search_input_->setFixedWidth(ui::scaled_px(200));
     search_input_->setStyleSheet(input_ss());
     thl->addWidget(search_input_);
 
@@ -255,7 +255,7 @@ void PythonEnvSection::build_ui() {
     install_bar_->setRange(0, 100);
     install_bar_->setValue(0);
     install_bar_->setTextVisible(false);
-    install_bar_->setFixedHeight(6);
+    install_bar_->setFixedHeight(ui::scaled_px(6));
     install_bar_->setStyleSheet(progress_ss());
     install_bar_->setVisible(false);
     root->addWidget(install_bar_);
@@ -582,7 +582,7 @@ void PythonEnvSection::merge_and_populate_table() {
         // Col 6: action button (styling comes from the table-level stylesheet)
         auto* btn = new QPushButton(row.missing ? tr("Install") : tr("Upgrade"), this);
         btn->setObjectName(row.missing ? QStringLiteral("pkgInstall") : QStringLiteral("pkgUpgrade"));
-        btn->setFixedHeight(22);
+        btn->setFixedHeight(ui::scaled_px(22));
         btn->setCursor(Qt::PointingHandCursor);
         connect(btn, &QPushButton::clicked, this, [this, i]() { on_row_action_clicked(i); });
         pkg_table_->setCellWidget(i, 6, btn);

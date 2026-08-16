@@ -53,7 +53,7 @@ QWidget* LlmConfigSection::build_profiles_tab() {
 
 QWidget* LlmConfigSection::build_profile_list_panel() {
     auto* panel = new QWidget(this);
-    panel->setFixedWidth(240);
+    panel->setFixedWidth(ui::scaled_px(240));
     panel->setStyleSheet("background:" + QString(ui::colors::BG_BASE()) + ";border-right:1px solid " +
                          QString(ui::colors::BORDER_DIM()) + ";");
 
@@ -214,7 +214,7 @@ QWidget* LlmConfigSection::build_profile_form_panel() {
     vl->addWidget(profile_prompt_field_lbl_);
     profile_prompt_edit_ = new QPlainTextEdit;
     profile_prompt_edit_->setPlaceholderText(tr("Leave blank to use global system prompt"));
-    profile_prompt_edit_->setMaximumHeight(80);
+    profile_prompt_edit_->setMaximumHeight(ui::scaled_px(80));
     profile_prompt_edit_->setStyleSheet(QString("QPlainTextEdit{%1}").arg(field_style()));
     vl->addWidget(profile_prompt_edit_);
 

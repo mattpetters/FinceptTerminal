@@ -178,7 +178,7 @@ QWidget* ContactScreen::build_page() {
 
         auto make_action = [](const QString& text) {
             auto* btn = new QPushButton(text);
-            btn->setFixedHeight(36);
+            btn->setFixedHeight(ui::scaled_px(36));
             btn->setCursor(Qt::PointingHandCursor);
             btn->setStyleSheet(QString("QPushButton { background: %1; color: %2; border: 1px solid %3; "
                                        "border-radius: 2px; padding: 8px 16px; font-size: 12px; "

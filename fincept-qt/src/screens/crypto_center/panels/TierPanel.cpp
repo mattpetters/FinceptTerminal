@@ -70,7 +70,7 @@ void TierPanel::build_ui() {
     // Head
     auto* head = new QWidget(this);
     head->setObjectName(QStringLiteral("tierHead"));
-    head->setFixedHeight(34);
+    head->setFixedHeight(ui::scaled_px(34));
     auto* hl = new QHBoxLayout(head);
     hl->setContentsMargins(12, 0, 12, 0);
     hl->setSpacing(8);
@@ -97,10 +97,10 @@ void TierPanel::build_ui() {
         row_l->setSpacing(12);
         row.label = new QLabel(label, row.host);
         row.label->setObjectName(QStringLiteral("tierRowLabel"));
-        row.label->setMinimumWidth(80);
+        row.label->setMinimumWidth(ui::scaled_px(80));
         row.threshold = new QLabel(threshold, row.host);
         row.threshold->setObjectName(QStringLiteral("tierRowThreshold"));
-        row.threshold->setMinimumWidth(140);
+        row.threshold->setMinimumWidth(ui::scaled_px(140));
         row.unlocks = new QLabel(unlocks, row.host);
         row.unlocks->setObjectName(QStringLiteral("tierRowUnlocks"));
         row.chip = new QLabel(TierPanel::tr("[locked]"), row.host);

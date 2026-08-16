@@ -151,7 +151,7 @@ QWidget* DocsScreen::make_skill_panel(const QString& beginner, const QString& in
         rl->setSpacing(10);
 
         auto* badge = new QLabel(lvl.tag);
-        badge->setFixedWidth(105);
+        badge->setFixedWidth(ui::scaled_px(105));
         badge->setStyleSheet(QString("color: %1; font-size: 10px; font-weight: bold; background: transparent;"
                                      " letter-spacing: 0.5px; font-family: 'Consolas','Courier New',monospace;")
                                  .arg(lvl.color));
@@ -456,7 +456,7 @@ DocsScreen::DocsScreen(QWidget* parent) : QWidget(parent) {
     auto* cmd = new QWidget(this);
     cmd->setStyleSheet(QString("background: %1; border-bottom: 1px solid %2;")
                            .arg(ui::colors::BG_SURFACE(), ui::colors::BORDER_DIM()));
-    cmd->setFixedHeight(32);
+    cmd->setFixedHeight(ui::scaled_px(32));
     auto* cmd_hl = new QHBoxLayout(cmd);
     cmd_hl->setContentsMargins(10, 0, 10, 0);
     cmd_hl->setSpacing(10);
@@ -486,7 +486,7 @@ DocsScreen::DocsScreen(QWidget* parent) : QWidget(parent) {
     // 38 topics with no way to search them. Filters the sidebar tree live;
     // Ctrl+F focuses it.
     search_input_ = new QLineEdit;
-    search_input_->setFixedWidth(220);
+    search_input_->setFixedWidth(ui::scaled_px(220));
     search_input_->setClearButtonEnabled(true);
     search_input_->setPlaceholderText(tr("Search topics…  (Ctrl+F)"));
     search_input_->setAccessibleName(tr("Search documentation topics"));

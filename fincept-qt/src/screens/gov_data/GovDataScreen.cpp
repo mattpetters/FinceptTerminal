@@ -201,7 +201,7 @@ QWidget* GovDataScreen::make_panel(int index) {
 QWidget* GovDataScreen::build_toolbar() {
     header_bar_ = new QWidget(this);
     header_bar_->setObjectName("govToolbar");
-    header_bar_->setFixedHeight(38);
+    header_bar_->setFixedHeight(ui::scaled_px(38));
 
     auto* hl = new QHBoxLayout(header_bar_);
     hl->setContentsMargins(14, 0, 14, 0);
@@ -227,7 +227,7 @@ QWidget* GovDataScreen::build_toolbar() {
 
     // Source count badge — compact pill, stored as member for refresh_theme()
     provider_badge_ = new QLabel;
-    provider_badge_->setFixedHeight(20);
+    provider_badge_->setFixedHeight(ui::scaled_px(20));
     provider_badge_->setSizePolicy(QSizePolicy::Fixed, QSizePolicy::Fixed);
     hl->addWidget(provider_badge_);
 
@@ -239,7 +239,7 @@ QWidget* GovDataScreen::build_toolbar() {
 QWidget* GovDataScreen::build_sidebar() {
     auto* sidebar = new QWidget(this);
     sidebar->setObjectName("govSidebar");
-    sidebar->setFixedWidth(230);
+    sidebar->setFixedWidth(ui::scaled_px(230));
 
     auto* vl = new QVBoxLayout(sidebar);
     vl->setContentsMargins(0, 0, 0, 0);
@@ -248,7 +248,7 @@ QWidget* GovDataScreen::build_sidebar() {
     // Section header
     auto* hdr = new QWidget(this);
     hdr->setObjectName("govSidebarHeader");
-    hdr->setFixedHeight(26);
+    hdr->setFixedHeight(ui::scaled_px(26));
     auto* hhl = new QHBoxLayout(hdr);
     hhl->setContentsMargins(12, 0, 8, 0);
     hhl->setSpacing(6);
@@ -256,7 +256,7 @@ QWidget* GovDataScreen::build_sidebar() {
     sidebar_title_->setObjectName("govSidebarTitle");
     const auto& providers = services::GovDataService::providers();
     sidebar_count_ = new QLabel(QString::number(providers.size()));
-    sidebar_count_->setFixedHeight(16);
+    sidebar_count_->setFixedHeight(ui::scaled_px(16));
     sidebar_count_->setSizePolicy(QSizePolicy::Fixed, QSizePolicy::Fixed);
     hhl->addWidget(sidebar_title_);
     hhl->addStretch(1);
@@ -291,7 +291,7 @@ QWidget* GovDataScreen::build_sidebar() {
 QWidget* GovDataScreen::build_status_bar() {
     auto* bar = new QWidget(this);
     bar->setObjectName("govStatusBar");
-    bar->setFixedHeight(24);
+    bar->setFixedHeight(ui::scaled_px(24));
 
     auto* hl = new QHBoxLayout(bar);
     hl->setContentsMargins(14, 0, 14, 0);
@@ -327,7 +327,7 @@ QWidget* GovDataScreen::build_status_bar() {
 
     // Ready dot
     auto* dot = new QLabel;
-    dot->setFixedSize(6, 6);
+    dot->setFixedSize(ui::scaled_px(6), ui::scaled_px(6));
     dot->setStyleSheet(QString("background:%1; border-radius:3px;").arg(colors::POSITIVE()));
     hl->addWidget(dot);
     status_ready_lbl_ = new QLabel;

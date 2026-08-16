@@ -178,7 +178,7 @@ void SurfaceAnalyticsScreen::setup_ui() {
 // ── Category bar (32px, Obsidian tab style) ──────────────────────────────────
 QWidget* SurfaceAnalyticsScreen::build_category_bar() {
     auto* bar = new QWidget(this);
-    bar->setFixedHeight(32);
+    bar->setFixedHeight(ui::scaled_px(32));
     bar->setStyleSheet(QString("QWidget { background:%1; border-bottom:1px solid %2; }")
                            .arg(colors::BG_SURFACE())
                            .arg(colors::BORDER_DIM()));
@@ -191,7 +191,7 @@ QWidget* SurfaceAnalyticsScreen::build_category_bar() {
     for (int i = 0; i < (int)categories.size(); i++) {
         bool active = (i == active_category_);
         auto* btn = new QPushButton(categories[i].name, bar);
-        btn->setFixedHeight(32);
+        btn->setFixedHeight(ui::scaled_px(32));
 
         if (active) {
             btn->setStyleSheet(QString("QPushButton { background:#b45309; color:%1;"
@@ -222,7 +222,7 @@ QWidget* SurfaceAnalyticsScreen::build_category_bar() {
 
     // Right controls — flat Obsidian buttons
     import_btn_ = new QPushButton(tr("IMPORT CSV"), bar);
-    import_btn_->setFixedHeight(20);
+    import_btn_->setFixedHeight(ui::scaled_px(20));
     import_btn_->setStyleSheet(btn_inactive());
     connect(import_btn_, &QPushButton::clicked, this, &SurfaceAnalyticsScreen::on_import_csv);
     hl->addWidget(import_btn_);
@@ -234,9 +234,9 @@ QWidget* SurfaceAnalyticsScreen::build_category_bar() {
     btn_3d_ = new QPushButton(tr("3D"), bar);
     btn_table_ = new QPushButton(tr("TABLE"), bar);
     btn_line_ = new QPushButton(tr("LINE"), bar);
-    btn_3d_->setFixedHeight(20);
-    btn_table_->setFixedHeight(20);
-    btn_line_->setFixedHeight(20);
+    btn_3d_->setFixedHeight(ui::scaled_px(20));
+    btn_table_->setFixedHeight(ui::scaled_px(20));
+    btn_line_->setFixedHeight(ui::scaled_px(20));
     btn_3d_->setCheckable(true);
     btn_table_->setCheckable(true);
     btn_line_->setCheckable(true);
@@ -258,7 +258,7 @@ QWidget* SurfaceAnalyticsScreen::build_category_bar() {
     hl->addSpacing(4);
 
     refresh_btn_ = new QPushButton(tr("REFRESH"), bar);
-    refresh_btn_->setFixedHeight(20);
+    refresh_btn_->setFixedHeight(ui::scaled_px(20));
     refresh_btn_->setStyleSheet(btn_inactive());
     connect(refresh_btn_, &QPushButton::clicked, this, &SurfaceAnalyticsScreen::on_refresh);
     hl->addWidget(refresh_btn_);
@@ -269,7 +269,7 @@ QWidget* SurfaceAnalyticsScreen::build_category_bar() {
 // ── Surface chip bar (26px, hairline) ────────────────────────────────────────
 QWidget* SurfaceAnalyticsScreen::build_surface_bar() {
     auto* bar = new QWidget(this);
-    bar->setFixedHeight(26);
+    bar->setFixedHeight(ui::scaled_px(26));
     bar->setStyleSheet(QString("QWidget { background:%1; border-bottom:1px solid %2; }")
                            .arg(colors::BG_SURFACE())
                            .arg(colors::BORDER_DIM()));
@@ -299,7 +299,7 @@ QWidget* SurfaceAnalyticsScreen::build_surface_bar() {
         const char* name = chart_type_name(cat.types[i]);
 
         auto* btn = new QPushButton(name, bar);
-        btn->setFixedHeight(18);
+        btn->setFixedHeight(ui::scaled_px(18));
 
         if (active) {
             btn->setStyleSheet(QString("QPushButton { background:rgba(217,119,6,0.12); border:1px solid %1; color:%2;"

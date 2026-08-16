@@ -100,7 +100,7 @@ SymbolChipInput::SymbolChipInput(QWidget* parent) : QFrame(parent) {
     edit_ = new QLineEdit(this);
     edit_->setFrame(false);
     edit_->setPlaceholderText(tr("type a ticker…"));
-    edit_->setMinimumWidth(120);
+    edit_->setMinimumWidth(ui::scaled_px(120));
     edit_->setStyleSheet(
         QString("QLineEdit { background:transparent; border:none; color:%1; font-family:%2; font-size:%3px; }")
             .arg(fincept::ui::colors::TEXT_PRIMARY())
@@ -276,7 +276,7 @@ void SymbolChipInput::add_chip(const QString& symbol) {
             .arg(fincept::ui::fonts::SMALL));
     auto* x = new QPushButton("✕", chip);
     x->setCursor(Qt::PointingHandCursor);
-    x->setFixedSize(16, 16);
+    x->setFixedSize(ui::scaled_px(16), ui::scaled_px(16));
     x->setStyleSheet(QString("QPushButton { color:%1; border:none; background:transparent; font-size:%2px; }"
                              "QPushButton:hover { color:%3; }")
                          .arg(fincept::ui::colors::TEXT_TERTIARY())

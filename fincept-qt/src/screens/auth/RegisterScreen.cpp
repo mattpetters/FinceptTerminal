@@ -109,8 +109,8 @@ RegisterScreen::RegisterScreen(QWidget* parent) : QWidget(parent) {
     root->addLayout(overlay, 1);
 
     pages_ = new QStackedWidget;
-    pages_->setMinimumWidth(480);
-    pages_->setMaximumWidth(620);
+    pages_->setMinimumWidth(ui::scaled_px(480));
+    pages_->setMaximumWidth(ui::scaled_px(620));
     pages_->setStyleSheet("background: transparent;");
 
     build_form_page();
@@ -220,13 +220,13 @@ void RegisterScreen::build_form_page() {
 
     // Header bar
     auto* header = new QWidget(this);
-    header->setFixedHeight(38);
+    header->setFixedHeight(ui::scaled_px(38));
     header->setStyleSheet(QString("background: %1; border: none;").arg(ui::colors::BG_RAISED()));
     auto* hl = new QHBoxLayout(header);
     hl->setContentsMargins(14, 0, 14, 0);
 
     auto* back = new QPushButton(QStringLiteral("<"));
-    back->setFixedSize(24, 24);
+    back->setFixedSize(ui::scaled_px(24), ui::scaled_px(24));
     back->setStyleSheet(QString("QPushButton { color: %1; background: transparent; border: none;"
                                 "  font-size: 16px; font-family: 'Consolas','Courier New',monospace; }"
                                 "QPushButton:hover { color: %2; }")
@@ -251,7 +251,7 @@ void RegisterScreen::build_form_page() {
         label_out->setStyleSheet(label_style());
         static_cast<QBoxLayout*>(parent)->addWidget(label_out);
         field_out = new QLineEdit;
-        field_out->setFixedHeight(30);
+        field_out->setFixedHeight(ui::scaled_px(30));
         field_out->setStyleSheet(input_style());
         static_cast<QBoxLayout*>(parent)->addWidget(field_out);
     };
@@ -290,7 +290,7 @@ void RegisterScreen::build_form_page() {
     auto* cc_col = new QVBoxLayout;
     cc_col->setSpacing(2);
     add_field(code_lbl_, country_code_, cc_col);
-    country_code_->setFixedWidth(72);
+    country_code_->setFixedWidth(ui::scaled_px(72));
     phl->addLayout(cc_col);
 
     auto* ph_col = new QVBoxLayout;
@@ -343,7 +343,7 @@ void RegisterScreen::build_form_page() {
     vl->addSpacing(2);
 
     register_btn_ = new QPushButton;
-    register_btn_->setFixedHeight(32);
+    register_btn_->setFixedHeight(ui::scaled_px(32));
     register_btn_->setStyleSheet(btn_primary());
     connect(register_btn_, &QPushButton::clicked, this, &RegisterScreen::on_register);
     vl->addWidget(register_btn_);
@@ -427,7 +427,7 @@ void RegisterScreen::build_otp_page() {
 
     // Header
     auto* header = new QWidget(this);
-    header->setFixedHeight(38);
+    header->setFixedHeight(ui::scaled_px(38));
     header->setStyleSheet(QString("background: %1; border: none;").arg(ui::colors::BG_RAISED()));
     auto* hl = new QHBoxLayout(header);
     hl->setContentsMargins(14, 0, 14, 0);
@@ -453,7 +453,7 @@ void RegisterScreen::build_otp_page() {
     vl->addWidget(otp_code_lbl_);
 
     otp_input_ = new QLineEdit;
-    otp_input_->setFixedHeight(34);
+    otp_input_->setFixedHeight(ui::scaled_px(34));
     otp_input_->setStyleSheet(QString("QLineEdit {"
                                       "  background: %1; color: %2;"
                                       "  border: 1px solid %3;"
@@ -477,7 +477,7 @@ void RegisterScreen::build_otp_page() {
     vl->addWidget(otp_error_);
 
     verify_btn_ = new QPushButton;
-    verify_btn_->setFixedHeight(32);
+    verify_btn_->setFixedHeight(ui::scaled_px(32));
     verify_btn_->setStyleSheet(btn_primary());
     connect(verify_btn_, &QPushButton::clicked, this, &RegisterScreen::on_verify_otp);
     vl->addWidget(verify_btn_);

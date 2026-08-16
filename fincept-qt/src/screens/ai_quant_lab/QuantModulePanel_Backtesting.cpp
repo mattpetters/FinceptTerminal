@@ -424,7 +424,7 @@ void QuantModulePanel::display_backtest_result(const QJsonObject& payload) {
 
         auto* chart_view = new QChartView(chart);
         chart_view->setRenderHint(QPainter::Antialiasing);
-        chart_view->setFixedHeight(280);
+        chart_view->setFixedHeight(ui::scaled_px(280));
         chart_view->setStyleSheet(
             QString("background:%1; border:1px solid %2; border-radius:4px;").arg(bg_surface, border_dim));
 
@@ -485,7 +485,7 @@ void QuantModulePanel::display_backtest_result(const QJsonObject& payload) {
     // ── 5. Export button ───────────────────────────────────────────────────
     auto* export_btn = new QPushButton(tr("EXPORT JSON"));
     export_btn->setCursor(Qt::PointingHandCursor);
-    export_btn->setFixedHeight(28);
+    export_btn->setFixedHeight(ui::scaled_px(28));
     export_btn->setStyleSheet(QString("QPushButton { background:transparent; color:%1; border:1px solid %2;"
                                       "font-size:%3px; font-family:%4; padding:0 14px; border-radius:3px; }"
                                       "QPushButton:hover { background:rgba(255,255,255,0.05); }")

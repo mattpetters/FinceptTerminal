@@ -19,6 +19,7 @@
 
 #include "core/logging/Logger.h"
 #include "services/economics/EconomicsService.h"
+#include "ui/theme/Theme.h"
 
 #include <QHBoxLayout>
 #include <QJsonArray>
@@ -68,8 +69,8 @@ void NberPanel::build_controls(QHBoxLayout* thl) {
     dataset_combo_ = new QComboBox;
     for (const auto& d : kNberDatasets)
         dataset_combo_->addItem(d.label, d.command);
-    dataset_combo_->setFixedHeight(26);
-    dataset_combo_->setMinimumWidth(260);
+    dataset_combo_->setFixedHeight(ui::scaled_px(26));
+    dataset_combo_->setMinimumWidth(ui::scaled_px(260));
     dataset_combo_->setAccessibleName(tr("NBER dataset"));
 
     thl->addWidget(dataset_lbl_);

@@ -83,14 +83,14 @@ QWidget* QuantModulePanel::build_hft_panel() {
     auto* hft_exchange = new QComboBox(top_bar);
     hft_exchange->addItems({"binance", "kraken", "coinbase", "bybit", "okx", "hyperliquid"});
     hft_exchange->setStyleSheet(combo_ss());
-    hft_exchange->setFixedWidth(110);
+    hft_exchange->setFixedWidth(ui::scaled_px(110));
     combo_inputs_["hft_exchange"] = hft_exchange;
 
     auto* sym_lbl = new QLabel(tr("SYMBOL"), top_bar);
     sym_lbl->setStyleSheet(exch_lbl->styleSheet());
     auto* hft_symbol = new QLineEdit(top_bar);
     hft_symbol->setText("BTC/USDT");
-    hft_symbol->setFixedWidth(100);
+    hft_symbol->setFixedWidth(ui::scaled_px(100));
     hft_symbol->setStyleSheet(input_ss());
     hft_symbol->setToolTip(tr("e.g. BTC/USDT, ETH/USDT"));
     text_inputs_["hft_symbol"] = hft_symbol;
@@ -100,7 +100,7 @@ QWidget* QuantModulePanel::build_hft_panel() {
     auto* hft_depth = new QComboBox(top_bar);
     hft_depth->addItems({"10", "20", "50", "100"});
     hft_depth->setCurrentIndex(1);
-    hft_depth->setFixedWidth(60);
+    hft_depth->setFixedWidth(ui::scaled_px(60));
     hft_depth->setStyleSheet(combo_ss());
     combo_inputs_["hft_depth"] = hft_depth;
 
@@ -224,7 +224,7 @@ QWidget* QuantModulePanel::build_hft_panel() {
     bids_vl->setContentsMargins(0, 0, 0, 0);
     bids_vl->setSpacing(0);
     auto* bids_hdr = new QLabel(tr("  BIDS"), bids_frame);
-    bids_hdr->setFixedHeight(24);
+    bids_hdr->setFixedHeight(ui::scaled_px(24));
     bids_hdr->setStyleSheet(QString("color:%1; font-size:9px; font-weight:700; letter-spacing:1px;"
                                     "background:%2; border-bottom:1px solid %3;")
                                 .arg(ui::colors::POSITIVE(), ui::colors::BG_SURFACE(), ui::colors::BORDER_DIM()));
@@ -253,7 +253,7 @@ QWidget* QuantModulePanel::build_hft_panel() {
     asks_vl->setContentsMargins(0, 0, 0, 0);
     asks_vl->setSpacing(0);
     auto* asks_hdr = new QLabel(tr("  ASKS"), asks_frame);
-    asks_hdr->setFixedHeight(24);
+    asks_hdr->setFixedHeight(ui::scaled_px(24));
     asks_hdr->setStyleSheet(QString("color:%1; font-size:9px; font-weight:700; letter-spacing:1px;"
                                     "background:%2; border-bottom:1px solid %3;")
                                 .arg(ui::colors::NEGATIVE(), ui::colors::BG_SURFACE(), ui::colors::BORDER_DIM()));
@@ -493,7 +493,7 @@ QWidget* QuantModulePanel::build_hft_panel() {
     fills_table->setEditTriggers(QAbstractItemView::NoEditTriggers);
     fills_table->setSelectionMode(QAbstractItemView::NoSelection);
     fills_table->setShowGrid(false);
-    fills_table->setMaximumHeight(160);
+    fills_table->setMaximumHeight(ui::scaled_px(160));
     fills_table->setStyleSheet(
         QString("QTableWidget { background:%1; border:1px solid %2; }"
                 "QHeaderView::section { background:%3; color:%4; font-size:9px; font-weight:700;"

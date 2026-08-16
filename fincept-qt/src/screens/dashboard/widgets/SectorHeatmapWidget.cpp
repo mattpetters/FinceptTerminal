@@ -123,7 +123,7 @@ SectorHeatmapWidget::Cell& SectorHeatmapWidget::cell_at(int index) {
     while (cells_.size() <= index) {
         Cell c;
         c.frame = new QFrame(grid_container_);
-        c.frame->setMinimumSize(80, 40);
+        c.frame->setMinimumSize(ui::scaled_px(80), ui::scaled_px(40));
 
         auto* cl = new QVBoxLayout(c.frame);
         cl->setContentsMargins(4, 2, 4, 2);

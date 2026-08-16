@@ -222,7 +222,7 @@ void NotesScreen::build_ui() {
 
 QWidget* NotesScreen::build_category_sidebar() {
     auto* panel = new QWidget(this);
-    panel->setFixedWidth(200);
+    panel->setFixedWidth(ui::scaled_px(200));
     panel->setStyleSheet(QString("background: %1; border-right: 1px solid %2;").arg(BG_SURFACE(), BORDER_DIM()));
 
     auto* lay = new QVBoxLayout(panel);
@@ -231,7 +231,7 @@ QWidget* NotesScreen::build_category_sidebar() {
 
     // Header
     category_header_ = new QLabel(tr("  CATEGORIES"));
-    category_header_->setFixedHeight(34);
+    category_header_->setFixedHeight(ui::scaled_px(34));
     category_header_->setStyleSheet(QString("background: %1; color: %2; font-size: 12px; font-weight: 700; "
                                             "letter-spacing: 0.5px; border-bottom: 1px solid %3; padding-left: 12px; "
                                             "font-family: 'Consolas','Courier New',monospace;")
@@ -249,7 +249,7 @@ QWidget* NotesScreen::build_category_sidebar() {
 
     // Stats
     stats_label_ = new QLabel;
-    stats_label_->setFixedHeight(26);
+    stats_label_->setFixedHeight(ui::scaled_px(26));
     stats_label_->setAlignment(Qt::AlignCenter);
     stats_label_->setStyleSheet(QString("background: %1; color: %2; font-size: 11px; border-top: 1px solid %3; "
                                         "font-family: 'Consolas','Courier New',monospace;")
@@ -263,7 +263,7 @@ QWidget* NotesScreen::build_category_sidebar() {
 
 QWidget* NotesScreen::build_notes_list_panel() {
     auto* panel = new QWidget(this);
-    panel->setMinimumWidth(280);
+    panel->setMinimumWidth(ui::scaled_px(280));
     panel->setStyleSheet(QString("background: %1;").arg(BG_SURFACE()));
 
     auto* lay = new QVBoxLayout(panel);
@@ -272,7 +272,7 @@ QWidget* NotesScreen::build_notes_list_panel() {
 
     // Header with search + new button
     auto* toolbar = new QWidget(this);
-    toolbar->setFixedHeight(34);
+    toolbar->setFixedHeight(ui::scaled_px(34));
     toolbar->setStyleSheet(QString("background: %1; border-bottom: 1px solid %2;").arg(BG_RAISED(), BORDER_DIM()));
     auto* tl = new QHBoxLayout(toolbar);
     tl->setContentsMargins(8, 0, 8, 0);
@@ -281,12 +281,12 @@ QWidget* NotesScreen::build_notes_list_panel() {
     search_input_ = new QLineEdit;
     search_input_->setPlaceholderText(tr("Search notes..."));
     search_input_->setStyleSheet(kInput());
-    search_input_->setFixedHeight(28);
+    search_input_->setFixedHeight(ui::scaled_px(28));
     connect(search_input_, &QLineEdit::textChanged, this, &NotesScreen::on_search_changed);
     tl->addWidget(search_input_);
 
     new_btn_ = new QPushButton(tr("+ NEW"));
-    new_btn_->setFixedSize(70, 24);
+    new_btn_->setFixedSize(ui::scaled_px(70), ui::scaled_px(24));
     new_btn_->setStyleSheet(kActionBtn());
     connect(new_btn_, &QPushButton::clicked, this, &NotesScreen::on_new_note);
     tl->addWidget(new_btn_);
@@ -301,7 +301,7 @@ QWidget* NotesScreen::build_notes_list_panel() {
 
     // Footer count
     count_label_ = new QLabel(tr("%1 notes").arg(0));
-    count_label_->setFixedHeight(26);
+    count_label_->setFixedHeight(ui::scaled_px(26));
     count_label_->setAlignment(Qt::AlignCenter);
     count_label_->setStyleSheet(QString("background: %1; color: %2; font-size: 11px; border-top: 1px solid %3; "
                                         "font-family: 'Consolas','Courier New',monospace;")
@@ -438,7 +438,7 @@ QWidget* NotesScreen::build_editor_panel() {
     edit_title_ = new QLineEdit;
     edit_title_->setPlaceholderText(tr("Note title..."));
     edit_title_->setStyleSheet(kInput() + " QLineEdit { font-size: 16px; font-weight: 700; }");
-    edit_title_->setFixedHeight(28);
+    edit_title_->setFixedHeight(ui::scaled_px(28));
     edl->addWidget(edit_title_);
 
     // Metadata row

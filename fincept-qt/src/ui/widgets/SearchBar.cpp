@@ -5,7 +5,7 @@
 namespace fincept::ui {
 
 SearchBar::SearchBar(QWidget* parent) : QWidget(parent) {
-    setFixedHeight(32);
+    setFixedHeight(ui::scaled_px(32));
     setStyleSheet("background: transparent;");
 
     auto* hl = new QHBoxLayout(this);

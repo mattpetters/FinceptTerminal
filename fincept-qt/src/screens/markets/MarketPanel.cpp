@@ -25,7 +25,7 @@ namespace fincept::screens {
 MarketPanel::MarketPanel(const MarketPanelConfig& config, QWidget* parent) : QWidget(parent), config_(config) {
     if (config_.column_order.isEmpty())
         config_.column_order = default_market_columns();
-    setMinimumWidth(180);
+    setMinimumWidth(ui::scaled_px(180));
     setMinimumHeight(kHeaderH + kColHeaderH + kRowH * 4); // always room for at least 4 rows
     setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Ignored);
     build_ui();
@@ -57,7 +57,7 @@ void MarketPanel::build_ui() {
 
     auto make_hdr_btn = [](const QString& text) -> QPushButton* {
         auto* b = new QPushButton(text);
-        b->setFixedHeight(20);
+        b->setFixedHeight(ui::scaled_px(20));
         b->setCursor(Qt::PointingHandCursor);
         b->setFlat(true);
         return b;

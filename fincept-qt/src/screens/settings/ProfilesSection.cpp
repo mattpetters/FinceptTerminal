@@ -106,7 +106,7 @@ QWidget* ProfilesSection::build_content() {
             hl->addWidget(badge);
         } else {
             auto* switch_btn = new QPushButton(tr("Switch"));
-            switch_btn->setFixedWidth(72);
+            switch_btn->setFixedWidth(ui::scaled_px(72));
             switch_btn->setStyleSheet(btn_secondary_ss());
             switch_btn->setAccessibleName(tr("Switch to profile %1").arg(name));
             connect(switch_btn, &QPushButton::clicked, this, [this, name]() {

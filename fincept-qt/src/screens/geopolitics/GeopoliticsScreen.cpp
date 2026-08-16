@@ -156,7 +156,7 @@ void GeopoliticsScreen::build_ui() {
 // ── Top Bar ──────────────────────────────────────────────────────────────────
 QWidget* GeopoliticsScreen::build_top_bar() {
     auto* bar = new QWidget(this);
-    bar->setFixedHeight(48);
+    bar->setFixedHeight(ui::scaled_px(48));
     bar->setStyleSheet(
         QString("background:%1; border-bottom:1px solid %2;").arg(ui::colors::BG_RAISED(), ui::colors::BORDER_DIM()));
 
@@ -211,12 +211,12 @@ QWidget* GeopoliticsScreen::build_top_bar() {
     clock_label_->setText(tr("UTC %1").arg(QDateTime::currentDateTimeUtc().toString("HH:mm")));
 
     auto* div2 = new QWidget(bar);
-    div2->setFixedSize(1, 20);
+    div2->setFixedSize(1, ui::scaled_px(20));
     div2->setStyleSheet(QString("background:%1;").arg(ui::colors::BORDER_DIM()));
     hl->addWidget(div2);
 
     event_count_label_ = new QLabel(tr("0 EVENTS"), bar);
-    event_count_label_->setFixedHeight(22);
+    event_count_label_->setFixedHeight(ui::scaled_px(22));
     {
         QColor neg(ui::colors::NEGATIVE());
         auto neg_rgb = QString("%1,%2,%3").arg(neg.red()).arg(neg.green()).arg(neg.blue());
@@ -236,7 +236,7 @@ QWidget* GeopoliticsScreen::build_top_bar() {
 // ── Filter Panel ─────────────────────────────────────────────────────────────
 QWidget* GeopoliticsScreen::build_filter_panel() {
     auto* panel = new QWidget(this);
-    panel->setFixedWidth(220);
+    panel->setFixedWidth(ui::scaled_px(220));
     panel->setStyleSheet(
         QString("background:%1; border-right:1px solid %2;").arg(ui::colors::BG_SURFACE(), ui::colors::BORDER_DIM()));
 
@@ -379,7 +379,7 @@ QWidget* GeopoliticsScreen::build_filter_panel() {
 // ── Status Bar ───────────────────────────────────────────────────────────────
 QWidget* GeopoliticsScreen::build_status_bar() {
     auto* bar = new QWidget(this);
-    bar->setFixedHeight(26);
+    bar->setFixedHeight(ui::scaled_px(26));
     bar->setStyleSheet(
         QString("background:%1; border-top:1px solid %2;").arg(ui::colors::BG_RAISED(), ui::colors::BORDER_DIM()));
 
@@ -595,7 +595,7 @@ void GeopoliticsScreen::rebuild_legend(const QVector<services::geo::UniqueCatego
         // Square swatch — colored fill with a subtle darker outline so the
         // chip reads cleanly against the surface background.
         auto* swatch = new QWidget(row);
-        swatch->setFixedSize(11, 11);
+        swatch->setFixedSize(ui::scaled_px(11), ui::scaled_px(11));
         swatch->setStyleSheet(QString("background:%1; border:1px solid rgba(0,0,0,0.35);").arg(col_hex));
         rl->addWidget(swatch, 0, Qt::AlignVCenter);
 

@@ -81,7 +81,7 @@ TickerBar::TickerBar(QWidget* parent)
     hl->addWidget(edit_input_, 1);
 
     edit_ok_ = new QPushButton(tr("OK"), edit_bar_);
-    edit_ok_->setFixedWidth(32);
+    edit_ok_->setFixedWidth(ui::scaled_px(32));
     edit_ok_->setStyleSheet(QString("QPushButton { background:%1; color:%2; border:none;"
                                     " font-size:" + ui::fs(9) + "; font-weight:bold; padding:2px; }"
                                     "QPushButton:hover { background:%3; }")
@@ -90,7 +90,7 @@ TickerBar::TickerBar(QWidget* parent)
     hl->addWidget(edit_ok_);
 
     edit_cancel_ = new QPushButton("✕", edit_bar_);
-    edit_cancel_->setFixedWidth(24);
+    edit_cancel_->setFixedWidth(ui::scaled_px(24));
     edit_cancel_->setAccessibleName(tr("Cancel"));
     edit_ok_->setAccessibleName(tr("Apply ticker symbols"));
     setTabOrder(edit_input_, edit_ok_);

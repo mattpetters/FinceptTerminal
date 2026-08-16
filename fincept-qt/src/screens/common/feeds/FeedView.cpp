@@ -36,7 +36,7 @@ QString dot_color(FeedStatus s) {
 FeedView::FeedView(FeedSubscription sub, QWidget* parent) : QWidget(parent), sub_(std::move(sub)) {
     // Keep a sensible floor so several stacked feeds stay readable and overflow into
     // the panel's scroll area instead of collapsing to the header.
-    setMinimumHeight(160);
+    setMinimumHeight(ui::scaled_px(160));
 
     auto* root = new QVBoxLayout(this);
     root->setContentsMargins(0, 0, 0, 0);

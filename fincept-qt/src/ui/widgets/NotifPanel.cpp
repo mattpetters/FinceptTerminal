@@ -25,7 +25,7 @@ NotifPanel::NotifPanel(QWidget* parent) : QFrame(parent, Qt::Popup | Qt::Framele
 
     // ── Header ────────────────────────────────────────────────────────────────
     auto* header = new QWidget;
-    header->setFixedHeight(36);
+    header->setFixedHeight(ui::scaled_px(36));
     header->setStyleSheet(
         QString("background: %1; border-bottom: 1px solid %2;").arg(ui::colors::BG_RAISED(), ui::colors::BORDER_MED()));
 
@@ -114,7 +114,7 @@ void NotifPanel::refresh() {
         }();
 
         auto* row = new QWidget;
-        row->setFixedHeight(52);
+        row->setFixedHeight(ui::scaled_px(52));
         row->setStyleSheet(QString("QWidget { background: %1; border-bottom: 1px solid %2; }"
                                    "QWidget:hover { background: %3; }")
                                .arg(rec.read ? ui::colors::BG_SURFACE() : ui::colors::BG_RAISED(),
@@ -125,7 +125,7 @@ void NotifPanel::refresh() {
         rl->setSpacing(8);
 
         auto* dot = new QLabel("●");
-        dot->setFixedWidth(10);
+        dot->setFixedWidth(ui::scaled_px(10));
         dot->setStyleSheet(QString("color: %1; font-size: 9px; background: transparent;").arg(dot_color));
         rl->addWidget(dot, 0, Qt::AlignTop);
 

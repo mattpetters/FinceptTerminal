@@ -86,7 +86,7 @@ QString rpc_provider_label() {
 
 HoldingsBar::HoldingsBar(QWidget* parent) : QWidget(parent) {
     setObjectName(QStringLiteral("holdingsBar"));
-    setFixedHeight(56);
+    setFixedHeight(ui::scaled_px(56));
 
     build_ui();
     apply_theme();

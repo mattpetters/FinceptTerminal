@@ -78,7 +78,7 @@ FortAssetInputs build_fort_asset_row(const QString& key_prefix, QWidget* parent,
     per->addItems({"6mo", "1y", "2y", "3y", "5y", "10y", "max"});
     per->setCurrentText("1y");
     per->setStyleSheet(combo_ss());
-    per->setFixedWidth(80);
+    per->setFixedWidth(ui::scaled_px(80));
     combo_inputs[key_prefix + "_period"] = per;
 
     hl->addWidget(tk, 1);

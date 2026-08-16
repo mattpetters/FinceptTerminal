@@ -37,7 +37,7 @@ PendingOrdersPanel::PendingOrdersPanel(QWidget* parent) : QWidget(parent) {
     setObjectName("pendingOrdersPanel");
     // Frameless popup: auto-closes when the user clicks elsewhere.
     setWindowFlags(Qt::Popup);
-    setFixedSize(760, 380);
+    setFixedSize(ui::scaled_px(760), ui::scaled_px(380));
     build_ui();
 
     // Live updates — wire ActionCenter signals once, here (a popup has no
@@ -109,7 +109,7 @@ void PendingOrdersPanel::build_ui() {
     hlay->addWidget(account_caption_);
     account_combo_ = new QComboBox;
     account_combo_->setObjectName("acCombo");
-    account_combo_->setMinimumWidth(180);
+    account_combo_->setMinimumWidth(ui::scaled_px(180));
     hlay->addWidget(account_combo_);
 
     show_caption_ = new QLabel(tr("Show:"));

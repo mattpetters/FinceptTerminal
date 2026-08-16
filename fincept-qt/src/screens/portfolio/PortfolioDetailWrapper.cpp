@@ -30,7 +30,7 @@ void PortfolioDetailWrapper::build_ui() {
 
     // ── Header bar (36px) ────────────────────────────────────────────────────
     auto* header = new QWidget(this);
-    header->setFixedHeight(36);
+    header->setFixedHeight(ui::scaled_px(36));
     // Flat fill — DESIGN_SYSTEM §9 forbids gradients ("depth comes from
     // background layering only").
     header->setStyleSheet(QString("background:%1; border-bottom:1px solid %2;")
@@ -42,7 +42,7 @@ void PortfolioDetailWrapper::build_ui() {
 
     // Back button
     back_btn_ = new QPushButton(tr("\u2190 BACK"));
-    back_btn_->setFixedHeight(24);
+    back_btn_->setFixedHeight(ui::scaled_px(24));
     back_btn_->setCursor(Qt::PointingHandCursor);
     back_btn_->setStyleSheet(QString("QPushButton { background:transparent; color:%1; border:1px solid %1;"
                                      "  padding:0 10px; font-size:9px; font-weight:700; letter-spacing:0.5px; }"
@@ -58,7 +58,7 @@ void PortfolioDetailWrapper::build_ui() {
 
     // Vertical divider
     auto* div = new QWidget(this);
-    div->setFixedSize(1, 20);
+    div->setFixedSize(1, ui::scaled_px(20));
     div->setStyleSheet(QString("background:%1;").arg(ui::colors::BORDER_MED()));
     h_layout->addWidget(div);
 

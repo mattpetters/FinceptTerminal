@@ -17,7 +17,7 @@
 namespace fincept::workflow {
 
 NodePalette::NodePalette(QWidget* parent) : QWidget(parent) {
-    setFixedWidth(240);
+    setFixedWidth(ui::scaled_px(240));
     setObjectName("nodePalette");
     build_ui();
 }
@@ -29,7 +29,7 @@ void NodePalette::build_ui() {
 
     // ── Header ─────────────────────────────────────────────────────
     auto* header = new QWidget(this);
-    header->setFixedHeight(34);
+    header->setFixedHeight(ui::scaled_px(34));
     header->setStyleSheet(QString("background: %1;").arg(ui::colors::BG_HOVER()));
     auto* hl = new QHBoxLayout(header);
     hl->setContentsMargins(10, 0, 10, 0);
@@ -142,7 +142,7 @@ void NodePalette::rebuild_categories(const QString& filter) {
 
         // Category header
         auto* cat_header = new QWidget(this);
-        cat_header->setFixedHeight(26);
+        cat_header->setFixedHeight(ui::scaled_px(26));
         cat_header->setStyleSheet(QString("background: %1;").arg(ui::colors::BG_HOVER()));
         auto* chl = new QHBoxLayout(cat_header);
         chl->setContentsMargins(10, 0, 10, 0);
@@ -165,7 +165,7 @@ void NodePalette::rebuild_categories(const QString& filter) {
         for (const auto& n : filtered) {
             auto* btn = new QPushButton;
             btn->setObjectName(QStringLiteral("npNodeBtn"));
-            btn->setFixedHeight(32);
+            btn->setFixedHeight(ui::scaled_px(32));
             btn->setCursor(Qt::OpenHandCursor);
             btn->setToolTip(n.description);
             btn->setAccessibleName(tr("Add %1 node — drag onto the canvas").arg(n.display_name));
@@ -176,7 +176,7 @@ void NodePalette::rebuild_categories(const QString& filter) {
             bl->setSpacing(6);
 
             auto* icon = new QLabel(n.icon_text);
-            icon->setFixedWidth(20);
+            icon->setFixedWidth(ui::scaled_px(20));
             icon->setStyleSheet(QString("color: %1; font-family: Consolas; font-size: 10px;"
                                         "font-weight: bold;")
                                     .arg(accent));

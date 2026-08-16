@@ -86,7 +86,7 @@ static const QStringList kSnapshotSymbols = services::MarketDataService::global_
 // ── Constructor ──────────────────────────────────────────────────────────────
 
 MarketPulsePanel::MarketPulsePanel(QWidget* parent) : QWidget(parent) {
-    setMinimumWidth(180);
+    setMinimumWidth(ui::scaled_px(180));
     setAttribute(Qt::WA_StyledBackground, true);
     setAutoFillBackground(true);
     // Constrain preferred width so the QSplitter doesn't give this panel
@@ -344,7 +344,7 @@ void MarketPulsePanel::flush_render() {
 
 QWidget* MarketPulsePanel::build_header() {
     header_bar_ = new QWidget(this);
-    header_bar_->setFixedHeight(30);
+    header_bar_->setFixedHeight(ui::scaled_px(30));
     // Styling applied by refresh_theme()
 
     auto* hl = new QHBoxLayout(header_bar_);
@@ -358,7 +358,7 @@ QWidget* MarketPulsePanel::build_header() {
     hl->addStretch();
 
     header_live_dot_ = new QLabel;
-    header_live_dot_->setFixedSize(6, 6);
+    header_live_dot_->setFixedSize(ui::scaled_px(6), ui::scaled_px(6));
     hl->addWidget(header_live_dot_);
 
     return header_bar_;
@@ -367,7 +367,7 @@ QWidget* MarketPulsePanel::build_header() {
 QWidget* MarketPulsePanel::build_section_header(const QString& title, const QString& icon_char, const QString& color) {
     Q_UNUSED(color)
     auto* w = new QWidget(this);
-    w->setFixedHeight(26);
+    w->setFixedHeight(ui::scaled_px(26));
     // Styling applied by refresh_theme() via style_section lambda
 
     auto* hl = new QHBoxLayout(w);
@@ -428,7 +428,7 @@ QWidget* MarketPulsePanel::build_fear_greed_section() {
 
     // Gradient bar (red→green, themed)
     fg_gradient_bar_ = new QFrame;
-    fg_gradient_bar_->setFixedHeight(6);
+    fg_gradient_bar_->setFixedHeight(ui::scaled_px(6));
     vl->addWidget(fg_gradient_bar_);
 
     // Score row
@@ -495,7 +495,7 @@ QWidget* MarketPulsePanel::build_breadth_section() {
         rl->addWidget(top);
 
         auto* bar_container = new QWidget(this);
-        bar_container->setFixedHeight(4);
+        bar_container->setFixedHeight(ui::scaled_px(4));
         auto* bar_layout = new QHBoxLayout(bar_container);
         bar_layout->setContentsMargins(0, 0, 0, 0);
         bar_layout->setSpacing(0);
@@ -728,7 +728,7 @@ QWidget* MarketPulsePanel::build_market_hours_section() {
         hr.name_source_key = QString::fromUtf8(ex.name);
 
         hr.dot = new QLabel;
-        hr.dot->setFixedSize(5, 5);
+        hr.dot->setFixedSize(ui::scaled_px(5), ui::scaled_px(5));
         rl->addWidget(hr.dot);
 
         hr.status = new QLabel;

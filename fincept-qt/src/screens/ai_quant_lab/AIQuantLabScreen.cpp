@@ -78,7 +78,7 @@ void AIQuantLabScreen::build_ui() {
 
 QWidget* AIQuantLabScreen::build_top_bar() {
     top_bar_ = new QWidget(this);
-    top_bar_->setFixedHeight(40);
+    top_bar_->setFixedHeight(ui::scaled_px(40));
 
     auto* hl = new QHBoxLayout(top_bar_);
     hl->setContentsMargins(8, 0, 8, 0);
@@ -91,7 +91,7 @@ QWidget* AIQuantLabScreen::build_top_bar() {
 
     // Separator
     auto* div = new QWidget(top_bar_);
-    div->setFixedSize(1, 20);
+    div->setFixedSize(1, ui::scaled_px(20));
     div->setObjectName("aqTopDiv");
     hl->addWidget(div);
 
@@ -101,7 +101,7 @@ QWidget* AIQuantLabScreen::build_top_bar() {
     badge_scroll_->setVerticalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
     badge_scroll_->setFrameShape(QFrame::NoFrame);
     badge_scroll_->setWidgetResizable(true);
-    badge_scroll_->setFixedHeight(34);
+    badge_scroll_->setFixedHeight(ui::scaled_px(34));
 
     badge_bar_ = new QWidget(this);
     auto* bhl = new QHBoxLayout(badge_bar_);
@@ -114,7 +114,7 @@ QWidget* AIQuantLabScreen::build_top_bar() {
         btn->setToolTip(mod.label);
         btn->setCheckable(true);
         btn->setCursor(Qt::PointingHandCursor);
-        btn->setFixedHeight(26);
+        btn->setFixedHeight(ui::scaled_px(26));
         // Short labels ("FACTOR", "BTEST") are meaningless to a screen reader —
         // announce the full module name instead.
         btn->setAccessibleName(mod.label);
@@ -140,7 +140,7 @@ QWidget* AIQuantLabScreen::build_top_bar() {
 
 QWidget* AIQuantLabScreen::build_left_sidebar() {
     left_panel_ = new QWidget(this);
-    left_panel_->setFixedWidth(200);
+    left_panel_->setFixedWidth(ui::scaled_px(200));
 
     auto* vl = new QVBoxLayout(left_panel_);
     vl->setContentsMargins(0, 0, 0, 0);
@@ -149,7 +149,7 @@ QWidget* AIQuantLabScreen::build_left_sidebar() {
     // Header
     auto* header = new QWidget(left_panel_);
     header->setObjectName("aqSidebarHeader");
-    header->setFixedHeight(36);
+    header->setFixedHeight(ui::scaled_px(36));
     auto* hhl = new QHBoxLayout(header);
     hhl->setContentsMargins(12, 0, 12, 0);
     sidebar_title_ = new QLabel(header);
@@ -206,7 +206,7 @@ QWidget* AIQuantLabScreen::build_left_sidebar() {
 
 QWidget* AIQuantLabScreen::build_right_sidebar() {
     right_panel_ = new QWidget(this);
-    right_panel_->setFixedWidth(220);
+    right_panel_->setFixedWidth(ui::scaled_px(220));
 
     auto* vl = new QVBoxLayout(right_panel_);
     vl->setContentsMargins(12, 12, 12, 12);
@@ -279,7 +279,7 @@ QWidget* AIQuantLabScreen::build_right_sidebar() {
 
 QWidget* AIQuantLabScreen::build_status_bar() {
     status_bar_ = new QWidget(this);
-    status_bar_->setFixedHeight(24);
+    status_bar_->setFixedHeight(ui::scaled_px(24));
 
     auto* hl = new QHBoxLayout(status_bar_);
     hl->setContentsMargins(12, 0, 12, 0);

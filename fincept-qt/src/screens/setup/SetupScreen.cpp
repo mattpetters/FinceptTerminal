@@ -91,7 +91,7 @@ void SetupScreen::build_ui() {
     root->addStretch(2);
 
     auto* center = new QWidget(this);
-    center->setFixedWidth(640);
+    center->setFixedWidth(ui::scaled_px(640));
     auto* cl = new QVBoxLayout(center);
     cl->setSpacing(8);
 
@@ -133,7 +133,7 @@ void SetupScreen::build_ui() {
     cl->addSpacing(16);
 
     begin_btn_ = new QPushButton(center);
-    begin_btn_->setFixedHeight(46);
+    begin_btn_->setFixedHeight(ui::scaled_px(46));
     begin_btn_->setCursor(Qt::PointingHandCursor);
     begin_btn_->setStyleSheet(
         QString("QPushButton { background:%1; color:%2; border:none;"
@@ -162,21 +162,21 @@ void SetupScreen::build_ui() {
         QString("color:%1; font-family:%2; font-size:10px;").arg(colors::TEXT_SECONDARY(), fonts::DATA_FAMILY);
     elapsed_lbl_ = new QLabel(live_row_);
     elapsed_lbl_->setStyleSheet(stat_css);
-    elapsed_lbl_->setFixedWidth(120);
+    elapsed_lbl_->setFixedWidth(ui::scaled_px(120));
     live_hl->addWidget(elapsed_lbl_);
 
     down_lbl_ = new QLabel(QStringLiteral("↓ 0 B/s"), live_row_);
     down_lbl_->setStyleSheet(stat_css);
-    down_lbl_->setFixedWidth(110);
+    down_lbl_->setFixedWidth(ui::scaled_px(110));
     live_hl->addWidget(down_lbl_);
 
     up_lbl_ = new QLabel(QStringLiteral("↑ 0 B/s"), live_row_);
     up_lbl_->setStyleSheet(stat_css);
-    up_lbl_->setFixedWidth(110);
+    up_lbl_->setFixedWidth(ui::scaled_px(110));
     live_hl->addWidget(up_lbl_);
 
     sparkline_ = new fincept::ui::SpeedSparkline(live_row_);
-    sparkline_->setMinimumHeight(18);
+    sparkline_->setMinimumHeight(ui::scaled_px(18));
     sparkline_->set_line_color(QColor(kAccent));
     QColor accent_fill(kAccent);
     accent_fill.setAlpha(48);
@@ -193,7 +193,7 @@ void SetupScreen::build_ui() {
     cl->addWidget(summary_lbl_);
 
     skip_btn_ = new QPushButton(center);
-    skip_btn_->setFixedHeight(36);
+    skip_btn_->setFixedHeight(ui::scaled_px(36));
     skip_btn_->setCursor(Qt::PointingHandCursor);
     skip_btn_->setVisible(false);
     skip_btn_->setStyleSheet(
@@ -226,7 +226,7 @@ QWidget* SetupScreen::build_step_row(const QString& key) {
     hl->setSpacing(12);
 
     auto* label_col = new QWidget(row);
-    label_col->setFixedWidth(220);
+    label_col->setFixedWidth(ui::scaled_px(220));
     auto* label_vl = new QVBoxLayout(label_col);
     label_vl->setContentsMargins(0, 0, 0, 0);
     label_vl->setSpacing(2);
@@ -247,14 +247,14 @@ QWidget* SetupScreen::build_step_row(const QString& key) {
     bar->setRange(0, 100);
     bar->setValue(0);
     bar->setTextVisible(false);
-    bar->setFixedHeight(10);
+    bar->setFixedHeight(ui::scaled_px(10));
     bar->setStyleSheet(QString("QProgressBar { background:%1; border:1px solid %2; border-radius:5px; }"
                                "QProgressBar::chunk { background:%3; border-radius:5px; }")
                            .arg(colors::BG_RAISED(), colors::BORDER_DIM(), kAccent));
     hl->addWidget(bar, 1);
 
     auto* status = new QLabel(row);
-    status->setFixedWidth(72);
+    status->setFixedWidth(ui::scaled_px(72));
     status->setAlignment(Qt::AlignRight | Qt::AlignVCenter);
     status->setStyleSheet(
         QString("color:%1; font-family:%2; font-size:9px;").arg(colors::TEXT_TERTIARY(), fonts::DATA_FAMILY));

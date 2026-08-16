@@ -372,7 +372,7 @@ void EquityBottomPanel::setup_positions_tab() {
         auto* b = new QPushButton(QString::fromUtf8("✕"));
         b->setCursor(Qt::PointingHandCursor);
         b->setEnabled(false);
-        b->setFixedHeight(18);
+        b->setFixedHeight(ui::scaled_px(18));
         b->setToolTip(tip);
         b->setStyleSheet(QString("QPushButton{background:transparent;color:%1;border:1px solid %1;"
                                  "padding:0 6px;font-size:10px;font-weight:700;border-radius:2px;}"
@@ -1061,7 +1061,7 @@ QWidget* EquityBottomPanel::make_positions_action_cell(const QString& symbol, co
     // Direction is colour-coded (green = buy/cover, red = sell) so a wrong-way
     // click on an exit button is visually obvious before it is pressed.
     sell->setProperty("act", exit_is_buy ? "cover" : "sell");
-    sell->setFixedHeight(18);
+    sell->setFixedHeight(ui::scaled_px(18));
     sell->setCursor(Qt::PointingHandCursor);
     sell->setAccessibleName(exit_is_buy ? tr("Buy to cover %1").arg(symbol) : tr("Sell to exit %1").arg(symbol));
     sell->setToolTip(exit_is_buy
@@ -1082,7 +1082,7 @@ QWidget* EquityBottomPanel::make_positions_action_cell(const QString& symbol, co
         auto* cnc = new QPushButton(tr("→ CNC"));
         cnc->setObjectName("eqTableBtn");
         cnc->setProperty("act", "cnc");
-        cnc->setFixedHeight(18);
+        cnc->setFixedHeight(ui::scaled_px(18));
         cnc->setCursor(Qt::PointingHandCursor);
         cnc->setAccessibleName(tr("Convert %1 to delivery").arg(symbol));
         cnc->setToolTip(tr("Convert to CNC delivery (carry overnight, locks full cash)"));
@@ -1387,7 +1387,7 @@ void EquityBottomPanel::set_holdings(const QVector<trading::BrokerHolding>& hold
             sell_btn = new QPushButton(tr("SELL"));
             sell_btn->setObjectName("eqTableBtn");
             sell_btn->setProperty("act", "sell");
-            sell_btn->setFixedHeight(18);
+            sell_btn->setFixedHeight(ui::scaled_px(18));
             sell_btn->setCursor(Qt::PointingHandCursor);
             connect(sell_btn, &QPushButton::clicked, this, [this, sell_btn]() {
                 const QString sym = sell_btn->property("fnSymbol").toString();
@@ -1467,7 +1467,7 @@ void EquityBottomPanel::set_orders(const QVector<trading::BrokerOrderInfo>& orde
             auto* btn = new QPushButton(tr("EDIT"));
             btn->setObjectName("eqTableBtn");
             btn->setProperty("act", "edit");
-            btn->setFixedHeight(18);
+            btn->setFixedHeight(ui::scaled_px(18));
             btn->setAccessibleName(tr("Modify order %1").arg(o.order_id.left(12)));
             btn->setCursor(Qt::PointingHandCursor);
             const QString oid = o.order_id;
@@ -1477,7 +1477,7 @@ void EquityBottomPanel::set_orders(const QVector<trading::BrokerOrderInfo>& orde
                 // Show inline edit dialog
                 auto* dlg = new QDialog(this);
                 dlg->setWindowTitle(tr("Modify Order"));
-                dlg->setFixedWidth(280);
+                dlg->setFixedWidth(ui::scaled_px(280));
                 dlg->setStyleSheet(QString("QDialog { background: %1; color: %2; }"
                                            "QLabel { color: %3; font-size: 11px; }"
                                            "QLineEdit { background: %4; border: 1px solid %5; "
@@ -1544,7 +1544,7 @@ void EquityBottomPanel::set_orders(const QVector<trading::BrokerOrderInfo>& orde
             auto* cancel_row_btn = new QPushButton(tr("CANCEL"));
             cancel_row_btn->setObjectName("eqTableBtn");
             cancel_row_btn->setProperty("act", "cancel");
-            cancel_row_btn->setFixedHeight(18);
+            cancel_row_btn->setFixedHeight(ui::scaled_px(18));
             cancel_row_btn->setAccessibleName(tr("Cancel order %1").arg(o.order_id.left(12)));
             cancel_row_btn->setCursor(Qt::PointingHandCursor);
             const QString cancel_oid = o.order_id;
@@ -1698,7 +1698,7 @@ void EquityBottomPanel::setup_calendar_tab() {
     // Clock status banner
     auto* banner = new QWidget(this);
     banner->setObjectName("calClockBanner");
-    banner->setFixedHeight(28);
+    banner->setFixedHeight(ui::scaled_px(28));
     banner->setStyleSheet(QString("QWidget#calClockBanner { background: %1; border-bottom: 1px solid %2; }")
                               .arg(fincept::ui::colors::BG_BASE())
                               .arg(fincept::ui::colors::BORDER_DIM()));

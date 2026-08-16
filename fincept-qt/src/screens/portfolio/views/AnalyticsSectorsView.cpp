@@ -211,7 +211,7 @@ QWidget* AnalyticsSectorsView::build_overview_tab() {
     // Donut card
     auto* donut_card = new QWidget(page);
     donut_card->setStyleSheet(QString("background:%1; border:1px solid %2;").arg(surface, border));
-    donut_card->setFixedWidth(320);
+    donut_card->setFixedWidth(ui::scaled_px(320));
     auto* donut_lay = new QVBoxLayout(donut_card);
     donut_lay->setContentsMargins(14, 14, 14, 14);
     donut_lay->setSpacing(8);
@@ -230,7 +230,7 @@ QWidget* AnalyticsSectorsView::build_overview_tab() {
     chart->setAnimationOptions(QChart::NoAnimation);
     donut_view_ = new QChartView(chart);
     donut_view_->setRenderHint(QPainter::Antialiasing);
-    donut_view_->setFixedHeight(220);
+    donut_view_->setFixedHeight(ui::scaled_px(220));
     donut_view_->setStyleSheet("border:none; background:transparent;");
 
     // Overlay label at the centre of the donut. The chart widget is in a
@@ -880,7 +880,7 @@ void AnalyticsSectorsView::update_correlation() {
 
             auto* cell = new QLabel(have ? QString::number(corr, 'f', 2) : QStringLiteral("—"));
             cell->setAlignment(Qt::AlignCenter);
-            cell->setFixedSize(54, 26);
+            cell->setFixedSize(ui::scaled_px(54), ui::scaled_px(26));
 
             QColor bg;
             QString fg;

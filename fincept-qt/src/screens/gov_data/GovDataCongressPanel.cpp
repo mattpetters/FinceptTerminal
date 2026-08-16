@@ -119,7 +119,7 @@ void GovDataCongressPanel::build_ui() {
 QWidget* GovDataCongressPanel::build_toolbar() {
     auto* bar = new QWidget(this);
     bar->setObjectName("govPanelToolbar");
-    bar->setFixedHeight(36);
+    bar->setFixedHeight(ui::scaled_px(36));
 
     auto* hl = new QHBoxLayout(bar);
     hl->setContentsMargins(10, 0, 10, 0);
@@ -163,7 +163,7 @@ QWidget* GovDataCongressPanel::build_toolbar() {
     congress_num_ = new QSpinBox;
     congress_num_->setRange(1, 200);
     congress_num_->setValue(118);
-    congress_num_->setFixedHeight(26);
+    congress_num_->setFixedHeight(ui::scaled_px(26));
     hl->addWidget(congress_num_);
 
     hl->addSpacing(10);
@@ -183,7 +183,7 @@ QWidget* GovDataCongressPanel::build_toolbar() {
     bill_type_combo_->addItem(QString(), "sconres");
     bill_type_combo_->addItem(QString(), "hres");
     bill_type_combo_->addItem(QString(), "sres");
-    bill_type_combo_->setFixedHeight(26);
+    bill_type_combo_->setFixedHeight(ui::scaled_px(26));
     hl->addWidget(bill_type_combo_);
 
     hl->addStretch(1);

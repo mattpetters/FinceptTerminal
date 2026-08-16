@@ -138,7 +138,7 @@ void MAAnalyticsScreen::build_ui() {
 // ── Top Nav Bar ──────────────────────────────────────────────────────────────
 QWidget* MAAnalyticsScreen::build_top_bar() {
     auto* bar = new QWidget(this);
-    bar->setFixedHeight(44);
+    bar->setFixedHeight(ui::scaled_px(44));
     top_bar_ = bar;
 
     auto* hl = new QHBoxLayout(bar);
@@ -147,12 +147,12 @@ QWidget* MAAnalyticsScreen::build_top_bar() {
 
     // Branding badge
     brand_label_ = new QLabel(tr("M&A ANALYTICS"), bar);
-    brand_label_->setFixedHeight(22);
+    brand_label_->setFixedHeight(ui::scaled_px(22));
     hl->addWidget(brand_label_);
 
     // Divider
     auto* div = new QWidget(bar);
-    div->setFixedSize(1, 20);
+    div->setFixedSize(1, ui::scaled_px(20));
     div->setObjectName("maTopDivider");
     hl->addWidget(div);
 
@@ -163,7 +163,7 @@ QWidget* MAAnalyticsScreen::build_top_bar() {
         btn->setToolTip(mod.label);
         btn->setAccessibleName(mod.label);
         btn->setCursor(Qt::PointingHandCursor);
-        btn->setFixedHeight(22);
+        btn->setFixedHeight(ui::scaled_px(22));
         connect(btn, &QPushButton::clicked, this, [this, i]() { on_module_selected(i); });
         hl->addWidget(btn);
         quick_buttons_.append(btn);
@@ -173,7 +173,7 @@ QWidget* MAAnalyticsScreen::build_top_bar() {
 
     // Ready badge
     ready_label_ = new QLabel(tr("READY"), bar);
-    ready_label_->setFixedHeight(22);
+    ready_label_->setFixedHeight(ui::scaled_px(22));
     hl->addWidget(ready_label_);
 
     subtitle_label_ = new QLabel(tr("CORPORATE FINANCE TOOLKIT"), bar);
@@ -185,7 +185,7 @@ QWidget* MAAnalyticsScreen::build_top_bar() {
 // ── Left Sidebar ─────────────────────────────────────────────────────────────
 QWidget* MAAnalyticsScreen::build_left_sidebar() {
     auto* panel = new QWidget(this);
-    panel->setFixedWidth(200);
+    panel->setFixedWidth(ui::scaled_px(200));
 
     auto* vl = new QVBoxLayout(panel);
     vl->setContentsMargins(0, 0, 0, 0);
@@ -193,7 +193,7 @@ QWidget* MAAnalyticsScreen::build_left_sidebar() {
 
     // Header
     auto* header = new QWidget(panel);
-    header->setFixedHeight(36);
+    header->setFixedHeight(ui::scaled_px(36));
     header->setObjectName("maLeftHeader");
     auto* hhl = new QHBoxLayout(header);
     hhl->setContentsMargins(12, 0, 12, 0);
@@ -244,7 +244,7 @@ QWidget* MAAnalyticsScreen::build_left_sidebar() {
 // ── Right Sidebar ────────────────────────────────────────────────────────────
 QWidget* MAAnalyticsScreen::build_right_sidebar() {
     auto* panel = new QWidget(this);
-    panel->setFixedWidth(220);
+    panel->setFixedWidth(ui::scaled_px(220));
 
     auto* vl = new QVBoxLayout(panel);
     vl->setContentsMargins(0, 0, 0, 0);
@@ -252,7 +252,7 @@ QWidget* MAAnalyticsScreen::build_right_sidebar() {
 
     // Header
     auto* header = new QWidget(panel);
-    header->setFixedHeight(36);
+    header->setFixedHeight(ui::scaled_px(36));
     header->setObjectName("maRightHeader");
     auto* hhl = new QHBoxLayout(header);
     hhl->setContentsMargins(12, 0, 12, 0);
@@ -352,7 +352,7 @@ QWidget* MAAnalyticsScreen::build_right_sidebar() {
 // ── Status Bar ───────────────────────────────────────────────────────────────
 QWidget* MAAnalyticsScreen::build_status_bar() {
     auto* bar = new QWidget(this);
-    bar->setFixedHeight(24);
+    bar->setFixedHeight(ui::scaled_px(24));
 
     auto* hl = new QHBoxLayout(bar);
     hl->setContentsMargins(12, 0, 12, 0);

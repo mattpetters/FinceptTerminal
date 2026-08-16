@@ -43,7 +43,7 @@ void ConflictMonitorPanel::build_ui() {
 
     auto* map_toolbar = new QWidget(map_container);
     map_toolbar->setObjectName("gpMapToolbar");
-    map_toolbar->setFixedHeight(32);
+    map_toolbar->setFixedHeight(ui::scaled_px(32));
     map_toolbar->setStyleSheet(QString("#gpMapToolbar { background:%1; border-bottom:1px solid %2; }")
                                    .arg(ui::colors::BG_RAISED(), ui::colors::BORDER_MED()));
     auto* mt_hl = new QHBoxLayout(map_toolbar);
@@ -51,7 +51,7 @@ void ConflictMonitorPanel::build_ui() {
     mt_hl->setSpacing(8);
 
     auto* map_accent = new QLabel(map_toolbar);
-    map_accent->setFixedSize(3, 12);
+    map_accent->setFixedSize(3, ui::scaled_px(12));
     map_accent->setStyleSheet(QString("background:%1; border-radius:1px;").arg(ui::colors::AMBER()));
     mt_hl->addWidget(map_accent);
 
@@ -70,7 +70,7 @@ void ConflictMonitorPanel::build_ui() {
 
     map_type_combo_ = new QComboBox(map_toolbar);
     map_type_combo_->setCursor(Qt::PointingHandCursor);
-    map_type_combo_->setFixedWidth(132);
+    map_type_combo_->setFixedWidth(ui::scaled_px(132));
     map_type_combo_->setStyleSheet(
         QString("QComboBox { background:%1; color:%2; border:1px solid %3; border-radius:2px;"
                 "font-family:%6; font-size:%7px; font-weight:700; padding:3px 8px; }"
@@ -91,7 +91,7 @@ void ConflictMonitorPanel::build_ui() {
     mc_vl->addWidget(map_toolbar);
 
     map_widget_ = new fincept::ui::WorldMapWidget(map_container);
-    map_widget_->setMinimumHeight(280);
+    map_widget_->setMinimumHeight(ui::scaled_px(280));
     mc_vl->addWidget(map_widget_, 1);
 
     left_splitter->addWidget(map_container);
@@ -229,7 +229,7 @@ void ConflictMonitorPanel::build_ui() {
     });
     left_splitter->addWidget(events_table_);
 
-    events_table_->setMinimumHeight(180);
+    events_table_->setMinimumHeight(ui::scaled_px(180));
     left_splitter->setStretchFactor(0, 5);
     left_splitter->setStretchFactor(1, 5);
     // Initial split — keeps the map at a useful height even before the user
@@ -244,7 +244,7 @@ void ConflictMonitorPanel::build_ui() {
 // ── Sidebar: scrollable column with overview, top categories, hotspots, event details
 QWidget* ConflictMonitorPanel::build_sidebar() {
     auto* sidebar = new QWidget(this);
-    sidebar->setFixedWidth(280);
+    sidebar->setFixedWidth(ui::scaled_px(280));
     sidebar->setStyleSheet(
         QString("background:%1; border-left:1px solid %2;").arg(ui::colors::BG_SURFACE(), ui::colors::BORDER_DIM()));
 
@@ -708,7 +708,7 @@ void ConflictMonitorPanel::update_stats(const QVector<NewsEvent>& events) {
         tl->setSpacing(6);
 
         auto* dot = new QWidget(top);
-        dot->setFixedSize(8, 8);
+        dot->setFixedSize(ui::scaled_px(8), ui::scaled_px(8));
         dot->setStyleSheet(QString("background:%1; border-radius:4px;").arg(col_hex));
         tl->addWidget(dot, 0, Qt::AlignVCenter);
 
@@ -731,7 +731,7 @@ void ConflictMonitorPanel::update_stats(const QVector<NewsEvent>& events) {
 
         // Proportional bar (track + fill)
         auto* track = new QWidget(row);
-        track->setFixedHeight(4);
+        track->setFixedHeight(ui::scaled_px(4));
         track->setStyleSheet(QString("background:rgba(%1,0.10); border:none;").arg(col_rgb));
         auto* trackHl = new QHBoxLayout(track);
         trackHl->setContentsMargins(0, 0, 0, 0);
@@ -739,7 +739,7 @@ void ConflictMonitorPanel::update_stats(const QVector<NewsEvent>& events) {
 
         auto* fill = new QWidget(track);
         fill->setStyleSheet(QString("background:%1; border:none;").arg(col_hex));
-        fill->setFixedHeight(4);
+        fill->setFixedHeight(ui::scaled_px(4));
         trackHl->addWidget(fill, qMax(1, int(pct * 1000)));
         trackHl->addStretch(qMax(0, int((1.0 - pct) * 1000)));
 
@@ -801,7 +801,7 @@ void ConflictMonitorPanel::update_hotspots(const QVector<NewsEvent>& events) {
         tl->setSpacing(6);
 
         auto* rank = new QLabel(QString("%1.").arg(i + 1), top);
-        rank->setFixedWidth(18);
+        rank->setFixedWidth(ui::scaled_px(18));
         rank->setStyleSheet(QString("color:%1; font-size:%2px; font-weight:700; font-family:%3;"
                                     "background:transparent; border:none;")
                                 .arg(ui::colors::TEXT_TERTIARY())

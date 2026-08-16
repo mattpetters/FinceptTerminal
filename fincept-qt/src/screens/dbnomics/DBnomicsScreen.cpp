@@ -128,8 +128,8 @@ void DBnomicsScreen::build_ui() {
 
     // Left sidebar
     selection_panel_ = new DBnomicsSelectionPanel(content_widget);
-    selection_panel_->setMinimumWidth(220);
-    selection_panel_->setMaximumWidth(340);
+    selection_panel_->setMinimumWidth(ui::scaled_px(220));
+    selection_panel_->setMaximumWidth(ui::scaled_px(340));
     content_hl->addWidget(selection_panel_);
 
     // Right panel
@@ -140,7 +140,7 @@ void DBnomicsScreen::build_ui() {
 
     // View toggle bar (36px)
     auto* toggle_bar = new QWidget(right_widget);
-    toggle_bar->setFixedHeight(36);
+    toggle_bar->setFixedHeight(ui::scaled_px(36));
     toggle_bar->setStyleSheet(QString("background:%1; border-bottom:1px solid %2;")
                                   .arg(ui::colors::BG_RAISED())
                                   .arg(ui::colors::BORDER_MED()));
@@ -204,7 +204,7 @@ void DBnomicsScreen::build_ui() {
 
     chart_type_combo_ = new QComboBox(toggle_bar);
     chart_type_combo_->addItems({tr("LINE"), tr("AREA"), tr("BAR"), tr("SCATTER")});
-    chart_type_combo_->setFixedHeight(26);
+    chart_type_combo_->setFixedHeight(ui::scaled_px(26));
     chart_type_combo_->setStyleSheet(
         QString("QComboBox { background:%1; color:%2; border:1px solid %3;"
                 " font-family:%4; font-size:11px; padding:0 6px; }"
@@ -243,8 +243,8 @@ void DBnomicsScreen::build_ui() {
 
     chart_widget_ = new DBnomicsChartWidget(single_splitter);
     data_table_ = new DBnomicsDataTable(single_splitter);
-    chart_widget_->setMinimumHeight(120);
-    data_table_->setMinimumHeight(150);
+    chart_widget_->setMinimumHeight(ui::scaled_px(120));
+    data_table_->setMinimumHeight(ui::scaled_px(150));
 
     single_splitter->addWidget(chart_widget_);
     single_splitter->addWidget(data_table_);
@@ -302,7 +302,7 @@ void DBnomicsScreen::build_ui() {
 
     // ── Status bar (28px) ─────────────────────────────────────────────────────
     auto* status_bar = new QWidget(this);
-    status_bar->setFixedHeight(28);
+    status_bar->setFixedHeight(ui::scaled_px(28));
     status_bar->setStyleSheet(
         QString("background:%1; border-top:1px solid %2;").arg(ui::colors::BG_RAISED()).arg(ui::colors::BORDER_DIM()));
 
@@ -344,7 +344,7 @@ void DBnomicsScreen::build_ui() {
 // ─────────────────────────────────────────────────────────────────────────────
 QWidget* DBnomicsScreen::build_toolbar() {
     auto* toolbar = new QWidget(this);
-    toolbar->setFixedHeight(44);
+    toolbar->setFixedHeight(ui::scaled_px(44));
     toolbar->setStyleSheet(QString("background:%1; border-bottom:1px solid %2;")
                                .arg(ui::colors::BG_RAISED())
                                .arg(ui::colors::BORDER_MED()));
@@ -918,8 +918,8 @@ void DBnomicsScreen::rebuild_comparison_view() {
 
         // ── Card ─────────────────────────────────────────────────────────────
         auto* card = new QWidget(grid_widget);
-        card->setMinimumHeight(260);
-        card->setMinimumWidth(320); // ensure Y-axis labels always have room
+        card->setMinimumHeight(ui::scaled_px(260));
+        card->setMinimumWidth(ui::scaled_px(320)); // ensure Y-axis labels always have room
         card->setObjectName("slotCard");
         card->setStyleSheet(QString("QWidget#slotCard { background:%1; border:1px solid %2; }")
                                 .arg(ui::colors::BG_SURFACE(), ui::colors::BORDER_DIM()));
@@ -930,7 +930,7 @@ void DBnomicsScreen::rebuild_comparison_view() {
 
         // ── Card header (32px) ────────────────────────────────────────────────
         auto* header = new QWidget(card);
-        header->setFixedHeight(32);
+        header->setFixedHeight(ui::scaled_px(32));
         header->setObjectName("cardHeader");
         header->setStyleSheet(QString("QWidget#cardHeader { background:%1; border-bottom:1px solid %2; }")
                                   .arg(ui::colors::BG_RAISED(), ui::colors::BORDER_DIM()));
@@ -959,7 +959,7 @@ void DBnomicsScreen::rebuild_comparison_view() {
         auto* chart_combo = new QComboBox(header);
         chart_combo->addItems({tr("LINE"), tr("AREA"), tr("BAR"), tr("SCATTER")});
         chart_combo->setCurrentIndex(static_cast<int>(slot.chart_type));
-        chart_combo->setFixedHeight(22);
+        chart_combo->setFixedHeight(ui::scaled_px(22));
         chart_combo->setStyleSheet(
             QString("QComboBox { background:%1; color:%2; border:1px solid %3;"
                     " font-family:%4; font-size:10px; padding:0 4px; }"
@@ -983,8 +983,8 @@ void DBnomicsScreen::rebuild_comparison_view() {
         auto* chart = new DBnomicsChartWidget(card_splitter);
         chart->set_compact(true); // tighter margins + no legend for grid slots
         auto* table = new DBnomicsDataTable(card_splitter);
-        chart->setMinimumHeight(80);
-        table->setMinimumHeight(80);
+        chart->setMinimumHeight(ui::scaled_px(80));
+        table->setMinimumHeight(ui::scaled_px(80));
 
         if (!slot.series.isEmpty()) {
             chart->set_data(slot.series, slot.chart_type);

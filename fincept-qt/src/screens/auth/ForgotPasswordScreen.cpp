@@ -95,8 +95,8 @@ ForgotPasswordScreen::ForgotPasswordScreen(QWidget* parent) : QWidget(parent) {
     root->addLayout(overlay, 1);
 
     pages_ = new QStackedWidget;
-    pages_->setMinimumWidth(480);
-    pages_->setMaximumWidth(620);
+    pages_->setMinimumWidth(ui::scaled_px(480));
+    pages_->setMaximumWidth(ui::scaled_px(620));
     pages_->setStyleSheet("background: transparent;");
 
     build_email_page();
@@ -196,13 +196,13 @@ void ForgotPasswordScreen::build_email_page() {
 
     // Header
     auto* header = new QWidget(this);
-    header->setFixedHeight(38);
+    header->setFixedHeight(ui::scaled_px(38));
     header->setStyleSheet(QString("background: %1; border: none;").arg(ui::colors::BG_RAISED()));
     auto* hl = new QHBoxLayout(header);
     hl->setContentsMargins(14, 0, 14, 0);
 
     auto* back = new QPushButton(QStringLiteral("<"));
-    back->setFixedSize(24, 24);
+    back->setFixedSize(ui::scaled_px(24), ui::scaled_px(24));
     back->setStyleSheet(QString("QPushButton { color: %1; background: transparent; border: none;"
                                 "  font-size: 16px; font-family: 'Consolas','Courier New',monospace; }"
                                 "QPushButton:hover { color: %2; }")
@@ -231,7 +231,7 @@ void ForgotPasswordScreen::build_email_page() {
     vl->addWidget(email_lbl_);
 
     email_input_ = new QLineEdit;
-    email_input_->setFixedHeight(34);
+    email_input_->setFixedHeight(ui::scaled_px(34));
     email_input_->setStyleSheet(input_style());
     vl->addWidget(email_input_);
 
@@ -246,7 +246,7 @@ void ForgotPasswordScreen::build_email_page() {
     vl->addWidget(error_label_);
 
     send_btn_ = new QPushButton;
-    send_btn_->setFixedHeight(32);
+    send_btn_->setFixedHeight(ui::scaled_px(32));
     send_btn_->setStyleSheet(btn_primary());
     connect(send_btn_, &QPushButton::clicked, this, &ForgotPasswordScreen::on_send_code);
     connect(email_input_, &QLineEdit::returnPressed, this, &ForgotPasswordScreen::on_send_code);
@@ -283,7 +283,7 @@ void ForgotPasswordScreen::build_otp_sent_page() {
     vl->setSpacing(10);
 
     auto* header = new QWidget(this);
-    header->setFixedHeight(38);
+    header->setFixedHeight(ui::scaled_px(38));
     header->setStyleSheet(QString("background: %1; border: none;").arg(ui::colors::BG_RAISED()));
     auto* hl = new QHBoxLayout(header);
     hl->setContentsMargins(14, 0, 14, 0);
@@ -305,7 +305,7 @@ void ForgotPasswordScreen::build_otp_sent_page() {
     vl->addWidget(make_separator());
 
     sent_continue_btn_ = new QPushButton;
-    sent_continue_btn_->setFixedHeight(32);
+    sent_continue_btn_->setFixedHeight(ui::scaled_px(32));
     sent_continue_btn_->setStyleSheet(btn_primary());
     connect(sent_continue_btn_, &QPushButton::clicked, this, [this]() { pages_->setCurrentIndex(2); });
     vl->addWidget(sent_continue_btn_);
@@ -345,7 +345,7 @@ void ForgotPasswordScreen::build_reset_page() {
     vl->setSpacing(10);
 
     auto* header = new QWidget(this);
-    header->setFixedHeight(38);
+    header->setFixedHeight(ui::scaled_px(38));
     header->setStyleSheet(QString("background: %1; border: none;").arg(ui::colors::BG_RAISED()));
     auto* hl = new QHBoxLayout(header);
     hl->setContentsMargins(14, 0, 14, 0);
@@ -366,7 +366,7 @@ void ForgotPasswordScreen::build_reset_page() {
         label_out->setStyleSheet(label_style());
         vl->addWidget(label_out);
         auto* input = new QLineEdit;
-        input->setFixedHeight(34);
+        input->setFixedHeight(ui::scaled_px(34));
         input->setStyleSheet(input_style());
         if (is_password)
             input->setEchoMode(QLineEdit::Password);
@@ -397,7 +397,7 @@ void ForgotPasswordScreen::build_reset_page() {
     });
 
     reset_btn_ = new QPushButton;
-    reset_btn_->setFixedHeight(32);
+    reset_btn_->setFixedHeight(ui::scaled_px(32));
     reset_btn_->setStyleSheet(btn_primary());
     connect(reset_btn_, &QPushButton::clicked, this, &ForgotPasswordScreen::on_reset_password);
     vl->addWidget(reset_btn_);
@@ -437,7 +437,7 @@ void ForgotPasswordScreen::build_success_page() {
     vl->setAlignment(Qt::AlignCenter);
 
     auto* header = new QWidget(this);
-    header->setFixedHeight(38);
+    header->setFixedHeight(ui::scaled_px(38));
     header->setStyleSheet(QString("background: %1; border: none;").arg(ui::colors::BG_RAISED()));
     auto* hl = new QHBoxLayout(header);
     hl->setContentsMargins(14, 0, 14, 0);
@@ -467,7 +467,7 @@ void ForgotPasswordScreen::build_success_page() {
     vl->addWidget(make_separator());
 
     success_continue_btn_ = new QPushButton;
-    success_continue_btn_->setFixedHeight(32);
+    success_continue_btn_->setFixedHeight(ui::scaled_px(32));
     success_continue_btn_->setStyleSheet(btn_primary());
     connect(success_continue_btn_, &QPushButton::clicked, this, [this]() {
         pages_->setCurrentIndex(0);

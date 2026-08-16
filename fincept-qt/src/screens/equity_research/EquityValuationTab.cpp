@@ -87,7 +87,7 @@ void EquityValuationTab::build_dcf_section(QVBoxLayout* parent) {
 
         auto* lbl = new QLabel(tr(label_key));
         lbl->setStyleSheet(QString("color:%1; font-size:11px;").arg(ui::colors::TEXT_SECONDARY()));
-        lbl->setFixedWidth(130);
+        lbl->setFixedWidth(ui::scaled_px(130));
         i18n_labels_[lbl] = label_key;
 
         auto* spin = new QDoubleSpinBox;
@@ -95,7 +95,7 @@ void EquityValuationTab::build_dcf_section(QVBoxLayout* parent) {
         spin->setValue(def);
         spin->setSuffix(suffix);
         spin->setDecimals(dec);
-        spin->setFixedWidth(120);
+        spin->setFixedWidth(ui::scaled_px(120));
         spin->setStyleSheet(QString("QDoubleSpinBox { background:%1; color:%2; border:1px solid %3;"
                                     " padding:2px 4px; font-size:12px; }"
                                     "QDoubleSpinBox::up-button, QDoubleSpinBox::down-button { width:16px; }")
@@ -117,7 +117,7 @@ void EquityValuationTab::build_dcf_section(QVBoxLayout* parent) {
 
     calc_btn_ = new QPushButton(tr("CALCULATE"));
     calc_btn_->setCursor(Qt::PointingHandCursor);
-    calc_btn_->setFixedHeight(28);
+    calc_btn_->setFixedHeight(ui::scaled_px(28));
     calc_btn_->setStyleSheet(QString("QPushButton { background:%1; color:%2; border:0; font-size:12px;"
                                      " font-weight:700; letter-spacing:1px; border-radius:3px; }"
                                      "QPushButton:hover { background:%3; }"
@@ -143,7 +143,7 @@ void EquityValuationTab::build_dcf_section(QVBoxLayout* parent) {
 
         auto* lbl = new QLabel(tr(label_key));
         lbl->setStyleSheet(QString("color:%1; font-size:11px;").arg(ui::colors::TEXT_SECONDARY()));
-        lbl->setFixedWidth(130);
+        lbl->setFixedWidth(ui::scaled_px(130));
         i18n_labels_[lbl] = label_key;
 
         val_out = new QLabel(QStringLiteral("—"));
@@ -162,7 +162,7 @@ void EquityValuationTab::build_dcf_section(QVBoxLayout* parent) {
 
     verdict_badge_ = new QLabel;
     verdict_badge_->setAlignment(Qt::AlignCenter);
-    verdict_badge_->setFixedHeight(24);
+    verdict_badge_->setFixedHeight(ui::scaled_px(24));
     verdict_badge_->setStyleSheet("font-size:11px; font-weight:700;");
     rl2->addWidget(verdict_badge_);
     rl2->addStretch();
@@ -194,17 +194,17 @@ void EquityValuationTab::build_scoring_section(QVBoxLayout* parent) {
 
         auto* lbl = new QLabel(tr(label_key));
         lbl->setStyleSheet(QString("color:%1; font-size:12px;").arg(ui::colors::TEXT_SECONDARY()));
-        lbl->setFixedWidth(140);
+        lbl->setFixedWidth(ui::scaled_px(140));
         i18n_labels_[lbl] = label_key;
 
         val_out = new QLabel(QStringLiteral("—"));
         val_out->setStyleSheet(QString("color:%1; font-size:13px; font-weight:600;").arg(ui::colors::TEXT_PRIMARY()));
-        val_out->setFixedWidth(60);
+        val_out->setFixedWidth(ui::scaled_px(60));
 
         badge_out = new QLabel;
         badge_out->setAlignment(Qt::AlignCenter);
-        badge_out->setFixedHeight(20);
-        badge_out->setMinimumWidth(160);
+        badge_out->setFixedHeight(ui::scaled_px(20));
+        badge_out->setMinimumWidth(ui::scaled_px(160));
         badge_out->setStyleSheet("font-size:10px; font-weight:700;");
 
         h->addWidget(lbl);
@@ -244,7 +244,7 @@ void EquityValuationTab::build_multiples_section(QVBoxLayout* parent) {
 
         auto* lbl = new QLabel(tr(label_key));
         lbl->setStyleSheet(QString("color:%1; font-size:11px;").arg(ui::colors::TEXT_SECONDARY()));
-        lbl->setFixedWidth(100);
+        lbl->setFixedWidth(ui::scaled_px(100));
         i18n_labels_[lbl] = label_key;
 
         val_out = new QLabel(QStringLiteral("—"));

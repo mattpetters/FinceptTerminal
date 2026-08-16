@@ -8,6 +8,7 @@
 #include "core/logging/Logger.h"
 #include "ui/command/CommandParser.h"
 #include "ui/notifications/NotificationService.h"
+#include "ui/theme/Theme.h"
 
 #include <QHBoxLayout>
 #include <QLabel>
@@ -28,7 +29,7 @@ QuickCommandBar::QuickCommandBar(QWidget* parent) : QFrame(parent) {
                   "  font-family: 'Consolas', monospace;"
                   "}"
                   "QLabel { color: #9ca3af; }");
-    setFixedHeight(28);
+    setFixedHeight(ui::scaled_px(28));
 
     auto* hl = new QHBoxLayout(this);
     hl->setContentsMargins(8, 2, 8, 2);

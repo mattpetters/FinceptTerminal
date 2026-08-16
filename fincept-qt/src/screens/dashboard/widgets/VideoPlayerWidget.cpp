@@ -78,7 +78,7 @@ void VideoPlayerWidget::build_channel_list() {
 
         auto* row = new QPushButton;
         row->setCursor(Qt::PointingHandCursor);
-        row->setFixedHeight(32);
+        row->setFixedHeight(ui::scaled_px(32));
         channel_rows_.append(row);
 
         auto* rl = new QHBoxLayout(row);
@@ -86,7 +86,7 @@ void VideoPlayerWidget::build_channel_list() {
         rl->setSpacing(8);
 
         auto* dot = new QLabel;
-        dot->setFixedSize(6, 6);
+        dot->setFixedSize(ui::scaled_px(6), ui::scaled_px(6));
         dot->setStyleSheet(QString("background: %1; border-radius: 3px;").arg(ch.accent));
         rl->addWidget(dot);
 
@@ -129,7 +129,7 @@ void VideoPlayerWidget::build_channel_list() {
     irl->addWidget(url_input_, 1);
 
     play_btn_ = new QPushButton(tr("PLAY"));
-    play_btn_->setFixedWidth(50);
+    play_btn_->setFixedWidth(ui::scaled_px(50));
     play_btn_->setCursor(Qt::PointingHandCursor);
     connect(play_btn_, &QPushButton::clicked, this, &VideoPlayerWidget::play_custom_url);
     irl->addWidget(play_btn_);
@@ -176,13 +176,13 @@ void VideoPlayerWidget::build_player_view() {
     // Status overlay (loading / error)
     status_label_ = new QLabel;
     status_label_->setAlignment(Qt::AlignCenter);
-    status_label_->setFixedHeight(20);
+    status_label_->setFixedHeight(ui::scaled_px(20));
     status_label_->hide();
     vl->addWidget(status_label_);
 
     // Control bar
     controls_ = new QWidget(this);
-    controls_->setFixedHeight(28);
+    controls_->setFixedHeight(ui::scaled_px(28));
 
     auto* cl = new QHBoxLayout(controls_);
     cl->setContentsMargins(8, 0, 8, 0);
@@ -193,7 +193,7 @@ void VideoPlayerWidget::build_player_view() {
 
     stop_btn_ = new QPushButton(QString(QChar(0x25A0)) + " " + tr("STOP"));
     stop_btn_->setCursor(Qt::PointingHandCursor);
-    stop_btn_->setFixedHeight(20);
+    stop_btn_->setFixedHeight(ui::scaled_px(20));
     connect(stop_btn_, &QPushButton::clicked, this, &VideoPlayerWidget::stop_playback);
     cl->addWidget(stop_btn_);
 

@@ -61,7 +61,7 @@ void CryptoCenterScreen::build_ui() {
     // Header bar
     header_ = new QWidget(this);
     header_->setObjectName(QStringLiteral("cryptoCenterHeader"));
-    header_->setFixedHeight(40);
+    header_->setFixedHeight(ui::scaled_px(40));
     auto* hl = new QHBoxLayout(header_);
     hl->setContentsMargins(14, 0, 14, 0);
     hl->setSpacing(8);
@@ -103,14 +103,14 @@ void CryptoCenterScreen::build_empty_page() {
 
     empty_panel_ = new QFrame(empty_page_);
     empty_panel_->setObjectName(QStringLiteral("cryptoCenterEmptyPanel"));
-    empty_panel_->setFixedWidth(520);
+    empty_panel_->setFixedWidth(ui::scaled_px(520));
     auto* panel_l = new QVBoxLayout(empty_panel_);
     panel_l->setContentsMargins(0, 0, 0, 0);
     panel_l->setSpacing(0);
 
     auto* head = new QWidget(empty_panel_);
     head->setObjectName(QStringLiteral("cryptoCenterPanelHead"));
-    head->setFixedHeight(34);
+    head->setFixedHeight(ui::scaled_px(34));
     auto* head_l = new QHBoxLayout(head);
     head_l->setContentsMargins(12, 0, 12, 0);
     head_l->setSpacing(0);
@@ -157,7 +157,7 @@ void CryptoCenterScreen::build_empty_page() {
 
     connect_button_ = new QPushButton(tr("CONNECT WALLET"), body);
     connect_button_->setObjectName(QStringLiteral("cryptoCenterPrimaryButton"));
-    connect_button_->setFixedHeight(28);
+    connect_button_->setFixedHeight(ui::scaled_px(28));
     connect_button_->setCursor(Qt::PointingHandCursor);
     body_l->addWidget(connect_button_);
 

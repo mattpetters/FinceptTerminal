@@ -235,7 +235,7 @@ void EquityTradingScreen::setup_ui() {
     // ── COMMAND BAR (34px) ────────────────────────────────────────────────────
     auto* cmd_bar = new QWidget(this);
     cmd_bar->setObjectName("eqCommandBar");
-    cmd_bar->setFixedHeight(34);
+    cmd_bar->setFixedHeight(ui::scaled_px(34));
     auto* cmd_layout = new QHBoxLayout(cmd_bar);
     cmd_layout->setContentsMargins(8, 0, 8, 0);
     cmd_layout->setSpacing(6);
@@ -243,7 +243,7 @@ void EquityTradingScreen::setup_ui() {
     // Account button + menu (replaces broker_btn_)
     account_btn_ = new QPushButton(tr("NO ACCOUNT"));
     account_btn_->setObjectName("eqBrokerBtn");
-    account_btn_->setFixedHeight(22);
+    account_btn_->setFixedHeight(ui::scaled_px(22));
     account_btn_->setCursor(Qt::PointingHandCursor);
     account_menu_ = new QMenu(account_btn_);
     account_btn_->setMenu(account_menu_);
@@ -267,8 +267,8 @@ void EquityTradingScreen::setup_ui() {
     // Symbol input
     symbol_input_ = new QLineEdit("RELIANCE");
     symbol_input_->setObjectName("eqSymbolInput");
-    symbol_input_->setFixedWidth(120);
-    symbol_input_->setFixedHeight(22);
+    symbol_input_->setFixedWidth(ui::scaled_px(120));
+    symbol_input_->setFixedHeight(ui::scaled_px(22));
     // Dynamic instrument-search completer (mirrors EquityWatchlist's add box):
     // the model is refilled from InstrumentService on every keystroke, so the
     // suggestion popup reflects the live broker catalog rather than a fixed list.
@@ -330,7 +330,7 @@ void EquityTradingScreen::setup_ui() {
     // Accounts management button (replaces api_btn_)
     accounts_btn_ = new QPushButton(tr("ACCOUNTS"));
     accounts_btn_->setObjectName("eqApiBtn");
-    accounts_btn_->setFixedHeight(22);
+    accounts_btn_->setFixedHeight(ui::scaled_px(22));
     accounts_btn_->setCursor(Qt::PointingHandCursor);
     cmd_layout->addWidget(accounts_btn_);
 
@@ -339,14 +339,14 @@ void EquityTradingScreen::setup_ui() {
     mode_btn_->setObjectName("eqModeBtn");
     mode_btn_->setProperty("mode", "paper");
     mode_btn_->setCheckable(true);
-    mode_btn_->setFixedHeight(22);
+    mode_btn_->setFixedHeight(ui::scaled_px(22));
     mode_btn_->setCursor(Qt::PointingHandCursor);
     cmd_layout->addWidget(mode_btn_);
 
     // FEEDS — toggles the far-right feed monitor column.
     feeds_btn_ = new QPushButton(tr("FEEDS"));
     feeds_btn_->setObjectName("eqApiBtn");
-    feeds_btn_->setFixedHeight(22);
+    feeds_btn_->setFixedHeight(ui::scaled_px(22));
     feeds_btn_->setCheckable(true);
     feeds_btn_->setCursor(Qt::PointingHandCursor);
     cmd_layout->addWidget(feeds_btn_);
@@ -355,7 +355,7 @@ void EquityTradingScreen::setup_ui() {
     // interaction as FEEDS: checkable button ↔ collapsible splitter column).
     unified_btn_ = new QPushButton(tr("UNIFIED"));
     unified_btn_->setObjectName("eqApiBtn");
-    unified_btn_->setFixedHeight(22);
+    unified_btn_->setFixedHeight(ui::scaled_px(22));
     unified_btn_->setCheckable(true);
     unified_btn_->setCursor(Qt::PointingHandCursor);
     unified_btn_->setToolTip(tr("All-accounts positions & holdings (every connected broker)"));

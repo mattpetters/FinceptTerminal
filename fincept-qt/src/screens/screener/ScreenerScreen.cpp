@@ -72,7 +72,7 @@ void ScreenerScreen::build_ui() {
 
     search_ = new QLineEdit;
     search_->setClearButtonEnabled(true);
-    search_->setFixedWidth(220);
+    search_->setFixedWidth(ui::scaled_px(220));
     connect(search_, &QLineEdit::textChanged, this, [this](const QString&) { apply_filter(); });
     hb->addWidget(search_);
 

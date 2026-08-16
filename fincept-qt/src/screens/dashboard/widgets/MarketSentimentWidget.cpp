@@ -46,7 +46,7 @@ MarketSentimentWidget::MarketSentimentWidget(QWidget* parent) : BaseWidget(tr("M
 
     // ── Sentiment bar ──
     auto* bar_container = new QWidget(this);
-    bar_container->setFixedHeight(8);
+    bar_container->setFixedHeight(ui::scaled_px(8));
     auto* bar_layout = new QHBoxLayout(bar_container);
     bar_layout->setContentsMargins(0, 0, 0, 0);
     bar_layout->setSpacing(1);

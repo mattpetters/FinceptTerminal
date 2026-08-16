@@ -3,6 +3,7 @@
 #include "core/logging/Logger.h"
 #include "services/alpha_arena/ArenaStore.h"
 #include "storage/secure/SecureStorage.h"
+#include "ui/theme/Theme.h"
 
 #include <QDateTime>
 #include <QHBoxLayout>
@@ -24,7 +25,7 @@ LiveModeGateDialog::LiveModeGateDialog(const QString& competition_id, QWidget* p
     : QDialog(parent), competition_id_(competition_id) {
     setWindowTitle(tr("Alpha Arena — Live Mode"));
     setModal(true);
-    setMinimumWidth(560);
+    setMinimumWidth(ui::scaled_px(560));
 
     auto* root = new QVBoxLayout(this);
     root->setContentsMargins(20, 20, 20, 20);

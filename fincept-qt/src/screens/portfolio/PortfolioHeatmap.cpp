@@ -17,8 +17,8 @@ namespace fincept::screens {
 PortfolioHeatmap::PortfolioHeatmap(QWidget* parent) : QWidget(parent) {
     // Heatmap now shares the top 40% with chart + sector panel (commit #4),
     // not the full left column. Slightly wider band reads better at this size.
-    setMinimumWidth(200);
-    setMaximumWidth(240);
+    setMinimumWidth(ui::scaled_px(200));
+    setMaximumWidth(ui::scaled_px(240));
     build_ui();
 }
 
@@ -38,7 +38,7 @@ void PortfolioHeatmap::build_ui() {
 
     auto make_mode_btn = [&header](const QString& text) {
         auto* btn = new QPushButton(text);
-        btn->setFixedSize(38, 20);
+        btn->setFixedSize(ui::scaled_px(38), ui::scaled_px(20));
         btn->setCheckable(true);
         btn->setCursor(Qt::PointingHandCursor);
         // 10px / 700, square corners. Active = AMBER fill on BG_BASE text.

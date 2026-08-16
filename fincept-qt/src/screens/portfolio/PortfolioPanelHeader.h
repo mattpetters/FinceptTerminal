@@ -30,7 +30,7 @@ inline PanelHeaderResult make_panel_header(const QString& title_text, QWidget* p
     PanelHeaderResult r;
 
     r.header = new QWidget(parent);
-    r.header->setFixedHeight(30);
+    r.header->setFixedHeight(ui::scaled_px(30));
     r.header->setObjectName("pfPanelHeader");
     r.header->setStyleSheet(QString("#pfPanelHeader { background:%1; border-bottom:1px solid %2; }")
                                 .arg(ui::colors::BG_SURFACE(), ui::colors::BORDER_DIM()));

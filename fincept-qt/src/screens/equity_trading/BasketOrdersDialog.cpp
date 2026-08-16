@@ -36,7 +36,7 @@ enum LegCol { LSymbol = 0, LExchange, LSide, LQty, LType, LPrice, LProduct, LRem
 
 BasketOrdersDialog::BasketOrdersDialog(QWidget* parent) : QDialog(parent) {
     setWindowTitle(tr("Order Baskets"));
-    setMinimumSize(860, 540);
+    setMinimumSize(ui::scaled_px(860), ui::scaled_px(540));
     setStyleSheet(QString("QDialog{background:%1;}").arg(colors::BG_BASE()));
 
     auto* root = new QHBoxLayout(this);
@@ -106,7 +106,7 @@ BasketOrdersDialog::BasketOrdersDialog(QWidget* parent) : QDialog(parent) {
     auto* add_row = new QHBoxLayout;
     leg_symbol_ = new QLineEdit;
     leg_symbol_->setPlaceholderText(tr("SYMBOL"));
-    leg_symbol_->setMaximumWidth(140);
+    leg_symbol_->setMaximumWidth(ui::scaled_px(140));
     leg_exchange_ = new QComboBox;
     leg_exchange_->addItems({"NSE", "BSE", "NFO", "BFO", "MCX", "CDS"});
     leg_side_ = new QComboBox;

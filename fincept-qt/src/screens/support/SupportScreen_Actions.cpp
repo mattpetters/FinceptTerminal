@@ -181,12 +181,12 @@ void SupportScreen::rebuild_ticket_rows() {
             // Top: subject + status dot
             auto* top = new QHBoxLayout;
             auto* sdot = lbl("●", status_color(status), 9);
-            sdot->setFixedWidth(14);
+            sdot->setFixedWidth(ui::scaled_px(14));
             top->addWidget(sdot);
             auto* subj = lbl(subject, ui::colors::TEXT_PRIMARY(), 12, true);
             subj->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Preferred);
             // Elide long subjects
-            subj->setMaximumWidth(220);
+            subj->setMaximumWidth(ui::scaled_px(220));
             top->addWidget(subj, 1);
 
             if (is_demo) {
@@ -209,7 +209,7 @@ void SupportScreen::rebuild_ticket_rows() {
 
             // Wrap in QPushButton for click
             auto* btn = new QPushButton;
-            btn->setFixedHeight(66);
+            btn->setFixedHeight(ui::scaled_px(66));
             btn->setStyleSheet(QString("QPushButton { background:transparent; border:none;"
                                        " border-bottom:1px solid %1; padding:0; text-align:left; }"
                                        "QPushButton:hover { background:%2; }")

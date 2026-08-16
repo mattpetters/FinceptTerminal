@@ -77,7 +77,7 @@ void open_url(const QString& url) {
 UpgradeDialog::UpgradeDialog(QWidget* parent) : QDialog(parent) {
     setObjectName("upgradeDialog");
     setModal(true);
-    setMinimumWidth(560);
+    setMinimumWidth(ui::scaled_px(560));
 
     auto* root = new QVBoxLayout(this);
     root->setContentsMargins(28, 24, 28, 20);

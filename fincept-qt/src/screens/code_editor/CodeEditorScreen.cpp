@@ -199,7 +199,7 @@ void CodeEditorScreen::build_ui() {
 QWidget* CodeEditorScreen::build_header() {
     auto* bar = new QWidget(this);
     bar->setObjectName("nbHeader");
-    bar->setFixedHeight(44);
+    bar->setFixedHeight(ui::scaled_px(44));
 
     auto* hl = new QHBoxLayout(bar);
     hl->setContentsMargins(14, 0, 12, 0);
@@ -258,8 +258,8 @@ QWidget* CodeEditorScreen::build_editor_page() {
                                  .arg(colors::BG_BASE(), colors::BORDER_DIM()));
 
     navigator_ = new CellNavigator(splitter_);
-    navigator_->setMinimumWidth(180);
-    navigator_->setMaximumWidth(300);
+    navigator_->setMinimumWidth(ui::scaled_px(180));
+    navigator_->setMaximumWidth(ui::scaled_px(300));
     connect(navigator_, &CellNavigator::cell_selected, this, &CodeEditorScreen::on_select_cell);
     connect(navigator_, &CellNavigator::rename_requested, this, &CodeEditorScreen::on_rename_cell);
     splitter_->addWidget(navigator_);
@@ -315,7 +315,7 @@ void CodeEditorScreen::on_view_changed(int index) {
 QWidget* CodeEditorScreen::build_toolbar() {
     auto* bar = new QWidget(this);
     bar->setObjectName("nbToolbar");
-    bar->setFixedHeight(36);
+    bar->setFixedHeight(ui::scaled_px(36));
 
     auto* hl = new QHBoxLayout(bar);
     hl->setContentsMargins(10, 0, 10, 0);
@@ -323,7 +323,7 @@ QWidget* CodeEditorScreen::build_toolbar() {
 
     auto add_sep = [&]() {
         auto* sep = new QWidget(bar);
-        sep->setFixedSize(1, 18);
+        sep->setFixedSize(1, ui::scaled_px(18));
         sep->setStyleSheet(QString("background:%1;").arg(colors::BORDER_MED()));
         hl->addWidget(sep);
         hl->addSpacing(4);
@@ -403,7 +403,7 @@ QWidget* CodeEditorScreen::build_toolbar() {
 QWidget* CodeEditorScreen::build_status_bar() {
     auto* bar = new QWidget(this);
     bar->setObjectName("nbStatusBar");
-    bar->setFixedHeight(24);
+    bar->setFixedHeight(ui::scaled_px(24));
 
     auto* hl = new QHBoxLayout(bar);
     hl->setContentsMargins(10, 0, 10, 0);

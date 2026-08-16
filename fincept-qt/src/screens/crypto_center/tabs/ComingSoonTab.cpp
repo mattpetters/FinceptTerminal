@@ -33,7 +33,7 @@ ComingSoonTab::ComingSoonTab(const QString& tab_name, const QString& phase_label
 
     auto* card = new QFrame(this);
     card->setObjectName(QStringLiteral("comingSoonCard"));
-    card->setFixedWidth(460);
+    card->setFixedWidth(ui::scaled_px(460));
     auto* cl = new QVBoxLayout(card);
     cl->setContentsMargins(24, 22, 24, 22);
     cl->setSpacing(8);

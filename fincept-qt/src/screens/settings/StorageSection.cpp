@@ -55,7 +55,7 @@ QFrame* make_panel(const QString& title, QWidget* status_widget = nullptr, QLabe
     pvl->setSpacing(0);
 
     auto* hdr = new QWidget(nullptr);
-    hdr->setFixedHeight(34);
+    hdr->setFixedHeight(ui::scaled_px(34));
     hdr->setStyleSheet(
         QString("background:%1;border-bottom:1px solid %2;").arg(ui::colors::BG_RAISED(), ui::colors::BORDER_DIM()));
     auto* hhl = new QHBoxLayout(hdr);
@@ -82,7 +82,7 @@ QFrame* make_panel(const QString& title, QWidget* status_widget = nullptr, QLabe
 QWidget* make_data_row(const QString& label_text, QLabel* value_lbl, bool alt_bg = false,
                        QLabel** label_out = nullptr) {
     auto* row = new QWidget(nullptr);
-    row->setFixedHeight(26);
+    row->setFixedHeight(ui::scaled_px(26));
     row->setStyleSheet(QString("background:%1;border-bottom:1px solid %2;")
                            .arg(alt_bg ? ui::colors::ROW_ALT() : "transparent", ui::colors::BORDER_DIM()));
 
@@ -108,7 +108,7 @@ QWidget* make_data_row(const QString& label_text, QLabel* value_lbl, bool alt_bg
 
 QWidget* make_category_row(const QString& name, QLabel* count_lbl, QPushButton* clear_btn, bool alt) {
     auto* row = new QWidget(nullptr);
-    row->setFixedHeight(26);
+    row->setFixedHeight(ui::scaled_px(26));
     row->setStyleSheet(QString("background:%1;border-bottom:1px solid %2;")
                            .arg(alt ? ui::colors::ROW_ALT() : ui::colors::BG_BASE(), ui::colors::BORDER_DIM()));
 
@@ -122,11 +122,11 @@ QWidget* make_category_row(const QString& name, QLabel* count_lbl, QPushButton* 
 
     count_lbl->setObjectName("cat_count");
     count_lbl->setAlignment(Qt::AlignRight | Qt::AlignVCenter);
-    count_lbl->setFixedWidth(70);
+    count_lbl->setFixedWidth(ui::scaled_px(70));
     count_lbl->setStyleSheet(QString("color:%1;font-weight:700;background:transparent;").arg(ui::colors::CYAN()));
     hl->addWidget(count_lbl);
 
-    clear_btn->setFixedSize(56, 20);
+    clear_btn->setFixedSize(ui::scaled_px(56), ui::scaled_px(20));
     clear_btn->setStyleSheet(
         QString("QPushButton{background:rgba(220,38,38,0.1);color:%1;border:1px solid %3;font-weight:700;}"
                 "QPushButton:hover{background:%1;color:%2;}")
@@ -138,7 +138,7 @@ QWidget* make_category_row(const QString& name, QLabel* count_lbl, QPushButton* 
 
 QWidget* make_group_header(const QString& title) {
     auto* row = new QWidget(nullptr);
-    row->setFixedHeight(26);
+    row->setFixedHeight(ui::scaled_px(26));
     row->setStyleSheet(
         QString("background:%1;border-bottom:1px solid %2;").arg(ui::colors::BG_RAISED(), ui::colors::BORDER_DIM()));
     auto* hl = new QHBoxLayout(row);
@@ -153,7 +153,7 @@ QWidget* make_group_header(const QString& title) {
 QWidget* make_file_action_row(const QString& name, QLabel* size_lbl, QPushButton* btn, bool alt,
                               QLabel** label_out = nullptr) {
     auto* row = new QWidget(nullptr);
-    row->setFixedHeight(26);
+    row->setFixedHeight(ui::scaled_px(26));
     row->setStyleSheet(QString("background:%1;border-bottom:1px solid %2;")
                            .arg(alt ? ui::colors::ROW_ALT() : ui::colors::BG_BASE(), ui::colors::BORDER_DIM()));
 
@@ -168,12 +168,12 @@ QWidget* make_file_action_row(const QString& name, QLabel* size_lbl, QPushButton
         *label_out = lbl;
 
     size_lbl->setAlignment(Qt::AlignRight | Qt::AlignVCenter);
-    size_lbl->setFixedWidth(80);
+    size_lbl->setFixedWidth(ui::scaled_px(80));
     size_lbl->setStyleSheet(
         QString("color:%1;font-weight:700;background:transparent;").arg(ui::colors::TEXT_SECONDARY()));
     hl->addWidget(size_lbl);
 
-    btn->setFixedSize(56, 20);
+    btn->setFixedSize(ui::scaled_px(56), ui::scaled_px(20));
     btn->setStyleSheet(
         QString("QPushButton{background:rgba(220,38,38,0.1);color:%1;border:1px solid %3;font-weight:700;}"
                 "QPushButton:hover{background:%1;color:%2;}")
@@ -230,7 +230,7 @@ void StorageSection::build_ui() {
     // ── SECTION 1: DISK USAGE ──────────────────────────────────────────────────
     {
         disk_refresh_btn_ = new QPushButton(tr("Refresh"));
-        disk_refresh_btn_->setFixedSize(70, 22);
+        disk_refresh_btn_->setFixedSize(ui::scaled_px(70), ui::scaled_px(22));
         disk_refresh_btn_->setStyleSheet(
             QString("QPushButton{background:rgba(217,119,6,0.1);color:%1;border:1px solid %2;font-weight:700;}"
                     "QPushButton:hover{background:%1;color:%3;}")
@@ -304,7 +304,7 @@ void StorageSection::build_ui() {
         storage_categories_->setSpacing(0);
 
         auto* th = new QWidget(this);
-        th->setFixedHeight(26);
+        th->setFixedHeight(ui::scaled_px(26));
         th->setStyleSheet(QString("background:%1;border-bottom:1px solid %2;")
                               .arg(ui::colors::BG_RAISED(), ui::colors::BORDER_DIM()));
         auto* thl = new QHBoxLayout(th);
@@ -315,13 +315,13 @@ void StorageSection::build_ui() {
             QString("color:%1;font-weight:700;background:transparent;").arg(ui::colors::TEXT_DIM()));
         thl->addWidget(cat_hdr_category_, 1);
         cat_hdr_entries_ = new QLabel(tr("ENTRIES"));
-        cat_hdr_entries_->setFixedWidth(70);
+        cat_hdr_entries_->setFixedWidth(ui::scaled_px(70));
         cat_hdr_entries_->setAlignment(Qt::AlignRight | Qt::AlignVCenter);
         cat_hdr_entries_->setStyleSheet(
             QString("color:%1;font-weight:700;background:transparent;").arg(ui::colors::TEXT_DIM()));
         thl->addWidget(cat_hdr_entries_);
         cat_hdr_action_ = new QLabel(tr("ACTION"));
-        cat_hdr_action_->setFixedWidth(56);
+        cat_hdr_action_->setFixedWidth(ui::scaled_px(56));
         cat_hdr_action_->setAlignment(Qt::AlignCenter);
         cat_hdr_action_->setStyleSheet(
             QString("color:%1;font-weight:700;background:transparent;").arg(ui::colors::TEXT_DIM()));
@@ -385,7 +385,7 @@ void StorageSection::build_ui() {
         bvl->setSpacing(0);
 
         auto* th = new QWidget(this);
-        th->setFixedHeight(26);
+        th->setFixedHeight(ui::scaled_px(26));
         th->setStyleSheet(QString("background:%1;border-bottom:1px solid %2;")
                               .arg(ui::colors::BG_RAISED(), ui::colors::BORDER_DIM()));
         auto* thl = new QHBoxLayout(th);
@@ -396,13 +396,13 @@ void StorageSection::build_ui() {
             QString("color:%1;font-weight:700;background:transparent;").arg(ui::colors::TEXT_DIM()));
         thl->addWidget(file_hdr_store_, 1);
         file_hdr_size_ = new QLabel(tr("SIZE"));
-        file_hdr_size_->setFixedWidth(80);
+        file_hdr_size_->setFixedWidth(ui::scaled_px(80));
         file_hdr_size_->setAlignment(Qt::AlignRight | Qt::AlignVCenter);
         file_hdr_size_->setStyleSheet(
             QString("color:%1;font-weight:700;background:transparent;").arg(ui::colors::TEXT_DIM()));
         thl->addWidget(file_hdr_size_);
         file_hdr_action_ = new QLabel(tr("ACTION"));
-        file_hdr_action_->setFixedWidth(56);
+        file_hdr_action_->setFixedWidth(ui::scaled_px(56));
         file_hdr_action_->setAlignment(Qt::AlignCenter);
         file_hdr_action_->setStyleSheet(
             QString("color:%1;font-weight:700;background:transparent;").arg(ui::colors::TEXT_DIM()));
@@ -457,7 +457,7 @@ void StorageSection::build_ui() {
 
         // Cache subcategories
         auto* cache_row = new QWidget(this);
-        cache_row->setFixedHeight(30);
+        cache_row->setFixedHeight(ui::scaled_px(30));
         cache_row->setStyleSheet(
             QString("background:%1;border-bottom:1px solid %2;").arg(ui::colors::ROW_ALT(), ui::colors::BORDER_DIM()));
         auto* chl = new QHBoxLayout(cache_row);
@@ -471,7 +471,7 @@ void StorageSection::build_ui() {
         static const QStringList CACHE_CATS = {"market_data", "news", "quotes", "charts", "general"};
         for (const QString& cat : CACHE_CATS) {
             auto* btn = new QPushButton(cat);
-            btn->setFixedHeight(18);
+            btn->setFixedHeight(ui::scaled_px(18));
             btn->setCursor(Qt::PointingHandCursor);
             btn->setStyleSheet(QString("QPushButton{background:%1;color:%2;border:1px solid %3;padding:0 6px;}"
                                        "QPushButton:hover{color:%4;border-color:%4;}")
@@ -517,7 +517,7 @@ void StorageSection::build_ui() {
         sql_db_selector_ = new QComboBox;
         sql_db_selector_->addItem("fincept.db", "main");
         sql_db_selector_->addItem("cache.db", "cache");
-        sql_db_selector_->setFixedWidth(110);
+        sql_db_selector_->setFixedWidth(ui::scaled_px(110));
         sql_db_selector_->setStyleSheet(combo_ss());
         irl->addWidget(sql_db_selector_);
 
@@ -527,7 +527,7 @@ void StorageSection::build_ui() {
         irl->addWidget(sql_input_, 1);
 
         sql_exec_btn_ = new QPushButton(tr("EXEC"));
-        sql_exec_btn_->setFixedSize(56, 28);
+        sql_exec_btn_->setFixedSize(ui::scaled_px(56), ui::scaled_px(28));
         sql_exec_btn_->setStyleSheet(
             QString("QPushButton{background:rgba(217,119,6,0.1);color:%1;border:1px solid %2;font-weight:700;}"
                     "QPushButton:hover{background:%1;color:%3;}")
@@ -543,7 +543,7 @@ void StorageSection::build_ui() {
         // Results area
         auto* results_scroll = new QScrollArea;
         results_scroll->setWidgetResizable(true);
-        results_scroll->setFixedHeight(200);
+        results_scroll->setFixedHeight(ui::scaled_px(200));
         results_scroll->setStyleSheet(
             QString("QScrollArea{border:1px solid %1;background:%2;}"
                     "QScrollBar:vertical{width:5px;background:transparent;}"
@@ -592,7 +592,7 @@ void StorageSection::build_ui() {
                                                  "watchlists",    "pt_portfolios", "workflows",       "settings"};
         for (const QString& tbl : QUICK_TABLES) {
             auto* btn = new QPushButton(tbl);
-            btn->setFixedHeight(18);
+            btn->setFixedHeight(ui::scaled_px(18));
             btn->setCursor(Qt::PointingHandCursor);
             btn->setStyleSheet(QString("QPushButton{background:%1;color:%2;border:1px solid %3;padding:0 4px;}"
                                        "QPushButton:hover{color:%4;border-color:%4;}")
@@ -671,7 +671,7 @@ void StorageSection::build_ui() {
             // Column header — styling comes from the results-widget stylesheet.
             auto* hdr_row = new QWidget(this);
             hdr_row->setObjectName(QStringLiteral("sqlHdrRow"));
-            hdr_row->setFixedHeight(22);
+            hdr_row->setFixedHeight(ui::scaled_px(22));
             auto* hhl = new QHBoxLayout(hdr_row);
             hhl->setContentsMargins(6, 0, 6, 0);
             hhl->setSpacing(4);
@@ -686,7 +686,7 @@ void StorageSection::build_ui() {
             while (query.next() && row_count < 100) {
                 auto* dr = new QWidget(this);
                 dr->setObjectName((row_count % 2) ? QStringLiteral("sqlRowAlt") : QStringLiteral("sqlRow"));
-                dr->setFixedHeight(20);
+                dr->setFixedHeight(ui::scaled_px(20));
                 auto* dhl = new QHBoxLayout(dr);
                 dhl->setContentsMargins(6, 0, 6, 0);
                 dhl->setSpacing(4);
@@ -727,7 +727,7 @@ void StorageSection::build_ui() {
         pvl->setSpacing(0);
 
         auto* hdr = new QWidget(this);
-        hdr->setFixedHeight(34);
+        hdr->setFixedHeight(ui::scaled_px(34));
         hdr->setStyleSheet(
             QString("background:rgba(220,38,38,0.08);border-bottom:1px solid %1;").arg(ui::colors::NEGATIVE_DIM()));
         auto* hhl = new QHBoxLayout(hdr);
@@ -764,7 +764,7 @@ void StorageSection::build_ui() {
         cd_vl->addWidget(clear_cache_desc_);
         cr_hl->addWidget(cache_desc, 1);
         clear_cache_btn_ = new QPushButton(tr("CLEAR CACHE"));
-        clear_cache_btn_->setFixedSize(110, 26);
+        clear_cache_btn_->setFixedSize(ui::scaled_px(110), ui::scaled_px(26));
         clear_cache_btn_->setStyleSheet(
             QString("QPushButton{background:rgba(220,38,38,0.1);color:%1;border:1px solid %3;font-weight:700;}"
                     "QPushButton:hover{background:%1;color:%2;}")
@@ -806,7 +806,7 @@ void StorageSection::build_ui() {
         nd_vl->addWidget(nuke_desc_);
         nr_hl->addWidget(nuke_desc, 1);
         nuke_btn_ = new QPushButton(tr("DELETE ALL"));
-        nuke_btn_->setFixedSize(110, 26);
+        nuke_btn_->setFixedSize(ui::scaled_px(110), ui::scaled_px(26));
         nuke_btn_->setStyleSheet(QString("QPushButton{background:%1;color:%2;border:2px solid %1;font-weight:700;}"
                                          "QPushButton:hover{background:%2;color:%3;}")
                                      .arg(ui::colors::NEGATIVE(), ui::colors::TEXT_PRIMARY(), ui::colors::BG_BASE()));

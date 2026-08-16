@@ -104,7 +104,7 @@ void LockPanel::build_ui() {
     // Head
     auto* head = new QWidget(this);
     head->setObjectName(QStringLiteral("lockPanelHead"));
-    head->setFixedHeight(34);
+    head->setFixedHeight(ui::scaled_px(34));
     auto* hl = new QHBoxLayout(head);
     hl->setContentsMargins(12, 0, 12, 0);
     hl->setSpacing(8);
@@ -134,7 +134,7 @@ void LockPanel::build_ui() {
         col_l->addWidget(amount_caption_);
         amount_input_ = new QLineEdit(body);
         amount_input_->setObjectName(QStringLiteral("lockPanelInput"));
-        amount_input_->setFixedHeight(34);
+        amount_input_->setFixedHeight(ui::scaled_px(34));
         amount_input_->setPlaceholderText(QStringLiteral("0"));
         auto* validator = new QDoubleValidator(0.0, 1e12, 6, this);
         validator->setNotation(QDoubleValidator::StandardNotation);
@@ -149,15 +149,15 @@ void LockPanel::build_ui() {
         col_t->addWidget(token_caption_);
         token_chip_ = new QLabel(tr("$FNCPT"), body);
         token_chip_->setObjectName(QStringLiteral("lockPanelTokenChip"));
-        token_chip_->setFixedHeight(34);
+        token_chip_->setFixedHeight(ui::scaled_px(34));
         token_chip_->setAlignment(Qt::AlignCenter);
-        token_chip_->setMinimumWidth(80);
+        token_chip_->setMinimumWidth(ui::scaled_px(80));
         col_t->addWidget(token_chip_);
         row->addLayout(col_t);
 
         max_button_ = new QPushButton(tr("MAX"), body);
         max_button_->setObjectName(QStringLiteral("lockPanelButton"));
-        max_button_->setFixedHeight(34);
+        max_button_->setFixedHeight(ui::scaled_px(34));
         max_button_->setCursor(Qt::PointingHandCursor);
         row->addWidget(max_button_);
         bl->addLayout(row);
@@ -243,7 +243,7 @@ void LockPanel::build_ui() {
         status_label_->setObjectName(QStringLiteral("lockPanelMeta"));
         lock_button_ = new QPushButton(tr("LOCK"), body);
         lock_button_->setObjectName(QStringLiteral("lockPanelPrimaryButton"));
-        lock_button_->setFixedHeight(34);
+        lock_button_->setFixedHeight(ui::scaled_px(34));
         lock_button_->setCursor(Qt::PointingHandCursor);
         lock_button_->setEnabled(false);
         row->addWidget(status_label_, 1);

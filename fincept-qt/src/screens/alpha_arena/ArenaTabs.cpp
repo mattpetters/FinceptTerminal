@@ -2,6 +2,7 @@
 
 #include "services/alpha_arena/ArenaEngine.h"
 #include "services/alpha_arena/ArenaStore.h"
+#include "ui/theme/Theme.h"
 
 #include <QColor>
 #include <QDateTime>
@@ -51,7 +52,7 @@ void fill_row(QTableWidget* t, int r, const QStringList& cells, const QColor& fg
 
 QLabel* micro_header(const QString& text) {
     auto* l = new QLabel(text);
-    l->setFixedHeight(18);
+    l->setFixedHeight(ui::scaled_px(18));
     l->setStyleSheet("background:#141414;color:#777;font-size:10px;font-weight:700;"
                      "padding:0 6px;border-bottom:1px solid #2A2A2A;");
     return l;

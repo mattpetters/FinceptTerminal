@@ -133,7 +133,7 @@ void McpServersScreen::on_install_server(int index) {
     // Pre-fill the add-server dialog with catalog data
     auto* dlg = new QDialog(this);
     dlg->setWindowTitle(tr("Add  %1").arg(e.name));
-    dlg->setMinimumWidth(460);
+    dlg->setMinimumWidth(ui::scaled_px(460));
     auto* form = new QFormLayout(dlg);
     form->setContentsMargins(16, 16, 16, 8);
     form->setSpacing(10);
@@ -309,7 +309,7 @@ void McpServersScreen::on_search_changed(const QString& text) {
 void McpServersScreen::on_add_server() {
     auto* dlg = new QDialog(this);
     dlg->setWindowTitle(tr("Add Custom MCP Server"));
-    dlg->setMinimumWidth(460);
+    dlg->setMinimumWidth(ui::scaled_px(460));
     auto* form = new QFormLayout(dlg);
     form->setContentsMargins(16, 16, 16, 8);
     form->setSpacing(10);

@@ -156,7 +156,7 @@ void GovDataProviderPanel::build_ui() {
 
         auto* portal_bar = new QWidget(this);
         portal_bar->setObjectName("govPortalBar");
-        portal_bar->setFixedHeight(32);
+        portal_bar->setFixedHeight(ui::scaled_px(32));
         portal_bar->setStyleSheet(
             QString("#govPortalBar { background:%1; border-bottom:1px solid %2; }").arg(bg_surface, border_dim));
         auto* phl = new QHBoxLayout(portal_bar);
@@ -198,7 +198,7 @@ void GovDataProviderPanel::build_ui() {
     // Breadcrumb bar — clickable segments rebuilt on every navigation
     breadcrumb_ = new QWidget(this);
     breadcrumb_->setObjectName("govBreadcrumb");
-    breadcrumb_->setFixedHeight(24);
+    breadcrumb_->setFixedHeight(ui::scaled_px(24));
     auto* bcl = new QHBoxLayout(breadcrumb_);
     bcl->setContentsMargins(14, 0, 14, 0);
     bcl->setSpacing(0);
@@ -276,7 +276,7 @@ void GovDataProviderPanel::build_ui() {
         const QString text_dim = QString::fromLatin1(t.text_dim);
         auto* wm_bar = new QWidget(this);
         wm_bar->setObjectName("govWatermarkBar");
-        wm_bar->setFixedHeight(20);
+        wm_bar->setFixedHeight(ui::scaled_px(20));
         wm_bar->setStyleSheet(
             QString("#govWatermarkBar { background:%1; border-top:1px solid %2; }").arg(bg_raised, border_dim));
         auto* whl = new QHBoxLayout(wm_bar);
@@ -293,7 +293,7 @@ void GovDataProviderPanel::build_ui() {
 QWidget* GovDataProviderPanel::build_toolbar() {
     auto* bar = new QWidget(this);
     bar->setObjectName("govPanelToolbar");
-    bar->setFixedHeight(36);
+    bar->setFixedHeight(ui::scaled_px(36));
 
     auto* hl = new QHBoxLayout(bar);
     hl->setContentsMargins(10, 0, 10, 0);
@@ -329,7 +329,7 @@ QWidget* GovDataProviderPanel::build_toolbar() {
     auto* sep = new QFrame;
     sep->setFrameShape(QFrame::VLine);
     sep->setFixedWidth(1);
-    sep->setFixedHeight(20);
+    sep->setFixedHeight(ui::scaled_px(20));
     sep->setStyleSheet(QString("background:%1;").arg(ThemeManager::instance().tokens().border_dim));
     hl->addSpacing(6);
     hl->addWidget(sep);
@@ -338,8 +338,8 @@ QWidget* GovDataProviderPanel::build_toolbar() {
     // Search input — always visible and active, press Enter to search
     search_input_ = new QLineEdit;
     search_input_->setObjectName("govSearch");
-    search_input_->setFixedWidth(210);
-    search_input_->setFixedHeight(24);
+    search_input_->setFixedWidth(ui::scaled_px(210));
+    search_input_->setFixedHeight(ui::scaled_px(24));
     search_input_->setAccessibleName(tr("Search datasets"));
     search_input_->setClearButtonEnabled(true);
     connect(search_input_, &QLineEdit::returnPressed, this, &GovDataProviderPanel::on_search);

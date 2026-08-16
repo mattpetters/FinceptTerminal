@@ -224,7 +224,7 @@ void CommandBar::on_text_changed(const QString& text) {
         alias_lbl->setStyleSheet(QString("color:%1;font-size:11px;font-weight:700;"
                                          "font-family:'Consolas',monospace;background:transparent;")
                                      .arg(colors::TEXT_PRIMARY.get()));
-        alias_lbl->setFixedWidth(72);
+        alias_lbl->setFixedWidth(ui::scaled_px(72));
 
         auto* sep_lbl = new QLabel(QStringLiteral("\u203A"));
         sep_lbl->setStyleSheet(

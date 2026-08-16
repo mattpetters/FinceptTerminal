@@ -110,7 +110,7 @@ void HoldingsTable::build_ui() {
 
     auto* footer_row = new QWidget(this);
     footer_row->setObjectName(QStringLiteral("holdingsTableFooter"));
-    footer_row->setFixedHeight(30);
+    footer_row->setFixedHeight(ui::scaled_px(30));
     auto* fl = new QHBoxLayout(footer_row);
     fl->setContentsMargins(12, 0, 12, 0);
     fl->setSpacing(8);
@@ -118,7 +118,7 @@ void HoldingsTable::build_ui() {
     footer_->setObjectName(QStringLiteral("holdingsTableFooterText"));
     show_all_button_ = new QPushButton(show_unverified_ ? tr("Hide unverified") : tr("Show all"), footer_row);
     show_all_button_->setObjectName(QStringLiteral("holdingsTableShowAll"));
-    show_all_button_->setFixedHeight(22);
+    show_all_button_->setFixedHeight(ui::scaled_px(22));
     show_all_button_->setCursor(Qt::PointingHandCursor);
     fl->addWidget(footer_);
     fl->addStretch(1);

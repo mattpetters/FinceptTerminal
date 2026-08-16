@@ -73,7 +73,7 @@ void MarketsListPanel::build_ui() {
 
     auto* head = new QWidget(this);
     head->setObjectName(QStringLiteral("marketsListHead"));
-    head->setFixedHeight(34);
+    head->setFixedHeight(ui::scaled_px(34));
     auto* hl = new QHBoxLayout(head);
     hl->setContentsMargins(12, 0, 12, 0);
     hl->setSpacing(0);
@@ -98,7 +98,7 @@ void MarketsListPanel::build_ui() {
     table_->setEditTriggers(QAbstractItemView::NoEditTriggers);
     table_->setAlternatingRowColors(false);
     table_->setShowGrid(false);
-    table_->setMinimumHeight(220);
+    table_->setMinimumHeight(ui::scaled_px(220));
 
     auto* h = table_->horizontalHeader();
     h->setSectionResizeMode(0, QHeaderView::Stretch);

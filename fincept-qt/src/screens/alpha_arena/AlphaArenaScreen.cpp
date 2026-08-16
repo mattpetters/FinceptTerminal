@@ -6,6 +6,7 @@
 #include "screens/alpha_arena/NewCompetitionWizard.h"
 #include "services/alpha_arena/ArenaEngine.h"
 #include "services/alpha_arena/ArenaStore.h"
+#include "ui/theme/Theme.h"
 
 #include <QComboBox>
 #include <QHBoxLayout>
@@ -64,7 +65,7 @@ AlphaArenaScreen::AlphaArenaScreen(QWidget* parent) : QWidget(parent) {
 
 QWidget* AlphaArenaScreen::build_header() {
     auto* hdr = new QWidget;
-    hdr->setFixedHeight(38);
+    hdr->setFixedHeight(ui::scaled_px(38));
     hdr->setStyleSheet("background:#141414;border-bottom:1px solid #2A2A2A;");
     auto* h = new QHBoxLayout(hdr);
     h->setContentsMargins(10, 0, 10, 0);
@@ -88,7 +89,7 @@ QWidget* AlphaArenaScreen::build_header() {
     h->addWidget(countdown_label_);
     h->addStretch(1);
     switcher_ = new QComboBox;
-    switcher_->setMinimumWidth(180);
+    switcher_->setMinimumWidth(ui::scaled_px(180));
     connect(switcher_, &QComboBox::activated, this,
             [this](int idx) { show_competition(switcher_->itemData(idx).toString()); });
     h->addWidget(switcher_);
@@ -126,7 +127,7 @@ QWidget* AlphaArenaScreen::build_header() {
     auto* new_btn = new QPushButton(tr("+ NEW"));
     new_btn->setStyleSheet("background:#FF8800;color:#000;font-weight:700;");
     for (auto* b : {pause_btn_, force_btn_, kill_btn_, new_btn})
-        b->setFixedHeight(24);
+        b->setFixedHeight(ui::scaled_px(24));
     connect(new_btn, &QPushButton::clicked, this, &AlphaArenaScreen::on_new_competition);
     for (auto* b : {pause_btn_, force_btn_, kill_btn_, new_btn})
         h->addWidget(b);
@@ -137,7 +138,7 @@ QWidget* AlphaArenaScreen::build_header() {
 // + inline cadence editor (right: CADENCE [spin]s ✓).
 QWidget* AlphaArenaScreen::build_ticker_strip() {
     auto* strip = new QWidget;
-    strip->setFixedHeight(24);
+    strip->setFixedHeight(ui::scaled_px(24));
     strip->setStyleSheet("background:#0D0D0D;border-bottom:1px solid #2A2A2A;");
     auto* h = new QHBoxLayout(strip);
     h->setContentsMargins(10, 0, 10, 0);
@@ -156,14 +157,14 @@ QWidget* AlphaArenaScreen::build_ticker_strip() {
     cadence_spin_->setRange(60, 3600);
     cadence_spin_->setValue(180);
     cadence_spin_->setSuffix(QStringLiteral("s"));
-    cadence_spin_->setFixedHeight(18);
+    cadence_spin_->setFixedHeight(ui::scaled_px(18));
     cadence_spin_->setToolTip(tr("Round cadence (60–3600 seconds)"));
     cadence_spin_->setStyleSheet("QSpinBox{background:#141414;color:#DDD;border:1px solid #2A2A2A;font-size:11px;"
                                  " padding:0 2px;font-family:'Consolas','Courier New',monospace;}");
     h->addWidget(cadence_spin_);
     auto* apply = new QPushButton(QStringLiteral("✓"));
     apply->setToolTip(tr("Apply cadence to the running competition"));
-    apply->setFixedSize(20, 18);
+    apply->setFixedSize(ui::scaled_px(20), ui::scaled_px(18));
     apply->setCursor(Qt::PointingHandCursor);
     apply->setStyleSheet("QPushButton{background:#222;color:#FF8800;border:1px solid #2A2A2A;"
                          "font-weight:700;padding:0;}QPushButton:hover{background:#2A2A2A;}");
@@ -187,7 +188,7 @@ QWidget* AlphaArenaScreen::build_empty_state() {
     sub->setAlignment(Qt::AlignCenter);
     sub->setStyleSheet("color:#999;font-size:13px;");
     auto* cta = new QPushButton(tr("+  NEW COMPETITION"));
-    cta->setFixedSize(260, 44);
+    cta->setFixedSize(ui::scaled_px(260), ui::scaled_px(44));
     cta->setStyleSheet("background:#FF8800;color:#000;font-weight:800;font-size:14px;");
     connect(cta, &QPushButton::clicked, this, &AlphaArenaScreen::on_new_competition);
     v->addWidget(big);

@@ -132,8 +132,8 @@ SurfaceControlPanel::SurfaceControlPanel(QWidget* parent) : QWidget(parent) {
 
 void SurfaceControlPanel::setup_ui() {
     setStyleSheet(QString("background:%1; color:%2;").arg(colors::BG_BASE()).arg(colors::TEXT_PRIMARY()));
-    setMinimumWidth(300);
-    setMaximumWidth(360);
+    setMinimumWidth(ui::scaled_px(300));
+    setMaximumWidth(ui::scaled_px(360));
 
     auto* outer = new QVBoxLayout(this);
     outer->setContentsMargins(0, 0, 0, 0);
@@ -166,11 +166,11 @@ void SurfaceControlPanel::setup_ui() {
         row->setSpacing(5);
         auto* dot = new QLabel("●", providers_box_);
         dot->setStyleSheet(QString("color:%1; font-size:11px;").arg(colors::TEXT_DIM()));
-        dot->setFixedWidth(10);
+        dot->setFixedWidth(ui::scaled_px(10));
         row->addWidget(dot);
         auto* name_lbl = new QLabel(label, providers_box_);
         name_lbl->setStyleSheet(QString("color:%1; font-size:10px; font-family:Consolas;").arg(colors::TEXT_PRIMARY()));
-        name_lbl->setMinimumWidth(80);
+        name_lbl->setMinimumWidth(ui::scaled_px(80));
         row->addWidget(name_lbl);
         auto* state_lbl = new QLabel(tr("not configured"), providers_box_);
         state_lbl->setStyleSheet(QString("color:%1; font-size:9px;").arg(colors::TEXT_DIM()));
@@ -218,7 +218,7 @@ void SurfaceControlPanel::setup_ui() {
     footer_layout->setContentsMargins(8, 8, 8, 8);
     fetch_btn_ = new QPushButton(tr("FETCH"), footer);
     fetch_btn_->setStyleSheet(fetch_btn_qss(true));
-    fetch_btn_->setMinimumHeight(34);
+    fetch_btn_->setMinimumHeight(ui::scaled_px(34));
     fetch_btn_->setAccessibleName(tr("Fetch this surface from Databento"));
     connect(fetch_btn_, &QPushButton::clicked, this, &SurfaceControlPanel::on_fetch_clicked);
     footer_layout->addWidget(fetch_btn_);
@@ -306,7 +306,7 @@ QGroupBox* SurfaceControlPanel::build_dates_section() {
         row->setSpacing(6);
         auto* lbl = new QLabel(title, gb);
         lbl->setStyleSheet(QString("color:%1; font-size:9px;").arg(colors::TEXT_SECONDARY()));
-        lbl->setMinimumWidth(40);
+        lbl->setMinimumWidth(ui::scaled_px(40));
         label_out = lbl;
         row->addWidget(lbl);
         target = new QDateEdit(def, gb);
@@ -356,7 +356,7 @@ QGroupBox* SurfaceControlPanel::build_options_section() {
         row->setSpacing(6);
         auto* lbl = new QLabel(title, gb);
         lbl->setStyleSheet(QString("color:%1; font-size:9px;").arg(colors::TEXT_SECONDARY()));
-        lbl->setMinimumWidth(110);
+        lbl->setMinimumWidth(ui::scaled_px(110));
         label_out = lbl;
         row->addWidget(lbl);
         target = new QSpinBox(gb);
@@ -383,7 +383,7 @@ QGroupBox* SurfaceControlPanel::build_options_section() {
     iv_row->setSpacing(6);
     iv_method_lbl_ = new QLabel(tr("IV method:"), gb);
     iv_method_lbl_->setStyleSheet(QString("color:%1; font-size:9px;").arg(colors::TEXT_SECONDARY()));
-    iv_method_lbl_->setMinimumWidth(110);
+    iv_method_lbl_->setMinimumWidth(ui::scaled_px(110));
     iv_row->addWidget(iv_method_lbl_);
     iv_method_combo_ = new QComboBox(gb);
     iv_method_combo_->addItems({"Brent", "Bisection", "Newton-Raphson"});
@@ -411,13 +411,13 @@ QGroupBox* SurfaceControlPanel::build_basket_section() {
     input_row->addWidget(basket_input_, 1);
     basket_add_btn_ = new QPushButton("+", gb);
     basket_add_btn_->setStyleSheet(small_btn_qss());
-    basket_add_btn_->setFixedWidth(26);
+    basket_add_btn_->setFixedWidth(ui::scaled_px(26));
     connect(basket_add_btn_, &QPushButton::clicked, this, &SurfaceControlPanel::on_basket_add);
     connect(basket_input_, &QLineEdit::returnPressed, this, &SurfaceControlPanel::on_basket_add);
     input_row->addWidget(basket_add_btn_);
     basket_remove_btn_ = new QPushButton("–", gb);
     basket_remove_btn_->setStyleSheet(small_btn_qss());
-    basket_remove_btn_->setFixedWidth(26);
+    basket_remove_btn_->setFixedWidth(ui::scaled_px(26));
     connect(basket_remove_btn_, &QPushButton::clicked, this, &SurfaceControlPanel::on_basket_remove);
     input_row->addWidget(basket_remove_btn_);
     l->addLayout(input_row);
@@ -431,7 +431,7 @@ QGroupBox* SurfaceControlPanel::build_basket_section() {
                                     .arg(colors::BORDER_MED())
                                     .arg(colors::BG_RAISED())
                                     .arg(colors::TEXT_PRIMARY()));
-    basket_list_->setMinimumHeight(110);
+    basket_list_->setMinimumHeight(ui::scaled_px(110));
     for (const QString& t : state_.basket)
         basket_list_->addItem(t);
     l->addWidget(basket_list_);
@@ -451,7 +451,7 @@ QGroupBox* SurfaceControlPanel::build_metrics_section() {
         row->setSpacing(6);
         auto* lbl = new QLabel(label, gb);
         lbl->setStyleSheet(QString("color:%1; font-size:9px; font-family:Consolas;").arg(colors::TEXT_SECONDARY()));
-        lbl->setMinimumWidth(80);
+        lbl->setMinimumWidth(ui::scaled_px(80));
         name_out = lbl;
         row->addWidget(lbl);
         target = new QLabel("—", gb);

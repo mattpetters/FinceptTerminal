@@ -46,7 +46,7 @@ void apply_solid_background(QWidget* widget, const QColor& color) {
 namespace fincept::screens {
 
 DashboardStatusBar::DashboardStatusBar(QWidget* parent) : QWidget(parent) {
-    setFixedHeight(24);
+    setFixedHeight(ui::scaled_px(24));
     setObjectName("dashStatusBar");
     apply_solid_background(this, QColor(ui::colors::BG_BASE()));
 

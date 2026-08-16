@@ -1,4 +1,5 @@
 #include "Surface3DWidget.h"
+#include "ui/theme/Theme.h"
 
 #include <QMouseEvent>
 #include <QPainter>
@@ -11,7 +12,7 @@
 namespace fincept::surface {
 
 Surface3DWidget::Surface3DWidget(QWidget* parent) : QWidget(parent) {
-    setMinimumSize(400, 300);
+    setMinimumSize(ui::scaled_px(400), ui::scaled_px(300));
     setMouseTracking(true);
     setAttribute(Qt::WA_OpaquePaintEvent);
 }

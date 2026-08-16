@@ -97,7 +97,7 @@ void AgentConfigScreen::build_ui() {
 void AgentConfigScreen::build_nav_bar(QVBoxLayout* root) {
     auto* nav_bar = new QWidget(this);
     nav_bar->setObjectName("AgentNavBar");
-    nav_bar->setFixedHeight(40);
+    nav_bar->setFixedHeight(ui::scaled_px(40));
     nav_bar->setStyleSheet(QString("QWidget#AgentNavBar { background: %1; border-bottom: 1px solid %2; }")
                                .arg(ui::colors::BG_RAISED(), ui::colors::BORDER_DIM()));
 
@@ -138,7 +138,7 @@ void AgentConfigScreen::build_nav_bar(QVBoxLayout* root) {
 
 void AgentConfigScreen::build_status_bar(QVBoxLayout* root) {
     auto* bar = new QWidget(this);
-    bar->setFixedHeight(24);
+    bar->setFixedHeight(ui::scaled_px(24));
     bar->setStyleSheet(
         QString("background:%1;border-top:1px solid %2;").arg(ui::colors::BG_RAISED(), ui::colors::BORDER_DIM()));
 

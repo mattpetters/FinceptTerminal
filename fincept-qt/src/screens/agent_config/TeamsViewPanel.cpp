@@ -70,8 +70,8 @@ void TeamsViewPanel::build_ui() {
 
 QWidget* TeamsViewPanel::build_team_panel() {
     auto* p = new QWidget(this);
-    p->setMinimumWidth(200);
-    p->setMaximumWidth(280);
+    p->setMinimumWidth(ui::scaled_px(200));
+    p->setMaximumWidth(ui::scaled_px(280));
     p->setStyleSheet(
         QString("background:%1;border-right:1px solid %2;").arg(ui::colors::BG_SURFACE(), ui::colors::BORDER_DIM()));
     auto* vl = new QVBoxLayout(p);
@@ -146,8 +146,8 @@ QWidget* TeamsViewPanel::build_team_panel() {
 
 QWidget* TeamsViewPanel::build_agents_panel() {
     auto* p = new QWidget(this);
-    p->setMinimumWidth(220);
-    p->setMaximumWidth(320);
+    p->setMinimumWidth(ui::scaled_px(220));
+    p->setMaximumWidth(ui::scaled_px(320));
     p->setStyleSheet(
         QString("background:%1;border-right:1px solid %2;").arg(ui::colors::BG_BASE(), ui::colors::BORDER_DIM()));
     auto* vl = new QVBoxLayout(p);
@@ -224,7 +224,7 @@ QWidget* TeamsViewPanel::build_execution_panel() {
     vl->addWidget(query_hdr_);
     query_input_ = new QPlainTextEdit;
     query_input_->setPlaceholderText(tr("Enter a query for the team..."));
-    query_input_->setMaximumHeight(80);
+    query_input_->setMaximumHeight(ui::scaled_px(80));
     query_input_->setStyleSheet(
         QString("QPlainTextEdit{background:%1;color:%2;border:1px solid %3;padding:8px;font-size:12px;}")
             .arg(ui::colors::BG_RAISED(), ui::colors::TEXT_PRIMARY(), ui::colors::BORDER_MED()));
@@ -249,7 +249,7 @@ QWidget* TeamsViewPanel::build_execution_panel() {
     vl->addWidget(log_hdr_);
     log_display_ = new QTextEdit;
     log_display_->setReadOnly(true);
-    log_display_->setMaximumHeight(120);
+    log_display_->setMaximumHeight(ui::scaled_px(120));
     log_display_->setStyleSheet(
         QString("QTextEdit{background:%1;color:%2;border:1px solid %3;padding:6px;font-size:11px;}")
             .arg(ui::colors::BG_RAISED(), ui::colors::TEXT_PRIMARY(), ui::colors::BORDER_DIM()));

@@ -137,7 +137,7 @@ void AiChatScreen::on_send() {
     pending_req_provider_ = req_provider;
     pending_req_model_ = req_model;
     input_box_->clear();
-    input_box_->setFixedHeight(44);
+    input_box_->setFixedHeight(ui::scaled_px(44));
     set_input_enabled(false);
     streaming_ = true;
     show_welcome(false);

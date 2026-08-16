@@ -47,7 +47,7 @@ QFrame* make_panel(const QString& title) {
     pvl->setSpacing(0);
 
     auto* hdr = new QWidget(nullptr);
-    hdr->setFixedHeight(34);
+    hdr->setFixedHeight(ui::scaled_px(34));
     hdr->setStyleSheet(
         QString("background:%1;border-bottom:1px solid %2;").arg(ui::colors::BG_RAISED(), ui::colors::BORDER_DIM()));
     auto* hhl = new QHBoxLayout(hdr);
@@ -113,7 +113,7 @@ QWidget* DataSourcesSection::build_content() {
     trl->addStretch();
 
     auto* open_full = new QPushButton(tr("OPEN FULL SCREEN"));
-    open_full->setFixedHeight(24);
+    open_full->setFixedHeight(ui::scaled_px(24));
     open_full->setCursor(Qt::PointingHandCursor);
     open_full->setStyleSheet(
         QString(
@@ -217,7 +217,7 @@ QWidget* DataSourcesSection::build_content() {
 
         // Table header
         auto* th = new QWidget(this);
-        th->setFixedHeight(26);
+        th->setFixedHeight(ui::scaled_px(26));
         th->setStyleSheet(QString("background:%1;border-bottom:1px solid %2;")
                               .arg(ui::colors::BG_RAISED(), ui::colors::BORDER_DIM()));
         auto* thl = new QHBoxLayout(th);
@@ -243,7 +243,7 @@ QWidget* DataSourcesSection::build_content() {
         int row_idx = 0;
         for (auto it = grouped.constBegin(); it != grouped.constEnd(); ++it) {
             auto* grp = new QWidget(this);
-            grp->setFixedHeight(24);
+            grp->setFixedHeight(ui::scaled_px(24));
             grp->setStyleSheet(QString("background:%1;border-bottom:1px solid %2;")
                                    .arg(ui::colors::BG_RAISED(), ui::colors::BORDER_DIM()));
             auto* ghl = new QHBoxLayout(grp);
@@ -256,7 +256,7 @@ QWidget* DataSourcesSection::build_content() {
 
             for (const auto& ds : it.value()) {
                 auto* row = new QWidget(this);
-                row->setFixedHeight(26);
+                row->setFixedHeight(ui::scaled_px(26));
                 row->setStyleSheet(
                     QString("background:%1;border-bottom:1px solid %2;")
                         .arg((row_idx % 2) ? ui::colors::ROW_ALT() : ui::colors::BG_BASE(), ui::colors::BORDER_DIM()));
@@ -273,7 +273,7 @@ QWidget* DataSourcesSection::build_content() {
                 rhl->addWidget(name_lbl, 1);
 
                 auto* badge = new QLabel(ds_transport_badge(ds.type));
-                badge->setFixedWidth(44);
+                badge->setFixedWidth(ui::scaled_px(44));
                 badge->setAlignment(Qt::AlignCenter);
                 badge->setStyleSheet(
                     QString("color:%1;font-weight:700;background:%2;border:1px solid %3;")
@@ -281,14 +281,14 @@ QWidget* DataSourcesSection::build_content() {
                 rhl->addWidget(badge);
 
                 auto* cat_lbl = new QLabel(ds.category.isEmpty() ? "—" : ds.category);
-                cat_lbl->setFixedWidth(80);
+                cat_lbl->setFixedWidth(ui::scaled_px(80));
                 cat_lbl->setAlignment(Qt::AlignCenter);
                 cat_lbl->setStyleSheet(QString("color:%1;background:transparent;").arg(ui::colors::TEXT_TERTIARY()));
                 rhl->addWidget(cat_lbl);
 
                 auto* toggle = new QCheckBox;
                 toggle->setChecked(ds.enabled);
-                toggle->setFixedWidth(30);
+                toggle->setFixedWidth(ui::scaled_px(30));
                 toggle->setStyleSheet(check_ss());
                 QString source_id = ds.id;
                 connect(toggle, &QCheckBox::toggled, this, [source_id, name_lbl](bool checked) {
@@ -301,7 +301,7 @@ QWidget* DataSourcesSection::build_content() {
                 rhl->addWidget(toggle);
 
                 auto* del_btn = new QPushButton("X");
-                del_btn->setFixedSize(22, 18);
+                del_btn->setFixedSize(ui::scaled_px(22), ui::scaled_px(18));
                 del_btn->setCursor(Qt::PointingHandCursor);
                 del_btn->setStyleSheet(
                     QString("QPushButton{background:transparent;color:%1;border:none;font-weight:700;}"
@@ -348,7 +348,7 @@ QWidget* DataSourcesSection::build_content() {
         brhl->setSpacing(8);
 
         auto* enable_all = new QPushButton(tr("ENABLE ALL"));
-        enable_all->setFixedHeight(24);
+        enable_all->setFixedHeight(ui::scaled_px(24));
         enable_all->setStyleSheet(QString("QPushButton{background:rgba(22,163,74,0.1);color:%1;border:1px solid "
                                           "%1;font-weight:700;padding:0 10px;}"
                                           "QPushButton:hover{background:%1;color:%2;}")
@@ -365,7 +365,7 @@ QWidget* DataSourcesSection::build_content() {
         brhl->addWidget(enable_all);
 
         auto* disable_all = new QPushButton(tr("DISABLE ALL"));
-        disable_all->setFixedHeight(24);
+        disable_all->setFixedHeight(ui::scaled_px(24));
         disable_all->setStyleSheet(
             QString("QPushButton{background:rgba(220,38,38,0.1);color:%1;border:1px solid %3;font-weight:700;padding:0 "
                     "10px;}"
@@ -387,7 +387,7 @@ QWidget* DataSourcesSection::build_content() {
         brhl->addWidget(disable_all);
 
         auto* delete_all = new QPushButton(tr("DELETE ALL"));
-        delete_all->setFixedHeight(24);
+        delete_all->setFixedHeight(ui::scaled_px(24));
         delete_all->setStyleSheet(
             QString("QPushButton{background:%1;color:%2;border:2px solid %2;font-weight:700;padding:0 10px;}"
                     "QPushButton:hover{background:%2;color:%3;}")

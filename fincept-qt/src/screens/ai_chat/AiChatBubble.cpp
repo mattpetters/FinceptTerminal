@@ -166,7 +166,7 @@ void AiChatBubble::build_bubble_button() {
     lbl->setStyleSheet(QString("color:%1;font-size:24px;background:transparent;").arg(col::TEXT_PRIMARY()));
 
     unread_badge_ = new QLabel(bubble_btn_);
-    unread_badge_->setFixedSize(18, 18);
+    unread_badge_->setFixedSize(ui::scaled_px(18), ui::scaled_px(18));
     unread_badge_->setAlignment(Qt::AlignCenter);
     unread_badge_->move(BTN_SIZE - 16, -2);
     unread_badge_->setStyleSheet(QString("background:%1;color:white;border-radius:0px;"
@@ -283,7 +283,7 @@ QWidget* AiChatBubble::build_panel_header() {
 
     // Voice mode toggle (continuous mic + speak)
     voice_mode_btn_ = new QPushButton(tr("Voice"));
-    voice_mode_btn_->setFixedHeight(26);
+    voice_mode_btn_->setFixedHeight(ui::scaled_px(26));
     voice_mode_btn_->setCheckable(true);
     voice_mode_btn_->setCursor(Qt::PointingHandCursor);
     voice_mode_btn_->setToolTip(tr("Toggle continuous voice conversation (auto-listen + auto-speak)"));
@@ -298,7 +298,7 @@ QWidget* AiChatBubble::build_panel_header() {
 
     // Clear chat (does NOT touch ChatRepository — wipes in-memory only)
     new_btn_ = new QPushButton(tr("Clear"));
-    new_btn_->setFixedHeight(26);
+    new_btn_->setFixedHeight(ui::scaled_px(26));
     new_btn_->setCursor(Qt::PointingHandCursor);
     new_btn_->setToolTip(tr("Clear this chat (Ctrl+L)"));
     new_btn_->setStyleSheet(QString("QPushButton{background:transparent;color:%1;border:1px solid %2;"
@@ -310,7 +310,7 @@ QWidget* AiChatBubble::build_panel_header() {
 
     // Close (Esc)
     close_btn_ = new QPushButton("X");
-    close_btn_->setFixedSize(26, 26);
+    close_btn_->setFixedSize(ui::scaled_px(26), ui::scaled_px(26));
     close_btn_->setCursor(Qt::PointingHandCursor);
     close_btn_->setToolTip(tr("Close (Esc)"));
     close_btn_->setStyleSheet(QString("QPushButton{background:transparent;color:%1;border:none;font-size:14px;}"
@@ -332,7 +332,7 @@ QWidget* AiChatBubble::build_input_row() {
     hl->setSpacing(6);
 
     input_box_ = new QPlainTextEdit;
-    input_box_->setFixedHeight(40);
+    input_box_->setFixedHeight(ui::scaled_px(40));
     input_box_->setPlaceholderText(tr("Ask anything…  (Enter to send, Shift+Enter for newline)"));
     input_box_->setStyleSheet(QString("QPlainTextEdit{background:%1;color:%2;border:1px solid %3;"
                                       "border-radius:0px;padding:6px 10px;font-size:13px;}"
@@ -345,7 +345,7 @@ QWidget* AiChatBubble::build_input_row() {
     hl->addWidget(input_box_, 1);
 
     mic_btn_ = new QPushButton("MIC");
-    mic_btn_->setFixedSize(38, 38);
+    mic_btn_->setFixedSize(ui::scaled_px(38), ui::scaled_px(38));
     mic_btn_->setCursor(Qt::PointingHandCursor);
     mic_btn_->setToolTip(tr("Push-to-talk: click to dictate one message"));
     // No setCheckable — listening state is rendered via property + opacity.
@@ -361,7 +361,7 @@ QWidget* AiChatBubble::build_input_row() {
     hl->addWidget(mic_btn_);
 
     send_btn_ = new QPushButton(tr("Send"));
-    send_btn_->setFixedSize(56, 38);
+    send_btn_->setFixedSize(ui::scaled_px(56), ui::scaled_px(38));
     send_btn_->setCursor(Qt::PointingHandCursor);
     send_btn_->setToolTip(tr("Send (Enter)"));
     send_btn_->setAccessibleName(tr("Send message"));
@@ -401,7 +401,7 @@ QWidget* AiChatBubble::build_status_strip() {
     hl->addWidget(status_lbl_, 1);
 
     stop_speech_btn_ = new QPushButton(tr("Stop"));
-    stop_speech_btn_->setFixedHeight(20);
+    stop_speech_btn_->setFixedHeight(ui::scaled_px(20));
     stop_speech_btn_->setCursor(Qt::PointingHandCursor);
     stop_speech_btn_->setToolTip(tr("Stop speaking"));
     stop_speech_btn_->setStyleSheet(QString("QPushButton{background:%1;color:white;border:none;"

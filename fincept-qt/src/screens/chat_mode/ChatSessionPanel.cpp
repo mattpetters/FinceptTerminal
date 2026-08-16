@@ -26,7 +26,7 @@ ChatSessionPanel::ChatSessionPanel(QWidget* parent) : QWidget(parent) {
 }
 
 void ChatSessionPanel::build_ui() {
-    setFixedWidth(240);
+    setFixedWidth(ui::scaled_px(240));
     setStyleSheet(
         QString("background:%1;border-right:1px solid %2;").arg(ui::colors::BG_SURFACE(), ui::colors::BORDER_DIM()));
 
@@ -46,7 +46,7 @@ void ChatSessionPanel::build_ui() {
     header_row->addStretch();
 
     exit_btn_ = new QPushButton(tr("TERMINAL"));
-    exit_btn_->setFixedHeight(20);
+    exit_btn_->setFixedHeight(ui::scaled_px(20));
     exit_btn_->setCursor(Qt::PointingHandCursor);
     exit_btn_->setToolTip(tr("Switch to Terminal Mode (F9)"));
     exit_btn_->setSizePolicy(QSizePolicy::Fixed, QSizePolicy::Fixed);
@@ -62,7 +62,7 @@ void ChatSessionPanel::build_ui() {
     // Search
     search_edit_ = new QLineEdit;
     search_edit_->setPlaceholderText(tr("Search..."));
-    search_edit_->setFixedHeight(28);
+    search_edit_->setFixedHeight(ui::scaled_px(28));
     search_edit_->setStyleSheet(QString("QLineEdit{background:%1;color:%2;border:1px solid %3;"
                                         "border-radius:0px;padding:4px 8px;font-size:12px;"
                                         "font-family:'Consolas','Courier New',monospace;}"
@@ -107,7 +107,7 @@ void ChatSessionPanel::build_ui() {
     auto mk_btn = [](const QString& text, const QString& tip) -> QPushButton* {
         auto* btn = new QPushButton(text);
         btn->setToolTip(tip);
-        btn->setFixedHeight(24);
+        btn->setFixedHeight(ui::scaled_px(24));
         btn->setStyleSheet(QString("QPushButton{background:%1;color:%2;border:1px solid %3;"
                                    "border-radius:0px;font-size:11px;"
                                    "font-family:'Consolas','Courier New',monospace;}"

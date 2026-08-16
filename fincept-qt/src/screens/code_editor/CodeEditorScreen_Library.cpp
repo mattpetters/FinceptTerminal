@@ -57,7 +57,7 @@ QWidget* CodeEditorScreen::build_library_page() {
 
     // Toolbar row: descriptive label + count.
     auto* toolbar = new QWidget(page);
-    toolbar->setFixedHeight(34);
+    toolbar->setFixedHeight(ui::scaled_px(34));
     auto* tl = new QHBoxLayout(toolbar);
     tl->setContentsMargins(14, 0, 14, 0);
     lib_toolbar_lbl_ = new QLabel(tr("FINCEPT NOTEBOOK LIBRARY — curated finance, economics, trading, "
@@ -136,7 +136,7 @@ QWidget* CodeEditorScreen::build_library_page() {
 static QWidget* build_notebook_card(QWidget* parent, const NotebookCatalogEntry& e) {
     auto* card = new QFrame(parent);
     card->setObjectName("nbCard");
-    card->setMinimumHeight(150);
+    card->setMinimumHeight(ui::scaled_px(150));
     auto* v = new QVBoxLayout(card);
     v->setContentsMargins(14, 12, 14, 12);
     v->setSpacing(8);

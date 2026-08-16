@@ -38,7 +38,7 @@ namespace fincept::screens {
 class AnalysisPriceTargetGauge : public QWidget {
   public:
     explicit AnalysisPriceTargetGauge(QWidget* parent = nullptr) : QWidget(parent) {
-        setMinimumHeight(88);
+        setMinimumHeight(ui::scaled_px(88));
         setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Fixed);
     }
 
@@ -173,7 +173,7 @@ QFrame* EquityAnalysisTab::make_panel_(const char* title_key, const QString& acc
     hl->setSpacing(8);
 
     auto* bar = new QFrame;
-    bar->setFixedSize(4, 16);
+    bar->setFixedSize(ui::scaled_px(4), ui::scaled_px(16));
     bar->setStyleSheet(QString("background:%1; border:0; border-radius:0;").arg(accent_color));
     hl->addWidget(bar);
 

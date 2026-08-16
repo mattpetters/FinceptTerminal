@@ -69,7 +69,7 @@ void SettingsTab::build_ui() {
 
         auto* head = new QWidget(panel);
         head->setObjectName(QStringLiteral("settingsTabPanelHead"));
-        head->setFixedHeight(34);
+        head->setFixedHeight(ui::scaled_px(34));
         auto* head_l = new QHBoxLayout(head);
         head_l->setContentsMargins(12, 0, 12, 0);
         head_l->setSpacing(0);
@@ -109,12 +109,12 @@ void SettingsTab::build_ui() {
         mode_poll_button_ = new QPushButton(tr("POLL"), panel);
         mode_poll_button_->setObjectName(QStringLiteral("settingsTabToggle"));
         mode_poll_button_->setCheckable(true);
-        mode_poll_button_->setFixedHeight(28);
+        mode_poll_button_->setFixedHeight(ui::scaled_px(28));
         mode_poll_button_->setCursor(Qt::PointingHandCursor);
         mode_stream_button_ = new QPushButton(tr("STREAM"), panel);
         mode_stream_button_->setObjectName(QStringLiteral("settingsTabToggle"));
         mode_stream_button_->setCheckable(true);
-        mode_stream_button_->setFixedHeight(28);
+        mode_stream_button_->setFixedHeight(ui::scaled_px(28));
         mode_stream_button_->setCursor(Qt::PointingHandCursor);
         mode_group_ = new QButtonGroup(this);
         mode_group_->setExclusive(true);
@@ -156,20 +156,20 @@ void SettingsTab::build_ui() {
         helius_input_->setObjectName(QStringLiteral("settingsTabInput"));
         helius_input_->setPlaceholderText(tr("paste API key…"));
         helius_input_->setEchoMode(QLineEdit::Password);
-        helius_input_->setFixedHeight(28);
+        helius_input_->setFixedHeight(ui::scaled_px(28));
         helius_input_->setAccessibleName(tr("Helius API key"));
         row->addWidget(helius_input_, 1);
 
         helius_save_button_ = new QPushButton(tr("SAVE"), panel);
         helius_save_button_->setObjectName(QStringLiteral("settingsTabButton"));
-        helius_save_button_->setFixedHeight(28);
+        helius_save_button_->setFixedHeight(ui::scaled_px(28));
         helius_save_button_->setCursor(Qt::PointingHandCursor);
         helius_save_button_->setAccessibleName(tr("Save Helius API key"));
         row->addWidget(helius_save_button_);
 
         helius_clear_button_ = new QPushButton(tr("CLEAR"), panel);
         helius_clear_button_->setObjectName(QStringLiteral("settingsTabDangerButton"));
-        helius_clear_button_->setFixedHeight(28);
+        helius_clear_button_->setFixedHeight(ui::scaled_px(28));
         helius_clear_button_->setCursor(Qt::PointingHandCursor);
         helius_clear_button_->setAccessibleName(tr("Remove stored Helius API key"));
         row->addWidget(helius_clear_button_);
@@ -212,11 +212,11 @@ void SettingsTab::build_ui() {
         slippage_slider_->setTickInterval(kMinSlippageBps);
         slippage_slider_->setTickPosition(QSlider::TicksBelow);
         slippage_slider_->setValue(kDefaultSlippageBps);
-        slippage_slider_->setFixedHeight(28);
+        slippage_slider_->setFixedHeight(ui::scaled_px(28));
         slippage_slider_->setAccessibleName(tr("Default swap slippage tolerance"));
         slippage_value_ = new QLabel(format_bps(kDefaultSlippageBps), panel);
         slippage_value_->setObjectName(QStringLiteral("settingsTabSliderValue"));
-        slippage_value_->setFixedWidth(64);
+        slippage_value_->setFixedWidth(ui::scaled_px(64));
         row->addWidget(slippage_slider_, 1);
         row->addWidget(slippage_value_);
         body->addLayout(row);

@@ -71,7 +71,7 @@ MarginUsageWidget::MarginUsageWidget(const QJsonObject& cfg, QWidget* parent) : 
     usage_bar_->setRange(0, 100);
     usage_bar_->setValue(0);
     usage_bar_->setTextVisible(false);
-    usage_bar_->setFixedHeight(6);
+    usage_bar_->setFixedHeight(ui::scaled_px(6));
     vl->addWidget(usage_bar_);
 
     vl->addStretch(1);

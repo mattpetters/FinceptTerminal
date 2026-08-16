@@ -80,7 +80,7 @@ void AiChatScreen::build_sidebar() {
 
     // ── Header ───────────────────────────────────────────────────────────
     auto* hdr = new QWidget;
-    hdr->setFixedHeight(60);
+    hdr->setFixedHeight(ui::scaled_px(60));
     hdr->setStyleSheet(QString("background:%1;border-bottom:1px solid %2;").arg(col::BG_BASE(), col::BORDER_DIM()));
     auto* hhl = new QHBoxLayout(hdr);
     hhl->setContentsMargins(14, 0, 10, 0);
@@ -95,7 +95,7 @@ void AiChatScreen::build_sidebar() {
     hhl->addWidget(title, 1);
 
     new_btn_ = new QPushButton("＋");
-    new_btn_->setFixedSize(34, 34);
+    new_btn_->setFixedSize(ui::scaled_px(34), ui::scaled_px(34));
     new_btn_->setCursor(Qt::PointingHandCursor);
     new_btn_->setToolTip(tr("New Chat  (Ctrl+N / Ctrl+K)"));
     new_btn_->setAccessibleName(tr("New chat session"));
@@ -117,7 +117,7 @@ void AiChatScreen::build_sidebar() {
 
     search_edit_ = new QLineEdit;
     search_edit_->setPlaceholderText(tr("Search sessions..."));
-    search_edit_->setFixedHeight(30);
+    search_edit_->setFixedHeight(ui::scaled_px(30));
     search_edit_->setStyleSheet(QString("QLineEdit{background:%1;color:%2;border:1px solid %3;"
                                         "border-radius:0px;padding:2px 10px;font-size:%4px;}"
                                         "QLineEdit:focus{border-color:%5;}")
@@ -149,7 +149,7 @@ void AiChatScreen::build_sidebar() {
 
     // ── Session actions ──────────────────────────────────────────────────
     auto* actions = new QWidget;
-    actions->setFixedHeight(42);
+    actions->setFixedHeight(ui::scaled_px(42));
     actions->setStyleSheet(QString("background:%1;border-top:1px solid %2;").arg(col::BG_BASE(), col::BORDER_DIM()));
     auto* al = new QHBoxLayout(actions);
     al->setContentsMargins(10, 0, 10, 0);
@@ -157,7 +157,7 @@ void AiChatScreen::build_sidebar() {
 
     rename_btn_ = new QPushButton(tr("Rename"));
     rename_btn_->setEnabled(false);
-    rename_btn_->setFixedHeight(26);
+    rename_btn_->setFixedHeight(ui::scaled_px(26));
     rename_btn_->setStyleSheet(QString("QPushButton{background:transparent;color:%1;border:1px solid %2;"
                                        "border-radius:0px;font-size:%3px;padding:0 8px;}"
                                        "QPushButton:hover:enabled{background:%2;color:%4;}"
@@ -172,7 +172,7 @@ void AiChatScreen::build_sidebar() {
 
     delete_btn_ = new QPushButton(tr("Delete"));
     delete_btn_->setEnabled(false);
-    delete_btn_->setFixedHeight(26);
+    delete_btn_->setFixedHeight(ui::scaled_px(26));
     delete_btn_->setStyleSheet(
         QString("QPushButton{background:transparent;color:%1;border:1px solid rgba(220,38,38,0.28);"
                 "border-radius:0px;font-size:%2px;padding:0 8px;}"
@@ -187,7 +187,7 @@ void AiChatScreen::build_sidebar() {
 
     // ── Provider/Model footer ────────────────────────────────────────────
     auto* footer = new QWidget;
-    footer->setFixedHeight(50);
+    footer->setFixedHeight(ui::scaled_px(50));
     footer->setStyleSheet(QString("background:%1;border-top:1px solid %2;").arg(col::BG_BASE(), col::BORDER_DIM()));
     auto* fl = new QVBoxLayout(footer);
     fl->setContentsMargins(14, 7, 14, 7);
@@ -288,7 +288,7 @@ void AiChatScreen::build_chat_area() {
 
 QWidget* AiChatScreen::build_header_bar() {
     auto* bar = new QWidget;
-    bar->setFixedHeight(52);
+    bar->setFixedHeight(ui::scaled_px(52));
     bar->setStyleSheet(QString("background:%1;border-bottom:1px solid %2;").arg(col::BG_RAISED(), col::BORDER_DIM()));
     auto* hl = new QHBoxLayout(bar);
     hl->setContentsMargins(8, 0, 16, 0);
@@ -298,7 +298,7 @@ QWidget* AiChatScreen::build_header_bar() {
     // it remains visible (and can re-expand the sidebar) even when the
     // sidebar is collapsed to width 0.
     sidebar_toggle_btn_ = new QPushButton("‹");
-    sidebar_toggle_btn_->setFixedSize(28, 28);
+    sidebar_toggle_btn_->setFixedSize(ui::scaled_px(28), ui::scaled_px(28));
     sidebar_toggle_btn_->setCursor(Qt::PointingHandCursor);
     sidebar_toggle_btn_->setToolTip(tr("Collapse sidebar  (Ctrl+B)"));
     sidebar_toggle_btn_->setShortcut(QKeySequence("Ctrl+B"));
@@ -312,7 +312,7 @@ QWidget* AiChatScreen::build_header_bar() {
 
     // Status dot
     hdr_status_dot_ = new QLabel;
-    hdr_status_dot_->setFixedSize(8, 8);
+    hdr_status_dot_->setFixedSize(ui::scaled_px(8), ui::scaled_px(8));
     hdr_status_dot_->setStyleSheet(QString("background:%1;border-radius:0px;").arg(col::POSITIVE()));
     hl->addWidget(hdr_status_dot_);
 
@@ -348,7 +348,7 @@ QWidget* AiChatScreen::build_header_bar() {
 
     // Status text
     hdr_status_lbl_ = new QLabel(tr("Ready"));
-    hdr_status_lbl_->setFixedWidth(64);
+    hdr_status_lbl_->setFixedWidth(ui::scaled_px(64));
     hdr_status_lbl_->setAlignment(Qt::AlignRight | Qt::AlignVCenter);
     hdr_status_lbl_->setStyleSheet(
         QString("color:%1;font-size:%2px;font-weight:600;").arg(col::POSITIVE()).arg(fnt::SMALL));
@@ -361,7 +361,7 @@ QWidget* AiChatScreen::build_header_bar() {
 
 QWidget* AiChatScreen::build_typing_indicator() {
     typing_indicator_ = new QWidget;
-    typing_indicator_->setFixedHeight(28);
+    typing_indicator_->setFixedHeight(ui::scaled_px(28));
     typing_indicator_->setStyleSheet("background:transparent;");
     auto* hl = new QHBoxLayout(typing_indicator_);
     hl->setContentsMargins(36, 0, 0, 0);
@@ -464,7 +464,7 @@ QWidget* AiChatScreen::build_input_area() {
 
     input_box_ = new QPlainTextEdit;
     input_box_->setPlaceholderText(tr("Message Fincept AI..."));
-    input_box_->setFixedHeight(44);
+    input_box_->setFixedHeight(ui::scaled_px(44));
     input_box_->setVerticalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
     input_box_->setStyleSheet(QString("QPlainTextEdit{background:%1;color:%2;border:1px solid %3;"
                                       "border-radius:0px;padding:8px 14px;font-size:%4px;}"
@@ -485,7 +485,7 @@ QWidget* AiChatScreen::build_input_area() {
 
     // Attach file button
     attach_btn_ = new QPushButton("⊕");
-    attach_btn_->setFixedSize(44, 44);
+    attach_btn_->setFixedSize(ui::scaled_px(44), ui::scaled_px(44));
     attach_btn_->setCursor(Qt::PointingHandCursor);
     attach_btn_->setToolTip(tr("Attach a file to this message"));
     attach_btn_->setAccessibleName(tr("Attach file"));
@@ -501,14 +501,14 @@ QWidget* AiChatScreen::build_input_area() {
     // Badge showing attached file name (hidden by default)
     attach_badge_ = new QLabel;
     attach_badge_->setVisible(false);
-    attach_badge_->setMaximumWidth(160);
+    attach_badge_->setMaximumWidth(ui::scaled_px(160));
     attach_badge_->setStyleSheet(QString("color:%1;font-size:10px;background:rgba(217,119,6,0.12);"
                                          "border:1px solid #78350f;border-radius:0px;padding:2px 6px;%2")
                                      .arg(col::AMBER(), "font-family:'Consolas',monospace;"));
     hl->addWidget(attach_badge_);
 
     send_btn_ = new QPushButton(tr("Send  ↑"));
-    send_btn_->setFixedSize(82, 44);
+    send_btn_->setFixedSize(ui::scaled_px(82), ui::scaled_px(44));
     send_btn_->setCursor(Qt::PointingHandCursor);
     send_btn_->setAccessibleName(tr("Send message"));
     send_btn_->setStyleSheet(QString("QPushButton{background:%1;color:%2;border:none;border-radius:0px;"

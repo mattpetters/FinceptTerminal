@@ -61,7 +61,7 @@ void WalletActionConfirmDialog::build_ui() {
     // Header bar — flat block colour, mirrors cryptoCenterPanelHead.
     auto* header = new QWidget(this);
     header->setObjectName(QStringLiteral("walletActionDialogHeader"));
-    header->setFixedHeight(36);
+    header->setFixedHeight(ui::scaled_px(36));
     auto* hl = new QHBoxLayout(header);
     hl->setContentsMargins(14, 0, 14, 0);
     hl->setSpacing(0);
@@ -143,20 +143,20 @@ void WalletActionConfirmDialog::build_ui() {
     // Footer with buttons
     auto* footer = new QWidget(this);
     footer->setObjectName(QStringLiteral("walletActionDialogFooter"));
-    footer->setFixedHeight(50);
+    footer->setFixedHeight(ui::scaled_px(50));
     auto* fl = new QHBoxLayout(footer);
     fl->setContentsMargins(14, 8, 14, 8);
     fl->setSpacing(8);
 
     cancel_button_ = new QPushButton(tr("CANCEL"), footer);
     cancel_button_->setObjectName(QStringLiteral("walletActionDialogCancel"));
-    cancel_button_->setFixedHeight(30);
+    cancel_button_->setFixedHeight(ui::scaled_px(30));
     cancel_button_->setCursor(Qt::PointingHandCursor);
 
     primary_button_ = new QPushButton(summary_.primary_button_text, footer);
     primary_button_->setObjectName(summary_.primary_is_safe ? QStringLiteral("walletActionDialogPrimary")
                                                             : QStringLiteral("walletActionDialogPrimaryDanger"));
-    primary_button_->setFixedHeight(30);
+    primary_button_->setFixedHeight(ui::scaled_px(30));
     primary_button_->setCursor(Qt::PointingHandCursor);
     primary_button_->setEnabled(false); // armed by timer
 

@@ -67,7 +67,7 @@ void SupplyChartPanel::build_ui() {
     // Head
     auto* head = new QWidget(this);
     head->setObjectName(QStringLiteral("supplyChartHead"));
-    head->setFixedHeight(34);
+    head->setFixedHeight(ui::scaled_px(34));
     auto* hl = new QHBoxLayout(head);
     hl->setContentsMargins(12, 0, 12, 0);
     hl->setSpacing(8);
@@ -142,7 +142,7 @@ void SupplyChartPanel::build_ui() {
     // No QPainter::Antialiasing render hint per P9 — large fills here are
     // expensive and the line series are 12 segments, so the staircase is
     // imperceptible.
-    chart_view_->setMinimumHeight(220);
+    chart_view_->setMinimumHeight(ui::scaled_px(220));
     bl->addWidget(chart_view_, 1);
 
     // Error strip

@@ -21,7 +21,7 @@ class TemplatePreview : public QWidget {
   public:
     explicit TemplatePreview(const QVector<GridItem>& items, QWidget* parent = nullptr)
         : QWidget(parent), items_(items) {
-        setFixedSize(120, 70);
+        setFixedSize(ui::scaled_px(120), ui::scaled_px(70));
     }
 
   protected:
@@ -61,7 +61,7 @@ class TemplatePreview : public QWidget {
 
 TemplatePicker::TemplatePicker(QWidget* parent) : QDialog(parent) {
     setWindowTitle(tr("Choose Dashboard Template"));
-    setFixedSize(640, 400);
+    setFixedSize(ui::scaled_px(640), ui::scaled_px(400));
     setStyleSheet(QString("QDialog { background: %1; }"
                           "QPushButton { background: %2; border: 1px solid %3; color: %4; "
                           "  padding: 4px 12px; font-size:" + ui::fs(10) + "; }"
@@ -115,7 +115,7 @@ TemplatePicker::TemplatePicker(QWidget* parent) : QDialog(parent) {
         cl->addWidget(desc_lbl);
 
         auto* apply_btn = new QPushButton(tr("APPLY"));
-        apply_btn->setFixedHeight(24);
+        apply_btn->setFixedHeight(ui::scaled_px(24));
         const QString tid = tmpl.id;
         connect(apply_btn, &QPushButton::clicked, this, [this, tid]() {
             emit template_selected(tid);
@@ -136,7 +136,7 @@ TemplatePicker::TemplatePicker(QWidget* parent) : QDialog(parent) {
     auto* bot = new QHBoxLayout;
     bot->addStretch();
     cancel_btn_ = new QPushButton(tr("CANCEL"));
-    cancel_btn_->setFixedHeight(28);
+    cancel_btn_->setFixedHeight(ui::scaled_px(28));
     connect(cancel_btn_, &QPushButton::clicked, this, &QDialog::reject);
     bot->addWidget(cancel_btn_);
     vl->addLayout(bot);

@@ -9,6 +9,7 @@
 
 #include "core/logging/Logger.h"
 #include "services/economics/EconomicsService.h"
+#include "ui/theme/Theme.h"
 
 #include <QCompleter>
 #include <QHBoxLayout>
@@ -82,21 +83,21 @@ void AdbPanel::build_controls(QHBoxLayout* thl) {
     economy_combo_ = new QComboBox;
     for (const auto& e : kEconomies)
         economy_combo_->addItem(e.first, e.second);
-    economy_combo_->setFixedHeight(26);
-    economy_combo_->setMinimumWidth(165);
+    economy_combo_->setFixedHeight(ui::scaled_px(26));
+    economy_combo_->setMinimumWidth(ui::scaled_px(165));
 
     category_combo_ = new QComboBox;
     for (const auto& c : kAdbCategories)
         category_combo_->addItem(c.label);
-    category_combo_->setFixedHeight(26);
-    category_combo_->setMinimumWidth(185);
+    category_combo_->setFixedHeight(ui::scaled_px(26));
+    category_combo_->setMinimumWidth(ui::scaled_px(185));
     connect(category_combo_, &QComboBox::currentIndexChanged, this, &AdbPanel::on_category_changed);
 
     indicator_input_ = new QLineEdit;
     indicator_input_->setPlaceholderText(kAdbCategories[0].indicator_hint);
     indicator_input_->setText(kAdbCategories[0].default_indicator);
-    indicator_input_->setFixedHeight(26);
-    indicator_input_->setFixedWidth(130);
+    indicator_input_->setFixedHeight(ui::scaled_px(26));
+    indicator_input_->setFixedWidth(ui::scaled_px(130));
     indicator_input_->setAccessibleName(tr("ADB indicator code"));
     // The curated KIDB indicator list existed but was never surfaced anywhere —
     // expose it as an inline completer (code and human label both match) so the
@@ -118,13 +119,13 @@ void AdbPanel::build_controls(QHBoxLayout* thl) {
 
     start_input_ = new QLineEdit;
     start_input_->setPlaceholderText(tr("Start year"));
-    start_input_->setFixedHeight(26);
-    start_input_->setFixedWidth(70);
+    start_input_->setFixedHeight(ui::scaled_px(26));
+    start_input_->setFixedWidth(ui::scaled_px(70));
 
     end_input_ = new QLineEdit;
     end_input_->setPlaceholderText(tr("End year"));
-    end_input_->setFixedHeight(26);
-    end_input_->setFixedWidth(70);
+    end_input_->setFixedHeight(ui::scaled_px(26));
+    end_input_->setFixedWidth(ui::scaled_px(70));
 
     thl->addWidget(economy_lbl_ = make_lbl(tr("ECONOMY")));
     thl->addWidget(economy_combo_);

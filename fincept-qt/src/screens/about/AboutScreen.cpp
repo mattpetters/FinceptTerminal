@@ -389,7 +389,7 @@ AboutScreen::AboutScreen(QWidget* parent) : QWidget(parent) {
         for (int i = 0; i < 6; ++i) {
             auto* btn = new QPushButton(links[i].label);
             btn->setStyleSheet(LINK_BTN());
-            btn->setFixedHeight(36);
+            btn->setFixedHeight(ui::scaled_px(36));
             const QString url = links[i].url;
             btn->setAccessibleName(links[i].label);
             btn->setToolTip(url);

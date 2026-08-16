@@ -55,7 +55,7 @@ void GovDataAustraliaPanel::build_ui() {
     // Breadcrumb bar
     breadcrumb_ = new QWidget(this);
     breadcrumb_->setObjectName("govBreadcrumb");
-    breadcrumb_->setFixedHeight(24);
+    breadcrumb_->setFixedHeight(ui::scaled_px(24));
     auto* bcl = new QHBoxLayout(breadcrumb_);
     bcl->setContentsMargins(14, 0, 14, 0);
     bcl->setSpacing(4);
@@ -143,7 +143,7 @@ void GovDataAustraliaPanel::build_ui() {
 QWidget* GovDataAustraliaPanel::build_toolbar() {
     auto* bar = new QWidget(this);
     bar->setObjectName("govPanelToolbar");
-    bar->setFixedHeight(36);
+    bar->setFixedHeight(ui::scaled_px(36));
 
     auto* hl = new QHBoxLayout(bar);
     hl->setContentsMargins(10, 0, 10, 0);
@@ -207,8 +207,8 @@ QWidget* GovDataAustraliaPanel::build_toolbar() {
     // Search input (placeholder set in retranslateUi)
     search_input_ = new QLineEdit;
     search_input_->setObjectName("govSearch");
-    search_input_->setFixedWidth(200);
-    search_input_->setFixedHeight(26);
+    search_input_->setFixedWidth(ui::scaled_px(200));
+    search_input_->setFixedHeight(ui::scaled_px(26));
     connect(search_input_, &QLineEdit::returnPressed, this, &GovDataAustraliaPanel::on_search);
     hl->addWidget(search_input_);
 

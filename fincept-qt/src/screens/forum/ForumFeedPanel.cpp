@@ -118,7 +118,7 @@ void ForumFeedPanel::build_toolbar() {
 
     // ── Top row: header + stats + new post ────────────────────────────────────
     auto* top_row = new QWidget(this);
-    top_row->setFixedHeight(48);
+    top_row->setFixedHeight(ui::scaled_px(48));
     top_row->setStyleSheet("background:transparent;");
     auto* top_hl = new QHBoxLayout(top_row);
     top_hl->setContentsMargins(20, 0, 16, 0);
@@ -140,7 +140,7 @@ void ForumFeedPanel::build_toolbar() {
 
     // New post button
     new_post_btn_ = new QPushButton(tr("+ NEW POST"));
-    new_post_btn_->setFixedHeight(30);
+    new_post_btn_->setFixedHeight(ui::scaled_px(30));
     new_post_btn_->setCursor(Qt::PointingHandCursor);
     new_post_btn_->setStyleSheet(QString("QPushButton{background:rgba(217,119,6,0.1);color:%1;"
                                          "border:1px solid rgba(217,119,6,0.25);padding:0 16px;"
@@ -159,7 +159,7 @@ void ForumFeedPanel::build_toolbar() {
 
     // ── Bottom row: scrollable category chips ─────────────────────────────────
     auto* chips_scroll = new QScrollArea;
-    chips_scroll->setFixedHeight(36);
+    chips_scroll->setFixedHeight(ui::scaled_px(36));
     chips_scroll->setVerticalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
     chips_scroll->setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
     chips_scroll->setStyleSheet(QString("QScrollArea{border:none;background:transparent;"
@@ -168,7 +168,7 @@ void ForumFeedPanel::build_toolbar() {
     chips_scroll->setWidgetResizable(false);
 
     chips_container_ = new QWidget(this);
-    chips_container_->setFixedHeight(36);
+    chips_container_->setFixedHeight(ui::scaled_px(36));
     chips_container_->setStyleSheet("background:transparent;");
     chips_layout_ = new QHBoxLayout(chips_container_);
     chips_layout_->setContentsMargins(16, 0, 16, 0);
@@ -264,7 +264,7 @@ void ForumFeedPanel::rebuild_category_chips() {
         QString cc = cat.color.isEmpty() ? ui::colors::AMBER() : cat.color;
 
         auto* chip = new QPushButton(cat.name.toUpper());
-        chip->setFixedHeight(24);
+        chip->setFixedHeight(ui::scaled_px(24));
         chip->setCursor(Qt::PointingHandCursor);
         chip->setStyleSheet(active ? QString("QPushButton{background:%1;color:%2;"
                                              "border:none;padding:0 14px;"
@@ -304,7 +304,7 @@ void ForumFeedPanel::rebuild_posts() {
 
     if (page_.posts.isEmpty()) {
         auto* empty = new QWidget(this);
-        empty->setMinimumHeight(200);
+        empty->setMinimumHeight(ui::scaled_px(200));
         empty->setStyleSheet("background:transparent;");
         auto* evl = new QVBoxLayout(empty);
         evl->setAlignment(Qt::AlignCenter);
@@ -371,7 +371,7 @@ void ForumFeedPanel::rebuild_posts() {
 
         // Circular avatar
         auto* av = new QLabel(p.author_display_name.left(2).toUpper());
-        av->setFixedSize(28, 28);
+        av->setFixedSize(ui::scaled_px(28), ui::scaled_px(28));
         av->setAlignment(Qt::AlignCenter);
         QString avc = det_color(p.author_display_name);
         av->setStyleSheet(QString("color:%1;font-size:10px;font-weight:700;background:%2;"
@@ -401,7 +401,7 @@ void ForumFeedPanel::rebuild_posts() {
                                     "border:1px solid %1;padding:2px 8px;letter-spacing:0.5px;"
                                     "border-radius:10px;%2")
                                 .arg(cc, M(9)));
-        chip->setFixedHeight(18);
+        chip->setFixedHeight(ui::scaled_px(18));
 
         r1h->addWidget(av);
         r1h->addLayout(author_col, 1);
@@ -426,7 +426,7 @@ void ForumFeedPanel::rebuild_posts() {
                 preview += "...";
             auto* body = new QLabel(preview);
             body->setWordWrap(true);
-            body->setMaximumHeight(40);
+            body->setMaximumHeight(ui::scaled_px(40));
             body->setStyleSheet(QString("color:%1;font-size:12px;background:transparent;"
                                         "line-height:1.5;%2")
                                     .arg(ui::colors::TEXT_SECONDARY(), M(12)));
@@ -442,7 +442,7 @@ void ForumFeedPanel::rebuild_posts() {
 
         // Upvote button (clickable, not just a label)
         auto* up_btn = new QPushButton(QString("▲ %1").arg(fmt_n(p.likes)));
-        up_btn->setFixedHeight(22);
+        up_btn->setFixedHeight(ui::scaled_px(22));
         up_btn->setCursor(Qt::PointingHandCursor);
         QString like_col = voted_up || p.likes > 0 ? ui::colors::AMBER() : ui::colors::TEXT_DIM();
         up_btn->setStyleSheet(voted_up ? QString("QPushButton{background:rgba(217,119,6,0.12);"
@@ -526,7 +526,7 @@ void ForumFeedPanel::rebuild_posts() {
     // label promised appending and reported a bogus N (total minus one page).
     if (page_.page < page_.pages) {
         auto* more = new QPushButton(tr("Next page  (%1 of %2)").arg(page_.page + 1).arg(page_.pages));
-        more->setFixedHeight(36);
+        more->setFixedHeight(ui::scaled_px(36));
         more->setCursor(Qt::PointingHandCursor);
         more->setStyleSheet(QString("QPushButton{background:%1;color:%2;"
                                     "border:1px solid %3;font-size:12px;font-weight:600;"
@@ -571,7 +571,7 @@ void ForumFeedPanel::show_skeleton() {
         r1h->setContentsMargins(0, 0, 0, 0);
         r1h->setSpacing(10);
         auto* av_skel = new QWidget(this);
-        av_skel->setFixedSize(28, 28);
+        av_skel->setFixedSize(ui::scaled_px(28), ui::scaled_px(28));
         av_skel->setStyleSheet(QString("background:%1;border-radius:14px;").arg(ui::colors::BORDER_DIM()));
         auto* name_skel = new QWidget(this);
         name_skel->setFixedSize(100 + i * 15, 10);
@@ -583,7 +583,7 @@ void ForumFeedPanel::show_skeleton() {
 
         // Title bar
         auto* title_skel = new QWidget(this);
-        title_skel->setFixedHeight(12);
+        title_skel->setFixedHeight(ui::scaled_px(12));
         title_skel->setMaximumWidth(300 + i * 30);
         title_skel->setStyleSheet(QString("background:qlineargradient(x1:0,y1:0,x2:1,y2:0,"
                                           "stop:0 %1,stop:%2 %3,stop:1 %1);border-radius:6px;")
@@ -594,7 +594,7 @@ void ForumFeedPanel::show_skeleton() {
 
         // Body bar
         auto* body_skel = new QWidget(this);
-        body_skel->setFixedHeight(8);
+        body_skel->setFixedHeight(ui::scaled_px(8));
         body_skel->setMaximumWidth(200 + i * 20);
         body_skel->setStyleSheet(QString("background:%1;border-radius:4px;").arg(ui::colors::BORDER_DIM()));
         cvl->addWidget(body_skel);

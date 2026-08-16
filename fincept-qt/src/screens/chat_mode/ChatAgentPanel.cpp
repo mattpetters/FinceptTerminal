@@ -90,7 +90,7 @@ ChatAgentPanel::ChatAgentPanel(QWidget* parent) : QWidget(parent) {
 // ── Build UI ──────────────────────────────────────────────────────────────────
 
 void ChatAgentPanel::build_ui() {
-    setFixedWidth(280);
+    setFixedWidth(ui::scaled_px(280));
     setStyleSheet(
         QString("background:%1;border-left:1px solid %2;").arg(ui::colors::BG_SURFACE(), ui::colors::BORDER_DIM()));
 
@@ -128,7 +128,7 @@ void ChatAgentPanel::build_ui() {
 QPushButton* ChatAgentPanel::make_btn(const QString& text, const QString& tooltip) {
     auto* btn = new QPushButton(text);
     btn->setToolTip(tooltip);
-    btn->setFixedHeight(22);
+    btn->setFixedHeight(ui::scaled_px(22));
     btn->setStyleSheet(QString("QPushButton{background:%1;color:%2;border:1px solid %3;"
                                "border-radius:0px;font-size:11px;"
                                "font-family:'Consolas','Courier New',monospace;}"

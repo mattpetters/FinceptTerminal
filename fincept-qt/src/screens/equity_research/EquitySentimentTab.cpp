@@ -166,7 +166,7 @@ void EquitySentimentTab::build_ui() {
 
     // Distribution bar (bull / neutral / bear proportions).
     auto* dist_bar = new QFrame;
-    dist_bar->setFixedHeight(10);
+    dist_bar->setFixedHeight(ui::scaled_px(10));
     dist_bar->setStyleSheet("background:transparent; border:0;");
     dist_layout_ = new QHBoxLayout(dist_bar);
     dist_layout_->setContentsMargins(0, 0, 0, 0);
@@ -232,7 +232,7 @@ void EquitySentimentTab::populate(const services::equity::EquitySentimentSnapsho
         if (count <= 0)
             return;
         auto* seg = new QFrame;
-        seg->setFixedHeight(10);
+        seg->setFixedHeight(ui::scaled_px(10));
         seg->setStyleSheet(QString("background:%1; border:0; border-radius:2px;").arg(color));
         dist_layout_->addWidget(seg, count);
     };
@@ -242,7 +242,7 @@ void EquitySentimentTab::populate(const services::equity::EquitySentimentSnapsho
         add_segment(snapshot.bearish, ui::colors::NEGATIVE());
     } else {
         auto* seg = new QFrame;
-        seg->setFixedHeight(10);
+        seg->setFixedHeight(ui::scaled_px(10));
         seg->setStyleSheet(QString("background:%1; border:0; border-radius:2px;").arg(ui::colors::BORDER_DIM()));
         dist_layout_->addWidget(seg, 1);
     }
@@ -304,7 +304,7 @@ void EquitySentimentTab::populate(const services::equity::EquitySentimentSnapsho
         const QString chip_color = sentiment_label_color(article.label);
         auto* chip = new QLabel(article.label.left(4));
         chip->setAlignment(Qt::AlignCenter);
-        chip->setFixedWidth(46);
+        chip->setFixedWidth(ui::scaled_px(46));
         chip->setStyleSheet(QString("color:%1; font-size:9px; font-weight:700; letter-spacing:1px; "
                                     "border:1px solid %1; border-radius:3px; padding:2px 0; background:transparent;")
                                 .arg(chip_color));

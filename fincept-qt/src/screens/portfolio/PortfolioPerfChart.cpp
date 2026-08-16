@@ -139,7 +139,7 @@ void PortfolioPerfChart::build_ui() {
 
     for (const auto& p : kPeriods) {
         auto* btn = new QPushButton(p);
-        btn->setFixedSize(32, 22);
+        btn->setFixedSize(ui::scaled_px(32), ui::scaled_px(22));
         btn->setCheckable(true);
         btn->setCursor(Qt::PointingHandCursor);
         btn->setStyleSheet(QString("QPushButton { background:transparent; color:%1; border:1px solid transparent;"
@@ -164,7 +164,7 @@ void PortfolioPerfChart::build_ui() {
     // Benchmark toggle (label updates when set_benchmark_history fires with a
     // non-SPY symbol — e.g. ^GSPTSE for CAD portfolios).
     benchmark_btn_ = new QPushButton(benchmark_symbol_);
-    benchmark_btn_->setFixedSize(60, 22);
+    benchmark_btn_->setFixedSize(ui::scaled_px(60), ui::scaled_px(22));
     benchmark_btn_->setCheckable(true);
     benchmark_btn_->setCursor(Qt::PointingHandCursor);
     benchmark_btn_->setToolTip(tr("Overlay benchmark index (auto-selected by portfolio currency)"));
@@ -186,7 +186,7 @@ void PortfolioPerfChart::build_ui() {
     // when the portfolio and benchmark are in different currencies — without
     // this, comparing CAD NAV against USD SPY closes is meaningless.
     indexed_btn_ = new QPushButton("%");
-    indexed_btn_->setFixedSize(28, 22);
+    indexed_btn_->setFixedSize(ui::scaled_px(28), ui::scaled_px(22));
     indexed_btn_->setCheckable(true);
     indexed_btn_->setCursor(Qt::PointingHandCursor);
     indexed_btn_->setToolTip(tr("Indexed view: rebase portfolio and benchmark to 100 at the start of\n"

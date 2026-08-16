@@ -113,7 +113,7 @@ void ActiveLocksPanel::build_ui() {
     // Head
     auto* head = new QWidget(this);
     head->setObjectName(QStringLiteral("activeLocksHead"));
-    head->setFixedHeight(34);
+    head->setFixedHeight(ui::scaled_px(34));
     auto* hl = new QHBoxLayout(head);
     hl->setContentsMargins(12, 0, 12, 0);
     hl->setSpacing(8);
@@ -160,7 +160,7 @@ void ActiveLocksPanel::build_ui() {
     empty_state_ = new QLabel(tr("No active locks. Lock $FNCPT above to start earning yield."), body);
     empty_state_->setObjectName(QStringLiteral("activeLocksEmpty"));
     empty_state_->setAlignment(Qt::AlignCenter);
-    empty_state_->setMinimumHeight(120);
+    empty_state_->setMinimumHeight(ui::scaled_px(120));
     bl->addWidget(empty_state_);
 
     // Error strip

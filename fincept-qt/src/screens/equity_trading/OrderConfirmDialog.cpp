@@ -71,7 +71,7 @@ OrderConfirmDialog::OrderConfirmDialog(QWidget* parent, const UnifiedOrder& orde
     : QDialog(parent), order_(order), account_id_(account_id) {
     setWindowTitle(tr("Confirm Order"));
     setModal(true);
-    setMinimumWidth(430);
+    setMinimumWidth(ui::scaled_px(430));
 
     const bool is_buy = order.side == OrderSide::Buy;
     const QString side = is_buy ? tr("BUY") : tr("SELL");

@@ -245,8 +245,8 @@ void AkShareScreen::setup_ui() {
     left_vl->setContentsMargins(0, 0, 0, 0);
     left_vl->setSpacing(0);
     left_vl->addWidget(create_endpoint_panel());
-    left->setMinimumWidth(220);
-    left->setMaximumWidth(350);
+    left->setMinimumWidth(ui::scaled_px(220));
+    left->setMaximumWidth(ui::scaled_px(350));
 
     // Right: params + data
     auto* right = new QWidget(this);
@@ -271,7 +271,7 @@ void AkShareScreen::setup_ui() {
 QWidget* AkShareScreen::create_header() {
     auto* bar = new QWidget(this);
     bar->setObjectName("akHeader");
-    bar->setFixedHeight(42);
+    bar->setFixedHeight(ui::scaled_px(42));
 
     auto* hl = new QHBoxLayout(bar);
     hl->setContentsMargins(16, 0, 16, 0);
@@ -300,7 +300,7 @@ QWidget* AkShareScreen::create_source_grid() {
 
     auto* scroll = new QScrollArea;
     scroll->setWidgetResizable(true);
-    scroll->setFixedHeight(80);
+    scroll->setFixedHeight(ui::scaled_px(80));
     scroll->setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
     scroll->setVerticalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
 
@@ -377,7 +377,7 @@ QWidget* AkShareScreen::create_endpoint_panel() {
 QWidget* AkShareScreen::create_params_panel() {
     auto* panel = new QWidget(this);
     panel->setObjectName("akParamsPanel");
-    panel->setFixedHeight(38);
+    panel->setFixedHeight(ui::scaled_px(38));
 
     auto* hl = new QHBoxLayout(panel);
     hl->setContentsMargins(12, 4, 12, 4);
@@ -388,7 +388,7 @@ QWidget* AkShareScreen::create_params_panel() {
     sym_label_->setObjectName("akParamLabel");
     param_symbol_ = new QLineEdit("000001");
     param_symbol_->setObjectName("akParamInput");
-    param_symbol_->setFixedWidth(90);
+    param_symbol_->setFixedWidth(ui::scaled_px(90));
     param_symbol_->setAccessibleName(tr("Symbol parameter"));
     connect(param_symbol_, &QLineEdit::returnPressed, this, &AkShareScreen::on_execute);
 
@@ -398,7 +398,7 @@ QWidget* AkShareScreen::create_params_panel() {
     param_start_ = new QLineEdit;
     param_start_->setObjectName("akParamInput");
     param_start_->setPlaceholderText("YYYY-MM-DD");
-    param_start_->setFixedWidth(100);
+    param_start_->setFixedWidth(ui::scaled_px(100));
 
     // End date
     end_label_ = new QLabel(tr("END"));
@@ -406,14 +406,14 @@ QWidget* AkShareScreen::create_params_panel() {
     param_end_ = new QLineEdit;
     param_end_->setObjectName("akParamInput");
     param_end_->setPlaceholderText("YYYY-MM-DD");
-    param_end_->setFixedWidth(100);
+    param_end_->setFixedWidth(ui::scaled_px(100));
 
     // Period
     period_label_ = new QLabel(tr("PERIOD"));
     period_label_->setObjectName("akParamLabel");
     param_period_ = new QComboBox;
     param_period_->addItems({"daily", "weekly", "monthly"});
-    param_period_->setFixedWidth(90);
+    param_period_->setFixedWidth(ui::scaled_px(90));
     // Not wired: AKShare endpoints take `period` positionally per-function, so a
     // generic pass-through is unsafe. Disable rather than pretend it filters.
     param_period_->setEnabled(false);
@@ -423,7 +423,7 @@ QWidget* AkShareScreen::create_params_panel() {
     exec_btn_ = new QPushButton(tr("EXECUTE"));
     exec_btn_->setObjectName("akExecBtn");
     exec_btn_->setCursor(Qt::PointingHandCursor);
-    exec_btn_->setFixedWidth(80);
+    exec_btn_->setFixedWidth(ui::scaled_px(80));
     connect(exec_btn_, &QPushButton::clicked, this, &AkShareScreen::on_execute);
 
     hl->addWidget(sym_label_);
@@ -466,7 +466,7 @@ QWidget* AkShareScreen::create_data_panel() {
 
     // Toolbar row
     auto* toolbar = new QWidget(this);
-    toolbar->setFixedHeight(30);
+    toolbar->setFixedHeight(ui::scaled_px(30));
     auto* tbl = new QHBoxLayout(toolbar);
     tbl->setContentsMargins(12, 0, 12, 0);
     tbl->setSpacing(8);
@@ -481,13 +481,13 @@ QWidget* AkShareScreen::create_data_panel() {
     view_toggle_btn_ = new QPushButton(tr("JSON"));
     view_toggle_btn_->setObjectName("akViewToggle");
     view_toggle_btn_->setCursor(Qt::PointingHandCursor);
-    view_toggle_btn_->setFixedWidth(50);
+    view_toggle_btn_->setFixedWidth(ui::scaled_px(50));
     connect(view_toggle_btn_, &QPushButton::clicked, this, &AkShareScreen::on_view_toggle);
 
     refresh_btn_ = new QPushButton(tr("REFRESH"));
     refresh_btn_->setObjectName("akRefreshBtn");
     refresh_btn_->setCursor(Qt::PointingHandCursor);
-    refresh_btn_->setFixedWidth(70);
+    refresh_btn_->setFixedWidth(ui::scaled_px(70));
     refresh_btn_->setEnabled(false);
     connect(refresh_btn_, &QPushButton::clicked, this, &AkShareScreen::on_refresh);
 
@@ -525,7 +525,7 @@ QWidget* AkShareScreen::create_data_panel() {
 QWidget* AkShareScreen::create_status_bar() {
     auto* bar = new QWidget(this);
     bar->setObjectName("akStatusBar");
-    bar->setFixedHeight(26);
+    bar->setFixedHeight(ui::scaled_px(26));
 
     auto* hl = new QHBoxLayout(bar);
     hl->setContentsMargins(16, 0, 16, 0);

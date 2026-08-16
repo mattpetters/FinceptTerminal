@@ -77,7 +77,7 @@ SurfaceDataInspector::SurfaceDataInspector(QWidget* parent) : QWidget(parent) {
 
 void SurfaceDataInspector::setup_ui() {
     setStyleSheet(QString("background:%1; color:%2;").arg(colors::BG_BASE()).arg(colors::TEXT_PRIMARY()));
-    setMinimumHeight(190);
+    setMinimumHeight(ui::scaled_px(190));
 
     auto* outer = new QHBoxLayout(this);
     outer->setContentsMargins(0, 0, 0, 0);
@@ -95,7 +95,7 @@ void SurfaceDataInspector::setup_ui() {
     col1_header_row->setSpacing(0);
     col1_header_ = new QLabel(tr("RAW DATA"), col1);
     col1_header_->setStyleSheet(section_header_qss());
-    col1_header_->setMinimumHeight(22);
+    col1_header_->setMinimumHeight(ui::scaled_px(22));
     col1_header_row->addWidget(col1_header_, 1);
     export_btn_ = new QPushButton(tr("EXPORT CSV"), col1);
     export_btn_->setStyleSheet(small_btn_qss());
@@ -132,7 +132,7 @@ void SurfaceDataInspector::setup_ui() {
 
     col2_header_ = new QLabel(tr("LINEAGE"), col2);
     col2_header_->setStyleSheet(section_header_qss());
-    col2_header_->setMinimumHeight(22);
+    col2_header_->setMinimumHeight(ui::scaled_px(22));
     col2_layout->addWidget(col2_header_);
 
     auto* lin_body = new QWidget(col2);
@@ -145,7 +145,7 @@ void SurfaceDataInspector::setup_ui() {
         row->setSpacing(6);
         auto* k = new QLabel(key, lin_body);
         k->setStyleSheet(QString("color:%1; font-size:9px; font-family:Consolas;").arg(colors::TEXT_DIM()));
-        k->setMinimumWidth(72);
+        k->setMinimumWidth(ui::scaled_px(72));
         key_out = k;
         row->addWidget(k);
         target = new QLabel("—", lin_body);
@@ -176,7 +176,7 @@ void SurfaceDataInspector::setup_ui() {
 
     col3_header_ = new QLabel(tr("STATUS / ERRORS"), col3);
     col3_header_->setStyleSheet(section_header_qss());
-    col3_header_->setMinimumHeight(22);
+    col3_header_->setMinimumHeight(ui::scaled_px(22));
     col3_layout->addWidget(col3_header_);
 
     auto* status_body = new QWidget(col3);

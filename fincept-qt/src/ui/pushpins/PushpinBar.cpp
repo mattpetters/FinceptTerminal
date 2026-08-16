@@ -3,6 +3,7 @@
 #include "core/symbol/SymbolDragSource.h"
 #include "services/pushpins/PushpinService.h"
 #include "ui/pushpins/SymbolChip.h"
+#include "ui/theme/Theme.h"
 
 #include <QHBoxLayout>
 #include <QLabel>
@@ -12,7 +13,7 @@ namespace fincept::ui {
 
 PushpinBar::PushpinBar(QWidget* parent) : QWidget(parent) {
     setObjectName("pushpinBar");
-    setFixedHeight(30);
+    setFixedHeight(ui::scaled_px(30));
     setStyleSheet("#pushpinBar{background:#111827;border-bottom:1px solid #374151;}");
 
     auto* outer = new QHBoxLayout(this);

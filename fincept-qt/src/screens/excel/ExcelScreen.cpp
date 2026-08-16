@@ -109,7 +109,7 @@ void ExcelScreen::build_ui() {
 
     // Status bar
     auto* status_bar = new QWidget(this);
-    status_bar->setFixedHeight(24);
+    status_bar->setFixedHeight(ui::scaled_px(24));
     status_bar->setStyleSheet(
         QString("background:%1; border-top:1px solid %2;").arg(colors::BG_HOVER(), colors::BORDER_MED()));
 
@@ -130,7 +130,7 @@ void ExcelScreen::build_ui() {
 
 QWidget* ExcelScreen::build_toolbar() {
     auto* bar = new QWidget(this);
-    bar->setFixedHeight(40);
+    bar->setFixedHeight(ui::scaled_px(40));
     bar->setStyleSheet(
         QString("background:%1; border-bottom:1px solid %2;").arg(colors::BORDER_MED(), colors::TEXT_DIM()));
 
@@ -172,7 +172,7 @@ QWidget* ExcelScreen::build_toolbar() {
 
     // Separator
     auto* sep1 = new QWidget(bar);
-    sep1->setFixedSize(1, 20);
+    sep1->setFixedSize(1, ui::scaled_px(20));
     sep1->setStyleSheet(QString("background:%1;").arg(colors::TEXT_TERTIARY()));
     hl->addWidget(sep1);
 

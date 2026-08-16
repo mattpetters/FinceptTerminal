@@ -59,7 +59,7 @@ void ComponentBrowserDialog::build_ui() {
 
     // Header bar — title + search.
     auto* header = new QWidget(this);
-    header->setFixedHeight(56);
+    header->setFixedHeight(ui::scaled_px(56));
     header->setStyleSheet(
         QString("background:%1;border-bottom:1px solid %2;").arg(colors::BG_RAISED()).arg(colors::BORDER_MED()));
     auto* hl = new QHBoxLayout(header);
@@ -101,7 +101,7 @@ void ComponentBrowserDialog::build_ui() {
     sl->setSpacing(0);
 
     category_list_ = new QListWidget(split);
-    category_list_->setFixedWidth(180);
+    category_list_->setFixedWidth(ui::scaled_px(180));
     category_list_->setStyleSheet(QString("QListWidget{background:%1;border:none;border-right:1px solid %2;color:%3;}"
                                           "QListWidget::item{padding:8px 14px;border:none;}"
                                           "QListWidget::item:selected{background:%4;color:%5;border-left:3px solid %5;}"

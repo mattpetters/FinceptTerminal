@@ -176,8 +176,8 @@ void ToolsViewPanel::build_ui() {
 
 QWidget* ToolsViewPanel::build_left_panel() {
     auto* panel = new QWidget(this);
-    panel->setMinimumWidth(180);
-    panel->setMaximumWidth(280);
+    panel->setMinimumWidth(ui::scaled_px(180));
+    panel->setMaximumWidth(ui::scaled_px(280));
     panel->setStyleSheet(panel_style("right"));
 
     auto* vl = new QVBoxLayout(panel);
@@ -318,8 +318,8 @@ QWidget* ToolsViewPanel::build_center_panel() {
 
 QWidget* ToolsViewPanel::build_right_panel() {
     auto* panel = new QWidget(this);
-    panel->setMinimumWidth(220);
-    panel->setMaximumWidth(320);
+    panel->setMinimumWidth(ui::scaled_px(220));
+    panel->setMaximumWidth(ui::scaled_px(320));
     panel->setStyleSheet(panel_style("left"));
 
     auto* vl = new QVBoxLayout(panel);
@@ -349,7 +349,7 @@ QWidget* ToolsViewPanel::build_right_panel() {
     detail_desc_ = new QTextEdit;
     detail_desc_->setReadOnly(true);
     detail_desc_->setStyleSheet(textedit_style());
-    detail_desc_->setFixedHeight(90);
+    detail_desc_->setFixedHeight(ui::scaled_px(90));
     detail_desc_->setPlaceholderText(tr("Click a tool to see details..."));
     vl->addWidget(detail_desc_);
 
@@ -361,7 +361,7 @@ QWidget* ToolsViewPanel::build_right_panel() {
     detail_params_ = new QTextEdit;
     detail_params_->setReadOnly(true);
     detail_params_->setStyleSheet(textedit_style());
-    detail_params_->setFixedHeight(110);
+    detail_params_->setFixedHeight(ui::scaled_px(110));
     detail_params_->setPlaceholderText("—");
     vl->addWidget(detail_params_);
 

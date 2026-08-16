@@ -25,7 +25,7 @@ NotifToast::NotifToast(QWidget* parent) : QWidget(parent, Qt::ToolTip | Qt::Fram
     outer->setSpacing(10);
 
     level_dot_ = new QLabel("●");
-    level_dot_->setFixedSize(10, 10);
+    level_dot_->setFixedSize(ui::scaled_px(10), ui::scaled_px(10));
     level_dot_->setStyleSheet("background: transparent; font-size: 10px;");
     outer->addWidget(level_dot_, 0, Qt::AlignTop | Qt::AlignHCenter);
 

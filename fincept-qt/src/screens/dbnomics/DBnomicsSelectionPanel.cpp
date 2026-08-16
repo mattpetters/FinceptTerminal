@@ -59,7 +59,7 @@ namespace fincept::screens {
 
 static QLabel* make_spin_label(const QString& text, QWidget* parent) {
     auto* lbl = new QLabel(text, parent);
-    lbl->setFixedHeight(80);
+    lbl->setFixedHeight(ui::scaled_px(80));
     lbl->setAlignment(Qt::AlignCenter);
     lbl->setStyleSheet(kSpinStyle());
     lbl->hide();
@@ -172,7 +172,7 @@ QListWidget* DBnomicsSelectionPanel::make_styled_list(int fixed_height) {
 QPushButton* DBnomicsSelectionPanel::make_load_more_button() {
     auto* btn = new QPushButton(tr("LOAD MORE"));
     btn->setStyleSheet(kLoadMoreStyle());
-    btn->setFixedHeight(22);
+    btn->setFixedHeight(ui::scaled_px(22));
     btn->hide();
     return btn;
 }
@@ -190,7 +190,7 @@ QWidget* DBnomicsSelectionPanel::build_search_section() {
 
     global_search_input_ = new QLineEdit(w);
     global_search_input_->setStyleSheet(kInputStyle());
-    global_search_input_->setFixedHeight(28);
+    global_search_input_->setFixedHeight(ui::scaled_px(28));
     global_search_input_->setPlaceholderText(tr("Search providers, datasets..."));
     global_search_input_->setAccessibleName(tr("Global DBnomics search"));
     global_search_input_->setClearButtonEnabled(true);
@@ -265,7 +265,7 @@ QWidget* DBnomicsSelectionPanel::build_provider_section() {
 
     provider_filter_input_ = new QLineEdit(prov_content_);
     provider_filter_input_->setStyleSheet(kInputStyle());
-    provider_filter_input_->setFixedHeight(26);
+    provider_filter_input_->setFixedHeight(ui::scaled_px(26));
     provider_filter_input_->setPlaceholderText(tr("Filter providers..."));
     provider_filter_input_->setAccessibleName(tr("Filter provider list"));
     provider_filter_input_->setClearButtonEnabled(true);
@@ -367,7 +367,7 @@ QWidget* DBnomicsSelectionPanel::build_series_section() {
 
     series_search_input_ = new QLineEdit(series_content_);
     series_search_input_->setStyleSheet(kInputStyle());
-    series_search_input_->setFixedHeight(26);
+    series_search_input_->setFixedHeight(ui::scaled_px(26));
     series_search_input_->setPlaceholderText(tr("Search series..."));
     series_search_input_->setAccessibleName(tr("Search series within the selected dataset"));
     series_search_input_->setClearButtonEnabled(true);
@@ -412,7 +412,7 @@ QWidget* DBnomicsSelectionPanel::build_action_buttons() {
 
     // "ADD TO SINGLE VIEW" button — amber style
     add_single_btn_ = new QPushButton(tr("ADD TO SINGLE VIEW"));
-    add_single_btn_->setFixedHeight(26);
+    add_single_btn_->setFixedHeight(ui::scaled_px(26));
     add_single_btn_->setStyleSheet(
         QString("QPushButton { background: rgba(217,119,6,0.1); color: %1; "
                 "border: 1px solid %2; padding: 3px 8px; "
@@ -425,7 +425,7 @@ QWidget* DBnomicsSelectionPanel::build_action_buttons() {
 
     // "CLEAR ALL" button — red style
     clear_all_btn_ = new QPushButton(tr("CLEAR ALL"));
-    clear_all_btn_->setFixedHeight(26);
+    clear_all_btn_->setFixedHeight(ui::scaled_px(26));
     clear_all_btn_->setStyleSheet(
         QString("QPushButton { background: rgba(220,38,38,0.1); color: %1; "
                 "border: 1px solid %2; padding: 3px 8px; "
@@ -450,7 +450,7 @@ QWidget* DBnomicsSelectionPanel::build_comparison_slots_section() {
 
     // "+ ADD SLOT" button — green style
     add_slot_btn_ = new QPushButton(tr("+ ADD SLOT"));
-    add_slot_btn_->setFixedHeight(24);
+    add_slot_btn_->setFixedHeight(ui::scaled_px(24));
     add_slot_btn_->setStyleSheet(
         QString("QPushButton { background: rgba(22,163,74,0.1); color: %1; "
                 "border: 1px solid rgba(22,163,74,0.4); padding: 3px 8px; "
@@ -473,7 +473,7 @@ QWidget* DBnomicsSelectionPanel::build_comparison_slots_section() {
 // ── Main UI builder ──────────────────────────────────────────────────────────
 
 void DBnomicsSelectionPanel::build_ui() {
-    setFixedWidth(280);
+    setFixedWidth(ui::scaled_px(280));
     setStyleSheet(QString("background: %1;").arg(col::BG_BASE()));
 
     auto* root_layout = new QVBoxLayout(this);
@@ -547,7 +547,7 @@ void DBnomicsSelectionPanel::add_comparison_slot() {
     header_layout->addStretch();
 
     auto* remove_btn = new QPushButton("−");
-    remove_btn->setFixedSize(18, 18);
+    remove_btn->setFixedSize(ui::scaled_px(18), ui::scaled_px(18));
     remove_btn->setStyleSheet(QString("QPushButton { background: rgba(220,38,38,0.1); color: %1; "
                                       "border: 1px solid rgba(220,38,38,0.3); font-size: 11px; font-weight: 700; }"
                                       "QPushButton:hover { background: rgba(220,38,38,0.25); }")
@@ -565,7 +565,7 @@ void DBnomicsSelectionPanel::add_comparison_slot() {
 
     // "+ ADD CURRENT SERIES" button
     auto* add_series_btn = new QPushButton(tr("+ ADD CURRENT SERIES"));
-    add_series_btn->setFixedHeight(20);
+    add_series_btn->setFixedHeight(ui::scaled_px(20));
     add_series_btn->setObjectName("dbnAddSeriesBtn");
     add_series_btn->setStyleSheet(QString("QPushButton { background: transparent; color: %1; "
                                           "border: 1px solid %2; "
@@ -836,7 +836,7 @@ void DBnomicsSelectionPanel::update_slot_series(int slot_index, const QVector<se
         // wrong line in the chart.
         auto* dot = new QLabel("\u25CF");
         dot->setStyleSheet(QString("color: %1; font-size: 8px; background: transparent;").arg(dp.color.name()));
-        dot->setFixedWidth(12);
+        dot->setFixedWidth(ui::scaled_px(12));
         row_layout->addWidget(dot);
 
         // Series name truncated to 22 chars
@@ -852,7 +852,7 @@ void DBnomicsSelectionPanel::update_slot_series(int slot_index, const QVector<se
         // Remove button
         const QString series_id = dp.series_id;
         auto* remove_btn = new QPushButton("\u00D7");
-        remove_btn->setFixedSize(14, 14);
+        remove_btn->setFixedSize(ui::scaled_px(14), ui::scaled_px(14));
         remove_btn->setAccessibleName(tr("Remove %1 from this slot").arg(dp.series_name));
         remove_btn->setToolTip(tr("Remove %1").arg(dp.series_name));
         remove_btn->setStyleSheet(remove_style);

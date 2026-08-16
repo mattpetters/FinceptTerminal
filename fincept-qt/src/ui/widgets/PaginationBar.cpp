@@ -19,7 +19,7 @@ static QString nav_btn_style() {
 }
 
 PaginationBar::PaginationBar(QWidget* parent) : QWidget(parent) {
-    setFixedHeight(28);
+    setFixedHeight(ui::scaled_px(28));
 
     auto* layout = new QHBoxLayout(this);
     layout->setContentsMargins(8, 0, 8, 0);
@@ -35,7 +35,7 @@ PaginationBar::PaginationBar(QWidget* parent) : QWidget(parent) {
     layout->addStretch();
 
     btn_first_ = new QPushButton(QStringLiteral("<<"));
-    btn_first_->setFixedSize(28, 20);
+    btn_first_->setFixedSize(ui::scaled_px(28), ui::scaled_px(20));
     btn_first_->setStyleSheet(nav_btn_style());
     connect(btn_first_, &QPushButton::clicked, this, [this]() {
         current_page_ = 1;
@@ -45,7 +45,7 @@ PaginationBar::PaginationBar(QWidget* parent) : QWidget(parent) {
     layout->addWidget(btn_first_);
 
     btn_prev_ = new QPushButton(QStringLiteral("<"));
-    btn_prev_->setFixedSize(22, 20);
+    btn_prev_->setFixedSize(ui::scaled_px(22), ui::scaled_px(20));
     btn_prev_->setStyleSheet(nav_btn_style());
     connect(btn_prev_, &QPushButton::clicked, this, [this]() {
         if (current_page_ > 1)
@@ -57,7 +57,7 @@ PaginationBar::PaginationBar(QWidget* parent) : QWidget(parent) {
 
     page_label_ = new QLabel;
     page_label_->setAlignment(Qt::AlignCenter);
-    page_label_->setMinimumWidth(80);
+    page_label_->setMinimumWidth(ui::scaled_px(80));
     page_label_->setStyleSheet(
         QString("color:%1; font-size:%2px; font-weight:700; font-family:%3; background:transparent;")
             .arg(colors::TEXT_PRIMARY())
@@ -66,7 +66,7 @@ PaginationBar::PaginationBar(QWidget* parent) : QWidget(parent) {
     layout->addWidget(page_label_);
 
     btn_next_ = new QPushButton(QStringLiteral(">"));
-    btn_next_->setFixedSize(22, 20);
+    btn_next_->setFixedSize(ui::scaled_px(22), ui::scaled_px(20));
     btn_next_->setStyleSheet(nav_btn_style());
     connect(btn_next_, &QPushButton::clicked, this, [this]() {
         if (current_page_ < total_pages())
@@ -77,7 +77,7 @@ PaginationBar::PaginationBar(QWidget* parent) : QWidget(parent) {
     layout->addWidget(btn_next_);
 
     btn_last_ = new QPushButton(QStringLiteral(">>"));
-    btn_last_->setFixedSize(28, 20);
+    btn_last_->setFixedSize(ui::scaled_px(28), ui::scaled_px(20));
     btn_last_->setStyleSheet(nav_btn_style());
     connect(btn_last_, &QPushButton::clicked, this, [this]() {
         current_page_ = total_pages();
@@ -89,7 +89,7 @@ PaginationBar::PaginationBar(QWidget* parent) : QWidget(parent) {
     size_combo_ = new QComboBox;
     size_combo_->addItems({"25", "50", "100", "250"});
     size_combo_->setCurrentIndex(1);
-    size_combo_->setFixedWidth(55);
+    size_combo_->setFixedWidth(ui::scaled_px(55));
     size_combo_->setStyleSheet(QString("QComboBox { background:%1; color:%2; border:1px solid %3;"
                                        "  font-size:%4px; font-family:%5; padding:1px 4px; }"
                                        "QComboBox::drop-down { border:none; }")

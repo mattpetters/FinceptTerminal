@@ -236,7 +236,7 @@ QWidget* HelpScreen::build_page() {
         for (const auto& a : actions) {
             auto* btn = new QPushButton;
             btn->setCursor(Qt::PointingHandCursor);
-            btn->setFixedHeight(60);
+            btn->setFixedHeight(ui::scaled_px(60));
             btn->setStyleSheet(QString("QPushButton { background: %1; color: %2; border: 1px solid %3;"
                                        " text-align: left; padding: 0; }"
                                        "QPushButton:hover { background: %4; border-color: %5; }")
@@ -396,7 +396,7 @@ QWidget* HelpScreen::build_page() {
             rl->setSpacing(14);
 
             auto* num = new QLabel(s.num);
-            num->setFixedSize(26, 26);
+            num->setFixedSize(ui::scaled_px(26), ui::scaled_px(26));
             num->setAlignment(Qt::AlignCenter);
             num->setStyleSheet(QString("background: %1; color: %2; font-size: 12px; font-weight: bold;"
                                        " border-radius: 13px; %3")

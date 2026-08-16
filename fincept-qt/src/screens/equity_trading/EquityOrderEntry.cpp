@@ -52,7 +52,7 @@ EquityOrderEntry::EquityOrderEntry(QWidget* parent) : QWidget(parent) {
     // ── Header ─────────────────────────────────────────────────────────────────
     auto* header = new QWidget(this);
     header->setObjectName("eqOeHeader");
-    header->setFixedHeight(32);
+    header->setFixedHeight(ui::scaled_px(32));
     auto* h_layout = new QHBoxLayout(header);
     h_layout->setContentsMargins(10, 0, 10, 0);
 
@@ -100,7 +100,7 @@ EquityOrderEntry::EquityOrderEntry(QWidget* parent) : QWidget(parent) {
     buy_tab_->setObjectName("eqBuyTab");
     buy_tab_->setProperty("active", true);
     buy_tab_->setCursor(Qt::PointingHandCursor);
-    buy_tab_->setFixedHeight(36);
+    buy_tab_->setFixedHeight(ui::scaled_px(36));
     connect(buy_tab_, &QPushButton::clicked, this, [this]() { set_buy_side(true); });
     side_row->addWidget(buy_tab_, 1);
 
@@ -108,7 +108,7 @@ EquityOrderEntry::EquityOrderEntry(QWidget* parent) : QWidget(parent) {
     sell_tab_->setObjectName("eqSellTab");
     sell_tab_->setProperty("active", false);
     sell_tab_->setCursor(Qt::PointingHandCursor);
-    sell_tab_->setFixedHeight(36);
+    sell_tab_->setFixedHeight(ui::scaled_px(36));
     connect(sell_tab_, &QPushButton::clicked, this, [this]() { set_buy_side(false); });
     side_row->addWidget(sell_tab_, 1);
     form->addLayout(side_row);
@@ -120,7 +120,7 @@ EquityOrderEntry::EquityOrderEntry(QWidget* parent) : QWidget(parent) {
     for (int i = 0; i < 4; ++i) {
         type_btns_[i] = new QPushButton(type_labels[i]);
         type_btns_[i]->setObjectName("eqOeTypeBtn");
-        type_btns_[i]->setFixedHeight(26);
+        type_btns_[i]->setFixedHeight(ui::scaled_px(26));
         type_btns_[i]->setCursor(Qt::PointingHandCursor);
         if (i == 0)
             type_btns_[i]->setProperty("active", true);
@@ -168,7 +168,7 @@ EquityOrderEntry::EquityOrderEntry(QWidget* parent) : QWidget(parent) {
     product_combo_ = new QComboBox;
     product_combo_->setObjectName("eqOeCombo");
     product_combo_->addItems({tr("Intraday (MIS)"), tr("Delivery (CNC)"), tr("Margin (NRML)")});
-    product_combo_->setFixedHeight(28);
+    product_combo_->setFixedHeight(ui::scaled_px(28));
     params->addWidget(product_title_, prow, 0);
     params->addWidget(product_combo_, prow, 1);
     ++prow;
@@ -179,7 +179,7 @@ EquityOrderEntry::EquityOrderEntry(QWidget* parent) : QWidget(parent) {
     exchange_combo_->setObjectName("eqOeCombo");
     // Exchange codes (NSE/BSE/…) are market identifiers — data, not translated.
     exchange_combo_->addItems({"NSE", "BSE", "NYSE", "NASDAQ"});
-    exchange_combo_->setFixedHeight(28);
+    exchange_combo_->setFixedHeight(ui::scaled_px(28));
     connect(exchange_combo_, &QComboBox::currentTextChanged, this, [this](const QString& ex) {
         current_exchange_ = ex;
         if (symbol_label_)
@@ -194,7 +194,7 @@ EquityOrderEntry::EquityOrderEntry(QWidget* parent) : QWidget(parent) {
     qty_edit_ = new QLineEdit;
     qty_edit_->setObjectName("eqOeInput");
     qty_edit_->setPlaceholderText("0");
-    qty_edit_->setFixedHeight(28);
+    qty_edit_->setFixedHeight(ui::scaled_px(28));
     qty_edit_->setAlignment(Qt::AlignRight);
     connect(qty_edit_, &QLineEdit::textChanged, this, [this]() { update_cost_preview(); });
     params->addWidget(qty_title_, prow, 0);
@@ -207,7 +207,7 @@ EquityOrderEntry::EquityOrderEntry(QWidget* parent) : QWidget(parent) {
     price_edit_->setObjectName("eqOeInput");
     price_edit_->setPlaceholderText(tr("Limit price"));
     price_edit_->setEnabled(false);
-    price_edit_->setFixedHeight(28);
+    price_edit_->setFixedHeight(ui::scaled_px(28));
     price_edit_->setAlignment(Qt::AlignRight);
     connect(price_edit_, &QLineEdit::textChanged, this, [this]() { update_cost_preview(); });
     params->addWidget(price_title_, prow, 0);
@@ -220,7 +220,7 @@ EquityOrderEntry::EquityOrderEntry(QWidget* parent) : QWidget(parent) {
     stop_price_edit_->setObjectName("eqOeInput");
     stop_price_edit_->setPlaceholderText(tr("Trigger price"));
     stop_price_edit_->setEnabled(false);
-    stop_price_edit_->setFixedHeight(28);
+    stop_price_edit_->setFixedHeight(ui::scaled_px(28));
     stop_price_edit_->setAlignment(Qt::AlignRight);
     params->addWidget(trigger_title_, prow, 0);
     params->addWidget(stop_price_edit_, prow, 1);
@@ -239,7 +239,7 @@ EquityOrderEntry::EquityOrderEntry(QWidget* parent) : QWidget(parent) {
     advanced_toggle_ = new QPushButton(tr("+ ADVANCED"));
     advanced_toggle_->setObjectName("eqAdvToggle");
     advanced_toggle_->setCursor(Qt::PointingHandCursor);
-    advanced_toggle_->setFixedHeight(22);
+    advanced_toggle_->setFixedHeight(ui::scaled_px(22));
     form->addWidget(advanced_toggle_);
 
     // SL/TP section
@@ -254,14 +254,14 @@ EquityOrderEntry::EquityOrderEntry(QWidget* parent) : QWidget(parent) {
     sl_edit_ = new QLineEdit;
     sl_edit_->setObjectName("eqOeInput");
     sl_edit_->setPlaceholderText(tr("Stop Loss"));
-    sl_edit_->setFixedHeight(26);
+    sl_edit_->setFixedHeight(ui::scaled_px(26));
 
     tp_title_ = new QLabel(tr("TP"));
     tp_title_->setObjectName("eqOeLabel");
     tp_edit_ = new QLineEdit;
     tp_edit_->setObjectName("eqOeInput");
     tp_edit_->setPlaceholderText(tr("Take Profit"));
-    tp_edit_->setFixedHeight(26);
+    tp_edit_->setFixedHeight(ui::scaled_px(26));
 
     adv_layout->addWidget(sl_title_);
     adv_layout->addWidget(sl_edit_);
@@ -279,7 +279,7 @@ EquityOrderEntry::EquityOrderEntry(QWidget* parent) : QWidget(parent) {
     strategy_toggle_ = new QPushButton(tr("+ OPTIONS STRATEGY"));
     strategy_toggle_->setObjectName("eqAdvToggle");
     strategy_toggle_->setCursor(Qt::PointingHandCursor);
-    strategy_toggle_->setFixedHeight(22);
+    strategy_toggle_->setFixedHeight(ui::scaled_px(22));
     form->addWidget(strategy_toggle_);
 
     strategy_section_ = new QWidget(this);
@@ -296,7 +296,7 @@ EquityOrderEntry::EquityOrderEntry(QWidget* parent) : QWidget(parent) {
     strategy_combo_->setObjectName("eqOeCombo");
     strategy_combo_->addItems({tr("None"), tr("Long Straddle"), tr("Short Straddle"), tr("Long Strangle"),
                                tr("Iron Condor"), tr("Bull Call Spread"), tr("Bear Put Spread")});
-    strategy_combo_->setFixedHeight(26);
+    strategy_combo_->setFixedHeight(ui::scaled_px(26));
     strat_layout->addWidget(strategy_combo_);
 
     strat_strike_title_ = new QLabel(tr("ATM STRIKE"));
@@ -305,7 +305,7 @@ EquityOrderEntry::EquityOrderEntry(QWidget* parent) : QWidget(parent) {
     strat_strike_edit_ = new QLineEdit;
     strat_strike_edit_->setObjectName("eqOeInput");
     strat_strike_edit_->setPlaceholderText(tr("e.g. 22500"));
-    strat_strike_edit_->setFixedHeight(26);
+    strat_strike_edit_->setFixedHeight(ui::scaled_px(26));
     strat_layout->addWidget(strat_strike_edit_);
 
     strat_expiry_title_ = new QLabel(tr("EXPIRY (YYYY-MM-DD)"));
@@ -314,7 +314,7 @@ EquityOrderEntry::EquityOrderEntry(QWidget* parent) : QWidget(parent) {
     strat_expiry_edit_ = new QLineEdit;
     strat_expiry_edit_->setObjectName("eqOeInput");
     strat_expiry_edit_->setPlaceholderText("2025-03-28");
-    strat_expiry_edit_->setFixedHeight(26);
+    strat_expiry_edit_->setFixedHeight(ui::scaled_px(26));
     strat_layout->addWidget(strat_expiry_edit_);
 
     strat_lot_title_ = new QLabel(tr("LOT SIZE"));
@@ -324,7 +324,7 @@ EquityOrderEntry::EquityOrderEntry(QWidget* parent) : QWidget(parent) {
     strat_lot_edit_->setObjectName("eqOeInput");
     strat_lot_edit_->setText("1");
     strat_lot_edit_->setPlaceholderText("1");
-    strat_lot_edit_->setFixedHeight(26);
+    strat_lot_edit_->setFixedHeight(ui::scaled_px(26));
     strat_layout->addWidget(strat_lot_edit_);
 
     strat_width_title_ = new QLabel(tr("WIDTH (strangle / condor / spreads)"));
@@ -333,7 +333,7 @@ EquityOrderEntry::EquityOrderEntry(QWidget* parent) : QWidget(parent) {
     strat_width_edit_ = new QLineEdit;
     strat_width_edit_->setObjectName("eqOeInput");
     strat_width_edit_->setPlaceholderText(tr("e.g. 200"));
-    strat_width_edit_->setFixedHeight(26);
+    strat_width_edit_->setFixedHeight(ui::scaled_px(26));
     strat_layout->addWidget(strat_width_edit_);
 
     strat_legs_title_ = new QLabel(tr("LEGS"));
@@ -349,7 +349,7 @@ EquityOrderEntry::EquityOrderEntry(QWidget* parent) : QWidget(parent) {
 
     place_strategy_btn_ = new QPushButton(tr("PLACE STRATEGY"));
     place_strategy_btn_->setObjectName("eqBuySubmit");
-    place_strategy_btn_->setFixedHeight(30);
+    place_strategy_btn_->setFixedHeight(ui::scaled_px(30));
     place_strategy_btn_->setCursor(Qt::PointingHandCursor);
     connect(place_strategy_btn_, &QPushButton::clicked, this, &EquityOrderEntry::on_place_strategy);
     strat_layout->addWidget(place_strategy_btn_);
@@ -399,7 +399,7 @@ EquityOrderEntry::EquityOrderEntry(QWidget* parent) : QWidget(parent) {
     brokers_btn_->setPopupMode(QToolButton::InstantPopup);
     brokers_btn_->setToolButtonStyle(Qt::ToolButtonTextOnly);
     brokers_btn_->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Fixed);
-    brokers_btn_->setFixedHeight(24);
+    brokers_btn_->setFixedHeight(ui::scaled_px(24));
     brokers_btn_->setCursor(Qt::PointingHandCursor);
     brokers_menu_ = new QMenu(brokers_btn_);
     brokers_btn_->setMenu(brokers_menu_);
@@ -410,7 +410,7 @@ EquityOrderEntry::EquityOrderEntry(QWidget* parent) : QWidget(parent) {
     auto* baskets_btn = new QToolButton;
     baskets_btn->setObjectName("eqBasketsBtn");
     baskets_btn->setText(tr("BASKETS"));
-    baskets_btn->setFixedHeight(24);
+    baskets_btn->setFixedHeight(ui::scaled_px(24));
     baskets_btn->setCursor(Qt::PointingHandCursor);
     baskets_btn->setStyleSheet(
         QString("QToolButton{background:%1;border:1px solid %2;color:%3;font-size:10px;font-weight:700;"
@@ -433,14 +433,14 @@ EquityOrderEntry::EquityOrderEntry(QWidget* parent) : QWidget(parent) {
 
     submit_btn_ = new QPushButton(tr("BUY %1").arg(current_symbol_));
     submit_btn_->setObjectName("eqBuySubmit");
-    submit_btn_->setFixedHeight(40);
+    submit_btn_->setFixedHeight(ui::scaled_px(40));
     submit_btn_->setCursor(Qt::PointingHandCursor);
     connect(submit_btn_, &QPushButton::clicked, this, &EquityOrderEntry::on_submit);
     submit_row->addWidget(submit_btn_, 3);
 
     broadcast_btn_ = new QPushButton(tr("ALL"));
     broadcast_btn_->setObjectName("eqBroadcastBtn");
-    broadcast_btn_->setFixedHeight(40);
+    broadcast_btn_->setFixedHeight(ui::scaled_px(40));
     broadcast_btn_->setCursor(Qt::PointingHandCursor);
     broadcast_btn_->setToolTip(tr("Broadcast this order to multiple accounts"));
     broadcast_btn_->setStyleSheet(QString("QPushButton { background: %1; color: %2; font-weight: 700; font-size: 12px; "

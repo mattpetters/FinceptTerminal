@@ -424,14 +424,14 @@ QVector<ScreenCommand> CommandBar::search(const QString& query) const {
 CommandBar::CommandBar(QWidget* parent) : QWidget(parent) {
     build_commands();
     build_asset_types();
-    setFixedHeight(32);
+    setFixedHeight(ui::scaled_px(32));
 
     auto* hl = new QHBoxLayout(this);
     hl->setContentsMargins(0, 4, 0, 4);
     hl->setSpacing(0);
 
     input_ = new QLineEdit(this);
-    input_->setFixedHeight(24);
+    input_->setFixedHeight(ui::scaled_px(24));
     input_->setPlaceholderText(tr("> Enter Command or /type ..."));
     input_->setStyleSheet(input_ss());
     input_->installEventFilter(this);

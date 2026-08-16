@@ -79,7 +79,7 @@ void StrategyListPanel::build_ui() {
 
     // ── Top bar ──────────────────────────────────────────────────────────────
     auto* top_bar = new QWidget(this);
-    top_bar->setFixedHeight(44);
+    top_bar->setFixedHeight(ui::scaled_px(44));
     top_bar->setStyleSheet(
         QString("background:%1; border-bottom:1px solid %2;").arg(colors::BG_RAISED(), colors::BORDER_DIM()));
     auto* top_hl = new QHBoxLayout(top_bar);
@@ -88,7 +88,7 @@ void StrategyListPanel::build_ui() {
 
     search_edit_ = new QLineEdit(top_bar);
     search_edit_->setPlaceholderText(tr("Search strategies..."));
-    search_edit_->setFixedHeight(28);
+    search_edit_->setFixedHeight(ui::scaled_px(28));
     search_edit_->setStyleSheet(QString("QLineEdit { background:%1; border:1px solid %2; color:%3;"
                                         " padding:4px 8px; font-size:%4px; font-family:%5; }"
                                         "QLineEdit:focus { border-color:%6; }")
@@ -99,8 +99,8 @@ void StrategyListPanel::build_ui() {
 
     // Category filter
     cat_combo_ = new QComboBox(top_bar);
-    cat_combo_->setFixedHeight(28);
-    cat_combo_->setFixedWidth(150);
+    cat_combo_->setFixedHeight(ui::scaled_px(28));
+    cat_combo_->setFixedWidth(ui::scaled_px(150));
     cat_combo_->addItem(tr("All Categories"));
     const QString combo_style = QString("QComboBox { background:%1; color:%2; border:1px solid %3;"
                                         " padding:2px 6px; font-size:%4px; font-family:%5; }"
@@ -123,8 +123,8 @@ void StrategyListPanel::build_ui() {
     top_hl->addWidget(sort_caption_);
 
     sort_combo_ = new QComboBox(top_bar);
-    sort_combo_->setFixedHeight(28);
-    sort_combo_->setFixedWidth(120);
+    sort_combo_->setFixedHeight(ui::scaled_px(28));
+    sort_combo_->setFixedWidth(ui::scaled_px(120));
     sort_combo_->addItems({tr("Name A→Z"), tr("Name Z→A"), tr("Category")});
     sort_combo_->setStyleSheet(combo_style);
     top_hl->addWidget(sort_combo_);
@@ -182,7 +182,7 @@ void StrategyListPanel::build_ui() {
 
     // ── Pagination bar ───────────────────────────────────────────────────────
     auto* page_bar = new QWidget(this);
-    page_bar->setFixedHeight(36);
+    page_bar->setFixedHeight(ui::scaled_px(36));
     page_bar->setStyleSheet(
         QString("background:%1; border-top:1px solid %2;").arg(colors::BG_RAISED(), colors::BORDER_DIM()));
     auto* page_hl = new QHBoxLayout(page_bar);
@@ -198,7 +198,7 @@ void StrategyListPanel::build_ui() {
                                   .arg(fonts::DATA_FAMILY(), colors::CYAN());
 
     prev_btn_ = new QPushButton(tr("◀ PREV"), page_bar);
-    prev_btn_->setFixedHeight(24);
+    prev_btn_->setFixedHeight(ui::scaled_px(24));
     prev_btn_->setCursor(Qt::PointingHandCursor);
     prev_btn_->setStyleSheet(btn_style);
     page_hl->addWidget(prev_btn_);
@@ -213,7 +213,7 @@ void StrategyListPanel::build_ui() {
     page_hl->addWidget(page_label_, 1);
 
     next_btn_ = new QPushButton(tr("NEXT ▶"), page_bar);
-    next_btn_->setFixedHeight(24);
+    next_btn_->setFixedHeight(ui::scaled_px(24));
     next_btn_->setCursor(Qt::PointingHandCursor);
     next_btn_->setStyleSheet(btn_style);
     page_hl->addWidget(next_btn_);
@@ -278,7 +278,7 @@ void StrategyListPanel::render_page() {
             auto* btn = new QPushButton(text, table_);
             btn->setObjectName(QLatin1String(obj_name));
             btn->setCursor(Qt::PointingHandCursor);
-            btn->setFixedHeight(22);
+            btn->setFixedHeight(ui::scaled_px(22));
             btn->setAccessibleName(a11y);
             connect(btn, &QPushButton::clicked, this, handler);
             table_->setCellWidget(row, col, btn);

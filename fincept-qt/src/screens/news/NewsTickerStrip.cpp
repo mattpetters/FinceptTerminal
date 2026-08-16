@@ -12,7 +12,7 @@ namespace fincept::screens {
 NewsTickerStrip::NewsTickerStrip(QWidget* parent)
     : QWidget(parent), ticker_font_(ui::fonts::DATA_FAMILY, 10), ticker_fm_(ticker_font_) {
     setObjectName("newsTickerStrip");
-    setFixedHeight(22);
+    setFixedHeight(ui::scaled_px(22));
 
     connect(&scroll_timer_, &QTimer::timeout, this, [this]() {
         offset_ += 1.0;

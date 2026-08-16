@@ -8,6 +8,7 @@
 
 #include "core/logging/Logger.h"
 #include "services/economics/EconomicsService.h"
+#include "ui/theme/Theme.h"
 
 #include <QHBoxLayout>
 #include <QJsonArray>
@@ -63,14 +64,14 @@ void TradingEconomicsPanel::build_controls(QHBoxLayout* thl) {
     dataset_combo_ = new QComboBox;
     for (const auto& d : kTEDatasets)
         dataset_combo_->addItem(d.label, d.command);
-    dataset_combo_->setFixedHeight(26);
-    dataset_combo_->setMinimumWidth(200);
+    dataset_combo_->setFixedHeight(ui::scaled_px(26));
+    dataset_combo_->setMinimumWidth(ui::scaled_px(200));
 
     country_combo_ = new QComboBox;
     for (const auto& c : kTECountries)
         country_combo_->addItem(c.first, c.second);
-    country_combo_->setFixedHeight(26);
-    country_combo_->setMinimumWidth(130);
+    country_combo_->setFixedHeight(ui::scaled_px(26));
+    country_combo_->setMinimumWidth(ui::scaled_px(130));
     country_combo_->setToolTip(tr("Required for yield_curve and country_data"));
 
     thl->addWidget(dataset_lbl_ = lbl(tr("DATASET")));

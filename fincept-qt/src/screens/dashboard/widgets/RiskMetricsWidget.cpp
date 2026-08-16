@@ -40,7 +40,7 @@ RiskMetricsWidget::RiskMetricsWidget(QWidget* parent) : BaseWidget(tr("RISK METR
 
     // VIX gradient bar (0-40 range, 5 segments) — uses theme tokens
     auto* bar_row = new QWidget(this);
-    bar_row->setFixedHeight(6);
+    bar_row->setFixedHeight(ui::scaled_px(6));
     auto* brl = new QHBoxLayout(bar_row);
     brl->setContentsMargins(0, 0, 0, 0);
     brl->setSpacing(1);
@@ -75,7 +75,7 @@ RiskMetricsWidget::RiskMetricsWidget(QWidget* parent) : BaseWidget(tr("RISK METR
 
         StockRisk sr;
         sr.symbol = new QLabel(sym);
-        sr.symbol->setFixedWidth(48);
+        sr.symbol->setFixedWidth(ui::scaled_px(48));
         rl->addWidget(sr.symbol);
 
         sr.chg_pct = new QLabel("--");

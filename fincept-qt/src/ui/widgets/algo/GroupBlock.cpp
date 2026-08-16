@@ -1,5 +1,6 @@
 // src/ui/widgets/algo/GroupBlock.cpp
 #include "ui/widgets/algo/GroupBlock.h"
+#include "ui/theme/Theme.h"
 
 #include <QHBoxLayout>
 #include <QJsonArray>
@@ -51,11 +52,11 @@ void GroupBlock::build_ui() {
     and_btn_ = new QPushButton(tr("AND"), this);
     and_btn_->setObjectName(QStringLiteral("logicBtnAnd"));
     and_btn_->setCheckable(true);
-    and_btn_->setFixedHeight(22);
+    and_btn_->setFixedHeight(ui::scaled_px(22));
     or_btn_ = new QPushButton(tr("OR"), this);
     or_btn_->setObjectName(QStringLiteral("logicBtnOr"));
     or_btn_->setCheckable(true);
-    or_btn_->setFixedHeight(22);
+    or_btn_->setFixedHeight(ui::scaled_px(22));
     header->addWidget(and_btn_);
     header->addWidget(or_btn_);
     header->addStretch();
@@ -66,7 +67,7 @@ void GroupBlock::build_ui() {
     add_group_btn_->setObjectName(QStringLiteral("condSectionAddGroupBtn"));
     remove_btn_ = new QPushButton(QStringLiteral("✕"), this);
     remove_btn_->setObjectName(QStringLiteral("condBlockRemove"));
-    remove_btn_->setFixedSize(24, 22);
+    remove_btn_->setFixedSize(ui::scaled_px(24), ui::scaled_px(22));
     remove_btn_->setToolTip(tr("Remove group"));
     // See ConditionBlock: keep focus off the close button so deleting the group
     // doesn't transfer the caret into an adjacent editable combo.

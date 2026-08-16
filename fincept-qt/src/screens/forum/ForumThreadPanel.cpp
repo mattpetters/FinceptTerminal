@@ -100,7 +100,7 @@ void ForumThreadPanel::build_ui() {
 
     // ── Back bar with gradient accent ─────────────────────────────────────────
     auto* back_bar = new QWidget(this);
-    back_bar->setFixedHeight(38);
+    back_bar->setFixedHeight(ui::scaled_px(38));
     back_bar->setStyleSheet(
         QString("background:%1;border-bottom:1px solid %2;").arg(ui::colors::BG_SURFACE(), ui::colors::BORDER_DIM()));
     auto* bb_hl = new QHBoxLayout(back_bar);
@@ -109,7 +109,7 @@ void ForumThreadPanel::build_ui() {
 
     back_btn_ = new QPushButton(tr("←  Back to Feed"));
     back_btn_->setCursor(Qt::PointingHandCursor);
-    back_btn_->setFixedHeight(28);
+    back_btn_->setFixedHeight(ui::scaled_px(28));
     back_btn_->setStyleSheet(QString("QPushButton{background:rgba(255,255,255,0.03);"
                                      "color:%1;border:1px solid %2;"
                                      "font-size:11px;font-weight:600;padding:0 14px;"
@@ -151,7 +151,7 @@ void ForumThreadPanel::build_ui() {
     hdr_outer_hl->setContentsMargins(0, 0, 0, 0);
 
     auto* hdr_w = new QWidget(this);
-    hdr_w->setMaximumWidth(860);
+    hdr_w->setMaximumWidth(ui::scaled_px(860));
     hdr_w->setStyleSheet("background:transparent;");
     auto* hdr_vl = new QVBoxLayout(hdr_w);
     hdr_vl->setContentsMargins(32, 24, 32, 20);
@@ -165,7 +165,7 @@ void ForumThreadPanel::build_ui() {
     chip_hl->setSpacing(12);
 
     t_cat_chip_ = new QLabel;
-    t_cat_chip_->setFixedHeight(20);
+    t_cat_chip_->setFixedHeight(ui::scaled_px(20));
     t_cat_chip_->setStyleSheet(QString("color:%1;font-size:9px;font-weight:700;letter-spacing:1px;"
                                        "background:transparent;border:1px solid %1;"
                                        "padding:2px 10px;border-radius:10px;%2")
@@ -226,7 +226,7 @@ void ForumThreadPanel::build_ui() {
     t_body_lbl_->setWordWrap(true);
     t_body_lbl_->setTextFormat(Qt::PlainText);
     t_body_lbl_->setAlignment(Qt::AlignTop | Qt::AlignLeft);
-    t_body_lbl_->setMaximumWidth(860);
+    t_body_lbl_->setMaximumWidth(ui::scaled_px(860));
     t_body_lbl_->setStyleSheet(QString("color:%1;font-size:13px;line-height:1.8;background:transparent;"
                                        "padding:20px 32px;%2")
                                    .arg(ui::colors::TEXT_SECONDARY(), M(13)));
@@ -238,7 +238,7 @@ void ForumThreadPanel::build_ui() {
 
     // ── Engagement bar — centered, modern pill buttons ────────────────────────
     auto* eng_outer = new QWidget(this);
-    eng_outer->setFixedHeight(48);
+    eng_outer->setFixedHeight(ui::scaled_px(48));
     eng_outer->setStyleSheet(QString("background:%1;border-top:1px solid %2;"
                                      "border-bottom:1px solid %2;")
                                  .arg(ui::colors::BG_SURFACE(), ui::colors::BORDER_DIM()));
@@ -246,14 +246,14 @@ void ForumThreadPanel::build_ui() {
     eng_outer_hl->setContentsMargins(0, 0, 0, 0);
 
     auto* eng_w = new QWidget(this);
-    eng_w->setMaximumWidth(860);
+    eng_w->setMaximumWidth(ui::scaled_px(860));
     eng_w->setStyleSheet("background:transparent;");
     auto* eng_hl = new QHBoxLayout(eng_w);
     eng_hl->setContentsMargins(32, 0, 32, 0);
     eng_hl->setSpacing(12);
 
     up_btn_ = new QPushButton(tr("▲  Upvote"));
-    up_btn_->setFixedHeight(30);
+    up_btn_->setFixedHeight(ui::scaled_px(30));
     up_btn_->setCursor(Qt::PointingHandCursor);
     up_btn_->setStyleSheet(QString("QPushButton{background:rgba(217,119,6,0.06);"
                                    "color:%1;border:1px solid rgba(217,119,6,0.2);"
@@ -299,14 +299,14 @@ void ForumThreadPanel::build_ui() {
 
     // ── Comments section header ───────────────────────────────────────────────
     auto* com_hdr_outer = new QWidget(this);
-    com_hdr_outer->setFixedHeight(32);
+    com_hdr_outer->setFixedHeight(ui::scaled_px(32));
     com_hdr_outer->setStyleSheet(
         QString("background:%1;border-bottom:1px solid %2;").arg(ui::colors::BG_SURFACE(), ui::colors::BORDER_DIM()));
     auto* com_hdr_hl = new QHBoxLayout(com_hdr_outer);
     com_hdr_hl->setContentsMargins(0, 0, 0, 0);
 
     auto* com_hdr_inner = new QWidget(this);
-    com_hdr_inner->setMaximumWidth(860);
+    com_hdr_inner->setMaximumWidth(ui::scaled_px(860));
     com_hdr_inner->setStyleSheet("background:transparent;");
     auto* chi = new QHBoxLayout(com_hdr_inner);
     chi->setContentsMargins(32, 0, 32, 0);
@@ -334,7 +334,7 @@ void ForumThreadPanel::build_ui() {
     com_outer_hl->setContentsMargins(0, 0, 0, 0);
 
     t_comments_w_ = new QWidget(this);
-    t_comments_w_->setMaximumWidth(860);
+    t_comments_w_->setMaximumWidth(ui::scaled_px(860));
     t_comments_w_->setStyleSheet(QString("background:%1;").arg(ui::colors::BG_BASE()));
     t_comments_vl_ = new QVBoxLayout(t_comments_w_);
     t_comments_vl_->setContentsMargins(0, 0, 0, 0);
@@ -351,7 +351,7 @@ void ForumThreadPanel::build_ui() {
 
     // ── Compose bar — modern with gradient accent ─────────────────────────────
     auto* compose = new QWidget(this);
-    compose->setFixedHeight(54);
+    compose->setFixedHeight(ui::scaled_px(54));
     compose->setStyleSheet(
         QString("background:%1;border-top:1px solid %2;").arg(ui::colors::BG_SURFACE(), ui::colors::BORDER_DIM()));
     auto* comp_vl = new QVBoxLayout(compose);
@@ -370,7 +370,7 @@ void ForumThreadPanel::build_ui() {
     comp_outer_hl->setContentsMargins(0, 0, 0, 0);
 
     auto* comp_inner = new QWidget(this);
-    comp_inner->setMaximumWidth(860);
+    comp_inner->setMaximumWidth(ui::scaled_px(860));
     comp_inner->setStyleSheet("background:transparent;");
     auto* comp_hl = new QHBoxLayout(comp_inner);
     comp_hl->setContentsMargins(32, 8, 32, 8);
@@ -378,7 +378,7 @@ void ForumThreadPanel::build_ui() {
 
     t_reply_input_ = new QLineEdit;
     t_reply_input_->setPlaceholderText(tr("Write a reply..."));
-    t_reply_input_->setFixedHeight(34);
+    t_reply_input_->setFixedHeight(ui::scaled_px(34));
     t_reply_input_->setStyleSheet(QString("QLineEdit{background:rgba(255,255,255,0.03);color:%1;"
                                           "border:1px solid %2;padding:6px 14px;font-size:12px;"
                                           "border-radius:4px;%3}"
@@ -390,7 +390,7 @@ void ForumThreadPanel::build_ui() {
                                            ui::colors::TEXT_DIM()));
 
     send_btn_ = new QPushButton(tr("Reply"));
-    send_btn_->setFixedSize(80, 34);
+    send_btn_->setFixedSize(ui::scaled_px(80), ui::scaled_px(34));
     send_btn_->setCursor(Qt::PointingHandCursor);
     send_btn_->setStyleSheet(QString("QPushButton{background:rgba(217,119,6,0.1);color:%1;"
                                      "border:1px solid rgba(217,119,6,0.25);font-size:12px;"
@@ -505,7 +505,7 @@ void ForumThreadPanel::rebuild_comments() {
 
     if (current_.comments.isEmpty()) {
         auto* noc = new QWidget(this);
-        noc->setMinimumHeight(80);
+        noc->setMinimumHeight(ui::scaled_px(80));
         noc->setStyleSheet("background:transparent;");
         auto* nvl = new QVBoxLayout(noc);
         nvl->setAlignment(Qt::AlignCenter);
@@ -554,12 +554,12 @@ void ForumThreadPanel::rebuild_comments() {
 
         // Thread accent line
         auto* tline = new QWidget(this);
-        tline->setFixedSize(3, 22);
+        tline->setFixedSize(3, ui::scaled_px(22));
         tline->setStyleSheet(QString("background:%1;border-radius:1px;").arg(avc));
 
         // Circular avatar
         auto* cav = new QLabel(c.author_display_name.left(2).toUpper());
-        cav->setFixedSize(24, 24);
+        cav->setFixedSize(ui::scaled_px(24), ui::scaled_px(24));
         cav->setAlignment(Qt::AlignCenter);
         cav->setStyleSheet(QString("color:%1;font-size:9px;font-weight:700;background:%2;"
                                    "border-radius:12px;%3")
@@ -611,7 +611,7 @@ void ForumThreadPanel::rebuild_comments() {
 
         auto mk_act = [&](const QString& lbl, const QString& col, const QString& vt) {
             auto* b = new QPushButton(lbl);
-            b->setFixedHeight(18);
+            b->setFixedHeight(ui::scaled_px(18));
             b->setCursor(Qt::PointingHandCursor);
             bool a = (c.user_vote == vt);
             b->setStyleSheet(a ? QString("QPushButton{background:transparent;color:%1;"

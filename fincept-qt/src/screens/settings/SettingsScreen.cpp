@@ -99,7 +99,7 @@ SettingsScreen::SettingsScreen(QWidget* parent) : QWidget(parent) {
 
     auto make_btn = [&](const QString& source_key, int idx, const QString& keywords = {}) {
         auto* btn = new QPushButton;
-        btn->setFixedHeight(32);
+        btn->setFixedHeight(ui::scaled_px(32));
         btn->setCheckable(true);
         btn->setStyleSheet(nav_btn_ss());
         btn->setProperty("settingsSectionIndex", idx);

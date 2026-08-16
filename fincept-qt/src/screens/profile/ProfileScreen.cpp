@@ -37,7 +37,7 @@ QWidget* ProfileScreen::make_panel(const QString& title) {
     vl->setContentsMargins(0, 0, 0, 0);
     vl->setSpacing(0);
     auto* hdr = new QWidget(this);
-    hdr->setFixedHeight(34);
+    hdr->setFixedHeight(ui::scaled_px(34));
     hdr->setStyleSheet(HDR_SS());
     auto* hl = new QHBoxLayout(hdr);
     hl->setContentsMargins(12, 0, 12, 0);
@@ -152,7 +152,7 @@ void ProfileScreen::rebuild_sections() {
 
 void ProfileScreen::build_header(QVBoxLayout* root) {
     auto* bar = new QWidget(this);
-    bar->setFixedHeight(38);
+    bar->setFixedHeight(ui::scaled_px(38));
     bar->setStyleSheet(
         QString("background:%1;border-bottom:1px solid %2;").arg(ui::colors::BG_SURFACE(), ui::colors::BORDER_DIM()));
     auto* hl = new QHBoxLayout(bar);
@@ -176,7 +176,7 @@ void ProfileScreen::build_header(QVBoxLayout* root) {
         QString("color:%1;font-size:12px;font-weight:700;background:transparent;%2").arg(ui::colors::AMBER(), MF));
     hl->addWidget(plan_badge_);
     header_refresh_btn_ = new QPushButton(tr("REFRESH"));
-    header_refresh_btn_->setFixedHeight(22);
+    header_refresh_btn_->setFixedHeight(ui::scaled_px(22));
     header_refresh_btn_->setCursor(Qt::PointingHandCursor);
     header_refresh_btn_->setStyleSheet(
         QString("QPushButton{background:%1;color:%2;border:1px solid %3;padding:0 10px;"
@@ -191,7 +191,7 @@ void ProfileScreen::build_header(QVBoxLayout* root) {
 
 void ProfileScreen::build_tab_nav(QVBoxLayout* root) {
     auto* nav = new QWidget(this);
-    nav->setFixedHeight(32);
+    nav->setFixedHeight(ui::scaled_px(32));
     nav->setStyleSheet(
         QString("background:%1;border-bottom:1px solid %2;").arg(ui::colors::BG_RAISED(), ui::colors::BORDER_DIM()));
     auto* hl = new QHBoxLayout(nav);
@@ -204,7 +204,7 @@ void ProfileScreen::build_tab_nav(QVBoxLayout* root) {
                         QStringLiteral("BILLING"), QStringLiteral("SUPPORT")};
     for (int i = 0; i < nav_source_keys_.size(); i++) {
         auto* btn = new QPushButton(tr(nav_source_keys_[i].toUtf8().constData()));
-        btn->setFixedHeight(32);
+        btn->setFixedHeight(ui::scaled_px(32));
         btn->setCursor(Qt::PointingHandCursor);
         connect(btn, &QPushButton::clicked, this, [this, i]() { on_section_changed(i); });
         hl->addWidget(btn);
@@ -257,7 +257,7 @@ QWidget* ProfileScreen::build_overview() {
     avl->addWidget(make_data_row(tr("EMAIL VERIFIED"), ov_verified_));
     avl->addWidget(make_data_row(tr("2FA ENABLED"), ov_mfa_));
     auto* eb = new QPushButton(tr("EDIT PROFILE"));
-    eb->setFixedHeight(26);
+    eb->setFixedHeight(ui::scaled_px(26));
     eb->setCursor(Qt::PointingHandCursor);
     eb->setStyleSheet(
         QString("QPushButton{background:%1;color:%2;border:1px solid %3;padding:0 12px;margin:8px 12px;"
@@ -297,7 +297,7 @@ QWidget* ProfileScreen::build_overview() {
     arl->setContentsMargins(12, 8, 12, 8);
     arl->setSpacing(10);
     auto* eb2 = new QPushButton(tr("EDIT PROFILE"));
-    eb2->setFixedHeight(26);
+    eb2->setFixedHeight(ui::scaled_px(26));
     eb2->setStyleSheet(
         QString("QPushButton{background:%1;color:%2;border:1px solid %3;padding:0 12px;"
                 "font-size:11px;font-weight:700;font-family:'Consolas',monospace;}QPushButton:hover{color:%4;}")
@@ -306,7 +306,7 @@ QWidget* ProfileScreen::build_overview() {
     connect(eb2, &QPushButton::clicked, this, &ProfileScreen::show_edit_profile_dialog);
     arl->addWidget(eb2);
     auto* lb = new QPushButton(tr("LOGOUT"));
-    lb->setFixedHeight(26);
+    lb->setFixedHeight(ui::scaled_px(26));
     lb->setStyleSheet(
         QString("QPushButton{background:rgba(220,38,38,0.1);color:%1;border:1px solid #7f1d1d;padding:0 12px;"
                 "font-size:11px;font-weight:700;font-family:'Consolas',monospace;}QPushButton:hover{background:%1;"
@@ -315,7 +315,7 @@ QWidget* ProfileScreen::build_overview() {
     connect(lb, &QPushButton::clicked, this, &ProfileScreen::show_logout_confirm);
     arl->addWidget(lb);
     auto* dab = new QPushButton(tr("DELETE ACCOUNT"));
-    dab->setFixedHeight(26);
+    dab->setFixedHeight(ui::scaled_px(26));
     dab->setStyleSheet(
         QString("QPushButton{background:rgba(220,38,38,0.15);color:%1;border:1px solid #7f1d1d;padding:0 12px;"
                 "font-size:11px;font-weight:700;font-family:'Consolas',monospace;}QPushButton:hover{background:%1;"
@@ -371,7 +371,7 @@ QWidget* ProfileScreen::build_usage() {
     usg_daily_table_->setShowGrid(false);
     usg_daily_table_->horizontalHeader()->setStretchLastSection(true);
     usg_daily_table_->setSelectionMode(QAbstractItemView::NoSelection);
-    usg_daily_table_->setMinimumHeight(200);
+    usg_daily_table_->setMinimumHeight(ui::scaled_px(200));
     dvl->addWidget(usg_daily_table_);
     vl->addWidget(dp);
     auto* ep = make_panel(tr("TOP ENDPOINTS"));
@@ -383,7 +383,7 @@ QWidget* ProfileScreen::build_usage() {
     usg_endpoint_table_->setShowGrid(false);
     usg_endpoint_table_->horizontalHeader()->setStretchLastSection(true);
     usg_endpoint_table_->setSelectionMode(QAbstractItemView::NoSelection);
-    usg_endpoint_table_->setMinimumHeight(200);
+    usg_endpoint_table_->setMinimumHeight(ui::scaled_px(200));
     evl->addWidget(usg_endpoint_table_);
     vl->addWidget(ep);
     vl->addStretch();
@@ -411,7 +411,7 @@ QWidget* ProfileScreen::build_security() {
         QString("color:%1;font-size:13px;background:transparent;%2").arg(ui::colors::TEXT_PRIMARY(), MF));
     krl->addWidget(sec_api_key_, 1);
     auto* sb = new QPushButton(tr("SHOW"));
-    sb->setFixedHeight(22);
+    sb->setFixedHeight(ui::scaled_px(22));
     sb->setStyleSheet(
         QString("QPushButton{background:%1;color:%2;border:1px solid %3;padding:0 10px;"
                 "font-size:10px;font-weight:700;font-family:'Consolas',monospace;}QPushButton:hover{color:%4;}")
@@ -440,7 +440,7 @@ QWidget* ProfileScreen::build_security() {
     sb->setAccessibleName(tr("Show or hide the API key"));
     krl->addWidget(sb);
     auto* cb = new QPushButton(tr("COPY"));
-    cb->setFixedHeight(22);
+    cb->setFixedHeight(ui::scaled_px(22));
     cb->setStyleSheet(
         QString("QPushButton{background:%1;color:%2;border:1px solid %3;padding:0 10px;"
                 "font-size:10px;font-weight:700;font-family:'Consolas',monospace;}QPushButton:hover{color:%4;}")
@@ -469,7 +469,7 @@ QWidget* ProfileScreen::build_security() {
     cb->setAccessibleName(tr("Copy the API key to the clipboard"));
     krl->addWidget(cb);
     auto* rg = new QPushButton(tr("REGENERATE"));
-    rg->setFixedHeight(22);
+    rg->setFixedHeight(ui::scaled_px(22));
     rg->setStyleSheet(QString("QPushButton{background:rgba(217,119,6,0.1);color:%1;border:1px solid %2;padding:0 10px;"
                               "font-size:10px;font-weight:700;font-family:'Consolas',monospace;}QPushButton:hover{"
                               "background:%1;color:%3;}")
@@ -492,7 +492,7 @@ QWidget* ProfileScreen::build_security() {
     sec_login_hist_->setShowGrid(false);
     sec_login_hist_->horizontalHeader()->setStretchLastSection(true);
     sec_login_hist_->setSelectionMode(QAbstractItemView::NoSelection);
-    sec_login_hist_->setMinimumHeight(200);
+    sec_login_hist_->setMinimumHeight(ui::scaled_px(200));
     hvl->addWidget(sec_login_hist_);
     vl->addWidget(hp);
     vl->addStretch();
@@ -523,7 +523,7 @@ QWidget* ProfileScreen::build_billing() {
     bill_history_->setShowGrid(false);
     bill_history_->horizontalHeader()->setStretchLastSection(true);
     bill_history_->setSelectionMode(QAbstractItemView::NoSelection);
-    bill_history_->setMinimumHeight(250);
+    bill_history_->setMinimumHeight(ui::scaled_px(250));
     hvl->addWidget(bill_history_);
     vl->addWidget(hp);
     vl->addStretch();
@@ -575,7 +575,7 @@ QWidget* ProfileScreen::build_support() {
     lrl->setSpacing(8);
     auto make_link_btn = [&](const QString& label, const QString& url) {
         auto* b = new QPushButton(label);
-        b->setFixedHeight(26);
+        b->setFixedHeight(ui::scaled_px(26));
         b->setCursor(Qt::PointingHandCursor);
         b->setStyleSheet(
             QString("QPushButton{background:%1;color:%2;border:1px solid %3;padding:0 12px;"
@@ -774,7 +774,7 @@ void ProfileScreen::fetch_login_history() {
 void ProfileScreen::show_edit_profile_dialog() {
     auto* dlg = new QDialog(this);
     dlg->setWindowTitle(tr("Edit Profile"));
-    dlg->setFixedSize(420, 300);
+    dlg->setFixedSize(ui::scaled_px(420), ui::scaled_px(300));
     dlg->setStyleSheet(QString("background:%1;color:%2;font-family:'Consolas',monospace;")
                            .arg(ui::colors::BG_SURFACE(), ui::colors::TEXT_PRIMARY()));
     auto* vl = new QVBoxLayout(dlg);
@@ -791,7 +791,7 @@ void ProfileScreen::show_edit_profile_dialog() {
                               .arg(ui::colors::TEXT_SECONDARY()));
         vl->addWidget(lb);
         auto* i = new QLineEdit(v);
-        i->setFixedHeight(28);
+        i->setFixedHeight(ui::scaled_px(28));
         vl->addWidget(i);
         return i;
     };
@@ -805,11 +805,11 @@ void ProfileScreen::show_edit_profile_dialog() {
     brl->setSpacing(8);
     brl->addStretch();
     auto* cn = new QPushButton(tr("CANCEL"));
-    cn->setFixedHeight(26);
+    cn->setFixedHeight(ui::scaled_px(26));
     connect(cn, &QPushButton::clicked, dlg, &QDialog::reject);
     brl->addWidget(cn);
     auto* sv = new QPushButton(tr("SAVE"));
-    sv->setFixedHeight(26);
+    sv->setFixedHeight(ui::scaled_px(26));
     sv->setStyleSheet(
         QString(
             "QPushButton{background:%1;color:%2;border:none;padding:0 16px;"
@@ -909,7 +909,7 @@ void ProfileScreen::show_delete_account_dialog() {
     // Second confirmation — type email + enter password to confirm
     auto* dlg = new QDialog(this);
     dlg->setWindowTitle(tr("Confirm Account Deletion"));
-    dlg->setFixedSize(400, 260);
+    dlg->setFixedSize(ui::scaled_px(400), ui::scaled_px(260));
     dlg->setStyleSheet(QString("background:%1;color:%2;font-family:'Consolas',monospace;")
                            .arg(ui::colors::BG_SURFACE(), ui::colors::TEXT_PRIMARY()));
     auto* vl = new QVBoxLayout(dlg);
@@ -926,7 +926,7 @@ void ProfileScreen::show_delete_account_dialog() {
     vl->addWidget(hint);
 
     auto* input = new QLineEdit;
-    input->setFixedHeight(28);
+    input->setFixedHeight(ui::scaled_px(28));
     input->setPlaceholderText(email);
     vl->addWidget(input);
 
@@ -936,7 +936,7 @@ void ProfileScreen::show_delete_account_dialog() {
     vl->addWidget(pw_lbl);
 
     auto* pw_input = new QLineEdit;
-    pw_input->setFixedHeight(28);
+    pw_input->setFixedHeight(ui::scaled_px(28));
     pw_input->setEchoMode(QLineEdit::Password);
     pw_input->setPlaceholderText(tr("Current password"));
     vl->addWidget(pw_input);
@@ -944,12 +944,12 @@ void ProfileScreen::show_delete_account_dialog() {
     auto* brl = new QHBoxLayout;
     brl->addStretch();
     auto* cancel = new QPushButton(tr("CANCEL"));
-    cancel->setFixedHeight(26);
+    cancel->setFixedHeight(ui::scaled_px(26));
     connect(cancel, &QPushButton::clicked, dlg, &QDialog::reject);
     brl->addWidget(cancel);
 
     auto* confirm = new QPushButton(tr("DELETE MY ACCOUNT"));
-    confirm->setFixedHeight(26);
+    confirm->setFixedHeight(ui::scaled_px(26));
     confirm->setEnabled(false);
     confirm->setStyleSheet(QString("QPushButton{background:%1;color:%2;border:none;padding:0 14px;"
                                    "font-size:11px;font-weight:700;font-family:'Consolas',monospace;}"

@@ -60,7 +60,7 @@ void RelationshipPanel::build_ui() {
 
     // Header
     auto* header = new QWidget(this);
-    header->setFixedHeight(48);
+    header->setFixedHeight(ui::scaled_px(48));
     header->setStyleSheet(
         QString("background:%1; border-bottom:1px solid %2;").arg(ui::colors::BG_RAISED(), ui::colors::BORDER_DIM()));
     auto* hhl = new QHBoxLayout(header);
@@ -202,7 +202,7 @@ QWidget* RelationshipPanel::build_node_card(const RelationshipNode& node, QWidge
 
     auto* card = new QWidget(parent);
     card->setObjectName("nodeCard");
-    card->setMinimumHeight(110);
+    card->setMinimumHeight(ui::scaled_px(110));
     card->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Preferred);
     card->setStyleSheet(QString("#nodeCard { background:%1; border:1px solid rgba(%2,0.25);"
                                 "border-left:3px solid %3; }")

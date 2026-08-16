@@ -162,7 +162,7 @@ QDialog* PolymarketPriceWidget::make_config_dialog(QWidget* parent) {
     for (const auto& e : entries_)
         lines.append(e.asset_id + " | " + e.label);
     edit->setPlainText(lines.join("\n"));
-    edit->setFixedHeight(120);
+    edit->setFixedHeight(ui::scaled_px(120));
     form->addRow(tr("Markets"), edit);
 
     auto* buttons = new QDialogButtonBox(QDialogButtonBox::Ok | QDialogButtonBox::Cancel, dlg);

@@ -8,6 +8,7 @@
 
 #include "core/logging/Logger.h"
 #include "services/economics/EconomicsService.h"
+#include "ui/theme/Theme.h"
 
 #include <QHBoxLayout>
 #include <QJsonArray>
@@ -55,8 +56,8 @@ void AkShareChinaPanel::build_controls(QHBoxLayout* thl) {
     series_combo_ = new QComboBox;
     for (const auto& s : kAkShareSeries)
         series_combo_->addItem(s.label, s.command);
-    series_combo_->setFixedHeight(26);
-    series_combo_->setMinimumWidth(260);
+    series_combo_->setFixedHeight(ui::scaled_px(26));
+    series_combo_->setMinimumWidth(ui::scaled_px(260));
     series_combo_->setToolTip(tr("Data from China National Bureau of Statistics via AkShare"));
 
     thl->addWidget(series_lbl_);

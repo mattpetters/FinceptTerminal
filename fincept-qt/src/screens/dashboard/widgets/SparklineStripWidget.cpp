@@ -23,7 +23,7 @@ namespace fincept::screens::widgets {
 // ── Inline sparkline canvas ──────────────────────────────────────────────────
 class SparklineCanvas : public QWidget {
   public:
-    explicit SparklineCanvas(QWidget* parent = nullptr) : QWidget(parent) { setMinimumHeight(18); }
+    explicit SparklineCanvas(QWidget* parent = nullptr) : QWidget(parent) { setMinimumHeight(ui::scaled_px(18)); }
     void set_points(const QVector<double>& pts) {
         pts_ = pts;
         update();

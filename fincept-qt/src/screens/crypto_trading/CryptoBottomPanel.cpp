@@ -204,7 +204,7 @@ void CryptoBottomPanel::update_empty_state(QTableWidget* /*table*/, QStackedWidg
 
 CryptoBottomPanel::CryptoBottomPanel(QWidget* parent) : QWidget(parent) {
     setObjectName("cryptoBottomPanel");
-    setMinimumHeight(180); // keep at least a couple of rows visible on resize
+    setMinimumHeight(ui::scaled_px(180)); // keep at least a couple of rows visible on resize
 
     auto* layout = new QVBoxLayout(this);
     layout->setContentsMargins(0, 0, 0, 0);

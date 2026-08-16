@@ -8,7 +8,7 @@ namespace fincept::ui {
 
 NotifBell::NotifBell(QWidget* parent) : QPushButton(parent) {
     setFlat(true);
-    setFixedHeight(20);
+    setFixedHeight(ui::scaled_px(20));
     setCursor(Qt::PointingHandCursor);
     update_label();
 

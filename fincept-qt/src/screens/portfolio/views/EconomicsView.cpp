@@ -100,7 +100,7 @@ void EconomicsView::build_ui() {
     // Shown only when no FRED key is configured — lets the user paste one inline.
     macro_set_key_btn_ = new QPushButton(tr("➜ SET FREE FRED API KEY"));
     macro_set_key_btn_->setCursor(Qt::PointingHandCursor);
-    macro_set_key_btn_->setFixedHeight(24);
+    macro_set_key_btn_->setFixedHeight(ui::scaled_px(24));
     macro_set_key_btn_->setStyleSheet(
         QString(
             "QPushButton { background:transparent; color:%1; border:1px solid %1; font-size:9px;"

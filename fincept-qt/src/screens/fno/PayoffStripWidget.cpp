@@ -16,7 +16,7 @@ namespace fincept::screens::fno {
 using namespace fincept::ui;
 
 PayoffStripWidget::PayoffStripWidget(QWidget* parent) : QWidget(parent) {
-    setFixedHeight(80);
+    setFixedHeight(ui::scaled_px(80));
     setObjectName("fnoPayoffStrip");
     setAccessibleName(tr("Payoff at expiry"));
     setAccessibleDescription(tr("Profit and loss across underlying prices. Solid line is P/L at expiry; "

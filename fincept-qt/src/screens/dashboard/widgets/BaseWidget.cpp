@@ -29,7 +29,7 @@ BaseWidget::BaseWidget(const QString& title, QWidget* parent, const QString& acc
 
     // ── Title bar ──
     title_bar_ = new QWidget(this);
-    title_bar_->setFixedHeight(26);
+    title_bar_->setFixedHeight(ui::scaled_px(26));
     title_bar_->setStyleSheet(
         QString("background: %1; border-bottom: 1px solid %2;").arg(ui::colors::BG_RAISED(), ui::colors::BORDER_DIM()));
 
@@ -39,7 +39,7 @@ BaseWidget::BaseWidget(const QString& title, QWidget* parent, const QString& acc
 
     // Accent bar
     accent_bar_ = new QLabel;
-    accent_bar_->setFixedSize(2, 10);
+    accent_bar_->setFixedSize(2, ui::scaled_px(10));
     accent_bar_->setStyleSheet(QString("background: %1; border-radius: 1px;").arg(accent_color_));
     hl->addWidget(accent_bar_);
 
@@ -60,7 +60,7 @@ BaseWidget::BaseWidget(const QString& title, QWidget* parent, const QString& acc
 
     // Config (gear) button — hidden by default until subclass calls set_configurable(true)
     config_btn_ = new QPushButton;
-    config_btn_->setFixedSize(20, 20);
+    config_btn_->setFixedSize(ui::scaled_px(20), ui::scaled_px(20));
     config_btn_->setText("");
     config_btn_->setIcon(style()->standardIcon(QStyle::SP_FileDialogDetailedView));
     config_btn_->setIconSize(QSize(12, 12));
@@ -79,7 +79,7 @@ BaseWidget::BaseWidget(const QString& title, QWidget* parent, const QString& acc
 
     // Refresh button
     refresh_btn_ = new QPushButton;
-    refresh_btn_->setFixedSize(20, 20);
+    refresh_btn_->setFixedSize(ui::scaled_px(20), ui::scaled_px(20));
     refresh_btn_->setText("");
     refresh_btn_->setIcon(style()->standardIcon(QStyle::SP_BrowserReload));
     refresh_btn_->setIconSize(QSize(12, 12));
@@ -98,7 +98,7 @@ BaseWidget::BaseWidget(const QString& title, QWidget* parent, const QString& acc
     // Close button
     auto* close_btn = new QPushButton;
     close_btn_ = close_btn;
-    close_btn->setFixedSize(20, 20);
+    close_btn->setFixedSize(ui::scaled_px(20), ui::scaled_px(20));
     close_btn->setText("");
     close_btn->setIcon(style()->standardIcon(QStyle::SP_TitleBarCloseButton));
     close_btn->setIconSize(QSize(11, 11));

@@ -253,7 +253,7 @@ void EquityTechnicalsTab::build_ui() {
 
     // === RATING PANEL ===
     auto* rating_panel = new QFrame;
-    rating_panel->setFixedWidth(260);
+    rating_panel->setFixedWidth(ui::scaled_px(260));
     rating_panel->setStyleSheet(QString("QFrame{background:%1;border:1px solid %2;border-radius:2px;}")
                                     .arg(ui::colors::BG_SURFACE(), ui::colors::BORDER_DIM()));
     auto* rp_vl = new QVBoxLayout(rating_panel);
@@ -283,7 +283,7 @@ void EquityTechnicalsTab::build_ui() {
     gauge_bar_ = new QProgressBar;
     gauge_bar_->setRange(0, 100);
     gauge_bar_->setValue(50);
-    gauge_bar_->setFixedHeight(6);
+    gauge_bar_->setFixedHeight(ui::scaled_px(6));
     gauge_bar_->setTextVisible(false);
     gauge_bar_->setStyleSheet(QString("QProgressBar{background:%1;border:1px solid %2;border-radius:0;}"
                                       "QProgressBar::chunk{background:%3;}")
@@ -630,7 +630,7 @@ void EquityTechnicalsTab::populate(const services::equity::TechnicalsData& paylo
             sig_hl->setAlignment(Qt::AlignCenter);
             auto* sig_lbl = new QLabel(signal_text(ti.signal));
             sig_lbl->setAlignment(Qt::AlignCenter);
-            sig_lbl->setFixedWidth(90);
+            sig_lbl->setFixedWidth(ui::scaled_px(90));
             sig_lbl->setStyleSheet(QString("color:%1;font-size:10px;font-weight:700;background:%2;"
                                            "border-radius:2px;padding:2px 6px;border:0;")
                                        .arg(sc, ui::colors::BG_RAISED()));

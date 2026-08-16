@@ -15,7 +15,7 @@ using namespace fincept::ui;
 using namespace fincept::services::prediction;
 
 PolymarketOrderBook::PolymarketOrderBook(QWidget* parent) : QWidget(parent) {
-    setMinimumHeight(200);
+    setMinimumHeight(ui::scaled_px(200));
     setAccessibleName(tr("Order book"));
     setToolTip(tr("Click a price level to load it into the trade ticket."));
 

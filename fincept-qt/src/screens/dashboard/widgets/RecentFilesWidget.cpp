@@ -96,7 +96,7 @@ void RecentFilesWidget::refresh_data() {
         QString mime = f["type"].toString();
         QString badge_text = mime.section('/', 1, 1).left(3).toUpper();
         auto* badge = new QLabel(badge_text);
-        badge->setFixedWidth(28);
+        badge->setFixedWidth(ui::scaled_px(28));
         badge->setAlignment(Qt::AlignCenter);
         badge->setStyleSheet(
             QString("color:%1;font-size:" + ui::fs(9) + ";font-weight:700;background:transparent;%2").arg(ui::colors::AMBER(), MF));

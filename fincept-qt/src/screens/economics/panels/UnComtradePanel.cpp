@@ -3,6 +3,7 @@
 
 #include "core/logging/Logger.h"
 #include "services/economics/EconomicsService.h"
+#include "ui/theme/Theme.h"
 
 #include <QDate>
 #include <QHBoxLayout>
@@ -49,26 +50,26 @@ void UnComtradePanel::build_controls(QHBoxLayout* thl) {
     reporter_combo_ = new QComboBox;
     for (const auto& p : kReporters)
         reporter_combo_->addItem(p.first, p.second);
-    reporter_combo_->setFixedHeight(26);
+    reporter_combo_->setFixedHeight(ui::scaled_px(26));
 
     flow_combo_ = new QComboBox;
     flow_combo_->addItem(tr("Exports"), "X");
     flow_combo_->addItem(tr("Imports"), "M");
     flow_combo_->addItem(tr("Re-exports"), "RX");
     flow_combo_->addItem(tr("Re-imports"), "RM");
-    flow_combo_->setFixedHeight(26);
+    flow_combo_->setFixedHeight(ui::scaled_px(26));
 
     // Last 5 years
     period_combo_ = new QComboBox;
     int cur_year = QDate::currentDate().year();
     for (int y = cur_year; y >= cur_year - 5; --y)
         period_combo_->addItem(QString::number(y), QString::number(y));
-    period_combo_->setFixedHeight(26);
+    period_combo_->setFixedHeight(ui::scaled_px(26));
 
     cmd_combo_ = new QComboBox;
     cmd_combo_->addItem(tr("Total (all commodities)"), "TOTAL");
     cmd_combo_->addItem(tr("HS 2-digit chapters"), "AG2");
-    cmd_combo_->setFixedHeight(26);
+    cmd_combo_->setFixedHeight(ui::scaled_px(26));
 
     thl->addWidget(reporter_lbl_ = lbl(tr("REPORTER")));
     thl->addWidget(reporter_combo_);

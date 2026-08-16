@@ -4,6 +4,7 @@
 
 #include "core/logging/Logger.h"
 #include "services/economics/EconomicsService.h"
+#include "ui/theme/Theme.h"
 
 #include <QHBoxLayout>
 #include <QJsonArray>
@@ -59,7 +60,7 @@ ImfPanel::ImfPanel(QWidget* parent) : EconPanelBase(kImfSourceId, kImfColor, par
 
     // Left: indicator list
     auto* left = new QWidget(this);
-    left->setFixedWidth(240);
+    left->setFixedWidth(ui::scaled_px(240));
     left->setStyleSheet(sidebar_style());
     auto* lvl = new QVBoxLayout(left);
     lvl->setContentsMargins(0, 0, 0, 0);
@@ -108,8 +109,8 @@ void ImfPanel::build_controls(QHBoxLayout* thl) {
     country_combo_ = new QComboBox;
     for (const auto& pair : kImfCountries)
         country_combo_->addItem(pair.first, pair.second);
-    country_combo_->setFixedHeight(26);
-    country_combo_->setMinimumWidth(140);
+    country_combo_->setFixedHeight(ui::scaled_px(26));
+    country_combo_->setMinimumWidth(ui::scaled_px(140));
     thl->addWidget(country_lbl_);
     thl->addWidget(country_combo_);
 }

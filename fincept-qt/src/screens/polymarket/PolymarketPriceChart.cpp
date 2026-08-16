@@ -21,7 +21,7 @@ PolymarketPriceChart::PolymarketPriceChart(QWidget* parent) : QWidget(parent) {
 
     // ── Toolbar ───────────────────────────────────────────────────────────
     auto* toolbar_widget = new QWidget(this);
-    toolbar_widget->setFixedHeight(36);
+    toolbar_widget->setFixedHeight(ui::scaled_px(36));
     toolbar_widget->setStyleSheet(
         QString("background: %1; border-bottom: 1px solid %2;").arg(colors::BG_RAISED(), colors::BORDER_DIM()));
     auto* toolbar = new QHBoxLayout(toolbar_widget);
@@ -45,7 +45,7 @@ PolymarketPriceChart::PolymarketPriceChart(QWidget* parent) : QWidget(parent) {
     interval_combo_ = new QComboBox;
     interval_combo_->addItems({tr("1H"), tr("6H"), tr("1D"), tr("1W"), tr("1M"), tr("ALL")});
     interval_combo_->setCurrentIndex(2);
-    interval_combo_->setFixedSize(62, 24);
+    interval_combo_->setFixedSize(ui::scaled_px(62), ui::scaled_px(24));
     interval_combo_->setStyleSheet(combo_css);
     connect(interval_combo_, QOverload<int>::of(&QComboBox::currentIndexChanged), this, [this](int idx) {
         if (idx >= 0 && idx < INTERVAL_VALUES.size())
@@ -61,7 +61,7 @@ PolymarketPriceChart::PolymarketPriceChart(QWidget* parent) : QWidget(parent) {
     toolbar->addWidget(olbl);
 
     outcome_combo_ = new QComboBox;
-    outcome_combo_->setFixedSize(100, 24);
+    outcome_combo_->setFixedSize(ui::scaled_px(100), ui::scaled_px(24));
     outcome_combo_->setStyleSheet(combo_css);
     connect(outcome_combo_, QOverload<int>::of(&QComboBox::currentIndexChanged), this,
             &PolymarketPriceChart::outcome_changed);

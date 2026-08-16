@@ -114,7 +114,7 @@ QLabel* EquityOverviewTab::add_row_(QFrame* panel, const char* key, const char* 
 // ══════════════════════════════════════════════════════════════════════════════
 
 ResearchCandleCanvas::ResearchCandleCanvas(QWidget* parent) : QWidget(parent) {
-    setMinimumHeight(250);
+    setMinimumHeight(ui::scaled_px(250));
     setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Expanding);
 }
 
@@ -386,14 +386,14 @@ void EquityOverviewTab::build_ui() {
 
     auto* col1 = build_col1();
     col1->setSizePolicy(QSizePolicy::Preferred, QSizePolicy::Expanding);
-    col1->setFixedWidth(220);
+    col1->setFixedWidth(ui::scaled_px(220));
 
     auto* chart = build_chart_panel();
     chart->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Expanding);
 
     auto* col4 = build_col4();
     col4->setSizePolicy(QSizePolicy::Preferred, QSizePolicy::Expanding);
-    col4->setFixedWidth(220);
+    col4->setFixedWidth(ui::scaled_px(220));
 
     top->addWidget(col1);
     top->addWidget(chart, 1);

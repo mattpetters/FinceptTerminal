@@ -94,7 +94,7 @@ void QuantModulePanel::display_result(const QJsonObject& payload) {
     // Raw JSON
     auto* raw = new QTextEdit;
     raw->setReadOnly(true);
-    raw->setMaximumHeight(200);
+    raw->setMaximumHeight(ui::scaled_px(200));
     raw->setPlainText(QJsonDocument(payload).toJson(QJsonDocument::Indented));
     raw->setStyleSheet(output_ss());
     results_layout_->addWidget(raw);
@@ -102,7 +102,7 @@ void QuantModulePanel::display_result(const QJsonObject& payload) {
     // Export button — saves raw JSON to File Manager
     auto* export_btn = new QPushButton(tr("EXPORT RESULTS"));
     export_btn->setCursor(Qt::PointingHandCursor);
-    export_btn->setFixedHeight(28);
+    export_btn->setFixedHeight(ui::scaled_px(28));
     export_btn->setStyleSheet(QString("QPushButton { background:transparent; color:%1; border:1px solid %2; "
                                       "font-size:%3px; font-family:%4; padding:0 12px; }"
                                       "QPushButton:hover { color:%1; background:rgba(255,255,255,0.05); }")
@@ -980,7 +980,7 @@ void QuantModulePanel::on_result(const QString& module_id, const QString& comman
                                                          obj["test_end"].toString().left(10))));
                 ++row;
             }
-            tbl->setMaximumHeight(220);
+            tbl->setMaximumHeight(ui::scaled_px(220));
             results_layout_->addWidget(tbl);
             status_label_->setText(tr("Preview: %1 windows").arg(total));
             return;

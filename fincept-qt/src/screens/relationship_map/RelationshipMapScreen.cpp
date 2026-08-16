@@ -93,7 +93,7 @@ void RelationshipMapScreen::build_ui() {
 
     // ── Header Bar ───────────────────────────────────────────────────────
     auto* header = new QWidget(this);
-    header->setFixedHeight(44);
+    header->setFixedHeight(ui::scaled_px(44));
     header->setStyleSheet(
         QString("background: %1; border-bottom: 1px solid %2;").arg(colors::BG_RAISED(), colors::BORDER_DIM()));
     auto* hhl = new QHBoxLayout(header);
@@ -111,7 +111,7 @@ void RelationshipMapScreen::build_ui() {
     search_input_->setPlaceholderText(tr("Search assets (AAPL, Tesla, RELIANCE...)"));
     search_input_->setAccessibleName(tr("Search assets"));
     search_input_->setClearButtonEnabled(true);
-    search_input_->setFixedWidth(320);
+    search_input_->setFixedWidth(ui::scaled_px(320));
     search_input_->setStyleSheet(
         QString("QLineEdit { background: %1; color: %2; border: 1px solid %3; "
                 "padding: 4px 10px; font-size: 12px; %4 }"
@@ -148,8 +148,8 @@ void RelationshipMapScreen::build_ui() {
                 "QLabel#relmapEmpty { color: %8; font-size: 11px; }")
             .arg(colors::BG_SURFACE(), colors::AMBER_DIM(), MF(), colors::BORDER_DIM(), colors::BG_RAISED(),
                  colors::AMBER(), colors::TEXT_SECONDARY(), colors::TEXT_TERTIARY()));
-    search_dropdown_->setFixedWidth(420);
-    search_dropdown_->setMaximumHeight(320);
+    search_dropdown_->setFixedWidth(ui::scaled_px(420));
+    search_dropdown_->setMaximumHeight(ui::scaled_px(320));
     search_dropdown_->hide();
     search_dropdown_->raise();
     auto select_dropdown_item = [this](QListWidgetItem* item) {
@@ -178,7 +178,7 @@ void RelationshipMapScreen::build_ui() {
 
     search_btn_ = new QPushButton(tr("ANALYZE"));
     search_btn_->setCursor(Qt::PointingHandCursor);
-    search_btn_->setFixedHeight(28);
+    search_btn_->setFixedHeight(ui::scaled_px(28));
     search_btn_->setStyleSheet(
         QString("QPushButton { background: rgba(217,119,6,0.15); color: %1; border: 1px solid %3; "
                 "padding: 0 14px; font-size: 11px; font-weight: 700; %2 }"
@@ -192,7 +192,7 @@ void RelationshipMapScreen::build_ui() {
     // Fit / reset zoom button
     fit_btn_ = new QPushButton(tr("FIT"));
     fit_btn_->setCursor(Qt::PointingHandCursor);
-    fit_btn_->setFixedHeight(28);
+    fit_btn_->setFixedHeight(ui::scaled_px(28));
     fit_btn_->setToolTip(tr("Fit graph to view (or press Home)"));
     fit_btn_->setStyleSheet(QString("QPushButton { background: transparent; color: %1; border: 1px solid %2; "
                                     "padding: 0 10px; font-size: 10px; %3 }"
@@ -225,7 +225,7 @@ void RelationshipMapScreen::build_ui() {
     filter_btn_ = new QPushButton(tr("FILTERS"));
     filter_btn_->setCursor(Qt::PointingHandCursor);
     filter_btn_->setCheckable(true);
-    filter_btn_->setFixedHeight(28);
+    filter_btn_->setFixedHeight(ui::scaled_px(28));
     filter_btn_->setStyleSheet(
         QString("QPushButton { background: transparent; color: %1; border: 1px solid %2; "
                 "padding: 0 10px; font-size: 10px; %3 }"
@@ -240,7 +240,7 @@ void RelationshipMapScreen::build_ui() {
 
     // ── Progress bar ─────────────────────────────────────────────────────
     auto* prog_row = new QWidget(this);
-    prog_row->setFixedHeight(20);
+    prog_row->setFixedHeight(ui::scaled_px(20));
     prog_row->setStyleSheet(QString("background: %1;").arg(colors::BG_BASE()));
     auto* phl = new QHBoxLayout(prog_row);
     phl->setContentsMargins(12, 2, 12, 2);
@@ -253,7 +253,7 @@ void RelationshipMapScreen::build_ui() {
     progress_bar_->setRange(0, 100);
     progress_bar_->setValue(0);
     progress_bar_->setTextVisible(false);
-    progress_bar_->setFixedHeight(4);
+    progress_bar_->setFixedHeight(ui::scaled_px(4));
     progress_bar_->setStyleSheet(QString("QProgressBar { background: %1; border: none; }"
                                          "QProgressBar::chunk { background: %2; }")
                                      .arg(colors::BG_RAISED(), colors::AMBER()));
@@ -293,7 +293,7 @@ void RelationshipMapScreen::build_ui() {
 
     // ── Status bar ───────────────────────────────────────────────────────
     auto* status = new QWidget(this);
-    status->setFixedHeight(24);
+    status->setFixedHeight(ui::scaled_px(24));
     status->setStyleSheet(
         QString("background: %1; border-top: 1px solid %2;").arg(colors::BG_RAISED(), colors::BORDER_DIM()));
     auto* shl = new QHBoxLayout(status);
@@ -340,7 +340,7 @@ void RelationshipMapScreen::build_ui() {
 
 QWidget* RelationshipMapScreen::build_filter_panel() {
     auto* panel = new QWidget(this);
-    panel->setFixedWidth(200);
+    panel->setFixedWidth(ui::scaled_px(200));
     panel->setStyleSheet(
         QString("background: %1; border-right: 1px solid %2;").arg(colors::BG_SURFACE(), colors::BORDER_DIM()));
     auto* vl = new QVBoxLayout(panel);
@@ -391,7 +391,7 @@ QWidget* RelationshipMapScreen::build_filter_panel() {
 
 QWidget* RelationshipMapScreen::build_detail_panel() {
     auto* panel = new QWidget(this);
-    panel->setFixedWidth(260);
+    panel->setFixedWidth(ui::scaled_px(260));
     panel->setStyleSheet(
         QString("background: %1; border-left: 1px solid %2;").arg(colors::BG_SURFACE(), colors::BORDER_DIM()));
     auto* vl = new QVBoxLayout(panel);
@@ -406,7 +406,7 @@ QWidget* RelationshipMapScreen::build_detail_panel() {
     header->addStretch();
 
     auto* close_btn = new QPushButton("X");
-    close_btn->setFixedSize(20, 20);
+    close_btn->setFixedSize(ui::scaled_px(20), ui::scaled_px(20));
     close_btn->setCursor(Qt::PointingHandCursor);
     close_btn->setStyleSheet(QString("QPushButton { color: %1; background: transparent; border: none; "
                                      "font-size: 11px; %2 } QPushButton:hover { color: %3; }")
@@ -443,7 +443,7 @@ QWidget* RelationshipMapScreen::build_detail_panel() {
 
 QWidget* RelationshipMapScreen::build_legend() {
     auto* panel = new QWidget(this);
-    panel->setFixedWidth(160);
+    panel->setFixedWidth(ui::scaled_px(160));
     panel->setStyleSheet(QString("background: rgba(10,10,10,0.9); border: 1px solid %1; "
                                  "border-radius: 2px;")
                              .arg(colors::BORDER_DIM()));
@@ -465,7 +465,7 @@ QWidget* RelationshipMapScreen::build_legend() {
         hl->setSpacing(6);
 
         auto* dot = new QLabel;
-        dot->setFixedSize(8, 8);
+        dot->setFixedSize(ui::scaled_px(8), ui::scaled_px(8));
         dot->setStyleSheet(QString("background: %1; border-radius: 4px;").arg(category_color(cat).name()));
         hl->addWidget(dot);
 
@@ -618,13 +618,13 @@ void RelationshipMapScreen::on_asset_results(const QList<fincept::services::Mark
 
         auto* sym_lbl = new QLabel(yf_symbol);
         sym_lbl->setObjectName(QStringLiteral("relmapSym"));
-        sym_lbl->setFixedWidth(100);
+        sym_lbl->setFixedWidth(ui::scaled_px(100));
         hl->addWidget(sym_lbl);
 
         auto* name_lbl = new QLabel(name);
         name_lbl->setObjectName(QStringLiteral("relmapName"));
         name_lbl->setTextFormat(Qt::PlainText); // provider-supplied text
-        name_lbl->setMaximumWidth(180);
+        name_lbl->setMaximumWidth(ui::scaled_px(180));
         hl->addWidget(name_lbl, 1);
 
         if (!exchange.isEmpty()) {

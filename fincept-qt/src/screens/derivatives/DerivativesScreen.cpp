@@ -157,7 +157,7 @@ void DerivativesScreen::setup_ui() {
 QWidget* DerivativesScreen::create_header_bar() {
     auto* bar = new QWidget(this);
     bar->setObjectName("derivHeader");
-    bar->setFixedHeight(42);
+    bar->setFixedHeight(ui::scaled_px(42));
 
     auto* hl = new QHBoxLayout(bar);
     hl->setContentsMargins(16, 0, 16, 0);
@@ -189,7 +189,7 @@ QWidget* DerivativesScreen::create_header_bar() {
 QWidget* DerivativesScreen::create_instrument_bar() {
     auto* bar = new QWidget(this);
     bar->setObjectName("derivInstrBar");
-    bar->setFixedHeight(34);
+    bar->setFixedHeight(ui::scaled_px(34));
 
     auto* hl = new QHBoxLayout(bar);
     hl->setContentsMargins(16, 0, 16, 0);
@@ -228,7 +228,7 @@ QWidget* DerivativesScreen::create_bonds_panel() {
     // Header
     auto* ph = new QWidget(this);
     ph->setObjectName("derivPanelHeader");
-    ph->setFixedHeight(34);
+    ph->setFixedHeight(ui::scaled_px(34));
     auto* phl = new QHBoxLayout(ph);
     phl->setContentsMargins(12, 0, 12, 0);
     auto* phi = new QLabel;
@@ -279,7 +279,7 @@ QWidget* DerivativesScreen::create_bonds_panel() {
 
     auto* yh = new QWidget(this);
     yh->setObjectName("derivPanelHeader");
-    yh->setFixedHeight(34);
+    yh->setFixedHeight(ui::scaled_px(34));
     auto* yhl = new QHBoxLayout(yh);
     yhl->setContentsMargins(12, 0, 12, 0);
     auto* yhi = new QLabel("%");
@@ -335,7 +335,7 @@ QWidget* DerivativesScreen::create_equity_options_panel() {
 
     auto* bh = new QWidget(this);
     bh->setObjectName("derivPanelHeader");
-    bh->setFixedHeight(34);
+    bh->setFixedHeight(ui::scaled_px(34));
     auto* bhl = new QHBoxLayout(bh);
     bhl->setContentsMargins(12, 0, 12, 0);
     auto* bhi = new QLabel(QString::fromUtf8("\xE2\x86\x97")); // arrow
@@ -385,7 +385,7 @@ QWidget* DerivativesScreen::create_equity_options_panel() {
 
     auto* ivh = new QWidget(this);
     ivh->setObjectName("derivPanelHeader");
-    ivh->setFixedHeight(34);
+    ivh->setFixedHeight(ui::scaled_px(34));
     auto* ivhl = new QHBoxLayout(ivh);
     ivhl->setContentsMargins(12, 0, 12, 0);
     auto* ivhi = new QLabel(QString::fromUtf8("\xE2\x9A\xA1")); // lightning
@@ -435,7 +435,7 @@ QWidget* DerivativesScreen::create_equity_options_panel() {
 QWidget* DerivativesScreen::create_fx_options_panel() {
     auto* panel = new QWidget(this);
     panel->setObjectName("derivPanel");
-    panel->setMaximumWidth(700);
+    panel->setMaximumWidth(ui::scaled_px(700));
 
     auto* vl = new QVBoxLayout(panel);
     vl->setContentsMargins(0, 0, 0, 0);
@@ -444,7 +444,7 @@ QWidget* DerivativesScreen::create_fx_options_panel() {
     // Header
     auto* hdr = new QWidget(this);
     hdr->setObjectName("derivPanelHeader");
-    hdr->setFixedHeight(34);
+    hdr->setFixedHeight(ui::scaled_px(34));
     auto* hl = new QHBoxLayout(hdr);
     hl->setContentsMargins(12, 0, 12, 0);
     auto* icon = new QLabel(QString::fromUtf8("\xF0\x9F\x92\xB1")); // currency emoji
@@ -491,7 +491,7 @@ QWidget* DerivativesScreen::create_fx_options_panel() {
 QWidget* DerivativesScreen::create_swaps_panel() {
     auto* panel = new QWidget(this);
     panel->setObjectName("derivPanel");
-    panel->setMaximumWidth(700);
+    panel->setMaximumWidth(ui::scaled_px(700));
 
     auto* vl = new QVBoxLayout(panel);
     vl->setContentsMargins(0, 0, 0, 0);
@@ -499,7 +499,7 @@ QWidget* DerivativesScreen::create_swaps_panel() {
 
     auto* hdr = new QWidget(this);
     hdr->setObjectName("derivPanelHeader");
-    hdr->setFixedHeight(34);
+    hdr->setFixedHeight(ui::scaled_px(34));
     auto* hl = new QHBoxLayout(hdr);
     hl->setContentsMargins(12, 0, 12, 0);
     auto* icon = new QLabel(QString::fromUtf8("\xF0\x9F\x94\x84")); // arrows emoji
@@ -543,7 +543,7 @@ QWidget* DerivativesScreen::create_swaps_panel() {
 QWidget* DerivativesScreen::create_credit_panel() {
     auto* panel = new QWidget(this);
     panel->setObjectName("derivPanel");
-    panel->setMaximumWidth(700);
+    panel->setMaximumWidth(ui::scaled_px(700));
 
     auto* vl = new QVBoxLayout(panel);
     vl->setContentsMargins(0, 0, 0, 0);
@@ -551,7 +551,7 @@ QWidget* DerivativesScreen::create_credit_panel() {
 
     auto* hdr = new QWidget(this);
     hdr->setObjectName("derivPanelHeader");
-    hdr->setFixedHeight(34);
+    hdr->setFixedHeight(ui::scaled_px(34));
     auto* hl = new QHBoxLayout(hdr);
     hl->setContentsMargins(12, 0, 12, 0);
     auto* icon = new QLabel(QString::fromUtf8("\xF0\x9F\x8E\xAF")); // target emoji
@@ -592,7 +592,7 @@ QWidget* DerivativesScreen::create_credit_panel() {
 QWidget* DerivativesScreen::create_status_bar() {
     auto* bar = new QWidget(this);
     bar->setObjectName("derivStatusBar");
-    bar->setFixedHeight(26);
+    bar->setFixedHeight(ui::scaled_px(26));
 
     auto* hl = new QHBoxLayout(bar);
     hl->setContentsMargins(16, 0, 16, 0);
@@ -625,7 +625,7 @@ QWidget* DerivativesScreen::create_results_panel() {
     // Header
     auto* hdr = new QWidget(this);
     hdr->setObjectName("derivResultsHeader");
-    hdr->setFixedHeight(34);
+    hdr->setFixedHeight(ui::scaled_px(34));
     auto* hl = new QHBoxLayout(hdr);
     hl->setContentsMargins(12, 0, 12, 0);
     results_title_ = new QLabel(tr("RESULTS"));
@@ -703,7 +703,7 @@ QPushButton* DerivativesScreen::create_calc_button(const QString& text) {
     auto* btn = new QPushButton(text);
     btn->setObjectName("derivCalcBtn");
     btn->setCursor(Qt::PointingHandCursor);
-    btn->setFixedHeight(32);
+    btn->setFixedHeight(ui::scaled_px(32));
     return btn;
 }
 

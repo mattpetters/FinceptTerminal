@@ -27,7 +27,7 @@ QWidget* make_v_separator(QWidget* parent) {
 } // namespace
 
 PortfolioStatsRibbon::PortfolioStatsRibbon(QWidget* parent) : QWidget(parent) {
-    setFixedHeight(72);
+    setFixedHeight(ui::scaled_px(72));
     setObjectName("portfolioStatsRibbon");
     setStyleSheet(QString("#portfolioStatsRibbon { background:%1; border-bottom:1px solid %2; }")
                       .arg(ui::colors::BG_SURFACE(), ui::colors::BORDER_DIM()));

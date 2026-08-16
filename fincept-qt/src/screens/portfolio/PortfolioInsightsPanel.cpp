@@ -45,7 +45,7 @@ PortfolioInsightsPanel::PortfolioInsightsPanel(QWidget* parent) : QWidget(parent
     setObjectName("PortfolioInsightsPanel");
     setFocusPolicy(Qt::StrongFocus);
     setAttribute(Qt::WA_StyledBackground, true);
-    setFixedWidth(560);
+    setFixedWidth(ui::scaled_px(560));
     build_ui();
     hide();
 
@@ -189,7 +189,7 @@ void PortfolioInsightsPanel::build_ui() {
 
     // ── Header ────────────────────────────────────────────────────────────────
     auto* header = new QWidget(this);
-    header->setFixedHeight(44);
+    header->setFixedHeight(ui::scaled_px(44));
     header->setStyleSheet(QString("background:%1; border-bottom:1px solid %2;").arg(surface, border));
     auto* hl = new QHBoxLayout(header);
     hl->setContentsMargins(16, 0, 8, 0);
@@ -205,7 +205,7 @@ void PortfolioInsightsPanel::build_ui() {
     hl->addStretch();
 
     header_close_btn_ = new QPushButton("×");
-    header_close_btn_->setFixedSize(28, 28);
+    header_close_btn_->setFixedSize(ui::scaled_px(28), ui::scaled_px(28));
     header_close_btn_->setCursor(Qt::PointingHandCursor);
     header_close_btn_->setToolTip(tr("Close  (Esc)"));
     header_close_btn_->setStyleSheet(QString("QPushButton { background:transparent; border:none; color:%1;"
@@ -221,7 +221,7 @@ void PortfolioInsightsPanel::build_ui() {
 
     // ── Tab bar ───────────────────────────────────────────────────────────────
     auto* tab_bar = new QWidget(this);
-    tab_bar->setFixedHeight(36);
+    tab_bar->setFixedHeight(ui::scaled_px(36));
     tab_bar->setStyleSheet(QString("background:%1; border-bottom:1px solid %2;").arg(bg, border_dim));
     auto* tl = new QHBoxLayout(tab_bar);
     tl->setContentsMargins(0, 0, 0, 0);
@@ -289,7 +289,7 @@ QWidget* PortfolioInsightsPanel::build_ai_page() {
         auto* p = new QPushButton(txt);
         p->setCheckable(true);
         p->setCursor(Qt::PointingHandCursor);
-        p->setFixedHeight(28);
+        p->setFixedHeight(ui::scaled_px(28));
         p->setStyleSheet(QString("QPushButton { background:%1; color:%2; border:1px solid %3;"
                                  "  padding:0 14px; font-size:10px; font-weight:700; letter-spacing:1px; }"
                                  "QPushButton:checked { background:rgba(217,119,6,0.15); color:%4;"
@@ -310,7 +310,7 @@ QWidget* PortfolioInsightsPanel::build_ai_page() {
 
     ai_run_ = new QPushButton(tr("RUN FULL ANALYSIS"));
     ai_run_->setCursor(Qt::PointingHandCursor);
-    ai_run_->setFixedHeight(36);
+    ai_run_->setFixedHeight(ui::scaled_px(36));
     ai_run_->setStyleSheet(QString("QPushButton { background:%1; color:%2; border:none;"
                                    "  font-size:11px; font-weight:700; letter-spacing:2px; }"
                                    "QPushButton:hover { background:%3; }"
@@ -367,7 +367,7 @@ QWidget* PortfolioInsightsPanel::build_agent_page() {
     cl->addWidget(agent_select_label_);
 
     agent_cb_ = new QComboBox;
-    agent_cb_->setFixedHeight(30);
+    agent_cb_->setFixedHeight(ui::scaled_px(30));
     agent_cb_->setStyleSheet(QString("QComboBox { background:%1; color:%2; border:1px solid %3;"
                                      "  padding:0 10px; font-size:11px; }"
                                      "QComboBox::drop-down { border:none; width:20px; }"
@@ -402,7 +402,7 @@ QWidget* PortfolioInsightsPanel::build_agent_page() {
 
     agent_run_ = new QPushButton(tr("RUN AGENT"));
     agent_run_->setCursor(Qt::PointingHandCursor);
-    agent_run_->setFixedHeight(36);
+    agent_run_->setFixedHeight(ui::scaled_px(36));
     agent_run_->setStyleSheet(QString("QPushButton { background:%1; color:%2; border:none;"
                                       "  font-size:11px; font-weight:700; letter-spacing:2px; }"
                                       "QPushButton:hover { background:%3; }"

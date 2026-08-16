@@ -14,7 +14,7 @@ Card::Card(const QString& title, QWidget* parent) : QFrame(parent) {
 
     // Title bar
     auto* title_bar = new QWidget;
-    title_bar->setFixedHeight(28);
+    title_bar->setFixedHeight(ui::scaled_px(28));
     title_bar->setStyleSheet("background: transparent;");
 
     auto* hl = new QHBoxLayout(title_bar);
@@ -28,7 +28,7 @@ Card::Card(const QString& title, QWidget* parent) : QFrame(parent) {
     hl->addStretch();
 
     auto* close_btn = new QPushButton("x");
-    close_btn->setFixedSize(20, 20);
+    close_btn->setFixedSize(ui::scaled_px(20), ui::scaled_px(20));
     close_btn->setStyleSheet(styles::card_close_button());
     connect(close_btn, &QPushButton::clicked, this, &Card::close_requested);
     hl->addWidget(close_btn);

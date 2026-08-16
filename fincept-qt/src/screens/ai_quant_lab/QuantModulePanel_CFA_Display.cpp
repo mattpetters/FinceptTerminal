@@ -1014,7 +1014,7 @@ void QuantModulePanel::display_cfa_result(const QString& command, const QJsonObj
 
     auto* raw = new QTextEdit;
     raw->setReadOnly(true);
-    raw->setMaximumHeight(180);
+    raw->setMaximumHeight(ui::scaled_px(180));
     raw->setPlainText(QJsonDocument(payload).toJson(QJsonDocument::Indented));
     raw->setStyleSheet(output_ss());
     results_layout_->addWidget(raw);
@@ -1022,7 +1022,7 @@ void QuantModulePanel::display_cfa_result(const QString& command, const QJsonObj
     // ── Export button ───────────────────────────────────────────────────────
     auto* export_btn = new QPushButton(tr("EXPORT RESULTS"));
     export_btn->setCursor(Qt::PointingHandCursor);
-    export_btn->setFixedHeight(28);
+    export_btn->setFixedHeight(ui::scaled_px(28));
     export_btn->setStyleSheet(QString("QPushButton { background:transparent; color:%1; border:1px solid %2; "
                                       "font-size:%3px; font-family:%4; padding:0 12px; }"
                                       "QPushButton:hover { color:%1; background:rgba(255,255,255,0.05); }")

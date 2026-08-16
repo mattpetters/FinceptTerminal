@@ -3,6 +3,7 @@
 #include "core/logging/Logger.h"
 #include "services/prediction/PredictionCredentialStore.h"
 #include "services/prediction/kalshi/KalshiCredentials.h"
+#include "ui/theme/Theme.h"
 
 #include <QCheckBox>
 #include <QComboBox>
@@ -239,7 +240,7 @@ void PredictionAccountDialog::build_kalshi_tab() {
     ks_private_key_pem_->setPlaceholderText(
         tr("-----BEGIN RSA PRIVATE KEY-----\n…paste PEM contents here…\n-----END RSA PRIVATE KEY-----"));
     ks_private_key_pem_->setFont(QFont("Courier New", 9));
-    ks_private_key_pem_->setFixedHeight(160);
+    ks_private_key_pem_->setFixedHeight(ui::scaled_px(160));
     form->addRow(tr("Private Key (PEM):"), ks_private_key_pem_);
 
     ks_load_pem_btn_ = new QPushButton(tr("Load from file…"), page);

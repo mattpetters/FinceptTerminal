@@ -17,7 +17,7 @@ using namespace fincept::ui;
 
 TemplateToolbar::TemplateToolbar(QWidget* parent) : QWidget(parent) {
     setObjectName("fnoTemplateToolbar");
-    setFixedHeight(28);
+    setFixedHeight(ui::scaled_px(28));
 
     auto* lay = new QHBoxLayout(this);
     lay->setContentsMargins(8, 0, 8, 0);
@@ -29,7 +29,7 @@ TemplateToolbar::TemplateToolbar(QWidget* parent) : QWidget(parent) {
 
     template_combo_ = new QComboBox(this);
     template_combo_->setObjectName("fnoToolbarCombo");
-    template_combo_->setMinimumWidth(200);
+    template_combo_->setMinimumWidth(ui::scaled_px(200));
 
     StrategyCategory prev_cat = StrategyCategory(-1);
     for (const auto& tpl : catalog()) {
@@ -50,7 +50,7 @@ TemplateToolbar::TemplateToolbar(QWidget* parent) : QWidget(parent) {
     width_spin_->setObjectName("fnoToolbarSpin");
     width_spin_->setRange(1, 10);
     width_spin_->setValue(1);
-    width_spin_->setFixedWidth(50);
+    width_spin_->setFixedWidth(ui::scaled_px(50));
     lay->addWidget(width_spin_);
 
     shift_label_ = new QLabel(tr("S:"), this);
@@ -60,7 +60,7 @@ TemplateToolbar::TemplateToolbar(QWidget* parent) : QWidget(parent) {
     shift_spin_->setObjectName("fnoToolbarSpin");
     shift_spin_->setRange(-20, 20);
     shift_spin_->setValue(0);
-    shift_spin_->setFixedWidth(50);
+    shift_spin_->setFixedWidth(ui::scaled_px(50));
     lay->addWidget(shift_spin_);
 
     lots_label_ = new QLabel(tr("L:"), this);
@@ -70,7 +70,7 @@ TemplateToolbar::TemplateToolbar(QWidget* parent) : QWidget(parent) {
     lots_spin_->setObjectName("fnoToolbarSpin");
     lots_spin_->setRange(1, 100);
     lots_spin_->setValue(1);
-    lots_spin_->setFixedWidth(50);
+    lots_spin_->setFixedWidth(ui::scaled_px(50));
     lay->addWidget(lots_spin_);
 
     lay->addStretch(1);

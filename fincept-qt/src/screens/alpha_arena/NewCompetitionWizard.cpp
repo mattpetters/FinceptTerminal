@@ -4,6 +4,7 @@
 #include "screens/alpha_arena/panels/LiveModeGateDialog.h"
 #include "services/llm/ProviderCatalog.h"
 #include "trading/exchanges/hyperliquid/HyperliquidSigner.h"
+#include "ui/theme/Theme.h"
 
 #include <QColor>
 #include <QDateTime>
@@ -92,7 +93,7 @@ void NewCompetitionWizard::build_step1() {
     v->addWidget(title);
     auto* panes = new QHBoxLayout;
     provider_list_ = new QListWidget;
-    provider_list_->setFixedWidth(190);
+    provider_list_->setFixedWidth(ui::scaled_px(190));
     provider_list_->setStyleSheet("background:#111;");
     panes->addWidget(provider_list_);
     model_list_ = new QListWidget;
@@ -257,7 +258,7 @@ void NewCompetitionWizard::build_step2() {
     grid->addWidget(name_, row++, 1);
     grid->addWidget(new QLabel(tr("Instruments")), row, 0);
     instruments_ = new QListWidget;
-    instruments_->setMaximumHeight(110);
+    instruments_->setMaximumHeight(ui::scaled_px(110));
     for (int i = 0; i < kCoins.size(); ++i) {
         auto* it = new QListWidgetItem(kCoins[i], instruments_);
         it->setFlags(Qt::ItemIsEnabled | Qt::ItemIsUserCheckable);
@@ -290,7 +291,7 @@ void NewCompetitionWizard::build_step2() {
     av->addWidget(new QLabel(tr("Custom system prompt (JSON output contract is always appended):")));
     custom_prompt_ = new QPlainTextEdit;
     custom_prompt_->setPlaceholderText(tr("Leave empty for the default arena prompt."));
-    custom_prompt_->setMaximumHeight(90);
+    custom_prompt_->setMaximumHeight(ui::scaled_px(90));
     av->addWidget(custom_prompt_);
     auto* vh = new QHBoxLayout;
     venue_paper_ = new QRadioButton(tr("Paper (real market data, simulated fills)"));

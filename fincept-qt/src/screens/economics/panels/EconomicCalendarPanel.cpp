@@ -10,6 +10,7 @@
 
 #include "core/logging/Logger.h"
 #include "services/economics/EconomicsService.h"
+#include "ui/theme/Theme.h"
 
 #include <QDate>
 #include <QHBoxLayout>
@@ -58,15 +59,15 @@ void EconomicCalendarPanel::build_controls(QHBoxLayout* thl) {
     date_edit_ = new QDateEdit(QDate::currentDate());
     date_edit_->setDisplayFormat("MMM dd yyyy");
     date_edit_->setCalendarPopup(true);
-    date_edit_->setFixedHeight(26);
-    date_edit_->setFixedWidth(120);
+    date_edit_->setFixedHeight(ui::scaled_px(26));
+    date_edit_->setFixedWidth(ui::scaled_px(120));
 
     filter_combo_ = new QComboBox;
     filter_combo_->addItem(tr("All Events"), 0);
     filter_combo_->addItem(tr("Medium + High"), 2);
     filter_combo_->addItem(tr("High Only"), 3);
-    filter_combo_->setFixedHeight(26);
-    filter_combo_->setFixedWidth(110);
+    filter_combo_->setFixedHeight(ui::scaled_px(26));
+    filter_combo_->setFixedWidth(ui::scaled_px(110));
 
     thl->addWidget(date_lbl_ = lbl(tr("DATE")));
     thl->addWidget(date_edit_);

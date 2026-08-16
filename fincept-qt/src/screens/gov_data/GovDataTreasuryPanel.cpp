@@ -167,7 +167,7 @@ void GovDataTreasuryPanel::build_ui() {
     auto make_card = [&](QLabel*& title_out, QLabel*& val_out, QLabel** sub_out = nullptr) {
         auto* card = new QWidget(this);
         card->setObjectName("govSumCard");
-        card->setMinimumWidth(110);
+        card->setMinimumWidth(ui::scaled_px(110));
         auto* cvl = new QVBoxLayout(card);
         cvl->setContentsMargins(12, 8, 12, 8);
         cvl->setSpacing(2);
@@ -208,7 +208,7 @@ void GovDataTreasuryPanel::build_ui() {
     type_breakdown_table_->setEditTriggers(QAbstractItemView::NoEditTriggers);
     type_breakdown_table_->verticalHeader()->setVisible(false);
     type_breakdown_table_->setAlternatingRowColors(true);
-    type_breakdown_table_->setMaximumHeight(200);
+    type_breakdown_table_->setMaximumHeight(ui::scaled_px(200));
     svl->addWidget(type_breakdown_table_);
     svl->addStretch(1);
     content_stack_->addWidget(summary_page);
@@ -231,7 +231,7 @@ void GovDataTreasuryPanel::build_ui() {
 QWidget* GovDataTreasuryPanel::build_toolbar() {
     auto* bar = new QWidget(this);
     bar->setObjectName("govTreasuryToolbar");
-    bar->setFixedHeight(36);
+    bar->setFixedHeight(ui::scaled_px(36));
 
     auto* hl = new QHBoxLayout(bar);
     hl->setContentsMargins(10, 0, 10, 0);
@@ -280,7 +280,7 @@ QWidget* GovDataTreasuryPanel::build_toolbar() {
 QWidget* GovDataTreasuryPanel::build_filter_bar() {
     auto* bar = new QWidget(this);
     bar->setObjectName("govTreasuryFilterBar");
-    bar->setFixedHeight(34);
+    bar->setFixedHeight(ui::scaled_px(34));
 
     auto* hl = new QHBoxLayout(bar);
     hl->setContentsMargins(14, 0, 14, 0);
@@ -294,7 +294,7 @@ QWidget* GovDataTreasuryPanel::build_filter_bar() {
     start_date_ = new QDateEdit(QDate::currentDate().addMonths(-1));
     start_date_->setCalendarPopup(true);
     start_date_->setDisplayFormat("yyyy-MM-dd");
-    start_date_->setFixedHeight(24);
+    start_date_->setFixedHeight(ui::scaled_px(24));
     hl->addWidget(start_date_);
 
     filter_to_lbl_ = new QLabel;
@@ -309,7 +309,7 @@ QWidget* GovDataTreasuryPanel::build_filter_bar() {
     end_date_ = new QDateEdit(end);
     end_date_->setCalendarPopup(true);
     end_date_->setDisplayFormat("yyyy-MM-dd");
-    end_date_->setFixedHeight(24);
+    end_date_->setFixedHeight(ui::scaled_px(24));
     hl->addWidget(end_date_);
 
     hl->addSpacing(16);
@@ -326,7 +326,7 @@ QWidget* GovDataTreasuryPanel::build_filter_bar() {
     security_type_->addItem(QString(), "bond");
     security_type_->addItem(QString(), "tips");
     security_type_->addItem(QString(), "frn");
-    security_type_->setFixedHeight(24);
+    security_type_->setFixedHeight(ui::scaled_px(24));
     hl->addWidget(security_type_);
 
     hl->addStretch(1);

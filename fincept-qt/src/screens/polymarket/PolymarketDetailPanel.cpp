@@ -42,7 +42,7 @@ void PolymarketDetailPanel::build_ui() {
     // ── Tab bar ───────────────────────────────────────────────────────────
     auto* tab_bar = new QWidget(this);
     tab_bar->setObjectName("polyDetailTabBar");
-    tab_bar->setFixedHeight(34);
+    tab_bar->setFixedHeight(ui::scaled_px(34));
     tab_bar->setStyleSheet(QString("QWidget#polyDetailTabBar { background: %1; border-bottom: 1px solid %2; }")
                                .arg(colors::BG_RAISED(), colors::BORDER_DIM()));
 
@@ -118,7 +118,7 @@ QWidget* PolymarketDetailPanel::create_overview_page() {
     // Exchange-supplied text. QLabel's default Qt::AutoText renders anything
     // markup-shaped as rich text, so pin the untrusted fields to PlainText.
     question_label_->setTextFormat(Qt::PlainText);
-    question_label_->setMinimumHeight(36);
+    question_label_->setMinimumHeight(ui::scaled_px(36));
     vl->addWidget(question_label_);
 
     vl->addSpacing(10);
@@ -303,7 +303,7 @@ QWidget* PolymarketDetailPanel::create_trade_page() {
     ticket_buy_btn_ = new QPushButton(tr("BUY"));
     ticket_sell_btn_ = new QPushButton(tr("SELL"));
     for (auto* b : {ticket_buy_btn_, ticket_sell_btn_}) {
-        b->setFixedHeight(32);
+        b->setFixedHeight(ui::scaled_px(32));
         b->setCursor(Qt::PointingHandCursor);
         b->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Fixed);
     }
@@ -415,7 +415,7 @@ QWidget* PolymarketDetailPanel::create_trade_page() {
 
     // Submit button
     ticket_submit_btn_ = new QPushButton(tr("PLACE ORDER"));
-    ticket_submit_btn_->setFixedHeight(34);
+    ticket_submit_btn_->setFixedHeight(ui::scaled_px(34));
     ticket_submit_btn_->setCursor(Qt::PointingHandCursor);
     ticket_submit_btn_->setAccessibleName(tr("Place order"));
     connect(ticket_submit_btn_, &QPushButton::clicked, this, &PolymarketDetailPanel::on_submit_clicked);
@@ -892,7 +892,7 @@ void PolymarketDetailPanel::set_market(const PredictionMarket& market) {
 
         // Progress bar — a simple fixed-height widget
         auto* bar_track = new QWidget(row);
-        bar_track->setFixedHeight(6);
+        bar_track->setFixedHeight(ui::scaled_px(6));
         bar_track->setStyleSheet(QString("background: %1; border-radius: 0px;").arg(colors::BG_RAISED()));
         // Fill widget sits inside the track with proportional width — use
         // a layout that we stretch manually via resize.

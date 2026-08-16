@@ -21,7 +21,7 @@ using namespace fincept::services::algo;
 AlgoDeployDialog::AlgoDeployDialog(const QString& strategy_id, const QString& strategy_name, QWidget* parent)
     : QDialog(parent), strategy_id_(strategy_id), strategy_name_(strategy_name) {
     setWindowTitle(tr("Deploy Strategy"));
-    setMinimumWidth(420);
+    setMinimumWidth(ui::scaled_px(420));
     setStyleSheet(QString("QDialog { background: %1; color: %2; }"
                           "QLabel { color: %3; font-size: 11px; background: transparent; }"
                           "QLineEdit, QComboBox, QDoubleSpinBox { background: %4; color: %2;"

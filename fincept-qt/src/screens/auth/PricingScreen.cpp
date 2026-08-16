@@ -341,8 +341,8 @@ QWidget* PricingScreen::create_plan_card(const auth::SubscriptionPlan& plan, int
 
     auto* card = new QWidget(this);
     card->setObjectName("plan_card");
-    card->setFixedWidth(260);
-    card->setMinimumHeight(400);
+    card->setFixedWidth(ui::scaled_px(260));
+    card->setMinimumHeight(ui::scaled_px(400));
     card->setStyleSheet(is_current ? card_active() : (is_popular ? card_popular() : card_normal()));
 
     auto* vl = new QVBoxLayout(card);
@@ -353,7 +353,7 @@ QWidget* PricingScreen::create_plan_card(const auth::SubscriptionPlan& plan, int
     if (is_popular) {
         auto* badge = new QLabel(tr("RECOMMENDED"));
         badge->setAlignment(Qt::AlignCenter);
-        badge->setFixedHeight(20);
+        badge->setFixedHeight(ui::scaled_px(20));
         badge->setStyleSheet(QString("color: %1; background: rgba(217,119,6,0.1); "
                                      "border: 1px solid %2; padding: 0 8px; "
                                      "font-size: 11px; font-weight: 700; letter-spacing: 0.5px; %3")
@@ -454,7 +454,7 @@ QWidget* PricingScreen::create_plan_card(const auth::SubscriptionPlan& plan, int
 
     // ── Action button ────────────────────────────────────────────────────────
     auto* btn = new QPushButton;
-    btn->setFixedHeight(26);
+    btn->setFixedHeight(ui::scaled_px(26));
     btn->setCursor(Qt::PointingHandCursor);
 
     if (is_current) {

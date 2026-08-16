@@ -112,7 +112,7 @@ void AgentChatPanel::build_ui() {
 
     // ── Header ────────────────────────────────────────────────────────────────
     auto* header = new QWidget(this);
-    header->setFixedHeight(52);
+    header->setFixedHeight(ui::scaled_px(52));
     header->setStyleSheet(
         QString("background:%1;border-bottom:1px solid %2;").arg(col::BG_RAISED(), col::BORDER_DIM()));
     auto* hl = new QHBoxLayout(header);
@@ -139,8 +139,8 @@ void AgentChatPanel::build_ui() {
 
     agent_selector_ = new QComboBox;
     agent_selector_->addItem(tr("Default (global LLM)"), QString{});
-    agent_selector_->setMinimumWidth(200);
-    agent_selector_->setMaximumWidth(420);
+    agent_selector_->setMinimumWidth(ui::scaled_px(200));
+    agent_selector_->setMaximumWidth(ui::scaled_px(420));
     agent_selector_->setSizeAdjustPolicy(QComboBox::AdjustToContents);
     agent_selector_->setSizePolicy(QSizePolicy::Preferred, QSizePolicy::Fixed);
     agent_selector_->setCursor(Qt::PointingHandCursor);
@@ -202,7 +202,7 @@ void AgentChatPanel::build_ui() {
 
     // Status chip
     hdr_status_lbl_ = new QLabel(tr("Ready"));
-    hdr_status_lbl_->setFixedWidth(72);
+    hdr_status_lbl_->setFixedWidth(ui::scaled_px(72));
     hdr_status_lbl_->setAlignment(Qt::AlignRight | Qt::AlignVCenter);
     hdr_status_lbl_->setStyleSheet(QString("color:%1;font-size:9px;font-weight:700;").arg(col::POSITIVE()));
     hl->addWidget(hdr_status_lbl_);
@@ -217,7 +217,7 @@ void AgentChatPanel::build_ui() {
     route_toggle_ = new QPushButton(tr("AUTO-ROUTE"));
     route_toggle_->setCheckable(true);
     route_toggle_->setCursor(Qt::PointingHandCursor);
-    route_toggle_->setFixedHeight(28);
+    route_toggle_->setFixedHeight(ui::scaled_px(28));
     route_toggle_->setToolTip(tr("When ON, the system picks the best agent for each query."));
     route_toggle_->setStyleSheet(
         QString("QPushButton{background:transparent;color:%1;border:1px solid %2;"
@@ -233,7 +233,7 @@ void AgentChatPanel::build_ui() {
     run_as_task_toggle_ = new QPushButton(tr("RUN AS TASK"));
     run_as_task_toggle_->setCheckable(true);
     run_as_task_toggle_->setCursor(Qt::PointingHandCursor);
-    run_as_task_toggle_->setFixedHeight(28);
+    run_as_task_toggle_->setFixedHeight(ui::scaled_px(28));
     run_as_task_toggle_->setToolTip(
         tr("When ON, this query runs as a durable background task with per-step progress."));
     run_as_task_toggle_->setStyleSheet(
@@ -248,7 +248,7 @@ void AgentChatPanel::build_ui() {
     // Clear button
     clear_btn_ = new QPushButton(tr("CLEAR"));
     clear_btn_->setCursor(Qt::PointingHandCursor);
-    clear_btn_->setFixedHeight(28);
+    clear_btn_->setFixedHeight(ui::scaled_px(28));
     clear_btn_->setStyleSheet(
         QString("QPushButton{background:transparent;color:%1;border:1px solid %2;"
                 "padding:3px 10px;font-size:9px;font-weight:600;border-radius:3px;}"
@@ -259,7 +259,7 @@ void AgentChatPanel::build_ui() {
 
     // ── Portfolio context bar ─────────────────────────────────────────────────
     auto* pbar = new QWidget(this);
-    pbar->setFixedHeight(38);
+    pbar->setFixedHeight(ui::scaled_px(38));
     pbar->setStyleSheet(QString("background:%1;border-bottom:1px solid %2;").arg(col::BG_SURFACE(), col::BORDER_DIM()));
     auto* pl = new QHBoxLayout(pbar);
     pl->setContentsMargins(14, 0, 14, 0);
@@ -272,7 +272,7 @@ void AgentChatPanel::build_ui() {
 
     portfolio_combo_ = new QComboBox;
     portfolio_combo_->addItem(tr("None"));
-    portfolio_combo_->setFixedWidth(160);
+    portfolio_combo_->setFixedWidth(ui::scaled_px(160));
     portfolio_combo_->setStyleSheet(QString("QComboBox{background:%1;color:%2;border:1px solid %3;padding:2px 8px;"
                                             "font-size:10px;border-radius:3px;}"
                                             "QComboBox::drop-down{border:none;}"
@@ -284,7 +284,7 @@ void AgentChatPanel::build_ui() {
     auto qbtn = [&](const QString& label, const QString& clr) -> QPushButton* {
         auto* b = new QPushButton(label);
         b->setCursor(Qt::PointingHandCursor);
-        b->setFixedHeight(24);
+        b->setFixedHeight(ui::scaled_px(24));
         b->setStyleSheet(QString("QPushButton{background:transparent;color:%1;border:1px solid %2;"
                                  "font-size:9px;font-weight:600;padding:2px 8px;border-radius:3px;}"
                                  "QPushButton:hover{background:rgba(255,255,255,0.05);border-color:%1;}")
@@ -377,7 +377,7 @@ void AgentChatPanel::build_ui() {
 
     // Typing indicator
     typing_indicator_ = new QWidget(this);
-    typing_indicator_->setFixedHeight(28);
+    typing_indicator_->setFixedHeight(ui::scaled_px(28));
     typing_indicator_->setStyleSheet("background:transparent;");
     auto* til = new QHBoxLayout(typing_indicator_);
     til->setContentsMargins(4, 0, 0, 0);
@@ -400,7 +400,7 @@ void AgentChatPanel::build_ui() {
 
     input_edit_ = new QTextEdit;
     input_edit_->setPlaceholderText(tr("Message agent... (Shift+Enter for new line, Enter to send)"));
-    input_edit_->setFixedHeight(44);
+    input_edit_->setFixedHeight(ui::scaled_px(44));
     input_edit_->setVerticalScrollBarPolicy(Qt::ScrollBarAsNeeded);
     input_edit_->setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
     input_edit_->setWordWrapMode(QTextOption::WrapAtWordBoundaryOrAnywhere);
@@ -421,7 +421,7 @@ void AgentChatPanel::build_ui() {
     il->addWidget(input_edit_, 1);
 
     send_btn_ = new QPushButton(tr("Send"));
-    send_btn_->setFixedSize(76, 44);
+    send_btn_->setFixedSize(ui::scaled_px(76), ui::scaled_px(44));
     send_btn_->setCursor(Qt::PointingHandCursor);
     send_btn_->setAccessibleName(tr("Send message to agent"));
     send_btn_->setStyleSheet(
@@ -447,7 +447,7 @@ void AgentChatPanel::build_ui() {
 
     // ── Status bar ────────────────────────────────────────────────────────────
     status_label_ = new QLabel;
-    status_label_->setFixedHeight(18);
+    status_label_->setFixedHeight(ui::scaled_px(18));
     status_label_->setStyleSheet(
         QString("background:%1;color:%2;font-size:9px;padding:0 14px;").arg(col::BG_SURFACE(), col::TEXT_TERTIARY()));
     root->addWidget(status_label_);
@@ -716,7 +716,7 @@ void AgentChatPanel::send_message() {
     // Show the raw user text in the bubble (without the injected context blob)
     add_user_bubble(text);
     input_edit_->clear();
-    input_edit_->setFixedHeight(44);
+    input_edit_->setFixedHeight(ui::scaled_px(44));
 
     // Build enriched query: prepend portfolio context if one is selected
     const QString pf_ctx = build_portfolio_context();
@@ -1006,7 +1006,7 @@ QTextEdit* AgentChatPanel::add_streaming_bubble(const QString& agent_name) {
     body->setFrameShape(QFrame::NoFrame);
     body->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Preferred);
     body->document()->setDocumentMargin(4);
-    body->setMinimumHeight(28);
+    body->setMinimumHeight(ui::scaled_px(28));
     body->setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
     body->setVerticalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
     body->setWordWrapMode(QTextOption::WrapAtWordBoundaryOrAnywhere);

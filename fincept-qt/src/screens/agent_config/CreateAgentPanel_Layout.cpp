@@ -85,8 +85,8 @@ static QLabel* field_lbl(const QString& text) {
 
 QWidget* CreateAgentPanel::build_saved_panel() {
     auto* p = new QWidget(this);
-    p->setMinimumWidth(180);
-    p->setMaximumWidth(260);
+    p->setMinimumWidth(ui::scaled_px(180));
+    p->setMaximumWidth(ui::scaled_px(260));
     p->setStyleSheet(
         QString("background:%1;border-right:1px solid %2;").arg(ui::colors::BG_SURFACE(), ui::colors::BORDER_DIM()));
     auto* vl = new QVBoxLayout(p);
@@ -95,7 +95,7 @@ QWidget* CreateAgentPanel::build_saved_panel() {
 
     // Header bar
     auto* hdr = new QWidget(this);
-    hdr->setFixedHeight(34);
+    hdr->setFixedHeight(ui::scaled_px(34));
     hdr->setStyleSheet(
         QString("background:%1;border-bottom:1px solid %2;").arg(ui::colors::BG_RAISED(), ui::colors::BORDER_DIM()));
     auto* hl = new QHBoxLayout(hdr);
@@ -117,7 +117,7 @@ QWidget* CreateAgentPanel::build_saved_panel() {
 
     // Action bar
     auto* bar = new QWidget(this);
-    bar->setFixedHeight(36);
+    bar->setFixedHeight(ui::scaled_px(36));
     bar->setStyleSheet(
         QString("background:%1;border-top:1px solid %2;").arg(ui::colors::BG_RAISED(), ui::colors::BORDER_DIM()));
     auto* bl = new QHBoxLayout(bar);
@@ -201,7 +201,7 @@ QWidget* CreateAgentPanel::build_form_panel() {
 
     desc_edit_ = new QPlainTextEdit;
     desc_edit_->setPlaceholderText(tr("Brief description of what this agent does..."));
-    desc_edit_->setFixedHeight(52);
+    desc_edit_->setFixedHeight(ui::scaled_px(52));
     desc_edit_->setStyleSheet(QString("QPlainTextEdit{%1}").arg(input_style()));
     vl->addWidget(desc_edit_);
 
@@ -225,7 +225,7 @@ QWidget* CreateAgentPanel::build_form_panel() {
 
     instructions_edit_ = new QPlainTextEdit;
     instructions_edit_->setPlaceholderText(tr("System prompt — role, goals, constraints, persona..."));
-    instructions_edit_->setMinimumHeight(110);
+    instructions_edit_->setMinimumHeight(ui::scaled_px(110));
     instructions_edit_->setStyleSheet(QString("QPlainTextEdit{%1}").arg(input_style()));
     vl->addWidget(instructions_edit_);
 
@@ -239,7 +239,7 @@ QWidget* CreateAgentPanel::build_form_panel() {
     vl->addWidget(tool_search_edit_);
 
     tools_list_ = new QListWidget;
-    tools_list_->setFixedHeight(100);
+    tools_list_->setFixedHeight(ui::scaled_px(100));
     tools_list_->setStyleSheet(list_style());
     vl->addWidget(tools_list_);
 
@@ -301,7 +301,7 @@ QWidget* CreateAgentPanel::build_form_panel() {
     sub_vl->addWidget(terminal_cat_lbl_);
 
     terminal_categories_list_ = new QListWidget;
-    terminal_categories_list_->setFixedHeight(110);
+    terminal_categories_list_->setFixedHeight(ui::scaled_px(110));
     terminal_categories_list_->setStyleSheet(list_style());
     // Categories sourced from src/mcp/tools/*.cpp registrations. Excludes
     // UI-only categories (navigation/system/settings) and recursive ones
@@ -412,7 +412,7 @@ QWidget* CreateAgentPanel::build_form_panel() {
         sl->addLayout(kr1);
         knowledge_urls_edit_ = new QPlainTextEdit;
         knowledge_urls_edit_->setPlaceholderText(tr("URLs (one per line)"));
-        knowledge_urls_edit_->setFixedHeight(52);
+        knowledge_urls_edit_->setFixedHeight(ui::scaled_px(52));
         knowledge_urls_edit_->setStyleSheet(QString("QPlainTextEdit{%1}").arg(input_style()));
         sl->addWidget(knowledge_urls_edit_);
         auto* kr2 = new QHBoxLayout;
@@ -538,7 +538,7 @@ QWidget* CreateAgentPanel::build_form_panel() {
     vl->addWidget(mcp_servers_hdr_);
 
     mcp_servers_list_ = new QListWidget;
-    mcp_servers_list_->setFixedHeight(72);
+    mcp_servers_list_->setFixedHeight(ui::scaled_px(72));
     mcp_servers_list_->setSelectionMode(QAbstractItemView::MultiSelection);
     mcp_servers_list_->setStyleSheet(list_style());
     vl->addWidget(mcp_servers_list_);
@@ -639,8 +639,8 @@ QWidget* CreateAgentPanel::build_form_panel() {
 
 QWidget* CreateAgentPanel::build_test_panel() {
     auto* p = new QWidget(this);
-    p->setMinimumWidth(260);
-    p->setMaximumWidth(420);
+    p->setMinimumWidth(ui::scaled_px(260));
+    p->setMaximumWidth(ui::scaled_px(420));
     p->setStyleSheet(
         QString("background:%1;border-left:1px solid %2;").arg(ui::colors::BG_SURFACE(), ui::colors::BORDER_DIM()));
     auto* vl = new QVBoxLayout(p);
@@ -649,7 +649,7 @@ QWidget* CreateAgentPanel::build_test_panel() {
 
     // Header
     auto* hdr = new QWidget(this);
-    hdr->setFixedHeight(34);
+    hdr->setFixedHeight(ui::scaled_px(34));
     hdr->setStyleSheet(
         QString("background:%1;border-bottom:1px solid %2;").arg(ui::colors::BG_RAISED(), ui::colors::BORDER_DIM()));
     auto* hl = new QHBoxLayout(hdr);
@@ -674,7 +674,7 @@ QWidget* CreateAgentPanel::build_test_panel() {
     test_query_edit_ = new QPlainTextEdit;
     test_query_edit_->setPlaceholderText(tr("Enter test query..."));
     test_query_edit_->setAccessibleName(tr("Test query"));
-    test_query_edit_->setFixedHeight(72);
+    test_query_edit_->setFixedHeight(ui::scaled_px(72));
     test_query_edit_->setStyleSheet(
         QString("QPlainTextEdit{background:%1;color:%2;border:1px solid %3;padding:6px;font-size:12px;}")
             .arg(ui::colors::BG_RAISED(), ui::colors::TEXT_PRIMARY(), ui::colors::BORDER_MED()));

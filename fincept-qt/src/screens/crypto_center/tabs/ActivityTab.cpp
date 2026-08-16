@@ -91,7 +91,7 @@ void ActivityTab::build_ui() {
         b->setObjectName(QStringLiteral("activityTabChip"));
         b->setCheckable(true);
         b->setChecked(checked);
-        b->setFixedHeight(24);
+        b->setFixedHeight(ui::scaled_px(24));
         b->setCursor(Qt::PointingHandCursor);
         return b;
     };

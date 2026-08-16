@@ -193,7 +193,7 @@ void ForumScreen::build_ui() {
             // leaked one QDialog per profile view for the screen's lifetime.
             auto* dlg = new QDialog(self);
             dlg->setWindowTitle(tr("USER PROFILE"));
-            dlg->setFixedSize(380, 340);
+            dlg->setFixedSize(ui::scaled_px(380), ui::scaled_px(340));
             dlg->setStyleSheet(QString("QDialog{background:%1;border:1px solid %2;}"
                                        "QLabel{background:transparent;"
                                        "font-family:'Consolas','Courier New',monospace;}")
@@ -204,7 +204,7 @@ void ForumScreen::build_ui() {
 
             // Profile header with gradient accent
             auto* hdr = new QWidget(self);
-            hdr->setFixedHeight(4);
+            hdr->setFixedHeight(ui::scaled_px(4));
             QString avc = profile.avatar_color.isEmpty() ? ui::colors::AMBER() : profile.avatar_color;
             hdr->setStyleSheet(QString("background:qlineargradient(x1:0,y1:0,x2:1,y2:0,"
                                        "stop:0 %1,stop:0.5 %2,stop:1 transparent);")
@@ -219,7 +219,7 @@ void ForumScreen::build_ui() {
             th->setSpacing(14);
 
             auto* av = new QLabel(profile.display_name.left(2).toUpper());
-            av->setFixedSize(48, 48);
+            av->setFixedSize(ui::scaled_px(48), ui::scaled_px(48));
             av->setAlignment(Qt::AlignCenter);
             av->setStyleSheet(QString("color:%1;font-size:16px;font-weight:700;"
                                       "background:%2;border-radius:24px;%3")
@@ -284,7 +284,7 @@ void ForumScreen::build_ui() {
 
             if (profile.is_own_profile) {
                 auto* edit_btn = new QPushButton(tr("EDIT MY PROFILE"));
-                edit_btn->setFixedHeight(32);
+                edit_btn->setFixedHeight(ui::scaled_px(32));
                 edit_btn->setCursor(Qt::PointingHandCursor);
                 edit_btn->setStyleSheet(
                     QString("QPushButton{background:rgba(217,119,6,0.08);"
@@ -488,7 +488,7 @@ void ForumScreen::on_new_post_requested() {
 void ForumScreen::show_new_post_dialog(int category_id) {
     auto* dlg = new QDialog(this);
     dlg->setWindowTitle(tr("NEW POST"));
-    dlg->setMinimumSize(560, 400);
+    dlg->setMinimumSize(ui::scaled_px(560), ui::scaled_px(400));
     dlg->setStyleSheet(QString("QDialog{background:%1;border:1px solid %2;}"
                                "QLabel{color:%3;font-size:11px;background:transparent;"
                                "font-family:'Consolas','Courier New',monospace;}"
@@ -526,7 +526,7 @@ void ForumScreen::show_new_post_dialog(int category_id) {
                                  .arg(ui::colors::TEXT_TERTIARY(), M(10)));
     auto* title_edit = new QLineEdit;
     title_edit->setPlaceholderText(tr("Give your post a descriptive title..."));
-    title_edit->setFixedHeight(36);
+    title_edit->setFixedHeight(ui::scaled_px(36));
 
     auto* content_lbl = new QLabel(tr("CONTENT"));
     content_lbl->setStyleSheet(QString("color:%1;font-size:10px;font-weight:700;letter-spacing:1px;%2")
@@ -546,7 +546,7 @@ void ForumScreen::show_new_post_dialog(int category_id) {
     btn_hl->setSpacing(10);
 
     auto* cancel = new QPushButton(tr("CANCEL"));
-    cancel->setFixedHeight(32);
+    cancel->setFixedHeight(ui::scaled_px(32));
     cancel->setCursor(Qt::PointingHandCursor);
     cancel->setStyleSheet(QString("QPushButton{background:transparent;color:%1;"
                                   "border:1px solid %2;font-size:11px;font-weight:700;"
@@ -557,7 +557,7 @@ void ForumScreen::show_new_post_dialog(int category_id) {
     connect(cancel, &QPushButton::clicked, dlg, &QDialog::reject);
 
     auto* submit = new QPushButton(tr("PUBLISH POST"));
-    submit->setFixedHeight(32);
+    submit->setFixedHeight(ui::scaled_px(32));
     submit->setCursor(Qt::PointingHandCursor);
     submit->setStyleSheet(QString("QPushButton{background:rgba(217,119,6,0.12);color:%1;"
                                   "border:1px solid rgba(217,119,6,0.3);font-size:11px;"
@@ -630,7 +630,7 @@ void ForumScreen::show_new_post_dialog(int category_id) {
 void ForumScreen::show_edit_profile_dialog(const services::ForumProfile& profile) {
     auto* dlg = new QDialog(this);
     dlg->setWindowTitle(tr("EDIT PROFILE"));
-    dlg->setMinimumSize(440, 320);
+    dlg->setMinimumSize(ui::scaled_px(440), ui::scaled_px(320));
     dlg->setStyleSheet(QString("QDialog{background:%1;border:1px solid %2;}"
                                "QLabel{color:%3;font-size:11px;background:transparent;"
                                "font-family:'Consolas','Courier New',monospace;}"
@@ -664,7 +664,7 @@ void ForumScreen::show_edit_profile_dialog(const services::ForumProfile& profile
                              .arg(ui::colors::TEXT_TERTIARY(), M(10)));
         vl->addWidget(l);
         auto* e = new QLineEdit(val);
-        e->setFixedHeight(30);
+        e->setFixedHeight(ui::scaled_px(30));
         vl->addWidget(e);
         return e;
     };
@@ -680,7 +680,7 @@ void ForumScreen::show_edit_profile_dialog(const services::ForumProfile& profile
     bh->setSpacing(10);
 
     auto* cc = new QPushButton(tr("CANCEL"));
-    cc->setFixedHeight(32);
+    cc->setFixedHeight(ui::scaled_px(32));
     cc->setStyleSheet(
         QString("QPushButton{background:transparent;color:%1;"
                 "border:1px solid %2;font-size:11px;font-weight:700;"
@@ -690,7 +690,7 @@ void ForumScreen::show_edit_profile_dialog(const services::ForumProfile& profile
     connect(cc, &QPushButton::clicked, dlg, &QDialog::reject);
 
     auto* sc = new QPushButton(tr("SAVE CHANGES"));
-    sc->setFixedHeight(32);
+    sc->setFixedHeight(ui::scaled_px(32));
     sc->setCursor(Qt::PointingHandCursor);
     sc->setStyleSheet(QString("QPushButton{background:rgba(217,119,6,0.12);color:%1;"
                               "border:1px solid rgba(217,119,6,0.3);font-size:11px;"

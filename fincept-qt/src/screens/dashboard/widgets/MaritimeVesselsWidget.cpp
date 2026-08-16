@@ -257,7 +257,7 @@ QDialog* MaritimeVesselsWidget::make_config_dialog(QWidget* parent) {
     auto* edit = new QPlainTextEdit(dlg);
     edit->setPlaceholderText(tr("One IMO per line (e.g. 9811000)"));
     edit->setPlainText(imos_.join('\n'));
-    edit->setFixedHeight(140);
+    edit->setFixedHeight(ui::scaled_px(140));
     form->addRow(tr("IMO numbers"), edit);
 
     auto* buttons = new QDialogButtonBox(QDialogButtonBox::Ok | QDialogButtonBox::Cancel, dlg);

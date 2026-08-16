@@ -140,8 +140,8 @@ LockScreen::LockScreen(QWidget* parent) : QWidget(parent) {
     root->addLayout(overlay, 1);
 
     pages_ = new QStackedWidget;
-    pages_->setMinimumWidth(420);
-    pages_->setMaximumWidth(520);
+    pages_->setMinimumWidth(ui::scaled_px(420));
+    pages_->setMaximumWidth(ui::scaled_px(520));
     pages_->setStyleSheet("background: transparent;");
 
     build_setup_page();
@@ -225,7 +225,7 @@ void LockScreen::build_setup_page() {
     vl->setSpacing(10);
 
     auto* header = new QWidget(this);
-    header->setFixedHeight(38);
+    header->setFixedHeight(ui::scaled_px(38));
     header->setStyleSheet(QString("background: %1; border: none;").arg(ui::colors::BG_RAISED()));
     auto* hl = new QHBoxLayout(header);
     hl->setContentsMargins(14, 0, 14, 0);
@@ -269,7 +269,7 @@ void LockScreen::build_setup_page() {
     setup_pin_input_->setMaxLength(6);
     setup_pin_input_->setAlignment(Qt::AlignCenter);
     setup_pin_input_->setEchoMode(QLineEdit::Password);
-    setup_pin_input_->setFixedHeight(44);
+    setup_pin_input_->setFixedHeight(ui::scaled_px(44));
     setup_pin_input_->setStyleSheet(pin_input_style());
     harden_pin_input(setup_pin_input_);
     vl->addWidget(setup_pin_input_);
@@ -283,7 +283,7 @@ void LockScreen::build_setup_page() {
     setup_confirm_input_->setMaxLength(6);
     setup_confirm_input_->setAlignment(Qt::AlignCenter);
     setup_confirm_input_->setEchoMode(QLineEdit::Password);
-    setup_confirm_input_->setFixedHeight(44);
+    setup_confirm_input_->setFixedHeight(ui::scaled_px(44));
     setup_confirm_input_->setStyleSheet(pin_input_style());
     harden_pin_input(setup_confirm_input_);
     vl->addWidget(setup_confirm_input_);
@@ -297,7 +297,7 @@ void LockScreen::build_setup_page() {
     vl->addWidget(make_separator());
 
     setup_btn_ = new QPushButton;
-    setup_btn_->setFixedHeight(34);
+    setup_btn_->setFixedHeight(ui::scaled_px(34));
     setup_btn_->setStyleSheet(btn_primary());
     connect(setup_btn_, &QPushButton::clicked, this, &LockScreen::on_setup_submit);
     vl->addWidget(setup_btn_);
@@ -337,7 +337,7 @@ void LockScreen::build_unlock_page() {
     vl->setSpacing(10);
 
     auto* header = new QWidget(this);
-    header->setFixedHeight(38);
+    header->setFixedHeight(ui::scaled_px(38));
     header->setStyleSheet(QString("background: %1; border: none;").arg(ui::colors::BG_RAISED()));
     auto* hl = new QHBoxLayout(header);
     hl->setContentsMargins(14, 0, 14, 0);
@@ -373,7 +373,7 @@ void LockScreen::build_unlock_page() {
     unlock_pin_input_->setMaxLength(6);
     unlock_pin_input_->setAlignment(Qt::AlignCenter);
     unlock_pin_input_->setEchoMode(QLineEdit::Password);
-    unlock_pin_input_->setFixedHeight(48);
+    unlock_pin_input_->setFixedHeight(ui::scaled_px(48));
     unlock_pin_input_->setStyleSheet(pin_input_style());
     harden_pin_input(unlock_pin_input_);
     vl->addWidget(unlock_pin_input_);
@@ -405,7 +405,7 @@ void LockScreen::build_unlock_page() {
     vl->addWidget(make_separator());
 
     unlock_btn_ = new QPushButton;
-    unlock_btn_->setFixedHeight(34);
+    unlock_btn_->setFixedHeight(ui::scaled_px(34));
     unlock_btn_->setStyleSheet(btn_primary());
     connect(unlock_btn_, &QPushButton::clicked, this, &LockScreen::on_unlock_submit);
     vl->addWidget(unlock_btn_);
@@ -450,7 +450,7 @@ void LockScreen::build_lockout_page() {
     vl->setSpacing(10);
 
     auto* header = new QWidget(this);
-    header->setFixedHeight(38);
+    header->setFixedHeight(ui::scaled_px(38));
     header->setStyleSheet(QString("background: %1; border: none;").arg(ui::colors::BG_RAISED()));
     auto* hl = new QHBoxLayout(header);
     hl->setContentsMargins(14, 0, 14, 0);
@@ -481,7 +481,7 @@ void LockScreen::build_lockout_page() {
     vl->addWidget(make_separator());
 
     lockout_reauth_btn_ = new QPushButton;
-    lockout_reauth_btn_->setFixedHeight(34);
+    lockout_reauth_btn_->setFixedHeight(ui::scaled_px(34));
     lockout_reauth_btn_->setStyleSheet(btn_danger());
     connect(lockout_reauth_btn_, &QPushButton::clicked, this, [this]() { emit reauth_requested(); });
     vl->addWidget(lockout_reauth_btn_);

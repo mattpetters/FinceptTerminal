@@ -14,7 +14,7 @@ static const QStringList SORT_KEYS = {"volume", "liquidity", "startDate"};
 
 PolymarketCommandBar::PolymarketCommandBar(QWidget* parent) : QWidget(parent) {
     setObjectName("polyCommandBar");
-    setFixedHeight(48);
+    setFixedHeight(ui::scaled_px(48));
     build_ui();
     apply_accent();
     rebuild_view_pills();
@@ -149,7 +149,7 @@ void PolymarketCommandBar::build_ui() {
     exchange_combo_ = new QComboBox;
     exchange_combo_->setObjectName("polyExchangeCombo");
     exchange_combo_->setToolTip(tr("Switch prediction market exchange"));
-    exchange_combo_->setFixedHeight(26);
+    exchange_combo_->setFixedHeight(ui::scaled_px(26));
     connect(exchange_combo_, QOverload<int>::of(&QComboBox::currentIndexChanged), this, [this](int idx) {
         if (idx < 0)
             return;
@@ -164,7 +164,7 @@ void PolymarketCommandBar::build_ui() {
     // ── Account chip ──────────────────────────────────────────────────────
     account_chip_ = new QPushButton(tr("CONNECT"), this);
     account_chip_->setObjectName("polyAccountChip");
-    account_chip_->setFixedHeight(26);
+    account_chip_->setFixedHeight(ui::scaled_px(26));
     account_chip_->setCursor(Qt::PointingHandCursor);
     account_chip_->setToolTip(tr("Connect a trading account"));
     connect(account_chip_, &QPushButton::clicked, this, &PolymarketCommandBar::account_clicked);
@@ -173,7 +173,7 @@ void PolymarketCommandBar::build_ui() {
     // ── Left separator ────────────────────────────────────────────────────
     auto* sep1 = new QWidget;
     sep1->setObjectName("polyCmdSep");
-    sep1->setFixedSize(1, 28);
+    sep1->setFixedSize(1, ui::scaled_px(28));
     hl->addSpacing(10);
     hl->addWidget(sep1);
     hl->addSpacing(2);
@@ -189,7 +189,7 @@ void PolymarketCommandBar::build_ui() {
     // ── Right separator ───────────────────────────────────────────────────
     auto* sep2 = new QWidget;
     sep2->setObjectName("polyCmdSep");
-    sep2->setFixedSize(1, 28);
+    sep2->setFixedSize(1, ui::scaled_px(28));
     hl->addSpacing(2);
     hl->addWidget(sep2);
     hl->addSpacing(8);
@@ -208,7 +208,7 @@ void PolymarketCommandBar::build_ui() {
     search_input_ = new QLineEdit;
     search_input_->setObjectName("polySearchInput");
     search_input_->setPlaceholderText(tr("Search markets..."));
-    search_input_->setFixedSize(170, 26);
+    search_input_->setFixedSize(ui::scaled_px(170), ui::scaled_px(26));
     connect(search_input_, &QLineEdit::returnPressed, this,
             [this]() { emit search_submitted(search_input_->text().trimmed()); });
     hl->addWidget(search_input_);
@@ -219,7 +219,7 @@ void PolymarketCommandBar::build_ui() {
     sort_combo_ = new QComboBox;
     sort_combo_->setObjectName("polySortCombo");
     sort_combo_->addItems({tr("VOLUME"), tr("LIQUIDITY"), tr("DATE")});
-    sort_combo_->setFixedSize(88, 26);
+    sort_combo_->setFixedSize(ui::scaled_px(88), ui::scaled_px(26));
     connect(sort_combo_, QOverload<int>::of(&QComboBox::currentIndexChanged), this, [this](int idx) {
         if (idx >= 0 && idx < SORT_KEYS.size())
             emit sort_changed(SORT_KEYS[idx]);
@@ -238,7 +238,7 @@ void PolymarketCommandBar::build_ui() {
     // ── Refresh ───────────────────────────────────────────────────────────
     refresh_btn_ = new QPushButton(tr("↻"));
     refresh_btn_->setObjectName("polyRefreshBtn");
-    refresh_btn_->setFixedSize(28, 26);
+    refresh_btn_->setFixedSize(ui::scaled_px(28), ui::scaled_px(26));
     refresh_btn_->setCursor(Qt::PointingHandCursor);
     refresh_btn_->setToolTip(tr("Refresh"));
     connect(refresh_btn_, &QPushButton::clicked, this, &PolymarketCommandBar::refresh_clicked);
@@ -249,7 +249,7 @@ void PolymarketCommandBar::build_ui() {
     // ── WS indicator ──────────────────────────────────────────────────────
     ws_indicator_ = new QLabel;
     ws_indicator_->setObjectName("polyWsIndicator");
-    ws_indicator_->setFixedWidth(52);
+    ws_indicator_->setFixedWidth(ui::scaled_px(52));
     set_ws_status(false);
     hl->addWidget(ws_indicator_);
 }
@@ -291,7 +291,7 @@ void PolymarketCommandBar::rebuild_view_pills() {
         auto* btn = new QPushButton(name);
         btn->setObjectName("polyViewBtn");
         btn->setCursor(Qt::PointingHandCursor);
-        btn->setFixedHeight(48); // full bar height for flush underline
+        btn->setFixedHeight(ui::scaled_px(48)); // full bar height for flush underline
         btn->setProperty("active", name == active_view_);
         connect(btn, &QPushButton::clicked, this, [this, name]() { emit view_changed(name); });
         layout->addWidget(btn);
@@ -323,7 +323,7 @@ void PolymarketCommandBar::rebuild_categories() {
         category_combo_ = new QComboBox;
         category_combo_->setEditable(true);
         category_combo_->setInsertPolicy(QComboBox::NoInsert);
-        category_combo_->setFixedSize(190, 26);
+        category_combo_->setFixedSize(ui::scaled_px(190), ui::scaled_px(26));
         category_combo_->setStyleSheet(
             QString("QComboBox { background: %1; color: %2; border: 1px solid %3; "
                     "padding: 3px 8px; font-size: 9px; font-weight: 600; }"
@@ -356,7 +356,7 @@ void PolymarketCommandBar::rebuild_categories() {
     // Chip row (Polymarket default) — compact pills
     auto* all_btn = new QPushButton(tr("ALL"));
     all_btn->setObjectName("polyCatBtn");
-    all_btn->setFixedHeight(22);
+    all_btn->setFixedHeight(ui::scaled_px(22));
     all_btn->setCursor(Qt::PointingHandCursor);
     all_btn->setProperty("active", active_category_ == "ALL");
     connect(all_btn, &QPushButton::clicked, this, [this]() { emit category_changed("ALL"); });
@@ -367,7 +367,7 @@ void PolymarketCommandBar::rebuild_categories() {
         const QString& slug = current_tags_[i];
         auto* btn = new QPushButton(slug.toUpper());
         btn->setObjectName("polyCatBtn");
-        btn->setFixedHeight(22);
+        btn->setFixedHeight(ui::scaled_px(22));
         btn->setCursor(Qt::PointingHandCursor);
         btn->setProperty("active", active_category_ == slug);
         connect(btn, &QPushButton::clicked, this, [this, slug]() { emit category_changed(slug); });

@@ -23,7 +23,7 @@ PolymarketBrowsePanel::PolymarketBrowsePanel(QWidget* parent) : QWidget(parent) 
 
     // ── Header bar ───────────────────────────────────────────────────────
     auto* header_bar = new QWidget(this);
-    header_bar->setFixedHeight(30);
+    header_bar->setFixedHeight(ui::scaled_px(30));
     header_bar->setStyleSheet(
         QString("background: %1; border-bottom: 1px solid %2;").arg(colors::BG_RAISED(), colors::BORDER_DIM()));
     auto* hbl = new QHBoxLayout(header_bar);
@@ -71,7 +71,7 @@ PolymarketBrowsePanel::PolymarketBrowsePanel(QWidget* parent) : QWidget(parent) 
 
     // ── Pagination bar ────────────────────────────────────────────────────
     auto* page_bar = new QWidget(this);
-    page_bar->setFixedHeight(32);
+    page_bar->setFixedHeight(ui::scaled_px(32));
     page_bar->setStyleSheet(
         QString("background: %1; border-top: 1px solid %2;").arg(colors::BG_RAISED(), colors::BORDER_DIM()));
 
@@ -94,7 +94,7 @@ PolymarketBrowsePanel::PolymarketBrowsePanel(QWidget* parent) : QWidget(parent) 
 
     prev_btn_ = new QPushButton("◀");
     prev_btn_->setStyleSheet(nav_btn_css);
-    prev_btn_->setFixedSize(30, 22);
+    prev_btn_->setFixedSize(ui::scaled_px(30), ui::scaled_px(22));
     prev_btn_->setCursor(Qt::PointingHandCursor);
     prev_btn_->setToolTip(tr("Previous page"));
     prev_btn_->setAccessibleName(tr("Previous page"));
@@ -107,7 +107,7 @@ PolymarketBrowsePanel::PolymarketBrowsePanel(QWidget* parent) : QWidget(parent) 
 
     next_btn_ = new QPushButton("▶");
     next_btn_->setStyleSheet(nav_btn_css);
-    next_btn_->setFixedSize(30, 22);
+    next_btn_->setFixedSize(ui::scaled_px(30), ui::scaled_px(22));
     next_btn_->setCursor(Qt::PointingHandCursor);
     next_btn_->setToolTip(tr("Next page"));
     next_btn_->setAccessibleName(tr("Next page"));

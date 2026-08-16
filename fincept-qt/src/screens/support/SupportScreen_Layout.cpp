@@ -31,8 +31,8 @@ using namespace fincept::screens::support_internal;
 
 QWidget* SupportScreen::build_sidebar() {
     auto* sidebar = new QWidget(this);
-    sidebar->setMinimumWidth(240);
-    sidebar->setMaximumWidth(360);
+    sidebar->setMinimumWidth(ui::scaled_px(240));
+    sidebar->setMaximumWidth(ui::scaled_px(360));
     sidebar->setStyleSheet(
         QString("background:%1;border-right:1px solid %2;").arg(ui::colors::BG_SURFACE(), ui::colors::BORDER_DIM()));
 
@@ -51,7 +51,7 @@ QWidget* SupportScreen::build_sidebar() {
 
         // New ticket button — text set in retranslateUi
         new_ticket_btn_ = new QPushButton;
-        new_ticket_btn_->setFixedHeight(34);
+        new_ticket_btn_->setFixedHeight(ui::scaled_px(34));
         new_ticket_btn_->setStyleSheet(SS_BTN_PRIMARY());
         connect(new_ticket_btn_, &QPushButton::clicked, this, [this]() { content_stack_->setCurrentIndex(1); });
         hl->addWidget(new_ticket_btn_);
@@ -60,7 +60,7 @@ QWidget* SupportScreen::build_sidebar() {
         // Previously created but never connected to anything: typing in the box
         // did nothing at all. It now filters the cached ticket list live.
         search_input_ = new QLineEdit;
-        search_input_->setFixedHeight(30);
+        search_input_->setFixedHeight(ui::scaled_px(30));
         search_input_->setStyleSheet(SS_INPUT());
         search_input_->setClearButtonEnabled(true);
         search_input_->setAccessibleName(tr("Search tickets"));
@@ -69,7 +69,7 @@ QWidget* SupportScreen::build_sidebar() {
 
         // Filter — items populated in retranslateUi. Also previously inert.
         filter_combo_ = new QComboBox;
-        filter_combo_->setFixedHeight(28);
+        filter_combo_->setFixedHeight(ui::scaled_px(28));
         filter_combo_->setStyleSheet(SS_INPUT());
         filter_combo_->setAccessibleName(tr("Filter tickets by status"));
         connect(filter_combo_, &QComboBox::currentIndexChanged, this, [this]() { rebuild_ticket_rows(); });
@@ -84,7 +84,7 @@ QWidget* SupportScreen::build_sidebar() {
     // ── Stats strip ───────────────────────────────────────────────────────────
     {
         auto* stats = new QWidget(this);
-        stats->setFixedHeight(32);
+        stats->setFixedHeight(ui::scaled_px(32));
         stats->setStyleSheet(
             QString("background:%1;border-bottom:1px solid %2;").arg(ui::colors::BG_BASE(), ui::colors::BORDER_DIM()));
         auto* sl = new QHBoxLayout(stats);
@@ -157,7 +157,7 @@ QWidget* SupportScreen::build_empty_state() {
     vl->addSpacing(16);
 
     auto* btn = new QPushButton(tr("＋  Create New Ticket"));
-    btn->setFixedSize(200, 36);
+    btn->setFixedSize(ui::scaled_px(200), ui::scaled_px(36));
     btn->setStyleSheet(SS_BTN_PRIMARY());
     connect(btn, &QPushButton::clicked, this, [this]() { content_stack_->setCurrentIndex(1); });
     vl->addWidget(btn, 0, Qt::AlignCenter);
@@ -230,7 +230,7 @@ QWidget* SupportScreen::build_create_page() {
 
     subject_input_ = new QLineEdit;
     subject_input_->setPlaceholderText(tr("Brief summary of your issue"));
-    subject_input_->setFixedHeight(38);
+    subject_input_->setFixedHeight(ui::scaled_px(38));
     subject_input_->setStyleSheet(SS_INPUT());
     subject_input_->setAccessibleName(tr("Ticket subject"));
     add_field(tr("Subject"), subject_input_, true);
@@ -258,7 +258,7 @@ QWidget* SupportScreen::build_create_page() {
             for (const auto& [disp, key] : items)
                 ref->addItem(disp, key);
             ref->setCurrentIndex(def);
-            ref->setFixedHeight(38);
+            ref->setFixedHeight(ui::scaled_px(38));
             ref->setStyleSheet(SS_INPUT());
             fvl->addWidget(ref);
             rl->addLayout(fvl);
@@ -295,8 +295,8 @@ QWidget* SupportScreen::build_create_page() {
                                            "• What did you expect to happen?\n"
                                            "• What actually happened?\n"
                                            "• Steps to reproduce (if applicable)"));
-        desc_input_->setMinimumHeight(160);
-        desc_input_->setMaximumHeight(280);
+        desc_input_->setMinimumHeight(ui::scaled_px(160));
+        desc_input_->setMaximumHeight(ui::scaled_px(280));
         desc_input_->setStyleSheet(SS_INPUT());
         desc_input_->setAccessibleName(tr("Ticket description"));
         cl->addWidget(desc_input_);
@@ -324,15 +324,15 @@ QWidget* SupportScreen::build_create_page() {
         auto* ar = new QHBoxLayout;
 
         auto* cancel2 = new QPushButton(tr("Cancel"));
-        cancel2->setFixedHeight(38);
+        cancel2->setFixedHeight(ui::scaled_px(38));
         cancel2->setStyleSheet(SS_BTN_GHOST());
         connect(cancel2, &QPushButton::clicked, this, [this]() { content_stack_->setCurrentIndex(0); });
         ar->addWidget(cancel2);
         ar->addStretch();
 
         create_btn_ = new QPushButton(tr("Submit Ticket →"));
-        create_btn_->setFixedHeight(38);
-        create_btn_->setMinimumWidth(160);
+        create_btn_->setFixedHeight(ui::scaled_px(38));
+        create_btn_->setMinimumWidth(ui::scaled_px(160));
         create_btn_->setStyleSheet(SS_BTN_SUCCESS());
         connect(create_btn_, &QPushButton::clicked, this, &SupportScreen::on_create_ticket);
         ar->addWidget(create_btn_);
@@ -385,7 +385,7 @@ QWidget* SupportScreen::build_detail_page() {
     // ── Detail header bar ─────────────────────────────────────────────────────
     {
         auto* hdr = new QWidget(this);
-        hdr->setFixedHeight(50);
+        hdr->setFixedHeight(ui::scaled_px(50));
         hdr->setStyleSheet(QString("background:%1;border-bottom:1px solid %2;")
                                .arg(ui::colors::BG_SURFACE(), ui::colors::BORDER_DIM()));
         auto* hl = new QHBoxLayout(hdr);
@@ -401,7 +401,7 @@ QWidget* SupportScreen::build_detail_page() {
         hl->addWidget(detail_subject_lbl_, 1);
 
         detail_status_lbl_ = new QLabel;
-        detail_status_lbl_->setFixedHeight(22);
+        detail_status_lbl_->setFixedHeight(ui::scaled_px(22));
         detail_status_lbl_->setAlignment(Qt::AlignCenter);
         detail_status_lbl_->setStyleSheet(QString("background:%1;color:%2;font-size:10px;font-weight:700;"
                                                   "padding:0 10px;letter-spacing:0.5px;%3")
@@ -409,14 +409,14 @@ QWidget* SupportScreen::build_detail_page() {
         hl->addWidget(detail_status_lbl_);
 
         close_btn_ = new QPushButton(tr("Close Ticket"));
-        close_btn_->setFixedHeight(28);
+        close_btn_->setFixedHeight(ui::scaled_px(28));
         close_btn_->setStyleSheet(SS_BTN_DANGER());
         close_btn_->hide();
         connect(close_btn_, &QPushButton::clicked, this, &SupportScreen::on_close_ticket);
         hl->addWidget(close_btn_);
 
         reopen_btn_ = new QPushButton(tr("Reopen"));
-        reopen_btn_->setFixedHeight(28);
+        reopen_btn_->setFixedHeight(ui::scaled_px(28));
         reopen_btn_->setStyleSheet(SS_BTN_OUTLINE());
         reopen_btn_->hide();
         connect(reopen_btn_, &QPushButton::clicked, this, &SupportScreen::on_reopen_ticket);
@@ -480,7 +480,7 @@ QWidget* SupportScreen::build_detail_page() {
                        ui::colors::TEXT_SECONDARY(), 11, false, true);
         dbl->addWidget(dt, 1);
         auto* db = new QPushButton(tr("New Ticket"));
-        db->setFixedHeight(28);
+        db->setFixedHeight(ui::scaled_px(28));
         db->setStyleSheet(SS_BTN_PRIMARY());
         connect(db, &QPushButton::clicked, this, [this]() { content_stack_->setCurrentIndex(1); });
         dbl->addWidget(db);
@@ -514,7 +514,7 @@ QWidget* SupportScreen::build_detail_page() {
 
         msg_input_ = new QTextEdit;
         msg_input_->setPlaceholderText(tr("Type your reply…"));
-        msg_input_->setFixedHeight(80);
+        msg_input_->setFixedHeight(ui::scaled_px(80));
         msg_input_->setStyleSheet(SS_INPUT());
         msg_input_->setAccessibleName(tr("Reply message"));
         rbl->addWidget(msg_input_);
@@ -531,8 +531,8 @@ QWidget* SupportScreen::build_detail_page() {
         auto* send_row = new QHBoxLayout;
         send_row->addStretch();
         send_btn_ = new QPushButton(tr("Send Reply →"));
-        send_btn_->setFixedHeight(34);
-        send_btn_->setMinimumWidth(140);
+        send_btn_->setFixedHeight(ui::scaled_px(34));
+        send_btn_->setMinimumWidth(ui::scaled_px(140));
         send_btn_->setStyleSheet(SS_BTN_SUCCESS());
         send_btn_->setAccessibleName(tr("Send reply"));
         connect(send_btn_, &QPushButton::clicked, this, &SupportScreen::on_send_message);

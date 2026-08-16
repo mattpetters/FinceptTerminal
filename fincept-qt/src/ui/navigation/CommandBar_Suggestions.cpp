@@ -54,7 +54,7 @@ void CommandBar::show_slash_suggestions(const QString& partial) {
         slash_lbl->setStyleSheet(QString("color:%1;font-size:12px;font-weight:700;"
                                          "font-family:'Consolas',monospace;background:transparent;")
                                      .arg(colors::AMBER.get()));
-        slash_lbl->setFixedWidth(80);
+        slash_lbl->setFixedWidth(ui::scaled_px(80));
 
         auto* sep_lbl = new QLabel(QStringLiteral("\u203A"));
         sep_lbl->setStyleSheet(
@@ -111,7 +111,7 @@ void CommandBar::show_dock_verb_suggestions(const QString& primary_id) {
         verb_lbl->setStyleSheet(QString("color:%1;font-size:11px;font-weight:700;"
                                         "font-family:'Consolas',monospace;background:transparent;")
                                     .arg(colors::AMBER.get()));
-        verb_lbl->setFixedWidth(64);
+        verb_lbl->setFixedWidth(ui::scaled_px(64));
 
         auto* sep = new QLabel(QStringLiteral("\u203A"));
         sep->setStyleSheet(QString("color:%1;font-size:12px;background:transparent;").arg(colors::TEXT_TERTIARY.get()));
@@ -169,7 +169,7 @@ void CommandBar::show_dock_secondary_suggestions(const QString& verb, const QStr
         alias_lbl->setStyleSheet(QString("color:%1;font-size:11px;font-weight:700;"
                                          "font-family:'Consolas',monospace;background:transparent;")
                                      .arg(colors::TEXT_PRIMARY.get()));
-        alias_lbl->setFixedWidth(72);
+        alias_lbl->setFixedWidth(ui::scaled_px(72));
 
         auto* sep = new QLabel(QStringLiteral("\u203A"));
         sep->setStyleSheet(QString("color:%1;font-size:12px;background:transparent;").arg(colors::TEXT_TERTIARY.get()));

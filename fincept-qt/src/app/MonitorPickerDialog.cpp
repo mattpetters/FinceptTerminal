@@ -30,7 +30,7 @@ class MonitorMapWidget : public QWidget {
     MonitorMapWidget(QScreen* current, ClickHandler on_click, QWidget* parent)
         : QWidget(parent), current_(current), on_click_(std::move(on_click)) {
         setMouseTracking(true);
-        setMinimumSize(560, 320);
+        setMinimumSize(ui::scaled_px(560), ui::scaled_px(320));
     }
 
   protected:
@@ -166,7 +166,7 @@ class MonitorMapWidget : public QWidget {
 MonitorPickerDialog::MonitorPickerDialog(QWidget* parent, QScreen* current) : QDialog(parent) {
     setWindowTitle(tr("Choose Monitor"));
     setModal(true);
-    setMinimumSize(620, 420);
+    setMinimumSize(ui::scaled_px(620), ui::scaled_px(420));
 
     auto* vl = new QVBoxLayout(this);
     vl->setContentsMargins(16, 14, 16, 14);

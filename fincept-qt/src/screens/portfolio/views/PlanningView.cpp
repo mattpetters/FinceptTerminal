@@ -77,7 +77,7 @@ QWidget* PlanningView::build_retirement_tab() {
 
     // Left: inputs
     auto* input_panel = new QWidget(this);
-    input_panel->setFixedWidth(320);
+    input_panel->setFixedWidth(ui::scaled_px(320));
     input_panel->setStyleSheet(
         QString("background:%1; border:1px solid %2;").arg(ui::colors::BG_RAISED(), ui::colors::BORDER_DIM()));
     auto* input_layout = new QVBoxLayout(input_panel);
@@ -100,7 +100,7 @@ QWidget* PlanningView::build_retirement_tab() {
     form->setLabelAlignment(Qt::AlignRight);
 
     auto style_spin = [](QDoubleSpinBox* sb) {
-        sb->setFixedHeight(26);
+        sb->setFixedHeight(ui::scaled_px(26));
         sb->setStyleSheet(
             QString("QDoubleSpinBox { background:%1; color:%2; border:1px solid %3;"
                     "  padding:0 8px; font-size:11px; }"
@@ -181,7 +181,7 @@ QWidget* PlanningView::build_retirement_tab() {
     input_layout->addLayout(form);
 
     calc_btn_ = new QPushButton(tr("CALCULATE"));
-    calc_btn_->setFixedHeight(28);
+    calc_btn_->setFixedHeight(ui::scaled_px(28));
     calc_btn_->setCursor(Qt::PointingHandCursor);
     calc_btn_->setStyleSheet(
         QString("QPushButton { background:%1; color:#000; border:none; font-size:10px; font-weight:700; }"
@@ -259,7 +259,7 @@ QWidget* PlanningView::build_retirement_tab() {
     // Cross-link: optimize the portfolio for the return this plan needs.
     retire_optimize_btn_ = new QPushButton(tr("⚙  OPTIMIZE PORTFOLIO FOR THIS GOAL"));
     retire_optimize_btn_->setCursor(Qt::PointingHandCursor);
-    retire_optimize_btn_->setFixedHeight(28);
+    retire_optimize_btn_->setFixedHeight(ui::scaled_px(28));
     retire_optimize_btn_->setStyleSheet(
         QString("QPushButton { background:transparent; color:%1; border:1px solid %1; font-size:10px;"
                 "  font-weight:700; letter-spacing:1px; } QPushButton:hover { background:%2; color:#000; }")
@@ -299,7 +299,7 @@ QWidget* PlanningView::build_goals_tab() {
     layout->setSpacing(24);
 
     auto style_spin = [](QDoubleSpinBox* sb) {
-        sb->setFixedHeight(26);
+        sb->setFixedHeight(ui::scaled_px(26));
         sb->setStyleSheet(
             QString("QDoubleSpinBox { background:%1; color:%2; border:1px solid %3;"
                     "  padding:0 8px; font-size:11px; }"
@@ -310,7 +310,7 @@ QWidget* PlanningView::build_goals_tab() {
 
     // ── Left: inputs ──────────────────────────────────────────────────────────
     auto* input_panel = new QWidget(this);
-    input_panel->setFixedWidth(320);
+    input_panel->setFixedWidth(ui::scaled_px(320));
     input_panel->setStyleSheet(
         QString("background:%1; border:1px solid %2;").arg(ui::colors::BG_RAISED(), ui::colors::BORDER_DIM()));
     auto* input_layout = new QVBoxLayout(input_panel);
@@ -327,7 +327,7 @@ QWidget* PlanningView::build_goals_tab() {
     form->setLabelAlignment(Qt::AlignRight);
 
     goal_name_ = new QLineEdit(tr("House Down Payment"));
-    goal_name_->setFixedHeight(26);
+    goal_name_->setFixedHeight(ui::scaled_px(26));
     goal_name_->setStyleSheet(
         QString("QLineEdit { background:%1; color:%2; border:1px solid %3; padding:0 8px; font-size:11px; }"
                 "QLineEdit:focus { border-color:%4; }")
@@ -388,7 +388,7 @@ QWidget* PlanningView::build_goals_tab() {
     input_layout->addLayout(form);
 
     goals_calc_btn_ = new QPushButton(tr("ADD / UPDATE GOAL"));
-    goals_calc_btn_->setFixedHeight(28);
+    goals_calc_btn_->setFixedHeight(ui::scaled_px(28));
     goals_calc_btn_->setCursor(Qt::PointingHandCursor);
     goals_calc_btn_->setStyleSheet(
         QString("QPushButton { background:%1; color:#000; border:none; font-size:10px; font-weight:700; }"
@@ -492,7 +492,7 @@ QWidget* PlanningView::build_goals_tab() {
     res_layout->addWidget(goals_list_, 1);
 
     goal_remove_btn_ = new QPushButton(tr("REMOVE SELECTED GOAL"));
-    goal_remove_btn_->setFixedHeight(24);
+    goal_remove_btn_->setFixedHeight(ui::scaled_px(24));
     goal_remove_btn_->setCursor(Qt::PointingHandCursor);
     goal_remove_btn_->setStyleSheet(
         QString("QPushButton { background:transparent; color:%1; border:1px solid %2; font-size:9px;"
@@ -512,7 +512,7 @@ QWidget* PlanningView::build_savings_tab() {
     layout->setSpacing(24);
 
     auto style_spin = [](QDoubleSpinBox* sb) {
-        sb->setFixedHeight(26);
+        sb->setFixedHeight(ui::scaled_px(26));
         sb->setStyleSheet(
             QString("QDoubleSpinBox { background:%1; color:%2; border:1px solid %3;"
                     "  padding:0 8px; font-size:11px; }"
@@ -523,7 +523,7 @@ QWidget* PlanningView::build_savings_tab() {
 
     // ── Left: inputs ──────────────────────────────────────────────────────────
     auto* input_panel = new QWidget(this);
-    input_panel->setFixedWidth(320);
+    input_panel->setFixedWidth(ui::scaled_px(320));
     input_panel->setStyleSheet(
         QString("background:%1; border:1px solid %2;").arg(ui::colors::BG_RAISED(), ui::colors::BORDER_DIM()));
     auto* input_layout = new QVBoxLayout(input_panel);
@@ -592,7 +592,7 @@ QWidget* PlanningView::build_savings_tab() {
     input_layout->addLayout(form);
 
     savings_calc_btn_ = new QPushButton(tr("CALCULATE"));
-    savings_calc_btn_->setFixedHeight(28);
+    savings_calc_btn_->setFixedHeight(ui::scaled_px(28));
     savings_calc_btn_->setCursor(Qt::PointingHandCursor);
     savings_calc_btn_->setStyleSheet(
         QString("QPushButton { background:%1; color:#000; border:none; font-size:10px; font-weight:700; }"

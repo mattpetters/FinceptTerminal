@@ -12,7 +12,7 @@
 namespace fincept::screens {
 
 PortfolioOrderPanel::PortfolioOrderPanel(QWidget* parent) : QWidget(parent) {
-    setFixedWidth(200);
+    setFixedWidth(ui::scaled_px(200));
     build_ui();
 }
 
@@ -33,7 +33,7 @@ void PortfolioOrderPanel::build_ui() {
     header_row->addStretch();
 
     close_btn_ = new QPushButton("\u2715");
-    close_btn_->setFixedSize(18, 18);
+    close_btn_->setFixedSize(ui::scaled_px(18), ui::scaled_px(18));
     close_btn_->setCursor(Qt::PointingHandCursor);
     close_btn_->setStyleSheet(QString("QPushButton { background:transparent; color:%1; border:none; font-size:11px; }"
                                       "QPushButton:hover { color:%2; }")
@@ -48,14 +48,14 @@ void PortfolioOrderPanel::build_ui() {
     side_row->setSpacing(0);
 
     buy_tab_ = new QPushButton(tr("BUY"));
-    buy_tab_->setFixedHeight(26);
+    buy_tab_->setFixedHeight(ui::scaled_px(26));
     buy_tab_->setCursor(Qt::PointingHandCursor);
     buy_tab_->setCheckable(true);
     buy_tab_->setChecked(true);
     side_row->addWidget(buy_tab_);
 
     sell_tab_ = new QPushButton(tr("SELL"));
-    sell_tab_->setFixedHeight(26);
+    sell_tab_->setFixedHeight(ui::scaled_px(26));
     sell_tab_->setCursor(Qt::PointingHandCursor);
     sell_tab_->setCheckable(true);
     side_row->addWidget(sell_tab_);
@@ -100,7 +100,7 @@ void PortfolioOrderPanel::build_ui() {
 
     // Submit button
     submit_btn_ = new QPushButton(tr("OPEN BUY ORDER"));
-    submit_btn_->setFixedHeight(32);
+    submit_btn_->setFixedHeight(ui::scaled_px(32));
     submit_btn_->setCursor(Qt::PointingHandCursor);
     submit_btn_->setStyleSheet(QString("QPushButton { background:%1; color:%2; border:none;"
                                        "  font-size:10px; font-weight:700; letter-spacing:0.5px; }"

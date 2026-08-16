@@ -1,4 +1,5 @@
 #include "ui/charts/IndicatorParamDialog.h"
+#include "ui/theme/Theme.h"
 
 #include <QComboBox>
 #include <QDialogButtonBox>
@@ -14,7 +15,7 @@ IndicatorParamDialog::IndicatorParamDialog(const QString& indicator_id, QWidget*
     : QDialog(parent), id_(indicator_id) {
     setObjectName("indicatorParamDialog");
     setWindowTitle(tr("Indicator Parameters"));
-    setFixedWidth(280);
+    setFixedWidth(ui::scaled_px(280));
 
     auto* layout = new QVBoxLayout(this);
 

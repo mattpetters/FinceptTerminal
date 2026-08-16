@@ -154,7 +154,7 @@ void PortfolioBlotter::build_ui() {
 void PortfolioBlotter::build_pagination_footer() {
     footer_ = new QWidget(this);
     footer_->setObjectName("pfBlotterFooter");
-    footer_->setFixedHeight(28);
+    footer_->setFixedHeight(ui::scaled_px(28));
     footer_->setStyleSheet(QString("#pfBlotterFooter { background:%1; border-top:1px solid %2; }")
                                .arg(ui::colors::BG_SURFACE(), ui::colors::BORDER_DIM()));
 
@@ -175,7 +175,7 @@ void PortfolioBlotter::build_pagination_footer() {
     // dims to TEXT_DIM and removes hover hint.
     auto make_nav_btn = [](const QString& glyph, const QString& tip) {
         auto* b = new QPushButton(glyph);
-        b->setFixedSize(22, 22);
+        b->setFixedSize(ui::scaled_px(22), ui::scaled_px(22));
         b->setCursor(Qt::PointingHandCursor);
         b->setToolTip(tip);
         b->setStyleSheet(QString("QPushButton { background:transparent; color:%1; border:1px solid %2;"
@@ -196,7 +196,7 @@ void PortfolioBlotter::build_pagination_footer() {
     h->addWidget(btn_prev_);
 
     footer_page_label_ = new QLabel(tr("Page 1 of 1"));
-    footer_page_label_->setMinimumWidth(80);
+    footer_page_label_->setMinimumWidth(ui::scaled_px(80));
     footer_page_label_->setAlignment(Qt::AlignCenter);
     footer_page_label_->setStyleSheet(
         QString("color:%1; font-size:11px; font-weight:700; background:transparent;").arg(ui::colors::TEXT_PRIMARY()));
@@ -218,7 +218,7 @@ void PortfolioBlotter::build_pagination_footer() {
     h->addWidget(footer_rows_label_);
 
     page_size_combo_ = new QComboBox(footer_);
-    page_size_combo_->setFixedHeight(22);
+    page_size_combo_->setFixedHeight(ui::scaled_px(22));
     page_size_combo_->setCursor(Qt::PointingHandCursor);
     page_size_combo_->addItem("10", 10);
     page_size_combo_->addItem("20", 20);

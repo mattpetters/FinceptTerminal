@@ -85,13 +85,13 @@ void EiaPanel::build_controls(QHBoxLayout* thl) {
     source_combo_ = new QComboBox;
     source_combo_->addItem(tr("Weekly Petroleum (WPSR)"), "wpsr");
     source_combo_->addItem(tr("Short-Term Outlook (STEO)"), "steo");
-    source_combo_->setFixedHeight(26);
-    source_combo_->setMinimumWidth(200);
+    source_combo_->setFixedHeight(ui::scaled_px(26));
+    source_combo_->setMinimumWidth(ui::scaled_px(200));
     connect(source_combo_, &QComboBox::currentIndexChanged, this, &EiaPanel::on_source_changed);
 
     category_combo_ = new QComboBox;
-    category_combo_->setFixedHeight(26);
-    category_combo_->setMinimumWidth(260);
+    category_combo_->setFixedHeight(ui::scaled_px(26));
+    category_combo_->setMinimumWidth(ui::scaled_px(260));
 
     // Populate with WPSR categories initially
     for (const auto& c : kWpsrCategories)

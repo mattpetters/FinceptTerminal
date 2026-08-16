@@ -54,7 +54,7 @@ QWidget* MAModulePanel::build_comparison_panel() {
     auto* cmp_text = new QTextEdit(cmp);
     cmp_text->setPlaceholderText("[{\"acquirer\":\"MSFT\",\"target\":\"ATVI\",\"deal_value\":68700,\"premium\":45.3,"
                                  "\"ev_revenue\":8.7,\"ev_ebitda\":23.1}]");
-    cmp_text->setMaximumHeight(120);
+    cmp_text->setMaximumHeight(ui::scaled_px(120));
     cmp_text->setStyleSheet(QString("QTextEdit { background:%1; color:%2; border:1px solid %3;"
                                     "font-family:%4; font-size:%5px; padding:8px; }")
                                 .arg(ui::colors::BG_RAISED(), ui::colors::TEXT_PRIMARY(), ui::colors::BORDER_MED())
@@ -92,7 +92,7 @@ QWidget* MAModulePanel::build_comparison_panel() {
 
     auto* rank_text = new QTextEdit(rank);
     rank_text->setPlaceholderText(tr("Same JSON array format as Compare tab..."));
-    rank_text->setMaximumHeight(120);
+    rank_text->setMaximumHeight(ui::scaled_px(120));
     rank_text->setStyleSheet(cmp_text->styleSheet());
     rank_vl->addWidget(rank_text);
 
@@ -121,7 +121,7 @@ QWidget* MAModulePanel::build_comparison_panel() {
 
     auto* bench_text = new QTextEdit(bench);
     bench_text->setPlaceholderText(tr("Comparable deals JSON array..."));
-    bench_text->setMaximumHeight(120);
+    bench_text->setMaximumHeight(ui::scaled_px(120));
     bench_text->setStyleSheet(cmp_text->styleSheet());
     bench_vl->addWidget(bench_text);
 
@@ -146,7 +146,7 @@ QWidget* MAModulePanel::build_comparison_panel() {
 
     auto* pay_text = new QTextEdit(pay);
     pay_text->setPlaceholderText(tr("Deals JSON with cash_pct and stock_pct fields..."));
-    pay_text->setMaximumHeight(120);
+    pay_text->setMaximumHeight(ui::scaled_px(120));
     pay_text->setStyleSheet(cmp_text->styleSheet());
     pay_vl->addWidget(pay_text);
 
@@ -170,7 +170,7 @@ QWidget* MAModulePanel::build_comparison_panel() {
 
     auto* ind_text = new QTextEdit(ind);
     ind_text->setPlaceholderText(tr("Deals JSON with industry field..."));
-    ind_text->setMaximumHeight(120);
+    ind_text->setMaximumHeight(ui::scaled_px(120));
     ind_text->setStyleSheet(cmp_text->styleSheet());
     ind_vl->addWidget(ind_text);
 

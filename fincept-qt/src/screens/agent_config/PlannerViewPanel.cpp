@@ -61,8 +61,8 @@ void PlannerViewPanel::build_ui() {
 
 QWidget* PlannerViewPanel::build_templates_panel() {
     auto* p = new QWidget(this);
-    p->setMinimumWidth(200);
-    p->setMaximumWidth(300);
+    p->setMinimumWidth(ui::scaled_px(200));
+    p->setMaximumWidth(ui::scaled_px(300));
     p->setStyleSheet(
         QString("background:%1;border-right:1px solid %2;").arg(ui::colors::BG_SURFACE(), ui::colors::BORDER_DIM()));
     auto* vl = new QVBoxLayout(p);
@@ -136,7 +136,7 @@ QWidget* PlannerViewPanel::build_templates_panel() {
 
     custom_query_ = new QPlainTextEdit;
     custom_query_->setPlaceholderText(tr("Describe what you want to plan..."));
-    custom_query_->setMaximumHeight(100);
+    custom_query_->setMaximumHeight(ui::scaled_px(100));
     custom_query_->setStyleSheet(QString("QPlainTextEdit{%1}").arg(kIn));
     vl->addWidget(custom_query_);
 
@@ -163,7 +163,7 @@ QWidget* PlannerViewPanel::build_templates_panel() {
     vl->addWidget(history_search_);
 
     history_list_ = new QListWidget;
-    history_list_->setMaximumHeight(120);
+    history_list_->setMaximumHeight(ui::scaled_px(120));
     history_list_->setStyleSheet(
         QString("QListWidget{background:%1;border:1px solid %2;color:%3;font-size:11px;}"
                 "QListWidget::item{padding:4px 6px;border-bottom:1px solid %2;}"
@@ -202,7 +202,7 @@ QWidget* PlannerViewPanel::build_plan_editor() {
 
     // Progress bar
     progress_bar_ = new QProgressBar;
-    progress_bar_->setFixedHeight(4);
+    progress_bar_->setFixedHeight(ui::scaled_px(4));
     progress_bar_->setTextVisible(false);
     progress_bar_->setStyleSheet(QString("QProgressBar{background:%1;border:none;}"
                                          "QProgressBar::chunk{background:%2;}")
@@ -272,8 +272,8 @@ QWidget* PlannerViewPanel::build_plan_editor() {
 
 QWidget* PlannerViewPanel::build_results_panel() {
     auto* p = new QWidget(this);
-    p->setMinimumWidth(260);
-    p->setMaximumWidth(450);
+    p->setMinimumWidth(ui::scaled_px(260));
+    p->setMaximumWidth(ui::scaled_px(450));
     p->setStyleSheet(
         QString("background:%1;border-left:1px solid %2;").arg(ui::colors::BG_SURFACE(), ui::colors::BORDER_DIM()));
     auto* vl = new QVBoxLayout(p);

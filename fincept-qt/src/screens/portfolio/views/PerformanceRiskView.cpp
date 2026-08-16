@@ -46,7 +46,7 @@ void PerformanceRiskView::build_ui() {
 
     for (const auto& p : kPeriods) {
         auto* btn = new QPushButton(p);
-        btn->setFixedSize(32, 20);
+        btn->setFixedSize(ui::scaled_px(32), ui::scaled_px(20));
         btn->setCheckable(true);
         btn->setCursor(Qt::PointingHandCursor);
         btn->setStyleSheet(QString("QPushButton { background:transparent; color:%1; border:none;"
@@ -83,7 +83,7 @@ void PerformanceRiskView::build_ui() {
 
     // ── Risk metric cards ──────────────────────────────────────────────────────
     metrics_header_ = new QLabel(tr("  RISK METRICS"));
-    metrics_header_->setFixedHeight(24);
+    metrics_header_->setFixedHeight(ui::scaled_px(24));
     metrics_header_->setStyleSheet(QString("color:%1; font-size:10px; font-weight:700;"
                                            "letter-spacing:1px; background:%2;")
                                        .arg(ui::colors::TEXT_SECONDARY(), ui::colors::BG_SURFACE()));

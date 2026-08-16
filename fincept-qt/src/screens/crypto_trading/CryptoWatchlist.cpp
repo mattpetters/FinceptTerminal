@@ -57,7 +57,7 @@ CryptoWatchlist::CryptoWatchlist(QWidget* parent) : QWidget(parent) {
     // Header
     auto* header_widget = new QWidget(this);
     header_widget->setObjectName("cryptoWatchlistHeader");
-    header_widget->setFixedHeight(30);
+    header_widget->setFixedHeight(ui::scaled_px(30));
     auto* header_layout = new QHBoxLayout(header_widget);
     header_layout->setContentsMargins(8, 0, 8, 0);
 
@@ -75,7 +75,7 @@ CryptoWatchlist::CryptoWatchlist(QWidget* parent) : QWidget(parent) {
     filter_edit_ = new QLineEdit;
     filter_edit_->setObjectName("cryptoWatchlistSearch");
     filter_edit_->setPlaceholderText(tr("Search..."));
-    filter_edit_->setFixedHeight(24);
+    filter_edit_->setFixedHeight(ui::scaled_px(24));
     connect(filter_edit_, &QLineEdit::textChanged, this, &CryptoWatchlist::on_filter_changed);
     layout->addWidget(filter_edit_);
 

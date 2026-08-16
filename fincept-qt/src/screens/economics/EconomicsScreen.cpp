@@ -182,7 +182,7 @@ void EconomicsScreen::build_ui() {
 
     // ── Header ────────────────────────────────────────────────────────────────
     header_ = new QWidget(this);
-    header_->setFixedHeight(40);
+    header_->setFixedHeight(ui::scaled_px(40));
     auto* hl = new QHBoxLayout(header_);
     hl->setContentsMargins(12, 0, 12, 0);
     hl->setSpacing(8);
@@ -202,7 +202,7 @@ void EconomicsScreen::build_ui() {
     scroll_->setAccessibleName(tr("Economics data source selector"));
     scroll_->setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
     scroll_->setVerticalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
-    scroll_->setFixedHeight(34);
+    scroll_->setFixedHeight(ui::scaled_px(34));
     scroll_->setWidgetResizable(true);
     scroll_->setFrameShape(QFrame::NoFrame);
 
@@ -219,7 +219,7 @@ void EconomicsScreen::build_ui() {
 
         auto* btn = new QPushButton(src.label);
         btn->setCheckable(true);
-        btn->setFixedHeight(26);
+        btn->setFixedHeight(ui::scaled_px(26));
         btn->setAccessibleName(tr("Data source: %1").arg(QString::fromUtf8(src.label)));
         btn->setToolTip(tr("Switch to the %1 data source").arg(QString::fromUtf8(src.label)));
 

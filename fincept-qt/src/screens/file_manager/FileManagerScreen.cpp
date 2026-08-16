@@ -234,7 +234,7 @@ void FileManagerScreen::build_quota_bar(QVBoxLayout* root) {
     quota_bar_->setRange(0, 1000);
     quota_bar_->setValue(0);
     quota_bar_->setTextVisible(false);
-    quota_bar_->setFixedHeight(6);
+    quota_bar_->setFixedHeight(ui::scaled_px(6));
     quota_bar_->setStyleSheet(QString("QProgressBar{background:%1;border:none;border-radius:3px;}"
                                       "QProgressBar::chunk{background:%2;border-radius:3px;}")
                                   .arg(colors::BORDER_DIM(), colors::AMBER()));
@@ -365,7 +365,7 @@ QWidget* FileManagerScreen::build_preview_panel() {
     hhl->addStretch();
 
     auto* close_btn = new QPushButton("✕");
-    close_btn->setFixedSize(20, 20);
+    close_btn->setFixedSize(ui::scaled_px(20), ui::scaled_px(20));
     close_btn->setCursor(Qt::PointingHandCursor);
     close_btn->setStyleSheet(QString("QPushButton{background:transparent;color:%1;border:none;font-size:12px;}"
                                      "QPushButton:hover{color:%2;}")
@@ -845,7 +845,7 @@ void FileManagerScreen::render_files() {
                 cl2->setContentsMargins(10, 8, 10, 8);
                 cl2->setSpacing(8);
                 auto* badge = new QLabel(s.icon);
-                badge->setFixedWidth(36);
+                badge->setFixedWidth(ui::scaled_px(36));
                 badge->setAlignment(Qt::AlignCenter);
                 badge->setStyleSheet(QString("color:%1;font-size:10px;font-weight:700;"
                                              "background:rgba(217,119,6,0.08);border:1px solid %2;"
@@ -938,7 +938,7 @@ void FileManagerScreen::render_files() {
         chk->setObjectName("FMCheck");
         chk->setCheckable(true);
         chk->setChecked(checked_ids_.contains(fid));
-        chk->setFixedSize(22, 22);
+        chk->setFixedSize(ui::scaled_px(22), ui::scaled_px(22));
         chk->setAccessibleName(tr("Select %1").arg(display_name));
         connect(chk, &QPushButton::toggled, this, [this, chk, fid](bool checked) {
             chk->setText(checked ? "☑" : "☐");
@@ -957,7 +957,7 @@ void FileManagerScreen::render_files() {
         QString type = file["type"].toString();
         auto* type_dot = new QLabel("[" + type.section('/', 1, 1).left(4).toUpper() + "]");
         type_dot->setObjectName("FMTypeBadge");
-        type_dot->setFixedWidth(46);
+        type_dot->setFixedWidth(ui::scaled_px(46));
         QPalette badge_pal = type_dot->palette();
         badge_pal.setColor(QPalette::WindowText, QColor(file_type_color(type)));
         type_dot->setPalette(badge_pal);
@@ -993,7 +993,7 @@ void FileManagerScreen::render_files() {
         auto* preview_btn = new QPushButton(tr("PREVIEW"));
         preview_btn->setObjectName("FMPreview");
         preview_btn->setCursor(Qt::PointingHandCursor);
-        preview_btn->setFixedHeight(26);
+        preview_btn->setFixedHeight(ui::scaled_px(26));
         preview_btn->setAccessibleName(tr("Preview %1").arg(display_name));
         connect(preview_btn, &QPushButton::clicked, this, [this, fid]() { show_preview(fid); });
         hl->addWidget(info, 1);
@@ -1005,7 +1005,7 @@ void FileManagerScreen::render_files() {
             auto* open_btn = new QPushButton(open_with_label(type));
             open_btn->setObjectName("FMOpenWith");
             open_btn->setCursor(Qt::PointingHandCursor);
-            open_btn->setFixedHeight(26);
+            open_btn->setFixedHeight(ui::scaled_px(26));
             open_btn->setAccessibleName(tr("Open %1 in the matching screen").arg(display_name));
             connect(open_btn, &QPushButton::clicked, this, [this, fid]() { open_with(fid); });
             hl->addWidget(open_btn);
@@ -1015,7 +1015,7 @@ void FileManagerScreen::render_files() {
         auto* dl_btn = new QPushButton(tr("SAVE"));
         dl_btn->setObjectName("FMSave");
         dl_btn->setCursor(Qt::PointingHandCursor);
-        dl_btn->setFixedSize(54, 26);
+        dl_btn->setFixedSize(ui::scaled_px(54), ui::scaled_px(26));
         dl_btn->setAccessibleName(tr("Save a copy of %1").arg(display_name));
         connect(dl_btn, &QPushButton::clicked, this, [this, fid]() { download_file(fid); });
         hl->addWidget(dl_btn);
@@ -1024,7 +1024,7 @@ void FileManagerScreen::render_files() {
         auto* del_btn = new QPushButton(tr("DEL"));
         del_btn->setObjectName("FMDelete");
         del_btn->setCursor(Qt::PointingHandCursor);
-        del_btn->setFixedSize(44, 26);
+        del_btn->setFixedSize(ui::scaled_px(44), ui::scaled_px(26));
         del_btn->setAccessibleName(tr("Delete %1").arg(display_name));
         connect(del_btn, &QPushButton::clicked, this, [this, fid]() { delete_file(fid); });
         hl->addWidget(del_btn);

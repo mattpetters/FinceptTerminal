@@ -20,7 +20,7 @@ using namespace fincept::trading;
 BroadcastOrderDialog::BroadcastOrderDialog(const trading::UnifiedOrder& order, QWidget* parent)
     : QDialog(parent), order_(order) {
     setWindowTitle(tr("Broadcast Order"));
-    setMinimumSize(450, 380);
+    setMinimumSize(ui::scaled_px(450), ui::scaled_px(380));
     setStyleSheet(QString("QDialog { background: %1; color: %2; }"
                           "QCheckBox { color: %2; font-size: 12px; spacing: 6px; }"
                           "QCheckBox::indicator { width: 14px; height: 14px; }"

@@ -3,6 +3,7 @@
 
 #include "core/logging/Logger.h"
 #include "ui/notifications/NotificationService.h" // ToastService
+#include "ui/theme/Theme.h"
 
 #include <QApplication>
 #include <QGuiApplication>
@@ -104,7 +105,7 @@ void DesktopNotifier::show_inapp(const QString& title, const QString& body, int 
     if (!toast_) {
         toast_ = new QWidget(nullptr, Qt::ToolTip | Qt::FramelessWindowHint | Qt::WindowStaysOnTopHint);
         toast_->setAttribute(Qt::WA_ShowWithoutActivating);
-        toast_->setFixedWidth(360);
+        toast_->setFixedWidth(ui::scaled_px(360));
         auto* lay = new QVBoxLayout(toast_);
         lay->setContentsMargins(14, 12, 14, 12);
         toast_lbl_ = new QLabel(toast_);

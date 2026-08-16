@@ -178,7 +178,7 @@ void OrderBookMiniWidget::populate(const QVector<trading::BrokerOrderInfo>& rows
         cancel_btn->setToolTip(tr("Cancel order %1").arg(o.order_id));
         cancel_btn->setAccessibleName(tr("Cancel order %1").arg(o.order_id));
         cancel_btn->setCursor(Qt::PointingHandCursor);
-        cancel_btn->setFixedHeight(18);
+        cancel_btn->setFixedHeight(ui::scaled_px(18));
         const QString oid = o.order_id;
         connect(cancel_btn, &QPushButton::clicked, this, [this, oid]() { cancel_order(oid); });
         table_->setCellWidget(i, 5, cancel_btn);

@@ -397,7 +397,7 @@ ReportBuilderScreen::~ReportBuilderScreen() {
 
 QWidget* ReportBuilderScreen::build_toolbar() {
     auto* bar = new QWidget(this);
-    bar->setFixedHeight(36);
+    bar->setFixedHeight(ui::scaled_px(36));
     bar->setStyleSheet(QString("background: %1;").arg(ui::colors::HEADER()));
 
     auto* hl = new QHBoxLayout(bar);
@@ -406,7 +406,7 @@ QWidget* ReportBuilderScreen::build_toolbar() {
 
     auto make_panel_toggle = [&](const char* glyph, const QString& tooltip, const char* shortcut) {
         auto* b = new QPushButton(glyph);
-        b->setFixedSize(26, 26);
+        b->setFixedSize(ui::scaled_px(26), ui::scaled_px(26));
         b->setCursor(Qt::PointingHandCursor);
         b->setToolTip(tooltip);
         if (shortcut)
@@ -432,7 +432,7 @@ QWidget* ReportBuilderScreen::build_toolbar() {
 
     auto make_btn = [&](const QString& text) {
         auto* b = new QPushButton(text);
-        b->setFixedHeight(26);
+        b->setFixedHeight(ui::scaled_px(26));
         hl->addWidget(b);
         return b;
     };

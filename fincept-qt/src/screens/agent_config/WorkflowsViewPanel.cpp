@@ -87,8 +87,8 @@ void WorkflowsViewPanel::build_ui() {
 
 QWidget* WorkflowsViewPanel::build_catalog_panel() {
     auto* p = new QWidget(this);
-    p->setMinimumWidth(170);
-    p->setMaximumWidth(250);
+    p->setMinimumWidth(ui::scaled_px(170));
+    p->setMaximumWidth(ui::scaled_px(250));
     p->setStyleSheet(
         QString("background:%1;border-right:1px solid %2;").arg(ui::colors::BG_SURFACE(), ui::colors::BORDER_DIM()));
     auto* vl = new QVBoxLayout(p);
@@ -97,7 +97,7 @@ QWidget* WorkflowsViewPanel::build_catalog_panel() {
 
     // Header
     auto* hdr = new QWidget(this);
-    hdr->setFixedHeight(34);
+    hdr->setFixedHeight(ui::scaled_px(34));
     hdr->setStyleSheet(
         QString("background:%1;border-bottom:1px solid %2;").arg(ui::colors::BG_RAISED(), ui::colors::BORDER_DIM()));
     auto* hl = new QHBoxLayout(hdr);
@@ -175,7 +175,7 @@ QWidget* WorkflowsViewPanel::build_params_panel() {
 
     // Header
     auto* hdr = new QWidget(this);
-    hdr->setFixedHeight(34);
+    hdr->setFixedHeight(ui::scaled_px(34));
     hdr->setStyleSheet(
         QString("background:%1;border-bottom:1px solid %2;").arg(ui::colors::BG_RAISED(), ui::colors::BORDER_DIM()));
     auto* hl = new QHBoxLayout(hdr);
@@ -231,7 +231,7 @@ QWidget* WorkflowsViewPanel::build_params_panel() {
         sl->addWidget(symbol_label_);
         symbol_input_ = new QLineEdit;
         symbol_input_->setPlaceholderText(tr("e.g. AAPL"));
-        symbol_input_->setMaximumWidth(110);
+        symbol_input_->setMaximumWidth(ui::scaled_px(110));
         symbol_input_->setStyleSheet(
             QString("background:%1;color:%2;border:1px solid %3;padding:3px 6px;font-size:12px;")
                 .arg(ui::colors::BG_RAISED(), ui::colors::TEXT_PRIMARY(), ui::colors::BORDER_MED()));
@@ -253,7 +253,7 @@ QWidget* WorkflowsViewPanel::build_params_panel() {
         ql->addWidget(query_label_);
         query_input_ = new QTextEdit;
         query_input_->setPlaceholderText(tr("Enter query for this workflow..."));
-        query_input_->setFixedHeight(90);
+        query_input_->setFixedHeight(ui::scaled_px(90));
         query_input_->setStyleSheet(
             QString("QTextEdit{background:%1;color:%2;border:1px solid %3;padding:6px;font-size:12px;}")
                 .arg(ui::colors::BG_RAISED(), ui::colors::TEXT_PRIMARY(), ui::colors::BORDER_MED()));
@@ -296,7 +296,7 @@ QWidget* WorkflowsViewPanel::build_output_panel() {
 
     // Header
     auto* hdr = new QWidget(this);
-    hdr->setFixedHeight(34);
+    hdr->setFixedHeight(ui::scaled_px(34));
     hdr->setStyleSheet(
         QString("background:%1;border-bottom:1px solid %2;").arg(ui::colors::BG_RAISED(), ui::colors::BORDER_DIM()));
     auto* hl = new QHBoxLayout(hdr);
@@ -324,7 +324,7 @@ QWidget* WorkflowsViewPanel::build_output_panel() {
 
     log_display_ = new QTextEdit;
     log_display_->setReadOnly(true);
-    log_display_->setFixedHeight(110);
+    log_display_->setFixedHeight(ui::scaled_px(110));
     log_display_->setStyleSheet(
         QString("QTextEdit{background:%1;color:%2;border:1px solid %3;padding:6px;font-size:11px;}"
                 "QScrollBar:vertical{background:%1;width:5px;border:none;}"

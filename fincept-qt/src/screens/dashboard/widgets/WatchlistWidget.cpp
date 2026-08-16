@@ -30,7 +30,7 @@ WatchlistWidget::WatchlistWidget(QWidget* parent)
     irl->addWidget(symbols_input_, 1);
 
     go_btn_ = new QPushButton(tr("GO"));
-    go_btn_->setFixedWidth(32);
+    go_btn_->setFixedWidth(ui::scaled_px(32));
     go_btn_->setAccessibleName(tr("Apply watchlist symbols"));
     connect(go_btn_, &QPushButton::clicked, this, &WatchlistWidget::commit_symbols);
     // Enter in the symbol box is the same action as clicking GO.

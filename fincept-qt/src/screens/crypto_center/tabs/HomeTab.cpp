@@ -120,7 +120,7 @@ void HomeTab::build_ui() {
 
         auto* head = new QWidget(wallet_panel_);
         head->setObjectName(QStringLiteral("homeTabPanelHead"));
-        head->setFixedHeight(34);
+        head->setFixedHeight(ui::scaled_px(34));
         auto* head_l = new QHBoxLayout(head);
         head_l->setContentsMargins(12, 0, 12, 0);
         head_l->setSpacing(0);
@@ -142,7 +142,7 @@ void HomeTab::build_ui() {
             auto* row = new QWidget(body);
             row->setObjectName(QStringLiteral("homeTabRow"));
             row->setProperty("isLast", last);
-            row->setFixedHeight(32);
+            row->setFixedHeight(ui::scaled_px(32));
             auto* rl = new QHBoxLayout(row);
             rl->setContentsMargins(12, 0, 12, 0);
             rl->setSpacing(8);
@@ -163,17 +163,17 @@ void HomeTab::build_ui() {
 
         auto* btn_row = new QWidget(wallet_panel_);
         btn_row->setObjectName(QStringLiteral("homeTabPanelFoot"));
-        btn_row->setFixedHeight(40);
+        btn_row->setFixedHeight(ui::scaled_px(40));
         auto* br_l = new QHBoxLayout(btn_row);
         br_l->setContentsMargins(10, 6, 10, 6);
         br_l->setSpacing(6);
         copy_button_ = new QPushButton(tr("COPY ADDRESS"), btn_row);
         copy_button_->setObjectName(QStringLiteral("homeTabButton"));
-        copy_button_->setFixedHeight(26);
+        copy_button_->setFixedHeight(ui::scaled_px(26));
         copy_button_->setCursor(Qt::PointingHandCursor);
         disconnect_button_ = new QPushButton(tr("DISCONNECT"), btn_row);
         disconnect_button_->setObjectName(QStringLiteral("homeTabDangerButton"));
-        disconnect_button_->setFixedHeight(26);
+        disconnect_button_->setFixedHeight(ui::scaled_px(26));
         disconnect_button_->setCursor(Qt::PointingHandCursor);
         br_l->addWidget(copy_button_);
         br_l->addStretch(1);
@@ -193,7 +193,7 @@ void HomeTab::build_ui() {
 
         auto* head = new QWidget(balance_panel_);
         head->setObjectName(QStringLiteral("homeTabPanelHead"));
-        head->setFixedHeight(34);
+        head->setFixedHeight(ui::scaled_px(34));
         auto* head_l = new QHBoxLayout(head);
         head_l->setContentsMargins(12, 0, 12, 0);
         head_l->setSpacing(8);
@@ -204,12 +204,12 @@ void HomeTab::build_ui() {
         mode_poll_button_ = new QPushButton(tr("POLL"), head);
         mode_poll_button_->setObjectName(QStringLiteral("homeTabToggle"));
         mode_poll_button_->setCheckable(true);
-        mode_poll_button_->setFixedHeight(22);
+        mode_poll_button_->setFixedHeight(ui::scaled_px(22));
         mode_poll_button_->setCursor(Qt::PointingHandCursor);
         mode_stream_button_ = new QPushButton(tr("STREAM"), head);
         mode_stream_button_->setObjectName(QStringLiteral("homeTabToggle"));
         mode_stream_button_->setCheckable(true);
-        mode_stream_button_->setFixedHeight(22);
+        mode_stream_button_->setFixedHeight(ui::scaled_px(22));
         mode_stream_button_->setCursor(Qt::PointingHandCursor);
         mode_group_ = new QButtonGroup(this);
         mode_group_->setExclusive(true);
@@ -236,7 +236,7 @@ void HomeTab::build_ui() {
         body_l->setSpacing(0);
 
         holdings_table_ = new panels::HoldingsTable(body);
-        holdings_table_->setMinimumHeight(220);
+        holdings_table_->setMinimumHeight(ui::scaled_px(220));
         connect(holdings_table_, &panels::HoldingsTable::select_token, this,
                 [this](const QString& mint) { emit select_token(mint); });
         body_l->addWidget(holdings_table_, 1);
@@ -261,14 +261,14 @@ void HomeTab::build_ui() {
         // Foot: REFRESH button.
         auto* foot = new QWidget(balance_panel_);
         foot->setObjectName(QStringLiteral("homeTabPanelFoot"));
-        foot->setFixedHeight(40);
+        foot->setFixedHeight(ui::scaled_px(40));
         auto* fl = new QHBoxLayout(foot);
         fl->setContentsMargins(10, 6, 10, 6);
         fl->setSpacing(6);
         fl->addStretch(1);
         refresh_button_ = new QPushButton(tr("REFRESH"), foot);
         refresh_button_->setObjectName(QStringLiteral("homeTabButton"));
-        refresh_button_->setFixedHeight(26);
+        refresh_button_->setFixedHeight(ui::scaled_px(26));
         refresh_button_->setCursor(Qt::PointingHandCursor);
         fl->addWidget(refresh_button_);
         outer->addWidget(foot);
@@ -288,7 +288,7 @@ void HomeTab::build_ui() {
 
         auto* head = new QWidget(roadmap_panel_);
         head->setObjectName(QStringLiteral("homeTabPanelHead"));
-        head->setFixedHeight(34);
+        head->setFixedHeight(ui::scaled_px(34));
         auto* head_l = new QHBoxLayout(head);
         head_l->setContentsMargins(12, 0, 12, 0);
         head_l->setSpacing(0);

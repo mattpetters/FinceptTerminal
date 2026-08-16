@@ -63,7 +63,7 @@ QString AddWidgetDialog::icon_for_widget(const QString& type_id) {
 
 AddWidgetDialog::AddWidgetDialog(QWidget* parent) : QDialog(parent) {
     setWindowTitle(tr("Add Widget"));
-    setFixedSize(620, 520);
+    setFixedSize(ui::scaled_px(620), ui::scaled_px(520));
     setStyleSheet(QString("QDialog { background: %1; }").arg(ui::colors::BG_BASE()));
 
     auto* root = new QVBoxLayout(this);
@@ -86,7 +86,7 @@ AddWidgetDialog::AddWidgetDialog(QWidget* parent) : QDialog(parent) {
     // ── Search ──
     search_bar_ = new QLineEdit;
     search_bar_->setPlaceholderText(tr("Search widgets..."));
-    search_bar_->setFixedHeight(30);
+    search_bar_->setFixedHeight(ui::scaled_px(30));
     search_bar_->setStyleSheet(
         QString("QLineEdit { background: %1; border: 1px solid %2; color: %3; "
                 "padding: 4px 10px; font-size:" + ui::fs(11) + "; border-radius: 2px; }"
@@ -123,7 +123,7 @@ AddWidgetDialog::AddWidgetDialog(QWidget* parent) : QDialog(parent) {
     bot->addStretch();
 
     cancel_btn_ = new QPushButton(tr("CANCEL"));
-    cancel_btn_->setFixedSize(90, 30);
+    cancel_btn_->setFixedSize(ui::scaled_px(90), ui::scaled_px(30));
     cancel_btn_->setCursor(Qt::PointingHandCursor);
     cancel_btn_->setStyleSheet(
         QString("QPushButton { background: %1; border: 1px solid %2; color: %3; "
@@ -134,7 +134,7 @@ AddWidgetDialog::AddWidgetDialog(QWidget* parent) : QDialog(parent) {
     bot->addWidget(cancel_btn_);
 
     add_btn_ = new QPushButton(tr("ADD WIDGET"));
-    add_btn_->setFixedSize(110, 30);
+    add_btn_->setFixedSize(ui::scaled_px(110), ui::scaled_px(30));
     add_btn_->setCursor(Qt::PointingHandCursor);
     add_btn_->setEnabled(false);
     add_btn_->setStyleSheet(QString("QPushButton { background: %1; color: %4; border: none; "
@@ -200,7 +200,7 @@ void AddWidgetDialog::build_category_bar(QVBoxLayout* root) {
         const QString label = (cat == QLatin1String("All")) ? tr("All") : WidgetRegistry::category_tr(cat);
         auto* btn = new QPushButton(label.toUpper());
         btn->setCheckable(true);
-        btn->setFixedHeight(24);
+        btn->setFixedHeight(ui::scaled_px(24));
         btn->setCursor(Qt::PointingHandCursor);
 
         QString accent = (cat == QLatin1String("All")) ? ui::colors::AMBER() : accent_for_category(cat);
@@ -382,7 +382,7 @@ void AddWidgetDialog::populate_cards(const QString& filter, const QString& categ
         card->setProperty("wtype", meta.type_id);
         card->setProperty("wcat", meta.category);
         card->setCursor(Qt::PointingHandCursor);
-        card->setFixedHeight(72);
+        card->setFixedHeight(ui::scaled_px(72));
         card->setStyleSheet(QString("QWidget#widgetCard { background: %1; border: 1px solid %2; border-radius: 3px; }"
                                     "QWidget#widgetCard:hover { background: %3; border-color: %4; }")
                                 .arg(ui::colors::BG_SURFACE(), ui::colors::BORDER_DIM(), ui::colors::BG_HOVER(),
@@ -394,7 +394,7 @@ void AddWidgetDialog::populate_cards(const QString& filter, const QString& categ
 
         // ── Left: icon + accent stripe ──
         auto* icon_frame = new QWidget(this);
-        icon_frame->setFixedSize(36, 36);
+        icon_frame->setFixedSize(ui::scaled_px(36), ui::scaled_px(36));
         icon_frame->setStyleSheet(
             QString("background: %1; border: 1px solid %2; border-radius: 3px;").arg(ui::colors::BG_BASE(), accent));
 
@@ -430,7 +430,7 @@ void AddWidgetDialog::populate_cards(const QString& filter, const QString& categ
         // ── Right: category badge ──
         auto* badge = new QLabel(cat_tr.toUpper());
         badge->setAlignment(Qt::AlignCenter);
-        badge->setFixedHeight(16);
+        badge->setFixedHeight(ui::scaled_px(16));
         badge->setStyleSheet(QString("color: %1; font-size:" + ui::fs(8) + "; font-weight: bold; letter-spacing: 0.5px; "
                                      "background: %2; border: 1px solid %1; border-radius: 2px; "
                                      "padding: 1px 6px;")

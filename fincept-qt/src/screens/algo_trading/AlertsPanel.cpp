@@ -128,7 +128,7 @@ void AlertsPanel::build_ui() {
     vl->addWidget(sym_title_);
 
     symbols_input_ = new fincept::ui::algo::SymbolChipInput(content);
-    symbols_input_->setMinimumHeight(54);
+    symbols_input_->setMinimumHeight(ui::scaled_px(54));
     vl->addWidget(symbols_input_);
     connect(symbols_input_, &fincept::ui::algo::SymbolChipInput::price_resolved, this,
             [this](const QString& s, double px) { prefill_close_from_price(s, px); });
@@ -229,7 +229,7 @@ void AlertsPanel::build_ui() {
 
     save_btn_ = new QPushButton(tr("SAVE WATCH"), content);
     save_btn_->setCursor(Qt::PointingHandCursor);
-    save_btn_->setFixedHeight(36);
+    save_btn_->setFixedHeight(ui::scaled_px(36));
     save_btn_->setStyleSheet(
         QString("QPushButton { background:rgba(255,196,0,0.1); color:#FFC400;"
                 " border:1px solid #FFC400; font-size:%1px; font-weight:700; %2 padding:6px 24px; }"
@@ -258,7 +258,7 @@ void AlertsPanel::build_ui() {
     watches_table_->setColumnWidth(4, 130);
     watches_table_->setEditTriggers(QAbstractItemView::NoEditTriggers);
     watches_table_->verticalHeader()->setVisible(false);
-    watches_table_->setMinimumHeight(160);
+    watches_table_->setMinimumHeight(ui::scaled_px(160));
     watches_table_->setStyleSheet(
         QString("QTableWidget { background:%1; border:1px solid %2;"
                 " gridline-color:%2; font-size:%3px; font-family:%4; color:%5; }"
@@ -299,7 +299,7 @@ void AlertsPanel::build_ui() {
     history_table_->setColumnWidth(1, 120);
     history_table_->setEditTriggers(QAbstractItemView::NoEditTriggers);
     history_table_->verticalHeader()->setVisible(false);
-    history_table_->setMinimumHeight(120);
+    history_table_->setMinimumHeight(ui::scaled_px(120));
     history_table_->setStyleSheet(watches_table_->styleSheet());
     vl->addWidget(history_table_);
 

@@ -79,7 +79,7 @@ PortfolioMonitorScreen::PortfolioMonitorScreen(QWidget* parent) : QWidget(parent
     // Embedded as a splitter column — must be free to shrink. Children (scroll
     // areas + interactive tree columns) all tolerate narrow widths, so the
     // panel never forces the parent window wider than the screen.
-    setMinimumWidth(280);
+    setMinimumWidth(ui::scaled_px(280));
 
     auto* layout = new QVBoxLayout(this);
     layout->setContentsMargins(8, 8, 8, 8);
@@ -157,7 +157,7 @@ QWidget* PortfolioMonitorScreen::build_summary_bar() {
     // float window and the reparenting; this button only signals intent.
     float_btn_ = new QPushButton(QStringLiteral("⧉"));
     float_btn_->setCursor(Qt::PointingHandCursor);
-    float_btn_->setFixedSize(24, 24);
+    float_btn_->setFixedSize(ui::scaled_px(24), ui::scaled_px(24));
     float_btn_->setToolTip(tr("Detach into its own window"));
     float_btn_->setStyleSheet("QPushButton{background:transparent;border:1px solid #2a2a2a;color:#808080;"
                               "font-size:13px;}QPushButton:hover{color:#e5e5e5;border-color:#d97706;}");
@@ -175,7 +175,7 @@ QWidget* PortfolioMonitorScreen::build_summary_bar() {
     mode_btn_ = new QPushButton(tr("PAPER"));
     mode_btn_->setCheckable(true); // checked == LIVE
     mode_btn_->setCursor(Qt::PointingHandCursor);
-    mode_btn_->setFixedHeight(24);
+    mode_btn_->setFixedHeight(ui::scaled_px(24));
     connect(mode_btn_, &QPushButton::toggled, this, &PortfolioMonitorScreen::on_mode_toggled);
     h->addWidget(mode_btn_);
 

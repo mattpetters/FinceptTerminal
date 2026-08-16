@@ -121,7 +121,7 @@ QWidget* PortfolioOptimizationView::build_optimize_tab() {
         config->addWidget(label_slot);
         auto* cb = new QComboBox;
         cb->addItems(items);
-        cb->setFixedHeight(24);
+        cb->setFixedHeight(ui::scaled_px(24));
         cb->setStyleSheet(QString("QComboBox { background:%1; color:%2; border:1px solid %3;"
                                   "  padding:0 8px; font-size:10px; }"
                                   "QComboBox::drop-down { border:none; }"
@@ -144,7 +144,7 @@ QWidget* PortfolioOptimizationView::build_optimize_tab() {
     config->addStretch();
 
     run_btn_ = new QPushButton(tr("\u25B6 RUN OPTIMIZATION"));
-    run_btn_->setFixedHeight(26);
+    run_btn_->setFixedHeight(ui::scaled_px(26));
     run_btn_->setCursor(Qt::PointingHandCursor);
     run_btn_->setStyleSheet(QString("QPushButton { background:%1; color:%5; border:none;"
                                     "  padding:0 16px; font-size:10px; font-weight:700; }"
@@ -220,7 +220,7 @@ QWidget* PortfolioOptimizationView::build_allocation_tab() {
 
     alloc_chart_ = new QChartView(chart);
     alloc_chart_->setRenderHint(QPainter::Antialiasing);
-    alloc_chart_->setFixedSize(220, 220);
+    alloc_chart_->setFixedSize(ui::scaled_px(220), ui::scaled_px(220));
     alloc_chart_->setStyleSheet("border:none; background:transparent;");
     layout->addWidget(alloc_chart_);
 

@@ -55,7 +55,7 @@ void ReportBuilderScreen::show_recent_dialog() {
 
     auto* dlg = new QDialog(this);
     dlg->setWindowTitle(tr("Recent Reports"));
-    dlg->setMinimumWidth(500);
+    dlg->setMinimumWidth(ui::scaled_px(500));
     dlg->setStyleSheet(QString("QDialog { background: %1; color: %2; }"
                                "QListWidget { background: %3; color: %2; border: 1px solid %4; }"
                                "QListWidget::item { padding: 6px; }"
@@ -156,7 +156,7 @@ void ReportBuilderScreen::show_template_dialog() {
 
     auto* dlg = new QDialog(this);
     dlg->setWindowTitle(tr("Report Templates"));
-    dlg->setMinimumSize(680, 520);
+    dlg->setMinimumSize(ui::scaled_px(680), ui::scaled_px(520));
     dlg->setStyleSheet(QString("QDialog    { background: %1; color: %2; }"
                                "QListWidget { background: %3; color: %2; border: 1px solid %4; }"
                                "QListWidget::item { padding: 6px 8px; font-size: 12px; }"
@@ -172,7 +172,7 @@ void ReportBuilderScreen::show_template_dialog() {
     hl->setContentsMargins(0, 0, 0, 0);
 
     auto* left = new QWidget(this);
-    left->setMinimumWidth(280);
+    left->setMinimumWidth(ui::scaled_px(280));
     auto* lvl = new QVBoxLayout(left);
     lvl->setContentsMargins(12, 12, 8, 12);
     lvl->setSpacing(6);
@@ -209,7 +209,7 @@ void ReportBuilderScreen::show_template_dialog() {
     hl->addWidget(sep);
 
     auto* right = new QWidget(this);
-    right->setMinimumWidth(280);
+    right->setMinimumWidth(ui::scaled_px(280));
     auto* rvl = new QVBoxLayout(right);
     rvl->setContentsMargins(12, 12, 12, 12);
     rvl->setSpacing(8);
@@ -260,7 +260,7 @@ void ReportBuilderScreen::show_theme_dialog() {
 
     auto* dlg = new QDialog(this);
     dlg->setWindowTitle(tr("Report Theme"));
-    dlg->setMinimumWidth(380);
+    dlg->setMinimumWidth(ui::scaled_px(380));
     dlg->setStyleSheet(
         QString("QDialog { background: %1; color: %2; }"
                 "QComboBox, QPushButton { background: %3; color: %2; border: 1px solid %4; padding: 4px 8px; }"
@@ -280,7 +280,7 @@ void ReportBuilderScreen::show_theme_dialog() {
     vl->addWidget(combo);
 
     auto* preview_lbl = new QLabel;
-    preview_lbl->setFixedHeight(40);
+    preview_lbl->setFixedHeight(ui::scaled_px(40));
     preview_lbl->setAlignment(Qt::AlignCenter);
     auto update_preview = [preview_lbl, theme_names](int idx) {
         const auto t = rep::themes::by_name(theme_names.value(idx));
@@ -310,7 +310,7 @@ void ReportBuilderScreen::show_metadata_dialog() {
 
     auto* dlg = new QDialog(this);
     dlg->setWindowTitle(tr("Report Metadata"));
-    dlg->setMinimumWidth(420);
+    dlg->setMinimumWidth(ui::scaled_px(420));
     dlg->setStyleSheet(QString("QDialog { background: %1; color: %2; }"
                                "QLineEdit { background: %3; color: %2; border: 1px solid %4; padding: 4px; }"
                                "QLabel { background: transparent; color: %2; }"
