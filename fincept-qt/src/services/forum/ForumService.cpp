@@ -13,6 +13,7 @@
 #include <QNetworkRequest>
 #include <QUrl>
 #include <QUrlQuery>
+#include "ui/theme/Theme.h"
 
 static constexpr int kCategoriesTtlSec = 5 * 60;
 static constexpr int kStatsTtlSec = 2 * 60;
@@ -176,7 +177,7 @@ ForumProfile ForumService::parse_profile(const QJsonObject& o) {
     p.username = pobj.value("username").toString();
     p.display_name = pobj.value("display_name").toString();
     p.bio = pobj.value("bio").toString();
-    p.avatar_color = pobj.value("avatar_color").toString("#d97706");
+    p.avatar_color = pobj.value("avatar_color").toString(fincept::ui::colors::AMBER());
     p.signature = pobj.value("signature").toString();
     p.reputation = pobj.value("reputation").toInt();
     p.posts_count = pobj.value("posts_count").toInt();

@@ -9,6 +9,7 @@ using fincept::python::PythonRunner;
 #include <QJsonArray>
 #include <QJsonDocument>
 #include <QUrl>
+#include "ui/theme/Theme.h"
 
 namespace fincept::workflow {
 
@@ -42,7 +43,7 @@ void register_integration_nodes(NodeRegistry& registry) {
         .category = "Files",
         .description = "Generate PDF report from data",
         .icon_text = "F",
-        .accent_color = "#525252",
+        .accent_color = fincept::ui::colors::TEXT_TERTIARY(),
         .version = 1,
         .inputs = {{"input_0", "Data In", PortDirection::Input, ConnectionType::Main}},
         .outputs = {{"output_main", "Main", PortDirection::Output, ConnectionType::Main}},
@@ -63,7 +64,7 @@ void register_integration_nodes(NodeRegistry& registry) {
         .category = "Files",
         .description = "Generate chart as PNG image",
         .icon_text = "F",
-        .accent_color = "#525252",
+        .accent_color = fincept::ui::colors::TEXT_TERTIARY(),
         .version = 1,
         .inputs = {{"input_0", "Data In", PortDirection::Input, ConnectionType::Main}},
         .outputs = {{"output_main", "Main", PortDirection::Output, ConnectionType::Main}},
@@ -90,7 +91,7 @@ void register_integration_nodes(NodeRegistry& registry) {
         .category = "Utilities",
         .description = "Read/write local .xlsx/.csv or Google Sheets (public/private)",
         .icon_text = "#",
-        .accent_color = "#16a34a",
+        .accent_color = fincept::ui::colors::POSITIVE(),
         .version = 3,
         .inputs = {{"input_0", "Data In", PortDirection::Input, ConnectionType::Main}},
         .outputs = {{"output_main", "Main", PortDirection::Output, ConnectionType::Main}},
@@ -151,7 +152,7 @@ void register_integration_nodes(NodeRegistry& registry) {
         .category = "Utilities",
         .description = "REST API call with authentication",
         .icon_text = "#",
-        .accent_color = "#808080",
+        .accent_color = fincept::ui::colors::TEXT_SECONDARY(),
         .version = 1,
         .inputs = {{"input_0", "Data In", PortDirection::Input, ConnectionType::Main}},
         .outputs = {{"output_main", "Main", PortDirection::Output, ConnectionType::Main}},

@@ -30,9 +30,9 @@ namespace fincept::screens {
 
 // ── Palette for multi-series charts ──────────────────────────────────────────
 static const QStringList k_series_colors = {
-    "#0891b2", // cyan
-    "#d97706", // amber
-    "#16a34a", // green
+    fincept::ui::colors::CYAN(), // cyan
+    fincept::ui::colors::AMBER(), // amber
+    fincept::ui::colors::POSITIVE(), // green
     "#8b5cf6", // purple
     "#f97316", // orange
     "#ec4899", // pink

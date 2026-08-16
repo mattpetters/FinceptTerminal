@@ -22,10 +22,10 @@ namespace fincept::screens {
 
 // 16 sector colors
 static const QColor kSectorColors[] = {
-    QColor("#0891b2"), // Technology
-    QColor("#16a34a"), // Healthcare
-    QColor("#d97706"), // Financial Services
-    QColor("#ca8a04"), // Energy
+    QColor(fincept::ui::colors::CYAN()), // Technology
+    QColor(fincept::ui::colors::POSITIVE()), // Healthcare
+    QColor(fincept::ui::colors::AMBER()), // Financial Services
+    QColor(fincept::ui::colors::WARNING()), // Energy
     QColor("#9333ea"), // Consumer Cyclical
     QColor("#84cc16"), // Real Estate
     QColor("#0d9488"), // Utilities

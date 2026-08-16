@@ -193,7 +193,7 @@ void TreasuryPanel::apply_theme() {
                            // spare arg shifts every later colour by one and
                            // warns "Argument missing" for the overflow.
                            .arg(BORDER_BRIGHT(),            // %10
-                                QStringLiteral("#78350f")); // %11 darker amber
+                                fincept::ui::colors::AMBER_DIM()); // %11 darker amber
 
     setStyleSheet(ss);
 }

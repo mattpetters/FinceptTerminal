@@ -6,12 +6,12 @@
 namespace { // forward-declare default theme for constructor use
 static fincept::screens::ReportTheme default_canvas_theme() {
     return {"Light Professional",
-            "#1a1a1a",
-            "#d97706",
-            "#ffffff",
-            "#333333",
+            fincept::ui::colors::BORDER_DIM(),
+            fincept::ui::colors::AMBER(),
+            fincept::ui::colors::TEXT_ON_ACCENT(),
+            fincept::ui::colors::BORDER_BRIGHT(),
             "#f0f0f0",
-            "#1a1a1a",
+            fincept::ui::colors::BORDER_DIM(),
             "#f5f5f5",
             "#f9f9f9",
             "#666666",
@@ -111,8 +111,8 @@ static QString render_chart_to_file(const QString& chart_type, const QString& ti
             slice->setLabelFont(lf);
         }
         // Colour slices with accent + variations
-        const QStringList palette = {"#d97706", "#3b82f6", "#16a34a", "#dc2626",
-                                     "#7c3aed", "#0891b2", "#ea580c", "#65a30d"};
+        const QStringList palette = {fincept::ui::colors::AMBER(), "#3b82f6", fincept::ui::colors::POSITIVE(), fincept::ui::colors::NEGATIVE(),
+                                     "#7c3aed", fincept::ui::colors::CYAN(), "#ea580c", "#65a30d"};
         for (int i = 0; i < series->slices().size(); ++i) {
             series->slices()[i]->setColor(QColor(palette[i % palette.size()]));
             series->slices()[i]->setLabelColor(text_col);
@@ -819,7 +819,7 @@ void DocumentCanvas::render(const QVector<ReportComponent>& components, const Re
                     bool negative = chg_pct.startsWith("-");
                     QTextCharFormat chg_fmt;
                     chg_fmt.setFontWeight(QFont::Bold);
-                    chg_fmt.setForeground(QColor(negative ? "#dc2626" : "#16a34a"));
+                    chg_fmt.setForeground(QColor(negative ? fincept::ui::colors::NEGATIVE() : fincept::ui::colors::POSITIVE()));
                     chg_fmt.setFontPointSize(12);
                     QString sign = (!negative && !chg_pct.startsWith("+")) ? "+" : "";
                     cursor.insertText(sign + chg_pct + "%", chg_fmt);
@@ -980,15 +980,15 @@ void DocumentCanvas::render(const QVector<ReportComponent>& components, const Re
             QString bg_col, border_col, icon;
             if (style == "success") {
                 bg_col = "#f0fdf4";
-                border_col = "#16a34a";
+                border_col = fincept::ui::colors::POSITIVE();
                 icon = "✓";
             } else if (style == "warning") {
                 bg_col = "#fffbeb";
-                border_col = "#d97706";
+                border_col = fincept::ui::colors::AMBER();
                 icon = "⚠";
             } else if (style == "danger") {
                 bg_col = "#fef2f2";
-                border_col = "#dc2626";
+                border_col = fincept::ui::colors::NEGATIVE();
                 icon = "✗";
             } else { // info
                 bg_col = "#eff6ff";
@@ -1076,7 +1076,7 @@ void DocumentCanvas::render(const QVector<ReportComponent>& components, const Re
                 bool neg = change_pct.startsWith('-');
                 QTextCharFormat c_fmt;
                 c_fmt.setFontPointSize(10);
-                c_fmt.setForeground(QColor(neg ? "#dc2626" : "#16a34a"));
+                c_fmt.setForeground(QColor(neg ? fincept::ui::colors::NEGATIVE() : fincept::ui::colors::POSITIVE()));
                 cursor.insertText(change_pct + "%  ", c_fmt);
             }
 

@@ -15,6 +15,7 @@
 #include <QString>
 #include <QStringList>
 #include <QVector>
+#include "ui/theme/Theme.h"
 
 namespace fincept::services::backtest {
 
@@ -63,7 +64,7 @@ inline QVector<Provider> all_providers() {
          // per-symbol-nested shapes that don't match the frontend renderer; only the
          // backtest-shaped commands are exposed.
          {"backtest", "optimize", "walk_forward"}},
-        {"fincept", "Fincept", QColor("#d97706"), {"backtest", "optimize", "walk_forward"}},
+        {"fincept", "Fincept", QColor(fincept::ui::colors::AMBER()), {"backtest", "optimize", "walk_forward"}},
     };
 }
 

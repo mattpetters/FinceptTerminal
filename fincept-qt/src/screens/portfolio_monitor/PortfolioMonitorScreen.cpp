@@ -65,7 +65,7 @@ void set_pnl_cell(QTreeWidgetItem* item, int col, double pnl, const QString& tex
     item->setText(col, text);
     item->setForeground(col, pnl > 0   ? QColor(fincept::ui::colors::POSITIVE())
                              : pnl < 0 ? QColor(fincept::ui::colors::NEGATIVE())
-                                       : QColor("#808080"));
+                                       : QColor(fincept::ui::colors::TEXT_SECONDARY()));
 }
 
 QString row_key(const QString& symbol, const QString& exchange) {
@@ -448,7 +448,7 @@ void PortfolioMonitorScreen::update_summary() {
             l->setStyleSheet(QString("color:%1;font-size:" + fincept::ui::fs(13) + ";font-weight:600;")
                                  .arg(v > 0   ? fincept::ui::colors::POSITIVE()
                                       : v < 0 ? fincept::ui::colors::NEGATIVE()
-                                              : QStringLiteral("#e5e5e5")));
+                                              : fincept::ui::colors::TEXT_PRIMARY()));
     };
     set(sum_positions_pnl_, s.positions_pnl, true);
     set(sum_day_pnl_, s.positions_day_pnl + s.holdings_day_pnl, true);
@@ -459,7 +459,7 @@ void PortfolioMonitorScreen::update_summary() {
     sum_return_->setStyleSheet(QString("color:%1;font-size:" + fincept::ui::fs(13) + ";font-weight:600;")
                                    .arg(s.return_pct > 0   ? fincept::ui::colors::POSITIVE()
                                         : s.return_pct < 0 ? fincept::ui::colors::NEGATIVE()
-                                                           : QStringLiteral("#e5e5e5")));
+                                                           : fincept::ui::colors::TEXT_PRIMARY()));
     sum_accounts_->setText(QString("%1/%2 LIVE").arg(s.accounts_live).arg(s.accounts_total));
 }
 

@@ -31,7 +31,7 @@ namespace {
 // Balanced 16-color palette — same hues used by PortfolioSectorPanel so the
 // two sector views share the same colour language.
 const QColor kSectorPalette[] = {
-    QColor("#0891b2"), QColor("#16a34a"), QColor("#d97706"), QColor("#ca8a04"), QColor("#9333ea"), QColor("#84cc16"),
+    QColor(fincept::ui::colors::CYAN()), QColor(fincept::ui::colors::POSITIVE()), QColor(fincept::ui::colors::AMBER()), QColor(fincept::ui::colors::WARNING()), QColor("#9333ea"), QColor("#84cc16"),
     QColor("#0d9488"), QColor("#f97316"), QColor("#60a5fa"), QColor("#f43f5e"), QColor("#a78bfa"), QColor("#fbbf24"),
     QColor("#2dd4bf"), QColor("#fb923c"), QColor("#818cf8"), QColor("#e879f9"),
 };

@@ -2,6 +2,7 @@
 
 #include "services/notifications/NotificationService.h"
 #include "services/workflow/NodeRegistry.h"
+#include "ui/theme/Theme.h"
 
 namespace fincept::workflow {
 
@@ -54,7 +55,7 @@ void register_notification_nodes(NodeRegistry& registry) {
             .category = "Notifications",
             .description = desc,
             .icon_text = "@",
-            .accent_color = "#ca8a04",
+            .accent_color = fincept::ui::colors::WARNING(),
             .version = 1,
             .inputs = {{"input_0", "Data In", PortDirection::Input, ConnectionType::Main}},
             .outputs = {{"output_main", "Main", PortDirection::Output, ConnectionType::Main}},

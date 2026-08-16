@@ -432,7 +432,7 @@ QWidget* DBnomicsSelectionPanel::build_action_buttons() {
                 "font-family: 'Consolas','Courier New',monospace; font-size:" + fincept::ui::fs(10) + "; font-weight: 700; }"
                 "QPushButton:hover { background: rgba(220,38,38,0.2); }")
             .arg(col::NEGATIVE())
-            .arg("#7f1d1d"));
+            .arg(fincept::ui::colors::NEGATIVE_DIM()));
     connect(clear_all_btn_, &QPushButton::clicked, this, [this]() { emit clear_all_clicked(); });
     layout->addWidget(clear_all_btn_);
 

@@ -316,7 +316,7 @@ void SettingsTab::apply_theme() {
             .arg(BG_HOVER(),                 // %10
                  BORDER_BRIGHT(),            // %11
                  NEGATIVE(),                 // %12
-                 QStringLiteral("#7f1d1d")); // %13
+                 fincept::ui::colors::NEGATIVE_DIM()); // %13
 
     setStyleSheet(ss);
 }

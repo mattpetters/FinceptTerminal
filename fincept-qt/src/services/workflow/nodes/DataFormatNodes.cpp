@@ -7,6 +7,7 @@
 #include <QRegularExpression>
 #include <QXmlStreamReader>
 #include <QXmlStreamWriter>
+#include "ui/theme/Theme.h"
 
 namespace fincept::workflow {
 
@@ -107,7 +108,7 @@ void register_data_format_nodes(NodeRegistry& registry) {
         .category = "Data Format",
         .description = "Parse, stringify, or query JSON data",
         .icon_text = "{}",
-        .accent_color = "#0891b2",
+        .accent_color = fincept::ui::colors::CYAN(),
         .version = 1,
         .inputs = {{"input_0", "Data In", PortDirection::Input, ConnectionType::Main}},
         .outputs = {{"output_main", "Main", PortDirection::Output, ConnectionType::Main}},
@@ -201,7 +202,7 @@ void register_data_format_nodes(NodeRegistry& registry) {
         .category = "Data Format",
         .description = "Parse or generate XML data",
         .icon_text = "{}",
-        .accent_color = "#0891b2",
+        .accent_color = fincept::ui::colors::CYAN(),
         .version = 1,
         .inputs = {{"input_0", "Data In", PortDirection::Input, ConnectionType::Main}},
         .outputs = {{"output_main", "Main", PortDirection::Output, ConnectionType::Main}},
@@ -279,7 +280,7 @@ void register_data_format_nodes(NodeRegistry& registry) {
         .category = "Data Format",
         .description = "Extract data from HTML using CSS selectors",
         .icon_text = "{}",
-        .accent_color = "#0891b2",
+        .accent_color = fincept::ui::colors::CYAN(),
         .version = 1,
         .inputs = {{"input_0", "HTML In", PortDirection::Input, ConnectionType::Main}},
         .outputs = {{"output_main", "Main", PortDirection::Output, ConnectionType::Main}},
@@ -297,7 +298,7 @@ void register_data_format_nodes(NodeRegistry& registry) {
         .category = "Data Format",
         .description = "Compare two datasets and find differences",
         .icon_text = "{}",
-        .accent_color = "#0891b2",
+        .accent_color = fincept::ui::colors::CYAN(),
         .version = 1,
         .inputs =
             {
@@ -381,7 +382,7 @@ void register_data_format_nodes(NodeRegistry& registry) {
         .category = "Data Format",
         .description = "Parse CSV string to structured data",
         .icon_text = "{}",
-        .accent_color = "#0891b2",
+        .accent_color = fincept::ui::colors::CYAN(),
         .version = 1,
         .inputs = {{"input_0", "CSV In", PortDirection::Input, ConnectionType::Main}},
         .outputs = {{"output_main", "Main", PortDirection::Output, ConnectionType::Main}},
@@ -496,7 +497,7 @@ void register_data_format_nodes(NodeRegistry& registry) {
         .category = "Data Format",
         .description = "Extract data using regular expression patterns",
         .icon_text = "{}",
-        .accent_color = "#0891b2",
+        .accent_color = fincept::ui::colors::CYAN(),
         .version = 1,
         .inputs = {{"input_0", "Text In", PortDirection::Input, ConnectionType::Main}},
         .outputs = {{"output_main", "Main", PortDirection::Output, ConnectionType::Main}},

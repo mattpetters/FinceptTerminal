@@ -201,7 +201,7 @@ void SupplyChartPanel::apply_theme() {
                            // QString::arg fills the LOWEST marker present, so a
                            // spare arg shifts every later colour by one and
                            // warns "Argument missing" for the overflow.
-                           .arg(QStringLiteral("#78350f")); // %10 darker amber
+                           .arg(fincept::ui::colors::AMBER_DIM()); // %10 darker amber
 
     setStyleSheet(ss);
 }

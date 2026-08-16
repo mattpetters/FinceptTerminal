@@ -15,6 +15,7 @@
 #include <QMessageAuthenticationCode>
 #include <QRandomGenerator>
 #include <QRegularExpression>
+#include "ui/theme/Theme.h"
 
 namespace fincept::workflow {
 
@@ -26,7 +27,7 @@ void register_utility_tier1_extra(NodeRegistry& registry) {
         .category = "Utilities",
         .description = "Array operations: split, concatenate, flatten, unique",
         .icon_text = "#",
-        .accent_color = "#808080",
+        .accent_color = fincept::ui::colors::TEXT_SECONDARY(),
         .version = 1,
         .inputs = {{"input_0", "Data In", PortDirection::Input, ConnectionType::Main}},
         .outputs = {{"output_main", "Main", PortDirection::Output, ConnectionType::Main}},
@@ -132,7 +133,7 @@ void register_utility_tier1_extra(NodeRegistry& registry) {
         .category = "Utilities",
         .description = "Parse an RSS/Atom feed",
         .icon_text = "#",
-        .accent_color = "#808080",
+        .accent_color = fincept::ui::colors::TEXT_SECONDARY(),
         .version = 1,
         .inputs = {{"input_0", "Data In", PortDirection::Input, ConnectionType::Main}},
         .outputs = {{"output_main", "Main", PortDirection::Output, ConnectionType::Main}},
@@ -151,7 +152,7 @@ void register_utility_tier1_extra(NodeRegistry& registry) {
         .category = "Utilities",
         .description = "Encrypt, decrypt, hash, or encode data",
         .icon_text = "#",
-        .accent_color = "#808080",
+        .accent_color = fincept::ui::colors::TEXT_SECONDARY(),
         .version = 1,
         .inputs = {{"input_0", "Data In", PortDirection::Input, ConnectionType::Main}},
         .outputs = {{"output_main", "Main", PortDirection::Output, ConnectionType::Main}},
@@ -209,7 +210,7 @@ void register_utility_tier1_extra(NodeRegistry& registry) {
         .category = "Utilities",
         .description = "Execute SQL queries against a database",
         .icon_text = "#",
-        .accent_color = "#808080",
+        .accent_color = fincept::ui::colors::TEXT_SECONDARY(),
         .version = 1,
         .inputs = {{"input_0", "Data In", PortDirection::Input, ConnectionType::Main}},
         .outputs = {{"output_main", "Main", PortDirection::Output, ConnectionType::Main}},
@@ -229,7 +230,7 @@ void register_utility_tier1_extra(NodeRegistry& registry) {
         .category = "Control Flow",
         .description = "Execute another workflow as a sub-workflow",
         .icon_text = "<>",
-        .accent_color = "#808080",
+        .accent_color = fincept::ui::colors::TEXT_SECONDARY(),
         .version = 1,
         .inputs = {{"input_0", "Data In", PortDirection::Input, ConnectionType::Main}},
         .outputs = {{"output_main", "Main", PortDirection::Output, ConnectionType::Main}},
@@ -247,7 +248,7 @@ void register_utility_tier1_extra(NodeRegistry& registry) {
         .category = "Triggers",
         .description = "Trigger on market events (high volatility, circuit breaker, etc.)",
         .icon_text = ">>",
-        .accent_color = "#d97706",
+        .accent_color = fincept::ui::colors::AMBER(),
         .version = 1,
         .inputs = {},
         .outputs = {{"output_main", "Main", PortDirection::Output, ConnectionType::Main}},
@@ -278,7 +279,7 @@ void register_utility_tier1_extra(NodeRegistry& registry) {
         .category = "Data Transform",
         .description = "Restructure data (pivot, unpivot, flatten, nest)",
         .icon_text = "~",
-        .accent_color = "#0891b2",
+        .accent_color = fincept::ui::colors::CYAN(),
         .version = 1,
         .inputs = {{"input_0", "Data In", PortDirection::Input, ConnectionType::Main}},
         .outputs = {{"output_main", "Main", PortDirection::Output, ConnectionType::Main}},

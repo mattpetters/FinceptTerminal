@@ -7,11 +7,12 @@
 #include <QLineSeries>
 
 #include <cmath>
+#include "ui/theme/Theme.h"
 
 namespace fincept::ui {
 
 VwapLayer::VwapLayer(bool show_bands, QObject* parent)
-    : SeriesLayer("vwap", "VWAP", QColor("#2563eb"), 2, parent), show_bands_(show_bands) {}
+    : SeriesLayer("vwap", "VWAP", QColor(fincept::ui::colors::INFO()), 2, parent), show_bands_(show_bands) {}
 
 void VwapLayer::compute(const QVector<CandleData>& candles) {
     QVector<double> highs, lows, closes, volumes;

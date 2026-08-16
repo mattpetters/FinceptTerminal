@@ -2,6 +2,7 @@
 
 #include <algorithm>
 #include <cmath>
+#include "ui/theme/Theme.h"
 
 namespace fincept::ui {
 
@@ -15,7 +16,7 @@ void SupportResistanceLayer::compute(const QVector<CandleData>& candles) {
         HorizontalLevel level;
         level.price = c.price;
         level.label = QStringLiteral("S/R %1 (%2x)").arg(c.price, 0, 'f', 2).arg(c.touches);
-        level.color = QColor("#808080");
+        level.color = QColor(fincept::ui::colors::TEXT_SECONDARY());
         level.style = Qt::DashLine;
         levels.append(level);
     }

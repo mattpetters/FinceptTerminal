@@ -18,19 +18,19 @@ constexpr const char* kScreenIdMime = "application/x-fincept-screen-id";
 
 QString category_color(const QString& category) {
     if (category == "Core")
-        return "#d97706"; // amber
+        return fincept::ui::colors::AMBER(); // amber
     if (category == "Trading")
-        return "#16a34a"; // green
+        return fincept::ui::colors::POSITIVE(); // green
     if (category == "Research")
-        return "#0891b2"; // cyan
+        return fincept::ui::colors::CYAN(); // cyan
     if (category == "QuantLib")
         return "#7c3aed"; // purple
     if (category == "AI")
         return "#c026d3"; // magenta
     if (category == "Economics")
-        return "#2563eb"; // blue
+        return fincept::ui::colors::INFO(); // blue
     if (category == "Geopolitics")
-        return "#dc2626"; // red
+        return fincept::ui::colors::NEGATIVE(); // red
     if (category == "Tools")
         return "#64748b"; // slate
     if (category == "Community")

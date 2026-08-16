@@ -19,7 +19,6 @@ namespace {
 
 static constexpr const char* kFederalReserveScript = "federal_reserve_data.py";
 static constexpr const char* kFederalReserveSourceId = "federal_reserve";
-static constexpr const char* kFederalReserveColor = "#DC2626"; // Fed red
 } // namespace
 
 struct FedSeries {
@@ -35,7 +34,7 @@ static const QList<FedSeries> kFedReserveSeries = {
 };
 
 FederalReservePanel::FederalReservePanel(QWidget* parent)
-    : EconPanelBase(kFederalReserveSourceId, kFederalReserveColor, parent) {
+    : EconPanelBase(kFederalReserveSourceId, fincept::ui::colors::NEGATIVE(), parent) {
     build_base_ui(this);
     connect(&services::EconomicsService::instance(), &services::EconomicsService::result_ready, this,
             &FederalReservePanel::on_result);

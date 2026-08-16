@@ -9,6 +9,7 @@
 
 #include <QJsonDocument>
 #include <QJsonParseError>
+#include "ui/theme/Theme.h"
 
 namespace fincept::services {
 
@@ -28,7 +29,7 @@ static const QVector<GovProviderInfo> kProviders = {
      "Switzerland", "CH", "swiss_gov_api.py"},
 
     {"france", "France Open Data", "data.gouv.fr", "French government APIs: geographic, datasets, company registry",
-     "#2563EB", "France", "FR", "french_gov_api.py"},
+     fincept::ui::colors::INFO(), "France", "FR", "french_gov_api.py"},
 
     {"hk", "Hong Kong Gov", "Data.gov.hk", "Hong Kong government open data portal", "#F43F5E", "Hong Kong", "HK",
      "data_gov_hk_api.py"},

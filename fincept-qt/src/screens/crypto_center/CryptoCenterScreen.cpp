@@ -302,7 +302,7 @@ void CryptoCenterScreen::apply_theme() {
                                 POSITIVE())                 // %9
                            .arg(BG_RAISED(),                // %10
                                 TEXT_SECONDARY(),           // %11
-                                QStringLiteral("#78350f")); // %12 darker amber
+                                fincept::ui::colors::AMBER_DIM()); // %12 darker amber
 
     setStyleSheet(ss);
 }

@@ -400,7 +400,7 @@ void HomeTab::apply_theme() {
                        "  background:transparent; }")
             .arg(BG_BASE(), BG_SURFACE(), BORDER_DIM(), AMBER(), font, TEXT_TERTIARY(), TEXT_SECONDARY(),
                  TEXT_PRIMARY(), POSITIVE())
-            .arg(BG_RAISED(), NEGATIVE(), BG_HOVER(), BORDER_BRIGHT(), QStringLiteral("#7f1d1d"));
+            .arg(BG_RAISED(), NEGATIVE(), BG_HOVER(), BORDER_BRIGHT(), fincept::ui::colors::NEGATIVE_DIM());
 
     setStyleSheet(ss);
 }

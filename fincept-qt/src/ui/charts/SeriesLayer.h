@@ -4,6 +4,7 @@
 
 #include <QColor>
 #include <QPen>
+#include "ui/theme/Theme.h"
 
 class QLineSeries;
 
@@ -12,7 +13,7 @@ namespace fincept::ui {
 class SeriesLayer : public OverlayLayer {
     Q_OBJECT
   public:
-    explicit SeriesLayer(const QString& id, const QString& name, const QColor& color = QColor("#d97706"), int width = 2,
+    explicit SeriesLayer(const QString& id, const QString& name, const QColor& color = QColor(fincept::ui::colors::AMBER()), int width = 2,
                          QObject* parent = nullptr);
 
     QString id() const override { return id_; }

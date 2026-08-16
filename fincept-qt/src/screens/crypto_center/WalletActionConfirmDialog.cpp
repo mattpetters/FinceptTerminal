@@ -250,8 +250,8 @@ void WalletActionConfirmDialog::apply_theme() {
                            .arg(NEGATIVE(),                 // %10
                                 BG_HOVER(),                 // %11
                                 BORDER_BRIGHT(),            // %12
-                                QStringLiteral("#78350f"),  // %13 darker amber border
-                                QStringLiteral("#7f1d1d")); // %14 darker red border
+                                fincept::ui::colors::AMBER_DIM(),  // %13 darker amber border
+                                fincept::ui::colors::NEGATIVE_DIM()); // %14 darker red border
 
     setStyleSheet(ss);
 }

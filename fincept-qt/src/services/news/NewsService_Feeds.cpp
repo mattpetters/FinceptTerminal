@@ -30,6 +30,7 @@
 
 #include <algorithm>
 #include <memory>
+#include "ui/theme/Theme.h"
 
 namespace fincept::services {
 
@@ -219,27 +220,27 @@ QString impact_string(Impact i) {
 QString priority_color(Priority p) {
     switch (p) {
         case Priority::FLASH:
-            return "#dc2626";
+            return fincept::ui::colors::NEGATIVE();
         case Priority::URGENT:
-            return "#d97706";
+            return fincept::ui::colors::AMBER();
         case Priority::BREAKING:
-            return "#ca8a04";
+            return fincept::ui::colors::WARNING();
         case Priority::ROUTINE:
-            return "#525252";
+            return fincept::ui::colors::TEXT_TERTIARY();
     }
-    return "#525252";
+    return fincept::ui::colors::TEXT_TERTIARY();
 }
 
 QString sentiment_color(Sentiment s) {
     switch (s) {
         case Sentiment::BULLISH:
-            return "#16a34a";
+            return fincept::ui::colors::POSITIVE();
         case Sentiment::BEARISH:
-            return "#dc2626";
+            return fincept::ui::colors::NEGATIVE();
         case Sentiment::NEUTRAL:
-            return "#ca8a04";
+            return fincept::ui::colors::WARNING();
     }
-    return "#ca8a04";
+    return fincept::ui::colors::WARNING();
 }
 
 QString relative_time(int64_t unix_ts) {
@@ -277,7 +278,7 @@ QString threat_level_string(ThreatLevel t) {
 QString threat_level_color(ThreatLevel t) {
     switch (t) {
         case ThreatLevel::CRITICAL:
-            return "#dc2626";
+            return fincept::ui::colors::NEGATIVE();
         case ThreatLevel::HIGH:
             return "#f97316";
         case ThreatLevel::MEDIUM:
@@ -285,9 +286,9 @@ QString threat_level_color(ThreatLevel t) {
         case ThreatLevel::LOW:
             return "#22c55e";
         case ThreatLevel::INFO:
-            return "#525252";
+            return fincept::ui::colors::TEXT_TERTIARY();
     }
-    return "#525252";
+    return fincept::ui::colors::TEXT_TERTIARY();
 }
 
 Priority priority_from_string(const QString& s) {

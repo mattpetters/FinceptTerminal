@@ -27,16 +27,16 @@ constexpr int kMaxListed = 5;
 // Theme tokens — hardcoded for now because the dialog runs *before* any
 // WindowFrame exists, so ui::ThemeManager may not be subscribable yet.
 // Values match the project's "obsidian / amber" theme (see ui/theme/Theme.h).
-constexpr const char* kBgBase = "#0a0a0a";
-constexpr const char* kBgSurface = "#111111";
-constexpr const char* kBgRaised = "#161616";
+inline const char* kBgBase() { return fincept::ui::colors::BG_SURFACE(); }
+inline const char* kBgSurface() { return fincept::ui::colors::BG_RAISED(); }
+inline const char* kBgRaised() { return fincept::ui::colors::BG_HOVER(); }
 constexpr const char* kBorder = "#1f1f1f";
-constexpr const char* kText = "#e5e5e5";
-constexpr const char* kTextDim = "#808080";
-constexpr const char* kTextMuted = "#404040";
-constexpr const char* kAmber = "#d97706";
+inline const char* kText() { return fincept::ui::colors::TEXT_PRIMARY(); }
+inline const char* kTextDim() { return fincept::ui::colors::TEXT_SECONDARY(); }
+inline const char* kTextMuted() { return fincept::ui::colors::TEXT_DIM(); }
+inline const char* kAmber() { return fincept::ui::colors::AMBER(); }
 constexpr const char* kAmberDim = "#a85a05";
-constexpr const char* kRed = "#dc2626";
+inline const char* kRed() { return fincept::ui::colors::NEGATIVE(); }
 } // namespace
 
 namespace fincept::screens {
@@ -368,7 +368,7 @@ void CrashRecoveryDialog::apply_styles() {
             height: 0;
         }
     )")
-            .arg(kBgBase, kText, kTextDim, kTextMuted, kBgSurface, kBorder, kBgRaised, kAmber, kAmberDim, kRed)));
+            .arg(kBgBase(), kText(), kTextDim(), kTextMuted(), kBgSurface(), kBorder, kBgRaised(), kAmber(), kAmberDim, kRed())));
 }
 
 void CrashRecoveryDialog::populate_snapshots() {
@@ -422,12 +422,12 @@ void CrashRecoveryDialog::populate_snapshots() {
         left->setSpacing(3);
 
         auto* name_lbl = new QLabel(name, row);
-        name_lbl->setStyleSheet(QString("color:%1;font-size:12px;font-weight:600;background:transparent;").arg(kText));
+        name_lbl->setStyleSheet(QString("color:%1;font-size:12px;font-weight:600;background:transparent;").arg(kText()));
 
         auto* kind_lbl = new QLabel(kind.toUpper().remove('[').remove(']'), row);
         kind_lbl->setStyleSheet(QString("color:%1;background:%2;padding:1px 6px;font-size:8px;"
                                         "font-weight:700;letter-spacing:1px;")
-                                    .arg(kTextDim, kBgRaised));
+                                    .arg(kTextDim(), kBgRaised()));
         kind_lbl->setAlignment(Qt::AlignLeft | Qt::AlignVCenter);
         kind_lbl->setMaximumWidth(fincept::ui::scaled_px(80));
 
@@ -443,11 +443,11 @@ void CrashRecoveryDialog::populate_snapshots() {
         auto* rel_lbl = new QLabel(relative.toUpper(), row);
         rel_lbl->setStyleSheet(QString("color:%1;font-size:10px;font-weight:700;letter-spacing:0.5px;"
                                        "background:transparent;")
-                                   .arg(kAmber));
+                                   .arg(kAmber()));
         rel_lbl->setAlignment(Qt::AlignRight | Qt::AlignVCenter);
 
         auto* abs_lbl = new QLabel(absolute, row);
-        abs_lbl->setStyleSheet(QString("color:%1;font-size:10px;background:transparent;").arg(kTextMuted));
+        abs_lbl->setStyleSheet(QString("color:%1;font-size:10px;background:transparent;").arg(kTextMuted()));
         abs_lbl->setAlignment(Qt::AlignRight | Qt::AlignVCenter);
 
         right->addWidget(rel_lbl);

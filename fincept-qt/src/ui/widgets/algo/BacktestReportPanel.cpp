@@ -278,7 +278,7 @@ void BacktestReportPanel::populate_heatmap(const QJsonObject& payload) {
             if (y.value().contains(m)) {
                 const double r = y.value().value(m);
                 cell->setText(QString::number(r, 'f', 1));
-                QColor c(r >= 0 ? "#16A34A" : "#DC2626");
+                QColor c(r >= 0 ? fincept::ui::colors::POSITIVE() : fincept::ui::colors::NEGATIVE());
                 c.setAlphaF(std::min(0.85, 0.15 + std::abs(r) / 20.0));
                 cell->setStyleSheet(QString("background:%1;color:#E5E7EB;font-size:" + fincept::ui::fs(8) + ";border-radius:2px;")
                                         .arg(c.name(QColor::HexArgb)));

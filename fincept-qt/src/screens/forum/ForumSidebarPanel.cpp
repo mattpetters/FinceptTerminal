@@ -18,7 +18,7 @@ static QString M(int sz = 12) {
 }
 
 static QString det_color(const QString& s) {
-    static const char* pal[] = {"#d97706", "#06b6d4", "#10b981", "#8b5cf6", "#f97316",
+    static const char* pal[] = {fincept::ui::colors::AMBER(), "#06b6d4", "#10b981", "#8b5cf6", "#f97316",
                                 "#3b82f6", "#ec4899", "#14b8a6", "#84cc16", "#ef4444"};
     return pal[qHash(s) % 10];
 }

@@ -1,6 +1,7 @@
 #include "services/workflow/nodes/FileNodes.h"
 
 #include "services/workflow/NodeRegistry.h"
+#include "ui/theme/Theme.h"
 
 namespace fincept::workflow {
 
@@ -11,7 +12,7 @@ void register_file_nodes(NodeRegistry& registry) {
         .category = "Files",
         .description = "Read, write, or append to files",
         .icon_text = "F",
-        .accent_color = "#525252",
+        .accent_color = fincept::ui::colors::TEXT_TERTIARY(),
         .version = 1,
         .inputs = {{"input_0", "Data In", PortDirection::Input, ConnectionType::Main}},
         .outputs = {{"output_main", "Main", PortDirection::Output, ConnectionType::Main}},
@@ -30,7 +31,7 @@ void register_file_nodes(NodeRegistry& registry) {
         .category = "Files",
         .description = "Read/write binary files",
         .icon_text = "F",
-        .accent_color = "#525252",
+        .accent_color = fincept::ui::colors::TEXT_TERTIARY(),
         .version = 1,
         .inputs = {{"input_0", "Data In", PortDirection::Input, ConnectionType::Main}},
         .outputs = {{"output_main", "Main", PortDirection::Output, ConnectionType::Main}},
@@ -48,7 +49,7 @@ void register_file_nodes(NodeRegistry& registry) {
         .category = "Files",
         .description = "Convert data to a downloadable file format",
         .icon_text = "F",
-        .accent_color = "#525252",
+        .accent_color = fincept::ui::colors::TEXT_TERTIARY(),
         .version = 1,
         .inputs = {{"input_0", "Data In", PortDirection::Input, ConnectionType::Main}},
         .outputs = {{"output_main", "File", PortDirection::Output, ConnectionType::Main}},
@@ -66,7 +67,7 @@ void register_file_nodes(NodeRegistry& registry) {
         .category = "Files",
         .description = "Compress or decompress files",
         .icon_text = "F",
-        .accent_color = "#525252",
+        .accent_color = fincept::ui::colors::TEXT_TERTIARY(),
         .version = 1,
         .inputs = {{"input_0", "Data In", PortDirection::Input, ConnectionType::Main}},
         .outputs = {{"output_main", "Main", PortDirection::Output, ConnectionType::Main}},

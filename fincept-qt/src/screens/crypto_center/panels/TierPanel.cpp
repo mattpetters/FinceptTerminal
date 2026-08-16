@@ -166,7 +166,7 @@ void TierPanel::apply_theme() {
                                 TEXT_TERTIARY(),            // %6
                                 TEXT_PRIMARY(),             // %7
                                 BG_RAISED(),                // %8
-                                QStringLiteral("#78350f")); // %9 darker amber
+                                fincept::ui::colors::AMBER_DIM()); // %9 darker amber
     setStyleSheet(ss);
 }
 

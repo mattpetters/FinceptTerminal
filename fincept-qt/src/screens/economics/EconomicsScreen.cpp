@@ -59,7 +59,7 @@ static const struct {
     const char* label;
     const char* color;
 } kSources[] = {
-    {"worldbank", "World Bank", "#2563EB"},
+    {"worldbank", "World Bank", fincept::ui::colors::INFO()},
     {"imf", "IMF", "#1B5E20"},
     {"fred", "FRED", "#B22222"},
     {"fred_analytics", "FRED Analytics", "#C0392B"},
@@ -90,7 +90,7 @@ static const struct {
     {"wto", "WTO", "#E91E63"},
     {"unesco", "UNESCO", "#00ACC1"},
     {"bea", "BEA", "#E65100"},
-    {"fincept", "Fincept Macro", "#d97706"},
+    {"fincept", "Fincept Macro", fincept::ui::colors::AMBER()},
 };
 
 // ── Panel factory ─────────────────────────────────────────────────────────────

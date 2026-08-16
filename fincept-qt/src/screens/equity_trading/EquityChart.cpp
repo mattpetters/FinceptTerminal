@@ -377,7 +377,7 @@ EquityChart::EquityChart(QWidget* parent) : QWidget(parent) {
             int period = id.mid(4).toInt();
             if (period <= 0)
                 period = 21;
-            const QColor colors[] = {QColor("#d97706"), QColor("#16a34a"), QColor("#2563eb"), QColor("#dc2626")};
+            const QColor colors[] = {QColor(fincept::ui::colors::AMBER()), QColor(fincept::ui::colors::POSITIVE()), QColor(fincept::ui::colors::INFO()), QColor(fincept::ui::colors::NEGATIVE())};
             int idx = (period == 9) ? 0 : (period == 21) ? 1 : (period == 50) ? 2 : 3;
             layer = new EmaLayer(period, colors[idx]);
         } else if (id == "vwap") {

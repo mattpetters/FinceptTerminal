@@ -1,13 +1,14 @@
 #pragma once
 
 #include "ui/charts/SeriesLayer.h"
+#include "ui/theme/Theme.h"
 
 namespace fincept::ui {
 
 class EmaLayer : public SeriesLayer {
     Q_OBJECT
   public:
-    explicit EmaLayer(int period = 21, const QColor& color = QColor("#d97706"), QObject* parent = nullptr);
+    explicit EmaLayer(int period = 21, const QColor& color = QColor(fincept::ui::colors::AMBER()), QObject* parent = nullptr);
 
     void compute(const QVector<CandleData>& candles) override;
 

@@ -8,6 +8,7 @@
 #include <QColor>
 #include <QVector>
 #include <QWidget>
+#include "ui/theme/Theme.h"
 
 namespace fincept::ui {
 
@@ -29,7 +30,7 @@ class SpeedSparkline : public QWidget {
   private:
     QVector<qint64> samples_;
     int capacity_ = 60;
-    QColor line_color_ = QColor("#d97706");
+    QColor line_color_ = QColor(fincept::ui::colors::AMBER());
     QColor fill_color_ = QColor(217, 119, 6, 40);
 };
 

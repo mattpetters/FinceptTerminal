@@ -49,7 +49,7 @@ void PredictionAccountDialog::set_test_result(const QString& exchange_id, bool o
     QLabel* target = (exchange_id == QStringLiteral("kalshi")) ? ks_status_ : pm_status_;
     if (!target)
         return;
-    const QString color = ok ? QStringLiteral("#16a34a") : QStringLiteral("#dc2626");
+    const QString color = ok ? fincept::ui::colors::POSITIVE() : fincept::ui::colors::NEGATIVE();
     const QString head = ok ? tr("Connection OK") : tr("Connection failed");
     target->setText(QStringLiteral("<span style='color:%1'>%2%3</span>")
                         .arg(color, head, message.isEmpty() ? QString() : QStringLiteral(" — ") + message.toHtmlEscaped()));

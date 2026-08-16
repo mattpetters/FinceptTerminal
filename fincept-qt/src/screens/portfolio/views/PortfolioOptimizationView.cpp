@@ -877,8 +877,8 @@ void PortfolioOptimizationView::update_allocation() {
     series->setHoleSize(0.5);
 
     static const QColor kPalette[] = {
-        QColor("#0891b2"), QColor("#16a34a"), QColor("#d97706"), QColor("#9333ea"),
-        QColor("#ca8a04"), QColor("#f43f5e"), QColor("#84cc16"), QColor("#60a5fa"),
+        QColor(fincept::ui::colors::CYAN()), QColor(fincept::ui::colors::POSITIVE()), QColor(fincept::ui::colors::AMBER()), QColor("#9333ea"),
+        QColor(fincept::ui::colors::WARNING()), QColor("#f43f5e"), QColor("#84cc16"), QColor("#60a5fa"),
     };
 
     auto sorted = summary_.holdings;

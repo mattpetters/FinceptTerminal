@@ -450,7 +450,7 @@ void PolymarketDetailPanel::refresh_ticket_side_style() {
     const bool is_buy = (ticket_side_ == "BUY");
     const QString active_bg = is_buy ? colors::POSITIVE() : colors::NEGATIVE();
     const QString inactive_bg = colors::BG_RAISED();
-    const QString active_text = "#0A0A0A";
+    const QString active_text = fincept::ui::colors::BG_SURFACE();
     const QString inactive_text = colors::TEXT_DIM();
 
     ticket_buy_btn_->setStyleSheet(QString("QPushButton { background: %1; color: %2; border: none; "

@@ -13,6 +13,7 @@
 #include <QStackedWidget>
 #include <QTableWidget>
 #include <QWidget>
+#include "ui/theme/Theme.h"
 
 namespace fincept::screens {
 
@@ -56,7 +57,7 @@ class GovDataFrancePanel : public QWidget {
     void update_breadcrumb(const QString& text);
 
     static constexpr const char* kScript = "french_gov_api.py";
-    static constexpr const char* kColor = "#2563EB";
+    static const char* kColor() { return fincept::ui::colors::INFO(); }
 
     View current_view_ = Services;
     QString selected_dataset_id_; // for resources drill-down

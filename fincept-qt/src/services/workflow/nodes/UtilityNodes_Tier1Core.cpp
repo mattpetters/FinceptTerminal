@@ -14,6 +14,7 @@
 #include <QJsonDocument>
 #include <QRandomGenerator>
 #include <QRegularExpression>
+#include "ui/theme/Theme.h"
 
 namespace fincept::workflow {
 
@@ -25,7 +26,7 @@ void register_utility_tier1_core(NodeRegistry& registry) {
         .category = "Utilities",
         .description = "Get current date/time or format a timestamp",
         .icon_text = "#",
-        .accent_color = "#808080",
+        .accent_color = fincept::ui::colors::TEXT_SECONDARY(),
         .version = 1,
         .inputs = {{"input_0", "Data In", PortDirection::Input, ConnectionType::Main}},
         .outputs = {{"output_main", "Main", PortDirection::Output, ConnectionType::Main}},
@@ -55,7 +56,7 @@ void register_utility_tier1_core(NodeRegistry& registry) {
         .category = "Data Transform",
         .description = "Filter items by a field value",
         .icon_text = "~",
-        .accent_color = "#0891b2",
+        .accent_color = fincept::ui::colors::CYAN(),
         .version = 1,
         .inputs = {{"input_0", "Data In", PortDirection::Input, ConnectionType::Main}},
         .outputs = {{"output_main", "Main", PortDirection::Output, ConnectionType::Main}},
@@ -126,7 +127,7 @@ void register_utility_tier1_core(NodeRegistry& registry) {
         .category = "Data Transform",
         .description = "Transform each item in a dataset",
         .icon_text = "~",
-        .accent_color = "#0891b2",
+        .accent_color = fincept::ui::colors::CYAN(),
         .version = 1,
         .inputs = {{"input_0", "Data In", PortDirection::Input, ConnectionType::Main}},
         .outputs = {{"output_main", "Main", PortDirection::Output, ConnectionType::Main}},
@@ -149,7 +150,7 @@ void register_utility_tier1_core(NodeRegistry& registry) {
         .category = "Data Transform",
         .description = "Summarize data (sum, avg, min, max, count)",
         .icon_text = "~",
-        .accent_color = "#0891b2",
+        .accent_color = fincept::ui::colors::CYAN(),
         .version = 1,
         .inputs = {{"input_0", "Data In", PortDirection::Input, ConnectionType::Main}},
         .outputs = {{"output_main", "Main", PortDirection::Output, ConnectionType::Main}},
@@ -214,7 +215,7 @@ void register_utility_tier1_core(NodeRegistry& registry) {
         .category = "Data Transform",
         .description = "Sort data by a field",
         .icon_text = "~",
-        .accent_color = "#0891b2",
+        .accent_color = fincept::ui::colors::CYAN(),
         .version = 1,
         .inputs = {{"input_0", "Data In", PortDirection::Input, ConnectionType::Main}},
         .outputs = {{"output_main", "Main", PortDirection::Output, ConnectionType::Main}},
@@ -271,7 +272,7 @@ void register_utility_tier1_core(NodeRegistry& registry) {
         .category = "Data Transform",
         .description = "Join two datasets on a common key",
         .icon_text = "~",
-        .accent_color = "#0891b2",
+        .accent_color = fincept::ui::colors::CYAN(),
         .version = 1,
         .inputs =
             {
@@ -332,7 +333,7 @@ void register_utility_tier1_core(NodeRegistry& registry) {
         .category = "Data Transform",
         .description = "Group data by a field",
         .icon_text = "~",
-        .accent_color = "#0891b2",
+        .accent_color = fincept::ui::colors::CYAN(),
         .version = 1,
         .inputs = {{"input_0", "Data In", PortDirection::Input, ConnectionType::Main}},
         .outputs = {{"output_main", "Main", PortDirection::Output, ConnectionType::Main}},
@@ -378,7 +379,7 @@ void register_utility_tier1_core(NodeRegistry& registry) {
         .category = "Data Transform",
         .description = "Remove duplicate items",
         .icon_text = "~",
-        .accent_color = "#0891b2",
+        .accent_color = fincept::ui::colors::CYAN(),
         .version = 1,
         .inputs = {{"input_0", "Data In", PortDirection::Input, ConnectionType::Main}},
         .outputs = {{"output_main", "Main", PortDirection::Output, ConnectionType::Main}},
@@ -427,7 +428,7 @@ void register_utility_tier1_core(NodeRegistry& registry) {
         .category = "Utilities",
         .description = "Limit output to first N items",
         .icon_text = "#",
-        .accent_color = "#808080",
+        .accent_color = fincept::ui::colors::TEXT_SECONDARY(),
         .version = 1,
         .inputs = {{"input_0", "Data In", PortDirection::Input, ConnectionType::Main}},
         .outputs = {{"output_main", "Main", PortDirection::Output, ConnectionType::Main}},

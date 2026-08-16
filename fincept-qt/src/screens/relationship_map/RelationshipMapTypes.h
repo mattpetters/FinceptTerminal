@@ -7,6 +7,7 @@
 #include <QMap>
 #include <QString>
 #include <QVector>
+#include "ui/theme/Theme.h"
 
 namespace fincept::relmap {
 
@@ -69,15 +70,15 @@ inline QString category_label(NodeCategory c) {
 inline QColor category_color(NodeCategory c) {
     switch (c) {
         case NodeCategory::Company:
-            return QColor("#d97706"); // amber
+            return QColor(fincept::ui::colors::AMBER()); // amber
         case NodeCategory::Peer:
-            return QColor("#2563eb"); // blue
+            return QColor(fincept::ui::colors::INFO()); // blue
         case NodeCategory::Institutional:
-            return QColor("#16a34a"); // green
+            return QColor(fincept::ui::colors::POSITIVE()); // green
         case NodeCategory::MutualFund:
             return QColor("#059669"); // emerald
         case NodeCategory::Insider:
-            return QColor("#0891b2"); // cyan
+            return QColor(fincept::ui::colors::CYAN()); // cyan
         case NodeCategory::Officer:
             return QColor("#0e7490"); // dark cyan
         case NodeCategory::Analyst:
@@ -87,17 +88,17 @@ inline QColor category_color(NodeCategory c) {
         case NodeCategory::Technicals:
             return QColor("#0369a1"); // sky
         case NodeCategory::ShortInterest:
-            return QColor("#dc2626"); // red
+            return QColor(fincept::ui::colors::NEGATIVE()); // red
         case NodeCategory::Earnings:
             return QColor("#ea580c"); // orange
         case NodeCategory::Event:
             return QColor("#b45309"); // amber-dark
         case NodeCategory::SupplyChain:
-            return QColor("#ca8a04"); // yellow
+            return QColor(fincept::ui::colors::WARNING()); // yellow
         case NodeCategory::Metrics:
-            return QColor("#525252"); // neutral
+            return QColor(fincept::ui::colors::TEXT_TERTIARY()); // neutral
     }
-    return QColor("#525252");
+    return QColor(fincept::ui::colors::TEXT_TERTIARY());
 }
 
 inline QColor category_bg(NodeCategory c) {
@@ -113,17 +114,17 @@ enum class EdgeCategory { Ownership, Peer, SupplyChain, Event, Internal };
 inline QColor edge_color(EdgeCategory c) {
     switch (c) {
         case EdgeCategory::Ownership:
-            return QColor("#16a34a");
+            return QColor(fincept::ui::colors::POSITIVE());
         case EdgeCategory::Peer:
             return QColor(35, 99, 235, 120);
         case EdgeCategory::SupplyChain:
-            return QColor("#ca8a04");
+            return QColor(fincept::ui::colors::WARNING());
         case EdgeCategory::Event:
             return QColor(220, 38, 38, 100);
         case EdgeCategory::Internal:
-            return QColor("#404040");
+            return QColor(fincept::ui::colors::TEXT_DIM());
     }
-    return QColor("#404040");
+    return QColor(fincept::ui::colors::TEXT_DIM());
 }
 
 // ── Data Structures ──────────────────────────────────────────────────────────

@@ -23,7 +23,6 @@ namespace {
 
 static constexpr const char* kEconomicCalendarScript = "economic_calendar.py";
 static constexpr const char* kEconomicCalendarSourceId = "econ_calendar";
-static constexpr const char* kEconomicCalendarColor = "#D97706"; // amber
 } // namespace
 
 // Convert QDate to Forex Factory date string: "mar28.2026"
@@ -34,7 +33,7 @@ static QString to_ff_date(const QDate& d) {
 }
 
 EconomicCalendarPanel::EconomicCalendarPanel(QWidget* parent)
-    : EconPanelBase(kEconomicCalendarSourceId, kEconomicCalendarColor, parent) {
+    : EconPanelBase(kEconomicCalendarSourceId, fincept::ui::colors::AMBER(), parent) {
     build_base_ui(this);
     connect(&services::EconomicsService::instance(), &services::EconomicsService::result_ready, this,
             &EconomicCalendarPanel::on_result);

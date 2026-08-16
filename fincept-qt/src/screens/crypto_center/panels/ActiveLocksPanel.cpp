@@ -229,7 +229,7 @@ void ActiveLocksPanel::apply_theme() {
                  BG_RAISED(),                // %8
                  NEGATIVE())                 // %9
             .arg(BG_HOVER(),                 // %10
-                 QStringLiteral("#78350f")); // %11 darker amber
+                 fincept::ui::colors::AMBER_DIM()); // %11 darker amber
     setStyleSheet(ss);
 }
 

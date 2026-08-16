@@ -350,7 +350,7 @@ void LockPanel::apply_theme() {
                  NEGATIVE())                 // %9
             .arg(BG_HOVER(),                 // %10
                  BORDER_BRIGHT(),            // %11
-                 QStringLiteral("#78350f")); // %12 darker amber
+                 fincept::ui::colors::AMBER_DIM()); // %12 darker amber
     setStyleSheet(ss);
 }
 

@@ -18,7 +18,6 @@ namespace {
 
 static constexpr const char* kEcbScript = "ecb_sdmx_data.py";
 static constexpr const char* kEcbSourceId = "ecb";
-static constexpr const char* kEcbColor = "#2563EB"; // ECB blue
 
 // Series: display name -> {command, arg (optional currency)}
 struct EcbSeries {
@@ -40,7 +39,7 @@ static const QList<EcbSeries> kEcbSeries = {
 
 } // namespace
 
-EcbPanel::EcbPanel(QWidget* parent) : EconPanelBase(kEcbSourceId, kEcbColor, parent) {
+EcbPanel::EcbPanel(QWidget* parent) : EconPanelBase(kEcbSourceId, fincept::ui::colors::INFO(), parent) {
     build_base_ui(this);
     connect(&services::EconomicsService::instance(), &services::EconomicsService::result_ready, this,
             &EcbPanel::on_result);

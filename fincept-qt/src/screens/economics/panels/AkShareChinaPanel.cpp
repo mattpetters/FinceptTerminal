@@ -20,7 +20,6 @@ namespace {
 
 static constexpr const char* kAkShareChinaScript = "akshare_economics_china.py";
 static constexpr const char* kAkShareChinaSourceId = "akshare_cn";
-static constexpr const char* kAkShareChinaColor = "#DC2626"; // China red
 } // namespace
 
 struct AkCnSeries {
@@ -37,7 +36,7 @@ static const QList<AkCnSeries> kAkShareSeries = {
 };
 
 AkShareChinaPanel::AkShareChinaPanel(QWidget* parent)
-    : EconPanelBase(kAkShareChinaSourceId, kAkShareChinaColor, parent) {
+    : EconPanelBase(kAkShareChinaSourceId, fincept::ui::colors::NEGATIVE(), parent) {
     build_base_ui(this);
     connect(&services::EconomicsService::instance(), &services::EconomicsService::result_ready, this,
             &AkShareChinaPanel::on_result);
