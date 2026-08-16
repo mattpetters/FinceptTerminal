@@ -163,10 +163,15 @@ void WindowFrame::on_auth_state_changed() {
             for (const QString& bid : fincept::trading::SymbolResolver::instance().registered_brokers())
                 isvc.load_from_db_async(bid);
         } else {
-            // Free/no plan → show pricing gate
-            set_shell_visible(false);
-            stack_->setCurrentIndex(0);
-            auth_stack_->setCurrentIndex(3);
+            // Fork: no pricing gate. Upstream hides the terminal entirely for a
+            // free/no-plan account and forces the pricing screen, which in a
+            // personal build just locks the owner out of their own app on every
+            // auth state change. Free accounts get the same dashboard path as
+            // paid ones; anything genuinely gated server-side still fails
+            // server-side, which is where that decision belongs.
+            set_shell_visible(true);
+            stack_->setCurrentIndex(1);
+            layout::WorkspaceShell::load_last_or_default();
         }
     } else {
         // Disable inactivity guard when logged out and drop the locked flag
@@ -374,10 +379,10 @@ void WindowFrame::on_terminal_unlocked() {
             services::UpdateService::instance().check_for_updates(true);
         });
     } else {
-        // Free/no plan → pricing gate
-        set_shell_visible(false);
-        stack_->setCurrentIndex(0);
-        auth_stack_->setCurrentIndex(3);
+        // Fork: no pricing gate — see the note on the other branch above.
+        set_shell_visible(true);
+        stack_->setCurrentIndex(1);
+        layout::WorkspaceShell::load_last_or_default();
     }
 
     // Flip the process-wide locked flag LAST. Sibling MainWindows fan out

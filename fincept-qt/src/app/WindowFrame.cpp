@@ -815,12 +815,11 @@ WindowFrame::WindowFrame(int window_id, QWidget* parent, const WindowId& adopted
     // Toolbar logout
     connect(toolbar, &ui::ToolBar::logout_clicked, this, []() { auth::AuthManager::instance().logout(); });
 
-    // Toolbar plan label → pricing screen
-    connect(toolbar, &ui::ToolBar::plan_clicked, this, [this]() {
-        set_shell_visible(false);
-        stack_->setCurrentIndex(0);
-        auth_stack_->setCurrentIndex(3); // PricingScreen
-    });
+    // Toolbar plan label → nothing. The label sits directly beside the credit
+    // balance in the top-right, so a mis-click used to hide the whole terminal
+    // behind a sales page. The screen still exists and is reachable from the
+    // UPGRADE button; it just is not one stray click away.
+    Q_UNUSED(toolbar);
 
     // Toolbar UPGRADE → Enterprise (the private edition) promo dialog.
     connect(toolbar, &ui::ToolBar::upgrade_clicked, this, [this]() { ui::UpgradeDialog::show_now(this); });

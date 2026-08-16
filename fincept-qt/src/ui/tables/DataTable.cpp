@@ -93,8 +93,14 @@ void DataTable::clear_data() {
 }
 
 void DataTable::set_column_widths(const QVector<int>& widths) {
+    // Callers pass design-time widths measured against the 14px base font
+    // (e.g. {130, 100, 80, 70}). Those literals sit inside a QVector
+    // initialiser, so scaling them at every call site is easy to miss —
+    // scale here instead and every table follows the user's font size.
+    // Without this the text grows but the column does not, and the view
+    // elides: "7785.76" renders as "7785...".
     for (int i = 0; i < widths.size() && i < columnCount(); ++i) {
-        setColumnWidth(i, widths[i]);
+        setColumnWidth(i, fincept::ui::scaled_px(widths[i]));
     }
 }
 

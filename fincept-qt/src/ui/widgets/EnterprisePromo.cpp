@@ -249,9 +249,11 @@ void UpgradeDialog::show_now(QWidget* parent) {
 }
 
 void UpgradeDialog::maybe_show_at_startup(QWidget* parent) {
-    if (!startup_prompt_enabled())
-        return;
-    show_now(parent);
+    // Never in this fork. Upstream shows an Enterprise upsell modal on every
+    // launch until it is dismissed with "don't show again"; this is a personal
+    // build and there is nothing to sell its owner. show_now() is left intact
+    // so the toolbar's UPGRADE button still works if it is ever wanted.
+    Q_UNUSED(parent);
 }
 
 // ── Inline banner ────────────────────────────────────────────────────────────
