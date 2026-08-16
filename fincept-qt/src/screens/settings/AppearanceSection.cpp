@@ -27,6 +27,7 @@ namespace {
 constexpr const char* kDefaultFontSize = "14px";
 constexpr const char* kDefaultFontFamily = "Consolas";
 constexpr const char* kDefaultDensity = "Default";
+constexpr const char* kDefaultTheme = "Obsidian";
 
 /// Dynamic-property guard set by reload() when a settings *read* failed. While
 /// it is set, Save is disabled and its handler refuses to write — the widgets
@@ -149,10 +150,11 @@ void AppearanceSection::build_ui() {
     appearance_debounce_->setSingleShot(true);
     appearance_debounce_->setInterval(300);
     connect(appearance_debounce_, &QTimer::timeout, this, [this]() {
-        if (!app_font_size_ || !app_font_family_ || !app_density_)
+        if (!app_font_size_ || !app_font_family_ || !app_density_ || !app_theme_)
             return;
         const QString family = app_font_family_->currentText();
         const QString density = app_density_->currentText();
+        const QString theme = app_theme_->currentText();
         const int px = QString(app_font_size_->currentText()).replace("px", "").toInt();
         // Skip families that aren't actually installed — Qt would otherwise
         // hand QFont an invalid family which on some Wayland font backends
@@ -163,10 +165,10 @@ void AppearanceSection::build_ui() {
         QPointer<AppearanceSection> guard(this);
         QMetaObject::invokeMethod(
             qApp,
-            [guard, family, px, density]() {
+            [guard, family, px, density, theme]() {
                 if (!guard)
                     return;
-                ui::ThemeManager::instance().apply_typography_and_density(family, px, density);
+                ui::ThemeManager::instance().apply_typography_and_density(family, px, density, theme);
             },
             Qt::QueuedConnection);
     });
@@ -184,6 +186,16 @@ void AppearanceSection::build_ui() {
     theme_title_->setStyleSheet(sub_title_ss());
     vl->addWidget(theme_title_);
     vl->addSpacing(4);
+
+    app_theme_ = new QComboBox;
+    app_theme_->addItems(ui::ThemeManager::available_themes());
+    app_theme_->setCurrentText(kDefaultTheme);
+    app_theme_->setStyleSheet(combo_ss());
+    auto* theme_row = make_row(tr("Color Theme"), app_theme_, tr("Palette used across the whole terminal."));
+    capture_row_labels(theme_row, &theme_label_, &theme_desc_);
+    vl->addWidget(theme_row);
+
+    connect(app_theme_, &QComboBox::currentTextChanged, this, restart_debounce);
 
     app_density_ = new QComboBox;
     app_density_->addItems(ui::ThemeManager::available_densities());
@@ -238,6 +250,7 @@ void AppearanceSection::build_ui() {
     app_font_size_->setAccessibleName(tr("Font size"));
     app_font_family_->setAccessibleName(tr("Font family"));
     app_density_->setAccessibleName(tr("Content density"));
+    app_theme_->setAccessibleName(tr("Color theme"));
     chat_bubble_toggle_->setAccessibleName(tr("Show AI chat bubble"));
     ticker_bar_toggle_->setAccessibleName(tr("Show ticker bar"));
     animations_toggle_->setAccessibleName(tr("Enable animations"));
@@ -258,6 +271,7 @@ void AppearanceSection::build_ui() {
         repo.set("appearance.font_size", app_font_size_->currentText(), "appearance");
         repo.set("appearance.font_family", app_font_family_->currentText(), "appearance");
         repo.set("appearance.density", app_density_->currentText(), "appearance");
+        repo.set("appearance.theme", app_theme_->currentText(), "appearance");
         repo.set("appearance.show_chat_bubble", chat_bubble_toggle_->isChecked() ? "true" : "false", "appearance");
         repo.set("appearance.show_ticker_bar", ticker_bar_toggle_->isChecked() ? "true" : "false", "appearance");
         repo.set("appearance.animations", animations_toggle_->isChecked() ? "true" : "false", "appearance");
@@ -270,16 +284,17 @@ void AppearanceSection::build_ui() {
             appearance_debounce_->stop();
             const QString family = app_font_family_->currentText();
             const QString density = app_density_->currentText();
+            const QString theme = app_theme_->currentText();
             int px = QString(app_font_size_->currentText()).replace("px", "").toInt();
             if (px <= 0)
                 px = 14;
             QPointer<AppearanceSection> guard(this);
             QMetaObject::invokeMethod(
                 qApp,
-                [guard, family, px, density]() {
+                [guard, family, px, density, theme]() {
                     if (!guard)
                         return;
-                    ui::ThemeManager::instance().apply_typography_and_density(family, px, density);
+                    ui::ThemeManager::instance().apply_typography_and_density(family, px, density, theme);
                 },
                 Qt::QueuedConnection);
         }
@@ -304,6 +319,7 @@ void AppearanceSection::reload() {
     const QSignalBlocker b1(app_font_size_);
     const QSignalBlocker b2(app_font_family_);
     const QSignalBlocker b4(app_density_);
+    const QSignalBlocker b5(app_theme_);
 
     // A read error is not "unset". The Save handler writes every widget on this
     // page straight back, so a failed read must disarm Save; the default is
@@ -341,6 +357,7 @@ void AppearanceSection::reload() {
     load_combo(app_font_size_, "appearance.font_size", kDefaultFontSize);
     load_combo(app_font_family_, "appearance.font_family", kDefaultFontFamily);
     load_combo(app_density_, "appearance.density", kDefaultDensity);
+    load_combo(app_theme_, "appearance.theme", kDefaultTheme);
 
     load_check(chat_bubble_toggle_, "appearance.show_chat_bubble", true);
     load_check(ticker_bar_toggle_, "appearance.show_ticker_bar", true);
@@ -382,6 +399,10 @@ void AppearanceSection::retranslateUi() {
         density_label_->setText(tr("Content Density"));
     if (density_desc_)
         density_desc_->setText(tr("Controls padding and spacing throughout the UI."));
+    if (theme_label_)
+        theme_label_->setText(tr("Color Theme"));
+    if (theme_desc_)
+        theme_desc_->setText(tr("Palette used across the whole terminal."));
 
     // Interface rows: row labels, checkbox texts, and descriptions.
     if (chat_bubble_label_)

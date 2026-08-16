@@ -42,6 +42,87 @@ const ThemeTokens THEME_OBSIDIAN = {
     .chart_colors = {"#d97706", "#0891b2", "#16a34a", "#dc2626", "#2563eb", "#ca8a04"},
 };
 
+// ── Kanagawa Paper ──────────────────────────────────────────────────────────
+// Ported from the Emacs themes at github.com/mattpetters/emacs-kanagawa-paper-
+// canvas-ink. Every value below is a literal entry from that package's
+// palettes; nothing is invented. Mapping notes:
+//   bg_base/surface/raised/hover   ← bg-m3/bg/bg-p1/bg-p2. Canvas keeps the
+//       same darkest-to-lightest ordering, which on a light palette means the
+//       app ground is bg-dim and cards sit lighter on top of it.
+//   accent                         ← header2, the warm slot in both variants.
+//   positive/negative/warning/info ← ok/error/warning/info.
+//   *_bg and *_dim                 ← the palette's own ok-bg / error-bg /
+//       warning-bg and *-refine-bg entries.
+// ────────────────────────────────────────────────────────────────────────────
+
+const ThemeTokens THEME_KANAGAWA_INK = {
+    .name = "Kanagawa Ink",
+    .bg_base = "#16161D",
+    .bg_surface = "#1F1F28",
+    .bg_raised = "#2A2A37",
+    .bg_hover = "#363646",
+    .border_dim = "#2A2A37",
+    .border_med = "#363646",
+    .border_bright = "#625e5a",
+    .text_primary = "#DCD7BA",
+    .text_secondary = "#9e9b93",
+    .text_tertiary = "#54546D",
+    .text_dim = "#393836",
+    .accent = "#b6927b",
+    .accent_dim = "#7e735d",
+    .text_on_accent = "#1F1F28",
+    .icon_dim = "#9e9b93",
+    .icon_hover = "#DCD7BA",
+    .positive = "#699469",
+    .positive_dim = "#476149",
+    .negative = "#c4746e",
+    .negative_dim = "#7e4d4c",
+    .warning = "#c4b28a",
+    .info = "#658594",
+    .cyan = "#8ea49e",
+    .accent_bg = "#3f3a37",
+    .positive_bg = "#2a3331",
+    .negative_bg = "#3f2c31",
+    .row_alt = "#181820",
+    .font_family = "'Consolas','Courier New',monospace",
+    .font_size_base = 14,
+    .chart_colors = {"#b6927b", "#8ea49e", "#699469", "#c4746e", "#8992a7", "#c4b28a"},
+};
+
+const ThemeTokens THEME_KANAGAWA_CANVAS = {
+    .name = "Kanagawa Canvas",
+    .bg_base = "#d8d8d2",
+    .bg_surface = "#e1e1de",
+    .bg_raised = "#e6e6e3",
+    .bg_hover = "#ecece8",
+    .border_dim = "#d1cfc5",
+    .border_med = "#cbc8bc",
+    .border_bright = "#73787d",
+    .text_primary = "#73787d",
+    .text_secondary = "#8e8a80",
+    .text_tertiary = "#aeaea6",
+    .text_dim = "#aeaea6",
+    .accent = "#b28d77",
+    .accent_dim = "#ccc6b9",
+    .text_on_accent = "#e6e6e3",
+    .icon_dim = "#8e8a80",
+    .icon_hover = "#73787d",
+    .positive = "#7a8c6a",
+    .positive_dim = "#bfc3b9",
+    .negative = "#c27672",
+    .negative_dim = "#d5beba",
+    .warning = "#b28d77",
+    .info = "#809ba7",
+    .cyan = "#7e8faf",
+    .accent_bg = "#dddad6",
+    .positive_bg = "#d9dad5",
+    .negative_bg = "#ded9d6",
+    .row_alt = "#d8d8d2",
+    .font_family = "'Consolas','Courier New',monospace",
+    .font_size_base = 14,
+    .chart_colors = {"#b28d77", "#7e8faf", "#7a8c6a", "#c27672", "#809ba7", "#a7956a"},
+};
+
 ThemeManager::ThemeManager() : QObject(nullptr), current_(THEME_OBSIDIAN) {}
 
 ThemeManager& ThemeManager::instance() {
@@ -122,8 +203,18 @@ QStringList ThemeManager::build_font_chain(const QString& preferred) {
     return chain;
 }
 
-void ThemeManager::apply_theme(const QString& /*name*/) {
-    current_ = THEME_OBSIDIAN;
+const ThemeTokens& ThemeManager::tokens_for(const QString& name) {
+    // Unknown names fall back to Obsidian rather than throwing, so a stale
+    // saved setting from an older build still starts the app.
+    if (name == QLatin1String("Kanagawa Ink"))
+        return THEME_KANAGAWA_INK;
+    if (name == QLatin1String("Kanagawa Canvas"))
+        return THEME_KANAGAWA_CANVAS;
+    return THEME_OBSIDIAN;
+}
+
+void ThemeManager::apply_theme(const QString& name) {
+    current_ = tokens_for(name);
     rebuild_and_apply();
 }
 
@@ -144,7 +235,12 @@ void ThemeManager::apply_density(const QString& density) {
     rebuild_and_apply();
 }
 
-void ThemeManager::apply_typography_and_density(const QString& family, int size_px, const QString& density) {
+void ThemeManager::apply_typography_and_density(const QString& family, int size_px, const QString& density,
+                                                const QString& theme) {
+    // Folding the theme in here keeps the whole appearance change to a single
+    // rebuild_and_apply(), which is the entire point of this method.
+    if (!theme.isEmpty())
+        current_ = tokens_for(theme);
     if (!family.isEmpty())
         font_families_ = build_font_chain(family);
     font_size_px_ = (size_px > 0) ? size_px : 14;
@@ -163,6 +259,10 @@ QString ThemeManager::current_theme_name() const {
 
 QStringList ThemeManager::available_densities() {
     return {"Compact", "Default", "Comfortable"};
+}
+
+QStringList ThemeManager::available_themes() {
+    return {THEME_OBSIDIAN.name, THEME_KANAGAWA_INK.name, THEME_KANAGAWA_CANVAS.name};
 }
 
 QFont ThemeManager::current_font() const {
