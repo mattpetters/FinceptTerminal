@@ -102,7 +102,7 @@ void NewsWidget::populate(const QVector<services::NewsArticle>& articles) {
     if (articles.isEmpty()) {
         auto* empty = new QLabel(tr("No news available."));
         empty->setAlignment(Qt::AlignCenter);
-        empty->setStyleSheet(QString("color: %1; font-size: 11px; padding: 12px; background: transparent;")
+        empty->setStyleSheet(QString("color: %1; font-size:" + ui::fs(11) + "; padding: 12px; background: transparent;")
                                  .arg(ui::colors::TEXT_TERTIARY()));
         news_layout_->insertWidget(0, empty);
         return;
@@ -132,20 +132,20 @@ void NewsWidget::populate(const QVector<services::NewsArticle>& articles) {
             auto* time_lbl = new QLabel(time_str);
             time_lbl->setFixedWidth(36);
             time_lbl->setStyleSheet(
-                QString("color: %1; font-size: 9px; background: transparent;").arg(ui::colors::CYAN()));
+                QString("color: %1; font-size:" + ui::fs(9) + "; background: transparent;").arg(ui::colors::CYAN()));
             rl->addWidget(time_lbl);
         }
 
         auto* headline = new QLabel(article.headline);
         headline->setWordWrap(true);
         headline->setStyleSheet(
-            QString("color: %1; font-size: 11px; background: transparent;").arg(ui::colors::TEXT_PRIMARY()));
+            QString("color: %1; font-size:" + ui::fs(11) + "; background: transparent;").arg(ui::colors::TEXT_PRIMARY()));
         rl->addWidget(headline, 1);
 
         if (!article.source.isEmpty()) {
             auto* src = new QLabel(article.source);
             src->setStyleSheet(
-                QString("color: %1; font-size: 9px; background: transparent;").arg(ui::colors::TEXT_TERTIARY()));
+                QString("color: %1; font-size:" + ui::fs(9) + "; background: transparent;").arg(ui::colors::TEXT_TERTIARY()));
             rl->addWidget(src);
         }
 

@@ -47,8 +47,8 @@ void SectorHeatmapWidget::apply_styles() {
     // Only the data-driven bits (tile tint, +/- colour) are still set
     // per-widget, and only when they actually change.
     grid_container_->setStyleSheet(
-        QString("#sectorHeatGrid QLabel#sectorName{color:%1;font-size:9px;font-weight:bold;background:transparent;}"
-                "#sectorHeatGrid QLabel#sectorChg{font-size:11px;font-weight:bold;background:transparent;}")
+        QString("#sectorHeatGrid QLabel#sectorName{color:%1;font-size:" + ui::fs(9) + ";font-weight:bold;background:transparent;}"
+                "#sectorHeatGrid QLabel#sectorChg{font-size:" + ui::fs(11) + ";font-weight:bold;background:transparent;}")
             .arg(ui::colors::TEXT_PRIMARY()));
     // Force the data-driven colours to be re-applied against the new tokens.
     for (auto& c : cells_) {
@@ -176,7 +176,7 @@ void SectorHeatmapWidget::populate(const QVector<services::QuoteData>& quotes) {
         const int sign = q.change_pct >= 0 ? 1 : -1;
         if (sign != c.last_sign) {
             c.last_sign = sign;
-            c.chg->setStyleSheet(QString("color: %1; font-size: 11px; font-weight: bold; background: transparent;")
+            c.chg->setStyleSheet(QString("color: %1; font-size:" + ui::fs(11) + "; font-weight: bold; background: transparent;")
                                      .arg(sign > 0 ? ui::colors::POSITIVE() : ui::colors::NEGATIVE()));
         }
     }

@@ -49,7 +49,9 @@ SettingsScreen::SettingsScreen(QWidget* parent) : QWidget(parent) {
 
     // Left nav panel
     nav_ = new QWidget(this);
-    nav_->setFixedWidth(200);
+    // Sidebar must grow with the font or long entries like "Storage Cache"
+    // truncate at larger base sizes.
+    nav_->setFixedWidth(ui::scaled_px(200));
     auto* nvl = new QVBoxLayout(nav_);
     nvl->setContentsMargins(8, 16, 8, 8);
     nvl->setSpacing(2);
@@ -60,7 +62,8 @@ SettingsScreen::SettingsScreen(QWidget* parent) : QWidget(parent) {
     nvl->addSpacing(6);
 
     nav_filter_ = new QLineEdit;
-    nav_filter_->setFixedHeight(26);
+    // No fixed height — a QLineEdit sizes itself to its font, and pinning
+    // 26px clipped the placeholder once the base font grew.
     nav_filter_->setClearButtonEnabled(true);
     nav_filter_->setStyleSheet(input_ss());
     nav_filter_->setAccessibleName(tr("Search settings"));

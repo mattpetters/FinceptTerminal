@@ -54,6 +54,8 @@ class ThemeManager : public QObject {
 
     QString current_theme_name() const;
     QFont current_font() const;
+    /// Active base font size in px, as chosen in Settings → Appearance.
+    int font_size_px() const { return font_size_px_; }
     static QStringList available_densities(); // single source of truth for density names
     static QStringList available_themes();    // single source of truth for theme names
 

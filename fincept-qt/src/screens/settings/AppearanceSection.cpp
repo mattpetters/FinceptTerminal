@@ -256,7 +256,9 @@ void AppearanceSection::build_ui() {
     animations_toggle_->setAccessibleName(tr("Enable animations"));
 
     save_btn_ = new QPushButton(tr("Save Settings"));
-    save_btn_->setFixedWidth(160);
+    // Deliberately no fixed width: Qt sizes a button to its label, and a
+    // pinned 160px clipped "Save Settings" down to "ave Setting" once the
+    // base font grew past the 14px this was measured at.
     save_btn_->setAccessibleName(tr("Save appearance settings"));
     save_btn_->setStyleSheet(btn_primary_ss());
     connect(save_btn_, &QPushButton::clicked, this, [this]() {
