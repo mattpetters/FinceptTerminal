@@ -30,9 +30,16 @@ Result<void> apply_v002(QSqlDatabase& db) {
     if (r.is_err())
         return r;
 
-    // Insert default Fincept LLM
+    // Seed the hosted Fincept LLM as an available option, but INACTIVE.
+    //
+    // It used to be seeded active. Combined with the service falling back to it
+    // when nothing else was set, that made a fresh install charge the account's
+    // credit balance for every chat, agent run and Arena action — no API key
+    // required, because the billing is the account itself. Seeding it inactive
+    // keeps the option one click away without spending anything until it is
+    // chosen deliberately.
     sql(db, "INSERT OR IGNORE INTO llm_configs (provider, api_key, base_url, model, is_active) "
-            "VALUES ('fincept', '', 'https://api.fincept.in/research/llm', 'fincept-llm', 1)");
+            "VALUES ('fincept', '', 'https://api.fincept.in/research/llm', 'fincept-llm', 0)");
 
     // ── LLM Global Settings (singleton row) ──────────────────────────────────
     r = sql(db, "CREATE TABLE IF NOT EXISTS llm_global_settings ("
