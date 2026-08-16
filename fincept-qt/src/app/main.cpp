@@ -35,6 +35,7 @@
 #include "python/OptionGreeksWorker.h"
 #include "python/PythonSetupManager.h"
 #include "python/PythonWorker.h"
+#include "trading/ExchangeDaemonPool.h"
 #include "screens/launchpad/LaunchpadScreen.h"
 #include "screens/recovery/CrashRecoveryDialog.h"
 #include "screens/setup/SetupScreen.h"
@@ -372,6 +373,15 @@ int main(int argc, char* argv[]) {
         // fact. stop() is idempotent on both.
         fincept::python::PythonWorker::instance().stop();
         fincept::python::OptionGreeksWorker::instance().stop();
+
+        // ExchangeDaemonPool is the same shape as the two above — a singleton
+        // owning a QProcess plus a restart timer — and its stop() likewise had
+        // no call site, so it was still being torn down at static destruction.
+        // It is the more dangerous of the three in practice: when its daemon
+        // fails it retries on a ~10s loop, so there is almost always a pending
+        // callback to fire in that post-QApplication window. Same idempotent
+        // stop() contract, so calling it here is safe on any exit path.
+        fincept::trading::ExchangeDaemonPool::instance().stop();
 
         fincept::TerminalShell::instance().shutdown();
     });
