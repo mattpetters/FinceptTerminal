@@ -100,7 +100,7 @@ void AiChatScreen::refresh_theme() {
                                           "border-radius:0px;padding:8px 14px;font-size:%4px;}"
                                           "QPlainTextEdit:focus{border-color:%5;}")
                                       .arg(col::BG_BASE(), col::TEXT_PRIMARY(), col::BORDER_MED())
-                                      .arg(fnt::BODY)
+                                      .arg(fnt::BODY())
                                       .arg(col::AMBER()));
 
     // Send button
@@ -110,7 +110,7 @@ void AiChatScreen::refresh_theme() {
                                          "QPushButton:hover:enabled{background:%4;}"
                                          "QPushButton:disabled{background:%5;color:%6;}")
                                      .arg(col::AMBER(), col::BG_BASE())
-                                     .arg(fnt::SMALL)
+                                     .arg(fnt::SMALL())
                                      .arg(col::ORANGE(), col::BG_RAISED(), col::TEXT_DIM()));
 
     // Attach button
@@ -123,9 +123,9 @@ void AiChatScreen::refresh_theme() {
     // Header bar elements
     if (hdr_session_lbl_)
         hdr_session_lbl_->setStyleSheet(
-            QString("color:%1;font-size:%2px;font-weight:600;").arg(col::TEXT_PRIMARY()).arg(fnt::BODY));
+            QString("color:%1;font-size:%2px;font-weight:600;").arg(col::TEXT_PRIMARY()).arg(fnt::BODY()));
     if (hdr_tokens_lbl_)
-        hdr_tokens_lbl_->setStyleSheet(QString("color:%1;font-size:%2px;").arg(col::TEXT_DIM()).arg(fnt::TINY));
+        hdr_tokens_lbl_->setStyleSheet(QString("color:%1;font-size:%2px;").arg(col::TEXT_DIM()).arg(fnt::TINY()));
 
     // Update provider/model stats to pick up new colors
     update_stats();

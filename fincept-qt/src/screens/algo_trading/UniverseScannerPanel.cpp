@@ -28,7 +28,7 @@ QString uLabel() {
     return QString("color: %1; font-size: %2px; font-weight: 700; letter-spacing: 0.5px; %3"
                    " background: transparent; border: none;")
         .arg(fincept::ui::colors::TEXT_SECONDARY())
-        .arg(fincept::ui::fonts::TINY)
+        .arg(fincept::ui::fonts::TINY())
         .arg(uMono());
 }
 QString uCombo() {
@@ -37,7 +37,7 @@ QString uCombo() {
                    "QComboBox QAbstractItemView { background: %1; color: %2; border: 1px solid %3;"
                    " selection-background-color: %6; %5 }")
         .arg(fincept::ui::colors::BG_SURFACE(), fincept::ui::colors::TEXT_PRIMARY(), fincept::ui::colors::BORDER_DIM())
-        .arg(fincept::ui::fonts::SMALL)
+        .arg(fincept::ui::fonts::SMALL())
         .arg(uMono())
         .arg(fincept::ui::colors::BG_HOVER());
 }
@@ -157,7 +157,7 @@ void UniverseScannerPanel::build_ui() {
                                       " border: 1px solid #A78BFA; font-size: %1px; font-weight: 700; %2"
                                       " padding: 6px 24px; } QPushButton:hover { background: #A78BFA;"
                                       " color: %3; }")
-                                  .arg(fincept::ui::fonts::DATA)
+                                  .arg(fincept::ui::fonts::DATA())
                                   .arg(uMono())
                                   .arg(fincept::ui::colors::BG_BASE()));
     connect(start_btn_, &QPushButton::clicked, this, &UniverseScannerPanel::on_start_stop);
@@ -167,7 +167,7 @@ void UniverseScannerPanel::build_ui() {
     status_label_->setWordWrap(true);
     status_label_->setStyleSheet(QString("color: %1; font-size: %2px; %3 background: transparent;")
                                      .arg(fincept::ui::colors::TEXT_TERTIARY())
-                                     .arg(fincept::ui::fonts::SMALL)
+                                     .arg(fincept::ui::fonts::SMALL())
                                      .arg(uMono()));
     vl->addWidget(status_label_);
 
@@ -175,7 +175,7 @@ void UniverseScannerPanel::build_ui() {
     auto* m_lbl = new QLabel(tr("LIVE MATCHES"), content);
     m_lbl->setStyleSheet(QString("color: %1; font-size: %2px; font-weight: 700; %3")
                              .arg(fincept::ui::colors::AMBER())
-                             .arg(fincept::ui::fonts::TINY)
+                             .arg(fincept::ui::fonts::TINY())
                              .arg(uMono()));
     vl->addWidget(m_lbl);
 
@@ -197,7 +197,7 @@ void UniverseScannerPanel::build_ui() {
                                           " font-weight: 700; font-family: %4; padding: 4px 8px; border: none;"
                                           " border-bottom: 1px solid %2; }")
                                       .arg(fincept::ui::colors::BG_BASE(), fincept::ui::colors::BORDER_DIM())
-                                      .arg(fincept::ui::fonts::SMALL)
+                                      .arg(fincept::ui::fonts::SMALL())
                                       .arg(fincept::ui::fonts::DATA_FAMILY)
                                       .arg(fincept::ui::colors::TEXT_PRIMARY())
                                       .arg(fincept::ui::colors::BG_RAISED())
@@ -208,7 +208,7 @@ void UniverseScannerPanel::build_ui() {
                                           " border: 1px solid %2; font-size: %3px; %4 padding: 2px 8px; }"
                                           "QPushButton#usRowDeploy:hover { color: %5; border-color: %5; }")
                                       .arg(fincept::ui::colors::TEXT_SECONDARY(), fincept::ui::colors::BORDER_DIM())
-                                      .arg(fincept::ui::fonts::TINY)
+                                      .arg(fincept::ui::fonts::TINY())
                                       .arg(uMono())
                                       .arg(fincept::ui::colors::POSITIVE()));
     vl->addWidget(matches_table_);
@@ -222,7 +222,7 @@ void UniverseScannerPanel::set_status(const QString& text, const QString& color)
     status_label_->setText(text);
     status_label_->setStyleSheet(QString("color: %1; font-size: %2px; %3 background: transparent;")
                                      .arg(color)
-                                     .arg(fincept::ui::fonts::SMALL)
+                                     .arg(fincept::ui::fonts::SMALL())
                                      .arg(uMono()));
 }
 

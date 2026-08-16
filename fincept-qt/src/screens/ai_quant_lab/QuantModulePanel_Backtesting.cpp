@@ -223,8 +223,8 @@ void QuantModulePanel::display_backtest_result(const QJsonObject& payload) {
     const QString border_dim = ui::colors::BORDER_DIM();
     const QString border_med = ui::colors::BORDER_MED();
     const QString font_data = ui::fonts::DATA_FAMILY;
-    const int fs_sm = ui::fonts::SMALL;
-    const int fs_lg = ui::fonts::HEADER;
+    const int fs_sm = ui::fonts::SMALL();
+    const int fs_lg = ui::fonts::HEADER();
 
     // ── 1. Header bar ──────────────────────────────────────────────────────
     auto* header_w = new QWidget;

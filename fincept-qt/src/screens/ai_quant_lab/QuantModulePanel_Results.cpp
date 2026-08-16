@@ -107,7 +107,7 @@ void QuantModulePanel::display_result(const QJsonObject& payload) {
                                       "font-size:%3px; font-family:%4; padding:0 12px; }"
                                       "QPushButton:hover { color:%1; background:rgba(255,255,255,0.05); }")
                                   .arg(module_.color.name(), ui::colors::BORDER_DIM())
-                                  .arg(ui::fonts::SMALL)
+                                  .arg(ui::fonts::SMALL())
                                   .arg(ui::fonts::DATA_FAMILY));
     QString json_str = QJsonDocument(payload).toJson(QJsonDocument::Indented);
     connect(export_btn, &QPushButton::clicked, this, [this, json_str]() {

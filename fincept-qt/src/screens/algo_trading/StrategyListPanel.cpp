@@ -40,7 +40,7 @@ QString row_button_qss() {
                        " font-size: %3px; font-weight: 700; font-family: %4; padding: 1px 8px; }"
                        "QPushButton#%1:hover { background: %5; }")
             .arg(QLatin1String(id), color)
-            .arg(fonts::TINY)
+            .arg(fonts::TINY())
             .arg(fonts::DATA_FAMILY(), hover);
     };
     return rule("slRowEdit", colors::CYAN(), QStringLiteral("rgba(34,211,238,0.1)")) +
@@ -93,7 +93,7 @@ void StrategyListPanel::build_ui() {
                                         " padding:4px 8px; font-size:%4px; font-family:%5; }"
                                         "QLineEdit:focus { border-color:%6; }")
                                     .arg(colors::BG_SURFACE(), colors::BORDER_DIM(), colors::TEXT_PRIMARY())
-                                    .arg(fonts::SMALL)
+                                    .arg(fonts::SMALL())
                                     .arg(fonts::DATA_FAMILY(), colors::BORDER_BRIGHT()));
     top_hl->addWidget(search_edit_, 2);
 
@@ -108,7 +108,7 @@ void StrategyListPanel::build_ui() {
                                         "QComboBox QAbstractItemView { background:%1; color:%2; border:1px solid %3;"
                                         " selection-background-color:%6; font-family:%5; }")
                                     .arg(colors::BG_SURFACE(), colors::TEXT_PRIMARY(), colors::BORDER_DIM())
-                                    .arg(fonts::TINY)
+                                    .arg(fonts::TINY())
                                     .arg(fonts::DATA_FAMILY(), colors::BG_HOVER());
     cat_combo_->setStyleSheet(combo_style);
     top_hl->addWidget(cat_combo_);
@@ -118,7 +118,7 @@ void StrategyListPanel::build_ui() {
     sort_caption_->setStyleSheet(QString("color:%1; font-size:%2px; font-weight:700; font-family:%3;"
                                          " background:transparent; border:none;")
                                      .arg(colors::TEXT_TERTIARY())
-                                     .arg(fonts::TINY)
+                                     .arg(fonts::TINY())
                                      .arg(fonts::DATA_FAMILY()));
     top_hl->addWidget(sort_caption_);
 
@@ -133,7 +133,7 @@ void StrategyListPanel::build_ui() {
     count_label_->setStyleSheet(QString("color:%1; font-size:%2px; font-weight:700; font-family:%3;"
                                         " background:transparent; border:none;")
                                     .arg(colors::TEXT_SECONDARY())
-                                    .arg(fonts::TINY)
+                                    .arg(fonts::TINY())
                                     .arg(fonts::DATA_FAMILY()));
     top_hl->addWidget(count_label_);
 
@@ -174,7 +174,7 @@ void StrategyListPanel::build_ui() {
                                   " font-weight:700; font-family:%5; border:none;"
                                   " border-bottom:1px solid %6; padding:4px 8px; }")
                               .arg(colors::BG_BASE(), colors::BG_SURFACE(), colors::TEXT_PRIMARY())
-                              .arg(fonts::SMALL)
+                              .arg(fonts::SMALL())
                               .arg(fonts::DATA_FAMILY(), colors::BORDER_DIM(), colors::BG_HOVER(), colors::BG_RAISED(),
                                    colors::TEXT_TERTIARY()) +
                           row_button_qss());
@@ -194,7 +194,7 @@ void StrategyListPanel::build_ui() {
                                       "QPushButton:hover { border-color:%6; color:%6; }"
                                       "QPushButton:disabled { color:%3; border-color:%3; }")
                                   .arg(colors::BG_SURFACE(), colors::TEXT_PRIMARY(), colors::BORDER_DIM())
-                                  .arg(fonts::TINY)
+                                  .arg(fonts::TINY())
                                   .arg(fonts::DATA_FAMILY(), colors::CYAN());
 
     prev_btn_ = new QPushButton(tr("◀ PREV"), page_bar);
@@ -207,7 +207,7 @@ void StrategyListPanel::build_ui() {
     page_label_->setStyleSheet(QString("color:%1; font-size:%2px; font-weight:700; font-family:%3;"
                                        " background:transparent; border:none;")
                                    .arg(colors::TEXT_SECONDARY())
-                                   .arg(fonts::TINY)
+                                   .arg(fonts::TINY())
                                    .arg(fonts::DATA_FAMILY()));
     page_label_->setAlignment(Qt::AlignCenter);
     page_hl->addWidget(page_label_, 1);

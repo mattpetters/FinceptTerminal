@@ -38,7 +38,7 @@ QDoubleSpinBox* MAModulePanel::make_double_spin(double min, double max, double v
                                 "QDoubleSpinBox:focus { border-color:%6; }")
                             .arg(ui::colors::BG_RAISED(), ui::colors::TEXT_PRIMARY(), ui::colors::BORDER_MED())
                             .arg(ui::fonts::DATA_FAMILY)
-                            .arg(ui::fonts::SMALL)
+                            .arg(ui::fonts::SMALL())
                             .arg(module_.color.name()));
     return spin;
 }
@@ -52,7 +52,7 @@ QSpinBox* MAModulePanel::make_int_spin(int min, int max, int val, QWidget* paren
                                 "QSpinBox:focus { border-color:%6; }")
                             .arg(ui::colors::BG_RAISED(), ui::colors::TEXT_PRIMARY(), ui::colors::BORDER_MED())
                             .arg(ui::fonts::DATA_FAMILY)
-                            .arg(ui::fonts::SMALL)
+                            .arg(ui::fonts::SMALL())
                             .arg(module_.color.name()));
     return spin;
 }
@@ -68,7 +68,7 @@ QPushButton* MAModulePanel::make_run_button(const QString& text, QWidget* parent
                            .arg(module_.color.name())
                            .arg(ui::colors::BG_BASE())
                            .arg(ui::fonts::DATA_FAMILY)
-                           .arg(ui::fonts::SMALL)
+                           .arg(ui::fonts::SMALL())
                            .arg(module_.color.lighter(120).name())
                            .arg(module_.color.darker(120).name()));
     return btn;
@@ -92,7 +92,7 @@ QWidget* MAModulePanel::build_input_row(const QString& label, QWidget* input, QW
     }
     lbl->setStyleSheet(QString("color:%1; font-size:%2px; font-family:%3;")
                            .arg(ui::colors::TEXT_SECONDARY())
-                           .arg(ui::fonts::SMALL)
+                           .arg(ui::fonts::SMALL())
                            .arg(ui::fonts::DATA_FAMILY));
     hl->addWidget(lbl);
     hl->addWidget(input, 1);
@@ -111,12 +111,12 @@ QWidget* MAModulePanel::build_metric_card(const QString& label, const QString& v
     auto* lbl = new QLabel(label, card);
     lbl->setStyleSheet(QString("color:%1; font-size:%2px; font-family:%3; letter-spacing:1px;")
                            .arg(ui::colors::TEXT_TERTIARY())
-                           .arg(ui::fonts::TINY)
+                           .arg(ui::fonts::TINY())
                            .arg(ui::fonts::DATA_FAMILY));
     auto* val = new QLabel(value, card);
     val->setStyleSheet(QString("color:%1; font-size:%2px; font-weight:700; font-family:%3;")
                            .arg(color)
-                           .arg(ui::fonts::HEADER)
+                           .arg(ui::fonts::HEADER())
                            .arg(ui::fonts::DATA_FAMILY));
     vl->addWidget(lbl);
     vl->addWidget(val);
@@ -224,7 +224,7 @@ void MAModulePanel::display_error(const QString& msg) {
     err->setStyleSheet(QString("color:%1; font-size:%2px; font-family:%3; padding:12px;"
                                "background:rgba(%4,0.08); border:1px solid rgba(%4,0.3);")
                            .arg(ui::colors::NEGATIVE())
-                           .arg(ui::fonts::SMALL)
+                           .arg(ui::fonts::SMALL())
                            .arg(ui::fonts::DATA_FAMILY())
                            .arg(neg_rgb));
     results_layout_->addWidget(err);
@@ -280,7 +280,7 @@ static QTableWidget* build_json_table(const QJsonArray& arr, const QString& acce
                                  "QTableWidget::item:alternate { background:%9; }")
                              .arg(ui::colors::BG_SURFACE(), ui::colors::TEXT_PRIMARY(), ui::colors::BORDER_DIM())
                              .arg(ui::fonts::DATA_FAMILY)
-                             .arg(ui::fonts::SMALL)
+                             .arg(ui::fonts::SMALL())
                              .arg(QString("rgba(%1,0.15)").arg(accent))
                              .arg(ui::colors::BG_RAISED())
                              .arg(ui::colors::TEXT_SECONDARY())
@@ -326,7 +326,7 @@ static QTableWidget* build_kv_table(const QJsonObject& obj, const QString& accen
                                  "QTableWidget::item:alternate { background:%9; }")
                              .arg(ui::colors::BG_SURFACE(), ui::colors::TEXT_PRIMARY(), ui::colors::BORDER_DIM())
                              .arg(ui::fonts::DATA_FAMILY)
-                             .arg(ui::fonts::SMALL)
+                             .arg(ui::fonts::SMALL())
                              .arg(QString("rgba(%1,0.15)").arg(accent))
                              .arg(ui::colors::BG_RAISED())
                              .arg(ui::colors::TEXT_SECONDARY())
@@ -423,7 +423,7 @@ void MAModulePanel::display_result(const QJsonObject& payload) {
                 lbl->setStyleSheet(QString("color:%1; font-size:%2px; font-family:%3;"
                                            "padding:4px; background:%4; border:1px solid %5;")
                                        .arg(ui::colors::TEXT_PRIMARY())
-                                       .arg(ui::fonts::SMALL)
+                                       .arg(ui::fonts::SMALL())
                                        .arg(ui::fonts::DATA_FAMILY)
                                        .arg(ui::colors::BG_RAISED())
                                        .arg(ui::colors::BORDER_DIM()));
@@ -456,7 +456,7 @@ void MAModulePanel::display_result(const QJsonObject& payload) {
                                    "background:transparent; border:1px solid %4; padding:4px 12px; }"
                                    "QPushButton:hover { background:%5; }")
                                .arg(ui::colors::TEXT_SECONDARY())
-                               .arg(ui::fonts::TINY)
+                               .arg(ui::fonts::TINY())
                                .arg(ui::fonts::DATA_FAMILY)
                                .arg(ui::colors::BORDER_DIM())
                                .arg(ui::colors::BG_HOVER()));
@@ -470,7 +470,7 @@ void MAModulePanel::display_result(const QJsonObject& payload) {
                                     "font-family:%4; font-size:%5px; padding:8px; }")
                                 .arg(ui::colors::BG_RAISED(), ui::colors::TEXT_PRIMARY(), ui::colors::BORDER_DIM())
                                 .arg(ui::fonts::DATA_FAMILY)
-                                .arg(ui::fonts::SMALL));
+                                .arg(ui::fonts::SMALL()));
 
     connect(raw_btn, &QPushButton::clicked, this, [raw_text, raw_btn]() {
         bool showing = raw_text->isVisible();
@@ -563,7 +563,7 @@ void MAModulePanel::apply_tab_stylesheet() {
                                  .arg(ui::colors::BORDER_DIM(), ui::colors::BG_SURFACE(), ui::colors::BG_RAISED())
                                  .arg(ui::colors::TEXT_SECONDARY())
                                  .arg(ui::fonts::DATA_FAMILY())
-                                 .arg(ui::fonts::SMALL)
+                                 .arg(ui::fonts::SMALL())
                                  .arg(module_.color.name()));
 }
 
@@ -579,7 +579,7 @@ void MAModulePanel::refresh_theme() {
         header_title_->setStyleSheet(
             QString("color:%1; font-size:%2px; font-weight:700; font-family:%3; letter-spacing:1px;")
                 .arg(module_.color.name())
-                .arg(ui::fonts::TINY)
+                .arg(ui::fonts::TINY())
                 .arg(ui::fonts::DATA_FAMILY()));
 
     // Header divider
@@ -593,14 +593,14 @@ void MAModulePanel::refresh_theme() {
     if (header_category_)
         header_category_->setStyleSheet(QString("color:%1; font-size:%2px; font-family:%3;")
                                             .arg(ui::colors::TEXT_TERTIARY())
-                                            .arg(ui::fonts::TINY)
+                                            .arg(ui::fonts::TINY())
                                             .arg(ui::fonts::DATA_FAMILY()));
 
     // Status label
     if (status_label_)
         status_label_->setStyleSheet(QString("color:%1; font-size:%2px; font-family:%3;")
                                          .arg(ui::colors::TEXT_TERTIARY())
-                                         .arg(ui::fonts::TINY)
+                                         .arg(ui::fonts::TINY())
                                          .arg(ui::fonts::DATA_FAMILY()));
 
     // Tab widget

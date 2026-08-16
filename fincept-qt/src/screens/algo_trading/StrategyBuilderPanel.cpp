@@ -60,7 +60,7 @@ QString card_header_style() {
                    "font-family:%3;background:transparent;border:none;"
                    "padding-bottom:3px;border-bottom:1px solid %4;")
         .arg(ui::colors::TEXT_SECONDARY())
-        .arg(ui::fonts::TINY)
+        .arg(ui::fonts::TINY())
         .arg(ui::fonts::DATA_FAMILY())
         .arg(ui::colors::BORDER_DIM());
 }
@@ -70,7 +70,7 @@ QString caption_style() {
     return QString("color:%1;font-size:%2px;font-weight:700;letter-spacing:1px;"
                    "font-family:%3;background:transparent;border:none;")
         .arg(ui::colors::TEXT_TERTIARY())
-        .arg(ui::fonts::TINY)
+        .arg(ui::fonts::TINY())
         .arg(ui::fonts::DATA_FAMILY());
 }
 
@@ -107,7 +107,7 @@ QString deploy_btn_style() {
                    "QPushButton:hover{background:rgba(255,107,53,0.12);}"
                    "QPushButton:pressed{background:rgba(255,107,53,0.22);}")
         .arg(kBuilderOrange)
-        .arg(ui::fonts::SMALL)
+        .arg(ui::fonts::SMALL())
         .arg(ui::fonts::DATA_FAMILY());
 }
 
@@ -117,7 +117,7 @@ QString save_btn_style() {
                    "padding:5px 16px;font-weight:700;font-size:%2px;font-family:%3;}"
                    "QPushButton:hover{background:rgba(128,128,128,0.14);}")
         .arg(ui::colors::TEXT_SECONDARY())
-        .arg(ui::fonts::SMALL)
+        .arg(ui::fonts::SMALL())
         .arg(ui::fonts::DATA_FAMILY());
 }
 
@@ -130,7 +130,7 @@ QString run_btn_style() {
                    "QPushButton:pressed{background:rgba(217,119,6,0.22);}"
                    "QPushButton:disabled{color:%4;border-color:%4;}")
         .arg(ui::colors::AMBER())
-        .arg(ui::fonts::SMALL)
+        .arg(ui::fonts::SMALL())
         .arg(ui::fonts::DATA_FAMILY())
         .arg(ui::colors::TEXT_DIM());
 }
@@ -145,7 +145,7 @@ QString chip_style() {
 QString status_style() {
     return QString("color:%1;font-size:%2px;font-family:%3;background:transparent;border:none;")
         .arg(ui::colors::TEXT_TERTIARY())
-        .arg(ui::fonts::TINY)
+        .arg(ui::fonts::TINY())
         .arg(ui::fonts::DATA_FAMILY());
 }
 
@@ -270,7 +270,7 @@ void StrategyBuilderPanel::build_ui() {
         QString("background:%1;color:%2;border:1px solid %3;border-left:3px solid %2;"
                 "padding:6px 12px;font-size:%4px;font-weight:600;font-family:%5;")
             .arg(ui::colors::NEGATIVE_BG(), ui::colors::NEGATIVE(), ui::colors::NEGATIVE_DIM())
-            .arg(ui::fonts::TINY)
+            .arg(ui::fonts::TINY())
             .arg(ui::fonts::DATA_FAMILY()));
     validation_banner_->setVisible(false);
     main_layout->addWidget(validation_banner_);

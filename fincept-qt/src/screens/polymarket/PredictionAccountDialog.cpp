@@ -239,7 +239,7 @@ void PredictionAccountDialog::build_kalshi_tab() {
     ks_private_key_pem_ = new QTextEdit(page);
     ks_private_key_pem_->setPlaceholderText(
         tr("-----BEGIN RSA PRIVATE KEY-----\n…paste PEM contents here…\n-----END RSA PRIVATE KEY-----"));
-    ks_private_key_pem_->setFont(QFont("Courier New", 9));
+    ks_private_key_pem_->setFont(QFont("Courier New", fincept::ui::scaled_px(9)));
     ks_private_key_pem_->setFixedHeight(fincept::ui::scaled_px(160));
     form->addRow(tr("Private Key (PEM):"), ks_private_key_pem_);
 

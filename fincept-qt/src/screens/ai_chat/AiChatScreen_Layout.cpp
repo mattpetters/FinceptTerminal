@@ -91,7 +91,7 @@ void AiChatScreen::build_sidebar() {
     hhl->addWidget(icon);
 
     auto* title = new QLabel("Fincept AI");
-    title->setStyleSheet(QString("color:%1;font-size:%2px;font-weight:700;").arg(col::TEXT_PRIMARY()).arg(fnt::BODY));
+    title->setStyleSheet(QString("color:%1;font-size:%2px;font-weight:700;").arg(col::TEXT_PRIMARY()).arg(fnt::BODY()));
     hhl->addWidget(title, 1);
 
     new_btn_ = new QPushButton("＋");
@@ -122,7 +122,7 @@ void AiChatScreen::build_sidebar() {
                                         "border-radius:0px;padding:2px 10px;font-size:%4px;}"
                                         "QLineEdit:focus{border-color:%5;}")
                                     .arg(col::BG_BASE(), col::TEXT_PRIMARY(), col::BORDER_MED())
-                                    .arg(fnt::SMALL)
+                                    .arg(fnt::SMALL())
                                     .arg(col::AMBER()));
     connect(search_edit_, &QLineEdit::textChanged, this, &AiChatScreen::on_search_changed);
     swl->addWidget(search_edit_);
@@ -142,7 +142,7 @@ void AiChatScreen::build_sidebar() {
                                          "QScrollBar::handle:vertical{background:%7;border-radius:0px;}"
                                          "QScrollBar::add-line:vertical,QScrollBar::sub-line:vertical{height:0;}")
                                      .arg(col::BG_SURFACE(), col::BORDER_DIM(), col::TEXT_SECONDARY())
-                                     .arg(fnt::SMALL)
+                                     .arg(fnt::SMALL())
                                      .arg(col::AMBER(), col::TEXT_PRIMARY(), col::BORDER_MED()));
     connect(session_list_, &QListWidget::currentRowChanged, this, &AiChatScreen::on_session_selected);
     vl->addWidget(session_list_, 1);
@@ -163,7 +163,7 @@ void AiChatScreen::build_sidebar() {
                                        "QPushButton:hover:enabled{background:%2;color:%4;}"
                                        "QPushButton:disabled{color:%5;border-color:%6;}")
                                    .arg(col::TEXT_SECONDARY(), col::BORDER_MED())
-                                   .arg(fnt::SMALL)
+                                   .arg(fnt::SMALL())
                                    .arg(col::BG_BASE(), col::TEXT_DIM(), col::BORDER_DIM()));
     connect(rename_btn_, &QPushButton::clicked, this, &AiChatScreen::on_rename_session);
     al->addWidget(rename_btn_);
@@ -179,7 +179,7 @@ void AiChatScreen::build_sidebar() {
                 "QPushButton:hover:enabled{background:%1;color:%3;border-color:%1;}"
                 "QPushButton:disabled{color:%4;border-color:%5;}")
             .arg(col::NEGATIVE())
-            .arg(fnt::SMALL)
+            .arg(fnt::SMALL())
             .arg(col::BG_BASE(), col::TEXT_DIM(), col::BORDER_DIM()));
     connect(delete_btn_, &QPushButton::clicked, this, &AiChatScreen::on_delete_session);
     al->addWidget(delete_btn_);
@@ -194,11 +194,11 @@ void AiChatScreen::build_sidebar() {
     fl->setSpacing(2);
 
     provider_lbl_ = new QLabel(tr("No provider"));
-    provider_lbl_->setStyleSheet(QString("color:%1;font-size:%2px;font-weight:600;").arg(col::AMBER()).arg(fnt::SMALL));
+    provider_lbl_->setStyleSheet(QString("color:%1;font-size:%2px;font-weight:600;").arg(col::AMBER()).arg(fnt::SMALL()));
     provider_lbl_->setToolTip(tr("Active LLM Provider"));
 
     model_lbl_ = new QLabel(tr("No model"));
-    model_lbl_->setStyleSheet(QString("color:%1;font-size:%2px;").arg(col::TEXT_SECONDARY()).arg(fnt::TINY));
+    model_lbl_->setStyleSheet(QString("color:%1;font-size:%2px;").arg(col::TEXT_SECONDARY()).arg(fnt::TINY()));
     model_lbl_->setToolTip(tr("Active Model — change in Settings > LLM Configuration"));
 
     fl->addWidget(provider_lbl_);
@@ -319,14 +319,14 @@ QWidget* AiChatScreen::build_header_bar() {
     // Session name
     hdr_session_lbl_ = new QLabel(tr("New Conversation"));
     hdr_session_lbl_->setStyleSheet(
-        QString("color:%1;font-size:%2px;font-weight:600;").arg(col::TEXT_PRIMARY()).arg(fnt::BODY));
+        QString("color:%1;font-size:%2px;font-weight:600;").arg(col::TEXT_PRIMARY()).arg(fnt::BODY()));
     hl->addWidget(hdr_session_lbl_);
 
     hl->addStretch();
 
     // Token count
     hdr_tokens_lbl_ = new QLabel;
-    hdr_tokens_lbl_->setStyleSheet(QString("color:%1;font-size:%2px;").arg(col::TEXT_DIM()).arg(fnt::TINY));
+    hdr_tokens_lbl_->setStyleSheet(QString("color:%1;font-size:%2px;").arg(col::TEXT_DIM()).arg(fnt::TINY()));
     hl->addWidget(hdr_tokens_lbl_);
 
     // Divider
@@ -341,7 +341,7 @@ QWidget* AiChatScreen::build_header_bar() {
     hdr_model_lbl_->setStyleSheet(QString("color:%1;font-size:%2px;background:%3;border:1px solid %4;"
                                           "border-radius:0px;padding:2px 8px;")
                                       .arg(col::TEXT_SECONDARY())
-                                      .arg(fnt::TINY)
+                                      .arg(fnt::TINY())
                                       .arg(col::BG_BASE(), col::BORDER_MED()));
     hdr_model_lbl_->setToolTip(tr("Active model — change in Settings > LLM Configuration"));
     hl->addWidget(hdr_model_lbl_);
@@ -351,7 +351,7 @@ QWidget* AiChatScreen::build_header_bar() {
     hdr_status_lbl_->setFixedWidth(fincept::ui::scaled_px(64));
     hdr_status_lbl_->setAlignment(Qt::AlignRight | Qt::AlignVCenter);
     hdr_status_lbl_->setStyleSheet(
-        QString("color:%1;font-size:%2px;font-weight:600;").arg(col::POSITIVE()).arg(fnt::SMALL));
+        QString("color:%1;font-size:%2px;font-weight:600;").arg(col::POSITIVE()).arg(fnt::SMALL()));
     hl->addWidget(hdr_status_lbl_);
 
     return bar;
@@ -368,7 +368,7 @@ QWidget* AiChatScreen::build_typing_indicator() {
 
     typing_dots_lbl_ = new QLabel(tr("AI is thinking"));
     typing_dots_lbl_->setStyleSheet(
-        QString("color:%1;font-size:%2px;font-style:italic;").arg(col::TEXT_SECONDARY()).arg(fnt::SMALL));
+        QString("color:%1;font-size:%2px;font-style:italic;").arg(col::TEXT_SECONDARY()).arg(fnt::SMALL()));
     hl->addWidget(typing_dots_lbl_);
     hl->addStretch();
 
@@ -388,14 +388,14 @@ QWidget* AiChatScreen::build_welcome() {
     auto* heading = new QLabel(tr("How can I help you?"));
     heading->setAlignment(Qt::AlignCenter);
     heading->setStyleSheet(
-        QString("color:%1;font-size:%2px;font-weight:700;").arg(col::TEXT_PRIMARY()).arg(fnt::TITLE));
+        QString("color:%1;font-size:%2px;font-weight:700;").arg(col::TEXT_PRIMARY()).arg(fnt::TITLE()));
     vl->addWidget(heading);
 
     auto* sub = new QLabel(tr("Ask about markets, portfolios, macro data, or any financial topic.\n"
                               "Conversations are saved automatically."));
     sub->setAlignment(Qt::AlignCenter);
     sub->setWordWrap(true);
-    sub->setStyleSheet(QString("color:%1;font-size:%2px;").arg(col::TEXT_SECONDARY()).arg(fnt::SMALL));
+    sub->setStyleSheet(QString("color:%1;font-size:%2px;").arg(col::TEXT_SECONDARY()).arg(fnt::SMALL()));
     vl->addWidget(sub);
 
     auto* grid = new QGridLayout;
@@ -431,13 +431,13 @@ QWidget* AiChatScreen::build_welcome() {
         auto* cat = new QLabel(suggestions[i].cat);
         cat->setStyleSheet(QString("color:%1;font-size:%2px;font-weight:700;background:transparent;")
                                .arg(suggestions[i].cat_color)
-                               .arg(fnt::TINY));
+                               .arg(fnt::TINY()));
         cat->setAttribute(Qt::WA_TransparentForMouseEvents);
         bl->addWidget(cat);
 
         auto* desc = new QLabel(suggestions[i].text);
         desc->setStyleSheet(
-            QString("color:%1;font-size:%2px;background:transparent;").arg(col::TEXT_PRIMARY()).arg(fnt::SMALL));
+            QString("color:%1;font-size:%2px;background:transparent;").arg(col::TEXT_PRIMARY()).arg(fnt::SMALL()));
         desc->setWordWrap(true);
         desc->setAttribute(Qt::WA_TransparentForMouseEvents);
         bl->addWidget(desc);
@@ -470,7 +470,7 @@ QWidget* AiChatScreen::build_input_area() {
                                       "border-radius:0px;padding:8px 14px;font-size:%4px;}"
                                       "QPlainTextEdit:focus{border-color:%5;}")
                                   .arg(col::BG_BASE(), col::TEXT_PRIMARY(), col::BORDER_MED())
-                                  .arg(fnt::BODY)
+                                  .arg(fnt::BODY())
                                   .arg(col::AMBER()));
     input_box_->installEventFilter(this);
     input_box_->setAccessibleName(tr("Message Fincept AI"));
@@ -516,7 +516,7 @@ QWidget* AiChatScreen::build_input_area() {
                                      "QPushButton:hover:enabled{background:%4;}"
                                      "QPushButton:disabled{background:%5;color:%6;}")
                                  .arg(col::AMBER(), col::BG_BASE())
-                                 .arg(fnt::SMALL)
+                                 .arg(fnt::SMALL())
                                  .arg(col::ORANGE(), col::BG_RAISED(), col::TEXT_DIM()));
     connect(send_btn_, &QPushButton::clicked, this, &AiChatScreen::on_send);
     hl->addWidget(send_btn_);

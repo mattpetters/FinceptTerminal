@@ -34,7 +34,7 @@ inline QString table_ss() {
                    "font-family:%4; font-size:%5px; letter-spacing:0.5px; }")
         .arg(C(fincept::ui::colors::BG_BASE), C(fincept::ui::colors::TEXT_PRIMARY), C(fincept::ui::colors::BG_RAISED),
              F(fincept::ui::fonts::DATA_FAMILY))
-        .arg(fincept::ui::fonts::SMALL)
+        .arg(fincept::ui::fonts::SMALL())
         .arg(C(fincept::ui::colors::BG_HOVER), C(fincept::ui::colors::AMBER), C(fincept::ui::colors::ROW_ALT),
              C(fincept::ui::colors::BG_RAISED), C(fincept::ui::colors::TEXT_SECONDARY),
              C(fincept::ui::colors::BORDER_MED));
@@ -54,7 +54,7 @@ inline QString combo_ss() {
                    "font-family:%4; font-size:%5px; }")
         .arg(C(fincept::ui::colors::BG_RAISED), C(fincept::ui::colors::TEXT_PRIMARY),
              C(fincept::ui::colors::BORDER_MED), F(fincept::ui::fonts::DATA_FAMILY))
-        .arg(fincept::ui::fonts::SMALL)
+        .arg(fincept::ui::fonts::SMALL())
         .arg(C(fincept::ui::colors::AMBER), C(fincept::ui::colors::BG_HOVER));
 }
 
@@ -64,7 +64,7 @@ inline QString input_ss() {
                    "QLineEdit:focus, QDoubleSpinBox:focus { border-color:%6; }")
         .arg(C(fincept::ui::colors::BG_SURFACE), C(fincept::ui::colors::TEXT_PRIMARY),
              C(fincept::ui::colors::BORDER_MED), F(fincept::ui::fonts::DATA_FAMILY))
-        .arg(fincept::ui::fonts::SMALL)
+        .arg(fincept::ui::fonts::SMALL())
         .arg(C(fincept::ui::colors::AMBER));
 }
 
@@ -73,7 +73,7 @@ inline QString btn_primary_ss() {
                    "font-weight:700; border:none; padding:8px; border-radius:2px; letter-spacing:1px; }"
                    "QPushButton:hover { background:%5; }")
         .arg(C(fincept::ui::colors::AMBER), C(fincept::ui::colors::BG_BASE), F(fincept::ui::fonts::DATA_FAMILY))
-        .arg(fincept::ui::fonts::SMALL)
+        .arg(fincept::ui::fonts::SMALL())
         .arg(C(fincept::ui::colors::AMBER_DIM));
 }
 
@@ -84,7 +84,7 @@ inline QString btn_outline_ss() {
                    "QPushButton:hover { background:%5; color:%6; border-color:%6; }"
                    "QPushButton:checked { background:%5; color:%6; border-color:%6; }")
         .arg(C(fincept::ui::colors::TEXT_SECONDARY), F(fincept::ui::fonts::DATA_FAMILY))
-        .arg(fincept::ui::fonts::SMALL)
+        .arg(fincept::ui::fonts::SMALL())
         .arg(C(fincept::ui::colors::BORDER_BRIGHT), C(fincept::ui::colors::BG_HOVER), C(fincept::ui::colors::AMBER));
 }
 
@@ -96,7 +96,7 @@ inline QString toolbar_btn_ss() {
                    "QPushButton:hover { color:%4; }"
                    "QPushButton:checked { color:%4; }")
         .arg(C(fincept::ui::colors::TEXT_SECONDARY), F(fincept::ui::fonts::DATA_FAMILY))
-        .arg(fincept::ui::fonts::SMALL)
+        .arg(fincept::ui::fonts::SMALL())
         .arg(C(fincept::ui::colors::AMBER));
 }
 

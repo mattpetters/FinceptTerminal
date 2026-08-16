@@ -47,7 +47,7 @@ QWidget* MAModulePanel::build_comparison_panel() {
     cmp_hint->setWordWrap(true);
     cmp_hint->setStyleSheet(QString("color:%1; font-size:%2px; font-family:%3;")
                                 .arg(ui::colors::TEXT_SECONDARY())
-                                .arg(ui::fonts::SMALL)
+                                .arg(ui::fonts::SMALL())
                                 .arg(ui::fonts::DATA_FAMILY));
     cmp_vl->addWidget(cmp_hint);
 
@@ -59,7 +59,7 @@ QWidget* MAModulePanel::build_comparison_panel() {
                                     "font-family:%4; font-size:%5px; padding:8px; }")
                                 .arg(ui::colors::BG_RAISED(), ui::colors::TEXT_PRIMARY(), ui::colors::BORDER_MED())
                                 .arg(ui::fonts::DATA_FAMILY)
-                                .arg(ui::fonts::SMALL));
+                                .arg(ui::fonts::SMALL()));
     cmp_vl->addWidget(cmp_text);
 
     auto* cmp_run = make_run_button(tr("COMPARE DEALS"), cmp);
@@ -86,7 +86,7 @@ QWidget* MAModulePanel::build_comparison_panel() {
                                          "font-family:%4; font-size:%5px; padding:4px 6px; }")
                                      .arg(ui::colors::BG_RAISED(), ui::colors::TEXT_PRIMARY(), ui::colors::BORDER_MED())
                                      .arg(ui::fonts::DATA_FAMILY)
-                                     .arg(ui::fonts::SMALL));
+                                     .arg(ui::fonts::SMALL()));
     combo_inputs_["rank_criteria"] = rank_criteria;
     rank_vl->addWidget(build_input_row(tr("Rank By"), rank_criteria, rank));
 

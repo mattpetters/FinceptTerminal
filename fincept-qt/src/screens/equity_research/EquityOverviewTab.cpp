@@ -170,7 +170,7 @@ void ResearchCandleCanvas::rebuild_cache() {
     const int total = candles_.size();
     if (total == 0) {
         p.setPen(QColor(ui::colors::TEXT_SECONDARY()));
-        p.setFont(QFont("Consolas", 11));
+        p.setFont(QFont("Consolas", fincept::ui::scaled_px(11)));
         p.drawText(cache_.rect(), Qt::AlignCenter, tr("Waiting for data..."));
         return;
     }

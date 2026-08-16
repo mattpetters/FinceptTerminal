@@ -279,7 +279,7 @@ QWidget* MaritimeScreen::build_center_panel() {
     center_title_->setStyleSheet(
         QString("color:%1; font-size:%2px; font-weight:700; font-family:%3; letter-spacing:1px;")
             .arg(ui::colors::AMBER())
-            .arg(ui::fonts::TINY)
+            .arg(ui::fonts::TINY())
             .arg(ui::fonts::DATA_FAMILY));
     hhl->addWidget(center_title_);
     hhl->addStretch();
@@ -533,7 +533,7 @@ QWidget* MaritimeScreen::build_right_panel() {
                                      "selection-background-color:%6; selection-color:%7;")
                                  .arg(C(ui::colors::BG_RAISED), C(ui::colors::TEXT_PRIMARY), C(ui::colors::BORDER_MED),
                                       F(ui::fonts::DATA_FAMILY))
-                                 .arg(ui::fonts::SMALL)
+                                 .arg(ui::fonts::SMALL())
                                  .arg(C(ui::colors::BG_HOVER), C(ui::colors::AMBER)));
     }
     // Picking a suggestion loads vessels for that place's bbox.
@@ -692,7 +692,7 @@ QWidget* MaritimeScreen::build_right_panel() {
                                      "selection-background-color:%6; selection-color:%7;")
                                  .arg(C(ui::colors::BG_RAISED), C(ui::colors::TEXT_PRIMARY), C(ui::colors::BORDER_MED),
                                       F(ui::fonts::DATA_FAMILY))
-                                 .arg(ui::fonts::SMALL)
+                                 .arg(ui::fonts::SMALL())
                                  .arg(C(ui::colors::BG_HOVER), C(ui::colors::AMBER)));
     }
     // Picking a port suggestion plots it on the map (amber pin) and flies there.

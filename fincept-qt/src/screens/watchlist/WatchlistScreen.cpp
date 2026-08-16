@@ -46,7 +46,7 @@ static QString accent_btn_style() {
         .arg(rgb)
         .arg(colors::AMBER())
         .arg(colors::AMBER_DIM())
-        .arg(fonts::TINY)
+        .arg(fonts::TINY())
         .arg(fonts::DATA_FAMILY())
         .arg(colors::BG_BASE());
 }
@@ -59,7 +59,7 @@ static QString std_btn_style() {
         .arg(colors::BG_RAISED())
         .arg(colors::TEXT_SECONDARY())
         .arg(colors::BORDER_DIM())
-        .arg(fonts::TINY)
+        .arg(fonts::TINY())
         .arg(fonts::DATA_FAMILY())
         .arg(colors::TEXT_PRIMARY())
         .arg(colors::BG_HOVER());
@@ -74,7 +74,7 @@ static QString danger_btn_style() {
                    "QPushButton:hover { background:%2; color:%5; }")
         .arg(rgb)
         .arg(colors::NEGATIVE())
-        .arg(fonts::TINY)
+        .arg(fonts::TINY())
         .arg(fonts::DATA_FAMILY())
         .arg(colors::TEXT_PRIMARY());
 }
@@ -89,7 +89,7 @@ static QString input_style() {
         .arg(colors::BG_BASE())
         .arg(colors::TEXT_PRIMARY())
         .arg(colors::BORDER_DIM())
-        .arg(fonts::SMALL)
+        .arg(fonts::SMALL())
         .arg(fonts::DATA_FAMILY())
         .arg(colors::BORDER_BRIGHT())
         .arg(colors::AMBER())
@@ -103,7 +103,7 @@ static QString list_style() {
                    "QListWidget::item:hover { background:%6; }")
         .arg(colors::BG_SURFACE())
         .arg(fonts::DATA_FAMILY())
-        .arg(fonts::TINY)
+        .arg(fonts::TINY())
         .arg(colors::TEXT_PRIMARY())
         .arg(colors::BORDER_DIM())
         .arg(colors::BG_HOVER());
@@ -462,7 +462,7 @@ void WatchlistScreen::refresh_theme() {
         sidebar_title_->setStyleSheet(QString("color:%1; font-size:%2px; font-weight:700; letter-spacing:0.5px; "
                                               "font-family:%3; background:transparent;")
                                           .arg(colors::AMBER())
-                                          .arg(fonts::TINY)
+                                          .arg(fonts::TINY())
                                           .arg(fonts::DATA_FAMILY()));
 
     if (add_wl_btn_)
@@ -476,7 +476,7 @@ void WatchlistScreen::refresh_theme() {
             QString("background:%1; color:%2; font-size:%3px; border-top:1px solid %4; font-family:%5;")
                 .arg(colors::BG_SURFACE())
                 .arg(colors::TEXT_TERTIARY())
-                .arg(fonts::TINY)
+                .arg(fonts::TINY())
                 .arg(colors::BORDER_DIM())
                 .arg(fonts::DATA_FAMILY()));
 
@@ -492,13 +492,13 @@ void WatchlistScreen::refresh_theme() {
         panel_title_->setStyleSheet(
             QString("color:%1; font-size:%2px; font-weight:700; font-family:%3; background:transparent;")
                 .arg(colors::TEXT_PRIMARY())
-                .arg(fonts::SMALL)
+                .arg(fonts::SMALL())
                 .arg(fonts::DATA_FAMILY()));
 
     if (stock_count_)
         stock_count_->setStyleSheet(QString("color:%1; font-size:%2px; font-family:%3; background:transparent;")
                                         .arg(colors::TEXT_TERTIARY())
-                                        .arg(fonts::TINY)
+                                        .arg(fonts::TINY())
                                         .arg(fonts::DATA_FAMILY()));
 
     if (refresh_btn_)
@@ -522,7 +522,7 @@ void WatchlistScreen::refresh_theme() {
         add_label_->setStyleSheet(QString("color:%1; font-size:%2px; font-weight:700; letter-spacing:0.5px; "
                                           "font-family:%3; background:transparent;")
                                       .arg(colors::TEXT_SECONDARY())
-                                      .arg(fonts::TINY)
+                                      .arg(fonts::TINY())
                                       .arg(fonts::DATA_FAMILY()));
 
     if (add_input_)
@@ -537,7 +537,7 @@ void WatchlistScreen::refresh_theme() {
     if (empty_label_)
         empty_label_->setStyleSheet(QString("color:%1; font-size:%2px; font-family:%3; background:transparent;")
                                         .arg(colors::TEXT_TERTIARY())
-                                        .arg(fonts::SMALL)
+                                        .arg(fonts::SMALL())
                                         .arg(fonts::DATA_FAMILY()));
 }
 

@@ -105,7 +105,7 @@ SymbolChipInput::SymbolChipInput(QWidget* parent) : QFrame(parent) {
         QString("QLineEdit { background:transparent; border:none; color:%1; font-family:%2; font-size:%3px; }")
             .arg(fincept::ui::colors::TEXT_PRIMARY())
             .arg(QString(fincept::ui::fonts::DATA_FAMILY))
-            .arg(fincept::ui::fonts::SMALL));
+            .arg(fincept::ui::fonts::SMALL()));
     edit_->installEventFilter(this);
     flow_->addWidget(edit_);
 
@@ -134,7 +134,7 @@ SymbolChipInput::SymbolChipInput(QWidget* parent) : QFrame(parent) {
                     "QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical { height:0; }")
                 .arg(fincept::ui::colors::BG_SURFACE(), fincept::ui::colors::TEXT_PRIMARY(),
                      fincept::ui::colors::BORDER_MED(), fincept::ui::fonts::DATA_FAMILY())
-                .arg(fincept::ui::fonts::SMALL)
+                .arg(fincept::ui::fonts::SMALL())
                 .arg(fincept::ui::colors::BG_HOVER(), fincept::ui::colors::AMBER()));
         connect(popup, &QAbstractItemView::clicked, this,
                 [this](const QModelIndex& idx) { commit_label(idx.data().toString()); });
@@ -273,14 +273,14 @@ void SymbolChipInput::add_chip(const QString& symbol) {
         QString("color:%1; font-family:%2; font-size:%3px; font-weight:700; border:none; background:transparent;")
             .arg(fincept::ui::colors::TEXT_PRIMARY())
             .arg(QString(fincept::ui::fonts::DATA_FAMILY))
-            .arg(fincept::ui::fonts::SMALL));
+            .arg(fincept::ui::fonts::SMALL()));
     auto* x = new QPushButton("✕", chip);
     x->setCursor(Qt::PointingHandCursor);
     x->setFixedSize(fincept::ui::scaled_px(16), fincept::ui::scaled_px(16));
     x->setStyleSheet(QString("QPushButton { color:%1; border:none; background:transparent; font-size:%2px; }"
                              "QPushButton:hover { color:%3; }")
                          .arg(fincept::ui::colors::TEXT_TERTIARY())
-                         .arg(fincept::ui::fonts::TINY)
+                         .arg(fincept::ui::fonts::TINY())
                          .arg(fincept::ui::colors::NEGATIVE()));
     connect(x, &QPushButton::clicked, this, [this, symbol]() { remove_chip(symbol); });
     hl->addWidget(lbl);

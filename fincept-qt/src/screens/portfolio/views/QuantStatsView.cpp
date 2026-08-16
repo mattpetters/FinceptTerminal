@@ -919,7 +919,7 @@ void QuantStatsView::update_monte_carlo_chart() {
     x_axis->setLabelsBrush(QBrush(QColor(ui::colors::TEXT_TERTIARY())));
     x_axis->setGridLineColor(QColor(ui::colors::BORDER_DIM()));
     x_axis->setLinePenColor(QColor(ui::colors::BORDER_MED()));
-    x_axis->setLabelsFont(QFont("Consolas", 8));
+    x_axis->setLabelsFont(QFont("Consolas", fincept::ui::scaled_px(8)));
 
     auto* y_axis = new QValueAxis;
     y_axis->setTitleText(tr("Cumulative Return (%)"));
@@ -927,7 +927,7 @@ void QuantStatsView::update_monte_carlo_chart() {
     y_axis->setLabelsBrush(QBrush(QColor(ui::colors::TEXT_TERTIARY())));
     y_axis->setGridLineColor(QColor(ui::colors::BORDER_DIM()));
     y_axis->setLinePenColor(QColor(ui::colors::BORDER_MED()));
-    y_axis->setLabelsFont(QFont("Consolas", 8));
+    y_axis->setLabelsFont(QFont("Consolas", fincept::ui::scaled_px(8)));
 
     chart->addAxis(x_axis, Qt::AlignBottom);
     chart->addAxis(y_axis, Qt::AlignLeft);

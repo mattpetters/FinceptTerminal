@@ -66,12 +66,12 @@ QWidget* CodeEditorScreen::build_library_page() {
     lib_toolbar_lbl_->setObjectName("nbLibLabel");
     lib_toolbar_lbl_->setStyleSheet(QString("font-family:%1; font-size:%2px; font-weight:700; letter-spacing:0.3px;")
                                         .arg(fonts::DATA_FAMILY)
-                                        .arg(fonts::TINY));
+                                        .arg(fonts::TINY()));
     tl->addWidget(lib_toolbar_lbl_);
     tl->addStretch(1);
     lib_count_lbl_ = new QLabel(toolbar);
     lib_count_lbl_->setObjectName("nbLibLabel");
-    lib_count_lbl_->setStyleSheet(QString("font-family:%1; font-size:%2px;").arg(fonts::DATA_FAMILY).arg(fonts::TINY));
+    lib_count_lbl_->setStyleSheet(QString("font-family:%1; font-size:%2px;").arg(fonts::DATA_FAMILY).arg(fonts::TINY()));
     tl->addWidget(lib_count_lbl_);
     root->addWidget(toolbar);
 
@@ -86,7 +86,7 @@ QWidget* CodeEditorScreen::build_library_page() {
             chip->setObjectName("nbChip");
             chip->setCursor(Qt::PointingHandCursor);
             chip->setProperty("active", label == "All");
-            chip->setStyleSheet(QString("font-family:%1; font-size:%2px;").arg(fonts::DATA_FAMILY).arg(fonts::TINY));
+            chip->setStyleSheet(QString("font-family:%1; font-size:%2px;").arg(fonts::DATA_FAMILY).arg(fonts::TINY()));
             connect(chip, &QPushButton::clicked, this, [this, label, is_category]() {
                 if (is_category)
                     lib_category_filter_ = label;
@@ -163,14 +163,14 @@ static QWidget* build_notebook_card(QWidget* parent, const NotebookCatalogEntry&
     auto* title = new QLabel(e.title, card);
     title->setObjectName("nbCardTitle");
     title->setWordWrap(true);
-    title->setStyleSheet(QString("font-family:%1; font-size:%2px;").arg(fonts::DATA_FAMILY).arg(fonts::DATA));
+    title->setStyleSheet(QString("font-family:%1; font-size:%2px;").arg(fonts::DATA_FAMILY).arg(fonts::DATA()));
     v->addWidget(title);
 
     // Summary.
     auto* summary = new QLabel(e.summary, card);
     summary->setObjectName("nbCardSummary");
     summary->setWordWrap(true);
-    summary->setStyleSheet(QString("font-family:%1; font-size:%2px;").arg(fonts::DATA_FAMILY).arg(fonts::TINY));
+    summary->setStyleSheet(QString("font-family:%1; font-size:%2px;").arg(fonts::DATA_FAMILY).arg(fonts::TINY()));
     v->addWidget(summary);
 
     v->addStretch(1);
@@ -185,7 +185,7 @@ static QWidget* build_notebook_card(QWidget* parent, const NotebookCatalogEntry&
     auto* open_btn = new QPushButton(QObject::tr("OPEN"), card);
     open_btn->setObjectName("nbCardOpenBtn");
     open_btn->setCursor(Qt::PointingHandCursor);
-    open_btn->setStyleSheet(QString("font-family:%1; font-size:%2px;").arg(fonts::DATA_FAMILY).arg(fonts::TINY));
+    open_btn->setStyleSheet(QString("font-family:%1; font-size:%2px;").arg(fonts::DATA_FAMILY).arg(fonts::TINY()));
     footer->addWidget(open_btn);
     v->addLayout(footer);
 
@@ -253,7 +253,7 @@ void CodeEditorScreen::populate_library() {
                        cards_container_);
         empty->setObjectName("nbCardSummary");
         empty->setStyleSheet(
-            QString("font-family:%1; font-size:%2px; padding:24px;").arg(fonts::DATA_FAMILY).arg(fonts::SMALL));
+            QString("font-family:%1; font-size:%2px; padding:24px;").arg(fonts::DATA_FAMILY).arg(fonts::SMALL()));
         cards_layout_->addWidget(empty, 0, 0);
     }
 

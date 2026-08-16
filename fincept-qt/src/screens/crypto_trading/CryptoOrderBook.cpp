@@ -262,7 +262,7 @@ void CryptoOrderBook::rebuild_cache() {
     cache_.fill(kBgBase());
 
     QPainter p(&cache_);
-    p.setFont(QFont("Consolas", 9));
+    p.setFont(QFont("Consolas", fincept::ui::scaled_px(9)));
 
     QVector<QPair<double, double>> bids, asks;
     QVector<TickSnapshot> history;

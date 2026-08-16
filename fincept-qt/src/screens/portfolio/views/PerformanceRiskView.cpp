@@ -346,7 +346,7 @@ void PerformanceRiskView::update_chart() {
     x_axis->setLabelsColor(QColor(ui::colors::TEXT_TERTIARY()));
     x_axis->setGridLineColor(QColor(ui::colors::BORDER_DIM()));
     x_axis->setLinePen(QPen(QColor(ui::colors::BORDER_DIM())));
-    x_axis->setLabelsFont(QFont("monospace", 7));
+    x_axis->setLabelsFont(QFont("monospace", fincept::ui::scaled_px(7)));
 
     double pad = std::max((max_val - min_val) * 0.08, max_val * 0.01);
     auto* y_axis = new QValueAxis;
@@ -356,7 +356,7 @@ void PerformanceRiskView::update_chart() {
     y_axis->setLabelsColor(QColor(ui::colors::TEXT_TERTIARY()));
     y_axis->setGridLineColor(QColor(ui::colors::BORDER_DIM()));
     y_axis->setLinePen(QPen(QColor(ui::colors::BORDER_DIM())));
-    y_axis->setLabelsFont(QFont("monospace", 7));
+    y_axis->setLabelsFont(QFont("monospace", fincept::ui::scaled_px(7)));
 
     chart->addAxis(x_axis, Qt::AlignBottom);
     chart->addAxis(y_axis, Qt::AlignLeft);

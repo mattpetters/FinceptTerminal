@@ -252,7 +252,7 @@ QWidget* EquityResearchScreen::build_title_bar() {
                     "padding:0 14px; font-size:%2px; font-family:%3; font-weight:700; letter-spacing:1px; }"
                     "QPushButton:hover { background:%1; color:%4; }")
                 .arg(color)
-                .arg(ui::fonts::TINY)
+                .arg(ui::fonts::TINY())
                 .arg(ui::fonts::DATA_FAMILY)
                 .arg(ui::colors::BG_BASE()));
         b->setVisible(false);
@@ -273,7 +273,7 @@ QWidget* EquityResearchScreen::build_title_bar() {
                 "padding:0 10px; font-size:%3px; font-family:%4; font-weight:700; letter-spacing:0.5px; }"
                 "QPushButton:hover { background:%5; color:%6; }")
             .arg(ui::colors::AMBER(), ui::colors::AMBER_DIM())
-            .arg(ui::fonts::TINY)
+            .arg(ui::fonts::TINY())
             .arg(ui::fonts::DATA_FAMILY)
             .arg(ui::colors::AMBER(), ui::colors::BG_BASE()));
     connect(backtest_btn, &QPushButton::clicked, this, [this]() {
@@ -299,7 +299,7 @@ QWidget* EquityResearchScreen::build_title_bar() {
                 "padding:0 10px; font-size:%3px; font-family:%4; font-weight:700; letter-spacing:0.5px; }"
                 "QPushButton:hover { background:%5; color:%6; }")
             .arg(ui::colors::AMBER(), ui::colors::AMBER_DIM())
-            .arg(ui::fonts::TINY)
+            .arg(ui::fonts::TINY())
             .arg(ui::fonts::DATA_FAMILY)
             .arg(ui::colors::AMBER(), ui::colors::BG_BASE()));
     connect(csv_btn, &QPushButton::clicked, this, &EquityResearchScreen::on_download_csv_clicked);

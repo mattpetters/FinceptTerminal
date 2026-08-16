@@ -75,7 +75,7 @@ void HDXDataPanel::build_ui() {
     title_lbl_ = new QLabel(tr("HDX HUMANITARIAN DATA"), header);
     title_lbl_->setStyleSheet(QString("color:%1; font-size:%2px; font-weight:700; font-family:%3; letter-spacing:1px;")
                                   .arg(ui::colors::CYAN())
-                                  .arg(ui::fonts::TINY)
+                                  .arg(ui::fonts::TINY())
                                   .arg(ui::fonts::DATA_FAMILY()));
     hhl->addWidget(title_lbl_);
 
@@ -95,7 +95,7 @@ void HDXDataPanel::build_ui() {
                                    "font-weight:400; }"
                                    "QPushButton:hover { color:%4; background:rgba(%5,0.04); }")
                                .arg(ui::colors::TEXT_TERTIARY())
-                               .arg(ui::fonts::TINY)
+                               .arg(ui::fonts::TINY())
                                .arg(ui::fonts::DATA_FAMILY)
                                .arg(ui::colors::CYAN())
                                .arg(rgb));
@@ -114,7 +114,7 @@ void HDXDataPanel::build_ui() {
                                         "QLineEdit:focus { border-color:%6; }")
                                     .arg(ui::colors::BG_RAISED(), ui::colors::TEXT_PRIMARY(), ui::colors::BORDER_MED())
                                     .arg(ui::fonts::DATA_FAMILY)
-                                    .arg(ui::fonts::SMALL)
+                                    .arg(ui::fonts::SMALL())
                                     .arg(ui::colors::CYAN()));
     connect(search_edit_, &QLineEdit::returnPressed, this, [this]() {
         auto q = search_edit_->text().trimmed();
@@ -130,7 +130,7 @@ void HDXDataPanel::build_ui() {
     dataset_count_->setStyleSheet(QString("color:%1; font-size:%2px; font-family:%3; padding:2px 6px;"
                                           "background:rgba(%4,0.08); border:1px solid rgba(%4,0.25); font-weight:700;")
                                       .arg(ui::colors::CYAN())
-                                      .arg(ui::fonts::TINY)
+                                      .arg(ui::fonts::TINY())
                                       .arg(ui::fonts::DATA_FAMILY())
                                       .arg(rgb));
     hhl->addWidget(dataset_count_);
@@ -166,7 +166,7 @@ void HDXDataPanel::build_ui() {
                 "QTableWidget::item:alternate { background:%9; }")
             .arg(ui::colors::BG_SURFACE(), ui::colors::TEXT_PRIMARY(), ui::colors::BORDER_DIM())
             .arg(ui::fonts::DATA_FAMILY)
-            .arg(ui::fonts::SMALL)
+            .arg(ui::fonts::SMALL())
             .arg(rgb)
             .arg(ui::colors::BG_RAISED())
             .arg(ui::colors::TEXT_SECONDARY())
@@ -193,7 +193,7 @@ void HDXDataPanel::build_ui() {
     loading_label_->setAlignment(Qt::AlignCenter);
     loading_label_->setStyleSheet(QString("color:%1; font-size:%2px; font-family:%3; background:%4;")
                                       .arg(ui::colors::CYAN())
-                                      .arg(ui::fonts::DATA)
+                                      .arg(ui::fonts::DATA())
                                       .arg(ui::fonts::DATA_FAMILY)
                                       .arg(ui::colors::BG_SURFACE()));
     loading_label_->hide();
@@ -213,11 +213,11 @@ void HDXDataPanel::build_ui() {
                                "font-family:%4; font-size:%5px; padding:4px 6px; }")
                            .arg(ui::colors::BG_RAISED(), ui::colors::TEXT_PRIMARY(), ui::colors::BORDER_MED())
                            .arg(ui::fonts::DATA_FAMILY)
-                           .arg(ui::fonts::SMALL);
+                           .arg(ui::fonts::SMALL());
 
     auto bar_label_style = QString("color:%1; font-size:%2px; font-family:%3; font-weight:700; letter-spacing:1px;")
                                .arg(ui::colors::TEXT_TERTIARY())
-                               .arg(ui::fonts::TINY)
+                               .arg(ui::fonts::TINY())
                                .arg(ui::fonts::DATA_FAMILY);
 
     country_lbl_ = new QLabel(tr("COUNTRY:"), explorer_bar_);
@@ -251,7 +251,7 @@ void HDXDataPanel::build_ui() {
                                         .arg(ui::colors::CYAN())
                                         .arg(ui::colors::BG_BASE())
                                         .arg(ui::fonts::DATA_FAMILY())
-                                        .arg(ui::fonts::SMALL)
+                                        .arg(ui::fonts::SMALL())
                                         .arg(cy.darker(120).name()));
     }
     connect(explore_btn_, &QPushButton::clicked, this, [this]() {
@@ -285,7 +285,7 @@ void HDXDataPanel::build_ui() {
     attribution_lbl_->setStyleSheet(QString("color:%1; font-size:%2px; font-family:%3; padding:4px 16px;"
                                             "background:%4; border-top:1px solid %5;")
                                         .arg(ui::colors::TEXT_TERTIARY())
-                                        .arg(ui::fonts::TINY)
+                                        .arg(ui::fonts::TINY())
                                         .arg(ui::fonts::DATA_FAMILY())
                                         .arg(ui::colors::BG_SURFACE())
                                         .arg(ui::colors::BORDER_DIM()));
@@ -307,7 +307,7 @@ void HDXDataPanel::on_view_changed(int index) {
                         "background:rgba(%4,0.06); font-weight:700; }"
                         "QPushButton:hover { background:rgba(%4,0.10); }")
                     .arg(ui::colors::CYAN())
-                    .arg(ui::fonts::TINY)
+                    .arg(ui::fonts::TINY())
                     .arg(ui::fonts::DATA_FAMILY)
                     .arg(rgb));
         } else {
@@ -316,7 +316,7 @@ void HDXDataPanel::on_view_changed(int index) {
                                                     "font-weight:400; }"
                                                     "QPushButton:hover { color:%4; background:rgba(%5,0.04); }")
                                                 .arg(ui::colors::TEXT_TERTIARY())
-                                                .arg(ui::fonts::TINY)
+                                                .arg(ui::fonts::TINY())
                                                 .arg(ui::fonts::DATA_FAMILY)
                                                 .arg(ui::colors::CYAN())
                                                 .arg(rgb));

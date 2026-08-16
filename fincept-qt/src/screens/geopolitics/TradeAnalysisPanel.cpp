@@ -43,7 +43,7 @@ static QString combo_style() {
                    "selection-background-color:rgba(%7,0.15); border:1px solid %3; }")
         .arg(ui::colors::BG_RAISED(), ui::colors::TEXT_PRIMARY(), ui::colors::BORDER_MED())
         .arg(ui::fonts::DATA_FAMILY)
-        .arg(ui::fonts::SMALL)
+        .arg(ui::fonts::SMALL())
         .arg(ui::colors::WARNING())
         .arg(warn_rgb());
 }
@@ -54,7 +54,7 @@ static QString spin_style() {
                    "QDoubleSpinBox:focus { border-color:%6; }")
         .arg(ui::colors::BG_RAISED(), ui::colors::TEXT_PRIMARY(), ui::colors::BORDER_MED())
         .arg(ui::fonts::DATA_FAMILY)
-        .arg(ui::fonts::SMALL)
+        .arg(ui::fonts::SMALL())
         .arg(ui::colors::WARNING());
 }
 
@@ -83,7 +83,7 @@ QLabel* TradeAnalysisPanel::make_routing_notice(QWidget* parent) {
     lbl->setStyleSheet(QString("color:%1; font-size:%2px; font-family:%3; padding:6px 8px;"
                                "background:rgba(%4,0.10); border:1px solid %1;")
                            .arg(ui::colors::WARNING())
-                           .arg(ui::fonts::TINY)
+                           .arg(ui::fonts::TINY())
                            .arg(ui::fonts::DATA_FAMILY())
                            .arg(warn_rgb()));
     return lbl;
@@ -98,7 +98,7 @@ static QWidget* make_field(const QString& label_text, QWidget* input, QWidget* p
     auto* lbl = new QLabel(label_text, group);
     lbl->setStyleSheet(QString("color:%1; font-size:%2px; font-weight:700; font-family:%3; letter-spacing:1px;")
                            .arg(ui::colors::TEXT_TERTIARY())
-                           .arg(ui::fonts::TINY)
+                           .arg(ui::fonts::TINY())
                            .arg(ui::fonts::DATA_FAMILY));
     vl->addWidget(lbl);
 
@@ -109,7 +109,7 @@ static QWidget* make_field(const QString& label_text, QWidget* input, QWidget* p
         auto* h = new QLabel(hint, group);
         h->setStyleSheet(QString("color:%1; font-size:%2px; font-family:%3;")
                              .arg(ui::colors::TEXT_TERTIARY())
-                             .arg(ui::fonts::TINY)
+                             .arg(ui::fonts::TINY())
                              .arg(ui::fonts::DATA_FAMILY));
         h->setWordWrap(true);
         vl->addWidget(h);
@@ -132,14 +132,14 @@ void TradeAnalysisPanel::build_ui() {
     title_lbl_ = new QLabel(tr("TRADE GEOPOLITICS ANALYSIS"), header);
     title_lbl_->setStyleSheet(QString("color:%1; font-size:%2px; font-weight:700; font-family:%3; letter-spacing:1px;")
                                   .arg(ui::colors::WARNING())
-                                  .arg(ui::fonts::TINY)
+                                  .arg(ui::fonts::TINY())
                                   .arg(ui::fonts::DATA_FAMILY()));
     hhl->addWidget(title_lbl_);
     hhl->addStretch();
     status_label_ = new QLabel(header);
     status_label_->setStyleSheet(QString("color:%1; font-size:%2px; font-family:%3;")
                                      .arg(ui::colors::TEXT_TERTIARY())
-                                     .arg(ui::fonts::SMALL)
+                                     .arg(ui::fonts::SMALL())
                                      .arg(ui::fonts::DATA_FAMILY));
     hhl->addWidget(status_label_);
     root->addWidget(header);
@@ -174,7 +174,7 @@ void TradeAnalysisPanel::build_ui() {
                              .arg(ui::colors::BORDER_DIM(), ui::colors::BG_SURFACE(), ui::colors::BG_RAISED())
                              .arg(ui::colors::TEXT_SECONDARY())
                              .arg(ui::fonts::DATA_FAMILY)
-                             .arg(ui::fonts::SMALL)
+                             .arg(ui::fonts::SMALL())
                              .arg(ui::colors::WARNING()));
 
     // ── Page 0: Benefits & Costs ──────────────────────────────────────────────
@@ -189,7 +189,7 @@ void TradeAnalysisPanel::build_ui() {
     hint0->setWordWrap(true);
     hint0->setStyleSheet(QString("color:%1; font-size:%2px; font-family:%3;")
                              .arg(ui::colors::TEXT_SECONDARY())
-                             .arg(ui::fonts::SMALL)
+                             .arg(ui::fonts::SMALL())
                              .arg(ui::fonts::DATA_FAMILY));
     i18n_labels_.append({hint0, QStringLiteral("Analyzes efficiency gains, consumer benefits, growth effects, and "
                                                "adjustment costs of international trade.")});
@@ -231,7 +231,7 @@ void TradeAnalysisPanel::build_ui() {
             .arg(ui::colors::WARNING())
             .arg(ui::colors::BG_BASE())
             .arg(ui::fonts::DATA_FAMILY())
-            .arg(ui::fonts::SMALL)
+            .arg(ui::fonts::SMALL())
             .arg(w.darker(120).name());
     }());
     connect(run0, &QPushButton::clicked, this, [this, vol_spin, price_spin, cons_spin]() {
@@ -257,7 +257,7 @@ void TradeAnalysisPanel::build_ui() {
     hint1->setWordWrap(true);
     hint1->setStyleSheet(QString("color:%1; font-size:%2px; font-family:%3;")
                              .arg(ui::colors::TEXT_SECONDARY())
-                             .arg(ui::fonts::SMALL)
+                             .arg(ui::fonts::SMALL())
                              .arg(ui::fonts::DATA_FAMILY));
     i18n_labels_.append(
         {hint1,
@@ -313,7 +313,7 @@ void TradeAnalysisPanel::build_ui() {
             .arg(ui::colors::WARNING())
             .arg(ui::colors::BG_BASE())
             .arg(ui::fonts::DATA_FAMILY())
-            .arg(ui::fonts::SMALL)
+            .arg(ui::fonts::SMALL())
             .arg(w.darker(120).name());
     }());
     connect(run1, &QPushButton::clicked, this,
@@ -342,7 +342,7 @@ void TradeAnalysisPanel::build_ui() {
     hint2->setWordWrap(true);
     hint2->setStyleSheet(QString("color:%1; font-size:%2px; font-family:%3;")
                              .arg(ui::colors::TEXT_SECONDARY())
-                             .arg(ui::fonts::SMALL)
+                             .arg(ui::fonts::SMALL())
                              .arg(ui::fonts::DATA_FAMILY));
     i18n_labels_.append(
         {hint2, QStringLiteral(
@@ -388,7 +388,7 @@ void TradeAnalysisPanel::build_ui() {
             .arg(ui::colors::WARNING())
             .arg(ui::colors::BG_BASE())
             .arg(ui::fonts::DATA_FAMILY())
-            .arg(ui::fonts::SMALL)
+            .arg(ui::fonts::SMALL())
             .arg(w.darker(120).name());
     }());
     connect(run2, &QPushButton::clicked, this, [this, bloc_combo, tc_spin, td_spin]() {
@@ -416,7 +416,7 @@ void TradeAnalysisPanel::build_ui() {
     hint3->setWordWrap(true);
     hint3->setStyleSheet(QString("color:%1; font-size:%2px; font-family:%3;")
                              .arg(ui::colors::TEXT_SECONDARY())
-                             .arg(ui::fonts::SMALL)
+                             .arg(ui::fonts::SMALL())
                              .arg(ui::fonts::DATA_FAMILY));
     i18n_labels_.append(
         {hint3, QStringLiteral("Assesses FDI, employment, wage, and GDP impact of removing trade barriers.")});
@@ -459,7 +459,7 @@ void TradeAnalysisPanel::build_ui() {
             .arg(ui::colors::WARNING())
             .arg(ui::colors::BG_BASE())
             .arg(ui::fonts::DATA_FAMILY())
-            .arg(ui::fonts::SMALL)
+            .arg(ui::fonts::SMALL())
             .arg(w.darker(120).name());
     }());
     connect(run3, &QPushButton::clicked, this, [this, lib_combo, tariff_cut_spin, gdp_spin]() {
@@ -513,7 +513,7 @@ void TradeAnalysisPanel::display_result(const QJsonObject& payload) {
     hdr->setStyleSheet(QString("color:%1; font-size:%2px; font-weight:700; font-family:%3;"
                                "letter-spacing:1px; padding:8px 0 4px 0;")
                            .arg(ui::colors::WARNING())
-                           .arg(ui::fonts::TINY)
+                           .arg(ui::fonts::TINY())
                            .arg(ui::fonts::DATA_FAMILY()));
     results_layout_->addWidget(hdr);
 
@@ -557,7 +557,7 @@ void TradeAnalysisPanel::display_result(const QJsonObject& payload) {
                                  "QTableWidget::item:alternate { background:%8; }")
                              .arg(ui::colors::BG_SURFACE(), ui::colors::TEXT_PRIMARY(), ui::colors::BORDER_DIM())
                              .arg(ui::fonts::DATA_FAMILY)
-                             .arg(ui::fonts::SMALL)
+                             .arg(ui::fonts::SMALL())
                              .arg(ui::colors::BG_RAISED())
                              .arg(ui::colors::TEXT_SECONDARY())
                              .arg(ui::colors::ROW_ALT()));
@@ -597,7 +597,7 @@ void TradeAnalysisPanel::on_error(const QString& context, const QString& message
         return QString("color:%1; font-size:%2px; font-family:%3; padding:12px;"
                        "background:rgba(%4,0.08); border:1px solid rgba(%4,0.3);")
             .arg(ui::colors::NEGATIVE())
-            .arg(ui::fonts::SMALL)
+            .arg(ui::fonts::SMALL())
             .arg(ui::fonts::DATA_FAMILY())
             .arg(neg_rgb);
     }());

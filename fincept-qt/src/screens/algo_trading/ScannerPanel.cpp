@@ -30,7 +30,7 @@ inline QString kLabelStyle() {
     return QString("color: %1; font-size: %2px; font-weight: 700; letter-spacing: 0.5px; %3"
                    " background: transparent; border: none;")
         .arg(fincept::ui::colors::TEXT_SECONDARY())
-        .arg(fincept::ui::fonts::TINY)
+        .arg(fincept::ui::fonts::TINY())
         .arg(kMonoFont());
 }
 
@@ -38,7 +38,7 @@ inline QString kSectionLabel() {
     return QString("color: %1; font-size: %2px; font-weight: 700; letter-spacing: 0.5px; %3"
                    " background: transparent; border: none;")
         .arg(fincept::ui::colors::AMBER())
-        .arg(fincept::ui::fonts::TINY)
+        .arg(fincept::ui::fonts::TINY())
         .arg(kMonoFont());
 }
 
@@ -49,7 +49,7 @@ inline QString kComboStyle() {
                    "QComboBox QAbstractItemView { background: %1; color: %2; border: 1px solid %3;"
                    " selection-background-color: %6; %5 }")
         .arg(fincept::ui::colors::BG_SURFACE(), fincept::ui::colors::TEXT_PRIMARY(), fincept::ui::colors::BORDER_DIM())
-        .arg(fincept::ui::fonts::SMALL)
+        .arg(fincept::ui::fonts::SMALL())
         .arg(kMonoFont())
         .arg(fincept::ui::colors::BG_HOVER());
 }
@@ -218,7 +218,7 @@ void ScannerPanel::build_ui() {
                                      "QPushButton:hover { background: %6; color: %7; }")
                                  .arg(fincept::ui::colors::BG_RAISED(), fincept::ui::colors::TEXT_SECONDARY(),
                                       fincept::ui::colors::BORDER_DIM())
-                                 .arg(fincept::ui::fonts::TINY)
+                                 .arg(fincept::ui::fonts::TINY())
                                  .arg(kMonoFont())
                                  .arg(fincept::ui::colors::BG_HOVER(), fincept::ui::colors::TEXT_PRIMARY()));
     connect(nifty_btn, &QPushButton::clicked, this, [this]() { symbols_input_->set_symbols(nifty50_symbols()); });
@@ -310,7 +310,7 @@ void ScannerPanel::build_ui() {
                                      " border: 1px solid #FFC400; font-size: %1px; font-weight: 700; %2"
                                      " padding: 6px 24px; }"
                                      "QPushButton:hover { background: #FFC400; color: %3; }")
-                                 .arg(fincept::ui::fonts::DATA)
+                                 .arg(fincept::ui::fonts::DATA())
                                  .arg(kMonoFont())
                                  .arg(fincept::ui::colors::BG_BASE()));
     connect(scan_btn_, &QPushButton::clicked, this, &ScannerPanel::on_scan);
@@ -325,7 +325,7 @@ void ScannerPanel::build_ui() {
                 " border:1px solid %2; font-size:%3px; font-weight:700; %4 padding:6px 24px; }"
                 "QPushButton:hover { color:%5; border-color:%5; }")
             .arg(fincept::ui::colors::TEXT_SECONDARY(), fincept::ui::colors::BORDER_DIM())
-            .arg(fincept::ui::fonts::DATA)
+            .arg(fincept::ui::fonts::DATA())
             .arg(QString("font-family:%1;").arg(fincept::ui::fonts::DATA_FAMILY))
             .arg(fincept::ui::colors::AMBER()));
     connect(create_alert_btn, &QPushButton::clicked, this, [this]() {
@@ -346,7 +346,7 @@ void ScannerPanel::build_ui() {
     status_label_->setWordWrap(true);
     status_label_->setStyleSheet(QString("color: %1; font-size: %2px; %3 background: transparent; border: none;")
                                      .arg(fincept::ui::colors::TEXT_TERTIARY())
-                                     .arg(fincept::ui::fonts::SMALL)
+                                     .arg(fincept::ui::fonts::SMALL())
                                      .arg(kMonoFont()));
     main_vl->addWidget(status_label_);
 
@@ -382,7 +382,7 @@ void ScannerPanel::build_ui() {
                                           " border: none; border-bottom: 1px solid %2; }"
                                           "QTableWidget::item:selected { background: %9; color: %5; }")
                                       .arg(fincept::ui::colors::BG_BASE(), fincept::ui::colors::BORDER_DIM())
-                                      .arg(fincept::ui::fonts::SMALL)
+                                      .arg(fincept::ui::fonts::SMALL())
                                       .arg(fincept::ui::fonts::DATA_FAMILY)
                                       .arg(fincept::ui::colors::TEXT_PRIMARY())
                                       .arg(fincept::ui::colors::BG_SURFACE())
@@ -405,7 +405,7 @@ void ScannerPanel::on_scan() {
         status_label_->setText(tr("Add at least one scan condition."));
         status_label_->setStyleSheet(QString("color: %1; font-size: %2px; %3 background: transparent; border: none;")
                                          .arg(fincept::ui::colors::NEGATIVE())
-                                         .arg(fincept::ui::fonts::SMALL)
+                                         .arg(fincept::ui::fonts::SMALL())
                                          .arg(kMonoFont()));
         return;
     }
@@ -416,14 +416,14 @@ void ScannerPanel::on_scan() {
         status_label_->setText(tr("Enter symbols to scan."));
         status_label_->setStyleSheet(QString("color: %1; font-size: %2px; %3 background: transparent; border: none;")
                                          .arg(fincept::ui::colors::NEGATIVE())
-                                         .arg(fincept::ui::fonts::SMALL)
+                                         .arg(fincept::ui::fonts::SMALL())
                                          .arg(kMonoFont()));
         return;
     }
 
     status_label_->setText(tr("Scanning %1 symbols...").arg(symbols.size()));
     status_label_->setStyleSheet(QString("color: #FFC400; font-size: %1px; %2 background: transparent; border: none;")
-                                     .arg(fincept::ui::fonts::SMALL)
+                                     .arg(fincept::ui::fonts::SMALL())
                                      .arg(kMonoFont()));
 
     auto source = fincept::algo::data_source_from_string(data_source_combo_->currentData().toString());
@@ -458,7 +458,7 @@ void ScannerPanel::on_scan_result(const QJsonObject& payload) {
     status_label_->setText(tr("Scan complete: %1 matches out of %2 symbols").arg(matches.size()).arg(total_scanned));
     status_label_->setStyleSheet(QString("color: %1; font-size: %2px; %3 background: transparent; border: none;")
                                      .arg(fincept::ui::colors::POSITIVE())
-                                     .arg(fincept::ui::fonts::SMALL)
+                                     .arg(fincept::ui::fonts::SMALL())
                                      .arg(kMonoFont()));
 
     for (const auto& mval : matches) {
@@ -502,13 +502,13 @@ void ScannerPanel::on_scan_result(const QJsonObject& payload) {
         // Col 0: Symbol
         auto* sym_item = new QTableWidgetItem(symbol);
         sym_item->setForeground(QColor(fincept::ui::colors::AMBER()));
-        sym_item->setFont(QFont(fincept::ui::fonts::DATA_FAMILY(), fincept::ui::fonts::SMALL, QFont::Bold));
+        sym_item->setFont(QFont(fincept::ui::fonts::DATA_FAMILY(), fincept::ui::fonts::SMALL(), QFont::Bold));
         results_table_->setItem(row, 0, sym_item);
 
         // Col 1: Signal
         auto* sig_item = new QTableWidgetItem(signal_text);
         sig_item->setForeground(QColor(signal_color));
-        sig_item->setFont(QFont(fincept::ui::fonts::DATA_FAMILY(), fincept::ui::fonts::TINY, QFont::Bold));
+        sig_item->setFont(QFont(fincept::ui::fonts::DATA_FAMILY(), fincept::ui::fonts::TINY(), QFont::Bold));
         results_table_->setItem(row, 1, sig_item);
 
         // Col 2: Match count
@@ -538,7 +538,7 @@ void ScannerPanel::on_error(const QString& context, const QString& msg) {
         status_label_->setText(tr("Error [%1]: %2").arg(context, msg));
         status_label_->setStyleSheet(QString("color: %1; font-size: %2px; %3 background: transparent; border: none;")
                                          .arg(fincept::ui::colors::NEGATIVE())
-                                         .arg(fincept::ui::fonts::SMALL)
+                                         .arg(fincept::ui::fonts::SMALL())
                                          .arg(kMonoFont()));
     }
 }

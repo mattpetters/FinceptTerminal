@@ -372,7 +372,7 @@ QWidget* QuantModulePanel::build_generic_panel() {
     desc->setWordWrap(true);
     desc->setStyleSheet(QString("color:%1; font-size:%2px; font-family:%3; line-height:1.5;")
                             .arg(ui::colors::TEXT_PRIMARY())
-                            .arg(ui::fonts::SMALL)
+                            .arg(ui::fonts::SMALL())
                             .arg(ui::fonts::DATA_FAMILY));
     vl->addWidget(desc);
 
@@ -392,7 +392,7 @@ QWidget* QuantModulePanel::build_generic_panel() {
                                "font-family:%4; font-size:%5px; padding:6px 8px; }")
                            .arg(ui::colors::BG_RAISED(), ui::colors::TEXT_PRIMARY(), ui::colors::BORDER_MED())
                            .arg(ui::fonts::DATA_FAMILY)
-                           .arg(ui::fonts::SMALL));
+                           .arg(ui::fonts::SMALL()));
     text_inputs_["gen_command"] = cmd;
     vl->addWidget(build_input_row(tr("Command"), cmd, w));
 
@@ -404,7 +404,7 @@ QWidget* QuantModulePanel::build_generic_panel() {
                                        "font-family:%4; font-size:%5px; padding:6px; }")
                                    .arg(ui::colors::BG_RAISED(), ui::colors::TEXT_PRIMARY(), ui::colors::BORDER_MED())
                                    .arg(ui::fonts::DATA_FAMILY)
-                                   .arg(ui::fonts::SMALL));
+                                   .arg(ui::fonts::SMALL()));
     vl->addWidget(params_edit);
 
     auto* run = make_run_button(tr("EXECUTE"), w);
@@ -478,7 +478,7 @@ void QuantModulePanel::display_error(const QString& msg) {
                                "background:rgba(220,38,38,0.08); border:1px solid rgba(220,38,38,0.3);"
                                "border-radius:2px;")
                            .arg(ui::colors::NEGATIVE())
-                           .arg(ui::fonts::SMALL)
+                           .arg(ui::fonts::SMALL())
                            .arg(ui::fonts::DATA_FAMILY));
     results_layout_->addWidget(err);
     if (status_label_)

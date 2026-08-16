@@ -263,7 +263,7 @@ QWidget* MAModulePanel::build_valuation_panel() {
     sens_hint->setWordWrap(true);
     sens_hint->setStyleSheet(QString("color:%1; font-size:%2px; font-family:%3;")
                                  .arg(ui::colors::TEXT_SECONDARY())
-                                 .arg(ui::fonts::SMALL)
+                                 .arg(ui::fonts::SMALL())
                                  .arg(ui::fonts::DATA_FAMILY));
     sens_vl->addWidget(sens_hint);
 
@@ -308,7 +308,7 @@ QWidget* MAModulePanel::build_valuation_panel() {
     auto* comps_hint = new QLabel(tr("Enter target ticker and comparable tickers (comma-separated):"), comps);
     comps_hint->setStyleSheet(QString("color:%1; font-size:%2px; font-family:%3;")
                                   .arg(ui::colors::TEXT_SECONDARY())
-                                  .arg(ui::fonts::SMALL)
+                                  .arg(ui::fonts::SMALL())
                                   .arg(ui::fonts::DATA_FAMILY));
     comps_vl->addWidget(comps_hint);
 
@@ -319,7 +319,7 @@ QWidget* MAModulePanel::build_valuation_panel() {
                                         "font-family:%4; font-size:%5px; padding:4px 6px; }")
                                     .arg(ui::colors::BG_RAISED(), ui::colors::TEXT_PRIMARY(), ui::colors::BORDER_MED())
                                     .arg(ui::fonts::DATA_FAMILY)
-                                    .arg(ui::fonts::SMALL));
+                                    .arg(ui::fonts::SMALL()));
     combo_inputs_["comps_target"] = comps_target;
     comps_vl->addWidget(build_input_row(tr("Target Ticker"), comps_target, comps));
 

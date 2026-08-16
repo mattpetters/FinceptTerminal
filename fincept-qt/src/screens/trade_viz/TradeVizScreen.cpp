@@ -275,7 +275,7 @@ class TradeFlowChordWidget : public QWidget {
             int b_comp = static_cast<int>(6 * t);
             p.fillRect(bx + i, by, 1, 8, QColor(r_comp, g_comp, b_comp));
         }
-        p.setFont(QFont(FONT, 7));
+        p.setFont(QFont(FONT, fincept::ui::scaled_px(7)));
         p.setPen(QColor(ui::colors::TEXT_SECONDARY()));
         double lo = max_val * 0.1;
         double mid = max_val * 0.5;
@@ -492,17 +492,17 @@ void TradeVizScreen::populate_partner_table() {
         auto* rank = new QTableWidgetItem(QString("%1)").arg(i + 1));
         rank->setForeground(QColor(ui::colors::TEXT_SECONDARY()));
         rank->setTextAlignment(Qt::AlignRight | Qt::AlignVCenter);
-        rank->setFont(QFont(FONT, 12));
+        rank->setFont(QFont(FONT, fincept::ui::scaled_px(12)));
         partner_table_->setItem(i, 0, rank);
 
         auto* name = new QTableWidgetItem(g_partners[i].name);
         name->setForeground(QColor(ui::colors::POSITIVE()));
-        name->setFont(QFont(FONT, 13, QFont::Bold));
+        name->setFont(QFont(FONT, fincept::ui::scaled_px(13), QFont::Bold));
         partner_table_->setItem(i, 1, name);
 
         auto* val = new QTableWidgetItem(QString::number(total, 'f', 2));
         val->setForeground(QColor(ui::colors::TEXT_PRIMARY()));
-        val->setFont(QFont(FONT, 13, QFont::Bold));
+        val->setFont(QFont(FONT, fincept::ui::scaled_px(13), QFont::Bold));
         val->setTextAlignment(Qt::AlignRight | Qt::AlignVCenter);
         partner_table_->setItem(i, 2, val);
     }

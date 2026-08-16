@@ -131,20 +131,31 @@ struct FontFamilyToken {
 inline constexpr FontFamilyToken DATA_FAMILY{};
 inline constexpr FontFamilyToken UI_FAMILY{};
 
-constexpr int TITLE = 20;
-constexpr int HEADER = 16;
-constexpr int BODY = 16;
-constexpr int DATA = 14;
-constexpr int SMALL = 13;
-constexpr int TINY = 12;
 
 /// Runtime font size relative to the user-configured base size.
-/// offset=0 → base (e.g. 14px), offset=-2 → 12px, offset=+2 → 16px.
-/// Minimum clamped to 7px.
+/// offset=0 → base, offset=-2 → base-2, offset=+2 → base+2. Min 7px.
+///
+/// Reads ThemeManager::font_size_px() — the size the user actually chose in
+/// Settings → Appearance. It previously read tokens().font_size_base, which is
+/// a fixed 14 baked into every ThemeTokens struct, so every caller of this
+/// helper (and of the size constants below) rendered at 14px no matter what
+/// the Font Size setting said. That is why whole screens stayed microscopic
+/// while the widgets that set no size at all scaled correctly.
 inline int font_px(int offset = 0) {
-    int v = ThemeManager::instance().tokens().font_size_base + offset;
+    int v = ThemeManager::instance().font_size_px() + offset;
     return v < 7 ? 7 : v;
 }
+
+/// Named steps on the type scale, expressed as offsets from the user's base
+/// size rather than fixed pixel counts. They were constexpr ints (20/16/16/
+/// 14/13/12) measured against a 14px base, which pinned roughly 350 call
+/// sites to that base regardless of the Font Size setting.
+inline int TITLE() { return font_px(+6); }
+inline int HEADER() { return font_px(+2); }
+inline int BODY() { return font_px(+2); }
+inline int DATA() { return font_px(0); }
+inline int SMALL() { return font_px(-1); }
+inline int TINY() { return font_px(-2); }
 
 } // namespace fonts
 

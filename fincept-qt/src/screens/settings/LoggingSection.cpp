@@ -212,7 +212,8 @@ void LoggingSection::build_ui() {
     save_btn_ = new QPushButton(tr("Apply & Save"));
     save_btn_->setStyleSheet(btn_primary_ss());
     save_btn_->setFixedHeight(fincept::ui::scaled_px(34));
-    save_btn_->setFixedWidth(fincept::ui::scaled_px(140));
+    // No fixed width: Qt sizes a button to its label. Any pinned value
+    // clips once the base font grows.
 
     connect(save_btn_, &QPushButton::clicked, this, [this]() {
         auto& cfg = AppConfig::instance();

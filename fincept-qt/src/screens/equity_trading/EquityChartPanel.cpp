@@ -252,13 +252,13 @@ void EquityChartPanel::build_position_card() {
     pos_title_lbl_ = new QLabel(pos_card_);
     pos_title_lbl_->setStyleSheet(QString("background:transparent;border:none;font-weight:700;"
                                           "font-size:%1px;font-family:%2;")
-                                      .arg(f::TINY)
+                                      .arg(f::TINY())
                                       .arg(f::DATA_FAMILY()));
 
     pos_pnl_lbl_ = new QLabel(pos_card_);
     pos_pnl_lbl_->setStyleSheet(QString("background:transparent;border:none;font-weight:700;"
                                         "font-size:%1px;font-family:%2;")
-                                    .arg(f::DATA)
+                                    .arg(f::DATA())
                                     .arg(f::DATA_FAMILY()));
 
     pos_exit_btn_ = new QPushButton(tr("EXIT"), pos_card_);
@@ -268,7 +268,7 @@ void EquityChartPanel::build_position_card() {
                 "padding:3px 14px;font-weight:700;font-size:%2px;font-family:%3;}"
                 "QPushButton:hover{background:rgba(220,38,38,0.16);}")
             .arg(c::NEGATIVE())
-            .arg(f::TINY)
+            .arg(f::TINY())
             .arg(f::DATA_FAMILY()));
     connect(pos_exit_btn_, &QPushButton::clicked, this,
             [this]() { emit exit_position_requested(pos_symbol_, pos_exchange_, pos_product_, pos_side_, pos_qty_); });
@@ -349,7 +349,7 @@ void EquityChartPanel::set_position(const QString& symbol, const QString& side, 
                                     .arg(QString::number(pos_entry_, 'f', 2)));
         pos_title_lbl_->setStyleSheet(QString("background:transparent;border:none;font-weight:700;"
                                               "font-size:%1px;font-family:%2;color:%3;")
-                                          .arg(fincept::ui::fonts::TINY)
+                                          .arg(fincept::ui::fonts::TINY())
                                           .arg(fincept::ui::fonts::DATA_FAMILY())
                                           .arg(is_long ? c::POSITIVE() : c::NEGATIVE()));
     }
@@ -408,7 +408,7 @@ void EquityChartPanel::refresh_position_card() {
         pos_pnl_sign_ = sign;
         pos_pnl_lbl_->setStyleSheet(QString("background:transparent;border:none;font-weight:700;"
                                             "font-size:%1px;font-family:%2;color:%3;")
-                                        .arg(fincept::ui::fonts::DATA)
+                                        .arg(fincept::ui::fonts::DATA())
                                         .arg(fincept::ui::fonts::DATA_FAMILY())
                                         .arg(pnl >= 0 ? c::POSITIVE() : c::NEGATIVE()));
     }

@@ -433,7 +433,7 @@ QWidget* PortfolioOptimizationView::build_backtest_tab() {
             "QTableWidget::item:alternate { background:%8; }")
             .arg(ui::colors::BG_SURFACE(), ui::colors::TEXT_PRIMARY(), ui::colors::BORDER_DIM())
             .arg(ui::fonts::DATA_FAMILY)
-            .arg(ui::fonts::SMALL)
+            .arg(ui::fonts::SMALL())
             .arg(ui::colors::BG_RAISED(), ui::colors::TEXT_SECONDARY(), ui::colors::ROW_ALT()));
     rl->addWidget(backtest_metrics_table_, 1);
 

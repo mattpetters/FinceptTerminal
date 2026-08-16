@@ -106,7 +106,7 @@ void CellWidget::build_ui() {
     gutter_number_->setStyleSheet(
         QString("color:%1; font-family:%2; font-size:%3px; font-weight:700; background:transparent;")
             .arg(colors::TEXT_TERTIARY(), fonts::DATA_FAMILY)
-            .arg(fonts::TINY));
+            .arg(fonts::TINY()));
     gutter_layout->addWidget(gutter_number_);
 
     gutter_type_ = new QLabel("PY", gutter_);
@@ -144,7 +144,7 @@ void CellWidget::build_ui() {
                                    " letter-spacing:0.5px; }"
                                    "QPushButton:hover { background:%4; color:%5; }")
                                .arg(fg_color, fonts::DATA_FAMILY)
-                               .arg(fonts::TINY)
+                               .arg(fonts::TINY())
                                .arg(colors::BG_HOVER(), colors::TEXT_PRIMARY()));
         return btn;
     };
@@ -197,7 +197,7 @@ void CellWidget::build_ui() {
                                    "QScrollBar::handle:horizontal { background:%6; min-width:20px; }"
                                    "QScrollBar::add-line:horizontal, QScrollBar::sub-line:horizontal { width:0; }")
                                .arg(colors::BG_SURFACE(), colors::TEXT_PRIMARY(), fonts::DATA_FAMILY)
-                               .arg(fonts::DATA)
+                               .arg(fonts::DATA())
                                .arg(colors::AMBER_DIM(), colors::BORDER_BRIGHT()));
     editor_->document()->setDocumentMargin(2);
     editor_->setAccessibleName(tr("Notebook cell source"));
@@ -225,7 +225,7 @@ void CellWidget::build_ui() {
                                        "QScrollBar::handle:vertical { background:%5; min-height:20px; }"
                                        "QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical { height:0; }")
                                    .arg(colors::BG_SURFACE(), colors::TEXT_PRIMARY(), fonts::DATA_FAMILY)
-                                   .arg(fonts::DATA)
+                                   .arg(fonts::DATA())
                                    .arg(colors::BORDER_BRIGHT()));
 
     // Click on the rendered preview to drop back into the source editor.
@@ -473,7 +473,7 @@ void CellWidget::set_outputs(const QVector<CellOutput>& outputs, int exec_count)
                         "QScrollBar::handle:vertical { background:%4; }"
                         "QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical { height:0; }")
                     .arg(fg, fonts::DATA_FAMILY)
-                    .arg(fonts::DATA)
+                    .arg(fonts::DATA())
                     .arg(colors::BORDER_BRIGHT()));
 
             // Size to content, max 300px then scroll
@@ -496,7 +496,7 @@ void CellWidget::set_outputs(const QVector<CellOutput>& outputs, int exec_count)
             err_header->setWordWrap(true);
             err_header->setStyleSheet(QString("color:%1; font-family:%2; font-size:%3px; font-weight:700;")
                                           .arg(colors::NEGATIVE(), fonts::DATA_FAMILY)
-                                          .arg(fonts::DATA));
+                                          .arg(fonts::DATA()));
             err_layout->addWidget(err_header);
 
             if (!out.traceback.isEmpty()) {
@@ -512,7 +512,7 @@ void CellWidget::set_outputs(const QVector<CellOutput>& outputs, int exec_count)
                             "QScrollBar::handle:vertical { background:%4; }"
                             "QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical { height:0; }")
                         .arg(colors::TEXT_SECONDARY(), fonts::DATA_FAMILY)
-                        .arg(fonts::TINY)
+                        .arg(fonts::TINY())
                         .arg(colors::BORDER_BRIGHT()));
 
                 int tb_lines = out.traceback.join("\n").count('\n') + 1;
@@ -543,7 +543,7 @@ void CellWidget::set_selected(bool selected) {
     gutter_number_->setStyleSheet(
         QString("color:%1; font-family:%2; font-size:%3px; font-weight:700; background:transparent;")
             .arg(num_color, fonts::DATA_FAMILY)
-            .arg(fonts::TINY));
+            .arg(fonts::TINY()));
 
     // For markdown: if selecting, switch to edit mode; if deselecting, render
     if (cell_type_ == "markdown") {
@@ -572,18 +572,18 @@ void CellWidget::update_gutter() {
         gutter_number_->setText("[*]");
         gutter_number_->setStyleSheet(QString("color:%1; font-family:%2; font-size:%3px; font-weight:700;")
                                           .arg(colors::WARNING(), fonts::DATA_FAMILY)
-                                          .arg(fonts::TINY));
+                                          .arg(fonts::TINY()));
     } else if (execution_count_ > 0) {
         gutter_number_->setText(QString("[%1]").arg(execution_count_));
         gutter_number_->setStyleSheet(QString("color:%1; font-family:%2; font-size:%3px; font-weight:700;")
                                           .arg(selected_ ? colors::AMBER() : colors::POSITIVE(), fonts::DATA_FAMILY)
-                                          .arg(fonts::TINY));
+                                          .arg(fonts::TINY()));
     } else {
         gutter_number_->setText(QString("[%1]").arg(index_ + 1));
         gutter_number_->setStyleSheet(
             QString("color:%1; font-family:%2; font-size:%3px; font-weight:700;")
                 .arg(selected_ ? colors::AMBER() : colors::TEXT_TERTIARY(), fonts::DATA_FAMILY)
-                .arg(fonts::TINY));
+                .arg(fonts::TINY()));
     }
 
     if (cell_type_ == "markdown") {
@@ -633,7 +633,7 @@ void CellWidget::render_markdown() {
                 "blockquote { border-left:3px solid %4; padding-left:10px; color:%6; margin:6px 0; }"
                 "</style>")
             .arg(colors::TEXT_PRIMARY(), fonts::DATA_FAMILY)
-            .arg(fonts::DATA)
+            .arg(fonts::DATA())
             .arg(colors::AMBER(), colors::BORDER_MED(), colors::TEXT_SECONDARY(), colors::BG_RAISED(), colors::CYAN());
 
     bool in_code_block = false;

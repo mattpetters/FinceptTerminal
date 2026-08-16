@@ -119,7 +119,7 @@ QWidget* QuantModulePanel::build_rl_trading_panel() {
     rl_progress_stats_->setStyleSheet(QString("color:%1; background:transparent; font-family:%2; font-size:%3px;")
                                           .arg(ui::colors::TEXT_SECONDARY())
                                           .arg(ui::fonts::DATA_FAMILY)
-                                          .arg(ui::fonts::SMALL));
+                                          .arg(ui::fonts::SMALL()));
     vl->addWidget(rl_progress_stats_);
 
     // Log console — hidden until training starts
@@ -135,7 +135,7 @@ QWidget* QuantModulePanel::build_rl_trading_panel() {
             .arg(ui::colors::TEXT_PRIMARY())
             .arg(ui::colors::BORDER_MED())
             .arg(ui::fonts::DATA_FAMILY)
-            .arg(ui::fonts::SMALL));
+            .arg(ui::fonts::SMALL()));
     vl->addWidget(rl_log_console_);
 
     auto* rc = new QWidget(w);

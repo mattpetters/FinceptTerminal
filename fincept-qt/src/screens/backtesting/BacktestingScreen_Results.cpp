@@ -62,7 +62,7 @@ void BacktestingScreen::display_result(const QString& command, const QJsonObject
         lbl->setStyleSheet(QString("color:%1; font-size:%2px; font-weight:700; font-family:%3; "
                                    "letter-spacing:1px; padding-top:4px;")
                                .arg(color.isEmpty() ? accent : color)
-                               .arg(ui::fonts::TINY)
+                               .arg(ui::fonts::TINY())
                                .arg(ui::fonts::DATA_FAMILY));
         summary_layout_->addWidget(lbl);
     };
@@ -113,12 +113,12 @@ void BacktestingScreen::display_result(const QString& command, const QJsonObject
             auto* lbl = new QLabel(humanize(key), card);
             lbl->setStyleSheet(QString("color:%1; font-size:%2px; font-family:%3;")
                                    .arg(ui::colors::TEXT_TERTIARY())
-                                   .arg(ui::fonts::TINY)
+                                   .arg(ui::fonts::TINY())
                                    .arg(ui::fonts::DATA_FAMILY));
             auto* vlbl = new QLabel(fmt_metric(key, val), card);
             vlbl->setStyleSheet(QString("color:%1; font-size:%2px; font-weight:700; font-family:%3;")
                                     .arg(accent)
-                                    .arg(ui::fonts::DATA)
+                                    .arg(ui::fonts::DATA())
                                     .arg(ui::fonts::DATA_FAMILY));
             cvl->addWidget(lbl);
             cvl->addWidget(vlbl);
@@ -203,7 +203,7 @@ void BacktestingScreen::display_result(const QString& command, const QJsonObject
         warn->setStyleSheet(QString("color:%1; font-size:%2px; font-family:%3; padding:8px 10px; "
                                     "background:rgba(245,158,11,0.10); border:1px solid %4;")
                                 .arg(ui::colors::WARNING())
-                                .arg(ui::fonts::SMALL)
+                                .arg(ui::fonts::SMALL())
                                 .arg(ui::fonts::DATA_FAMILY)
                                 .arg(ui::colors::WARNING()));
         summary_layout_->addWidget(warn);
@@ -245,7 +245,7 @@ void BacktestingScreen::display_result(const QString& command, const QJsonObject
             costs->setStyleSheet(QString("color:%1; font-size:%2px; font-family:%3; padding:6px 10px; "
                                          "background:%4; border:1px solid %5;")
                                      .arg(cost_fg)
-                                     .arg(ui::fonts::TINY)
+                                     .arg(ui::fonts::TINY())
                                      .arg(ui::fonts::DATA_FAMILY)
                                      .arg(cost_bg, cost_border));
             summary_layout_->addWidget(costs);
@@ -264,7 +264,7 @@ void BacktestingScreen::display_result(const QString& command, const QJsonObject
             nt->setStyleSheet(QString("color:%1; font-size:%2px; font-family:%3; padding:8px 10px; "
                                       "background:rgba(220,38,38,0.08); border:1px solid %1;")
                                   .arg(ui::colors::NEGATIVE())
-                                  .arg(ui::fonts::SMALL)
+                                  .arg(ui::fonts::SMALL())
                                   .arg(ui::fonts::DATA_FAMILY));
             summary_layout_->addWidget(nt);
         }
@@ -276,7 +276,7 @@ void BacktestingScreen::display_result(const QString& command, const QJsonObject
             auto* sl = new QLabel(tr("Status: %1").arg(status), summary_container_);
             sl->setStyleSheet(QString("color:%1; font-size:%2px; font-family:%3; padding:8px;")
                                   .arg(status == "success" ? ui::colors::POSITIVE() : ui::colors::WARNING())
-                                  .arg(ui::fonts::SMALL)
+                                  .arg(ui::fonts::SMALL())
                                   .arg(ui::fonts::DATA_FAMILY));
             summary_layout_->addWidget(sl);
         }
@@ -592,7 +592,7 @@ void BacktestingScreen::display_result(const QString& command, const QJsonObject
         trunc->setStyleSheet(QString("color:%1; font-size:%2px; font-family:%3; padding:6px 10px; "
                                      "background:rgba(245,158,11,0.10); border:1px solid %1;")
                                  .arg(ui::colors::WARNING())
-                                 .arg(ui::fonts::TINY)
+                                 .arg(ui::fonts::TINY())
                                  .arg(ui::fonts::DATA_FAMILY));
         summary_layout_->addWidget(trunc);
     }
@@ -692,7 +692,7 @@ void BacktestingScreen::display_error(const QString& msg) {
     err->setStyleSheet(QString("color:%1; font-size:%2px; font-family:%3; padding:12px;"
                                "background:rgba(220,38,38,0.08); border:1px solid rgba(220,38,38,0.3);")
                            .arg(ui::colors::NEGATIVE())
-                           .arg(ui::fonts::SMALL)
+                           .arg(ui::fonts::SMALL())
                            .arg(ui::fonts::DATA_FAMILY));
     summary_layout_->addWidget(err);
     summary_layout_->addStretch();

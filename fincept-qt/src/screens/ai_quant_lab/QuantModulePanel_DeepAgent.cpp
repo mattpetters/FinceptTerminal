@@ -70,7 +70,7 @@ QWidget* QuantModulePanel::build_deep_agent_panel() {
     desc->setWordWrap(true);
     desc->setStyleSheet(QString("color:%1; font-size:%2px; font-family:%3;")
                             .arg(ui::colors::TEXT_SECONDARY())
-                            .arg(ui::fonts::SMALL)
+                            .arg(ui::fonts::SMALL())
                             .arg(ui::fonts::DATA_FAMILY));
     da_vl->addWidget(desc);
 
@@ -83,7 +83,7 @@ QWidget* QuantModulePanel::build_deep_agent_panel() {
                                      "font-family:%4; font-size:%5px; padding:6px; }")
                                  .arg(ui::colors::BG_RAISED(), ui::colors::TEXT_PRIMARY(), ui::colors::BORDER_MED())
                                  .arg(ui::fonts::DATA_FAMILY)
-                                 .arg(ui::fonts::SMALL));
+                                 .arg(ui::fonts::SMALL()));
     da_vl->addWidget(build_input_row(tr("Task"), task_edit, da_w));
 
     auto* agent_type = new QComboBox(da_w);
@@ -98,7 +98,7 @@ QWidget* QuantModulePanel::build_deep_agent_panel() {
                                      "font-family:%4; font-size:%5px; padding:6px 8px; }")
                                  .arg(ui::colors::BG_RAISED(), ui::colors::TEXT_PRIMARY(), ui::colors::BORDER_MED())
                                  .arg(ui::fonts::DATA_FAMILY)
-                                 .arg(ui::fonts::SMALL));
+                                 .arg(ui::fonts::SMALL()));
     text_inputs_["thread_id"] = thread_id;
     da_vl->addWidget(build_input_row(tr("Thread ID"), thread_id, da_w));
 
@@ -189,7 +189,7 @@ QWidget* QuantModulePanel::build_rd_agent_tab(QComboBox* llm_combo) {
     status_txt->setObjectName("rdStatusTxt");
     status_txt->setStyleSheet(QString("color:%1; font-size:%2px; font-family:%3;")
                                   .arg(ui::colors::TEXT_TERTIARY())
-                                  .arg(ui::fonts::TINY)
+                                  .arg(ui::fonts::TINY())
                                   .arg(ui::fonts::DATA_FAMILY));
     sbl->addWidget(status_txt, 1);
     auto* check_btn = new QPushButton(tr("CHECK STATUS"), status_bar);
@@ -199,7 +199,7 @@ QWidget* QuantModulePanel::build_rd_agent_tab(QComboBox* llm_combo) {
                                      "QPushButton:hover { background:%1; color:%4; }")
                                  .arg(module_.color.name())
                                  .arg(ui::fonts::DATA_FAMILY)
-                                 .arg(ui::fonts::TINY)
+                                 .arg(ui::fonts::TINY())
                                  .arg(ui::colors::BG_BASE()));
     connect(check_btn, &QPushButton::clicked, this, [status_txt]() {
         status_txt->setText(tr("Checking..."));
@@ -214,7 +214,7 @@ QWidget* QuantModulePanel::build_rd_agent_tab(QComboBox* llm_combo) {
                                   "QPushButton:hover { background:%1; color:%4; }")
                               .arg(ui::colors::TEXT_TERTIARY())
                               .arg(ui::fonts::DATA_FAMILY)
-                              .arg(ui::fonts::TINY)
+                              .arg(ui::fonts::TINY())
                               .arg(ui::colors::BG_BASE()));
     connect(ui_btn, &QPushButton::clicked, this, [status_txt]() {
         status_txt->setText(tr("Starting log viewer..."));
@@ -236,7 +236,7 @@ QWidget* QuantModulePanel::build_rd_agent_tab(QComboBox* llm_combo) {
                                    "QPushButton:hover { background:%1; color:%4; }")
                                .arg(ui::colors::TEXT_TERTIARY())
                                .arg(ui::fonts::DATA_FAMILY)
-                               .arg(ui::fonts::TINY)
+                               .arg(ui::fonts::TINY())
                                .arg(ui::colors::BG_BASE()));
     connect(mcp_btn, &QPushButton::clicked, this, [status_txt]() {
         status_txt->setText(tr("Starting MCP tool server..."));
@@ -279,7 +279,7 @@ QWidget* QuantModulePanel::build_rd_agent_tab(QComboBox* llm_combo) {
     fm_desc->setWordWrap(true);
     fm_desc->setStyleSheet(QString("color:%1; font-size:%2px; font-family:%3;")
                                .arg(ui::colors::TEXT_SECONDARY())
-                               .arg(ui::fonts::SMALL)
+                               .arg(ui::fonts::SMALL())
                                .arg(ui::fonts::DATA_FAMILY));
     fm_vl->addWidget(fm_desc);
 
@@ -344,7 +344,7 @@ QWidget* QuantModulePanel::build_rd_agent_tab(QComboBox* llm_combo) {
     mo_desc->setWordWrap(true);
     mo_desc->setStyleSheet(QString("color:%1; font-size:%2px; font-family:%3;")
                                .arg(ui::colors::TEXT_SECONDARY())
-                               .arg(ui::fonts::SMALL)
+                               .arg(ui::fonts::SMALL())
                                .arg(ui::fonts::DATA_FAMILY));
     mo_vl->addWidget(mo_desc);
 
@@ -397,7 +397,7 @@ QWidget* QuantModulePanel::build_rd_agent_tab(QComboBox* llm_combo) {
     qr_desc->setWordWrap(true);
     qr_desc->setStyleSheet(QString("color:%1; font-size:%2px; font-family:%3;")
                                .arg(ui::colors::TEXT_SECONDARY())
-                               .arg(ui::fonts::SMALL)
+                               .arg(ui::fonts::SMALL())
                                .arg(ui::fonts::DATA_FAMILY));
     qr_vl->addWidget(qr_desc);
 
@@ -476,7 +476,7 @@ QWidget* QuantModulePanel::build_rd_agent_tab(QComboBox* llm_combo) {
             .arg(module_.color.name())
             .arg(ui::colors::BG_BASE())
             .arg(ui::fonts::DATA_FAMILY)
-            .arg(ui::fonts::TINY)
+            .arg(ui::fonts::TINY())
             .arg(module_.color.lighter(120).name()));
     tm_hl->addWidget(refresh_btn);
 
@@ -496,7 +496,7 @@ QWidget* QuantModulePanel::build_rd_agent_tab(QComboBox* llm_combo) {
                 "QPushButton:hover { background:" +
                 QString(ui::colors::NEGATIVE()) + "; }")
             .arg(ui::fonts::DATA_FAMILY)
-            .arg(ui::fonts::TINY));
+            .arg(ui::fonts::TINY()));
     tm_hl->addWidget(stop_btn);
 
     auto* resume_btn = new QPushButton(tr("RESUME"), tm_toolbar);
@@ -509,7 +509,7 @@ QWidget* QuantModulePanel::build_rd_agent_tab(QComboBox* llm_combo) {
                 "QPushButton:hover { background:" +
                 QString(ui::colors::POSITIVE()) + "; }")
             .arg(ui::fonts::DATA_FAMILY)
-            .arg(ui::fonts::TINY));
+            .arg(ui::fonts::TINY()));
     tm_hl->addWidget(resume_btn);
 
     auto* factors_btn = new QPushButton(tr("GET FACTORS"), tm_toolbar);
@@ -520,7 +520,7 @@ QWidget* QuantModulePanel::build_rd_agent_tab(QComboBox* llm_combo) {
                 "QPushButton:hover { background:%1; color:%4; }")
             .arg(module_.color.name())
             .arg(ui::fonts::DATA_FAMILY)
-            .arg(ui::fonts::TINY)
+            .arg(ui::fonts::TINY())
             .arg(ui::colors::BG_BASE()));
     tm_hl->addWidget(factors_btn);
 

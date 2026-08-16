@@ -232,7 +232,7 @@ QWidget* QuantModulePanel::build_online_learning_panel() {
     mt_info->setWordWrap(true);
     mt_info->setStyleSheet(QString("color:%1; font-size:%2px; font-family:%3;")
                                .arg(ui::colors::TEXT_SECONDARY())
-                               .arg(ui::fonts::SMALL)
+                               .arg(ui::fonts::SMALL())
                                .arg(ui::fonts::DATA_FAMILY));
     mtvl->addWidget(mt_info);
     auto* mt_list = make_run_button(tr("LIST ALL MODELS"), models_tab);
@@ -406,7 +406,7 @@ QWidget* QuantModulePanel::build_meta_learning_panel() {
     sel_info->setWordWrap(true);
     sel_info->setStyleSheet(QString("color:%1; font-size:%2px; font-family:%3;")
                                 .arg(ui::colors::TEXT_SECONDARY())
-                                .arg(ui::fonts::SMALL)
+                                .arg(ui::fonts::SMALL())
                                 .arg(ui::fonts::DATA_FAMILY));
     selvl->addWidget(sel_info);
     auto* sel_list_btn = make_run_button(tr("LIST AVAILABLE MODELS"), sel_tab);

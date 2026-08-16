@@ -28,14 +28,14 @@ inline QString kLabelStyle() {
     return QString("color:%1; font-size:%2px; font-weight:700; letter-spacing:0.5px; %3"
                    " background:transparent; border:none;")
         .arg(fincept::ui::colors::TEXT_SECONDARY())
-        .arg(fincept::ui::fonts::TINY)
+        .arg(fincept::ui::fonts::TINY())
         .arg(kMonoFont());
 }
 inline QString kSectionLabel() {
     return QString("color:%1; font-size:%2px; font-weight:700; letter-spacing:0.5px; %3"
                    " background:transparent; border:none;")
         .arg(fincept::ui::colors::AMBER())
-        .arg(fincept::ui::fonts::TINY)
+        .arg(fincept::ui::fonts::TINY())
         .arg(kMonoFont());
 }
 inline QString kComboStyle() {
@@ -44,7 +44,7 @@ inline QString kComboStyle() {
                    "QComboBox QAbstractItemView { background:%1; color:%2; border:1px solid %3;"
                    " selection-background-color:%6; %5 }")
         .arg(fincept::ui::colors::BG_SURFACE(), fincept::ui::colors::TEXT_PRIMARY(), fincept::ui::colors::BORDER_DIM())
-        .arg(fincept::ui::fonts::SMALL)
+        .arg(fincept::ui::fonts::SMALL())
         .arg(kMonoFont())
         .arg(fincept::ui::colors::BG_HOVER());
 }
@@ -52,14 +52,14 @@ inline QString kSpinStyle() {
     return QString("QSpinBox { background:%1; color:%2; border:1px solid %3; padding:4px 8px;"
                    " font-size:%4px; %5 } QSpinBox::up-button,QSpinBox::down-button { width:14px; }")
         .arg(fincept::ui::colors::BG_SURFACE(), fincept::ui::colors::TEXT_PRIMARY(), fincept::ui::colors::BORDER_DIM())
-        .arg(fincept::ui::fonts::SMALL)
+        .arg(fincept::ui::fonts::SMALL())
         .arg(kMonoFont());
 }
 inline QString kEditStyle() {
     return QString("QTextEdit,QLineEdit { background:%1; border:1px solid %2; color:%3; padding:6px;"
                    " font-size:%4px; %5 } QTextEdit:focus,QLineEdit:focus { border-color:%6; }")
         .arg(fincept::ui::colors::BG_SURFACE(), fincept::ui::colors::BORDER_DIM(), fincept::ui::colors::TEXT_PRIMARY())
-        .arg(fincept::ui::fonts::SMALL)
+        .arg(fincept::ui::fonts::SMALL())
         .arg(kMonoFont())
         .arg(fincept::ui::colors::BORDER_BRIGHT());
 }
@@ -141,7 +141,7 @@ void AlertsPanel::build_ui() {
                                  "QPushButton:hover { background:%6; color:%7; }")
                              .arg(fincept::ui::colors::BG_RAISED(), fincept::ui::colors::TEXT_SECONDARY(),
                                   fincept::ui::colors::BORDER_DIM())
-                             .arg(fincept::ui::fonts::TINY)
+                             .arg(fincept::ui::fonts::TINY())
                              .arg(kMonoFont())
                              .arg(fincept::ui::colors::BG_HOVER(), fincept::ui::colors::TEXT_PRIMARY()));
     connect(nifty, &QPushButton::clicked, this, [this]() { symbols_input_->set_symbols(nifty50_symbols()); });
@@ -234,7 +234,7 @@ void AlertsPanel::build_ui() {
         QString("QPushButton { background:rgba(255,196,0,0.1); color:#FFC400;"
                 " border:1px solid #FFC400; font-size:%1px; font-weight:700; %2 padding:6px 24px; }"
                 "QPushButton:hover { background:#FFC400; color:%3; }")
-            .arg(fincept::ui::fonts::DATA)
+            .arg(fincept::ui::fonts::DATA())
             .arg(kMonoFont())
             .arg(fincept::ui::colors::BG_BASE()));
     connect(save_btn_, &QPushButton::clicked, this, &AlertsPanel::on_save_watch);
@@ -265,7 +265,7 @@ void AlertsPanel::build_ui() {
                 "QHeaderView::section { background:%6; color:%7; font-size:%3px; font-weight:700;"
                 " font-family:%4; padding:4px 8px; border:none; border-bottom:1px solid %2; }")
             .arg(fincept::ui::colors::BG_BASE(), fincept::ui::colors::BORDER_DIM())
-            .arg(fincept::ui::fonts::SMALL)
+            .arg(fincept::ui::fonts::SMALL())
             .arg(fincept::ui::fonts::DATA_FAMILY)
             .arg(fincept::ui::colors::TEXT_PRIMARY(), fincept::ui::colors::BG_RAISED(),
                  fincept::ui::colors::TEXT_TERTIARY()) +
@@ -276,7 +276,7 @@ void AlertsPanel::build_ui() {
                 " font-size: %3px; font-weight: 700; %4 padding: 1px 8px; }"
                 "QPushButton#apRowDelete:hover { background: rgba(220,38,38,0.12); }")
             .arg(fincept::ui::colors::TEXT_SECONDARY(), fincept::ui::colors::BORDER_DIM())
-            .arg(fincept::ui::fonts::TINY)
+            .arg(fincept::ui::fonts::TINY())
             .arg(kMonoFont())
             .arg(fincept::ui::colors::AMBER(), fincept::ui::colors::NEGATIVE()));
     vl->addWidget(watches_table_);

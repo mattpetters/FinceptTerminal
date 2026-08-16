@@ -416,7 +416,7 @@ QChartView* PortfolioFFNView::make_chart_view(const QString& title) {
     chart->setTitle(title);
     chart->setBackgroundBrush(QBrush(QColor(ui::colors::BG_BASE())));
     chart->setTitleBrush(QBrush(QColor(ui::colors::AMBER())));
-    chart->setTitleFont(QFont("monospace", 9, QFont::Bold));
+    chart->setTitleFont(QFont("monospace", fincept::ui::scaled_px(9), QFont::Bold));
     chart->legend()->setVisible(true);
     chart->legend()->setAlignment(Qt::AlignBottom);
     chart->legend()->setLabelColor(QColor(ui::colors::TEXT_SECONDARY()));

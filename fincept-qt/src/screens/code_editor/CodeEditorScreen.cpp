@@ -207,7 +207,7 @@ QWidget* CodeEditorScreen::build_header() {
 
     header_title_ = new QLabel(tr("FINCEPT NOTEBOOK"), bar);
     header_title_->setObjectName("nbHeaderTitle");
-    header_title_->setStyleSheet(QString("font-family:%1; font-size:%2px;").arg(fonts::DATA_FAMILY).arg(fonts::SMALL));
+    header_title_->setStyleSheet(QString("font-family:%1; font-size:%2px;").arg(fonts::DATA_FAMILY).arg(fonts::SMALL()));
     hl->addWidget(header_title_);
     hl->addSpacing(10);
 
@@ -333,7 +333,7 @@ QWidget* CodeEditorScreen::build_toolbar() {
         auto* btn = new QPushButton(text, bar);
         btn->setObjectName(obj);
         btn->setCursor(Qt::PointingHandCursor);
-        btn->setStyleSheet(QString("font-family:%1; font-size:%2px;").arg(fonts::DATA_FAMILY).arg(fonts::TINY));
+        btn->setStyleSheet(QString("font-family:%1; font-size:%2px;").arg(fonts::DATA_FAMILY).arg(fonts::TINY()));
         return btn;
     };
 
@@ -370,7 +370,7 @@ QWidget* CodeEditorScreen::build_toolbar() {
     add_sep();
 
     btn_run_all_ = make_btn(tr("▶  RUN ALL"), "nbPrimaryBtn");
-    btn_run_all_->setStyleSheet(QString("font-family:%1; font-size:%2px;").arg(fonts::DATA_FAMILY).arg(fonts::TINY));
+    btn_run_all_->setStyleSheet(QString("font-family:%1; font-size:%2px;").arg(fonts::DATA_FAMILY).arg(fonts::TINY()));
     btn_run_all_->setAccessibleName(tr("Run every code cell"));
     btn_run_all_->setToolTip(tr("Run every code cell (Ctrl+Shift+Enter). Cells execute as separate processes and "
                                 "do not share state with each other."));

@@ -74,7 +74,7 @@ void CandleCanvas::rebuild_cache() {
     const int total = candles_.size();
     if (total == 0) {
         p.setPen(QColor(ui::colors::TEXT_SECONDARY()));
-        p.setFont(QFont("Consolas", 10));
+        p.setFont(QFont("Consolas", fincept::ui::scaled_px(10)));
         p.drawText(cache_.rect(), Qt::AlignCenter, tr("Waiting for data..."));
         return;
     }

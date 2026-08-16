@@ -127,10 +127,10 @@ void Surface3DWidget::paintEvent(QPaintEvent*) {
 
     if (!supported_) {
         painter.setPen(QColor(217, 119, 6));
-        painter.setFont(QFont("Consolas", 13, QFont::Bold));
+        painter.setFont(QFont("Consolas", fincept::ui::scaled_px(13), QFont::Bold));
         painter.drawText(QRect(0, H / 2 - 28, W, 24), Qt::AlignCenter, tr("3D NOT APPLICABLE"));
         painter.setPen(QColor(140, 140, 140));
-        painter.setFont(QFont("Consolas", 10));
+        painter.setFont(QFont("Consolas", fincept::ui::scaled_px(10)));
         painter.drawText(QRect(0, H / 2, W, 22), Qt::AlignCenter, tr("This surface is 1-D or categorical."));
         painter.drawText(QRect(0, H / 2 + 18, W, 22), Qt::AlignCenter, tr("Switch to TABLE or LINE view."));
         return;
@@ -138,7 +138,7 @@ void Surface3DWidget::paintEvent(QPaintEvent*) {
 
     if (grid_.empty() || grid_[0].empty()) {
         painter.setPen(QColor(80, 80, 80));
-        painter.setFont(QFont("Consolas", 11));
+        painter.setFont(QFont("Consolas", fincept::ui::scaled_px(11)));
         painter.drawText(rect(), Qt::AlignCenter, tr("NO DATA LOADED"));
         return;
     }

@@ -114,7 +114,7 @@ void MaritimeScreen::apply_theme() {
         brand_label_->setStyleSheet(
             QString("color:%1; font-size:%2px; font-weight:700; font-family:%3; letter-spacing:2px;")
                 .arg(ui::colors::AMBER())
-                .arg(ui::fonts::DATA)
+                .arg(ui::fonts::DATA())
                 .arg(ui::fonts::DATA_FAMILY));
 
     if (classified_label_)

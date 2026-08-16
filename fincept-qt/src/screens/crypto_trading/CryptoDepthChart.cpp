@@ -11,6 +11,7 @@
 
 #include <algorithm>
 #include <cmath>
+#include "ui/theme/Theme.h"
 
 namespace fincept::screens::crypto {
 
@@ -126,7 +127,7 @@ void CryptoDepthChart::rebuild_cache() {
     if (bids.isEmpty() && asks.isEmpty()) {
         QPainter p(&cache_);
         p.setPen(kTextDim());
-        p.setFont(QFont("Consolas", 10));
+        p.setFont(QFont("Consolas", fincept::ui::scaled_px(10)));
         p.drawText(QRect(0, 0, w, h), Qt::AlignCenter, tr("Waiting for order book data..."));
         cache_dirty_ = false;
         return;
@@ -135,7 +136,7 @@ void CryptoDepthChart::rebuild_cache() {
     QPainter p(&cache_);
     // Antialiasing disabled for performance — depth chart has many line segments
     // and the visual difference is negligible at typical widget sizes (P9)
-    p.setFont(QFont("Consolas", 8));
+    p.setFont(QFont("Consolas", fincept::ui::scaled_px(8)));
 
     const int margin_l = 50;
     const int margin_r = 10;

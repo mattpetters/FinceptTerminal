@@ -40,7 +40,7 @@ QWidget* BacktestingScreen::build_top_bar() {
     hl->setSpacing(8);
 
     const QString font_family = ui::fonts::DATA_FAMILY;
-    const int font_px = ui::fonts::TINY;
+    const int font_px = ui::fonts::TINY();
 
     // Brand chip
     brand_label_ = new QLabel(tr("BACKTESTING"), bar);
@@ -120,14 +120,14 @@ QWidget* BacktestingScreen::build_left_panel() {
     auto label_style = QString("color:%1; font-size:%2px; font-weight:700;"
                                "font-family:%3; letter-spacing:1px;")
                            .arg(ui::colors::TEXT_TERTIARY())
-                           .arg(ui::fonts::TINY)
+                           .arg(ui::fonts::TINY())
                            .arg(ui::fonts::DATA_FAMILY);
 
     auto section_style = QString("color:%1; font-size:%2px; font-weight:700;"
                                  "font-family:%3; letter-spacing:1px; padding-bottom:4px;"
                                  "border-bottom:1px solid %4;")
                              .arg(ui::colors::AMBER())
-                             .arg(ui::fonts::TINY)
+                             .arg(ui::fonts::TINY())
                              .arg(ui::fonts::DATA_FAMILY)
                              .arg(ui::colors::BORDER_DIM());
 
@@ -165,7 +165,7 @@ QWidget* BacktestingScreen::build_left_panel() {
                                "selection-background-color:rgba(217,119,6,0.15); }")
                            .arg(ui::colors::BG_RAISED(), ui::colors::TEXT_PRIMARY(), ui::colors::BORDER_MED())
                            .arg(ui::fonts::DATA_FAMILY)
-                           .arg(ui::fonts::SMALL);
+                           .arg(ui::fonts::SMALL());
 
     strategy_cat_label_ = new QLabel(tr("CATEGORY"), strategy_section_);
     strategy_cat_label_->setStyleSheet(label_style);
@@ -225,7 +225,7 @@ QWidget* BacktestingScreen::build_center_panel() {
     results_title_->setStyleSheet(
         QString("color:%1; font-size:%2px; font-weight:700; font-family:%3; letter-spacing:1px;")
             .arg(ui::colors::AMBER())
-            .arg(ui::fonts::TINY)
+            .arg(ui::fonts::TINY())
             .arg(ui::fonts::DATA_FAMILY));
     hhl->addWidget(results_title_);
     hhl->addStretch();
@@ -237,7 +237,7 @@ QWidget* BacktestingScreen::build_center_panel() {
                                             "padding:0 10px; font-size:%3px; font-family:%4; }"
                                             "QPushButton:hover { color:%5; border-color:%5; }")
                                         .arg(ui::colors::TEXT_SECONDARY(), ui::colors::BORDER_DIM())
-                                        .arg(ui::fonts::TINY)
+                                        .arg(ui::fonts::TINY())
                                         .arg(ui::fonts::DATA_FAMILY)
                                         .arg(ui::colors::AMBER()));
     connect(export_json_btn_, &QPushButton::clicked, this, [this]() {
@@ -273,7 +273,7 @@ QWidget* BacktestingScreen::build_center_panel() {
             .arg(ui::colors::BG_BASE())
             .arg(ui::colors::TEXT_TERTIARY())
             .arg(ui::fonts::DATA_FAMILY)
-            .arg(ui::fonts::SMALL)
+            .arg(ui::fonts::SMALL())
             .arg(ui::colors::TEXT_PRIMARY())
             .arg(ui::colors::ORANGE())
             .arg(ui::colors::TEXT_SECONDARY())
@@ -296,7 +296,7 @@ QWidget* BacktestingScreen::build_center_panel() {
     summary_hint_->setStyleSheet(QString("color:%1; font-size:%2px; font-family:%3; line-height:1.6;"
                                          "padding:20px; background:%4; border:1px solid %5;")
                                      .arg(ui::colors::TEXT_SECONDARY())
-                                     .arg(ui::fonts::SMALL)
+                                     .arg(ui::fonts::SMALL())
                                      .arg(ui::fonts::DATA_FAMILY)
                                      .arg(ui::colors::BG_RAISED())
                                      .arg(ui::colors::BORDER_DIM()));
@@ -314,7 +314,7 @@ QWidget* BacktestingScreen::build_center_panel() {
     equity_hint_->setAlignment(Qt::AlignCenter);
     equity_hint_->setStyleSheet(QString("color:%1; font-size:%2px; font-family:%3;")
                                     .arg(ui::colors::TEXT_TERTIARY())
-                                    .arg(ui::fonts::SMALL)
+                                    .arg(ui::fonts::SMALL())
                                     .arg(ui::fonts::DATA_FAMILY));
     eq_layout->addWidget(equity_hint_);
     result_tabs_->addTab(equity_chart_tab_, tr("EQUITY CURVE"));
@@ -335,7 +335,7 @@ QWidget* BacktestingScreen::build_center_panel() {
                 "QTableWidget::item:alternate { background:%8; }")
             .arg(ui::colors::BG_SURFACE(), ui::colors::TEXT_PRIMARY(), ui::colors::BORDER_DIM())
             .arg(ui::fonts::DATA_FAMILY)
-            .arg(ui::fonts::SMALL)
+            .arg(ui::fonts::SMALL())
             .arg(ui::colors::BG_RAISED())
             .arg(ui::colors::TEXT_SECONDARY())
             .arg(ui::colors::ROW_ALT()));
@@ -357,7 +357,7 @@ QWidget* BacktestingScreen::build_center_panel() {
                                           "font-family:%3; font-size:%4px; padding:12px; }")
                                       .arg(ui::colors::BG_SURFACE(), ui::colors::TEXT_PRIMARY())
                                       .arg(ui::fonts::DATA_FAMILY)
-                                      .arg(ui::fonts::SMALL));
+                                      .arg(ui::fonts::SMALL()));
     result_tabs_->addTab(raw_json_edit_, tr("RAW JSON"));
 
     vl->addWidget(result_tabs_, 1);
@@ -391,14 +391,14 @@ QWidget* BacktestingScreen::build_right_panel() {
     auto label_style = QString("color:%1; font-size:%2px; font-weight:700;"
                                "font-family:%3; letter-spacing:1px;")
                            .arg(ui::colors::TEXT_TERTIARY())
-                           .arg(ui::fonts::TINY)
+                           .arg(ui::fonts::TINY())
                            .arg(ui::fonts::DATA_FAMILY);
 
     auto section_style = QString("color:%1; font-size:%2px; font-weight:700;"
                                  "font-family:%3; letter-spacing:1px; padding-bottom:4px;"
                                  "border-bottom:1px solid %4;")
                              .arg(ui::colors::AMBER())
-                             .arg(ui::fonts::TINY)
+                             .arg(ui::fonts::TINY())
                              .arg(ui::fonts::DATA_FAMILY)
                              .arg(ui::colors::BORDER_DIM());
 
@@ -408,7 +408,7 @@ QWidget* BacktestingScreen::build_right_panel() {
                                "{ border-color:%6; }")
                            .arg(ui::colors::BG_RAISED(), ui::colors::TEXT_PRIMARY(), ui::colors::BORDER_MED())
                            .arg(ui::fonts::DATA_FAMILY)
-                           .arg(ui::fonts::SMALL)
+                           .arg(ui::fonts::SMALL())
                            .arg(ui::colors::BORDER_BRIGHT());
 
     auto combo_style = QString("QComboBox { background:%1; color:%2; border:1px solid %3;"
@@ -418,7 +418,7 @@ QWidget* BacktestingScreen::build_right_panel() {
                                "selection-background-color:rgba(217,119,6,0.15); }")
                            .arg(ui::colors::BG_RAISED(), ui::colors::TEXT_PRIMARY(), ui::colors::BORDER_MED())
                            .arg(ui::fonts::DATA_FAMILY)
-                           .arg(ui::fonts::SMALL);
+                           .arg(ui::fonts::SMALL());
 
     // Each section is a named QWidget so update_section_visibility() can
     // toggle whole blocks at once depending on the active command.
@@ -628,7 +628,7 @@ QWidget* BacktestingScreen::build_right_panel() {
                 "QCheckBox::indicator:checked { background:%6; border-color:%6; }")
             .arg(ui::colors::TEXT_SECONDARY())
             .arg(ui::fonts::DATA_FAMILY)
-            .arg(ui::fonts::SMALL)
+            .arg(ui::fonts::SMALL())
             .arg(ui::colors::BORDER_MED())
             .arg(ui::colors::BG_RAISED())
             .arg(ui::colors::AMBER()));
@@ -1389,11 +1389,11 @@ QWidget* BacktestingScreen::build_status_bar() {
     hl->setSpacing(16);
     auto s = QString("color:%1; font-size:%2px; font-family:%3;")
                  .arg(ui::colors::TEXT_TERTIARY())
-                 .arg(ui::fonts::TINY)
+                 .arg(ui::fonts::TINY())
                  .arg(ui::fonts::DATA_FAMILY);
     auto bold = QString("color:%1; font-size:%2px; font-weight:700; font-family:%3;")
                     .arg(ui::colors::TEXT_PRIMARY())
-                    .arg(ui::fonts::TINY)
+                    .arg(ui::fonts::TINY())
                     .arg(ui::fonts::DATA_FAMILY);
 
     providers_caption_ = new QLabel(tr("PROVIDERS:"), bar);
@@ -1414,7 +1414,7 @@ QWidget* BacktestingScreen::build_status_bar() {
     status_label_ = new QLabel(tr("READY"), bar);
     status_label_->setStyleSheet(QString("color:%1; font-size:%2px; font-weight:700; font-family:%3;")
                                      .arg(ui::colors::POSITIVE())
-                                     .arg(ui::fonts::TINY)
+                                     .arg(ui::fonts::TINY())
                                      .arg(ui::fonts::DATA_FAMILY));
     hl->addWidget(status_label_);
     return bar;

@@ -409,7 +409,7 @@ void MAAnalyticsScreen::update_sidebar_selection() {
                                                   "border-left:2px solid %8; }")
                                               .arg(active ? mod.color.name() : "transparent")
                                               .arg(active ? mod.color.name() : ui::colors::TEXT_SECONDARY())
-                                              .arg(ui::fonts::SMALL)
+                                              .arg(ui::fonts::SMALL())
                                               .arg(ui::fonts::DATA_FAMILY)
                                               .arg(active ? "700" : "400")
                                               .arg(active ? QString("rgba(%1,0.08)").arg(rgb) : "transparent")
@@ -427,7 +427,7 @@ void MAAnalyticsScreen::update_sidebar_selection() {
                                                  "background:%5; font-weight:%6; }"
                                                  "QPushButton:hover { background:rgba(%7,0.1); color:%8; }")
                                              .arg(active ? mod.color.name() : ui::colors::TEXT_TERTIARY())
-                                             .arg(ui::fonts::TINY)
+                                             .arg(ui::fonts::TINY())
                                              .arg(ui::fonts::DATA_FAMILY)
                                              .arg(active ? QString("rgba(%1,0.3)").arg(rgb) : "transparent")
                                              .arg(active ? QString("rgba(%1,0.12)").arg(rgb) : "transparent")
@@ -444,12 +444,12 @@ void MAAnalyticsScreen::update_right_panel() {
     right_title_->setText(mod.label.toUpper());
     right_title_->setStyleSheet(QString("color:%1; font-size:%2px; font-weight:700; font-family:%3;")
                                     .arg(mod.color.name())
-                                    .arg(ui::fonts::SMALL)
+                                    .arg(ui::fonts::SMALL())
                                     .arg(ui::fonts::DATA_FAMILY));
     right_category_->setText(tr("%1 module").arg(mod.category));
     right_category_->setStyleSheet(QString("color:%1; font-size:%2px; font-family:%3;")
                                        .arg(ui::colors::TEXT_SECONDARY())
-                                       .arg(ui::fonts::TINY)
+                                       .arg(ui::fonts::TINY())
                                        .arg(ui::fonts::DATA_FAMILY));
 
     // Update info card border
@@ -473,7 +473,7 @@ void MAAnalyticsScreen::update_right_panel() {
         row->setWordWrap(true);
         row->setStyleSheet(QString("color:%1; font-size:%2px; font-family:%3;")
                                .arg(ui::colors::TEXT_PRIMARY())
-                               .arg(ui::fonts::TINY)
+                               .arg(ui::fonts::TINY())
                                .arg(ui::fonts::DATA_FAMILY));
         capabilities_layout_->addWidget(row);
     }
@@ -495,7 +495,7 @@ void MAAnalyticsScreen::refresh_theme() {
                                             "padding:2px 6px; background:rgba(%4,0.08);"
                                             "border:1px solid rgba(%4,0.25);")
                                         .arg(ui::colors::AMBER())
-                                        .arg(ui::fonts::TINY)
+                                        .arg(ui::fonts::TINY())
                                         .arg(ui::fonts::DATA_FAMILY())
                                         .arg([]() {
                                             QColor c(ui::colors::AMBER());
@@ -513,7 +513,7 @@ void MAAnalyticsScreen::refresh_theme() {
         ready_label_->setStyleSheet(QString("color:%1; font-size:%2px; font-family:%3; padding:2px 6px;"
                                             "background:rgba(%4,0.08); border:1px solid rgba(%4,0.25);")
                                         .arg(ui::colors::POSITIVE())
-                                        .arg(ui::fonts::TINY)
+                                        .arg(ui::fonts::TINY())
                                         .arg(ui::fonts::DATA_FAMILY())
                                         .arg(QString("%1,%2,%3").arg(pos.red()).arg(pos.green()).arg(pos.blue())));
     }
@@ -522,7 +522,7 @@ void MAAnalyticsScreen::refresh_theme() {
     if (subtitle_label_)
         subtitle_label_->setStyleSheet(QString("color:%1; font-size:%2px; font-family:%3; letter-spacing:1px;")
                                            .arg(ui::colors::TEXT_TERTIARY())
-                                           .arg(ui::fonts::TINY)
+                                           .arg(ui::fonts::TINY())
                                            .arg(ui::fonts::DATA_FAMILY()));
 
     // Left panel
@@ -540,7 +540,7 @@ void MAAnalyticsScreen::refresh_theme() {
         modules_title_->setStyleSheet(
             QString("color:%1; font-size:%2px; font-weight:700; font-family:%3; letter-spacing:1px;")
                 .arg(ui::colors::AMBER())
-                .arg(ui::fonts::TINY)
+                .arg(ui::fonts::TINY())
                 .arg(ui::fonts::DATA_FAMILY()));
 
     // Category labels in sidebar
@@ -550,7 +550,7 @@ void MAAnalyticsScreen::refresh_theme() {
             cat->setStyleSheet(QString("color:%1; font-size:%2px; font-weight:700; font-family:%3;"
                                        "padding:8px 12px 4px 12px; letter-spacing:1px;")
                                    .arg(ui::colors::TEXT_TERTIARY())
-                                   .arg(ui::fonts::TINY)
+                                   .arg(ui::fonts::TINY())
                                    .arg(ui::fonts::DATA_FAMILY()));
     }
 
@@ -569,7 +569,7 @@ void MAAnalyticsScreen::refresh_theme() {
         info_title_->setStyleSheet(
             QString("color:%1; font-size:%2px; font-weight:700; font-family:%3; letter-spacing:1px;")
                 .arg(ui::colors::CYAN())
-                .arg(ui::fonts::TINY)
+                .arg(ui::fonts::TINY())
                 .arg(ui::fonts::DATA_FAMILY()));
 
     // Capabilities header — uses theme accent
@@ -577,7 +577,7 @@ void MAAnalyticsScreen::refresh_theme() {
         cap_header_->setStyleSheet(
             QString("color:%1; font-size:%2px; font-weight:700; font-family:%3; letter-spacing:1px;")
                 .arg(ui::colors::AMBER())
-                .arg(ui::fonts::TINY)
+                .arg(ui::fonts::TINY())
                 .arg(ui::fonts::DATA_FAMILY()));
 
     // Stats card
@@ -591,7 +591,7 @@ void MAAnalyticsScreen::refresh_theme() {
         stats_title_->setStyleSheet(
             QString("color:%1; font-size:%2px; font-weight:700; font-family:%3; letter-spacing:1px;")
                 .arg(ui::colors::CYAN())
-                .arg(ui::fonts::TINY)
+                .arg(ui::fonts::TINY())
                 .arg(ui::fonts::DATA_FAMILY()));
 
     // Stat labels and values
@@ -600,13 +600,13 @@ void MAAnalyticsScreen::refresh_theme() {
         for (auto* lbl : stat_labels)
             lbl->setStyleSheet(QString("color:%1; font-size:%2px; font-family:%3;")
                                    .arg(ui::colors::TEXT_TERTIARY())
-                                   .arg(ui::fonts::TINY)
+                                   .arg(ui::fonts::TINY())
                                    .arg(ui::fonts::DATA_FAMILY()));
         auto stat_values = stats_card_->findChildren<QLabel*>("maStatValue");
         for (auto* val : stat_values)
             val->setStyleSheet(QString("color:%1; font-size:%2px; font-weight:700; font-family:%3;")
                                    .arg(ui::colors::TEXT_PRIMARY())
-                                   .arg(ui::fonts::TINY)
+                                   .arg(ui::fonts::TINY())
                                    .arg(ui::fonts::DATA_FAMILY()));
     }
 
@@ -615,7 +615,7 @@ void MAAnalyticsScreen::refresh_theme() {
         tips_label_->setStyleSheet(QString("color:%1; font-size:%2px; font-family:%3; line-height:1.4;"
                                            "background:%4; border:1px solid %5; padding:8px;")
                                        .arg(ui::colors::TEXT_TERTIARY())
-                                       .arg(ui::fonts::TINY)
+                                       .arg(ui::fonts::TINY())
                                        .arg(ui::fonts::DATA_FAMILY())
                                        .arg(ui::colors::BG_RAISED())
                                        .arg(ui::colors::BORDER_DIM()));
@@ -631,25 +631,25 @@ void MAAnalyticsScreen::refresh_theme() {
         for (auto* lbl : status_labels)
             lbl->setStyleSheet(QString("color:%1; font-size:%2px; font-family:%3;")
                                    .arg(ui::colors::TEXT_TERTIARY())
-                                   .arg(ui::fonts::TINY)
+                                   .arg(ui::fonts::TINY())
                                    .arg(ui::fonts::DATA_FAMILY()));
         auto* mod_val = status_bar_->findChild<QLabel*>("maStatusModule");
         if (mod_val)
             mod_val->setStyleSheet(QString("color:%1; font-size:%2px; font-weight:700; font-family:%3;")
                                        .arg(ui::colors::TEXT_PRIMARY())
-                                       .arg(ui::fonts::TINY)
+                                       .arg(ui::fonts::TINY())
                                        .arg(ui::fonts::DATA_FAMILY()));
         auto* eng_val = status_bar_->findChild<QLabel*>("maStatusEngine");
         if (eng_val)
             eng_val->setStyleSheet(QString("color:%1; font-size:%2px; font-weight:700; font-family:%3;")
                                        .arg(ui::colors::POSITIVE())
-                                       .arg(ui::fonts::TINY)
+                                       .arg(ui::fonts::TINY())
                                        .arg(ui::fonts::DATA_FAMILY()));
         auto* ready_val = status_bar_->findChild<QLabel*>("maStatusReady");
         if (ready_val)
             ready_val->setStyleSheet(QString("color:%1; font-size:%2px; font-weight:700; font-family:%3;")
                                          .arg(ui::colors::POSITIVE())
-                                         .arg(ui::fonts::TINY)
+                                         .arg(ui::fonts::TINY())
                                          .arg(ui::fonts::DATA_FAMILY()));
     }
 

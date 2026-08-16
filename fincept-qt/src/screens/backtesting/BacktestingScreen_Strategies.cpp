@@ -67,7 +67,7 @@ void BacktestingScreen::rebuild_strategy_params() {
     if (strategy_id == "custom_combo") {
         auto label_s = QString("color:%1; font-size:%2px; font-weight:700; font-family:%3; letter-spacing:1px;")
                            .arg(ui::colors::TEXT_TERTIARY())
-                           .arg(ui::fonts::TINY)
+                           .arg(ui::fonts::TINY())
                            .arg(ui::fonts::DATA_FAMILY);
         auto combo_s = QString("QComboBox { background:%1; color:%2; border:1px solid %3;"
                                "font-family:%4; font-size:%5px; padding:4px 6px; }"
@@ -76,12 +76,12 @@ void BacktestingScreen::rebuild_strategy_params() {
                                "selection-background-color:rgba(217,119,6,0.15); }")
                            .arg(ui::colors::BG_RAISED(), ui::colors::TEXT_PRIMARY(), ui::colors::BORDER_MED())
                            .arg(ui::fonts::DATA_FAMILY)
-                           .arg(ui::fonts::SMALL);
+                           .arg(ui::fonts::SMALL());
         auto input_s = QString("QSpinBox, QDoubleSpinBox { background:%1; color:%2; border:1px solid %3;"
                                "font-family:%4; font-size:%5px; padding:3px 4px; }")
                            .arg(ui::colors::BG_RAISED(), ui::colors::TEXT_PRIMARY(), ui::colors::BORDER_MED())
                            .arg(ui::fonts::DATA_FAMILY)
-                           .arg(ui::fonts::SMALL);
+                           .arg(ui::fonts::SMALL());
         QStringList ind_types = {"rsi", "sma", "ema", "macd_hist", "bbands_pctb", "stochastic", "atr"};
         QStringList cond_types = {"below", "above", "cross_up", "cross_down"};
 
@@ -142,7 +142,7 @@ void BacktestingScreen::rebuild_strategy_params() {
                                "QCheckBox::indicator { width:14px; height:14px; border:1px solid %4; background:%5; }"
                                "QCheckBox::indicator:checked { background:%6; border-color:%6; }")
                            .arg(ui::colors::TEXT_SECONDARY(), ui::fonts::DATA_FAMILY)
-                           .arg(ui::fonts::SMALL)
+                           .arg(ui::fonts::SMALL())
                            .arg(ui::colors::BORDER_MED(), ui::colors::BG_RAISED(), ui::colors::AMBER());
         combo_ind3_enabled_ = new QCheckBox(tr("Enable Indicator 3"), strategy_params_container_);
         combo_ind3_enabled_->setStyleSheet(check_s);
@@ -188,17 +188,17 @@ void BacktestingScreen::rebuild_strategy_params() {
                                "QDoubleSpinBox:focus { border-color:%6; }")
                            .arg(ui::colors::BG_RAISED(), ui::colors::TEXT_PRIMARY(), ui::colors::BORDER_MED())
                            .arg(ui::fonts::DATA_FAMILY)
-                           .arg(ui::fonts::SMALL)
+                           .arg(ui::fonts::SMALL())
                            .arg(ui::colors::BORDER_BRIGHT());
 
     auto sublabel_style = QString("color:%1; font-size:%2px; font-family:%3;")
                               .arg(ui::colors::TEXT_DIM())
-                              .arg(ui::fonts::TINY)
+                              .arg(ui::fonts::TINY())
                               .arg(ui::fonts::DATA_FAMILY);
 
     auto label_style = QString("color:%1; font-size:%2px; font-family:%3;")
                            .arg(ui::colors::TEXT_TERTIARY())
-                           .arg(ui::fonts::TINY)
+                           .arg(ui::fonts::TINY())
                            .arg(ui::fonts::DATA_FAMILY);
 
     const bool is_optimize =

@@ -327,7 +327,8 @@ void SecuritySection::build_ui() {
 
     // ── SAVE ──────────────────────────────────────────────────────────────────
     save_btn_ = new QPushButton(tr("Save Security Settings"));
-    save_btn_->setFixedWidth(fincept::ui::scaled_px(200));
+    // No fixed width: Qt sizes a button to its label. Any pinned value
+    // clips once the base font grows.
     save_btn_->setStyleSheet(btn_primary_ss());
     connect(save_btn_, &QPushButton::clicked, this, [this]() {
         if (property(kSecurityReadFailedProp).toBool()) {

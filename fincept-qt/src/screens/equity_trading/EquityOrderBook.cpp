@@ -250,7 +250,7 @@ void EquityOrderBook::rebuild_cache() {
 
     if (!has_data_) {
         p.setPen(colors::TEXT_SECONDARY());
-        p.setFont(QFont("Consolas", 10));
+        p.setFont(QFont("Consolas", fincept::ui::scaled_px(10)));
         p.drawText(QRect(0, 0, w, h), Qt::AlignCenter, tr("No depth data"));
         g_ask_top_ = g_bid_top_ = 0;
         cache_dirty_ = false;

@@ -876,7 +876,7 @@ QWidget* QuantModulePanel::build_data_processors_panel() {
     lt_info->setWordWrap(true);
     lt_info->setStyleSheet(QString("color:%1; font-size:%2px; font-family:%3;")
                                .arg(ui::colors::TEXT_SECONDARY())
-                               .arg(ui::fonts::SMALL)
+                               .arg(ui::fonts::SMALL())
                                .arg(ui::fonts::DATA_FAMILY));
     ltvl->addWidget(lt_info);
     auto* lt_run = make_run_button(tr("LIST ALL PROCESSORS"), list_tab);
@@ -994,7 +994,7 @@ QWidget* QuantModulePanel::build_factor_discovery_panel() {
     lib_info->setWordWrap(true);
     lib_info->setStyleSheet(QString("color:%1; font-size:%2px; font-family:%3;")
                                 .arg(ui::colors::TEXT_SECONDARY())
-                                .arg(ui::fonts::SMALL)
+                                .arg(ui::fonts::SMALL())
                                 .arg(ui::fonts::DATA_FAMILY));
     libvl->addWidget(lib_info);
     auto* lib_run = make_run_button(tr("BROWSE FACTOR LIBRARY"), lib_tab);
@@ -1150,7 +1150,7 @@ QWidget* QuantModulePanel::build_model_library_panel() {
     bt_info->setWordWrap(true);
     bt_info->setStyleSheet(QString("color:%1; font-size:%2px; font-family:%3;")
                                .arg(ui::colors::TEXT_SECONDARY())
-                               .arg(ui::fonts::SMALL)
+                               .arg(ui::fonts::SMALL())
                                .arg(ui::fonts::DATA_FAMILY));
     btvl->addWidget(bt_info);
     auto* bt_list = make_run_button(tr("LIST ALL MODELS"), browse_tab);

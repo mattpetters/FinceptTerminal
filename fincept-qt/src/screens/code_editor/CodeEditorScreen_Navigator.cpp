@@ -86,7 +86,7 @@ CellNavigator::CellNavigator(QWidget* parent) : QWidget(parent) {
     header_title_->setStyleSheet(
         QString("color:%1; font-family:%2; font-size:%3px; font-weight:700; letter-spacing:1px;")
             .arg(colors::AMBER(), fonts::DATA_FAMILY)
-            .arg(fonts::TINY));
+            .arg(fonts::TINY()));
     header_layout->addWidget(header_title_);
     layout->addWidget(header);
 
@@ -99,7 +99,7 @@ CellNavigator::CellNavigator(QWidget* parent) : QWidget(parent) {
                                  " border-left:2px solid %7; }"
                                  "QListWidget::item:hover { background:%8; }")
                              .arg(colors::BG_SURFACE(), fonts::DATA_FAMILY)
-                             .arg(fonts::TINY)
+                             .arg(fonts::TINY())
                              .arg(colors::TEXT_SECONDARY(), colors::BORDER_DIM(), colors::BG_HOVER(), colors::AMBER(),
                                   colors::BG_HOVER()));
     list_->setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
