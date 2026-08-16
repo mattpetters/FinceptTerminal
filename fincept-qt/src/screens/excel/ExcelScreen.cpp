@@ -84,7 +84,7 @@ void ExcelScreen::build_ui() {
     sheet_tabs_->setStyleSheet(QString("QTabWidget::pane { border:none; background:%3; }"
                                        "QTabBar { background:%4; }"
                                        "QTabBar::tab { background:%5; color:%6; border:1px solid %7;"
-                                       "  padding:4px 14px; font-family:%1; font-size:10px; margin-right:2px; }"
+                                       "  padding:4px 14px; font-family:%1; font-size:" + fincept::ui::fs(10) + "; margin-right:2px; }"
                                        "QTabBar::tab:selected { background:%2; color:%8; border-color:%2; }"
                                        "QTabBar::tab:hover { background:%7; }")
                                    .arg(fonts::DATA_FAMILY, kAccent(), colors::BG_HOVER(), colors::BORDER_MED(),
@@ -109,7 +109,7 @@ void ExcelScreen::build_ui() {
 
     // Status bar
     auto* status_bar = new QWidget(this);
-    status_bar->setFixedHeight(ui::scaled_px(24));
+    status_bar->setFixedHeight(fincept::ui::scaled_px(24));
     status_bar->setStyleSheet(
         QString("background:%1; border-top:1px solid %2;").arg(colors::BG_HOVER(), colors::BORDER_MED()));
 
@@ -119,7 +119,7 @@ void ExcelScreen::build_ui() {
 
     status_label_ = new QLabel(this);
     status_label_->setStyleSheet(
-        QString("color:%1; font-family:%2; font-size:9px;").arg(colors::TEXT_SECONDARY(), fonts::DATA_FAMILY));
+        QString("color:%1; font-family:%2; font-size:" + fincept::ui::fs(9) + ";").arg(colors::TEXT_SECONDARY(), fonts::DATA_FAMILY));
     status_hl->addWidget(status_label_);
     status_hl->addStretch();
 
@@ -130,7 +130,7 @@ void ExcelScreen::build_ui() {
 
 QWidget* ExcelScreen::build_toolbar() {
     auto* bar = new QWidget(this);
-    bar->setFixedHeight(ui::scaled_px(40));
+    bar->setFixedHeight(fincept::ui::scaled_px(40));
     bar->setStyleSheet(
         QString("background:%1; border-bottom:1px solid %2;").arg(colors::BORDER_MED(), colors::TEXT_DIM()));
 
@@ -141,7 +141,7 @@ QWidget* ExcelScreen::build_toolbar() {
     // Title
     toolbar_title_ = new QLabel(tr("EXCEL SPREADSHEET"), bar);
     toolbar_title_->setStyleSheet(
-        QString("color:%1; font-family:%2; font-size:11px; font-weight:700; margin-right:12px;")
+        QString("color:%1; font-family:%2; font-size:" + fincept::ui::fs(11) + "; font-weight:700; margin-right:12px;")
             .arg(kAccent(), fonts::DATA_FAMILY));
     hl->addWidget(toolbar_title_);
 
@@ -150,7 +150,7 @@ QWidget* ExcelScreen::build_toolbar() {
         auto* btn = new QPushButton(text, bar);
         btn->setToolTip(tooltip);
         btn->setStyleSheet(QString("QPushButton { background:%3; color:%4; border:none;"
-                                   " font-family:%1; font-size:10px; font-weight:600; padding:6px 12px; }"
+                                   " font-family:%1; font-size:" + fincept::ui::fs(10) + "; font-weight:600; padding:6px 12px; }"
                                    "QPushButton:hover { background:%5; }"
                                    "QPushButton:pressed { background:%2; }")
                                .arg(fonts::DATA_FAMILY, kAccent(), colors::TEXT_DIM(), colors::TEXT_PRIMARY(),
@@ -172,7 +172,7 @@ QWidget* ExcelScreen::build_toolbar() {
 
     // Separator
     auto* sep1 = new QWidget(bar);
-    sep1->setFixedSize(1, ui::scaled_px(20));
+    sep1->setFixedSize(1, fincept::ui::scaled_px(20));
     sep1->setStyleSheet(QString("background:%1;").arg(colors::TEXT_TERTIARY()));
     hl->addWidget(sep1);
 
@@ -187,7 +187,7 @@ QWidget* ExcelScreen::build_toolbar() {
     delete_btn_ = make_btn(tr("DELETE"), tr("Delete current sheet"));
     delete_btn_->setStyleSheet(
         QString("QPushButton { background:%2; color:%3; border:none;"
-                " font-family:%1; font-size:10px; font-weight:600; padding:6px 12px; }"
+                " font-family:%1; font-size:" + fincept::ui::fs(10) + "; font-weight:600; padding:6px 12px; }"
                 "QPushButton:hover { background:%4; }")
             .arg(fonts::DATA_FAMILY, colors::TEXT_DIM(), colors::TEXT_PRIMARY(), colors::NEGATIVE()));
     connect(delete_btn_, &QPushButton::clicked, this, &ExcelScreen::on_delete_sheet);
@@ -199,7 +199,7 @@ QWidget* ExcelScreen::build_toolbar() {
     auto* fname_label = new QLabel(file_name_, bar);
     fname_label->setObjectName("excelFileName");
     fname_label->setStyleSheet(
-        QString("color:%1; font-family:%2; font-size:10px;").arg(colors::TEXT_SECONDARY(), fonts::DATA_FAMILY));
+        QString("color:%1; font-family:%2; font-size:" + fincept::ui::fs(10) + ";").arg(colors::TEXT_SECONDARY(), fonts::DATA_FAMILY));
     hl->addWidget(fname_label);
 
     return bar;

@@ -80,7 +80,7 @@ void PricingScreen::build_ui() {
     // ── Header ───────────────────────────────────────────────────────────────
     title_label_ = new QLabel;
     title_label_->setAlignment(Qt::AlignCenter);
-    title_label_->setStyleSheet(QString("color: %1; font-size: 20px; font-weight: 700; "
+    title_label_->setStyleSheet(QString("color: %1; font-size:" + fincept::ui::fs(20) + "; font-weight: 700; "
                                         "letter-spacing: 1px; background: transparent; %2")
                                     .arg(ui::colors::AMBER())
                                     .arg(MF));
@@ -92,13 +92,13 @@ void PricingScreen::build_ui() {
     // would otherwise force a wide minimum width on the scroll content.
     subtitle_label_->setWordWrap(true);
     subtitle_label_->setStyleSheet(
-        QString("color: %1; font-size: 13px; background: transparent; %2").arg(ui::colors::TEXT_TERTIARY()).arg(MF));
+        QString("color: %1; font-size:" + fincept::ui::fs(13) + "; background: transparent; %2").arg(ui::colors::TEXT_TERTIARY()).arg(MF));
     vl->addWidget(subtitle_label_);
 
     user_info_label_ = new QLabel;
     user_info_label_->setAlignment(Qt::AlignCenter);
     user_info_label_->setStyleSheet(
-        QString("color: %1; font-size: 12px; background: transparent; %2").arg(ui::colors::TEXT_SECONDARY()).arg(MF));
+        QString("color: %1; font-size:" + fincept::ui::fs(12) + "; background: transparent; %2").arg(ui::colors::TEXT_SECONDARY()).arg(MF));
     vl->addWidget(user_info_label_);
 
     // ── Enterprise banner ────────────────────────────────────────────────────
@@ -114,7 +114,7 @@ void PricingScreen::build_ui() {
     loading_label_ = new QLabel;
     loading_label_->setAlignment(Qt::AlignCenter);
     loading_label_->setStyleSheet(
-        QString("color: %1; font-size: 13px; background: transparent; %2").arg(ui::colors::TEXT_DIM()).arg(MF));
+        QString("color: %1; font-size:" + fincept::ui::fs(13) + "; background: transparent; %2").arg(ui::colors::TEXT_DIM()).arg(MF));
     loading_label_->hide();
     vl->addWidget(loading_label_);
 
@@ -122,7 +122,7 @@ void PricingScreen::build_ui() {
     error_label_ = new QLabel;
     error_label_->setWordWrap(true);
     error_label_->setAlignment(Qt::AlignCenter);
-    error_label_->setStyleSheet(QString("color: %1; font-size: 12px; background: rgba(220,38,38,0.1); "
+    error_label_->setStyleSheet(QString("color: %1; font-size:" + fincept::ui::fs(12) + "; background: rgba(220,38,38,0.1); "
                                         "border: 1px solid #7f1d1d; padding: 6px 12px; %2")
                                     .arg(ui::colors::NEGATIVE())
                                     .arg(MF));
@@ -320,7 +320,7 @@ void PricingScreen::render_plan_cards() {
         auto* empty = new QLabel(tr("No plans available."));
         empty->setAlignment(Qt::AlignCenter);
         empty->setStyleSheet(
-            QString("color: %1; font-size: 13px; background: transparent; %2").arg(ui::colors::TEXT_DIM()).arg(MF));
+            QString("color: %1; font-size:" + fincept::ui::fs(13) + "; background: transparent; %2").arg(ui::colors::TEXT_DIM()).arg(MF));
         cards_layout_->addWidget(empty);
     }
 
@@ -341,8 +341,8 @@ QWidget* PricingScreen::create_plan_card(const auth::SubscriptionPlan& plan, int
 
     auto* card = new QWidget(this);
     card->setObjectName("plan_card");
-    card->setFixedWidth(ui::scaled_px(260));
-    card->setMinimumHeight(ui::scaled_px(400));
+    card->setFixedWidth(fincept::ui::scaled_px(260));
+    card->setMinimumHeight(fincept::ui::scaled_px(400));
     card->setStyleSheet(is_current ? card_active() : (is_popular ? card_popular() : card_normal()));
 
     auto* vl = new QVBoxLayout(card);
@@ -353,10 +353,10 @@ QWidget* PricingScreen::create_plan_card(const auth::SubscriptionPlan& plan, int
     if (is_popular) {
         auto* badge = new QLabel(tr("RECOMMENDED"));
         badge->setAlignment(Qt::AlignCenter);
-        badge->setFixedHeight(ui::scaled_px(20));
+        badge->setFixedHeight(fincept::ui::scaled_px(20));
         badge->setStyleSheet(QString("color: %1; background: rgba(217,119,6,0.1); "
                                      "border: 1px solid %2; padding: 0 8px; "
-                                     "font-size: 11px; font-weight: 700; letter-spacing: 0.5px; %3")
+                                     "font-size:" + fincept::ui::fs(11) + "; font-weight: 700; letter-spacing: 0.5px; %3")
                                  .arg(ui::colors::AMBER(), ui::colors::AMBER_DIM())
                                  .arg(MF));
         vl->addWidget(badge, 0, Qt::AlignCenter);
@@ -366,7 +366,7 @@ QWidget* PricingScreen::create_plan_card(const auth::SubscriptionPlan& plan, int
     // Plan name
     auto* name = new QLabel(plan.name.toUpper());
     name->setAlignment(Qt::AlignCenter);
-    name->setStyleSheet(QString("color: %1; font-size: 16px; font-weight: 700; "
+    name->setStyleSheet(QString("color: %1; font-size:" + fincept::ui::fs(16) + "; font-weight: 700; "
                                 "letter-spacing: 0.5px; background: transparent; %2")
                             .arg(is_popular ? ui::colors::AMBER() : ui::colors::TEXT_PRIMARY())
                             .arg(MF));
@@ -377,7 +377,7 @@ QWidget* PricingScreen::create_plan_card(const auth::SubscriptionPlan& plan, int
         auto* desc = new QLabel(plan.description);
         desc->setWordWrap(true);
         desc->setAlignment(Qt::AlignCenter);
-        desc->setStyleSheet(QString("color: %1; font-size: 12px; background: transparent; %2")
+        desc->setStyleSheet(QString("color: %1; font-size:" + fincept::ui::fs(12) + "; background: transparent; %2")
                                 .arg(ui::colors::TEXT_TERTIARY())
                                 .arg(MF));
         vl->addWidget(desc);
@@ -389,7 +389,7 @@ QWidget* PricingScreen::create_plan_card(const auth::SubscriptionPlan& plan, int
     if (plan.is_free) {
         auto* price = new QLabel(tr("FREE"));
         price->setAlignment(Qt::AlignCenter);
-        price->setStyleSheet(QString("color: %1; font-size: 28px; font-weight: 700; "
+        price->setStyleSheet(QString("color: %1; font-size:" + fincept::ui::fs(28) + "; font-weight: 700; "
                                      "background: transparent; %2")
                                  .arg(ui::colors::TEXT_PRIMARY())
                                  .arg(MF));
@@ -400,7 +400,7 @@ QWidget* PricingScreen::create_plan_card(const auth::SubscriptionPlan& plan, int
         // whole-number format used for plan prices.
         auto* price = new QLabel(cur::symbol_for("USD") + QString::number(plan.price_usd, 'f', 0));
         price->setAlignment(Qt::AlignCenter);
-        price->setStyleSheet(QString("color: %1; font-size: 28px; font-weight: 700; "
+        price->setStyleSheet(QString("color: %1; font-size:" + fincept::ui::fs(28) + "; font-weight: 700; "
                                      "background: transparent; %2")
                                  .arg(ui::colors::AMBER())
                                  .arg(MF));
@@ -409,7 +409,7 @@ QWidget* PricingScreen::create_plan_card(const auth::SubscriptionPlan& plan, int
         auto* period = new QLabel(tr("/ %1 days").arg(plan.validity_days));
         period->setAlignment(Qt::AlignCenter);
         period->setStyleSheet(
-            QString("color: %1; font-size: 12px; background: transparent; %2").arg(ui::colors::TEXT_DIM()).arg(MF));
+            QString("color: %1; font-size:" + fincept::ui::fs(12) + "; background: transparent; %2").arg(ui::colors::TEXT_DIM()).arg(MF));
         vl->addWidget(period);
     }
 
@@ -418,7 +418,7 @@ QWidget* PricingScreen::create_plan_card(const auth::SubscriptionPlan& plan, int
     // Credits
     auto* credits = new QLabel(tr("%1 credits").arg(plan.credits));
     credits->setAlignment(Qt::AlignCenter);
-    credits->setStyleSheet(QString("color: %1; font-size: 13px; font-weight: 700; "
+    credits->setStyleSheet(QString("color: %1; font-size:" + fincept::ui::fs(13) + "; font-weight: 700; "
                                    "background: transparent; %2")
                                .arg(ui::colors::CYAN())
                                .arg(MF));
@@ -429,7 +429,7 @@ QWidget* PricingScreen::create_plan_card(const auth::SubscriptionPlan& plan, int
     auto* support = new QLabel(tr("%1 support").arg(plan.support_type));
     support->setAlignment(Qt::AlignCenter);
     support->setStyleSheet(
-        QString("color: %1; font-size: 12px; background: transparent; %2").arg(ui::colors::TEXT_TERTIARY()).arg(MF));
+        QString("color: %1; font-size:" + fincept::ui::fs(12) + "; background: transparent; %2").arg(ui::colors::TEXT_TERTIARY()).arg(MF));
     vl->addWidget(support);
 
     // Separator
@@ -444,7 +444,7 @@ QWidget* PricingScreen::create_plan_card(const auth::SubscriptionPlan& plan, int
     for (const auto& feature : plan.features) {
         auto* feat = new QLabel(QString("  %1").arg(feature));
         feat->setWordWrap(true);
-        feat->setStyleSheet(QString("color: %1; font-size: 12px; background: transparent; %2")
+        feat->setStyleSheet(QString("color: %1; font-size:" + fincept::ui::fs(12) + "; background: transparent; %2")
                                 .arg(ui::colors::TEXT_SECONDARY())
                                 .arg(MF));
         vl->addWidget(feat);
@@ -454,14 +454,14 @@ QWidget* PricingScreen::create_plan_card(const auth::SubscriptionPlan& plan, int
 
     // ── Action button ────────────────────────────────────────────────────────
     auto* btn = new QPushButton;
-    btn->setFixedHeight(ui::scaled_px(26));
+    btn->setFixedHeight(fincept::ui::scaled_px(26));
     btn->setCursor(Qt::PointingHandCursor);
 
     if (is_current) {
         btn->setText(tr("ACTIVE"));
         btn->setEnabled(false);
         btn->setStyleSheet(QString("QPushButton { background: rgba(22,163,74,0.1); color: %1; "
-                                   "border: 1px solid %1; font-size: 11px; font-weight: 700; %2 }"
+                                   "border: 1px solid %1; font-size:" + fincept::ui::fs(11) + "; font-weight: 700; %2 }"
                                    "QPushButton:disabled { color: %1; }")
                                .arg(ui::colors::POSITIVE())
                                .arg(MF));
@@ -471,13 +471,13 @@ QWidget* PricingScreen::create_plan_card(const auth::SubscriptionPlan& plan, int
             btn->setText(tr("FREE TIER"));
             btn->setEnabled(false);
             btn->setStyleSheet(QString("QPushButton { background: %1; color: %2; "
-                                       "border: 1px solid %3; font-size: 11px; font-weight: 700; %4 }")
+                                       "border: 1px solid %3; font-size:" + fincept::ui::fs(11) + "; font-weight: 700; %4 }")
                                    .arg(ui::colors::BG_RAISED(), ui::colors::TEXT_DIM(), ui::colors::BORDER_DIM())
                                    .arg(MF));
         } else {
             btn->setText(tr("CONTINUE FREE"));
             btn->setStyleSheet(QString("QPushButton { background: %1; color: %2; "
-                                       "border: 1px solid %3; font-size: 11px; font-weight: 700; %4 }"
+                                       "border: 1px solid %3; font-size:" + fincept::ui::fs(11) + "; font-weight: 700; %4 }"
                                        "QPushButton:hover { color: %5; background: %6; }")
                                    .arg(ui::colors::BG_RAISED(), ui::colors::TEXT_SECONDARY(), ui::colors::BORDER_DIM())
                                    .arg(MF)
@@ -488,7 +488,7 @@ QWidget* PricingScreen::create_plan_card(const auth::SubscriptionPlan& plan, int
         btn->setText(tr("SELECT PLAN"));
         btn->setStyleSheet(
             QString("QPushButton { background: rgba(217,119,6,0.1); color: %1; "
-                    "border: 1px solid %2; font-size: 11px; font-weight: 700; %3 }"
+                    "border: 1px solid %2; font-size:" + fincept::ui::fs(11) + "; font-weight: 700; %3 }"
                     "QPushButton:hover { background: %1; color: %4; }"
                     "QPushButton:disabled { background: %5; color: %6; border-color: %7; }")
                 .arg(ui::colors::AMBER(), ui::colors::AMBER_DIM())
@@ -674,7 +674,7 @@ void PricingScreen::update_footer() {
         auto* back_btn = new QPushButton(tr("Back to Dashboard"));
         back_btn->setCursor(Qt::PointingHandCursor);
         back_btn->setStyleSheet(QString("QPushButton { color: %1; background: transparent; border: none; "
-                                        "font-size: 12px; %2 }"
+                                        "font-size:" + fincept::ui::fs(12) + "; %2 }"
                                         "QPushButton:hover { color: %3; }")
                                     .arg(ui::colors::TEXT_SECONDARY())
                                     .arg(MF)
@@ -692,13 +692,13 @@ void PricingScreen::update_footer() {
 
         auto* explore = new QLabel(tr("Want to explore first?"));
         explore->setStyleSheet(
-            QString("color: %1; font-size: 12px; background: transparent; %2").arg(ui::colors::TEXT_DIM()).arg(MF));
+            QString("color: %1; font-size:" + fincept::ui::fs(12) + "; background: transparent; %2").arg(ui::colors::TEXT_DIM()).arg(MF));
         hl->addWidget(explore);
 
         auto* free_btn = new QPushButton(tr("Continue with Free Plan"));
         free_btn->setCursor(Qt::PointingHandCursor);
         free_btn->setStyleSheet(QString("QPushButton { color: %1; background: transparent; border: none; "
-                                        "font-size: 12px; %2 }"
+                                        "font-size:" + fincept::ui::fs(12) + "; %2 }"
                                         "QPushButton:hover { color: %3; }")
                                     .arg(ui::colors::TEXT_SECONDARY())
                                     .arg(MF)

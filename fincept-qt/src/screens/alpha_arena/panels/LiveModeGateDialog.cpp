@@ -25,7 +25,7 @@ LiveModeGateDialog::LiveModeGateDialog(const QString& competition_id, QWidget* p
     : QDialog(parent), competition_id_(competition_id) {
     setWindowTitle(tr("Alpha Arena — Live Mode"));
     setModal(true);
-    setMinimumWidth(ui::scaled_px(560));
+    setMinimumWidth(fincept::ui::scaled_px(560));
 
     auto* root = new QVBoxLayout(this);
     root->setContentsMargins(20, 20, 20, 20);

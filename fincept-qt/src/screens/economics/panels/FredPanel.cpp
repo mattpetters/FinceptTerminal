@@ -38,8 +38,8 @@ void FredPanel::build_controls(QHBoxLayout* thl) {
     preset_combo_ = new QComboBox;
     for (const auto& p : fred_presets())
         preset_combo_->addItem(p.label, p.series_id);
-    preset_combo_->setFixedHeight(ui::scaled_px(26));
-    preset_combo_->setMinimumWidth(ui::scaled_px(200));
+    preset_combo_->setFixedHeight(fincept::ui::scaled_px(26));
+    preset_combo_->setMinimumWidth(fincept::ui::scaled_px(200));
     connect(preset_combo_, &QComboBox::currentIndexChanged, this, [this](int idx) {
         const QString code = preset_combo_->itemData(idx).toString();
         if (!code.isEmpty())
@@ -51,8 +51,8 @@ void FredPanel::build_controls(QHBoxLayout* thl) {
 
     series_input_ = new QLineEdit;
     series_input_->setPlaceholderText(tr("e.g. GDPC1"));
-    series_input_->setFixedHeight(ui::scaled_px(26));
-    series_input_->setFixedWidth(ui::scaled_px(100));
+    series_input_->setFixedHeight(fincept::ui::scaled_px(26));
+    series_input_->setFixedWidth(fincept::ui::scaled_px(100));
 
     thl->addWidget(preset_lbl_);
     thl->addWidget(preset_combo_);

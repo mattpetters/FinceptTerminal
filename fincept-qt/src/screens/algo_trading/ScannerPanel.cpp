@@ -169,7 +169,7 @@ void ScannerPanel::build_ui() {
 
     preset_combo_ = new QComboBox(left_col);
     preset_combo_->setStyleSheet(kComboStyle());
-    preset_combo_->setFixedHeight(ui::scaled_px(30));
+    preset_combo_->setFixedHeight(fincept::ui::scaled_px(30));
     preset_combo_->addItem(tr("Custom"));
     const auto presets = scanner_presets();
     for (const auto& p : presets)
@@ -201,7 +201,7 @@ void ScannerPanel::build_ui() {
     right_vl->addWidget(sym_lbl_);
 
     symbols_input_ = new fincept::ui::algo::SymbolChipInput(right_col);
-    symbols_input_->setMinimumHeight(ui::scaled_px(54));
+    symbols_input_->setMinimumHeight(fincept::ui::scaled_px(54));
     right_vl->addWidget(symbols_input_);
     connect(symbols_input_, &fincept::ui::algo::SymbolChipInput::price_resolved, this,
             [this](const QString& s, double px) { prefill_close_from_price(s, px); });
@@ -212,7 +212,7 @@ void ScannerPanel::build_ui() {
 
     auto* nifty_btn = new QPushButton("NIFTY 50", right_col);
     nifty_btn->setCursor(Qt::PointingHandCursor);
-    nifty_btn->setFixedHeight(ui::scaled_px(26));
+    nifty_btn->setFixedHeight(fincept::ui::scaled_px(26));
     nifty_btn->setStyleSheet(QString("QPushButton { background: %1; color: %2; border: 1px solid %3;"
                                      " font-size: %4px; font-weight: 700; %5 padding: 2px 10px; }"
                                      "QPushButton:hover { background: %6; color: %7; }")
@@ -226,7 +226,7 @@ void ScannerPanel::build_ui() {
 
     auto* banknifty_btn = new QPushButton("BANK NIFTY", right_col);
     banknifty_btn->setCursor(Qt::PointingHandCursor);
-    banknifty_btn->setFixedHeight(ui::scaled_px(26));
+    banknifty_btn->setFixedHeight(fincept::ui::scaled_px(26));
     banknifty_btn->setStyleSheet(nifty_btn->styleSheet());
     connect(banknifty_btn, &QPushButton::clicked, this,
             [this]() { symbols_input_->set_symbols(bank_nifty_symbols()); });
@@ -243,7 +243,7 @@ void ScannerPanel::build_ui() {
     timeframe_combo_ = new QComboBox(right_col);
     timeframe_combo_->addItems(algo_timeframes());
     timeframe_combo_->setStyleSheet(kComboStyle());
-    timeframe_combo_->setFixedHeight(ui::scaled_px(30));
+    timeframe_combo_->setFixedHeight(fincept::ui::scaled_px(30));
     timeframe_combo_->setCurrentIndex(algo_timeframes().indexOf("1d"));
     right_vl->addWidget(timeframe_combo_);
 
@@ -254,7 +254,7 @@ void ScannerPanel::build_ui() {
 
     range_combo_ = new QComboBox(right_col);
     range_combo_->setStyleSheet(kComboStyle());
-    range_combo_->setFixedHeight(ui::scaled_px(30));
+    range_combo_->setFixedHeight(fincept::ui::scaled_px(30));
     right_vl->addWidget(range_combo_);
 
     connect(timeframe_combo_, QOverload<int>::of(&QComboBox::currentIndexChanged), this,
@@ -272,7 +272,7 @@ void ScannerPanel::build_ui() {
     data_source_combo_->addItem(tr("Broker Only"), "Broker");
     data_source_combo_->addItem(tr("YFinance Only"), "YFinance");
     data_source_combo_->setStyleSheet(kComboStyle());
-    data_source_combo_->setFixedHeight(ui::scaled_px(30));
+    data_source_combo_->setFixedHeight(fincept::ui::scaled_px(30));
     right_vl->addWidget(data_source_combo_);
 
     // Broker account selector (visible when Broker or Auto is selected)
@@ -282,7 +282,7 @@ void ScannerPanel::build_ui() {
 
     account_combo_ = new QComboBox(right_col);
     account_combo_->setStyleSheet(kComboStyle());
-    account_combo_->setFixedHeight(ui::scaled_px(30));
+    account_combo_->setFixedHeight(fincept::ui::scaled_px(30));
     account_combo_->addItem(tr("None (use YFinance fallback)"), "");
     auto accounts = fincept::trading::AccountManager::instance().list_accounts();
     for (const auto& acct : accounts)
@@ -305,7 +305,7 @@ void ScannerPanel::build_ui() {
     // ── SCAN button ─────────────────────────────────────────────────────────
     scan_btn_ = new QPushButton(tr("SCAN MARKET"), content);
     scan_btn_->setCursor(Qt::PointingHandCursor);
-    scan_btn_->setFixedHeight(ui::scaled_px(38));
+    scan_btn_->setFixedHeight(fincept::ui::scaled_px(38));
     scan_btn_->setStyleSheet(QString("QPushButton { background: rgba(255,196,0,0.1); color: #FFC400;"
                                      " border: 1px solid #FFC400; font-size: %1px; font-weight: 700; %2"
                                      " padding: 6px 24px; }"
@@ -319,7 +319,7 @@ void ScannerPanel::build_ui() {
     // + CREATE ALERT button
     auto* create_alert_btn = new QPushButton(tr("+ CREATE ALERT"), content);
     create_alert_btn->setCursor(Qt::PointingHandCursor);
-    create_alert_btn->setFixedHeight(ui::scaled_px(38));
+    create_alert_btn->setFixedHeight(fincept::ui::scaled_px(38));
     create_alert_btn->setStyleSheet(
         QString("QPushButton { background:transparent; color:%1;"
                 " border:1px solid %2; font-size:%3px; font-weight:700; %4 padding:6px 24px; }"
@@ -372,7 +372,7 @@ void ScannerPanel::build_ui() {
     results_table_->setSelectionBehavior(QAbstractItemView::SelectRows);
     results_table_->setAlternatingRowColors(true);
     results_table_->verticalHeader()->setVisible(false);
-    results_table_->setMinimumHeight(ui::scaled_px(160));
+    results_table_->setMinimumHeight(fincept::ui::scaled_px(160));
     results_table_->setStyleSheet(QString("QTableWidget { background: %1; border: 1px solid %2; gridline-color: %2;"
                                           " font-size: %3px; font-family: %4; color: %5;"
                                           " alternate-background-color: %6; }"

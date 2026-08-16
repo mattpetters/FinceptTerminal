@@ -80,7 +80,7 @@ QWidget* MAModulePanel::build_input_row(const QString& label, QWidget* input, QW
     hl->setContentsMargins(0, 2, 0, 2);
     hl->setSpacing(8);
     auto* lbl = new QLabel(row);
-    lbl->setFixedWidth(ui::scaled_px(160));
+    lbl->setFixedWidth(fincept::ui::scaled_px(160));
     // Labels ending in "($)" are a currency-unit hint — bind them so the symbol
     // tracks the preferred currency live; others are plain text.
     if (label.endsWith("($)")) {
@@ -146,14 +146,14 @@ void MAModulePanel::build_ui() {
 
     // Module header bar
     header_bar_ = new QWidget(this);
-    header_bar_->setFixedHeight(ui::scaled_px(36));
+    header_bar_->setFixedHeight(fincept::ui::scaled_px(36));
     auto* hhl = new QHBoxLayout(header_bar_);
     hhl->setContentsMargins(16, 0, 16, 0);
     header_title_ = new QLabel(module_.label.toUpper(), header_bar_);
     hhl->addWidget(header_title_);
 
     auto* div = new QWidget(header_bar_);
-    div->setFixedSize(1, ui::scaled_px(14));
+    div->setFixedSize(1, fincept::ui::scaled_px(14));
     div->setObjectName("maPanelDivider");
     hhl->addWidget(div);
 
@@ -270,7 +270,7 @@ static QTableWidget* build_json_table(const QJsonArray& arr, const QString& acce
     table->setAlternatingRowColors(true);
     table->horizontalHeader()->setStretchLastSection(true);
     table->verticalHeader()->setVisible(false);
-    table->setMaximumHeight(ui::scaled_px(300));
+    table->setMaximumHeight(fincept::ui::scaled_px(300));
     table->setStyleSheet(QString("QTableWidget { background:%1; color:%2; gridline-color:%3;"
                                  "font-family:%4; font-size:%5px; border:1px solid %3; }"
                                  "QTableWidget::item { padding:4px 8px; }"
@@ -316,7 +316,7 @@ static QTableWidget* build_kv_table(const QJsonObject& obj, const QString& accen
     table->setAlternatingRowColors(true);
     table->horizontalHeader()->setStretchLastSection(true);
     table->verticalHeader()->setVisible(false);
-    table->setMaximumHeight(ui::scaled_px(400));
+    table->setMaximumHeight(fincept::ui::scaled_px(400));
     table->setStyleSheet(QString("QTableWidget { background:%1; color:%2; gridline-color:%3;"
                                  "font-family:%4; font-size:%5px; border:1px solid %3; }"
                                  "QTableWidget::item { padding:4px 8px; }"
@@ -359,7 +359,7 @@ void MAModulePanel::display_result(const QJsonObject& payload) {
 
     // Section header
     auto* header = new QLabel(tr("RESULTS"));
-    header->setStyleSheet(QString("color:%1; font-size:9px; font-weight:700; font-family:%2; letter-spacing:1px;"
+    header->setStyleSheet(QString("color:%1; font-size:" + fincept::ui::fs(9) + "; font-weight:700; font-family:%2; letter-spacing:1px;"
                                   "padding:4px 0;")
                               .arg(module_.color.name())
                               .arg(ui::fonts::DATA_FAMILY));
@@ -403,7 +403,7 @@ void MAModulePanel::display_result(const QJsonObject& payload) {
             QString sec_label = it.key();
             sec_label.replace('_', ' ');
             auto* sec = new QLabel(sec_label.toUpper());
-            sec->setStyleSheet(QString("color:%1; font-size:9px; font-weight:700; font-family:%2;"
+            sec->setStyleSheet(QString("color:%1; font-size:" + fincept::ui::fs(9) + "; font-weight:700; font-family:%2;"
                                        "letter-spacing:1px; padding:8px 0 4px 0;")
                                    .arg(module_.color.name())
                                    .arg(ui::fonts::DATA_FAMILY));
@@ -437,7 +437,7 @@ void MAModulePanel::display_result(const QJsonObject& payload) {
             QString sec_label = it.key();
             sec_label.replace('_', ' ');
             auto* sec = new QLabel(sec_label.toUpper());
-            sec->setStyleSheet(QString("color:%1; font-size:9px; font-weight:700; font-family:%2;"
+            sec->setStyleSheet(QString("color:%1; font-size:" + fincept::ui::fs(9) + "; font-weight:700; font-family:%2;"
                                        "letter-spacing:1px; padding:8px 0 4px 0;")
                                    .arg(module_.color.name())
                                    .arg(ui::fonts::DATA_FAMILY));
@@ -464,7 +464,7 @@ void MAModulePanel::display_result(const QJsonObject& payload) {
     auto* raw_text = new QTextEdit;
     raw_text->setReadOnly(true);
     raw_text->setVisible(false);
-    raw_text->setMaximumHeight(ui::scaled_px(300));
+    raw_text->setMaximumHeight(fincept::ui::scaled_px(300));
     raw_text->setPlainText(QJsonDocument(payload).toJson(QJsonDocument::Indented));
     raw_text->setStyleSheet(QString("QTextEdit { background:%1; color:%2; border:1px solid %3;"
                                     "font-family:%4; font-size:%5px; padding:8px; }")

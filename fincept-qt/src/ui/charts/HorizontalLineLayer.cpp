@@ -6,6 +6,7 @@
 #include <QGraphicsScene>
 #include <QGraphicsSimpleTextItem>
 #include <QPen>
+#include "ui/theme/Theme.h"
 
 namespace fincept::ui {
 
@@ -76,7 +77,7 @@ void HorizontalLineLayer::rebuild_items() {
 
     QFont tag_font;
     tag_font.setFamily(QStringLiteral("Consolas"));
-    tag_font.setPixelSize(10);
+    tag_font.setPixelSize(fincept::ui::scaled_px(10));
     tag_font.setWeight(QFont::DemiBold);
 
     for (const auto& level : levels_) {

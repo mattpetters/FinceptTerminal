@@ -21,14 +21,14 @@ namespace fincept::screens {
 static QLabel* make_stat_value(const QString& text, const char* color) {
     auto* lbl = new QLabel(text);
     lbl->setAlignment(Qt::AlignCenter);
-    lbl->setStyleSheet(QString("color:%1;font-size:22px;font-weight:700;").arg(color));
+    lbl->setStyleSheet(QString("color:%1;font-size:" + fincept::ui::fs(22) + ";font-weight:700;").arg(color));
     return lbl;
 }
 
 static QLabel* make_stat_label(const QString& text) {
     auto* lbl = new QLabel(text);
     lbl->setAlignment(Qt::AlignCenter);
-    lbl->setStyleSheet(QString("color:%1;font-size:9px;font-weight:600;letter-spacing:1px;padding-top:2px;")
+    lbl->setStyleSheet(QString("color:%1;font-size:" + fincept::ui::fs(9) + ";font-weight:600;letter-spacing:1px;padding-top:2px;")
                            .arg(ui::colors::TEXT_TERTIARY()));
     return lbl;
 }
@@ -53,7 +53,7 @@ static QWidget* make_section_card(const QString& title, QVBoxLayout** content_la
 
     auto* title_lbl = new QLabel(title);
     title_lbl->setStyleSheet(
-        QString("color:%1;font-size:10px;font-weight:700;letter-spacing:1px;").arg(ui::colors::TEXT_SECONDARY()));
+        QString("color:%1;font-size:" + fincept::ui::fs(10) + ";font-weight:700;letter-spacing:1px;").arg(ui::colors::TEXT_SECONDARY()));
     hdr_layout->addWidget(title_lbl);
     hdr_layout->addStretch();
     if (title_out)
@@ -64,7 +64,7 @@ static QWidget* make_section_card(const QString& title, QVBoxLayout** content_la
         (*action_btn)->setCursor(Qt::PointingHandCursor);
         (*action_btn)
             ->setStyleSheet(QString("QPushButton { background:transparent;color:%1;border:1px solid %2;"
-                                    "padding:2px 8px;font-size:9px;font-weight:600; }"
+                                    "padding:2px 8px;font-size:" + fincept::ui::fs(9) + ";font-weight:600; }"
                                     "QPushButton:hover { background:%2; }")
                                 .arg(ui::colors::TEXT_SECONDARY(), ui::colors::BORDER_MED()));
         hdr_layout->addWidget(*action_btn);
@@ -112,14 +112,14 @@ void SystemViewPanel::build_ui() {
     auto* header_row = new QHBoxLayout;
     header_title_ = new QLabel(tr("SYSTEM CAPABILITIES"));
     header_title_->setStyleSheet(
-        QString("color:%1;font-size:13px;font-weight:700;letter-spacing:2px;").arg(ui::colors::AMBER()));
+        QString("color:%1;font-size:" + fincept::ui::fs(13) + ";font-weight:700;letter-spacing:2px;").arg(ui::colors::AMBER()));
     header_row->addWidget(header_title_);
     header_row->addStretch();
 
     header_refresh_btn_ = new QPushButton(tr("REFRESH"));
     header_refresh_btn_->setCursor(Qt::PointingHandCursor);
     header_refresh_btn_->setStyleSheet(QString("QPushButton { background:transparent;color:%1;border:1px solid %2;"
-                                               "padding:4px 12px;font-size:10px;font-weight:600;letter-spacing:1px; }"
+                                               "padding:4px 12px;font-size:" + fincept::ui::fs(10) + ";font-weight:600;letter-spacing:1px; }"
                                                "QPushButton:hover { background:%2; }")
                                            .arg(ui::colors::TEXT_SECONDARY(), ui::colors::BORDER_MED()));
     connect(header_refresh_btn_, &QPushButton::clicked, this, [this]() {
@@ -201,7 +201,7 @@ QWidget* SystemViewPanel::build_llm_section() {
     }
 
     auto* placeholder = new QLabel(tr("Loading LLM providers..."));
-    placeholder->setStyleSheet(QString("color:%1;font-size:11px;font-style:italic;").arg(ui::colors::TEXT_TERTIARY()));
+    placeholder->setStyleSheet(QString("color:%1;font-size:" + fincept::ui::fs(11) + ";font-style:italic;").arg(ui::colors::TEXT_TERTIARY()));
     llm_list_layout_->addWidget(placeholder);
 
     return card;
@@ -211,7 +211,7 @@ QWidget* SystemViewPanel::build_tools_section() {
     auto* card = make_section_card(tr("AVAILABLE TOOLS"), &tools_list_layout_, nullptr, {}, &tools_section_title_);
 
     auto* placeholder = new QLabel(tr("Loading tools..."));
-    placeholder->setStyleSheet(QString("color:%1;font-size:11px;font-style:italic;").arg(ui::colors::TEXT_TERTIARY()));
+    placeholder->setStyleSheet(QString("color:%1;font-size:" + fincept::ui::fs(11) + ";font-style:italic;").arg(ui::colors::TEXT_TERTIARY()));
     tools_list_layout_->addWidget(placeholder);
 
     return card;
@@ -225,17 +225,17 @@ QWidget* SystemViewPanel::build_sysinfo_section() {
 
     version_title_ = new QLabel(tr("VERSION"));
     version_title_->setStyleSheet(
-        QString("color:%1;font-size:9px;font-weight:600;letter-spacing:1px;").arg(ui::colors::TEXT_TERTIARY()));
+        QString("color:%1;font-size:" + fincept::ui::fs(9) + ";font-weight:600;letter-spacing:1px;").arg(ui::colors::TEXT_TERTIARY()));
     version_label_ = new QLabel("--");
-    version_label_->setStyleSheet(QString("color:%1;font-size:12px;").arg(ui::colors::CYAN()));
+    version_label_->setStyleSheet(QString("color:%1;font-size:" + fincept::ui::fs(12) + ";").arg(ui::colors::CYAN()));
     info_grid->addWidget(version_title_, 0, 0);
     info_grid->addWidget(version_label_, 0, 1);
 
     framework_title_ = new QLabel(tr("FRAMEWORK"));
     framework_title_->setStyleSheet(
-        QString("color:%1;font-size:9px;font-weight:600;letter-spacing:1px;").arg(ui::colors::TEXT_TERTIARY()));
+        QString("color:%1;font-size:" + fincept::ui::fs(9) + ";font-weight:600;letter-spacing:1px;").arg(ui::colors::TEXT_TERTIARY()));
     framework_label_ = new QLabel("--");
-    framework_label_->setStyleSheet(QString("color:%1;font-size:12px;").arg(ui::colors::CYAN()));
+    framework_label_->setStyleSheet(QString("color:%1;font-size:" + fincept::ui::fs(12) + ";").arg(ui::colors::CYAN()));
     info_grid->addWidget(framework_title_, 1, 0);
     info_grid->addWidget(framework_label_, 1, 1);
     info_grid->setColumnStretch(1, 1);
@@ -264,7 +264,7 @@ void SystemViewPanel::populate_llm_list() {
     auto providers = LlmConfigRepository::instance().list_providers();
     if (!providers.is_ok()) {
         auto* err = new QLabel(tr("Failed to load LLM providers."));
-        err->setStyleSheet(QString("color:%1;font-size:11px;").arg(ui::colors::NEGATIVE()));
+        err->setStyleSheet(QString("color:%1;font-size:" + fincept::ui::fs(11) + ";").arg(ui::colors::NEGATIVE()));
         llm_list_layout_->addWidget(err);
         return;
     }
@@ -275,7 +275,7 @@ void SystemViewPanel::populate_llm_list() {
     if (list.isEmpty()) {
         auto* empty = new QLabel(tr("No LLM providers configured. Go to Settings → LLM to add one."));
         empty->setWordWrap(true);
-        empty->setStyleSheet(QString("color:%1;font-size:11px;font-style:italic;").arg(ui::colors::TEXT_TERTIARY()));
+        empty->setStyleSheet(QString("color:%1;font-size:" + fincept::ui::fs(11) + ";font-style:italic;").arg(ui::colors::TEXT_TERTIARY()));
         llm_list_layout_->addWidget(empty);
         return;
     }
@@ -288,24 +288,24 @@ void SystemViewPanel::populate_llm_list() {
 
         if (p.is_active) {
             auto* badge = new QLabel(tr("ACTIVE"));
-            badge->setStyleSheet(QString("color:%1;font-size:8px;font-weight:700;background:%2;padding:1px 5px;")
+            badge->setStyleSheet(QString("color:%1;font-size:" + fincept::ui::fs(8) + ";font-weight:700;background:%2;padding:1px 5px;")
                                      .arg(ui::colors::POSITIVE(), ui::colors::BG_RAISED()));
             hl->addWidget(badge);
         }
 
         auto* name = new QLabel(p.provider.toUpper());
-        name->setStyleSheet(QString("color:%1;font-size:12px;font-weight:600;").arg(ui::colors::TEXT_PRIMARY()));
+        name->setStyleSheet(QString("color:%1;font-size:" + fincept::ui::fs(12) + ";font-weight:600;").arg(ui::colors::TEXT_PRIMARY()));
         hl->addWidget(name);
 
         auto* model = new QLabel(p.model);
-        model->setStyleSheet(QString("color:%1;font-size:11px;").arg(ui::colors::TEXT_SECONDARY()));
+        model->setStyleSheet(QString("color:%1;font-size:" + fincept::ui::fs(11) + ";").arg(ui::colors::TEXT_SECONDARY()));
         hl->addWidget(model);
 
         hl->addStretch();
 
         const bool has_key = !p.api_key.isEmpty();
         auto* key_status = new QLabel(has_key ? tr("KEY SET") : tr("NO KEY"));
-        key_status->setStyleSheet(QString("color:%1;font-size:9px;font-weight:600;")
+        key_status->setStyleSheet(QString("color:%1;font-size:" + fincept::ui::fs(9) + ";font-weight:600;")
                                       .arg(has_key ? ui::colors::POSITIVE() : ui::colors::NEGATIVE()));
         hl->addWidget(key_status);
 
@@ -321,7 +321,7 @@ void SystemViewPanel::populate_tools_list(const services::AgentToolsInfo& info) 
 
     if (info.categories.isEmpty()) {
         auto* empty = new QLabel(tr("No tools loaded."));
-        empty->setStyleSheet(QString("color:%1;font-size:11px;font-style:italic;").arg(ui::colors::TEXT_TERTIARY()));
+        empty->setStyleSheet(QString("color:%1;font-size:" + fincept::ui::fs(11) + ";font-style:italic;").arg(ui::colors::TEXT_TERTIARY()));
         tools_list_layout_->addWidget(empty);
         return;
     }
@@ -330,7 +330,7 @@ void SystemViewPanel::populate_tools_list(const services::AgentToolsInfo& info) 
         QJsonArray tools = info.tools[cat].toArray();
 
         auto* cat_lbl = new QLabel(QString("%1  (%2)").arg(cat.toUpper()).arg(tools.size()));
-        cat_lbl->setStyleSheet(QString("color:%1;font-size:10px;font-weight:600;letter-spacing:1px;padding-top:4px;")
+        cat_lbl->setStyleSheet(QString("color:%1;font-size:" + fincept::ui::fs(10) + ";font-weight:600;letter-spacing:1px;padding-top:4px;")
                                    .arg(ui::colors::AMBER()));
         tools_list_layout_->addWidget(cat_lbl);
 
@@ -340,7 +340,7 @@ void SystemViewPanel::populate_tools_list(const services::AgentToolsInfo& info) 
 
         auto* tools_lbl = new QLabel(names.join(", "));
         tools_lbl->setWordWrap(true);
-        tools_lbl->setStyleSheet(QString("color:%1;font-size:11px;padding-left:8px;").arg(ui::colors::TEXT_PRIMARY()));
+        tools_lbl->setStyleSheet(QString("color:%1;font-size:" + fincept::ui::fs(11) + ";padding-left:8px;").arg(ui::colors::TEXT_PRIMARY()));
         tools_list_layout_->addWidget(tools_lbl);
     }
 }
@@ -379,7 +379,7 @@ void SystemViewPanel::setup_connections() {
 
         if (!info.features.isEmpty()) {
             auto* feat_header = new QLabel(tr("FEATURES"));
-            feat_header->setStyleSheet(QString("color:%1;font-size:9px;font-weight:600;"
+            feat_header->setStyleSheet(QString("color:%1;font-size:" + fincept::ui::fs(9) + ";font-weight:600;"
                                                "letter-spacing:1px;padding-top:8px;")
                                            .arg(ui::colors::TEXT_TERTIARY()));
             features_layout_->addWidget(feat_header);
@@ -391,7 +391,7 @@ void SystemViewPanel::setup_connections() {
 
             for (const auto& feat : info.features) {
                 auto* badge = new QLabel(feat.toUpper().replace('_', ' '));
-                badge->setStyleSheet(QString("color:%1;font-size:9px;background:%2;padding:2px 6px;")
+                badge->setStyleSheet(QString("color:%1;font-size:" + fincept::ui::fs(9) + ";background:%2;padding:2px 6px;")
                                          .arg(ui::colors::TEXT_PRIMARY(), ui::colors::BG_RAISED()));
                 flow_layout->addWidget(badge);
             }

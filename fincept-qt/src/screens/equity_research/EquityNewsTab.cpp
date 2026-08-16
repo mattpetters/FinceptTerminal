@@ -100,19 +100,19 @@ void EquityNewsTab::build_ui() {
     hl->setSpacing(12);
 
     title_lbl_ = new QLabel(tr("LATEST NEWS"));
-    title_lbl_->setStyleSheet(QString("color:%1; font-size:11px; font-weight:700; letter-spacing:2px; "
+    title_lbl_->setStyleSheet(QString("color:%1; font-size:" + fincept::ui::fs(11) + "; font-weight:700; letter-spacing:2px; "
                                       "background:transparent; border:0;")
                                   .arg(ui::colors::AMBER()));
     hl->addWidget(title_lbl_);
 
     count_label_ = new QLabel("");
     count_label_->setStyleSheet(
-        QString("color:%1; font-size:10px; background:transparent; border:0;").arg(ui::colors::TEXT_TERTIARY()));
+        QString("color:%1; font-size:" + fincept::ui::fs(10) + "; background:transparent; border:0;").arg(ui::colors::TEXT_TERTIARY()));
     hl->addWidget(count_label_);
 
     company_label_ = new QLabel("");
     company_label_->setStyleSheet(
-        QString("color:%1; font-size:10px; background:transparent; border:0;").arg("#22d3ee"));
+        QString("color:%1; font-size:" + fincept::ui::fs(10) + "; background:transparent; border:0;").arg("#22d3ee"));
     hl->addWidget(company_label_);
 
     hl->addStretch();
@@ -125,7 +125,7 @@ void EquityNewsTab::build_ui() {
     provider_combo_->setToolTip(tr("News source"));
     provider_combo_->setStyleSheet(
         QString("QComboBox { background:%1; color:%2; border:1px solid %3; border-radius:3px; "
-                "padding:3px 8px; font-size:10px; font-weight:700; }"
+                "padding:3px 8px; font-size:" + fincept::ui::fs(10) + "; font-weight:700; }"
                 "QComboBox::drop-down { border:0; width:14px; }"
                 "QComboBox QAbstractItemView { background:%1; color:%2; border:1px solid %3; "
                 "selection-background-color:%4; }")
@@ -141,7 +141,7 @@ void EquityNewsTab::build_ui() {
 
     refresh_btn_ = new QPushButton(tr("REFRESH"));
     refresh_btn_->setStyleSheet(QString("QPushButton { background:transparent; color:%1; border:1px solid %2; "
-                                        "border-radius:3px; padding:4px 12px; font-size:10px; font-weight:700; }"
+                                        "border-radius:3px; padding:4px 12px; font-size:" + fincept::ui::fs(10) + "; font-weight:700; }"
                                         "QPushButton:hover { border-color:%3; color:%3; }")
                                     .arg(ui::colors::TEXT_SECONDARY(), ui::colors::BORDER_DIM(), ui::colors::AMBER()));
     connect(refresh_btn_, &QPushButton::clicked, this, [this]() { start_fetch(); });
@@ -154,7 +154,7 @@ void EquityNewsTab::build_ui() {
     status_label_ = new QLabel(tr("Search for a symbol to load news."));
     status_label_->setAlignment(Qt::AlignCenter);
     status_label_->setStyleSheet(
-        QString("color:%1; font-size:12px; padding:20px; background:transparent;").arg(ui::colors::TEXT_SECONDARY()));
+        QString("color:%1; font-size:" + fincept::ui::fs(12) + "; padding:20px; background:transparent;").arg(ui::colors::TEXT_SECONDARY()));
     vl->addWidget(status_label_);
 
     // ── Scrollable card list ──────────────────────────────────────────────────
@@ -214,7 +214,7 @@ void EquityNewsTab::populate(const QVector<services::equity::NewsArticle>& artic
 
         auto* title_lbl = new QLabel(art.title);
         title_lbl->setWordWrap(true);
-        title_lbl->setStyleSheet(QString("color:%1; font-size:12px; font-weight:700; line-height:1.4; "
+        title_lbl->setStyleSheet(QString("color:%1; font-size:" + fincept::ui::fs(12) + "; font-weight:700; line-height:1.4; "
                                          "background:transparent; border:0;")
                                      .arg(ui::colors::TEXT_PRIMARY()));
         text_col->addWidget(title_lbl);
@@ -224,10 +224,10 @@ void EquityNewsTab::populate(const QVector<services::equity::NewsArticle>& artic
         meta_hl->setSpacing(10);
         auto* pub_lbl = new QLabel(art.publisher.isEmpty() ? tr("Unknown Source") : art.publisher);
         pub_lbl->setStyleSheet(
-            QString("color:%1; font-size:10px; font-weight:700; background:transparent; border:0;").arg("#22d3ee"));
+            QString("color:%1; font-size:" + fincept::ui::fs(10) + "; font-weight:700; background:transparent; border:0;").arg("#22d3ee"));
         auto* date_lbl = new QLabel(art.published_date.isEmpty() ? "" : art.published_date.left(10));
         date_lbl->setStyleSheet(
-            QString("color:%1; font-size:10px; background:transparent; border:0;").arg(ui::colors::TEXT_TERTIARY()));
+            QString("color:%1; font-size:" + fincept::ui::fs(10) + "; background:transparent; border:0;").arg(ui::colors::TEXT_TERTIARY()));
         meta_hl->addWidget(pub_lbl);
         meta_hl->addWidget(date_lbl);
         meta_hl->addStretch();
@@ -240,7 +240,7 @@ void EquityNewsTab::populate(const QVector<services::equity::NewsArticle>& artic
         if (!art.description.isEmpty() && art.description != "N/A") {
             auto* desc_lbl = new QLabel(art.description);
             desc_lbl->setWordWrap(true);
-            desc_lbl->setStyleSheet(QString("color:%1; font-size:10px; line-height:1.5; "
+            desc_lbl->setStyleSheet(QString("color:%1; font-size:" + fincept::ui::fs(10) + "; line-height:1.5; "
                                             "background:transparent; border:0;")
                                         .arg(ui::colors::TEXT_SECONDARY()));
             cl->addWidget(desc_lbl);
@@ -249,7 +249,7 @@ void EquityNewsTab::populate(const QVector<services::equity::NewsArticle>& artic
         // ── Read full article ──────────────────────────────────────────────────
         if (!art.url.isEmpty()) {
             auto* read_lbl = new QLabel(tr("READ FULL ARTICLE →"));
-            read_lbl->setStyleSheet(QString("color:%1; font-size:10px; font-weight:700; letter-spacing:1px; "
+            read_lbl->setStyleSheet(QString("color:%1; font-size:" + fincept::ui::fs(10) + "; font-weight:700; letter-spacing:1px; "
                                             "background:transparent; border:0;")
                                         .arg(ui::colors::AMBER()));
             cl->addWidget(read_lbl);

@@ -83,7 +83,7 @@ void EquityPeersTab::build_ui() {
 
     // ── Table ─────────────────────────────────────────────────────────────────
     peer_table_ = new QTableWidget;
-    peer_table_->setStyleSheet(QString(R"(
+    peer_table_->setStyleSheet(fincept::ui::scale_qss_font_sizes(QString(R"(
         QTableWidget {
             background:%1; alternate-background-color:%2;
             gridline-color:%3; color:%4; border:0; font-size:11px;
@@ -97,7 +97,7 @@ void EquityPeersTab::build_ui() {
     )")
                                    .arg(ui::colors::BG_SURFACE(), ui::colors::BG_BASE(), ui::colors::BORDER_DIM(),
                                         ui::colors::TEXT_PRIMARY(), ui::colors::BG_RAISED(),
-                                        ui::colors::TEXT_SECONDARY()));
+                                        ui::colors::TEXT_SECONDARY())));
     peer_table_->setAlternatingRowColors(true);
     peer_table_->setEditTriggers(QAbstractItemView::NoEditTriggers);
     peer_table_->setSelectionBehavior(QAbstractItemView::SelectRows);

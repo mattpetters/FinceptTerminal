@@ -37,12 +37,12 @@ QWidget* ProfileScreen::make_panel(const QString& title) {
     vl->setContentsMargins(0, 0, 0, 0);
     vl->setSpacing(0);
     auto* hdr = new QWidget(this);
-    hdr->setFixedHeight(ui::scaled_px(34));
+    hdr->setFixedHeight(fincept::ui::scaled_px(34));
     hdr->setStyleSheet(HDR_SS());
     auto* hl = new QHBoxLayout(hdr);
     hl->setContentsMargins(12, 0, 12, 0);
     auto* t = new QLabel(title);
-    t->setStyleSheet(QString("color:%1;font-size:12px;font-weight:700;background:transparent;letter-spacing:0.5px;%2")
+    t->setStyleSheet(QString("color:%1;font-size:" + fincept::ui::fs(12) + ";font-weight:700;background:transparent;letter-spacing:0.5px;%2")
                          .arg(ui::colors::AMBER(), MF));
     hl->addWidget(t);
     hl->addStretch();
@@ -56,12 +56,12 @@ QWidget* ProfileScreen::make_data_row(const QString& label, QLabel*& value_out) 
     auto* hl = new QHBoxLayout(row);
     hl->setContentsMargins(12, 6, 12, 6);
     auto* lbl = new QLabel(label);
-    lbl->setStyleSheet(QString("color:%1;font-size:12px;font-weight:700;background:transparent;letter-spacing:0.5px;%2")
+    lbl->setStyleSheet(QString("color:%1;font-size:" + fincept::ui::fs(12) + ";font-weight:700;background:transparent;letter-spacing:0.5px;%2")
                            .arg(ui::colors::TEXT_SECONDARY(), MF));
     hl->addWidget(lbl);
     hl->addStretch();
     value_out = new QLabel("\xe2\x80\x94");
-    value_out->setStyleSheet(QString("color:%1;font-size:13px;font-weight:700;background:transparent;%2")
+    value_out->setStyleSheet(QString("color:%1;font-size:" + fincept::ui::fs(13) + ";font-weight:700;background:transparent;%2")
                                  .arg(ui::colors::TEXT_PRIMARY(), MF));
     hl->addWidget(value_out);
     return row;
@@ -77,11 +77,11 @@ QWidget* ProfileScreen::make_stat_box(const QString& label, QLabel*& value_out, 
     value_out = new QLabel("0");
     value_out->setAlignment(Qt::AlignCenter);
     value_out->setStyleSheet(
-        QString("color:%1;font-size:28px;font-weight:700;background:transparent;%2").arg(color, MF));
+        QString("color:%1;font-size:" + fincept::ui::fs(28) + ";font-weight:700;background:transparent;%2").arg(color, MF));
     vl->addWidget(value_out);
     auto* l = new QLabel(label);
     l->setAlignment(Qt::AlignCenter);
-    l->setStyleSheet(QString("color:%1;font-size:10px;font-weight:700;background:transparent;letter-spacing:0.5px;%2")
+    l->setStyleSheet(QString("color:%1;font-size:" + fincept::ui::fs(10) + ";font-weight:700;background:transparent;letter-spacing:0.5px;%2")
                          .arg(ui::colors::TEXT_SECONDARY(), MF));
     vl->addWidget(l);
     return w;
@@ -152,7 +152,7 @@ void ProfileScreen::rebuild_sections() {
 
 void ProfileScreen::build_header(QVBoxLayout* root) {
     auto* bar = new QWidget(this);
-    bar->setFixedHeight(ui::scaled_px(38));
+    bar->setFixedHeight(fincept::ui::scaled_px(38));
     bar->setStyleSheet(
         QString("background:%1;border-bottom:1px solid %2;").arg(ui::colors::BG_SURFACE(), ui::colors::BORDER_DIM()));
     auto* hl = new QHBoxLayout(bar);
@@ -160,27 +160,27 @@ void ProfileScreen::build_header(QVBoxLayout* root) {
     hl->setSpacing(8);
     header_title_ = new QLabel(tr("PROFILE & ACCOUNT"));
     header_title_->setStyleSheet(
-        QString("color:%1;font-size:14px;font-weight:700;background:transparent;%2").arg(ui::colors::AMBER(), MF));
+        QString("color:%1;font-size:" + fincept::ui::fs(14) + ";font-weight:700;background:transparent;%2").arg(ui::colors::AMBER(), MF));
     hl->addWidget(header_title_);
     username_header_ = new QLabel;
     username_header_->setStyleSheet(
-        QString("color:%1;font-size:13px;background:transparent;%2").arg(ui::colors::TEXT_PRIMARY(), MF));
+        QString("color:%1;font-size:" + fincept::ui::fs(13) + ";background:transparent;%2").arg(ui::colors::TEXT_PRIMARY(), MF));
     hl->addWidget(username_header_);
     hl->addStretch();
     credits_badge_ = new QLabel;
     credits_badge_->setStyleSheet(
-        QString("color:%1;font-size:12px;font-weight:700;background:transparent;%2").arg(ui::colors::CYAN(), MF));
+        QString("color:%1;font-size:" + fincept::ui::fs(12) + ";font-weight:700;background:transparent;%2").arg(ui::colors::CYAN(), MF));
     hl->addWidget(credits_badge_);
     plan_badge_ = new QLabel;
     plan_badge_->setStyleSheet(
-        QString("color:%1;font-size:12px;font-weight:700;background:transparent;%2").arg(ui::colors::AMBER(), MF));
+        QString("color:%1;font-size:" + fincept::ui::fs(12) + ";font-weight:700;background:transparent;%2").arg(ui::colors::AMBER(), MF));
     hl->addWidget(plan_badge_);
     header_refresh_btn_ = new QPushButton(tr("REFRESH"));
-    header_refresh_btn_->setFixedHeight(ui::scaled_px(22));
+    header_refresh_btn_->setFixedHeight(fincept::ui::scaled_px(22));
     header_refresh_btn_->setCursor(Qt::PointingHandCursor);
     header_refresh_btn_->setStyleSheet(
         QString("QPushButton{background:%1;color:%2;border:1px solid %3;padding:0 10px;"
-                "font-size:11px;font-weight:700;font-family:'Consolas',monospace;}QPushButton:hover{color:%4;}")
+                "font-size:" + fincept::ui::fs(11) + ";font-weight:700;font-family:'Consolas',monospace;}QPushButton:hover{color:%4;}")
             .arg(ui::colors::BG_RAISED(), ui::colors::TEXT_SECONDARY(), ui::colors::BORDER_DIM(),
                  ui::colors::TEXT_PRIMARY()));
     connect(header_refresh_btn_, &QPushButton::clicked, this,
@@ -191,7 +191,7 @@ void ProfileScreen::build_header(QVBoxLayout* root) {
 
 void ProfileScreen::build_tab_nav(QVBoxLayout* root) {
     auto* nav = new QWidget(this);
-    nav->setFixedHeight(ui::scaled_px(32));
+    nav->setFixedHeight(fincept::ui::scaled_px(32));
     nav->setStyleSheet(
         QString("background:%1;border-bottom:1px solid %2;").arg(ui::colors::BG_RAISED(), ui::colors::BORDER_DIM()));
     auto* hl = new QHBoxLayout(nav);
@@ -204,7 +204,7 @@ void ProfileScreen::build_tab_nav(QVBoxLayout* root) {
                         QStringLiteral("BILLING"), QStringLiteral("SUPPORT")};
     for (int i = 0; i < nav_source_keys_.size(); i++) {
         auto* btn = new QPushButton(tr(nav_source_keys_[i].toUtf8().constData()));
-        btn->setFixedHeight(ui::scaled_px(32));
+        btn->setFixedHeight(fincept::ui::scaled_px(32));
         btn->setCursor(Qt::PointingHandCursor);
         connect(btn, &QPushButton::clicked, this, [this, i]() { on_section_changed(i); });
         hl->addWidget(btn);
@@ -220,10 +220,10 @@ void ProfileScreen::on_section_changed(int index) {
         nav_buttons_[i]->setStyleSheet(
             i == index
                 ? QString("QPushButton{background:%1;color:%2;border:none;padding:0 14px;"
-                          "font-size:12px;font-weight:700;letter-spacing:0.5px;font-family:'Consolas',monospace;}")
+                          "font-size:" + fincept::ui::fs(12) + ";font-weight:700;letter-spacing:0.5px;font-family:'Consolas',monospace;}")
                       .arg(ui::colors::AMBER(), ui::colors::BG_BASE())
                 : QString("QPushButton{background:transparent;color:%1;border:none;padding:0 14px;"
-                          "font-size:12px;font-weight:700;letter-spacing:0.5px;font-family:'Consolas',monospace;}"
+                          "font-size:" + fincept::ui::fs(12) + ";font-weight:700;letter-spacing:0.5px;font-family:'Consolas',monospace;}"
                           "QPushButton:hover{color:%2;}")
                       .arg(ui::colors::TEXT_TERTIARY(), ui::colors::TEXT_SECONDARY()));
     }
@@ -257,11 +257,11 @@ QWidget* ProfileScreen::build_overview() {
     avl->addWidget(make_data_row(tr("EMAIL VERIFIED"), ov_verified_));
     avl->addWidget(make_data_row(tr("2FA ENABLED"), ov_mfa_));
     auto* eb = new QPushButton(tr("EDIT PROFILE"));
-    eb->setFixedHeight(ui::scaled_px(26));
+    eb->setFixedHeight(fincept::ui::scaled_px(26));
     eb->setCursor(Qt::PointingHandCursor);
     eb->setStyleSheet(
         QString("QPushButton{background:%1;color:%2;border:1px solid %3;padding:0 12px;margin:8px 12px;"
-                "font-size:11px;font-weight:700;font-family:'Consolas',monospace;}QPushButton:hover{color:%4;}")
+                "font-size:" + fincept::ui::fs(11) + ";font-weight:700;font-family:'Consolas',monospace;}QPushButton:hover{color:%4;}")
             .arg(ui::colors::BG_RAISED(), ui::colors::TEXT_SECONDARY(), ui::colors::BORDER_DIM(),
                  ui::colors::TEXT_PRIMARY()));
     connect(eb, &QPushButton::clicked, this, &ProfileScreen::show_edit_profile_dialog);
@@ -273,12 +273,12 @@ QWidget* ProfileScreen::build_overview() {
     ov_credits_big_ = new QLabel("0");
     ov_credits_big_->setAlignment(Qt::AlignCenter);
     ov_credits_big_->setStyleSheet(
-        QString("color:%1;font-size:42px;font-weight:700;background:transparent;padding:20px 0 4px 0;%2")
+        QString("color:%1;font-size:" + fincept::ui::fs(42) + ";font-weight:700;background:transparent;padding:20px 0 4px 0;%2")
             .arg(ui::colors::CYAN(), MF));
     cvl2->addWidget(ov_credits_big_);
     auto* cl = new QLabel(tr("AVAILABLE CREDITS"));
     cl->setAlignment(Qt::AlignCenter);
-    cl->setStyleSheet(QString("color:%1;font-size:10px;font-weight:700;background:transparent;letter-spacing:0."
+    cl->setStyleSheet(QString("color:%1;font-size:" + fincept::ui::fs(10) + ";font-weight:700;background:transparent;letter-spacing:0."
                               "5px;padding-bottom:12px;%2")
                           .arg(ui::colors::TEXT_SECONDARY(), MF));
     cvl2->addWidget(cl);
@@ -297,28 +297,28 @@ QWidget* ProfileScreen::build_overview() {
     arl->setContentsMargins(12, 8, 12, 8);
     arl->setSpacing(10);
     auto* eb2 = new QPushButton(tr("EDIT PROFILE"));
-    eb2->setFixedHeight(ui::scaled_px(26));
+    eb2->setFixedHeight(fincept::ui::scaled_px(26));
     eb2->setStyleSheet(
         QString("QPushButton{background:%1;color:%2;border:1px solid %3;padding:0 12px;"
-                "font-size:11px;font-weight:700;font-family:'Consolas',monospace;}QPushButton:hover{color:%4;}")
+                "font-size:" + fincept::ui::fs(11) + ";font-weight:700;font-family:'Consolas',monospace;}QPushButton:hover{color:%4;}")
             .arg(ui::colors::BG_RAISED(), ui::colors::TEXT_SECONDARY(), ui::colors::BORDER_DIM(),
                  ui::colors::TEXT_PRIMARY()));
     connect(eb2, &QPushButton::clicked, this, &ProfileScreen::show_edit_profile_dialog);
     arl->addWidget(eb2);
     auto* lb = new QPushButton(tr("LOGOUT"));
-    lb->setFixedHeight(ui::scaled_px(26));
+    lb->setFixedHeight(fincept::ui::scaled_px(26));
     lb->setStyleSheet(
         QString("QPushButton{background:rgba(220,38,38,0.1);color:%1;border:1px solid #7f1d1d;padding:0 12px;"
-                "font-size:11px;font-weight:700;font-family:'Consolas',monospace;}QPushButton:hover{background:%1;"
+                "font-size:" + fincept::ui::fs(11) + ";font-weight:700;font-family:'Consolas',monospace;}QPushButton:hover{background:%1;"
                 "color:%2;}")
             .arg(ui::colors::NEGATIVE(), ui::colors::TEXT_PRIMARY()));
     connect(lb, &QPushButton::clicked, this, &ProfileScreen::show_logout_confirm);
     arl->addWidget(lb);
     auto* dab = new QPushButton(tr("DELETE ACCOUNT"));
-    dab->setFixedHeight(ui::scaled_px(26));
+    dab->setFixedHeight(fincept::ui::scaled_px(26));
     dab->setStyleSheet(
         QString("QPushButton{background:rgba(220,38,38,0.15);color:%1;border:1px solid #7f1d1d;padding:0 12px;"
-                "font-size:11px;font-weight:700;font-family:'Consolas',monospace;}QPushButton:hover{background:%1;"
+                "font-size:" + fincept::ui::fs(11) + ";font-weight:700;font-family:'Consolas',monospace;}QPushButton:hover{background:%1;"
                 "color:%2;}")
             .arg(ui::colors::NEGATIVE(), ui::colors::TEXT_PRIMARY()));
     connect(dab, &QPushButton::clicked, this, &ProfileScreen::show_delete_account_dialog);
@@ -371,7 +371,7 @@ QWidget* ProfileScreen::build_usage() {
     usg_daily_table_->setShowGrid(false);
     usg_daily_table_->horizontalHeader()->setStretchLastSection(true);
     usg_daily_table_->setSelectionMode(QAbstractItemView::NoSelection);
-    usg_daily_table_->setMinimumHeight(ui::scaled_px(200));
+    usg_daily_table_->setMinimumHeight(fincept::ui::scaled_px(200));
     dvl->addWidget(usg_daily_table_);
     vl->addWidget(dp);
     auto* ep = make_panel(tr("TOP ENDPOINTS"));
@@ -383,7 +383,7 @@ QWidget* ProfileScreen::build_usage() {
     usg_endpoint_table_->setShowGrid(false);
     usg_endpoint_table_->horizontalHeader()->setStretchLastSection(true);
     usg_endpoint_table_->setSelectionMode(QAbstractItemView::NoSelection);
-    usg_endpoint_table_->setMinimumHeight(ui::scaled_px(200));
+    usg_endpoint_table_->setMinimumHeight(fincept::ui::scaled_px(200));
     evl->addWidget(usg_endpoint_table_);
     vl->addWidget(ep);
     vl->addStretch();
@@ -408,13 +408,13 @@ QWidget* ProfileScreen::build_security() {
     krl->setSpacing(8);
     sec_api_key_ = new QLabel(QString(20, QChar(0x2022)));
     sec_api_key_->setStyleSheet(
-        QString("color:%1;font-size:13px;background:transparent;%2").arg(ui::colors::TEXT_PRIMARY(), MF));
+        QString("color:%1;font-size:" + fincept::ui::fs(13) + ";background:transparent;%2").arg(ui::colors::TEXT_PRIMARY(), MF));
     krl->addWidget(sec_api_key_, 1);
     auto* sb = new QPushButton(tr("SHOW"));
-    sb->setFixedHeight(ui::scaled_px(22));
+    sb->setFixedHeight(fincept::ui::scaled_px(22));
     sb->setStyleSheet(
         QString("QPushButton{background:%1;color:%2;border:1px solid %3;padding:0 10px;"
-                "font-size:10px;font-weight:700;font-family:'Consolas',monospace;}QPushButton:hover{color:%4;}")
+                "font-size:" + fincept::ui::fs(10) + ";font-weight:700;font-family:'Consolas',monospace;}QPushButton:hover{color:%4;}")
             .arg(ui::colors::BG_RAISED(), ui::colors::TEXT_SECONDARY(), ui::colors::BORDER_DIM(),
                  ui::colors::TEXT_PRIMARY()));
     connect(sb, &QPushButton::clicked, this, [this, sb]() {
@@ -440,10 +440,10 @@ QWidget* ProfileScreen::build_security() {
     sb->setAccessibleName(tr("Show or hide the API key"));
     krl->addWidget(sb);
     auto* cb = new QPushButton(tr("COPY"));
-    cb->setFixedHeight(ui::scaled_px(22));
+    cb->setFixedHeight(fincept::ui::scaled_px(22));
     cb->setStyleSheet(
         QString("QPushButton{background:%1;color:%2;border:1px solid %3;padding:0 10px;"
-                "font-size:10px;font-weight:700;font-family:'Consolas',monospace;}QPushButton:hover{color:%4;}")
+                "font-size:" + fincept::ui::fs(10) + ";font-weight:700;font-family:'Consolas',monospace;}QPushButton:hover{color:%4;}")
             .arg(ui::colors::BG_RAISED(), ui::colors::TEXT_SECONDARY(), ui::colors::BORDER_DIM(),
                  ui::colors::TEXT_PRIMARY()));
     connect(cb, &QPushButton::clicked, this, [cb]() {
@@ -469,9 +469,9 @@ QWidget* ProfileScreen::build_security() {
     cb->setAccessibleName(tr("Copy the API key to the clipboard"));
     krl->addWidget(cb);
     auto* rg = new QPushButton(tr("REGENERATE"));
-    rg->setFixedHeight(ui::scaled_px(22));
+    rg->setFixedHeight(fincept::ui::scaled_px(22));
     rg->setStyleSheet(QString("QPushButton{background:rgba(217,119,6,0.1);color:%1;border:1px solid %2;padding:0 10px;"
-                              "font-size:10px;font-weight:700;font-family:'Consolas',monospace;}QPushButton:hover{"
+                              "font-size:" + fincept::ui::fs(10) + ";font-weight:700;font-family:'Consolas',monospace;}QPushButton:hover{"
                               "background:%1;color:%3;}")
                           .arg(ui::colors::AMBER(), ui::colors::AMBER_DIM(), ui::colors::BG_BASE()));
     connect(rg, &QPushButton::clicked, this, &ProfileScreen::show_regen_confirm);
@@ -492,7 +492,7 @@ QWidget* ProfileScreen::build_security() {
     sec_login_hist_->setShowGrid(false);
     sec_login_hist_->horizontalHeader()->setStretchLastSection(true);
     sec_login_hist_->setSelectionMode(QAbstractItemView::NoSelection);
-    sec_login_hist_->setMinimumHeight(ui::scaled_px(200));
+    sec_login_hist_->setMinimumHeight(fincept::ui::scaled_px(200));
     hvl->addWidget(sec_login_hist_);
     vl->addWidget(hp);
     vl->addStretch();
@@ -523,7 +523,7 @@ QWidget* ProfileScreen::build_billing() {
     bill_history_->setShowGrid(false);
     bill_history_->horizontalHeader()->setStretchLastSection(true);
     bill_history_->setSelectionMode(QAbstractItemView::NoSelection);
-    bill_history_->setMinimumHeight(ui::scaled_px(250));
+    bill_history_->setMinimumHeight(fincept::ui::scaled_px(250));
     hvl->addWidget(bill_history_);
     vl->addWidget(hp);
     vl->addStretch();
@@ -552,11 +552,11 @@ QWidget* ProfileScreen::build_support() {
         wl->setSpacing(2);
         auto* lb = new QLabel(l);
         lb->setStyleSheet(
-            QString("color:%1;font-size:10px;font-weight:700;background:transparent;letter-spacing:0.5px;%2")
+            QString("color:%1;font-size:" + fincept::ui::fs(10) + ";font-weight:700;background:transparent;letter-spacing:0.5px;%2")
                 .arg(ui::colors::TEXT_TERTIARY(), MF));
         wl->addWidget(lb);
         auto* em = new QLabel(e);
-        em->setStyleSheet(QString("color:%1;font-size:13px;background:transparent;%2").arg(ui::colors::CYAN(), MF));
+        em->setStyleSheet(QString("color:%1;font-size:" + fincept::ui::fs(13) + ";background:transparent;%2").arg(ui::colors::CYAN(), MF));
         wl->addWidget(em);
         cg->addWidget(w, r, c2);
     };
@@ -575,11 +575,11 @@ QWidget* ProfileScreen::build_support() {
     lrl->setSpacing(8);
     auto make_link_btn = [&](const QString& label, const QString& url) {
         auto* b = new QPushButton(label);
-        b->setFixedHeight(ui::scaled_px(26));
+        b->setFixedHeight(fincept::ui::scaled_px(26));
         b->setCursor(Qt::PointingHandCursor);
         b->setStyleSheet(
             QString("QPushButton{background:%1;color:%2;border:1px solid %3;padding:0 12px;"
-                    "font-size:11px;font-family:'Consolas',monospace;}QPushButton:hover{color:%4;background:%5;}")
+                    "font-size:" + fincept::ui::fs(11) + ";font-family:'Consolas',monospace;}QPushButton:hover{color:%4;background:%5;}")
                 .arg(ui::colors::BG_RAISED(), ui::colors::CYAN(), ui::colors::BORDER_DIM(), ui::colors::TEXT_PRIMARY(),
                      ui::colors::BG_HOVER()));
         connect(b, &QPushButton::clicked, this, [url]() { QDesktopServices::openUrl(QUrl(url)); });
@@ -610,27 +610,27 @@ void ProfileScreen::refresh_all() {
     ov_user_type_->setText(tr("REGISTERED"));
     ov_account_type_->setText(s.account_type().toUpper());
     ov_account_type_->setStyleSheet(
-        QString("color:%1;font-size:13px;font-weight:700;background:transparent;%2").arg(ui::colors::AMBER(), MF));
+        QString("color:%1;font-size:" + fincept::ui::fs(13) + ";font-weight:700;background:transparent;%2").arg(ui::colors::AMBER(), MF));
     ov_phone_->setText(s.user_info.phone.isEmpty() ? "\xe2\x80\x94" : s.user_info.phone);
     ov_country_->setText(s.user_info.country.isEmpty() ? "\xe2\x80\x94" : s.user_info.country);
     ov_verified_->setText(s.user_info.is_verified ? tr("YES") : tr("NO"));
-    ov_verified_->setStyleSheet(QString("color:%1;font-size:13px;font-weight:700;background:transparent;%2")
+    ov_verified_->setStyleSheet(QString("color:%1;font-size:" + fincept::ui::fs(13) + ";font-weight:700;background:transparent;%2")
                                     .arg(s.user_info.is_verified ? ui::colors::POSITIVE() : ui::colors::NEGATIVE())
                                     .arg(MF));
     ov_mfa_->setText(s.user_info.mfa_enabled ? tr("YES") : tr("NO"));
-    ov_mfa_->setStyleSheet(QString("color:%1;font-size:13px;font-weight:700;background:transparent;%2")
+    ov_mfa_->setStyleSheet(QString("color:%1;font-size:" + fincept::ui::fs(13) + ";font-weight:700;background:transparent;%2")
                                .arg(s.user_info.mfa_enabled ? ui::colors::POSITIVE() : ui::colors::NEGATIVE())
                                .arg(MF));
     ov_credits_big_->setText(QString::number(static_cast<int>(s.user_info.credit_balance)));
     ov_plan_->setText(s.account_type().toUpper());
     ov_plan_->setStyleSheet(
-        QString("color:%1;font-size:13px;font-weight:700;background:transparent;%2").arg(ui::colors::AMBER(), MF));
+        QString("color:%1;font-size:" + fincept::ui::fs(13) + ";font-weight:700;background:transparent;%2").arg(ui::colors::AMBER(), MF));
     sec_verified_->setText(s.user_info.is_verified ? tr("YES") : tr("NO"));
-    sec_verified_->setStyleSheet(QString("color:%1;font-size:13px;font-weight:700;background:transparent;%2")
+    sec_verified_->setStyleSheet(QString("color:%1;font-size:" + fincept::ui::fs(13) + ";font-weight:700;background:transparent;%2")
                                      .arg(s.user_info.is_verified ? ui::colors::POSITIVE() : ui::colors::NEGATIVE())
                                      .arg(MF));
     sec_mfa_->setText(s.user_info.mfa_enabled ? tr("ENABLED") : tr("DISABLED"));
-    sec_mfa_->setStyleSheet(QString("color:%1;font-size:13px;font-weight:700;background:transparent;%2")
+    sec_mfa_->setStyleSheet(QString("color:%1;font-size:" + fincept::ui::fs(13) + ";font-weight:700;background:transparent;%2")
                                 .arg(s.user_info.mfa_enabled ? ui::colors::POSITIVE() : ui::colors::TEXT_SECONDARY())
                                 .arg(MF));
     bill_plan_->setText(s.account_type().toUpper());
@@ -774,7 +774,7 @@ void ProfileScreen::fetch_login_history() {
 void ProfileScreen::show_edit_profile_dialog() {
     auto* dlg = new QDialog(this);
     dlg->setWindowTitle(tr("Edit Profile"));
-    dlg->setFixedSize(ui::scaled_px(420), ui::scaled_px(300));
+    dlg->setFixedSize(fincept::ui::scaled_px(420), fincept::ui::scaled_px(300));
     dlg->setStyleSheet(QString("background:%1;color:%2;font-family:'Consolas',monospace;")
                            .arg(ui::colors::BG_SURFACE(), ui::colors::TEXT_PRIMARY()));
     auto* vl = new QVBoxLayout(dlg);
@@ -782,16 +782,16 @@ void ProfileScreen::show_edit_profile_dialog() {
     vl->setSpacing(10);
     auto* t = new QLabel(tr("EDIT PROFILE"));
     t->setStyleSheet(
-        QString("color:%1;font-size:14px;font-weight:700;background:transparent;").arg(ui::colors::AMBER()));
+        QString("color:%1;font-size:" + fincept::ui::fs(14) + ";font-weight:700;background:transparent;").arg(ui::colors::AMBER()));
     vl->addWidget(t);
     const auto& s = auth::AuthManager::instance().session();
     auto add_f = [&](const QString& l, const QString& v) -> QLineEdit* {
         auto* lb = new QLabel(l);
-        lb->setStyleSheet(QString("color:%1;font-size:11px;font-weight:700;background:transparent;")
+        lb->setStyleSheet(QString("color:%1;font-size:" + fincept::ui::fs(11) + ";font-weight:700;background:transparent;")
                               .arg(ui::colors::TEXT_SECONDARY()));
         vl->addWidget(lb);
         auto* i = new QLineEdit(v);
-        i->setFixedHeight(ui::scaled_px(28));
+        i->setFixedHeight(fincept::ui::scaled_px(28));
         vl->addWidget(i);
         return i;
     };
@@ -805,15 +805,15 @@ void ProfileScreen::show_edit_profile_dialog() {
     brl->setSpacing(8);
     brl->addStretch();
     auto* cn = new QPushButton(tr("CANCEL"));
-    cn->setFixedHeight(ui::scaled_px(26));
+    cn->setFixedHeight(fincept::ui::scaled_px(26));
     connect(cn, &QPushButton::clicked, dlg, &QDialog::reject);
     brl->addWidget(cn);
     auto* sv = new QPushButton(tr("SAVE"));
-    sv->setFixedHeight(ui::scaled_px(26));
+    sv->setFixedHeight(fincept::ui::scaled_px(26));
     sv->setStyleSheet(
         QString(
             "QPushButton{background:%1;color:%2;border:none;padding:0 16px;"
-            "font-size:11px;font-weight:700;font-family:'Consolas',monospace;}QPushButton:hover{background:#b45309;}")
+            "font-size:" + fincept::ui::fs(11) + ";font-weight:700;font-family:'Consolas',monospace;}QPushButton:hover{background:#b45309;}")
             .arg(ui::colors::AMBER(), ui::colors::BG_BASE()));
     QPointer<ProfileScreen> self = this;
     QPointer<QDialog> dlg_ptr = dlg;
@@ -909,7 +909,7 @@ void ProfileScreen::show_delete_account_dialog() {
     // Second confirmation — type email + enter password to confirm
     auto* dlg = new QDialog(this);
     dlg->setWindowTitle(tr("Confirm Account Deletion"));
-    dlg->setFixedSize(ui::scaled_px(400), ui::scaled_px(260));
+    dlg->setFixedSize(fincept::ui::scaled_px(400), fincept::ui::scaled_px(260));
     dlg->setStyleSheet(QString("background:%1;color:%2;font-family:'Consolas',monospace;")
                            .arg(ui::colors::BG_SURFACE(), ui::colors::TEXT_PRIMARY()));
     auto* vl = new QVBoxLayout(dlg);
@@ -918,25 +918,25 @@ void ProfileScreen::show_delete_account_dialog() {
 
     auto* warn = new QLabel(tr("TYPE YOUR EMAIL ADDRESS TO CONFIRM:"));
     warn->setStyleSheet(
-        QString("color:%1;font-size:11px;font-weight:700;background:transparent;").arg(ui::colors::NEGATIVE()));
+        QString("color:%1;font-size:" + fincept::ui::fs(11) + ";font-weight:700;background:transparent;").arg(ui::colors::NEGATIVE()));
     vl->addWidget(warn);
 
     auto* hint = new QLabel(email);
-    hint->setStyleSheet(QString("color:%1;font-size:11px;background:transparent;").arg(ui::colors::TEXT_SECONDARY()));
+    hint->setStyleSheet(QString("color:%1;font-size:" + fincept::ui::fs(11) + ";background:transparent;").arg(ui::colors::TEXT_SECONDARY()));
     vl->addWidget(hint);
 
     auto* input = new QLineEdit;
-    input->setFixedHeight(ui::scaled_px(28));
+    input->setFixedHeight(fincept::ui::scaled_px(28));
     input->setPlaceholderText(email);
     vl->addWidget(input);
 
     auto* pw_lbl = new QLabel(tr("ENTER YOUR PASSWORD:"));
     pw_lbl->setStyleSheet(
-        QString("color:%1;font-size:11px;font-weight:700;background:transparent;").arg(ui::colors::NEGATIVE()));
+        QString("color:%1;font-size:" + fincept::ui::fs(11) + ";font-weight:700;background:transparent;").arg(ui::colors::NEGATIVE()));
     vl->addWidget(pw_lbl);
 
     auto* pw_input = new QLineEdit;
-    pw_input->setFixedHeight(ui::scaled_px(28));
+    pw_input->setFixedHeight(fincept::ui::scaled_px(28));
     pw_input->setEchoMode(QLineEdit::Password);
     pw_input->setPlaceholderText(tr("Current password"));
     vl->addWidget(pw_input);
@@ -944,15 +944,15 @@ void ProfileScreen::show_delete_account_dialog() {
     auto* brl = new QHBoxLayout;
     brl->addStretch();
     auto* cancel = new QPushButton(tr("CANCEL"));
-    cancel->setFixedHeight(ui::scaled_px(26));
+    cancel->setFixedHeight(fincept::ui::scaled_px(26));
     connect(cancel, &QPushButton::clicked, dlg, &QDialog::reject);
     brl->addWidget(cancel);
 
     auto* confirm = new QPushButton(tr("DELETE MY ACCOUNT"));
-    confirm->setFixedHeight(ui::scaled_px(26));
+    confirm->setFixedHeight(fincept::ui::scaled_px(26));
     confirm->setEnabled(false);
     confirm->setStyleSheet(QString("QPushButton{background:%1;color:%2;border:none;padding:0 14px;"
-                                   "font-size:11px;font-weight:700;font-family:'Consolas',monospace;}"
+                                   "font-size:" + fincept::ui::fs(11) + ";font-weight:700;font-family:'Consolas',monospace;}"
                                    "QPushButton:disabled{background:#3f1515;color:#7f3333;}")
                                .arg(ui::colors::NEGATIVE(), ui::colors::TEXT_PRIMARY()));
     auto reeval = [confirm, input, pw_input, email]() {

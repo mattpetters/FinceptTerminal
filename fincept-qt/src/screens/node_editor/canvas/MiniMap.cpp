@@ -12,7 +12,7 @@ namespace fincept::workflow {
 
 MiniMap::MiniMap(NodeScene* scene, QGraphicsView* main_view, QWidget* parent)
     : QGraphicsView(scene, parent), main_view_(main_view), update_timer_(new QTimer(this)) {
-    setFixedSize(ui::scaled_px(200), ui::scaled_px(150));
+    setFixedSize(fincept::ui::scaled_px(200), fincept::ui::scaled_px(150));
     setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
     setVerticalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
     setInteractive(false);

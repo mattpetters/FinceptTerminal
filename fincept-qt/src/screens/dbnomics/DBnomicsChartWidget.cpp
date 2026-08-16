@@ -110,7 +110,7 @@ void DBnomicsChartWidget::build_ui() {
     auto* loading_vl = new QVBoxLayout(loading_page);
     spin_label_ = new QLabel(loading_page);
     spin_label_->setAlignment(Qt::AlignCenter);
-    spin_label_->setStyleSheet(QString("color:%1; font-family:%2; font-size:16px; background:transparent;")
+    spin_label_->setStyleSheet(QString("color:%1; font-family:%2; font-size:" + fincept::ui::fs(16) + "; background:transparent;")
                                    .arg(ui::colors::AMBER())
                                    .arg(ui::fonts::DATA_FAMILY));
     loading_vl->addWidget(spin_label_);

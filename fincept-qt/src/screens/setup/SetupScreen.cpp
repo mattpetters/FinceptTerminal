@@ -91,7 +91,7 @@ void SetupScreen::build_ui() {
     root->addStretch(2);
 
     auto* center = new QWidget(this);
-    center->setFixedWidth(ui::scaled_px(640));
+    center->setFixedWidth(fincept::ui::scaled_px(640));
     auto* cl = new QVBoxLayout(center);
     cl->setSpacing(8);
 
@@ -99,20 +99,20 @@ void SetupScreen::build_ui() {
     // FINCEPT TERMINAL — brand, not translated.
     title_lbl_ = new QLabel(QStringLiteral("FINCEPT TERMINAL"), center);
     title_lbl_->setAlignment(Qt::AlignCenter);
-    title_lbl_->setStyleSheet(QString("color:%1; font-family:%2; font-size:24px; font-weight:700; letter-spacing:3px;")
+    title_lbl_->setStyleSheet(QString("color:%1; font-family:%2; font-size:" + fincept::ui::fs(24) + "; font-weight:700; letter-spacing:3px;")
                                   .arg(kAccent, fonts::DATA_FAMILY));
     cl->addWidget(title_lbl_);
 
     subtitle_lbl_ = new QLabel(center);
     subtitle_lbl_->setAlignment(Qt::AlignCenter);
     subtitle_lbl_->setStyleSheet(
-        QString("color:%1; font-family:%2; font-size:13px;").arg(colors::TEXT_SECONDARY(), fonts::DATA_FAMILY));
+        QString("color:%1; font-family:%2; font-size:" + fincept::ui::fs(13) + ";").arg(colors::TEXT_SECONDARY(), fonts::DATA_FAMILY));
     cl->addWidget(subtitle_lbl_);
 
     intro_lbl_ = new QLabel(center);
     intro_lbl_->setAlignment(Qt::AlignCenter);
     intro_lbl_->setWordWrap(true);
-    intro_lbl_->setStyleSheet(QString("color:%1; font-family:%2; font-size:10px; margin-top:4px; margin-bottom:12px;")
+    intro_lbl_->setStyleSheet(QString("color:%1; font-family:%2; font-size:" + fincept::ui::fs(10) + "; margin-top:4px; margin-bottom:12px;")
                                   .arg(colors::TEXT_TERTIARY(), fonts::DATA_FAMILY));
     cl->addWidget(intro_lbl_);
 
@@ -133,11 +133,11 @@ void SetupScreen::build_ui() {
     cl->addSpacing(16);
 
     begin_btn_ = new QPushButton(center);
-    begin_btn_->setFixedHeight(ui::scaled_px(46));
+    begin_btn_->setFixedHeight(fincept::ui::scaled_px(46));
     begin_btn_->setCursor(Qt::PointingHandCursor);
     begin_btn_->setStyleSheet(
         QString("QPushButton { background:%1; color:%2; border:none;"
-                " font-family:%3; font-size:14px; font-weight:700; letter-spacing:2px; border-radius:3px; }"
+                " font-family:%3; font-size:" + fincept::ui::fs(14) + "; font-weight:700; letter-spacing:2px; border-radius:3px; }"
                 "QPushButton:hover { background:#b45309; }"
                 "QPushButton:disabled { background:%4; color:%5; border-radius:3px; }")
             .arg(kAccent, colors::TEXT_PRIMARY(), fonts::DATA_FAMILY, colors::BG_RAISED(), colors::TEXT_TERTIARY()));
@@ -147,7 +147,7 @@ void SetupScreen::build_ui() {
     status_label_ = new QLabel(center);
     status_label_->setAlignment(Qt::AlignCenter);
     status_label_->setWordWrap(true);
-    status_label_->setStyleSheet(QString("color:%1; font-family:%2; font-size:10px; margin-top:6px;")
+    status_label_->setStyleSheet(QString("color:%1; font-family:%2; font-size:" + fincept::ui::fs(10) + "; margin-top:6px;")
                                      .arg(colors::TEXT_TERTIARY(), fonts::DATA_FAMILY));
     cl->addWidget(status_label_);
 
@@ -159,24 +159,24 @@ void SetupScreen::build_ui() {
     live_hl->setSpacing(12);
 
     const QString stat_css =
-        QString("color:%1; font-family:%2; font-size:10px;").arg(colors::TEXT_SECONDARY(), fonts::DATA_FAMILY);
+        QString("color:%1; font-family:%2; font-size:" + fincept::ui::fs(10) + ";").arg(colors::TEXT_SECONDARY(), fonts::DATA_FAMILY);
     elapsed_lbl_ = new QLabel(live_row_);
     elapsed_lbl_->setStyleSheet(stat_css);
-    elapsed_lbl_->setFixedWidth(ui::scaled_px(120));
+    elapsed_lbl_->setFixedWidth(fincept::ui::scaled_px(120));
     live_hl->addWidget(elapsed_lbl_);
 
     down_lbl_ = new QLabel(QStringLiteral("↓ 0 B/s"), live_row_);
     down_lbl_->setStyleSheet(stat_css);
-    down_lbl_->setFixedWidth(ui::scaled_px(110));
+    down_lbl_->setFixedWidth(fincept::ui::scaled_px(110));
     live_hl->addWidget(down_lbl_);
 
     up_lbl_ = new QLabel(QStringLiteral("↑ 0 B/s"), live_row_);
     up_lbl_->setStyleSheet(stat_css);
-    up_lbl_->setFixedWidth(ui::scaled_px(110));
+    up_lbl_->setFixedWidth(fincept::ui::scaled_px(110));
     live_hl->addWidget(up_lbl_);
 
     sparkline_ = new fincept::ui::SpeedSparkline(live_row_);
-    sparkline_->setMinimumHeight(ui::scaled_px(18));
+    sparkline_->setMinimumHeight(fincept::ui::scaled_px(18));
     sparkline_->set_line_color(QColor(kAccent));
     QColor accent_fill(kAccent);
     accent_fill.setAlpha(48);
@@ -189,16 +189,16 @@ void SetupScreen::build_ui() {
     summary_lbl_->setAlignment(Qt::AlignCenter);
     summary_lbl_->setWordWrap(true);
     summary_lbl_->setStyleSheet(
-        QString("color:%1; font-family:%2; font-size:10px;").arg(colors::TEXT_TERTIARY(), fonts::DATA_FAMILY));
+        QString("color:%1; font-family:%2; font-size:" + fincept::ui::fs(10) + ";").arg(colors::TEXT_TERTIARY(), fonts::DATA_FAMILY));
     cl->addWidget(summary_lbl_);
 
     skip_btn_ = new QPushButton(center);
-    skip_btn_->setFixedHeight(ui::scaled_px(36));
+    skip_btn_->setFixedHeight(fincept::ui::scaled_px(36));
     skip_btn_->setCursor(Qt::PointingHandCursor);
     skip_btn_->setVisible(false);
     skip_btn_->setStyleSheet(
         QString("QPushButton { background:transparent; color:%1; border:1px solid %1;"
-                " font-family:%2; font-size:12px; font-weight:600; letter-spacing:1px; border-radius:3px; }"
+                " font-family:%2; font-size:" + fincept::ui::fs(12) + "; font-weight:600; letter-spacing:1px; border-radius:3px; }"
                 "QPushButton:hover { background:%3; }")
             .arg(colors::TEXT_SECONDARY(), fonts::DATA_FAMILY, colors::BG_RAISED()));
     connect(skip_btn_, &QPushButton::clicked, this, &SetupScreen::on_skip_clicked);
@@ -206,7 +206,7 @@ void SetupScreen::build_ui() {
 
     install_dir_lbl_ = new QLabel(center);
     install_dir_lbl_->setAlignment(Qt::AlignCenter);
-    install_dir_lbl_->setStyleSheet(QString("color:%1; font-family:%2; font-size:9px; margin-top:6px;")
+    install_dir_lbl_->setStyleSheet(QString("color:%1; font-family:%2; font-size:" + fincept::ui::fs(9) + "; margin-top:6px;")
                                         .arg(colors::TEXT_DIM(), fonts::DATA_FAMILY));
     cl->addWidget(install_dir_lbl_);
 
@@ -226,19 +226,19 @@ QWidget* SetupScreen::build_step_row(const QString& key) {
     hl->setSpacing(12);
 
     auto* label_col = new QWidget(row);
-    label_col->setFixedWidth(ui::scaled_px(220));
+    label_col->setFixedWidth(fincept::ui::scaled_px(220));
     auto* label_vl = new QVBoxLayout(label_col);
     label_vl->setContentsMargins(0, 0, 0, 0);
     label_vl->setSpacing(2);
 
     auto* lbl = new QLabel(label_col);
-    lbl->setStyleSheet(QString("color:%1; font-family:%2; font-size:11px; font-weight:600;")
+    lbl->setStyleSheet(QString("color:%1; font-family:%2; font-size:" + fincept::ui::fs(11) + "; font-weight:600;")
                            .arg(colors::TEXT_SECONDARY(), fonts::DATA_FAMILY));
     label_vl->addWidget(lbl);
 
     auto* sub = new QLabel(label_col);
     sub->setWordWrap(true);
-    sub->setStyleSheet(QString("color:%1; font-family:%2; font-size:9px;").arg(colors::TEXT_DIM(), fonts::DATA_FAMILY));
+    sub->setStyleSheet(QString("color:%1; font-family:%2; font-size:" + fincept::ui::fs(9) + ";").arg(colors::TEXT_DIM(), fonts::DATA_FAMILY));
     label_vl->addWidget(sub);
 
     hl->addWidget(label_col);
@@ -247,17 +247,17 @@ QWidget* SetupScreen::build_step_row(const QString& key) {
     bar->setRange(0, 100);
     bar->setValue(0);
     bar->setTextVisible(false);
-    bar->setFixedHeight(ui::scaled_px(10));
+    bar->setFixedHeight(fincept::ui::scaled_px(10));
     bar->setStyleSheet(QString("QProgressBar { background:%1; border:1px solid %2; border-radius:5px; }"
                                "QProgressBar::chunk { background:%3; border-radius:5px; }")
                            .arg(colors::BG_RAISED(), colors::BORDER_DIM(), kAccent));
     hl->addWidget(bar, 1);
 
     auto* status = new QLabel(row);
-    status->setFixedWidth(ui::scaled_px(72));
+    status->setFixedWidth(fincept::ui::scaled_px(72));
     status->setAlignment(Qt::AlignRight | Qt::AlignVCenter);
     status->setStyleSheet(
-        QString("color:%1; font-family:%2; font-size:9px;").arg(colors::TEXT_TERTIARY(), fonts::DATA_FAMILY));
+        QString("color:%1; font-family:%2; font-size:" + fincept::ui::fs(9) + ";").arg(colors::TEXT_TERTIARY(), fonts::DATA_FAMILY));
     hl->addWidget(status);
 
     auto* pulse = new QTimer(row);
@@ -411,7 +411,7 @@ void SetupScreen::update_status_label() {
     }
     status_label_->setText(text);
     status_label_->setStyleSheet(
-        QString("color:%1; font-family:%2; font-size:10px; margin-top:6px;").arg(color, fonts::DATA_FAMILY));
+        QString("color:%1; font-family:%2; font-size:" + fincept::ui::fs(10) + "; margin-top:6px;").arg(color, fonts::DATA_FAMILY));
 }
 
 void SetupScreen::update_step_status(const QString& key) {
@@ -424,28 +424,28 @@ void SetupScreen::update_step_status(const QString& key) {
         case StepStatus::Waiting:
             s.status->setText(tr("Waiting"));
             s.status->setStyleSheet(
-                QString("color:%1; font-family:%2; font-size:9px;").arg(colors::TEXT_TERTIARY(), fonts::DATA_FAMILY));
+                QString("color:%1; font-family:%2; font-size:" + fincept::ui::fs(9) + ";").arg(colors::TEXT_TERTIARY(), fonts::DATA_FAMILY));
             break;
         case StepStatus::Working:
             s.status->setText(tr("Working..."));
             s.status->setStyleSheet(
-                QString("color:%1; font-family:%2; font-size:9px;").arg(kAccent, fonts::DATA_FAMILY));
+                QString("color:%1; font-family:%2; font-size:" + fincept::ui::fs(9) + ";").arg(kAccent, fonts::DATA_FAMILY));
             break;
         case StepStatus::Done:
             s.status->setText(tr("DONE"));
             s.status->setStyleSheet(
-                QString("color:%1; font-family:%2; font-size:9px;").arg(colors::GREEN(), fonts::DATA_FAMILY));
+                QString("color:%1; font-family:%2; font-size:" + fincept::ui::fs(9) + ";").arg(colors::GREEN(), fonts::DATA_FAMILY));
             break;
         case StepStatus::Failed:
             s.status->setText(tr("FAILED"));
             s.status->setStyleSheet(
-                QString("color:%1; font-family:%2; font-size:9px;").arg(colors::RED(), fonts::DATA_FAMILY));
+                QString("color:%1; font-family:%2; font-size:" + fincept::ui::fs(9) + ";").arg(colors::RED(), fonts::DATA_FAMILY));
             break;
         case StepStatus::Percent:
             // "%1%" is a locale-neutral numeric format — no translation needed.
             s.status->setText(QStringLiteral("%1%").arg(s.percent));
             s.status->setStyleSheet(
-                QString("color:%1; font-family:%2; font-size:9px;").arg(kAccent, fonts::DATA_FAMILY));
+                QString("color:%1; font-family:%2; font-size:" + fincept::ui::fs(9) + ";").arg(kAccent, fonts::DATA_FAMILY));
             break;
     }
 }

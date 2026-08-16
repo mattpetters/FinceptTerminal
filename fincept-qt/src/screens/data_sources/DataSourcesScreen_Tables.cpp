@@ -324,10 +324,10 @@ void DataSourcesScreen::update_stats_strip() {
     // Highlight active stat filter
     auto reset_color = [](QLabel* v) {
         v->setStyleSheet(
-            QString("color:%1;font-size:22px;font-weight:700;background:transparent;").arg(col::TEXT_PRIMARY()));
+            QString("color:%1;font-size:" + fincept::ui::fs(22) + ";font-weight:700;background:transparent;").arg(col::TEXT_PRIMARY()));
     };
     auto set_amber = [](QLabel* v) {
-        v->setStyleSheet(QString("color:%1;font-size:22px;font-weight:700;background:transparent;").arg(col::AMBER()));
+        v->setStyleSheet(QString("color:%1;font-size:" + fincept::ui::fs(22) + ";font-weight:700;background:transparent;").arg(col::AMBER()));
     };
 
     reset_color(universe_stat_value_);
@@ -400,7 +400,7 @@ void DataSourcesScreen::update_detail_panel() {
     if (!cfg) {
         detail_symbol_->setText("--");
         detail_symbol_->setStyleSheet(QString("min-width:38px;max-width:38px;min-height:38px;max-height:38px;"
-                                              "font-size:13px;font-weight:700;color:%1;background:%2;"
+                                              "font-size:" + fincept::ui::fs(13) + ";font-weight:700;color:%1;background:%2;"
                                               "border:1px solid %1;")
                                           .arg(col::AMBER(), col::BG_BASE()));
         detail_title_->setText(tr("Select a connector"));
@@ -429,7 +429,7 @@ void DataSourcesScreen::update_detail_panel() {
     // Identity
     detail_symbol_->setText(connector_code(*cfg));
     detail_symbol_->setStyleSheet(QString("min-width:38px;max-width:38px;min-height:38px;max-height:38px;"
-                                          "font-size:13px;font-weight:700;color:%1;background:%2;border:1px solid %1;")
+                                          "font-size:" + fincept::ui::fs(13) + ";font-weight:700;color:%1;background:%2;border:1px solid %1;")
                                       .arg(cfg->color, col::BG_BASE()));
     detail_title_->setText(cfg->name);
     detail_description_->setText(cfg->description);
@@ -438,7 +438,7 @@ void DataSourcesScreen::update_detail_panel() {
     detail_category_value_->setText(category_label(cfg->category));
     detail_transport_value_->setText(connector_transport(*cfg));
     detail_auth_value_->setText(cfg->requires_auth ? tr("Required") : tr("None"));
-    detail_auth_value_->setStyleSheet(QString("color:%1;font-size:11px;font-weight:700;background:transparent;")
+    detail_auth_value_->setStyleSheet(QString("color:%1;font-size:" + fincept::ui::fs(11) + ";font-weight:700;background:transparent;")
                                           .arg(cfg->requires_auth ? col::WARNING() : col::POSITIVE()));
     detail_test_value_->setText(cfg->testable ? tr("Yes") : tr("No"));
 
@@ -447,7 +447,7 @@ void DataSourcesScreen::update_detail_panel() {
     detail_fields_value_->setText(QString::number(cfg->fields.size()));
     detail_configured_value_->setText(QString::number(total));
     detail_enabled_value_->setText(QString::number(active));
-    detail_enabled_value_->setStyleSheet(QString("color:%1;font-size:11px;font-weight:700;background:transparent;")
+    detail_enabled_value_->setStyleSheet(QString("color:%1;font-size:" + fincept::ui::fs(11) + ";font-weight:700;background:transparent;")
                                              .arg(active > 0 ? col::POSITIVE() : col::TEXT_TERTIARY()));
 
     // Last test status
@@ -456,12 +456,12 @@ void DataSourcesScreen::update_detail_panel() {
         const bool ok = live_status_cache_[conn_id].first;
         detail_last_status_value_->setText(ok ? tr("OK") : tr("ERR"));
         detail_last_status_value_->setStyleSheet(
-            QString("color:%1;font-size:11px;font-weight:700;background:transparent;")
+            QString("color:%1;font-size:" + fincept::ui::fs(11) + ";font-weight:700;background:transparent;")
                 .arg(ok ? col::POSITIVE() : col::NEGATIVE()));
     } else {
         detail_last_status_value_->setText("--");
         detail_last_status_value_->setStyleSheet(
-            QString("color:%1;font-size:11px;font-weight:700;background:transparent;").arg(col::TEXT_TERTIARY()));
+            QString("color:%1;font-size:" + fincept::ui::fs(11) + ";font-weight:700;background:transparent;").arg(col::TEXT_TERTIARY()));
     }
 
     // Fields table

@@ -105,6 +105,14 @@ QString scaled_font_size(int design_px);
 /// in stylesheet string concatenations throughout the widgets.
 inline QString fs(int design_px) { return scaled_font_size(design_px); }
 
+/// Rescale every `font-size: Npx` inside an existing stylesheet string.
+///
+/// For QSS held in raw string literals (R"(...)"), where splicing a runtime
+/// value into the literal is not possible. Wrap the whole sheet instead:
+///   setStyleSheet(scale_qss_font_sizes(R"( ... )"));
+/// Sizes are interpreted against the same 14px reference as fs().
+QString scale_qss_font_sizes(const QString& qss);
+
 /// Scale a design-time *dimension* (width, height, padding) the same way.
 /// Use for chrome that must grow with the text it wraps. Do not use for
 /// hairlines or icon boxes, which should stay at their literal pixel size.

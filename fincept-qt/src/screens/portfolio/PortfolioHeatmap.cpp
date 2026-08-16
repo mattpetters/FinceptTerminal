@@ -17,8 +17,8 @@ namespace fincept::screens {
 PortfolioHeatmap::PortfolioHeatmap(QWidget* parent) : QWidget(parent) {
     // Heatmap now shares the top 40% with chart + sector panel (commit #4),
     // not the full left column. Slightly wider band reads better at this size.
-    setMinimumWidth(ui::scaled_px(200));
-    setMaximumWidth(ui::scaled_px(240));
+    setMinimumWidth(fincept::ui::scaled_px(200));
+    setMaximumWidth(fincept::ui::scaled_px(240));
     build_ui();
 }
 
@@ -38,12 +38,12 @@ void PortfolioHeatmap::build_ui() {
 
     auto make_mode_btn = [&header](const QString& text) {
         auto* btn = new QPushButton(text);
-        btn->setFixedSize(ui::scaled_px(38), ui::scaled_px(20));
+        btn->setFixedSize(fincept::ui::scaled_px(38), fincept::ui::scaled_px(20));
         btn->setCheckable(true);
         btn->setCursor(Qt::PointingHandCursor);
         // 10px / 700, square corners. Active = AMBER fill on BG_BASE text.
         btn->setStyleSheet(QString("QPushButton { background:transparent; color:%1; border:1px solid %2;"
-                                   "  font-size:10px; font-weight:700; }"
+                                   "  font-size:" + fincept::ui::fs(10) + "; font-weight:700; }"
                                    "QPushButton:checked { background:%3; color:%4; border-color:%3; }"
                                    "QPushButton:hover:!checked { color:%5; border-color:%5; }")
                                .arg(ui::colors::TEXT_TERTIARY(), ui::colors::BORDER_DIM(), ui::colors::AMBER(),
@@ -118,17 +118,17 @@ void PortfolioHeatmap::build_ui() {
     layout->addWidget(movers_sep);
 
     movers_header_ = new QLabel(tr("TOP MOVERS"));
-    movers_header_->setStyleSheet(QString("color:%1; font-size:10px; font-weight:700; letter-spacing:1px;"
+    movers_header_->setStyleSheet(QString("color:%1; font-size:" + fincept::ui::fs(10) + "; font-weight:700; letter-spacing:1px;"
                                           "  padding-top:4px;")
                                       .arg(ui::colors::TEXT_TERTIARY()));
     layout->addWidget(movers_header_);
 
     top_gainer_ = new QLabel;
-    top_gainer_->setStyleSheet(QString("color:%1; font-size:11px; font-weight:600;").arg(ui::colors::POSITIVE()));
+    top_gainer_->setStyleSheet(QString("color:%1; font-size:" + fincept::ui::fs(11) + "; font-weight:600;").arg(ui::colors::POSITIVE()));
     layout->addWidget(top_gainer_);
 
     top_loser_ = new QLabel;
-    top_loser_->setStyleSheet(QString("color:%1; font-size:11px; font-weight:600;").arg(ui::colors::NEGATIVE()));
+    top_loser_->setStyleSheet(QString("color:%1; font-size:" + fincept::ui::fs(11) + "; font-weight:600;").arg(ui::colors::NEGATIVE()));
     layout->addWidget(top_loser_);
 }
 
@@ -249,7 +249,7 @@ void PortfolioHeatmap::rebuild_blocks() {
         // Square corners (was border-radius:2px). Block label 11px (was 10px).
         const QString qss = QString("QPushButton { background:rgb(%1,%2,%3); %4"
                                     "  text-align:left; padding:4px 6px;"
-                                    "  color:%6; font-size:11px; font-weight:700; }"
+                                    "  color:%6; font-size:" + fincept::ui::fs(11) + "; font-weight:700; }"
                                     "QPushButton:hover { border-color:%5; }")
                                 .arg(bg.red())
                                 .arg(bg.green())

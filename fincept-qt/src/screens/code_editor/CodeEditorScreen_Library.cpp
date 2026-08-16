@@ -57,7 +57,7 @@ QWidget* CodeEditorScreen::build_library_page() {
 
     // Toolbar row: descriptive label + count.
     auto* toolbar = new QWidget(page);
-    toolbar->setFixedHeight(ui::scaled_px(34));
+    toolbar->setFixedHeight(fincept::ui::scaled_px(34));
     auto* tl = new QHBoxLayout(toolbar);
     tl->setContentsMargins(14, 0, 14, 0);
     lib_toolbar_lbl_ = new QLabel(tr("FINCEPT NOTEBOOK LIBRARY — curated finance, economics, trading, "
@@ -136,7 +136,7 @@ QWidget* CodeEditorScreen::build_library_page() {
 static QWidget* build_notebook_card(QWidget* parent, const NotebookCatalogEntry& e) {
     auto* card = new QFrame(parent);
     card->setObjectName("nbCard");
-    card->setMinimumHeight(ui::scaled_px(150));
+    card->setMinimumHeight(fincept::ui::scaled_px(150));
     auto* v = new QVBoxLayout(card);
     v->setContentsMargins(14, 12, 14, 12);
     v->setSpacing(8);
@@ -146,16 +146,16 @@ static QWidget* build_notebook_card(QWidget* parent, const NotebookCatalogEntry&
     badges->setSpacing(6);
     auto* diff = new QLabel(e.difficulty.toUpper(), card);
     diff->setObjectName(difficulty_badge_object(e.difficulty));
-    diff->setStyleSheet(QString("font-family:%1; font-size:10px;").arg(fonts::DATA_FAMILY));
+    diff->setStyleSheet(QString("font-family:%1; font-size:" + fincept::ui::fs(10) + ";").arg(fonts::DATA_FAMILY));
     badges->addWidget(diff);
     auto* cat = new QLabel(e.category.toUpper(), card);
     cat->setObjectName("nbCatBadge");
-    cat->setStyleSheet(QString("font-family:%1; font-size:10px;").arg(fonts::DATA_FAMILY));
+    cat->setStyleSheet(QString("font-family:%1; font-size:" + fincept::ui::fs(10) + ";").arg(fonts::DATA_FAMILY));
     badges->addWidget(cat);
     badges->addStretch(1);
     auto* meta = new QLabel(QObject::tr("~%1 min").arg(e.est_minutes), card);
     meta->setObjectName("nbCardMeta");
-    meta->setStyleSheet(QString("font-family:%1; font-size:10px;").arg(fonts::DATA_FAMILY));
+    meta->setStyleSheet(QString("font-family:%1; font-size:" + fincept::ui::fs(10) + ";").arg(fonts::DATA_FAMILY));
     badges->addWidget(meta);
     v->addLayout(badges);
 
@@ -179,7 +179,7 @@ static QWidget* build_notebook_card(QWidget* parent, const NotebookCatalogEntry&
     auto* footer = new QHBoxLayout;
     auto* req = new QLabel(e.requirements, card);
     req->setObjectName("nbCardMeta");
-    req->setStyleSheet(QString("font-family:%1; font-size:10px;").arg(fonts::DATA_FAMILY));
+    req->setStyleSheet(QString("font-family:%1; font-size:" + fincept::ui::fs(10) + ";").arg(fonts::DATA_FAMILY));
     footer->addWidget(req);
     footer->addStretch(1);
     auto* open_btn = new QPushButton(QObject::tr("OPEN"), card);

@@ -182,7 +182,7 @@ void NotificationsSection::build_ui() {
 
         // Header row
         auto* head = new QWidget(this);
-        head->setFixedHeight(ui::scaled_px(36));
+        head->setFixedHeight(fincept::ui::scaled_px(36));
         head->setStyleSheet("background: transparent;");
         head->setCursor(Qt::PointingHandCursor);
         auto* hl = new QHBoxLayout(head);
@@ -246,7 +246,7 @@ void NotificationsSection::build_ui() {
         thl->setSpacing(8);
 
         pw.test_btn = new QPushButton(tr("Test Send"));
-        pw.test_btn->setFixedWidth(ui::scaled_px(100));
+        pw.test_btn->setFixedWidth(fincept::ui::scaled_px(100));
         pw.test_btn->setStyleSheet(btn_secondary_ss());
 
         pw.status_lbl = new QLabel;
@@ -387,7 +387,7 @@ void NotificationsSection::build_ui() {
 
     // Save
     save_btn_ = new QPushButton(tr("Save All Providers"));
-    save_btn_->setFixedWidth(ui::scaled_px(200));
+    save_btn_->setFixedWidth(fincept::ui::scaled_px(200));
     save_btn_->setStyleSheet(btn_primary_ss());
     connect(save_btn_, &QPushButton::clicked, this, [this]() {
         auto& repo = SettingsRepository::instance();

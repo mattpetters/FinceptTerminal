@@ -17,7 +17,7 @@
 namespace fincept::workflow {
 
 NodePalette::NodePalette(QWidget* parent) : QWidget(parent) {
-    setFixedWidth(ui::scaled_px(240));
+    setFixedWidth(fincept::ui::scaled_px(240));
     setObjectName("nodePalette");
     build_ui();
 }
@@ -29,12 +29,12 @@ void NodePalette::build_ui() {
 
     // ── Header ─────────────────────────────────────────────────────
     auto* header = new QWidget(this);
-    header->setFixedHeight(ui::scaled_px(34));
+    header->setFixedHeight(fincept::ui::scaled_px(34));
     header->setStyleSheet(QString("background: %1;").arg(ui::colors::BG_HOVER()));
     auto* hl = new QHBoxLayout(header);
     hl->setContentsMargins(10, 0, 10, 0);
     header_title_ = new QLabel(tr("NODES"));
-    header_title_->setStyleSheet(QString("color: %1; font-family: Consolas; font-size: 12px;"
+    header_title_->setStyleSheet(QString("color: %1; font-family: Consolas; font-size:" + fincept::ui::fs(12) + ";"
                                          "font-weight: bold; letter-spacing: 0.5px;")
                                      .arg(ui::colors::AMBER()));
     hl->addWidget(header_title_);
@@ -58,7 +58,7 @@ void NodePalette::build_ui() {
     search_input_->setStyleSheet(
         QString("QLineEdit {"
                 "  background: %1; color: %2; border: 1px solid %3;"
-                "  font-family: Consolas; font-size: 12px; padding: 4px 8px;"
+                "  font-family: Consolas; font-size:" + fincept::ui::fs(12) + "; padding: 4px 8px;"
                 "}"
                 "QLineEdit:focus { border: 1px solid %4; }")
             .arg(ui::colors::BG_HOVER(), ui::colors::TEXT_PRIMARY(), ui::colors::BORDER_MED(), ui::colors::AMBER()));
@@ -93,11 +93,11 @@ void NodePalette::build_ui() {
         QString("QPushButton#npNodeBtn {"
                 "  background: %1; color: %2; border: none;"
                 "  border-bottom: 1px solid %3; font-family: Consolas;"
-                "  font-size: 11px; text-align: left; padding: 0 10px;"
+                "  font-size:" + fincept::ui::fs(11) + "; text-align: left; padding: 0 10px;"
                 "}"
                 "QPushButton#npNodeBtn:hover { background: %3; color: %2; }"
-                "QLabel#npNodeName { color: %2; font-family: Consolas; font-size: 11px; background: transparent; }"
-                "QLabel#npCatCount { color: %4; font-family: Consolas; font-size: 10px; background: transparent; }")
+                "QLabel#npNodeName { color: %2; font-family: Consolas; font-size:" + fincept::ui::fs(11) + "; background: transparent; }"
+                "QLabel#npCatCount { color: %4; font-family: Consolas; font-size:" + fincept::ui::fs(10) + "; background: transparent; }")
             .arg(ui::colors::BG_SURFACE(), ui::colors::TEXT_PRIMARY(), ui::colors::BG_HOVER(),
                  ui::colors::TEXT_TERTIARY()));
     categories_layout_ = new QVBoxLayout(categories_container_);
@@ -142,13 +142,13 @@ void NodePalette::rebuild_categories(const QString& filter) {
 
         // Category header
         auto* cat_header = new QWidget(this);
-        cat_header->setFixedHeight(ui::scaled_px(26));
+        cat_header->setFixedHeight(fincept::ui::scaled_px(26));
         cat_header->setStyleSheet(QString("background: %1;").arg(ui::colors::BG_HOVER()));
         auto* chl = new QHBoxLayout(cat_header);
         chl->setContentsMargins(10, 0, 10, 0);
         auto* cat_label = new QLabel(cat.toUpper());
         QString accent = filtered.first().accent_color;
-        cat_label->setStyleSheet(QString("color: %1; font-family: Consolas; font-size: 11px;"
+        cat_label->setStyleSheet(QString("color: %1; font-family: Consolas; font-size:" + fincept::ui::fs(11) + ";"
                                          "font-weight: bold; letter-spacing: 0.5px;")
                                      .arg(accent));
         chl->addWidget(cat_label);
@@ -165,7 +165,7 @@ void NodePalette::rebuild_categories(const QString& filter) {
         for (const auto& n : filtered) {
             auto* btn = new QPushButton;
             btn->setObjectName(QStringLiteral("npNodeBtn"));
-            btn->setFixedHeight(ui::scaled_px(32));
+            btn->setFixedHeight(fincept::ui::scaled_px(32));
             btn->setCursor(Qt::OpenHandCursor);
             btn->setToolTip(n.description);
             btn->setAccessibleName(tr("Add %1 node — drag onto the canvas").arg(n.display_name));
@@ -176,8 +176,8 @@ void NodePalette::rebuild_categories(const QString& filter) {
             bl->setSpacing(6);
 
             auto* icon = new QLabel(n.icon_text);
-            icon->setFixedWidth(ui::scaled_px(20));
-            icon->setStyleSheet(QString("color: %1; font-family: Consolas; font-size: 10px;"
+            icon->setFixedWidth(fincept::ui::scaled_px(20));
+            icon->setStyleSheet(QString("color: %1; font-family: Consolas; font-size:" + fincept::ui::fs(10) + ";"
                                         "font-weight: bold;")
                                     .arg(accent));
             icon->setAttribute(Qt::WA_TransparentForMouseEvents);

@@ -25,8 +25,8 @@ NotifToast::NotifToast(QWidget* parent) : QWidget(parent, Qt::ToolTip | Qt::Fram
     outer->setSpacing(10);
 
     level_dot_ = new QLabel("●");
-    level_dot_->setFixedSize(ui::scaled_px(10), ui::scaled_px(10));
-    level_dot_->setStyleSheet("background: transparent; font-size: 10px;");
+    level_dot_->setFixedSize(fincept::ui::scaled_px(10), fincept::ui::scaled_px(10));
+    level_dot_->setStyleSheet("background: transparent; font-size:" + fincept::ui::fs(10) + ";");
     outer->addWidget(level_dot_, 0, Qt::AlignTop | Qt::AlignHCenter);
 
     auto* text_col = new QWidget;
@@ -36,14 +36,14 @@ NotifToast::NotifToast(QWidget* parent) : QWidget(parent, Qt::ToolTip | Qt::Fram
     tvl->setSpacing(2);
 
     title_lbl_ = new QLabel;
-    title_lbl_->setStyleSheet(QString("color: %1; font-size: 13px; font-weight: bold; background: transparent;")
+    title_lbl_->setStyleSheet(QString("color: %1; font-size:" + fincept::ui::fs(13) + "; font-weight: bold; background: transparent;")
                                   .arg(colors::TEXT_PRIMARY.get()));
     title_lbl_->setWordWrap(false);
     tvl->addWidget(title_lbl_);
 
     msg_lbl_ = new QLabel;
     msg_lbl_->setStyleSheet(
-        QString("color: %1; font-size: 12px; background: transparent;").arg(colors::TEXT_SECONDARY.get()));
+        QString("color: %1; font-size:" + fincept::ui::fs(12) + "; background: transparent;").arg(colors::TEXT_SECONDARY.get()));
     msg_lbl_->setWordWrap(true);
     tvl->addWidget(msg_lbl_);
 
@@ -51,7 +51,7 @@ NotifToast::NotifToast(QWidget* parent) : QWidget(parent, Qt::ToolTip | Qt::Fram
 
     time_lbl_ = new QLabel;
     time_lbl_->setStyleSheet(
-        QString("color: %1; font-size: 10px; background: transparent;").arg(colors::TEXT_TERTIARY.get()));
+        QString("color: %1; font-size:" + fincept::ui::fs(10) + "; background: transparent;").arg(colors::TEXT_TERTIARY.get()));
     time_lbl_->setAlignment(Qt::AlignTop | Qt::AlignRight);
     outer->addWidget(time_lbl_, 0, Qt::AlignTop);
 
@@ -84,7 +84,7 @@ void NotifToast::show_notification(const NotificationRecord& record) {
         }
     }();
 
-    level_dot_->setStyleSheet(QString("color: %1; background: transparent; font-size: 10px;").arg(dot_color));
+    level_dot_->setStyleSheet(QString("color: %1; background: transparent; font-size:" + fincept::ui::fs(10) + ";").arg(dot_color));
 
     title_lbl_->setText(record.request.title.left(50));
     msg_lbl_->setText(record.request.message.left(80));

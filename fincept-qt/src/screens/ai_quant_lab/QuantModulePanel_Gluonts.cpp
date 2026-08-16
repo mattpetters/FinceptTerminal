@@ -61,11 +61,11 @@ QWidget* QuantModulePanel::build_gluonts_panel() {
     auto add_sample_btn = [this](QLineEdit* edit, QWidget* parent, unsigned seed, const QString& tip) -> QPushButton* {
         auto* btn = new QPushButton(tr("LOAD SAMPLE"), parent);
         btn->setCursor(Qt::PointingHandCursor);
-        btn->setFixedHeight(ui::scaled_px(22));
+        btn->setFixedHeight(fincept::ui::scaled_px(22));
         btn->setToolTip(tip);
         btn->setStyleSheet(
             QString("QPushButton { color:%1; background:transparent; border:1px solid %2;"
-                    "padding:0 8px; font-size:9px; font-weight:700; letter-spacing:0.5px; border-radius:2px; }"
+                    "padding:0 8px; font-size:" + fincept::ui::fs(9) + "; font-weight:700; letter-spacing:0.5px; border-radius:2px; }"
                     "QPushButton:hover { color:%3; border-color:%3; background:rgba(255,255,255,0.04); }")
                 .arg(ui::colors::TEXT_TERTIARY(), ui::colors::BORDER_DIM(), module_.color.name()));
         QPointer<QLineEdit> guard(edit);
@@ -241,7 +241,7 @@ QWidget* QuantModulePanel::build_gluonts_panel() {
                       "fit can be rejected at the 5% level — useful for picking the right tail model."),
                    df);
     df_hint->setWordWrap(true);
-    df_hint->setStyleSheet(QString("color:%1; font-size:10px;").arg(ui::colors::TEXT_TERTIARY()));
+    df_hint->setStyleSheet(QString("color:%1; font-size:" + fincept::ui::fs(10) + ";").arg(ui::colors::TEXT_TERTIARY()));
     dfl->addWidget(df_hint);
 
     auto* df_run = make_run_button(tr("FIT DISTRIBUTIONS"), df);
@@ -411,7 +411,7 @@ QWidget* QuantModulePanel::build_gluonts_panel() {
            "Larger values cycle through the most recent N observations."),
         sn);
     sn_hint->setWordWrap(true);
-    sn_hint->setStyleSheet(QString("color:%1; font-size:10px;").arg(ui::colors::TEXT_TERTIARY()));
+    sn_hint->setStyleSheet(QString("color:%1; font-size:" + fincept::ui::fs(10) + ";").arg(ui::colors::TEXT_TERTIARY()));
     snl->addWidget(sn_hint);
 
     auto* sn_run = make_run_button(tr("RUN SEASONAL NAIVE"), sn);
@@ -500,7 +500,7 @@ void QuantModulePanel::display_gluonts_result(const QString& command, const QJso
             auto* lbl = new QLabel(note);
             lbl->setWordWrap(true);
             lbl->setStyleSheet(
-                QString("color:%1; font-size:10px; font-family:'Courier New';"
+                QString("color:%1; font-size:" + fincept::ui::fs(10) + "; font-family:'Courier New';"
                         "padding:8px 10px; background:%2; border:1px solid %3;")
                     .arg(ui::colors::TEXT_SECONDARY(), ui::colors::BG_SURFACE(), ui::colors::BORDER_DIM()));
             results_layout_->addWidget(lbl);
@@ -525,7 +525,7 @@ void QuantModulePanel::display_gluonts_result(const QString& command, const QJso
                                    .arg(horizon)
                                    .arg(n_paths)
                                    .arg(d.value("lags").toInt()));
-        hdr->setStyleSheet(QString("color:%1; font-size:11px; font-family:'Courier New'; font-weight:700;"
+        hdr->setStyleSheet(QString("color:%1; font-size:" + fincept::ui::fs(11) + "; font-family:'Courier New'; font-weight:700;"
                                    "padding:8px 10px; background:%2; border-left:3px solid %3;")
                                .arg(ui::colors::TEXT_PRIMARY(), ui::colors::BG_SURFACE(), accent));
         results_layout_->addWidget(hdr);
@@ -598,7 +598,7 @@ void QuantModulePanel::display_gluonts_result(const QString& command, const QJso
                                    .arg(horizon)
                                    .arg(n_q)
                                    .arg(d.value("n_paths").toInt()));
-        hdr->setStyleSheet(QString("color:%1; font-size:11px; font-family:'Courier New'; font-weight:700;"
+        hdr->setStyleSheet(QString("color:%1; font-size:" + fincept::ui::fs(11) + "; font-family:'Courier New'; font-weight:700;"
                                    "padding:8px 10px; background:%2; border-left:3px solid %3;")
                                .arg(ui::colors::TEXT_PRIMARY(), ui::colors::BG_SURFACE(), accent));
         results_layout_->addWidget(hdr);
@@ -615,7 +615,7 @@ void QuantModulePanel::display_gluonts_result(const QString& command, const QJso
         const QJsonArray q_summary = d.value("quantile_summary").toArray();
         if (!q_summary.isEmpty()) {
             auto* lbl = new QLabel(tr("PER-QUANTILE SUMMARY"));
-            lbl->setStyleSheet(QString("color:%1; font-size:10px; font-weight:700; padding:4px 0 0 2px;")
+            lbl->setStyleSheet(QString("color:%1; font-size:" + fincept::ui::fs(10) + "; font-weight:700; padding:4px 0 0 2px;")
                                    .arg(ui::colors::TEXT_TERTIARY()));
             results_layout_->addWidget(lbl);
             auto* table = new QTableWidget(q_summary.size(), 6, this);
@@ -657,7 +657,7 @@ void QuantModulePanel::display_gluonts_result(const QString& command, const QJso
                 headers << it.key().toUpper();
             }
             auto* lbl = new QLabel(tr("FORECAST BY STEP"));
-            lbl->setStyleSheet(QString("color:%1; font-size:10px; font-weight:700; padding:4px 0 0 2px;")
+            lbl->setStyleSheet(QString("color:%1; font-size:" + fincept::ui::fs(10) + "; font-weight:700; padding:4px 0 0 2px;")
                                    .arg(ui::colors::TEXT_TERTIARY()));
             results_layout_->addWidget(lbl);
             auto* table = new QTableWidget(forecast.size(), headers.size(), this);
@@ -690,7 +690,7 @@ void QuantModulePanel::display_gluonts_result(const QString& command, const QJso
 
         auto* hdr =
             new QLabel(tr("BEST BY AIC: %1   |   BEST BY BIC: %2").arg(best_aic.toUpper()).arg(best_bic.toUpper()));
-        hdr->setStyleSheet(QString("color:%1; font-size:11px; font-family:'Courier New'; font-weight:700;"
+        hdr->setStyleSheet(QString("color:%1; font-size:" + fincept::ui::fs(11) + "; font-family:'Courier New'; font-weight:700;"
                                    "padding:8px 10px; background:%2; border-left:3px solid %3;")
                                .arg(ui::colors::TEXT_PRIMARY(), ui::colors::BG_SURFACE(), ui::colors::POSITIVE()));
         results_layout_->addWidget(hdr);
@@ -827,7 +827,7 @@ void QuantModulePanel::display_gluonts_result(const QString& command, const QJso
                 verdict_col = ui::colors::NEGATIVE();
             }
             auto* il = new QLabel(verdict);
-            il->setStyleSheet(QString("color:%1; font-size:10px; font-family:'Courier New';"
+            il->setStyleSheet(QString("color:%1; font-size:" + fincept::ui::fs(10) + "; font-family:'Courier New';"
                                       "padding:8px 10px; background:%2; border-left:3px solid %3;")
                                   .arg(ui::colors::TEXT_PRIMARY(), ui::colors::BG_SURFACE(), verdict_col));
             results_layout_->addWidget(il);
@@ -853,7 +853,7 @@ void QuantModulePanel::display_gluonts_result(const QString& command, const QJso
 
         auto* hdr = new QLabel(
             tr("METHOD: %1   |   HORIZON %2 STEPS").arg(d.value("method").toString().toUpper()).arg(horizon));
-        hdr->setStyleSheet(QString("color:%1; font-size:11px; font-family:'Courier New'; font-weight:700;"
+        hdr->setStyleSheet(QString("color:%1; font-size:" + fincept::ui::fs(11) + "; font-family:'Courier New'; font-weight:700;"
                                    "padding:8px 10px; background:%2; border-left:3px solid %3;")
                                .arg(ui::colors::TEXT_PRIMARY(), ui::colors::BG_SURFACE(), accent));
         results_layout_->addWidget(hdr);

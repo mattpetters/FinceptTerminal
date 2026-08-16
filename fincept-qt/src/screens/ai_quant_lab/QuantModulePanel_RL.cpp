@@ -101,7 +101,7 @@ QWidget* QuantModulePanel::build_rl_trading_panel() {
     rl_progress_bar_->setRange(0, 100);
     rl_progress_bar_->setValue(0);
     rl_progress_bar_->setTextVisible(true);
-    rl_progress_bar_->setFixedHeight(ui::scaled_px(18));
+    rl_progress_bar_->setFixedHeight(fincept::ui::scaled_px(18));
     rl_progress_bar_->setVisible(false);
     rl_progress_bar_->setStyleSheet(
         QString("QProgressBar { background:%1; border:1px solid %2; border-radius:2px; text-align:center; color:%3; }"
@@ -126,7 +126,7 @@ QWidget* QuantModulePanel::build_rl_trading_panel() {
     rl_log_console_ = new QPlainTextEdit(w);
     rl_log_console_->setReadOnly(true);
     rl_log_console_->setMaximumBlockCount(5000);
-    rl_log_console_->setMinimumHeight(ui::scaled_px(200));
+    rl_log_console_->setMinimumHeight(fincept::ui::scaled_px(200));
     rl_log_console_->setVisible(false);
     rl_log_console_->setStyleSheet(
         QString("QPlainTextEdit { background:%1; color:%2; border:1px solid %3; border-radius:2px;"

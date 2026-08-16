@@ -69,8 +69,8 @@ void NberPanel::build_controls(QHBoxLayout* thl) {
     dataset_combo_ = new QComboBox;
     for (const auto& d : kNberDatasets)
         dataset_combo_->addItem(d.label, d.command);
-    dataset_combo_->setFixedHeight(ui::scaled_px(26));
-    dataset_combo_->setMinimumWidth(ui::scaled_px(260));
+    dataset_combo_->setFixedHeight(fincept::ui::scaled_px(26));
+    dataset_combo_->setMinimumWidth(fincept::ui::scaled_px(260));
     dataset_combo_->setAccessibleName(tr("NBER dataset"));
 
     thl->addWidget(dataset_lbl_);

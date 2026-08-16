@@ -247,7 +247,7 @@ WindowFrame::WindowFrame(int window_id, QWidget* parent, const WindowId& adopted
     // Minimum size must be small enough to allow OS window-snap (half/third screen).
     // On a 1920-wide display, left-snap = 960px. Use 800x500 as minimum so snapping
     // works on any 1080p+ monitor without the window bouncing back to centre.
-    setMinimumSize(ui::scaled_px(800), ui::scaled_px(500));
+    setMinimumSize(fincept::ui::scaled_px(800), fincept::ui::scaled_px(500));
 
     // Primary windows (id 0) restore saved geometry from last session.
     // Secondary windows (id > 0) restore their own saved geometry if available,

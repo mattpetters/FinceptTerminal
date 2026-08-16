@@ -104,7 +104,7 @@ void repolish(QWidget* w) {
 
 CryptoOrderEntry::CryptoOrderEntry(QWidget* parent) : QWidget(parent) {
     setObjectName("cryptoOrderEntry");
-    setMinimumWidth(ui::scaled_px(240));
+    setMinimumWidth(fincept::ui::scaled_px(240));
 
     auto* root = new QVBoxLayout(this);
     root->setContentsMargins(0, 0, 0, 0);
@@ -228,7 +228,7 @@ CryptoOrderEntry::CryptoOrderEntry(QWidget* parent) : QWidget(parent) {
 
         auto* unit = new QLabel(base_of(current_symbol_));
         unit->setObjectName("cryptoOeUnit");
-        unit->setMinimumWidth(ui::scaled_px(40));
+        unit->setMinimumWidth(fincept::ui::scaled_px(40));
         unit->setAlignment(Qt::AlignCenter);
         qty_h->addWidget(unit);
 
@@ -279,7 +279,7 @@ CryptoOrderEntry::CryptoOrderEntry(QWidget* parent) : QWidget(parent) {
 
         auto* unit = new QLabel(quote_of(current_symbol_));
         unit->setObjectName("cryptoOeUnit");
-        unit->setMinimumWidth(ui::scaled_px(40));
+        unit->setMinimumWidth(fincept::ui::scaled_px(40));
         unit->setAlignment(Qt::AlignCenter);
         unit->setProperty("ftRoleUnit", "quote");
         h->addWidget(unit);
@@ -314,7 +314,7 @@ CryptoOrderEntry::CryptoOrderEntry(QWidget* parent) : QWidget(parent) {
 
         auto* unit = new QLabel(quote_of(current_symbol_));
         unit->setObjectName("cryptoOeUnit");
-        unit->setMinimumWidth(ui::scaled_px(40));
+        unit->setMinimumWidth(fincept::ui::scaled_px(40));
         unit->setAlignment(Qt::AlignCenter);
         unit->setProperty("ftRoleUnit", "quote");
         h->addWidget(unit);

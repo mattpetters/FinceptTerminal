@@ -86,7 +86,7 @@ QString rpc_provider_label() {
 
 HoldingsBar::HoldingsBar(QWidget* parent) : QWidget(parent) {
     setObjectName(QStringLiteral("holdingsBar"));
-    setFixedHeight(ui::scaled_px(56));
+    setFixedHeight(fincept::ui::scaled_px(56));
 
     build_ui();
     apply_theme();
@@ -159,42 +159,42 @@ void HoldingsBar::apply_theme() {
     using namespace ui::colors;
     const QString font = font_stack();
 
-    const QString ss = QStringLiteral("QWidget#holdingsBar { background:%1; border-bottom:1px solid %2; }"
+    const QString ss = QString("QWidget#holdingsBar { background:%1; border-bottom:1px solid %2; }"
 
                                       // Metric labels
-                                      "QLabel#holdingsBarLabel { color:%3; font-family:%4; font-size:9px;"
+                                      "QLabel#holdingsBarLabel { color:%3; font-family:%4; font-size:" + fincept::ui::fs(9) + ";"
                                       "  font-weight:700; letter-spacing:1.5px; background:transparent; }"
-                                      "QLabel#holdingsBarValue { color:%5; font-family:%4; font-size:14px;"
+                                      "QLabel#holdingsBarValue { color:%5; font-family:%4; font-size:" + fincept::ui::fs(14) + ";"
                                       "  font-weight:600; background:transparent; }"
-                                      "QLabel#holdingsBarValueAccent { color:%6; font-family:%4; font-size:14px;"
+                                      "QLabel#holdingsBarValueAccent { color:%6; font-family:%4; font-size:" + fincept::ui::fs(14) + ";"
                                       "  font-weight:700; background:transparent; }"
-                                      "QLabel#holdingsBarValueDim { color:%7; font-family:%4; font-size:12px;"
+                                      "QLabel#holdingsBarValueDim { color:%7; font-family:%4; font-size:" + fincept::ui::fs(12) + ";"
                                       "  background:transparent; }"
 
                                       // Discount chip
-                                      "QLabel#holdingsBarDiscountChip { color:%8; font-family:%4; font-size:10px;"
+                                      "QLabel#holdingsBarDiscountChip { color:%8; font-family:%4; font-size:" + fincept::ui::fs(10) + ";"
                                       "  font-weight:700; letter-spacing:1.2px; background:rgba(34,197,94,0.10);"
                                       "  border:1px solid %8; padding:2px 8px; }"
 
                                       // Feed status (5 variants)
-                                      "QLabel#holdingsBarFeedIdle { color:%3; font-family:%4; font-size:10px;"
+                                      "QLabel#holdingsBarFeedIdle { color:%3; font-family:%4; font-size:" + fincept::ui::fs(10) + ";"
                                       "  font-weight:700; letter-spacing:1.2px; background:transparent;"
                                       "  padding:2px 6px; }"
-                                      "QLabel#holdingsBarFeedConnecting { color:%6; font-family:%4; font-size:10px;"
+                                      "QLabel#holdingsBarFeedConnecting { color:%6; font-family:%4; font-size:" + fincept::ui::fs(10) + ";"
                                       "  font-weight:700; letter-spacing:1.2px; background:transparent;"
                                       "  padding:2px 6px; }"
-                                      "QLabel#holdingsBarFeedLive { color:%8; font-family:%4; font-size:10px;"
+                                      "QLabel#holdingsBarFeedLive { color:%8; font-family:%4; font-size:" + fincept::ui::fs(10) + ";"
                                       "  font-weight:700; letter-spacing:1.2px; background:transparent;"
                                       "  padding:2px 6px; }"
-                                      "QLabel#holdingsBarFeedStale { color:%6; font-family:%4; font-size:10px;"
+                                      "QLabel#holdingsBarFeedStale { color:%6; font-family:%4; font-size:" + fincept::ui::fs(10) + ";"
                                       "  font-weight:700; letter-spacing:1.2px; background:transparent;"
                                       "  padding:2px 6px; }"
-                                      "QLabel#holdingsBarFeedError { color:%9; font-family:%4; font-size:10px;"
+                                      "QLabel#holdingsBarFeedError { color:%9; font-family:%4; font-size:" + fincept::ui::fs(10) + ";"
                                       "  font-weight:700; letter-spacing:1.2px; background:transparent;"
                                       "  padding:2px 6px; }"
 
                                       // RPC chip
-                                      "QLabel#holdingsBarRpcChip { color:%3; font-family:%4; font-size:9px;"
+                                      "QLabel#holdingsBarRpcChip { color:%3; font-family:%4; font-size:" + fincept::ui::fs(9) + ";"
                                       "  font-weight:700; letter-spacing:1.2px; background:%10;"
                                       "  border:1px solid %2; padding:2px 6px; }")
                            .arg(BG_SURFACE(),     // %1

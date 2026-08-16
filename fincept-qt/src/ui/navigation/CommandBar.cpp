@@ -40,7 +40,7 @@ static QString input_ss() {
                    "  color:%2;"
                    "  border:1px solid %3;"
                    "  padding:2px 8px 2px 24px;"
-                   "  font-size:12px;"
+                   "  font-size:" + fincept::ui::fs(12) + ";"
                    "  font-family:'Consolas',monospace;"
                    "}"
                    "QLineEdit:focus{"
@@ -424,14 +424,14 @@ QVector<ScreenCommand> CommandBar::search(const QString& query) const {
 CommandBar::CommandBar(QWidget* parent) : QWidget(parent) {
     build_commands();
     build_asset_types();
-    setFixedHeight(ui::scaled_px(32));
+    setFixedHeight(fincept::ui::scaled_px(32));
 
     auto* hl = new QHBoxLayout(this);
     hl->setContentsMargins(0, 4, 0, 4);
     hl->setSpacing(0);
 
     input_ = new QLineEdit(this);
-    input_->setFixedHeight(ui::scaled_px(24));
+    input_->setFixedHeight(fincept::ui::scaled_px(24));
     input_->setPlaceholderText(tr("> Enter Command or /type ..."));
     input_->setStyleSheet(input_ss());
     input_->installEventFilter(this);

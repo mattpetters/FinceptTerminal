@@ -12,7 +12,7 @@
 namespace fincept::screens {
 
 PortfolioStatusBar::PortfolioStatusBar(QWidget* parent) : QWidget(parent) {
-    setFixedHeight(ui::scaled_px(24));
+    setFixedHeight(fincept::ui::scaled_px(24));
     setObjectName("portfolioStatusBar");
     setStyleSheet(QString("#portfolioStatusBar { background:%1; border-top:1px solid %2; }")
                       .arg(ui::colors::BG_BASE(), ui::colors::BORDER_DIM()));
@@ -23,7 +23,7 @@ PortfolioStatusBar::PortfolioStatusBar(QWidget* parent) : QWidget(parent) {
 
     auto make_label = [&](const char* color, bool bold = false) {
         auto* lbl = new QLabel;
-        lbl->setStyleSheet(QString("color:%1; font-size:10px; font-weight:%2; letter-spacing:0.3px;")
+        lbl->setStyleSheet(QString("color:%1; font-size:" + fincept::ui::fs(10) + "; font-weight:%2; letter-spacing:0.3px;")
                                .arg(color)
                                .arg(bold ? 700 : 400));
         layout->addWidget(lbl);
@@ -32,7 +32,7 @@ PortfolioStatusBar::PortfolioStatusBar(QWidget* parent) : QWidget(parent) {
 
     auto add_divider = [&]() {
         auto* sep = new QLabel(" | ");
-        sep->setStyleSheet(QString("color:%1; font-size:10px;").arg(ui::colors::BORDER_MED()));
+        sep->setStyleSheet(QString("color:%1; font-size:" + fincept::ui::fs(10) + ";").arg(ui::colors::BORDER_MED()));
         layout->addWidget(sep);
     };
 
@@ -108,7 +108,7 @@ void PortfolioStatusBar::set_feed_state(bool live, const QString& detail) {
     if (!live_label_)
         return;
     live_label_->setText(QString("● ") + (live ? tr("LIVE") : tr("STALE")));
-    live_label_->setStyleSheet(QString("color:%1; font-size:10px; font-weight:700; letter-spacing:0.3px;")
+    live_label_->setStyleSheet(QString("color:%1; font-size:" + fincept::ui::fs(10) + "; font-weight:700; letter-spacing:0.3px;")
                                    .arg(live ? ui::colors::POSITIVE() : ui::colors::NEGATIVE()));
     live_label_->setToolTip(detail.isEmpty()
                                 ? (live ? tr("Market data refreshed successfully.")
@@ -134,7 +134,7 @@ void PortfolioStatusBar::set_summary(const portfolio::PortfolioSummary& s) {
 
     double pnl = s.total_unrealized_pnl;
     pnl_label_->setText(tr("P&L %1%2").arg(pnl >= 0 ? "+" : "").arg(fmt(pnl)));
-    pnl_label_->setStyleSheet(QString("color:%1; font-size:10px; font-weight:600;")
+    pnl_label_->setStyleSheet(QString("color:%1; font-size:" + fincept::ui::fs(10) + "; font-weight:600;")
                                   .arg(pnl >= 0 ? ui::colors::POSITIVE() : ui::colors::NEGATIVE()));
 }
 

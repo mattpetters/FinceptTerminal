@@ -7,6 +7,7 @@
 #include <QPainterPath>
 
 #include <cmath>
+#include "ui/theme/Theme.h"
 
 namespace fincept::ui {
 
@@ -97,7 +98,7 @@ void LoadingOverlay::paintEvent(QPaintEvent*) {
         // user reported. current_font() returns a QFont built via
         // setFamilies() so Qt resolves the first available monospace.
         QFont f = ThemeManager::instance().current_font();
-        f.setPixelSize(10);
+        f.setPixelSize(fincept::ui::scaled_px(10));
         f.setBold(true);
         p.setFont(f);
         QRect text_rect(0, base_y + 14, width(), 24);

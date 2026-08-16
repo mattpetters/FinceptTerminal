@@ -140,7 +140,7 @@ void PythonEnvSection::build_ui() {
 
     auto* warn_icon = new QLabel("⚠", this);
     warn_icon->setStyleSheet(
-        QString("color:%1;font-size:14px;background:transparent;font-weight:bold;").arg(ui::colors::AMBER()));
+        QString("color:%1;font-size:" + fincept::ui::fs(14) + ";background:transparent;font-weight:bold;").arg(ui::colors::AMBER()));
     warn_layout->addWidget(warn_icon);
 
     warn_text_ = new QLabel(
@@ -149,7 +149,7 @@ void PythonEnvSection::build_ui() {
            "Incompatible version changes can cause analytics scripts to crash or produce incorrect results."),
         this);
     warn_text_->setWordWrap(true);
-    warn_text_->setStyleSheet(QString("color:%1;background:transparent;font-size:11px;").arg(ui::colors::AMBER()));
+    warn_text_->setStyleSheet(QString("color:%1;background:transparent;font-size:" + fincept::ui::fs(11) + ";").arg(ui::colors::AMBER()));
     warn_layout->addWidget(warn_text_, 1);
 
     root->addWidget(warn_frame);
@@ -163,7 +163,7 @@ void PythonEnvSection::build_ui() {
 
     search_input_ = new QLineEdit(this);
     search_input_->setPlaceholderText(tr("Filter packages..."));
-    search_input_->setFixedWidth(ui::scaled_px(200));
+    search_input_->setFixedWidth(fincept::ui::scaled_px(200));
     search_input_->setStyleSheet(input_ss());
     thl->addWidget(search_input_);
 
@@ -205,9 +205,9 @@ void PythonEnvSection::build_ui() {
                 "QCheckBox#pkgChk::indicator{width:13px;height:13px;}"
                 "QCheckBox#pkgChk::indicator:unchecked{border:1px solid %1;background:%2;}"
                 "QCheckBox#pkgChk::indicator:checked{border:1px solid %3;background:%3;}"
-                "QPushButton#pkgInstall{background:%3;color:%4;border:none;font-size:10px;font-weight:700;}"
+                "QPushButton#pkgInstall{background:%3;color:%4;border:none;font-size:" + fincept::ui::fs(10) + ";font-weight:700;}"
                 "QPushButton#pkgInstall:hover{background:%5;}"
-                "QPushButton#pkgUpgrade{background:transparent;color:%6;border:1px solid %7;font-size:10px;}"
+                "QPushButton#pkgUpgrade{background:transparent;color:%6;border:1px solid %7;font-size:" + fincept::ui::fs(10) + ";}"
                 "QPushButton#pkgUpgrade:hover{background:%2;}")
             .arg(ui::colors::BORDER_BRIGHT(), ui::colors::BG_RAISED(), ui::colors::AMBER(), ui::colors::BG_BASE(),
                  ui::colors::AMBER_DIM(), ui::colors::TEXT_SECONDARY(), ui::colors::BORDER_DIM()));
@@ -255,14 +255,14 @@ void PythonEnvSection::build_ui() {
     install_bar_->setRange(0, 100);
     install_bar_->setValue(0);
     install_bar_->setTextVisible(false);
-    install_bar_->setFixedHeight(ui::scaled_px(6));
+    install_bar_->setFixedHeight(fincept::ui::scaled_px(6));
     install_bar_->setStyleSheet(progress_ss());
     install_bar_->setVisible(false);
     root->addWidget(install_bar_);
 
     install_log_ = new QLabel(this);
     install_log_->setStyleSheet(
-        QString("color:%1;background:transparent;font-size:10px;").arg(ui::colors::TEXT_TERTIARY()));
+        QString("color:%1;background:transparent;font-size:" + fincept::ui::fs(10) + ";").arg(ui::colors::TEXT_TERTIARY()));
     install_log_->setVisible(false);
     root->addWidget(install_log_);
 
@@ -582,7 +582,7 @@ void PythonEnvSection::merge_and_populate_table() {
         // Col 6: action button (styling comes from the table-level stylesheet)
         auto* btn = new QPushButton(row.missing ? tr("Install") : tr("Upgrade"), this);
         btn->setObjectName(row.missing ? QStringLiteral("pkgInstall") : QStringLiteral("pkgUpgrade"));
-        btn->setFixedHeight(ui::scaled_px(22));
+        btn->setFixedHeight(fincept::ui::scaled_px(22));
         btn->setCursor(Qt::PointingHandCursor);
         connect(btn, &QPushButton::clicked, this, [this, i]() { on_row_action_clicked(i); });
         pkg_table_->setCellWidget(i, 6, btn);

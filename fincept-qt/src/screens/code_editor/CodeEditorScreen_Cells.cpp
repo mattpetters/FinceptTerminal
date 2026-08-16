@@ -94,7 +94,7 @@ void CellWidget::build_ui() {
 
     // ── Gutter ──
     gutter_ = new QWidget(cell_row);
-    gutter_->setFixedWidth(ui::scaled_px(56));
+    gutter_->setFixedWidth(fincept::ui::scaled_px(56));
     gutter_->setStyleSheet(QString("background:%1;").arg(colors::BG_RAISED()));
     auto* gutter_layout = new QVBoxLayout(gutter_);
     gutter_layout->setContentsMargins(0, 4, 6, 2);
@@ -111,7 +111,7 @@ void CellWidget::build_ui() {
 
     gutter_type_ = new QLabel("PY", gutter_);
     gutter_type_->setAlignment(Qt::AlignRight);
-    gutter_type_->setStyleSheet(QString("color:%1; font-family:%2; font-size:10px; font-weight:600;"
+    gutter_type_->setStyleSheet(QString("color:%1; font-family:%2; font-size:" + fincept::ui::fs(10) + "; font-weight:600;"
                                         " letter-spacing:0.5px; background:transparent;")
                                     .arg(colors::TEXT_DIM(), fonts::DATA_FAMILY));
     gutter_layout->addWidget(gutter_type_);
@@ -127,7 +127,7 @@ void CellWidget::build_ui() {
 
     // Toolbar — always occupies 24px to prevent layout shift; buttons hide/show
     toolbar_ = new QWidget(editor_container_);
-    toolbar_->setFixedHeight(ui::scaled_px(24));
+    toolbar_->setFixedHeight(fincept::ui::scaled_px(24));
     toolbar_->setStyleSheet(QString("background:%1;").arg(colors::BG_RAISED()));
     auto* tb_layout = new QHBoxLayout(toolbar_);
     tb_layout->setContentsMargins(8, 0, 8, 0);
@@ -135,7 +135,7 @@ void CellWidget::build_ui() {
 
     auto make_tool_btn = [&](const QString& text, const QString& fg_color) -> QPushButton* {
         auto* btn = new QPushButton(text, toolbar_);
-        btn->setFixedHeight(ui::scaled_px(20));
+        btn->setFixedHeight(fincept::ui::scaled_px(20));
         btn->setCursor(Qt::PointingHandCursor);
         btn->setAccessibleName(text); // two-letter labels are opaque to a screen reader alone
         btn->setVisible(false);       // hidden until hover
@@ -247,7 +247,7 @@ void CellWidget::build_ui() {
     output_row_layout->setSpacing(0);
 
     auto* output_gutter = new QWidget(output_row);
-    output_gutter->setFixedWidth(ui::scaled_px(56));
+    output_gutter->setFixedWidth(fincept::ui::scaled_px(56));
     output_row_layout->addWidget(output_gutter);
 
     output_area_ = new QWidget(output_row);
@@ -257,11 +257,11 @@ void CellWidget::build_ui() {
 
     // Output header with collapse toggle
     output_toggle_ = new QPushButton(tr("OUTPUT"), output_area_);
-    output_toggle_->setFixedHeight(ui::scaled_px(22));
+    output_toggle_->setFixedHeight(fincept::ui::scaled_px(22));
     output_toggle_->setCursor(Qt::PointingHandCursor);
     output_toggle_->setStyleSheet(
         QString("QPushButton { background:%1; color:%2; border:none; border-left:3px solid %3;"
-                " font-family:%4; font-size:10px; font-weight:700; letter-spacing:0.5px;"
+                " font-family:%4; font-size:" + fincept::ui::fs(10) + "; font-weight:700; letter-spacing:0.5px;"
                 " padding:0 10px; text-align:left; }"
                 "QPushButton:hover { background:%5; }")
             .arg(colors::BG_RAISED(), colors::POSITIVE(), colors::BORDER_DIM(), fonts::DATA_FAMILY,
@@ -290,7 +290,7 @@ void CellWidget::build_ui() {
 
     // ── Insert-below: always-visible dim "+" centered between cells ──
     insert_hint_ = new QWidget(this);
-    insert_hint_->setFixedHeight(ui::scaled_px(20));
+    insert_hint_->setFixedHeight(fincept::ui::scaled_px(20));
     auto* insert_layout = new QHBoxLayout(insert_hint_);
     insert_layout->setContentsMargins(56, 0, 0, 0);
     insert_layout->setSpacing(0);
@@ -301,10 +301,10 @@ void CellWidget::build_ui() {
     insert_layout->addWidget(insert_line, 1);
 
     auto* insert_btn = new QPushButton("+", insert_hint_);
-    insert_btn->setFixedSize(ui::scaled_px(32), ui::scaled_px(18));
+    insert_btn->setFixedSize(fincept::ui::scaled_px(32), fincept::ui::scaled_px(18));
     insert_btn->setCursor(Qt::PointingHandCursor);
     insert_btn->setObjectName("insertBtn");
-    insert_btn->setStyleSheet(QString("QPushButton { color:%1; font-family:%2; font-size:12px; font-weight:700;"
+    insert_btn->setStyleSheet(QString("QPushButton { color:%1; font-family:%2; font-size:" + fincept::ui::fs(12) + "; font-weight:700;"
                                       " background:%3; border:1px solid %4; }"
                                       "QPushButton:hover { background:%5; color:%6; border-color:%5; }")
                                   .arg(colors::TEXT_DIM(), fonts::DATA_FAMILY, colors::BG_SURFACE(),
@@ -589,12 +589,12 @@ void CellWidget::update_gutter() {
     if (cell_type_ == "markdown") {
         gutter_type_->setText("MD");
         gutter_type_->setStyleSheet(
-            QString("color:%1; font-family:%2; font-size:10px; font-weight:600; letter-spacing:0.5px;")
+            QString("color:%1; font-family:%2; font-size:" + fincept::ui::fs(10) + "; font-weight:600; letter-spacing:0.5px;")
                 .arg(colors::INFO(), fonts::DATA_FAMILY));
     } else {
         gutter_type_->setText("PY");
         gutter_type_->setStyleSheet(
-            QString("color:%1; font-family:%2; font-size:10px; font-weight:600; letter-spacing:0.5px;")
+            QString("color:%1; font-family:%2; font-size:" + fincept::ui::fs(10) + "; font-weight:600; letter-spacing:0.5px;")
                 .arg(colors::TEXT_DIM(), fonts::DATA_FAMILY));
     }
 }
@@ -605,8 +605,8 @@ void CellWidget::render_markdown() {
         md_preview_->setHtml(
             QString("<p style='color:%1; font-style:italic;'>%2</p>")
                 .arg(colors::TEXT_TERTIARY(), tr("Empty markdown cell — click to edit").toHtmlEscaped()));
-        md_preview_->setMinimumHeight(ui::scaled_px(48));
-        md_preview_->setMaximumHeight(ui::scaled_px(48));
+        md_preview_->setMinimumHeight(fincept::ui::scaled_px(48));
+        md_preview_->setMaximumHeight(fincept::ui::scaled_px(48));
         return;
     }
 
@@ -616,13 +616,13 @@ void CellWidget::render_markdown() {
     html +=
         QString("<style>"
                 "body { color:%1; font-family:%2; font-size:%3px; }"
-                "h1 { color:%4; font-size:20px; font-weight:700; margin:8px 0 4px; border-bottom:1px solid %5; "
+                "h1 { color:%4; font-size:" + fincept::ui::fs(20) + "; font-weight:700; margin:8px 0 4px; border-bottom:1px solid %5; "
                 "padding-bottom:4px; }"
-                "h2 { color:%4; font-size:17px; font-weight:700; margin:8px 0 4px; }"
-                "h3 { color:%4; font-size:15px; font-weight:700; margin:6px 0 3px; }"
-                "h4 { color:%6; font-size:14px; font-weight:600; margin:4px 0 2px; }"
+                "h2 { color:%4; font-size:" + fincept::ui::fs(17) + "; font-weight:700; margin:8px 0 4px; }"
+                "h3 { color:%4; font-size:" + fincept::ui::fs(15) + "; font-weight:700; margin:6px 0 3px; }"
+                "h4 { color:%6; font-size:" + fincept::ui::fs(14) + "; font-weight:600; margin:4px 0 2px; }"
                 "code { background:%7; color:%4; padding:2px 4px; font-family:%2; }"
-                "pre { background:%7; color:%1; padding:8px; font-family:%2; font-size:13px;"
+                "pre { background:%7; color:%1; padding:8px; font-family:%2; font-size:" + fincept::ui::fs(13) + ";"
                 "      border-left:2px solid %5; margin:6px 0; }"
                 "a { color:%8; }"
                 "strong { color:%1; font-weight:700; }"

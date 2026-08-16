@@ -6,6 +6,7 @@
 
 #include <md4c-html.h>
 #include <string>
+#include "ui/theme/Theme.h"
 
 namespace fincept::ui {
 
@@ -52,7 +53,7 @@ tr:nth-child(even) td { background:#0d0d0d; }
 hr    { border:none; border-top:1px solid #1a1a1a; margin:8px 0; }
 </style>
 )");
-    return kStyle + body;
+    return fincept::ui::scale_qss_font_sizes(kStyle) + body;
 }
 
 // ── Public API ────────────────────────────────────────────────────────────────

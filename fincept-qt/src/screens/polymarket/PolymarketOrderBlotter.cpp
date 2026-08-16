@@ -73,7 +73,7 @@ PolymarketOrderBlotter::PolymarketOrderBlotter(QWidget* parent) : QWidget(parent
     vl->setSpacing(0);
 
     auto* header_bar = new QWidget(this);
-    header_bar->setFixedHeight(ui::scaled_px(30));
+    header_bar->setFixedHeight(fincept::ui::scaled_px(30));
     header_bar->setStyleSheet(
         QString("background: %1; border-bottom: 1px solid %2;").arg(colors::BG_RAISED(), colors::BORDER_DIM()));
     auto* hhl = new QHBoxLayout(header_bar);
@@ -81,7 +81,7 @@ PolymarketOrderBlotter::PolymarketOrderBlotter(QWidget* parent) : QWidget(parent
     hhl->setSpacing(8);
 
     title_label_ = new QLabel(tr("OPEN ORDERS"), header_bar);
-    title_label_->setStyleSheet(QString("color: %1; font-size: 9px; font-weight: 700; background: transparent; "
+    title_label_->setStyleSheet(QString("color: %1; font-size:" + fincept::ui::fs(9) + "; font-weight: 700; background: transparent; "
                                         "letter-spacing: 0.8px;")
                                     .arg(colors::TEXT_SECONDARY()));
     hhl->addWidget(title_label_);
@@ -93,7 +93,7 @@ PolymarketOrderBlotter::PolymarketOrderBlotter(QWidget* parent) : QWidget(parent
     cancel_all_btn->setCursor(Qt::PointingHandCursor);
     cancel_all_btn->setStyleSheet(
         QString("QPushButton { background: transparent; color: %1; "
-                "  border: 1px solid %1; padding: 2px 8px; font-size: 9px; font-weight: 700; }"
+                "  border: 1px solid %1; padding: 2px 8px; font-size:" + fincept::ui::fs(9) + "; font-weight: 700; }"
                 "QPushButton:hover { background: rgba(239,68,68,0.15); }"
                 "QPushButton:disabled { color: %2; border-color: %2; }")
             .arg(colors::NEGATIVE(), colors::TEXT_DIM()));
@@ -128,20 +128,20 @@ void PolymarketOrderBlotter::apply_table_style() {
     // here reach them — that replaces two setStyleSheet() calls per row (a
     // full CSS reparse each) on every set_orders()/update_order() rebuild.
     table_->setStyleSheet(
-        QString("QTableWidget { background: %1; color: %2; border: none; font-size: 10px; }"
+        QString("QTableWidget { background: %1; color: %2; border: none; font-size:" + fincept::ui::fs(10) + "; }"
                 "QTableWidget::item { padding: 3px 8px; border-bottom: 1px solid %3; }"
                 "QTableWidget::item:selected { background: %4; color: %2; }"
                 "QHeaderView::section { background: %5; color: %6; border: none;"
                 "  border-bottom: 1px solid %3; padding: 5px 8px;"
-                "  font-size: 8px; font-weight: 700; letter-spacing: 0.5px; }"
+                "  font-size:" + fincept::ui::fs(8) + "; font-weight: 700; letter-spacing: 0.5px; }"
                 "QScrollBar:vertical { background: %1; width: 4px; border: none; }"
                 "QScrollBar::handle:vertical { background: %3; min-height: 20px; }"
                 "QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical { height: 0; }"
                 "QPushButton#blotterRowRefresh { background: transparent; color: %6; border: 1px solid %3;"
-                "  font-size: 11px; }"
+                "  font-size:" + fincept::ui::fs(11) + "; }"
                 "QPushButton#blotterRowRefresh:hover { color: %7; border-color: %7; }"
                 "QPushButton#blotterRowCancel { background: transparent; color: %8; border: 1px solid %8;"
-                "  font-size: 11px; }"
+                "  font-size:" + fincept::ui::fs(11) + "; }"
                 "QPushButton#blotterRowCancel:hover { background: rgba(239,68,68,0.15); }")
             .arg(colors::BG_BASE(), colors::TEXT_PRIMARY(), colors::BORDER_DIM(), colors::BG_HOVER(),
                  colors::BG_RAISED(), colors::TEXT_SECONDARY(), presentation_.accent.name(), colors::NEGATIVE()));
@@ -260,7 +260,7 @@ void PolymarketOrderBlotter::install_row_controls(int row, const OpenOrder& orde
     // via these object names — no per-row setStyleSheet.
     auto* refresh_btn = new QPushButton(QStringLiteral("↻"), host);
     refresh_btn->setObjectName(QStringLiteral("blotterRowRefresh"));
-    refresh_btn->setFixedSize(ui::scaled_px(22), ui::scaled_px(20));
+    refresh_btn->setFixedSize(fincept::ui::scaled_px(22), fincept::ui::scaled_px(20));
     refresh_btn->setCursor(Qt::PointingHandCursor);
     refresh_btn->setToolTip(tr("Refresh order state"));
     refresh_btn->setAccessibleName(tr("Refresh order %1").arg(order.order_id));
@@ -270,7 +270,7 @@ void PolymarketOrderBlotter::install_row_controls(int row, const OpenOrder& orde
 
     auto* cancel_btn = new QPushButton(QStringLiteral("✕"), host);
     cancel_btn->setObjectName(QStringLiteral("blotterRowCancel"));
-    cancel_btn->setFixedSize(ui::scaled_px(22), ui::scaled_px(20));
+    cancel_btn->setFixedSize(fincept::ui::scaled_px(22), fincept::ui::scaled_px(20));
     cancel_btn->setCursor(Qt::PointingHandCursor);
     // Spell out exactly which order the ✕ targets — the row's own id, not the
     // selected row's.

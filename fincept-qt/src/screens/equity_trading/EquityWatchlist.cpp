@@ -61,7 +61,7 @@ EquityWatchlist::EquityWatchlist(QWidget* parent) : QWidget(parent) {
     // Header — named-watchlist switcher (combo) + manage menu + symbol count
     auto* header = new QWidget(this);
     header->setObjectName("eqWatchlistHeader");
-    header->setFixedHeight(ui::scaled_px(30));
+    header->setFixedHeight(fincept::ui::scaled_px(30));
     auto* h_layout = new QHBoxLayout(header);
     h_layout->setContentsMargins(6, 2, 6, 2);
     h_layout->setSpacing(4);
@@ -92,13 +92,13 @@ EquityWatchlist::EquityWatchlist(QWidget* parent) : QWidget(parent) {
     filter_edit_ = new QLineEdit;
     filter_edit_->setObjectName("eqWatchlistSearch");
     filter_edit_->setPlaceholderText(tr("Filter..."));
-    filter_edit_->setFixedHeight(ui::scaled_px(26));
+    filter_edit_->setFixedHeight(fincept::ui::scaled_px(26));
     connect(filter_edit_, &QLineEdit::textChanged, this, &EquityWatchlist::on_filter_changed);
     layout->addWidget(filter_edit_);
 
     // Add-symbol row
     auto* add_row = new QWidget(this);
-    add_row->setFixedHeight(ui::scaled_px(28));
+    add_row->setFixedHeight(fincept::ui::scaled_px(28));
     auto* add_layout = new QHBoxLayout(add_row);
     add_layout->setContentsMargins(4, 1, 4, 1);
     add_layout->setSpacing(3);
@@ -106,7 +106,7 @@ EquityWatchlist::EquityWatchlist(QWidget* parent) : QWidget(parent) {
     add_edit_ = new QLineEdit;
     add_edit_->setObjectName("eqWatchlistAddEdit");
     add_edit_->setPlaceholderText(tr("Add symbol..."));
-    add_edit_->setFixedHeight(ui::scaled_px(22));
+    add_edit_->setFixedHeight(fincept::ui::scaled_px(22));
     connect(add_edit_, &QLineEdit::textChanged, this, &EquityWatchlist::on_add_text_changed);
     connect(add_edit_, &QLineEdit::returnPressed, this, &EquityWatchlist::on_add_symbol_entered);
 
@@ -182,7 +182,7 @@ EquityWatchlist::EquityWatchlist(QWidget* parent) : QWidget(parent) {
 
     add_btn_ = new QPushButton("+");
     add_btn_->setObjectName("eqWatchlistAddBtn");
-    add_btn_->setFixedSize(ui::scaled_px(22), ui::scaled_px(22));
+    add_btn_->setFixedSize(fincept::ui::scaled_px(22), fincept::ui::scaled_px(22));
     add_btn_->setCursor(Qt::PointingHandCursor);
     connect(add_btn_, &QPushButton::clicked, this, &EquityWatchlist::on_add_symbol_entered);
 

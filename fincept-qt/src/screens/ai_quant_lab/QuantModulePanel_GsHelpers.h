@@ -34,11 +34,11 @@ inline QWidget* gs_make_card(const QString& label, const QString& value, QWidget
     cvl->setContentsMargins(10, 6, 10, 6);
     cvl->setSpacing(2);
     auto* l = new QLabel(label, card);
-    l->setStyleSheet(QString("color:%1; font-size:9px; font-weight:700; letter-spacing:0.5px; background:transparent;")
+    l->setStyleSheet(QString("color:%1; font-size:" + fincept::ui::fs(9) + "; font-weight:700; letter-spacing:0.5px; background:transparent;")
                          .arg(ui::colors::TEXT_TERTIARY()));
     auto* v = new QLabel(value, card);
     v->setStyleSheet(
-        QString("color:%1; font-size:13px; font-weight:700; font-family:'Courier New'; background:transparent;")
+        QString("color:%1; font-size:" + fincept::ui::fs(13) + "; font-weight:700; font-family:'Courier New'; background:transparent;")
             .arg(value_color.isEmpty() ? QString(ui::colors::TEXT_PRIMARY()) : value_color));
     cvl->addWidget(l);
     cvl->addWidget(v);
@@ -103,7 +103,7 @@ inline QString format_val(const QJsonValue& val) {
 // Build a section header strip ("RISK METRICS  |  252 obs").
 inline QLabel* gs_section_header(const QString& text, const QString& accent) {
     auto* lbl = new QLabel(text);
-    lbl->setStyleSheet(QString("color:%1; font-weight:700; font-size:10px; letter-spacing:1px;"
+    lbl->setStyleSheet(QString("color:%1; font-weight:700; font-size:" + fincept::ui::fs(10) + "; letter-spacing:1px;"
                                "padding:6px 10px; background:%2; border-left:3px solid %1;")
                            .arg(accent, ui::colors::BG_RAISED()));
     return lbl;

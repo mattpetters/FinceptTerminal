@@ -3,13 +3,14 @@
 // Substituted with .arg() at runtime so colour tokens stay live.
 
 #include <QString>
+#include "ui/theme/Theme.h"
 
 namespace fincept::screens::datasources {
 
 // Shared stylesheet for all tab views. Call with .arg(col::BG_BASE,
 // col::BG_SURFACE, ...) — the placeholder indices match the original
 // inline definition (see DataSourcesScreen::apply_screen_styles).
-inline const QString& screen_stylesheet() {
+inline QString screen_stylesheet() {
     static const QString kScreenStylesheet = R"(
     * { font-family: 'Consolas','Courier New',monospace; }
 
@@ -272,7 +273,9 @@ inline const QString& screen_stylesheet() {
     QScrollBar::handle:horizontal { background: %7; min-width: 20px; }
     QScrollBar::add-line:horizontal, QScrollBar::sub-line:horizontal { width: 0; }
 )";
-    return kScreenStylesheet;
+    // Rescaled per call: the literal is static, but the user's font size
+    // can change at runtime, so the scaling must not be baked in once.
+    return fincept::ui::scale_qss_font_sizes(kScreenStylesheet);
 }
 
 } // namespace fincept::screens::datasources

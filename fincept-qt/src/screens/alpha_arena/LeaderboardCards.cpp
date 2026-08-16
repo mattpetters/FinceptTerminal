@@ -31,7 +31,7 @@ QPushButton* icon_btn(const QString& glyph, const QString& tip, const char* kind
     b->setToolTip(tip);
     b->setAccessibleName(tip);
     b->setCursor(Qt::PointingHandCursor);
-    b->setFixedSize(ui::scaled_px(20), ui::scaled_px(18));
+    b->setFixedSize(fincept::ui::scaled_px(20), fincept::ui::scaled_px(18));
     b->setFlat(true);
     b->setObjectName(QStringLiteral("arenaActBtn"));
     b->setProperty("act", QString::fromLatin1(kind));
@@ -61,14 +61,14 @@ LeaderboardCards::LeaderboardCards(QWidget* parent) : QWidget(parent) {
     table_->setSortingEnabled(false); // caller order = rank (sorted by equity)
     // Includes the ACT cell-widget rules — cell widgets are descendants of the
     // table, so this one stylesheet covers every row's buttons and container.
-    table_->setStyleSheet("QTableWidget{background:#0D0D0D;border:none;font-size:11px;"
+    table_->setStyleSheet("QTableWidget{background:#0D0D0D;border:none;font-size:" + fincept::ui::fs(11) + ";"
                           " font-family:'Consolas','Courier New',monospace;}"
                           "QTableWidget::item{padding:0 6px;border-bottom:1px solid #1C1C1C;}"
                           "QHeaderView::section{background:#141414;color:#777;border:none;"
-                          " border-bottom:1px solid #2A2A2A;padding:2px 6px;font-size:10px;font-weight:700;}"
+                          " border-bottom:1px solid #2A2A2A;padding:2px 6px;font-size:" + fincept::ui::fs(10) + ";font-weight:700;}"
                           "QWidget#arenaAct{background:#0D0D0D;}"
                           "QWidget#arenaAct[sel=\"true\"]{background:#1F1A10;}"
-                          "QPushButton#arenaActBtn{background:transparent;border:none;font-size:11px;padding:0;}"
+                          "QPushButton#arenaActBtn{background:transparent;border:none;font-size:" + fincept::ui::fs(11) + ";padding:0;}"
                           "QPushButton#arenaActBtn:hover{background:#2A2A2A;}"
                           "QPushButton#arenaActBtn[act=\"halt\"]{color:#E0A800;}"
                           "QPushButton#arenaActBtn[act=\"resume\"]{color:#26A65B;}"

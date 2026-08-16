@@ -97,7 +97,7 @@ CryptoOrderBook::CryptoOrderBook(QWidget* parent) : QWidget(parent) {
     for (int i = 0; i < 4; ++i) {
         mode_btns_[i] = new QPushButton(mode_labels[i]);
         mode_btns_[i]->setObjectName("cryptoObModeBtn");
-        mode_btns_[i]->setFixedHeight(ui::scaled_px(22));
+        mode_btns_[i]->setFixedHeight(fincept::ui::scaled_px(22));
         mode_btns_[i]->setCursor(Qt::PointingHandCursor);
         if (i == 0)
             mode_btns_[i]->setProperty("active", true);
@@ -118,7 +118,7 @@ CryptoOrderBook::CryptoOrderBook(QWidget* parent) : QWidget(parent) {
     // The rest is custom-painted
     layout->addStretch(1);
 
-    setMinimumHeight(ui::scaled_px(200));
+    setMinimumHeight(fincept::ui::scaled_px(200));
 
     // Coalesce repaint: max 20fps instead of per-message
     repaint_timer_ = new QTimer(this);

@@ -26,7 +26,7 @@ ChatSessionPanel::ChatSessionPanel(QWidget* parent) : QWidget(parent) {
 }
 
 void ChatSessionPanel::build_ui() {
-    setFixedWidth(ui::scaled_px(240));
+    setFixedWidth(fincept::ui::scaled_px(240));
     setStyleSheet(
         QString("background:%1;border-right:1px solid %2;").arg(ui::colors::BG_SURFACE(), ui::colors::BORDER_DIM()));
 
@@ -38,7 +38,7 @@ void ChatSessionPanel::build_ui() {
     auto* header_row = new QHBoxLayout;
     header_row->setSpacing(4);
     title_lbl_ = new QLabel(tr("CONVERSATIONS"));
-    title_lbl_->setStyleSheet(QString("color:%1;font-size:11px;font-weight:700;"
+    title_lbl_->setStyleSheet(QString("color:%1;font-size:" + fincept::ui::fs(11) + ";font-weight:700;"
                                       "font-family:'Consolas','Courier New',monospace;"
                                       "background:transparent;letter-spacing:1px;")
                                   .arg(ui::colors::AMBER()));
@@ -46,12 +46,12 @@ void ChatSessionPanel::build_ui() {
     header_row->addStretch();
 
     exit_btn_ = new QPushButton(tr("TERMINAL"));
-    exit_btn_->setFixedHeight(ui::scaled_px(20));
+    exit_btn_->setFixedHeight(fincept::ui::scaled_px(20));
     exit_btn_->setCursor(Qt::PointingHandCursor);
     exit_btn_->setToolTip(tr("Switch to Terminal Mode (F9)"));
     exit_btn_->setSizePolicy(QSizePolicy::Fixed, QSizePolicy::Fixed);
     exit_btn_->setStyleSheet(QString("QPushButton{background:transparent;color:%1;border:1px solid %2;"
-                                     "padding:0 8px;font-weight:700;font-size:10px;"
+                                     "padding:0 8px;font-weight:700;font-size:" + fincept::ui::fs(10) + ";"
                                      "font-family:'Consolas','Courier New',monospace;}"
                                      "QPushButton:hover{background:%2;color:%3;border-color:%1;}")
                                  .arg(ui::colors::AMBER(), ui::colors::AMBER_DIM(), ui::colors::TEXT_PRIMARY()));
@@ -62,9 +62,9 @@ void ChatSessionPanel::build_ui() {
     // Search
     search_edit_ = new QLineEdit;
     search_edit_->setPlaceholderText(tr("Search..."));
-    search_edit_->setFixedHeight(ui::scaled_px(28));
+    search_edit_->setFixedHeight(fincept::ui::scaled_px(28));
     search_edit_->setStyleSheet(QString("QLineEdit{background:%1;color:%2;border:1px solid %3;"
-                                        "border-radius:0px;padding:4px 8px;font-size:12px;"
+                                        "border-radius:0px;padding:4px 8px;font-size:" + fincept::ui::fs(12) + ";"
                                         "font-family:'Consolas','Courier New',monospace;}"
                                         "QLineEdit:focus{border:1px solid %4;}")
                                     .arg(ui::colors::BG_RAISED(), ui::colors::TEXT_PRIMARY(), ui::colors::BORDER_DIM(),
@@ -81,7 +81,7 @@ void ChatSessionPanel::build_ui() {
     // Session list
     session_list_ = new QListWidget;
     session_list_->setStyleSheet(QString("QListWidget{background:%1;border:none;color:%2;"
-                                         "font-size:12px;font-family:'Consolas','Courier New',monospace;outline:none;}"
+                                         "font-size:" + fincept::ui::fs(12) + ";font-family:'Consolas','Courier New',monospace;outline:none;}"
                                          "QListWidget::item{padding:6px 6px;border-bottom:1px solid %3;}"
                                          "QListWidget::item:selected{background:%3;color:%4;"
                                          "border-left:2px solid %4;}"
@@ -97,7 +97,7 @@ void ChatSessionPanel::build_ui() {
 
     // Stats label
     stats_lbl_ = new QLabel;
-    stats_lbl_->setStyleSheet(QString("color:%1;font-size:11px;font-family:'Consolas','Courier New',monospace;"
+    stats_lbl_->setStyleSheet(QString("color:%1;font-size:" + fincept::ui::fs(11) + ";font-family:'Consolas','Courier New',monospace;"
                                       "background:transparent;")
                                   .arg(ui::colors::TEXT_DIM()));
     stats_lbl_->setAlignment(Qt::AlignCenter);
@@ -107,9 +107,9 @@ void ChatSessionPanel::build_ui() {
     auto mk_btn = [](const QString& text, const QString& tip) -> QPushButton* {
         auto* btn = new QPushButton(text);
         btn->setToolTip(tip);
-        btn->setFixedHeight(ui::scaled_px(24));
+        btn->setFixedHeight(fincept::ui::scaled_px(24));
         btn->setStyleSheet(QString("QPushButton{background:%1;color:%2;border:1px solid %3;"
-                                   "border-radius:0px;font-size:11px;"
+                                   "border-radius:0px;font-size:" + fincept::ui::fs(11) + ";"
                                    "font-family:'Consolas','Courier New',monospace;}"
                                    "QPushButton:hover{background:%4;color:%5;border-color:%6;}"
                                    "QPushButton:disabled{color:%7;border-color:%1;}")

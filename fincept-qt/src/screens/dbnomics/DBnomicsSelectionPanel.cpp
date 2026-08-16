@@ -16,7 +16,7 @@ namespace {
 
 static QString kSpinStyle() {
     return QString("QLabel { color: %1; font-family: 'Consolas','Courier New',monospace;"
-                   " font-size: 11px; background: transparent; }")
+                   " font-size:" + fincept::ui::fs(11) + "; background: transparent; }")
         .arg(col::TEXT_TERTIARY());
 }
 
@@ -27,7 +27,7 @@ static QString kListStyle() {
                    "  background: %1; color: %2;"
                    "  border: none;"
                    "  font-family: 'Consolas','Courier New',monospace;"
-                   "  font-size: 11px; }"
+                   "  font-size:" + fincept::ui::fs(11) + "; }"
                    "QListWidget::item { padding: 3px 6px; border-bottom: 1px solid %3; }"
                    "QListWidget::item:hover { background: %4; color: %5; }"
                    "QListWidget::item:selected { background: rgba(217,119,6,0.15); color: %6; }")
@@ -39,7 +39,7 @@ static QString kInputStyle() {
     return QString("QLineEdit {"
                    "  background: %1; color: %2; border: 1px solid %3;"
                    "  padding: 4px 8px;"
-                   "  font-family: 'Consolas','Courier New',monospace; font-size: 11px; }"
+                   "  font-family: 'Consolas','Courier New',monospace; font-size:" + fincept::ui::fs(11) + "; }"
                    "QLineEdit:focus { border: 1px solid %4; }")
         .arg(col::BG_SURFACE(), col::TEXT_PRIMARY(), col::BORDER_MED(), col::AMBER());
 }
@@ -48,7 +48,7 @@ static QString kLoadMoreStyle() {
     return QString("QPushButton {"
                    "  background: transparent; color: %1;"
                    "  border: 1px solid %2; padding: 3px 8px;"
-                   "  font-family: 'Consolas','Courier New',monospace; font-size: 10px; }"
+                   "  font-family: 'Consolas','Courier New',monospace; font-size:" + fincept::ui::fs(10) + "; }"
                    "QPushButton:hover { color: %3; border-color: %3; }")
         .arg(col::TEXT_TERTIARY(), col::BORDER_DIM(), col::AMBER());
 }
@@ -59,7 +59,7 @@ namespace fincept::screens {
 
 static QLabel* make_spin_label(const QString& text, QWidget* parent) {
     auto* lbl = new QLabel(text, parent);
-    lbl->setFixedHeight(ui::scaled_px(80));
+    lbl->setFixedHeight(fincept::ui::scaled_px(80));
     lbl->setAlignment(Qt::AlignCenter);
     lbl->setStyleSheet(kSpinStyle());
     lbl->hide();
@@ -151,7 +151,7 @@ void DBnomicsSelectionPanel::retranslateUi() {
 
 QLabel* DBnomicsSelectionPanel::make_section_label(const QString& text) {
     auto* label = new QLabel(text);
-    label->setStyleSheet(QString("color: %1; font-size: 10px; font-weight: 700; "
+    label->setStyleSheet(QString("color: %1; font-size:" + fincept::ui::fs(10) + "; font-weight: 700; "
                                  "font-family: 'Consolas','Courier New',monospace; "
                                  "padding: 5px 8px; background: %2; "
                                  "border-bottom: 1px solid %3;")
@@ -172,7 +172,7 @@ QListWidget* DBnomicsSelectionPanel::make_styled_list(int fixed_height) {
 QPushButton* DBnomicsSelectionPanel::make_load_more_button() {
     auto* btn = new QPushButton(tr("LOAD MORE"));
     btn->setStyleSheet(kLoadMoreStyle());
-    btn->setFixedHeight(ui::scaled_px(22));
+    btn->setFixedHeight(fincept::ui::scaled_px(22));
     btn->hide();
     return btn;
 }
@@ -190,7 +190,7 @@ QWidget* DBnomicsSelectionPanel::build_search_section() {
 
     global_search_input_ = new QLineEdit(w);
     global_search_input_->setStyleSheet(kInputStyle());
-    global_search_input_->setFixedHeight(ui::scaled_px(28));
+    global_search_input_->setFixedHeight(fincept::ui::scaled_px(28));
     global_search_input_->setPlaceholderText(tr("Search providers, datasets..."));
     global_search_input_->setAccessibleName(tr("Global DBnomics search"));
     global_search_input_->setClearButtonEnabled(true);
@@ -265,7 +265,7 @@ QWidget* DBnomicsSelectionPanel::build_provider_section() {
 
     provider_filter_input_ = new QLineEdit(prov_content_);
     provider_filter_input_->setStyleSheet(kInputStyle());
-    provider_filter_input_->setFixedHeight(ui::scaled_px(26));
+    provider_filter_input_->setFixedHeight(fincept::ui::scaled_px(26));
     provider_filter_input_->setPlaceholderText(tr("Filter providers..."));
     provider_filter_input_->setAccessibleName(tr("Filter provider list"));
     provider_filter_input_->setClearButtonEnabled(true);
@@ -367,7 +367,7 @@ QWidget* DBnomicsSelectionPanel::build_series_section() {
 
     series_search_input_ = new QLineEdit(series_content_);
     series_search_input_->setStyleSheet(kInputStyle());
-    series_search_input_->setFixedHeight(ui::scaled_px(26));
+    series_search_input_->setFixedHeight(fincept::ui::scaled_px(26));
     series_search_input_->setPlaceholderText(tr("Search series..."));
     series_search_input_->setAccessibleName(tr("Search series within the selected dataset"));
     series_search_input_->setClearButtonEnabled(true);
@@ -412,11 +412,11 @@ QWidget* DBnomicsSelectionPanel::build_action_buttons() {
 
     // "ADD TO SINGLE VIEW" button — amber style
     add_single_btn_ = new QPushButton(tr("ADD TO SINGLE VIEW"));
-    add_single_btn_->setFixedHeight(ui::scaled_px(26));
+    add_single_btn_->setFixedHeight(fincept::ui::scaled_px(26));
     add_single_btn_->setStyleSheet(
         QString("QPushButton { background: rgba(217,119,6,0.1); color: %1; "
                 "border: 1px solid %2; padding: 3px 8px; "
-                "font-family: 'Consolas','Courier New',monospace; font-size: 10px; font-weight: 700; }"
+                "font-family: 'Consolas','Courier New',monospace; font-size:" + fincept::ui::fs(10) + "; font-weight: 700; }"
                 "QPushButton:hover { background: rgba(217,119,6,0.2); }")
             .arg(col::AMBER())
             .arg(col::AMBER_DIM()));
@@ -425,11 +425,11 @@ QWidget* DBnomicsSelectionPanel::build_action_buttons() {
 
     // "CLEAR ALL" button — red style
     clear_all_btn_ = new QPushButton(tr("CLEAR ALL"));
-    clear_all_btn_->setFixedHeight(ui::scaled_px(26));
+    clear_all_btn_->setFixedHeight(fincept::ui::scaled_px(26));
     clear_all_btn_->setStyleSheet(
         QString("QPushButton { background: rgba(220,38,38,0.1); color: %1; "
                 "border: 1px solid %2; padding: 3px 8px; "
-                "font-family: 'Consolas','Courier New',monospace; font-size: 10px; font-weight: 700; }"
+                "font-family: 'Consolas','Courier New',monospace; font-size:" + fincept::ui::fs(10) + "; font-weight: 700; }"
                 "QPushButton:hover { background: rgba(220,38,38,0.2); }")
             .arg(col::NEGATIVE())
             .arg("#7f1d1d"));
@@ -450,11 +450,11 @@ QWidget* DBnomicsSelectionPanel::build_comparison_slots_section() {
 
     // "+ ADD SLOT" button — green style
     add_slot_btn_ = new QPushButton(tr("+ ADD SLOT"));
-    add_slot_btn_->setFixedHeight(ui::scaled_px(24));
+    add_slot_btn_->setFixedHeight(fincept::ui::scaled_px(24));
     add_slot_btn_->setStyleSheet(
         QString("QPushButton { background: rgba(22,163,74,0.1); color: %1; "
                 "border: 1px solid rgba(22,163,74,0.4); padding: 3px 8px; "
-                "font-family: 'Consolas','Courier New',monospace; font-size: 10px; font-weight: 700; }"
+                "font-family: 'Consolas','Courier New',monospace; font-size:" + fincept::ui::fs(10) + "; font-weight: 700; }"
                 "QPushButton:hover { background: rgba(22,163,74,0.2); }")
             .arg(col::POSITIVE()));
     connect(add_slot_btn_, &QPushButton::clicked, this, [this]() { emit add_slot_clicked(); });
@@ -473,7 +473,7 @@ QWidget* DBnomicsSelectionPanel::build_comparison_slots_section() {
 // ── Main UI builder ──────────────────────────────────────────────────────────
 
 void DBnomicsSelectionPanel::build_ui() {
-    setFixedWidth(ui::scaled_px(280));
+    setFixedWidth(fincept::ui::scaled_px(280));
     setStyleSheet(QString("background: %1;").arg(col::BG_BASE()));
 
     auto* root_layout = new QVBoxLayout(this);
@@ -509,7 +509,7 @@ void DBnomicsSelectionPanel::build_ui() {
 
     // Status label — fixed outside scroll at bottom
     status_label_ = new QLabel(tr("Ready"));
-    status_label_->setStyleSheet(QString("color: %1; font-size: 10px; "
+    status_label_->setStyleSheet(QString("color: %1; font-size:" + fincept::ui::fs(10) + "; "
                                          "font-family: 'Consolas','Courier New',monospace; "
                                          "padding: 3px 8px; background: %2; "
                                          "border-top: 1px solid %3;")
@@ -539,7 +539,7 @@ void DBnomicsSelectionPanel::add_comparison_slot() {
     header_layout->setSpacing(4);
 
     auto* slot_label = new QLabel(tr("SLOT %1").arg(slot_idx + 1));
-    slot_label->setStyleSheet(QString("color: %1; font-size: 10px; font-weight: 700; "
+    slot_label->setStyleSheet(QString("color: %1; font-size:" + fincept::ui::fs(10) + "; font-weight: 700; "
                                       "font-family: 'Consolas','Courier New',monospace;")
                                   .arg(col::AMBER()));
     slot_label->setObjectName("dbnSlotLabel");
@@ -547,9 +547,9 @@ void DBnomicsSelectionPanel::add_comparison_slot() {
     header_layout->addStretch();
 
     auto* remove_btn = new QPushButton("−");
-    remove_btn->setFixedSize(ui::scaled_px(18), ui::scaled_px(18));
+    remove_btn->setFixedSize(fincept::ui::scaled_px(18), fincept::ui::scaled_px(18));
     remove_btn->setStyleSheet(QString("QPushButton { background: rgba(220,38,38,0.1); color: %1; "
-                                      "border: 1px solid rgba(220,38,38,0.3); font-size: 11px; font-weight: 700; }"
+                                      "border: 1px solid rgba(220,38,38,0.3); font-size:" + fincept::ui::fs(11) + "; font-weight: 700; }"
                                       "QPushButton:hover { background: rgba(220,38,38,0.25); }")
                                   .arg(col::NEGATIVE()));
     // Resolve the slot's index from its live layout position at click time — a
@@ -565,11 +565,11 @@ void DBnomicsSelectionPanel::add_comparison_slot() {
 
     // "+ ADD CURRENT SERIES" button
     auto* add_series_btn = new QPushButton(tr("+ ADD CURRENT SERIES"));
-    add_series_btn->setFixedHeight(ui::scaled_px(20));
+    add_series_btn->setFixedHeight(fincept::ui::scaled_px(20));
     add_series_btn->setObjectName("dbnAddSeriesBtn");
     add_series_btn->setStyleSheet(QString("QPushButton { background: transparent; color: %1; "
                                           "border: 1px solid %2; "
-                                          "font-family: 'Consolas','Courier New',monospace; font-size: 9px; }"
+                                          "font-family: 'Consolas','Courier New',monospace; font-size:" + fincept::ui::fs(9) + "; }"
                                           "QPushButton:hover { color: %3; border-color: %3; }")
                                       .arg(col::TEXT_TERTIARY())
                                       .arg(col::BORDER_DIM())
@@ -813,11 +813,11 @@ void DBnomicsSelectionPanel::update_slot_series(int slot_index, const QVector<se
 
     // Row chrome is identical for every series \u2014 build the two stylesheet
     // strings once instead of re-formatting them per row.
-    const QString name_style = QString("color: %1; font-size: 10px; "
+    const QString name_style = QString("color: %1; font-size:" + fincept::ui::fs(10) + "; "
                                        "font-family: 'Consolas','Courier New',monospace;")
                                    .arg(col::TEXT_SECONDARY());
     const QString remove_style =
-        QString("QPushButton { background: transparent; color: %1; border: none; font-size: 10px; }"
+        QString("QPushButton { background: transparent; color: %1; border: none; font-size:" + fincept::ui::fs(10) + "; }"
                 "QPushButton:hover { color: %2; }")
             .arg(col::TEXT_TERTIARY())
             .arg(col::NEGATIVE());
@@ -835,8 +835,8 @@ void DBnomicsSelectionPanel::update_slot_series(int slot_index, const QVector<se
         // series onward the sidebar legend named the wrong colour for the
         // wrong line in the chart.
         auto* dot = new QLabel("\u25CF");
-        dot->setStyleSheet(QString("color: %1; font-size: 8px; background: transparent;").arg(dp.color.name()));
-        dot->setFixedWidth(ui::scaled_px(12));
+        dot->setStyleSheet(QString("color: %1; font-size:" + fincept::ui::fs(8) + "; background: transparent;").arg(dp.color.name()));
+        dot->setFixedWidth(fincept::ui::scaled_px(12));
         row_layout->addWidget(dot);
 
         // Series name truncated to 22 chars
@@ -852,7 +852,7 @@ void DBnomicsSelectionPanel::update_slot_series(int slot_index, const QVector<se
         // Remove button
         const QString series_id = dp.series_id;
         auto* remove_btn = new QPushButton("\u00D7");
-        remove_btn->setFixedSize(ui::scaled_px(14), ui::scaled_px(14));
+        remove_btn->setFixedSize(fincept::ui::scaled_px(14), fincept::ui::scaled_px(14));
         remove_btn->setAccessibleName(tr("Remove %1 from this slot").arg(dp.series_name));
         remove_btn->setToolTip(tr("Remove %1").arg(dp.series_name));
         remove_btn->setStyleSheet(remove_style);

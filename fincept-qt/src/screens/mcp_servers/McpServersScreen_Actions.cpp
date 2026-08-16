@@ -133,7 +133,7 @@ void McpServersScreen::on_install_server(int index) {
     // Pre-fill the add-server dialog with catalog data
     auto* dlg = new QDialog(this);
     dlg->setWindowTitle(tr("Add  %1").arg(e.name));
-    dlg->setMinimumWidth(ui::scaled_px(460));
+    dlg->setMinimumWidth(fincept::ui::scaled_px(460));
     auto* form = new QFormLayout(dlg);
     form->setContentsMargins(16, 16, 16, 8);
     form->setSpacing(10);
@@ -154,7 +154,7 @@ void McpServersScreen::on_install_server(int index) {
     QList<QPair<QString, QLineEdit*>> env_fields;
     if (!e.env_keys.isEmpty()) {
         auto* env_header = new QLabel(tr("Environment Variables"));
-        env_header->setStyleSheet(QString("color:%1;font-size:9px;font-weight:700;").arg(colors::TEXT_SECONDARY()));
+        env_header->setStyleSheet(QString("color:%1;font-size:" + fincept::ui::fs(9) + ";font-weight:700;").arg(colors::TEXT_SECONDARY()));
         form->addRow(env_header);
         for (int ki = 0; ki < e.env_keys.size(); ++ki) {
             const QString& key = e.env_keys[ki];
@@ -198,7 +198,7 @@ void McpServersScreen::on_install_server(int index) {
         auto* env_note = new QLabel(tr("Values are stored locally and handed to the server process as environment "
                                        "variables."));
         env_note->setWordWrap(true);
-        env_note->setStyleSheet(QString("color:%1;font-size:9px;").arg(colors::TEXT_DIM()));
+        env_note->setStyleSheet(QString("color:%1;font-size:" + fincept::ui::fs(9) + ";").arg(colors::TEXT_DIM()));
         form->addRow(env_note);
     }
 
@@ -309,7 +309,7 @@ void McpServersScreen::on_search_changed(const QString& text) {
 void McpServersScreen::on_add_server() {
     auto* dlg = new QDialog(this);
     dlg->setWindowTitle(tr("Add Custom MCP Server"));
-    dlg->setMinimumWidth(ui::scaled_px(460));
+    dlg->setMinimumWidth(fincept::ui::scaled_px(460));
     auto* form = new QFormLayout(dlg);
     form->setContentsMargins(16, 16, 16, 8);
     form->setSpacing(10);
@@ -353,7 +353,7 @@ void McpServersScreen::on_add_server() {
     auto* warn = new QLabel(tr("This runs a program on your machine and exposes its tools to the assistant. "
                                "Only add servers you trust."));
     warn->setWordWrap(true);
-    warn->setStyleSheet(QString("color:%1;font-size:9px;").arg(colors::WARNING()));
+    warn->setStyleSheet(QString("color:%1;font-size:" + fincept::ui::fs(9) + ";").arg(colors::WARNING()));
     form->addRow(warn);
 
     auto* btns = new QDialogButtonBox(QDialogButtonBox::Ok | QDialogButtonBox::Cancel);

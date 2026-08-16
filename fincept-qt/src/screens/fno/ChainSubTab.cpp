@@ -53,8 +53,8 @@ static QString find_account_for_broker(const QString& broker_id) {
 
 ChainSubTab::ChainSubTab(QWidget* parent) : QWidget(parent) {
     setObjectName("fnoChainTab");
-    setStyleSheet(QStringLiteral("#fnoChainTab { background:%1; } "
-                                 "#fnoEmptyLabel { color:%2; font-size:12px; background:transparent; }")
+    setStyleSheet(QString("#fnoChainTab { background:%1; } "
+                                 "#fnoEmptyLabel { color:%2; font-size:" + fincept::ui::fs(12) + "; background:transparent; }")
                       .arg(colors::BG_BASE(), colors::TEXT_SECONDARY()));
 
     auto* root = new QVBoxLayout(this);
@@ -606,7 +606,7 @@ void ChainSubTab::on_order_requested(qint64 token, double strike, bool is_call, 
     auto* form = new QFormLayout(&dlg);
 
     auto* hdr = new QLabel(QStringLiteral("%1  %2").arg(is_buy ? tr("BUY") : tr("SELL"), sym), &dlg);
-    hdr->setStyleSheet(QStringLiteral("font-weight:700;font-size:13px;color:%1;")
+    hdr->setStyleSheet(QString("font-weight:700;font-size:" + fincept::ui::fs(13) + ";color:%1;")
                            .arg(is_buy ? colors::POSITIVE() : colors::NEGATIVE()));
     form->addRow(hdr);
 
@@ -625,7 +625,7 @@ void ChainSubTab::on_order_requested(qint64 token, double strike, bool is_call, 
     form->addRow(tr("Qty (lots)"), lots_spin);
 
     auto* qty_label = new QLabel(&dlg);
-    qty_label->setStyleSheet(QStringLiteral("color:%1;font-size:11px;").arg(colors::TEXT_SECONDARY()));
+    qty_label->setStyleSheet(QString("color:%1;font-size:" + fincept::ui::fs(11) + ";").arg(colors::TEXT_SECONDARY()));
     auto update_qty = [qty_label, lots_spin, lot]() {
         qty_label->setText(ChainSubTab::tr("= %1 qty  (lot size %2)").arg(lots_spin->value() * lot).arg(lot));
     };
@@ -657,8 +657,8 @@ void ChainSubTab::on_order_requested(qint64 token, double strike, bool is_call, 
                            &dlg);
     // A live F&O order is real leveraged money — the mode must not read as
     // secondary text the way the paper case can.
-    ctx->setStyleSheet(is_paper ? QStringLiteral("color:%1;font-size:11px;").arg(colors::TEXT_SECONDARY())
-                                : QStringLiteral("color:%1;font-size:11px;font-weight:700;").arg(colors::NEGATIVE()));
+    ctx->setStyleSheet(is_paper ? QString("color:%1;font-size:" + fincept::ui::fs(11) + ";").arg(colors::TEXT_SECONDARY())
+                                : QString("color:%1;font-size:" + fincept::ui::fs(11) + ";font-weight:700;").arg(colors::NEGATIVE()));
     form->addRow(ctx);
 
     auto* buttons = new QDialogButtonBox(QDialogButtonBox::Cancel, &dlg);

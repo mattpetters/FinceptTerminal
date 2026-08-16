@@ -124,7 +124,7 @@ void TradeAnalysisPanel::build_ui() {
 
     // Header
     auto* header = new QWidget(this);
-    header->setFixedHeight(ui::scaled_px(48));
+    header->setFixedHeight(fincept::ui::scaled_px(48));
     header->setStyleSheet(
         QString("background:%1; border-bottom:1px solid %2;").arg(ui::colors::BG_RAISED(), ui::colors::BORDER_DIM()));
     auto* hhl = new QHBoxLayout(header);

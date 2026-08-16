@@ -12,7 +12,7 @@
 namespace fincept::surface {
 
 Surface3DWidget::Surface3DWidget(QWidget* parent) : QWidget(parent) {
-    setMinimumSize(ui::scaled_px(400), ui::scaled_px(300));
+    setMinimumSize(fincept::ui::scaled_px(400), fincept::ui::scaled_px(300));
     setMouseTracking(true);
     setAttribute(Qt::WA_OpaquePaintEvent);
 }

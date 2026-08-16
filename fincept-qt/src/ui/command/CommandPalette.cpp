@@ -14,6 +14,7 @@
 #include <QListWidget>
 #include <QListWidgetItem>
 #include <QVBoxLayout>
+#include "ui/theme/Theme.h"
 
 namespace fincept::ui {
 
@@ -34,7 +35,7 @@ CommandPalette::CommandPalette(QWidget* parent) : QDialog(parent) {
     setWindowFlag(Qt::Popup);
     setStyleSheet("QDialog { background: #111827; border: 1px solid #374151; }"
                   "QLineEdit { background: #1f2937; color: #e5e7eb; border: 1px solid #374151; "
-                  "            padding: 8px 12px; font-size: 13px; font-family: 'Consolas', monospace; }"
+                  "            padding: 8px 12px; font-size:" + fincept::ui::fs(13) + "; font-family: 'Consolas', monospace; }"
                   "QListWidget { background: #111827; color: #e5e7eb; border: none; }"
                   "QListWidget::item { padding: 6px 10px; }"
                   "QListWidget::item:hover { background: #1f2937; }"

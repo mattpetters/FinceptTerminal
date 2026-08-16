@@ -356,9 +356,9 @@ namespace {
 
 QString simple_dialog_qss() {
     return QString("QDialog{background:%1;color:%2;font-family:'Consolas','Courier New',monospace;}"
-                   "QLabel{font-size:13px;background:transparent;}"
+                   "QLabel{font-size:" + fincept::ui::fs(13) + ";background:transparent;}"
                    "QPushButton{background:%3;color:%2;border:1px solid %4;"
-                   "padding:6px 18px;font-size:12px;font-weight:700;}"
+                   "padding:6px 18px;font-size:" + fincept::ui::fs(12) + ";font-weight:700;}"
                    "QPushButton:hover{background:%4;}")
         .arg(col::BG_SURFACE(), col::TEXT_PRIMARY(), col::BG_RAISED(), col::BORDER_DIM());
 }
@@ -374,7 +374,7 @@ void show_message_dialog(QWidget* parent, const QString& title, const QString& b
     vl->setSpacing(10);
     auto* lbl = new QLabel(body);
     lbl->setWordWrap(true);
-    lbl->setStyleSheet(QString("color:%1;font-size:13px;background:transparent;").arg(col::TEXT_SECONDARY()));
+    lbl->setStyleSheet(QString("color:%1;font-size:" + fincept::ui::fs(13) + ";background:transparent;").arg(col::TEXT_SECONDARY()));
     vl->addWidget(lbl);
     vl->addStretch();
     auto* btn = new QPushButton(QObject::tr("Close"));
@@ -399,13 +399,13 @@ void show_result_dialog(QWidget* parent, const QString& display, bool success, c
     vl->setSpacing(10);
 
     auto* status_lbl = new QLabel(success ? QObject::tr("Connection successful") : QObject::tr("Connection failed"));
-    status_lbl->setStyleSheet(QString("color:%1;font-size:14px;font-weight:700;background:transparent;")
+    status_lbl->setStyleSheet(QString("color:%1;font-size:" + fincept::ui::fs(14) + ";font-weight:700;background:transparent;")
                                   .arg(success ? col::POSITIVE.operator QString() : col::NEGATIVE.operator QString()));
     vl->addWidget(status_lbl);
 
     auto* msg_lbl = new QLabel(message);
     msg_lbl->setWordWrap(true);
-    msg_lbl->setStyleSheet(QString("color:%1;font-size:12px;background:transparent;").arg(col::TEXT_SECONDARY()));
+    msg_lbl->setStyleSheet(QString("color:%1;font-size:" + fincept::ui::fs(12) + ";background:transparent;").arg(col::TEXT_SECONDARY()));
     vl->addWidget(msg_lbl);
 
     if (success) {
@@ -413,7 +413,7 @@ void show_result_dialog(QWidget* parent, const QString& display, bool success, c
             new QLabel(QObject::tr("Note: TCP reachability confirmed. API key validity is not verified here."));
         note->setWordWrap(true);
         note->setStyleSheet(
-            QString("color:%1;font-size:11px;font-style:italic;background:transparent;").arg(col::TEXT_TERTIARY()));
+            QString("color:%1;font-size:" + fincept::ui::fs(11) + ";font-style:italic;background:transparent;").arg(col::TEXT_TERTIARY()));
         vl->addWidget(note);
     }
     vl->addStretch();

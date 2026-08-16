@@ -79,7 +79,7 @@ PortfolioMonitorScreen::PortfolioMonitorScreen(QWidget* parent) : QWidget(parent
     // Embedded as a splitter column — must be free to shrink. Children (scroll
     // areas + interactive tree columns) all tolerate narrow widths, so the
     // panel never forces the parent window wider than the screen.
-    setMinimumWidth(ui::scaled_px(280));
+    setMinimumWidth(fincept::ui::scaled_px(280));
 
     auto* layout = new QVBoxLayout(this);
     layout->setContentsMargins(8, 8, 8, 8);
@@ -157,10 +157,10 @@ QWidget* PortfolioMonitorScreen::build_summary_bar() {
     // float window and the reparenting; this button only signals intent.
     float_btn_ = new QPushButton(QStringLiteral("⧉"));
     float_btn_->setCursor(Qt::PointingHandCursor);
-    float_btn_->setFixedSize(ui::scaled_px(24), ui::scaled_px(24));
+    float_btn_->setFixedSize(fincept::ui::scaled_px(24), fincept::ui::scaled_px(24));
     float_btn_->setToolTip(tr("Detach into its own window"));
     float_btn_->setStyleSheet("QPushButton{background:transparent;border:1px solid #2a2a2a;color:#808080;"
-                              "font-size:13px;}QPushButton:hover{color:#e5e5e5;border-color:#d97706;}");
+                              "font-size:" + fincept::ui::fs(13) + ";}QPushButton:hover{color:#e5e5e5;border-color:#d97706;}");
     connect(float_btn_, &QPushButton::clicked, this, [this]() {
         if (floating_)
             emit dock_requested();
@@ -175,7 +175,7 @@ QWidget* PortfolioMonitorScreen::build_summary_bar() {
     mode_btn_ = new QPushButton(tr("PAPER"));
     mode_btn_->setCheckable(true); // checked == LIVE
     mode_btn_->setCursor(Qt::PointingHandCursor);
-    mode_btn_->setFixedHeight(ui::scaled_px(24));
+    mode_btn_->setFixedHeight(fincept::ui::scaled_px(24));
     connect(mode_btn_, &QPushButton::toggled, this, &PortfolioMonitorScreen::on_mode_toggled);
     h->addWidget(mode_btn_);
 
@@ -183,9 +183,9 @@ QWidget* PortfolioMonitorScreen::build_summary_bar() {
         auto* box = new QVBoxLayout;
         box->setSpacing(1);
         auto* cap = new QLabel(title);
-        cap->setStyleSheet("color:#808080;font-size:10px;");
+        cap->setStyleSheet("color:#808080;font-size:" + fincept::ui::fs(10) + ";");
         auto* val = new QLabel(QStringLiteral("—"));
-        val->setStyleSheet("color:#e5e5e5;font-size:13px;font-weight:600;");
+        val->setStyleSheet("color:#e5e5e5;font-size:" + fincept::ui::fs(13) + ";font-weight:600;");
         box->addWidget(cap);
         box->addWidget(val);
         h->addLayout(box);
@@ -203,7 +203,7 @@ QWidget* PortfolioMonitorScreen::build_summary_bar() {
     h->addStretch(1);
 
     toast_ = new QLabel;
-    toast_->setStyleSheet("color:#808080;font-size:11px;");
+    toast_->setStyleSheet("color:#808080;font-size:" + fincept::ui::fs(11) + ";");
     h->addWidget(toast_);
 
     auto* refresh = new QPushButton(tr("REFRESH"));
@@ -212,12 +212,12 @@ QWidget* PortfolioMonitorScreen::build_summary_bar() {
     for (auto* b : {refresh, new_order}) {
         b->setCursor(Qt::PointingHandCursor);
         b->setStyleSheet("QPushButton{background:#111;border:1px solid #2a2a2a;color:#d97706;"
-                         "padding:5px 12px;font-size:11px;font-weight:600;}"
+                         "padding:5px 12px;font-size:" + fincept::ui::fs(11) + ";font-weight:600;}"
                          "QPushButton:hover{border-color:#d97706;}");
     }
     square_all->setCursor(Qt::PointingHandCursor);
     square_all->setStyleSheet("QPushButton{background:#1a0a0a;border:1px solid #5c1f1f;color:#ef4444;"
-                              "padding:5px 12px;font-size:11px;font-weight:600;}"
+                              "padding:5px 12px;font-size:" + fincept::ui::fs(11) + ";font-weight:600;}"
                               "QPushButton:hover{border-color:#ef4444;}");
     connect(refresh, &QPushButton::clicked, this, []() { UnifiedPortfolioService::instance().refresh_all(); });
     connect(new_order, &QPushButton::clicked, this, &PortfolioMonitorScreen::on_new_order);
@@ -255,9 +255,9 @@ void PortfolioMonitorScreen::set_floating(bool floating) {
 void PortfolioMonitorScreen::on_mode_toggled(bool live) {
     mode_btn_->setText(live ? tr("LIVE") : tr("PAPER"));
     mode_btn_->setStyleSheet(live ? "QPushButton{background:#1a0a0a;border:1px solid #ef4444;color:#ef4444;"
-                                    "padding:4px 14px;font-size:11px;font-weight:700;}"
+                                    "padding:4px 14px;font-size:" + fincept::ui::fs(11) + ";font-weight:700;}"
                                   : "QPushButton{background:#111;border:1px solid #d97706;color:#d97706;"
-                                    "padding:4px 14px;font-size:11px;font-weight:700;}");
+                                    "padding:4px 14px;font-size:" + fincept::ui::fs(11) + ";font-weight:700;}");
     mode_btn_->setToolTip(live ? tr("Showing REAL broker positions — click for paper")
                                : tr("Showing paper portfolios — click for live"));
     UnifiedPortfolioService::instance().set_mode(live ? UnifiedPortfolioService::Mode::Live
@@ -296,7 +296,7 @@ QTreeWidget* PortfolioMonitorScreen::make_tree(bool holdings) {
     tree->setColumnWidth(ColAction, 76);
     tree->setHorizontalScrollBarPolicy(Qt::ScrollBarAsNeeded);
     tree->setMinimumWidth(0);
-    tree->setStyleSheet("QTreeWidget{background:#080808;border:1px solid #1a1a1a;font-size:12px;}"
+    tree->setStyleSheet("QTreeWidget{background:#080808;border:1px solid #1a1a1a;font-size:" + fincept::ui::fs(12) + ";}"
                         "QTreeWidget::item{height:26px;}");
     return tree;
 }
@@ -342,7 +342,7 @@ void PortfolioMonitorScreen::rebuild_tree(QTreeWidget* tree, const QVector<AggRo
             auto* exit_all = new QPushButton(tr("EXIT ALL"));
             exit_all->setCursor(Qt::PointingHandCursor);
             exit_all->setStyleSheet("QPushButton{background:transparent;border:1px solid #5c1f1f;"
-                                    "color:#ef4444;font-size:10px;padding:2px 8px;}"
+                                    "color:#ef4444;font-size:" + fincept::ui::fs(10) + ";padding:2px 8px;}"
                                     "QPushButton:hover{background:#1a0a0a;}");
             const QString sym = row.symbol, exch = row.exchange;
             const int n = int(row.children.size());
@@ -370,7 +370,7 @@ void PortfolioMonitorScreen::rebuild_tree(QTreeWidget* tree, const QVector<AggRo
             auto* exit_btn = new QPushButton(tr("EXIT"));
             exit_btn->setCursor(Qt::PointingHandCursor);
             exit_btn->setStyleSheet("QPushButton{background:transparent;border:1px solid #5c1f1f;"
-                                    "color:#ef4444;font-size:10px;padding:2px 8px;}"
+                                    "color:#ef4444;font-size:" + fincept::ui::fs(10) + ";padding:2px 8px;}"
                                     "QPushButton:hover{background:#1a0a0a;}");
             const QString acct = c.account_id, label = c.broker_label, sym = row.symbol, exch = row.exchange,
                           product = c.product;
@@ -445,7 +445,7 @@ void PortfolioMonitorScreen::update_summary() {
     auto set = [](QLabel* l, double v, bool color, bool signed_pfx = true) {
         l->setText(fmt_money(v, signed_pfx));
         if (color)
-            l->setStyleSheet(QString("color:%1;font-size:13px;font-weight:600;")
+            l->setStyleSheet(QString("color:%1;font-size:" + fincept::ui::fs(13) + ";font-weight:600;")
                                  .arg(v > 0   ? fincept::ui::colors::POSITIVE()
                                       : v < 0 ? fincept::ui::colors::NEGATIVE()
                                               : QStringLiteral("#e5e5e5")));
@@ -456,7 +456,7 @@ void PortfolioMonitorScreen::update_summary() {
     set(sum_invested_, s.invested, false, false);
     set(sum_current_, s.current, false, false);
     sum_return_->setText(QString::number(s.return_pct, 'f', 2) + "%");
-    sum_return_->setStyleSheet(QString("color:%1;font-size:13px;font-weight:600;")
+    sum_return_->setStyleSheet(QString("color:%1;font-size:" + fincept::ui::fs(13) + ";font-weight:600;")
                                    .arg(s.return_pct > 0   ? fincept::ui::colors::POSITIVE()
                                         : s.return_pct < 0 ? fincept::ui::colors::NEGATIVE()
                                                            : QStringLiteral("#e5e5e5")));
@@ -465,7 +465,7 @@ void PortfolioMonitorScreen::update_summary() {
 
 void PortfolioMonitorScreen::on_action_finished(bool ok, const QString& message) {
     toast_->setText(message);
-    toast_->setStyleSheet(QString("color:%1;font-size:11px;")
+    toast_->setStyleSheet(QString("color:%1;font-size:" + fincept::ui::fs(11) + ";")
                               .arg(ok ? fincept::ui::colors::POSITIVE() : fincept::ui::colors::NEGATIVE()));
     QTimer::singleShot(8000, toast_, [t = toast_]() { t->clear(); });
 }

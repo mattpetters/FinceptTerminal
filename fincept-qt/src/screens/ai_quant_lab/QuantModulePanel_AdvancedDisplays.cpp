@@ -313,7 +313,7 @@ void QuantModulePanel::display_rolling_retraining_result(const QString& command,
                                        .arg(payload.value("test_start").toString())
                                        .arg(payload.value("test_end").toString()));
             lbl->setWordWrap(true);
-            lbl->setStyleSheet(QString("color:%1; font-family:'Courier New'; font-size:10px;"
+            lbl->setStyleSheet(QString("color:%1; font-family:'Courier New'; font-size:" + fincept::ui::fs(10) + ";"
                                        "padding:4px 10px; background:%2; border-left:3px solid %3;")
                                    .arg(ui::colors::TEXT_SECONDARY(), ui::colors::BG_SURFACE(), module_.color.name()));
             results_layout_->addWidget(lbl);
@@ -323,7 +323,7 @@ void QuantModulePanel::display_rolling_retraining_result(const QString& command,
         }
         if (event == "ensemble") {
             auto* lbl = new QLabel(tr("Combining: %1").arg(payload.value("message").toString()));
-            lbl->setStyleSheet(QString("color:%1; font-family:'Courier New'; font-size:10px;"
+            lbl->setStyleSheet(QString("color:%1; font-family:'Courier New'; font-size:" + fincept::ui::fs(10) + ";"
                                        "padding:4px 10px; background:%2; border-left:3px solid %3;")
                                    .arg(ui::colors::TEXT_PRIMARY(), ui::colors::BG_SURFACE(), ui::colors::INFO()));
             results_layout_->addWidget(lbl);
@@ -541,7 +541,7 @@ void QuantModulePanel::display_data_processors_result(const QString& command, co
         if (!plist.isEmpty()) {
             auto* lbl = new QLabel(tr("Pipeline order: %1").arg(plist.join("  →  ")));
             lbl->setWordWrap(true);
-            lbl->setStyleSheet(QString("color:%1; font-family:'Courier New'; font-size:11px;"
+            lbl->setStyleSheet(QString("color:%1; font-family:'Courier New'; font-size:" + fincept::ui::fs(11) + ";"
                                        "padding:8px 10px; background:%2; border-left:3px solid %3;")
                                    .arg(ui::colors::TEXT_PRIMARY(), ui::colors::BG_SURFACE(), accent));
             results_layout_->addWidget(lbl);

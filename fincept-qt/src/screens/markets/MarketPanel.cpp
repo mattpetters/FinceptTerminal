@@ -25,7 +25,7 @@ namespace fincept::screens {
 MarketPanel::MarketPanel(const MarketPanelConfig& config, QWidget* parent) : QWidget(parent), config_(config) {
     if (config_.column_order.isEmpty())
         config_.column_order = default_market_columns();
-    setMinimumWidth(ui::scaled_px(180));
+    setMinimumWidth(fincept::ui::scaled_px(180));
     setMinimumHeight(kHeaderH + kColHeaderH + kRowH * 4); // always room for at least 4 rows
     setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Ignored);
     build_ui();
@@ -57,7 +57,7 @@ void MarketPanel::build_ui() {
 
     auto make_hdr_btn = [](const QString& text) -> QPushButton* {
         auto* b = new QPushButton(text);
-        b->setFixedHeight(ui::scaled_px(20));
+        b->setFixedHeight(fincept::ui::scaled_px(20));
         b->setCursor(Qt::PointingHandCursor);
         b->setFlat(true);
         return b;
@@ -222,7 +222,7 @@ void MarketPanel::setup_table_columns() {
 void MarketPanel::open_cols_dropdown() {
     auto* menu = new QMenu(this);
     menu->setStyleSheet(
-        QString("QMenu{background:%1;border:1px solid %2;color:%3;font-size:11px;font-family:monospace;}"
+        QString("QMenu{background:%1;border:1px solid %2;color:%3;font-size:" + fincept::ui::fs(11) + ";font-family:monospace;}"
                 "QMenu::item{padding:4px 16px;}"
                 "QMenu::item:selected{background:%4;}"
                 "QMenu::indicator{width:12px;height:12px;}")

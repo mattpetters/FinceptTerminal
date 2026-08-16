@@ -59,13 +59,13 @@ QString show_connection_config_dialog(QWidget* parent, const ConnectorConfig& co
     dlg.setModal(true);
     dlg.setStyleSheet(
         QString("QDialog { background:%1; color:%2; }"
-                "QLabel { color:%3; font-size:12px; background:transparent; font-family:'Consolas','Courier "
+                "QLabel { color:%3; font-size:" + fincept::ui::fs(12) + "; background:transparent; font-family:'Consolas','Courier "
                 "New',monospace; }"
                 "QLineEdit, QTextEdit, QComboBox { background:%4; border:1px solid %5; color:%2;"
-                "  padding:6px 10px; font-size:13px; font-family:'Consolas','Courier New',monospace; }"
+                "  padding:6px 10px; font-size:" + fincept::ui::fs(13) + "; font-family:'Consolas','Courier New',monospace; }"
                 "QLineEdit:focus, QTextEdit:focus, QComboBox:focus { border-color:%6; }"
-                "QCheckBox { color:%2; font-size:13px; font-family:'Consolas','Courier New',monospace; }"
-                "QPushButton { padding:7px 18px; font-size:12px; font-weight:700;"
+                "QCheckBox { color:%2; font-size:" + fincept::ui::fs(13) + "; font-family:'Consolas','Courier New',monospace; }"
+                "QPushButton { padding:7px 18px; font-size:" + fincept::ui::fs(12) + "; font-weight:700;"
                 "  font-family:'Consolas','Courier New',monospace; }")
             .arg(col::BG_SURFACE(), col::TEXT_PRIMARY(), col::TEXT_SECONDARY(), col::BG_BASE(), col::BORDER_DIM(),
                  col::AMBER()));
@@ -76,7 +76,7 @@ QString show_connection_config_dialog(QWidget* parent, const ConnectorConfig& co
 
     // Dialog header
     auto* dlg_hdr = new QWidget(&dlg);
-    dlg_hdr->setFixedHeight(ui::scaled_px(56));
+    dlg_hdr->setFixedHeight(fincept::ui::scaled_px(56));
     dlg_hdr->setStyleSheet(
         QString("background:%1;border-bottom:1px solid %2;").arg(col::BG_RAISED(), col::BORDER_DIM()));
     auto* dlg_hdr_hl = new QHBoxLayout(dlg_hdr);
@@ -85,8 +85,8 @@ QString show_connection_config_dialog(QWidget* parent, const ConnectorConfig& co
 
     auto* code_lbl = new QLabel(connector_code(config));
     code_lbl->setAlignment(Qt::AlignCenter);
-    code_lbl->setFixedSize(ui::scaled_px(36), ui::scaled_px(36));
-    code_lbl->setStyleSheet(QString("background:%1;color:%2;border:1px solid %3;font-size:14px;font-weight:700;")
+    code_lbl->setFixedSize(fincept::ui::scaled_px(36), fincept::ui::scaled_px(36));
+    code_lbl->setStyleSheet(QString("background:%1;color:%2;border:1px solid %3;font-size:" + fincept::ui::fs(14) + ";font-weight:700;")
                                 .arg(config.color, col::TEXT_PRIMARY(), col::BORDER_DIM()));
     dlg_hdr_hl->addWidget(code_lbl);
 
@@ -98,12 +98,12 @@ QString show_connection_config_dialog(QWidget* parent, const ConnectorConfig& co
                                  : duplicate ? QObject::tr("Clone  %1").arg(config.name)
                                              : config.name);
     dlg_title->setStyleSheet(
-        QString("color:%1;font-size:14px;font-weight:700;background:transparent;").arg(col::AMBER()));
+        QString("color:%1;font-size:" + fincept::ui::fs(14) + ";font-weight:700;background:transparent;").arg(col::AMBER()));
     title_vl->addWidget(dlg_title);
 
     auto* dlg_sub = new QLabel(config.description);
     dlg_sub->setWordWrap(true);
-    dlg_sub->setStyleSheet(QString("color:%1;font-size:11px;background:transparent;").arg(col::TEXT_SECONDARY()));
+    dlg_sub->setStyleSheet(QString("color:%1;font-size:" + fincept::ui::fs(11) + ";background:transparent;").arg(col::TEXT_SECONDARY()));
     title_vl->addWidget(dlg_sub);
 
     dlg_hdr_hl->addLayout(title_vl, 1);
@@ -137,7 +137,7 @@ QString show_connection_config_dialog(QWidget* parent, const ConnectorConfig& co
     name_edit->setText(existing_loaded
                            ? (duplicate ? QObject::tr("Copy of %1").arg(existing.display_name) : existing.display_name)
                            : "");
-    name_edit->setFixedHeight(ui::scaled_px(34));
+    name_edit->setFixedHeight(fincept::ui::scaled_px(34));
     name_edit->setAccessibleName(QObject::tr("Connection name"));
     name_edit->setAccessibleDescription(QObject::tr("Display name for this %1 connection").arg(config.name));
     form->addWidget(name_edit, row, 1);
@@ -184,7 +184,7 @@ QString show_connection_config_dialog(QWidget* parent, const ConnectorConfig& co
             input = combo;
         } else if (field.type == FieldType::Textarea) {
             auto* edit = new QTextEdit;
-            edit->setMaximumHeight(ui::scaled_px(90));
+            edit->setMaximumHeight(fincept::ui::scaled_px(90));
             edit->setPlaceholderText(field.placeholder);
             edit->setPlainText(existing_cfg.contains(field.name) ? existing_cfg.value(field.name).toString()
                                                                  : field.default_value);
@@ -192,7 +192,7 @@ QString show_connection_config_dialog(QWidget* parent, const ConnectorConfig& co
         } else {
             auto* edit = new QLineEdit;
             edit->setPlaceholderText(field.placeholder);
-            edit->setFixedHeight(ui::scaled_px(34));
+            edit->setFixedHeight(fincept::ui::scaled_px(34));
             if (field.type == FieldType::Password)
                 edit->setEchoMode(QLineEdit::Password);
             if (field.type == FieldType::Number)
@@ -231,7 +231,7 @@ QString show_connection_config_dialog(QWidget* parent, const ConnectorConfig& co
 
     auto* tags_edit = new QLineEdit;
     tags_edit->setPlaceholderText(QObject::tr("Comma-separated tags, e.g. prod, live, trading"));
-    tags_edit->setFixedHeight(ui::scaled_px(34));
+    tags_edit->setFixedHeight(fincept::ui::scaled_px(34));
     tags_edit->setText(existing_loaded ? existing.tags : "");
     tags_edit->setAccessibleName(QObject::tr("Tags"));
     tags_lbl->setBuddy(tags_edit);
@@ -244,7 +244,7 @@ QString show_connection_config_dialog(QWidget* parent, const ConnectorConfig& co
     auto* note = new QLabel(QObject::tr("Fields marked with * are required."));
     note->setWordWrap(true);
     note->setStyleSheet(
-        QString("color:%1;font-size:11px;font-style:italic;background:transparent;").arg(col::TEXT_TERTIARY()));
+        QString("color:%1;font-size:" + fincept::ui::fs(11) + ";font-style:italic;background:transparent;").arg(col::TEXT_TERTIARY()));
     body_vl->addWidget(note);
 
     if (has_secret_field) {
@@ -256,7 +256,7 @@ QString show_connection_config_dialog(QWidget* parent, const ConnectorConfig& co
                         "EXPORT blanks them out unless you explicitly choose to include them."));
         secret_note->setWordWrap(true);
         secret_note->setStyleSheet(
-            QString("color:%1;font-size:11px;background:transparent;").arg(col::WARNING()));
+            QString("color:%1;font-size:" + fincept::ui::fs(11) + ";background:transparent;").arg(col::WARNING()));
         body_vl->addWidget(secret_note);
     }
     body_vl->addStretch();
@@ -266,14 +266,14 @@ QString show_connection_config_dialog(QWidget* parent, const ConnectorConfig& co
 
     // Dialog footer
     auto* footer = new QWidget(&dlg);
-    footer->setFixedHeight(ui::scaled_px(54));
+    footer->setFixedHeight(fincept::ui::scaled_px(54));
     footer->setStyleSheet(QString("background:%1;border-top:1px solid %2;").arg(col::BG_RAISED(), col::BORDER_DIM()));
     auto* footer_hl = new QHBoxLayout(footer);
     footer_hl->setContentsMargins(16, 0, 16, 0);
     footer_hl->setSpacing(8);
 
     auto* status = new QLabel;
-    status->setStyleSheet(QString("color:%1;font-size:12px;background:transparent;").arg(col::TEXT_SECONDARY()));
+    status->setStyleSheet(QString("color:%1;font-size:" + fincept::ui::fs(12) + ";background:transparent;").arg(col::TEXT_SECONDARY()));
     footer_hl->addWidget(status, 1);
 
     auto* cancel = new QPushButton(QObject::tr("Cancel"));
@@ -333,7 +333,7 @@ QString show_connection_config_dialog(QWidget* parent, const ConnectorConfig& co
             if (field.required && field.type != FieldType::Checkbox && text_value.isEmpty()) {
                 status->setText(QObject::tr("Missing required field: %1").arg(field.label));
                 status->setStyleSheet(
-                    QString("color:%1;font-size:12px;font-weight:700;background:transparent;").arg(col::NEGATIVE()));
+                    QString("color:%1;font-size:" + fincept::ui::fs(12) + ";font-weight:700;background:transparent;").arg(col::NEGATIVE()));
                 if (widget) // put the caret where the problem is instead of just naming it
                     widget->setFocus(Qt::OtherFocusReason);
                 return;
@@ -357,7 +357,7 @@ QString show_connection_config_dialog(QWidget* parent, const ConnectorConfig& co
         if (result.is_err()) {
             status->setText(QObject::tr("Failed to save: %1").arg(QString::fromStdString(result.error())));
             status->setStyleSheet(
-                QString("color:%1;font-size:12px;font-weight:700;background:transparent;").arg(col::NEGATIVE()));
+                QString("color:%1;font-size:" + fincept::ui::fs(12) + ";font-weight:700;background:transparent;").arg(col::NEGATIVE()));
             return;
         }
 

@@ -70,7 +70,7 @@ void TierPanel::build_ui() {
     // Head
     auto* head = new QWidget(this);
     head->setObjectName(QStringLiteral("tierHead"));
-    head->setFixedHeight(ui::scaled_px(34));
+    head->setFixedHeight(fincept::ui::scaled_px(34));
     auto* hl = new QHBoxLayout(head);
     hl->setContentsMargins(12, 0, 12, 0);
     hl->setSpacing(8);
@@ -97,10 +97,10 @@ void TierPanel::build_ui() {
         row_l->setSpacing(12);
         row.label = new QLabel(label, row.host);
         row.label->setObjectName(QStringLiteral("tierRowLabel"));
-        row.label->setMinimumWidth(ui::scaled_px(80));
+        row.label->setMinimumWidth(fincept::ui::scaled_px(80));
         row.threshold = new QLabel(threshold, row.host);
         row.threshold->setObjectName(QStringLiteral("tierRowThreshold"));
-        row.threshold->setMinimumWidth(ui::scaled_px(140));
+        row.threshold->setMinimumWidth(fincept::ui::scaled_px(140));
         row.unlocks = new QLabel(unlocks, row.host);
         row.unlocks->setObjectName(QStringLiteral("tierRowUnlocks"));
         row.chip = new QLabel(TierPanel::tr("[locked]"), row.host);
@@ -129,28 +129,28 @@ void TierPanel::apply_theme() {
     using namespace ui::colors;
     const QString font = font_stack();
 
-    const QString ss = QStringLiteral("QWidget#tierPanel { background:%1; }"
+    const QString ss = QString("QWidget#tierPanel { background:%1; }"
                                       "QWidget#tierHead { background:%2; border-bottom:1px solid %3; }"
-                                      "QLabel#tierTitle { color:%4; font-family:%5; font-size:11px;"
+                                      "QLabel#tierTitle { color:%4; font-family:%5; font-size:" + fincept::ui::fs(11) + ";"
                                       "  font-weight:700; letter-spacing:1.4px; background:transparent; }"
-                                      "QLabel#tierHeadCaption { color:%6; font-family:%5; font-size:10px;"
+                                      "QLabel#tierHeadCaption { color:%6; font-family:%5; font-size:" + fincept::ui::fs(10) + ";"
                                       "  font-weight:600; letter-spacing:1.2px; background:transparent; }"
                                       "QWidget#tierBody { background:%1; }"
                                       "QFrame#tierRow { background:%8; border:1px solid %3; }"
                                       "QFrame#tierRowCurrent { background:rgba(217,119,6,0.10); border:1px solid %9; }"
-                                      "QLabel#tierRowLabel { color:%4; font-family:%5; font-size:11px;"
+                                      "QLabel#tierRowLabel { color:%4; font-family:%5; font-size:" + fincept::ui::fs(11) + ";"
                                       "  font-weight:700; letter-spacing:1.4px; background:transparent; }"
-                                      "QLabel#tierRowThreshold { color:%7; font-family:%5; font-size:11px;"
+                                      "QLabel#tierRowThreshold { color:%7; font-family:%5; font-size:" + fincept::ui::fs(11) + ";"
                                       "  background:transparent; }"
-                                      "QLabel#tierRowUnlocks { color:%6; font-family:%5; font-size:11px;"
+                                      "QLabel#tierRowUnlocks { color:%6; font-family:%5; font-size:" + fincept::ui::fs(11) + ";"
                                       "  background:transparent; }"
                                       "QLabel#tierRowChipAchieved { color:%4; background:rgba(217,119,6,0.10);"
-                                      "  border:1px solid %9; font-family:%5; font-size:9px; font-weight:700;"
+                                      "  border:1px solid %9; font-family:%5; font-size:" + fincept::ui::fs(9) + "; font-weight:700;"
                                       "  letter-spacing:1.2px; padding:2px 6px; }"
                                       "QLabel#tierRowChipLocked { color:%6; background:transparent;"
-                                      "  border:1px solid %3; font-family:%5; font-size:9px; font-weight:700;"
+                                      "  border:1px solid %3; font-family:%5; font-size:" + fincept::ui::fs(9) + "; font-weight:700;"
                                       "  letter-spacing:1.2px; padding:2px 6px; }"
-                                      "QLabel#tierFooter { color:%6; font-family:%5; font-size:10px;"
+                                      "QLabel#tierFooter { color:%6; font-family:%5; font-size:" + fincept::ui::fs(10) + ";"
                                       "  background:transparent; padding-top:6px; }")
                            // One arg per marker, in ascending marker order.
                            // QString::arg fills the LOWEST marker present, so a

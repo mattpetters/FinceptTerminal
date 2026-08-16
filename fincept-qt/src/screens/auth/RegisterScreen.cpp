@@ -26,7 +26,7 @@ static QString input_style() {
     return QString("QLineEdit {"
                    "  background: %1; color: %2;"
                    "  border: 1px solid %3;"
-                   "  padding: 4px 8px; font-size: 14px;"
+                   "  padding: 4px 8px; font-size:" + fincept::ui::fs(14) + ";"
                    "  font-family: 'Consolas','Courier New',monospace;"
                    "  selection-background-color: %4; selection-color: %5;"
                    "}"
@@ -40,7 +40,7 @@ static QString btn_primary() {
     return QString("QPushButton {"
                    "  background: rgba(217,119,6,0.1); color: %1;"
                    "  border: 1px solid %2;"
-                   "  padding: 0 16px; font-size: 13px; font-weight: 700;"
+                   "  padding: 0 16px; font-size:" + fincept::ui::fs(13) + "; font-weight: 700;"
                    "  font-family: 'Consolas','Courier New',monospace;"
                    "}"
                    "QPushButton:hover { background: %1; color: %3; }"
@@ -52,7 +52,7 @@ static QString btn_primary() {
 static QString link_style() {
     return QString("QPushButton {"
                    "  color: %1; background: transparent; border: none;"
-                   "  font-size: 12px; font-weight: 400;"
+                   "  font-size:" + fincept::ui::fs(12) + "; font-weight: 400;"
                    "  font-family: 'Consolas','Courier New',monospace;"
                    "}"
                    "QPushButton:hover { color: %2; }")
@@ -60,26 +60,26 @@ static QString link_style() {
 }
 
 static QString label_style() {
-    return QString("color: %1; font-size: 12px; font-weight: 700;"
+    return QString("color: %1; font-size:" + fincept::ui::fs(12) + "; font-weight: 700;"
                    "background: transparent; letter-spacing: 0.5px;"
                    "font-family: 'Consolas','Courier New',monospace;")
         .arg(ui::colors::TEXT_SECONDARY());
 }
 
 static QString muted_style() {
-    return QString("color: %1; font-size: 12px; background: transparent;"
+    return QString("color: %1; font-size:" + fincept::ui::fs(12) + "; background: transparent;"
                    "font-family: 'Consolas','Courier New',monospace;")
         .arg(ui::colors::TEXT_TERTIARY());
 }
 
 static QString check_off() {
-    return QString("color: %1; font-size: 11px; background: transparent;"
+    return QString("color: %1; font-size:" + fincept::ui::fs(11) + "; background: transparent;"
                    "font-family: 'Consolas','Courier New',monospace;")
         .arg(ui::colors::TEXT_DIM());
 }
 
 static QString check_on() {
-    return QString("color: %1; font-size: 11px; background: transparent;"
+    return QString("color: %1; font-size:" + fincept::ui::fs(11) + "; background: transparent;"
                    "font-family: 'Consolas','Courier New',monospace;")
         .arg(ui::colors::POSITIVE());
 }
@@ -109,8 +109,8 @@ RegisterScreen::RegisterScreen(QWidget* parent) : QWidget(parent) {
     root->addLayout(overlay, 1);
 
     pages_ = new QStackedWidget;
-    pages_->setMinimumWidth(ui::scaled_px(480));
-    pages_->setMaximumWidth(ui::scaled_px(620));
+    pages_->setMinimumWidth(fincept::ui::scaled_px(480));
+    pages_->setMaximumWidth(fincept::ui::scaled_px(620));
     pages_->setStyleSheet("background: transparent;");
 
     build_form_page();
@@ -220,22 +220,22 @@ void RegisterScreen::build_form_page() {
 
     // Header bar
     auto* header = new QWidget(this);
-    header->setFixedHeight(ui::scaled_px(38));
+    header->setFixedHeight(fincept::ui::scaled_px(38));
     header->setStyleSheet(QString("background: %1; border: none;").arg(ui::colors::BG_RAISED()));
     auto* hl = new QHBoxLayout(header);
     hl->setContentsMargins(14, 0, 14, 0);
 
     auto* back = new QPushButton(QStringLiteral("<"));
-    back->setFixedSize(ui::scaled_px(24), ui::scaled_px(24));
+    back->setFixedSize(fincept::ui::scaled_px(24), fincept::ui::scaled_px(24));
     back->setStyleSheet(QString("QPushButton { color: %1; background: transparent; border: none;"
-                                "  font-size: 16px; font-family: 'Consolas','Courier New',monospace; }"
+                                "  font-size:" + fincept::ui::fs(16) + "; font-family: 'Consolas','Courier New',monospace; }"
                                 "QPushButton:hover { color: %2; }")
                             .arg(ui::colors::TEXT_SECONDARY(), ui::colors::TEXT_PRIMARY()));
     connect(back, &QPushButton::clicked, this, &RegisterScreen::navigate_login);
     hl->addWidget(back);
 
     form_title_ = new QLabel;
-    form_title_->setStyleSheet(QString("color: %1; font-size: 14px; font-weight: 700;"
+    form_title_->setStyleSheet(QString("color: %1; font-size:" + fincept::ui::fs(14) + "; font-weight: 700;"
                                        "background: transparent; letter-spacing: 1px;"
                                        "font-family: 'Consolas','Courier New',monospace;")
                                    .arg(ui::colors::AMBER()));
@@ -251,7 +251,7 @@ void RegisterScreen::build_form_page() {
         label_out->setStyleSheet(label_style());
         static_cast<QBoxLayout*>(parent)->addWidget(label_out);
         field_out = new QLineEdit;
-        field_out->setFixedHeight(ui::scaled_px(30));
+        field_out->setFixedHeight(fincept::ui::scaled_px(30));
         field_out->setStyleSheet(input_style());
         static_cast<QBoxLayout*>(parent)->addWidget(field_out);
     };
@@ -290,7 +290,7 @@ void RegisterScreen::build_form_page() {
     auto* cc_col = new QVBoxLayout;
     cc_col->setSpacing(2);
     add_field(code_lbl_, country_code_, cc_col);
-    country_code_->setFixedWidth(ui::scaled_px(72));
+    country_code_->setFixedWidth(fincept::ui::scaled_px(72));
     phl->addLayout(cc_col);
 
     auto* ph_col = new QVBoxLayout;
@@ -332,7 +332,7 @@ void RegisterScreen::build_form_page() {
     // Error
     error_label_ = new QLabel;
     error_label_->setWordWrap(true);
-    error_label_->setStyleSheet(QString("color: %1; font-size: 12px;"
+    error_label_->setStyleSheet(QString("color: %1; font-size:" + fincept::ui::fs(12) + ";"
                                         "background: rgba(220,38,38,0.08);"
                                         "border: 1px solid #7f1d1d; padding: 4px 8px;"
                                         "font-family: 'Consolas','Courier New',monospace;")
@@ -343,7 +343,7 @@ void RegisterScreen::build_form_page() {
     vl->addSpacing(2);
 
     register_btn_ = new QPushButton;
-    register_btn_->setFixedHeight(ui::scaled_px(32));
+    register_btn_->setFixedHeight(fincept::ui::scaled_px(32));
     register_btn_->setStyleSheet(btn_primary());
     connect(register_btn_, &QPushButton::clicked, this, &RegisterScreen::on_register);
     vl->addWidget(register_btn_);
@@ -363,7 +363,7 @@ void RegisterScreen::build_form_page() {
 
     signin_btn_ = new QPushButton;
     signin_btn_->setStyleSheet(QString("QPushButton { color: %1; background: transparent; border: none;"
-                                       "  font-size: 12px; font-weight: 700;"
+                                       "  font-size:" + fincept::ui::fs(12) + "; font-weight: 700;"
                                        "  font-family: 'Consolas','Courier New',monospace; }"
                                        "QPushButton:hover { color: %2; }")
                                    .arg(ui::colors::AMBER(), ui::colors::TEXT_PRIMARY()));
@@ -427,13 +427,13 @@ void RegisterScreen::build_otp_page() {
 
     // Header
     auto* header = new QWidget(this);
-    header->setFixedHeight(ui::scaled_px(38));
+    header->setFixedHeight(fincept::ui::scaled_px(38));
     header->setStyleSheet(QString("background: %1; border: none;").arg(ui::colors::BG_RAISED()));
     auto* hl = new QHBoxLayout(header);
     hl->setContentsMargins(14, 0, 14, 0);
 
     otp_title_ = new QLabel;
-    otp_title_->setStyleSheet(QString("color: %1; font-size: 14px; font-weight: 700;"
+    otp_title_->setStyleSheet(QString("color: %1; font-size:" + fincept::ui::fs(14) + "; font-weight: 700;"
                                       "background: transparent; letter-spacing: 1px;"
                                       "font-family: 'Consolas','Courier New',monospace;")
                                   .arg(ui::colors::AMBER()));
@@ -453,11 +453,11 @@ void RegisterScreen::build_otp_page() {
     vl->addWidget(otp_code_lbl_);
 
     otp_input_ = new QLineEdit;
-    otp_input_->setFixedHeight(ui::scaled_px(34));
+    otp_input_->setFixedHeight(fincept::ui::scaled_px(34));
     otp_input_->setStyleSheet(QString("QLineEdit {"
                                       "  background: %1; color: %2;"
                                       "  border: 1px solid %3;"
-                                      "  padding: 6px 10px; font-size: 15px;"
+                                      "  padding: 6px 10px; font-size:" + fincept::ui::fs(15) + ";"
                                       "  font-family: 'Consolas','Courier New',monospace;"
                                       "  selection-background-color: %4; selection-color: %5;"
                                       "}"
@@ -468,7 +468,7 @@ void RegisterScreen::build_otp_page() {
 
     otp_error_ = new QLabel;
     otp_error_->setWordWrap(true);
-    otp_error_->setStyleSheet(QString("color: %1; font-size: 12px;"
+    otp_error_->setStyleSheet(QString("color: %1; font-size:" + fincept::ui::fs(12) + ";"
                                       "background: rgba(220,38,38,0.08);"
                                       "border: 1px solid #7f1d1d; padding: 4px 8px;"
                                       "font-family: 'Consolas','Courier New',monospace;")
@@ -477,7 +477,7 @@ void RegisterScreen::build_otp_page() {
     vl->addWidget(otp_error_);
 
     verify_btn_ = new QPushButton;
-    verify_btn_->setFixedHeight(ui::scaled_px(32));
+    verify_btn_->setFixedHeight(fincept::ui::scaled_px(32));
     verify_btn_->setStyleSheet(btn_primary());
     connect(verify_btn_, &QPushButton::clicked, this, &RegisterScreen::on_verify_otp);
     vl->addWidget(verify_btn_);

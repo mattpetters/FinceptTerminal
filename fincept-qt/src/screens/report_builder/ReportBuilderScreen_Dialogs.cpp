@@ -55,7 +55,7 @@ void ReportBuilderScreen::show_recent_dialog() {
 
     auto* dlg = new QDialog(this);
     dlg->setWindowTitle(tr("Recent Reports"));
-    dlg->setMinimumWidth(ui::scaled_px(500));
+    dlg->setMinimumWidth(fincept::ui::scaled_px(500));
     dlg->setStyleSheet(QString("QDialog { background: %1; color: %2; }"
                                "QListWidget { background: %3; color: %2; border: 1px solid %4; }"
                                "QListWidget::item { padding: 6px; }"
@@ -156,10 +156,10 @@ void ReportBuilderScreen::show_template_dialog() {
 
     auto* dlg = new QDialog(this);
     dlg->setWindowTitle(tr("Report Templates"));
-    dlg->setMinimumSize(ui::scaled_px(680), ui::scaled_px(520));
+    dlg->setMinimumSize(fincept::ui::scaled_px(680), fincept::ui::scaled_px(520));
     dlg->setStyleSheet(QString("QDialog    { background: %1; color: %2; }"
                                "QListWidget { background: %3; color: %2; border: 1px solid %4; }"
-                               "QListWidget::item { padding: 6px 8px; font-size: 12px; }"
+                               "QListWidget::item { padding: 6px 8px; font-size:" + fincept::ui::fs(12) + "; }"
                                "QListWidget::item:selected { background: %5; color: %6; }"
                                "QPushButton { background: %3; color: %2; border: 1px solid %4; padding: 6px 16px; }"
                                "QPushButton:hover { background: %5; }"
@@ -172,13 +172,13 @@ void ReportBuilderScreen::show_template_dialog() {
     hl->setContentsMargins(0, 0, 0, 0);
 
     auto* left = new QWidget(this);
-    left->setMinimumWidth(ui::scaled_px(280));
+    left->setMinimumWidth(fincept::ui::scaled_px(280));
     auto* lvl = new QVBoxLayout(left);
     lvl->setContentsMargins(12, 12, 8, 12);
     lvl->setSpacing(6);
 
     auto* pick_lbl = new QLabel(tr("Choose a template:"));
-    pick_lbl->setStyleSheet(QString("color: %1; font-size: 12px; font-weight: bold;").arg(ui::colors::MUTED()));
+    pick_lbl->setStyleSheet(QString("color: %1; font-size:" + fincept::ui::fs(12) + "; font-weight: bold;").arg(ui::colors::MUTED()));
     lvl->addWidget(pick_lbl);
 
     auto* list = new QListWidget;
@@ -189,7 +189,7 @@ void ReportBuilderScreen::show_template_dialog() {
         cat_item->setForeground(QColor(ui::colors::AMBER()));
         QFont f = cat_item->font();
         f.setBold(true);
-        f.setPointSize(10);
+        f.setPointSize(fincept::ui::scaled_px(10));
         cat_item->setFont(f);
         cat_item->setBackground(QColor(ui::colors::BG_RAISED()));
         list->addItem(cat_item);
@@ -209,20 +209,20 @@ void ReportBuilderScreen::show_template_dialog() {
     hl->addWidget(sep);
 
     auto* right = new QWidget(this);
-    right->setMinimumWidth(ui::scaled_px(280));
+    right->setMinimumWidth(fincept::ui::scaled_px(280));
     auto* rvl = new QVBoxLayout(right);
     rvl->setContentsMargins(12, 12, 12, 12);
     rvl->setSpacing(8);
 
     auto* tmpl_name_lbl = new QLabel(tr("Select a template"));
-    tmpl_name_lbl->setStyleSheet(QString("color: %1; font-size: 14px; font-weight: bold;").arg(ui::colors::AMBER()));
+    tmpl_name_lbl->setStyleSheet(QString("color: %1; font-size:" + fincept::ui::fs(14) + "; font-weight: bold;").arg(ui::colors::AMBER()));
     tmpl_name_lbl->setWordWrap(true);
     rvl->addWidget(tmpl_name_lbl);
 
     auto* desc_lbl = new QLabel(tr("Pick a template from the list to see a description."));
     desc_lbl->setWordWrap(true);
     desc_lbl->setAlignment(Qt::AlignTop | Qt::AlignLeft);
-    desc_lbl->setStyleSheet(QString("color: %1; font-size: 12px; line-height: 160%;").arg(ui::colors::GRAY()));
+    desc_lbl->setStyleSheet(QString("color: %1; font-size:" + fincept::ui::fs(12) + "; line-height: 160%;").arg(ui::colors::GRAY()));
     rvl->addWidget(desc_lbl, 1);
 
     auto* bb = new QDialogButtonBox(QDialogButtonBox::Ok | QDialogButtonBox::Cancel);
@@ -260,7 +260,7 @@ void ReportBuilderScreen::show_theme_dialog() {
 
     auto* dlg = new QDialog(this);
     dlg->setWindowTitle(tr("Report Theme"));
-    dlg->setMinimumWidth(ui::scaled_px(380));
+    dlg->setMinimumWidth(fincept::ui::scaled_px(380));
     dlg->setStyleSheet(
         QString("QDialog { background: %1; color: %2; }"
                 "QComboBox, QPushButton { background: %3; color: %2; border: 1px solid %4; padding: 4px 8px; }"
@@ -280,7 +280,7 @@ void ReportBuilderScreen::show_theme_dialog() {
     vl->addWidget(combo);
 
     auto* preview_lbl = new QLabel;
-    preview_lbl->setFixedHeight(ui::scaled_px(40));
+    preview_lbl->setFixedHeight(fincept::ui::scaled_px(40));
     preview_lbl->setAlignment(Qt::AlignCenter);
     auto update_preview = [preview_lbl, theme_names](int idx) {
         const auto t = rep::themes::by_name(theme_names.value(idx));
@@ -310,7 +310,7 @@ void ReportBuilderScreen::show_metadata_dialog() {
 
     auto* dlg = new QDialog(this);
     dlg->setWindowTitle(tr("Report Metadata"));
-    dlg->setMinimumWidth(ui::scaled_px(420));
+    dlg->setMinimumWidth(fincept::ui::scaled_px(420));
     dlg->setStyleSheet(QString("QDialog { background: %1; color: %2; }"
                                "QLineEdit { background: %3; color: %2; border: 1px solid %4; padding: 4px; }"
                                "QLabel { background: transparent; color: %2; }"
@@ -343,7 +343,7 @@ void ReportBuilderScreen::show_metadata_dialog() {
 
     auto* hf_lbl = new QLabel(tr("HEADER / FOOTER"));
     hf_lbl->setStyleSheet(
-        QString("color: %1; font-size: 11px; font-weight: bold; padding-top: 10px;").arg(ui::colors::MUTED()));
+        QString("color: %1; font-size:" + fincept::ui::fs(11) + "; font-weight: bold; padding-top: 10px;").arg(ui::colors::MUTED()));
     vl->addWidget(hf_lbl);
 
     auto* hf_form = new QFormLayout;
@@ -544,7 +544,7 @@ void ReportBuilderScreen::export_pdf_to(const QString& path) {
 
             double y = is_header ? 4 : page_rect.height() - 16;
             QFont hf_font;
-            hf_font.setPointSizeF(7);
+            hf_font.setPointSizeF(fincept::ui::scaled_px(7));
             painter.setFont(hf_font);
             painter.setPen(QColor("#888888"));
 

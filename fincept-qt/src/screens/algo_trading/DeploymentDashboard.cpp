@@ -110,7 +110,7 @@ static QWidget* build_stat_card(const QString& label, const QString& value, cons
     auto* card = new QWidget(parent);
     card->setStyleSheet(QString("background: %1; border: 1px solid %2;")
                             .arg(fincept::ui::colors::BG_SURFACE(), fincept::ui::colors::BORDER_DIM()));
-    card->setMinimumHeight(ui::scaled_px(64));
+    card->setMinimumHeight(fincept::ui::scaled_px(64));
 
     auto* vl = new QVBoxLayout(card);
     vl->setContentsMargins(12, 8, 12, 8);
@@ -329,7 +329,7 @@ QWidget* DeploymentDashboard::build_deployment_card(const AlgoDeployment& d, QWi
 
     // ── Win rate progress bar ────────────────────────────────────────────────
     auto* win_bar = new QProgressBar(card);
-    win_bar->setFixedHeight(ui::scaled_px(4));
+    win_bar->setFixedHeight(fincept::ui::scaled_px(4));
     win_bar->setRange(0, 100);
     win_bar->setValue(static_cast<int>(d.win_rate));
     win_bar->setTextVisible(false);
@@ -357,7 +357,7 @@ QWidget* DeploymentDashboard::build_deployment_card(const AlgoDeployment& d, QWi
     if (d.status == "running" || d.status == "starting") {
         auto* stop_btn = new QPushButton(tr("STOP"), card);
         stop_btn->setCursor(Qt::PointingHandCursor);
-        stop_btn->setFixedHeight(ui::scaled_px(26));
+        stop_btn->setFixedHeight(fincept::ui::scaled_px(26));
         stop_btn->setAccessibleName(tr("Stop deployment %1 on %2").arg(d.strategy_name, d.symbol));
         stop_btn->setStyleSheet(QString("QPushButton { background: transparent; color: %1; border: 1px solid %1;"
                                         " font-size: %2px; font-weight: 700; %3 padding: 2px 16px; }"
@@ -398,7 +398,7 @@ QWidget* DeploymentDashboard::build_deployment_card(const AlgoDeployment& d, QWi
     } else {
         auto* remove_btn = new QPushButton(tr("REMOVE"), card);
         remove_btn->setCursor(Qt::PointingHandCursor);
-        remove_btn->setFixedHeight(ui::scaled_px(26));
+        remove_btn->setFixedHeight(fincept::ui::scaled_px(26));
         remove_btn->setAccessibleName(tr("Remove deployment %1 on %2").arg(d.strategy_name, d.symbol));
         remove_btn->setStyleSheet(QString("QPushButton { background: transparent; color: %1; border: 1px solid %1;"
                                           " font-size: %2px; font-weight: 700; %3 padding: 2px 16px; }"
@@ -527,7 +527,7 @@ void DeploymentDashboard::build_ui() {
 
     // ── Equity curve placeholder ─────────────────────────────────────────────
     equity_placeholder_ = new QFrame(content);
-    equity_placeholder_->setFixedHeight(ui::scaled_px(140));
+    equity_placeholder_->setFixedHeight(fincept::ui::scaled_px(140));
     equity_placeholder_->setFrameShape(QFrame::NoFrame);
     equity_placeholder_->setStyleSheet(QString("QFrame { background: %1; border: 1px solid %2; }")
                                            .arg(fincept::ui::colors::BG_SURFACE(), fincept::ui::colors::BORDER_DIM()));
@@ -562,7 +562,7 @@ void DeploymentDashboard::build_ui() {
 
     refresh_btn_ = new QPushButton(tr("REFRESH"), content);
     refresh_btn_->setCursor(Qt::PointingHandCursor);
-    refresh_btn_->setFixedHeight(ui::scaled_px(30));
+    refresh_btn_->setFixedHeight(fincept::ui::scaled_px(30));
     refresh_btn_->setStyleSheet(QString("QPushButton { background: %1; color: %2; border: 1px solid %3;"
                                         " font-size: %4px; font-weight: 700; %5 padding: 4px 16px; }"
                                         "QPushButton:hover { background: %6; color: %7; }")
@@ -579,7 +579,7 @@ void DeploymentDashboard::build_ui() {
 
     stop_all_btn_ = new QPushButton(tr("STOP ALL"), content);
     stop_all_btn_->setCursor(Qt::PointingHandCursor);
-    stop_all_btn_->setFixedHeight(ui::scaled_px(30));
+    stop_all_btn_->setFixedHeight(fincept::ui::scaled_px(30));
     stop_all_btn_->setStyleSheet(
         QString("QPushButton { background: rgba(220,38,38,0.1); color: %1; border: 1px solid %1;"
                 " font-size: %2px; font-weight: 700; %3 padding: 4px 16px; }"

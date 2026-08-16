@@ -15,7 +15,7 @@ IndicatorParamDialog::IndicatorParamDialog(const QString& indicator_id, QWidget*
     : QDialog(parent), id_(indicator_id) {
     setObjectName("indicatorParamDialog");
     setWindowTitle(tr("Indicator Parameters"));
-    setFixedWidth(ui::scaled_px(280));
+    setFixedWidth(fincept::ui::scaled_px(280));
 
     auto* layout = new QVBoxLayout(this);
 

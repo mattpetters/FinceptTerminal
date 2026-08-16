@@ -199,7 +199,7 @@ void CodeEditorScreen::build_ui() {
 QWidget* CodeEditorScreen::build_header() {
     auto* bar = new QWidget(this);
     bar->setObjectName("nbHeader");
-    bar->setFixedHeight(ui::scaled_px(44));
+    bar->setFixedHeight(fincept::ui::scaled_px(44));
 
     auto* hl = new QHBoxLayout(bar);
     hl->setContentsMargins(14, 0, 12, 0);
@@ -258,8 +258,8 @@ QWidget* CodeEditorScreen::build_editor_page() {
                                  .arg(colors::BG_BASE(), colors::BORDER_DIM()));
 
     navigator_ = new CellNavigator(splitter_);
-    navigator_->setMinimumWidth(ui::scaled_px(180));
-    navigator_->setMaximumWidth(ui::scaled_px(300));
+    navigator_->setMinimumWidth(fincept::ui::scaled_px(180));
+    navigator_->setMaximumWidth(fincept::ui::scaled_px(300));
     connect(navigator_, &CellNavigator::cell_selected, this, &CodeEditorScreen::on_select_cell);
     connect(navigator_, &CellNavigator::rename_requested, this, &CodeEditorScreen::on_rename_cell);
     splitter_->addWidget(navigator_);
@@ -315,7 +315,7 @@ void CodeEditorScreen::on_view_changed(int index) {
 QWidget* CodeEditorScreen::build_toolbar() {
     auto* bar = new QWidget(this);
     bar->setObjectName("nbToolbar");
-    bar->setFixedHeight(ui::scaled_px(36));
+    bar->setFixedHeight(fincept::ui::scaled_px(36));
 
     auto* hl = new QHBoxLayout(bar);
     hl->setContentsMargins(10, 0, 10, 0);
@@ -323,7 +323,7 @@ QWidget* CodeEditorScreen::build_toolbar() {
 
     auto add_sep = [&]() {
         auto* sep = new QWidget(bar);
-        sep->setFixedSize(1, ui::scaled_px(18));
+        sep->setFixedSize(1, fincept::ui::scaled_px(18));
         sep->setStyleSheet(QString("background:%1;").arg(colors::BORDER_MED()));
         hl->addWidget(sep);
         hl->addSpacing(4);
@@ -387,13 +387,13 @@ QWidget* CodeEditorScreen::build_toolbar() {
     add_sep();
 
     kernel_label_ = new QLabel(tr("KERNEL: IDLE"), bar);
-    kernel_label_->setStyleSheet(QString("color:%1; font-family:%2; font-size:10px; font-weight:600;"
+    kernel_label_->setStyleSheet(QString("color:%1; font-family:%2; font-size:" + fincept::ui::fs(10) + "; font-weight:600;"
                                          " letter-spacing:0.5px; padding:0 8px;")
                                      .arg(colors::POSITIVE(), fonts::DATA_FAMILY));
     hl->addWidget(kernel_label_);
 
     py_label_ = new QLabel(tr("Python 3.11"), bar);
-    py_label_->setStyleSheet(QString("color:%1; font-family:%2; font-size:10px; padding-left:8px;")
+    py_label_->setStyleSheet(QString("color:%1; font-family:%2; font-size:" + fincept::ui::fs(10) + "; padding-left:8px;")
                                  .arg(colors::TEXT_TERTIARY(), fonts::DATA_FAMILY));
     hl->addWidget(py_label_);
 
@@ -403,14 +403,14 @@ QWidget* CodeEditorScreen::build_toolbar() {
 QWidget* CodeEditorScreen::build_status_bar() {
     auto* bar = new QWidget(this);
     bar->setObjectName("nbStatusBar");
-    bar->setFixedHeight(ui::scaled_px(24));
+    bar->setFixedHeight(fincept::ui::scaled_px(24));
 
     auto* hl = new QHBoxLayout(bar);
     hl->setContentsMargins(10, 0, 10, 0);
 
     status_label_ = new QLabel(tr("READY"), bar);
     status_label_->setStyleSheet(
-        QString("color:%1; font-family:%2; font-size:10px; font-weight:600; letter-spacing:0.5px;")
+        QString("color:%1; font-family:%2; font-size:" + fincept::ui::fs(10) + "; font-weight:600; letter-spacing:0.5px;")
             .arg(colors::TEXT_SECONDARY(), fonts::DATA_FAMILY));
     hl->addWidget(status_label_);
     hl->addStretch();
@@ -419,7 +419,7 @@ QWidget* CodeEditorScreen::build_status_bar() {
         new QLabel(tr("Ctrl+Enter: RUN  |  Shift+Enter: RUN & NEXT  |  Tab: 4 SPACES  |  Ctrl+S: SAVE  |  "
                    "Ctrl+Shift+Enter: RUN ALL"),
                    bar);
-    shortcuts_label_->setStyleSheet(QString("color:%1; font-family:%2; font-size:10px; letter-spacing:0.3px;")
+    shortcuts_label_->setStyleSheet(QString("color:%1; font-family:%2; font-size:" + fincept::ui::fs(10) + "; letter-spacing:0.3px;")
                                         .arg(colors::TEXT_DIM(), fonts::DATA_FAMILY));
     hl->addWidget(shortcuts_label_);
 
@@ -1032,7 +1032,7 @@ void CodeEditorScreen::refresh_kernel_label() {
     if (!kernel_label_)
         return;
     kernel_label_->setText(kernel_busy_ ? tr("KERNEL: BUSY") : tr("KERNEL: IDLE"));
-    kernel_label_->setStyleSheet(QString("color:%1; font-family:%2; font-size:10px; font-weight:600;"
+    kernel_label_->setStyleSheet(QString("color:%1; font-family:%2; font-size:" + fincept::ui::fs(10) + "; font-weight:600;"
                                          " letter-spacing:0.5px; padding:0 8px;")
                                      .arg(kernel_busy_ ? colors::WARNING() : colors::POSITIVE(), fonts::DATA_FAMILY));
 }

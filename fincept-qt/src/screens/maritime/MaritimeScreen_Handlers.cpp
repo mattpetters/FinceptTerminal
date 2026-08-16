@@ -494,7 +494,7 @@ void MaritimeScreen::on_health_loaded(QJsonObject payload) {
         const QString label = module.isEmpty() ? tr("FINCEPT MARINE API") : module.toUpper();
         const QString color = status == QStringLiteral("healthy") ? ui::colors::POSITIVE() : ui::colors::AMBER();
         source_value_->setText(label);
-        source_value_->setStyleSheet(QString("color:%1; font-size:10px; font-weight:700; font-family:%2;")
+        source_value_->setStyleSheet(QString("color:%1; font-size:" + fincept::ui::fs(10) + "; font-weight:700; font-family:%2;")
                                          .arg(color)
                                          .arg(ui::fonts::DATA_FAMILY));
     }
@@ -514,7 +514,7 @@ void MaritimeScreen::on_route_selected(int row) {
     rd_name_->setText(r.name);
     rd_value_->setText(r.value.isEmpty() ? tr("Trade Value: n/a") : tr("Trade Value: %1").arg(r.value));
     rd_status_->setText(tr("Status: %1").arg(r.status.isEmpty() ? QStringLiteral("-") : r.status.toUpper()));
-    rd_status_->setStyleSheet(QString("color:%1; font-size:9px; font-family:%2;")
+    rd_status_->setStyleSheet(QString("color:%1; font-size:" + fincept::ui::fs(9) + "; font-family:%2;")
                                   .arg(route_status_color(r.status).name())
                                   .arg(ui::fonts::DATA_FAMILY));
     rd_vessels_->setText(tr("Active Vessels: %1").arg(r.vessels));
@@ -548,7 +548,7 @@ void MaritimeScreen::update_credits(int remaining) {
     QColor cc(c);
     auto rgb = QString("%1,%2,%3").arg(cc.red()).arg(cc.green()).arg(cc.blue());
     credits_label_->setText(tr("CREDITS: %1").arg(remaining));
-    credits_label_->setStyleSheet(QString("color:%1; font-size:9px; font-weight:700; font-family:%2;"
+    credits_label_->setStyleSheet(QString("color:%1; font-size:" + fincept::ui::fs(9) + "; font-weight:700; font-family:%2;"
                                           "padding:3px 10px; background:rgba(%3,0.08); border:1px solid rgba(%3,0.3);"
                                           "border-radius:2px;")
                                       .arg(c)

@@ -30,7 +30,7 @@ class MonitorMapWidget : public QWidget {
     MonitorMapWidget(QScreen* current, ClickHandler on_click, QWidget* parent)
         : QWidget(parent), current_(current), on_click_(std::move(on_click)) {
         setMouseTracking(true);
-        setMinimumSize(ui::scaled_px(560), ui::scaled_px(320));
+        setMinimumSize(fincept::ui::scaled_px(560), fincept::ui::scaled_px(320));
     }
 
   protected:
@@ -94,7 +94,7 @@ class MonitorMapWidget : public QWidget {
             p.drawRect(body);
 
             QFont label_font = font();
-            label_font.setPixelSize(28);
+            label_font.setPixelSize(fincept::ui::scaled_px(28));
             label_font.setBold(true);
             p.setFont(label_font);
             p.setPen(is_hover ? QColor(ui::colors::TEXT_PRIMARY()) : QColor(ui::colors::TEXT_PRIMARY()));
@@ -102,7 +102,7 @@ class MonitorMapWidget : public QWidget {
             p.drawText(mapped_int, Qt::AlignCenter, label);
 
             QFont sub_font = font();
-            sub_font.setPixelSize(10);
+            sub_font.setPixelSize(fincept::ui::scaled_px(10));
             p.setFont(sub_font);
             p.setPen(QColor(ui::colors::TEXT_SECONDARY()));
             const QString sub = QStringLiteral("%1×%2").arg(g.width()).arg(g.height());
@@ -166,7 +166,7 @@ class MonitorMapWidget : public QWidget {
 MonitorPickerDialog::MonitorPickerDialog(QWidget* parent, QScreen* current) : QDialog(parent) {
     setWindowTitle(tr("Choose Monitor"));
     setModal(true);
-    setMinimumSize(ui::scaled_px(620), ui::scaled_px(420));
+    setMinimumSize(fincept::ui::scaled_px(620), fincept::ui::scaled_px(420));
 
     auto* vl = new QVBoxLayout(this);
     vl->setContentsMargins(16, 14, 16, 14);
@@ -174,7 +174,7 @@ MonitorPickerDialog::MonitorPickerDialog(QWidget* parent, QScreen* current) : QD
 
     title_label_ = new QLabel(tr("Open new window on:"), this);
     title_label_->setStyleSheet(
-        QStringLiteral("color: %1; font-size: 13px; font-weight: 600;").arg(QString(ui::colors::TEXT_PRIMARY())));
+        QString("color: %1; font-size:" + fincept::ui::fs(13) + "; font-weight: 600;").arg(QString(ui::colors::TEXT_PRIMARY())));
     vl->addWidget(title_label_);
 
     auto* map = new MonitorMapWidget(
@@ -189,7 +189,7 @@ MonitorPickerDialog::MonitorPickerDialog(QWidget* parent, QScreen* current) : QD
 
     hint_label_ = new QLabel(tr("★ = primary monitor.  Click a monitor to open the new window there."), this);
     hint_label_->setStyleSheet(
-        QStringLiteral("color: %1; font-size: 10px;").arg(QString(ui::colors::TEXT_SECONDARY())));
+        QString("color: %1; font-size:" + fincept::ui::fs(10) + ";").arg(QString(ui::colors::TEXT_SECONDARY())));
     vl->addWidget(hint_label_);
 
     auto* bb = new QDialogButtonBox(QDialogButtonBox::Cancel, this);

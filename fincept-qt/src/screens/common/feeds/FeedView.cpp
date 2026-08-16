@@ -36,7 +36,7 @@ QString dot_color(FeedStatus s) {
 FeedView::FeedView(FeedSubscription sub, QWidget* parent) : QWidget(parent), sub_(std::move(sub)) {
     // Keep a sensible floor so several stacked feeds stay readable and overflow into
     // the panel's scroll area instead of collapsing to the header.
-    setMinimumHeight(ui::scaled_px(160));
+    setMinimumHeight(fincept::ui::scaled_px(160));
 
     auto* root = new QVBoxLayout(this);
     root->setContentsMargins(0, 0, 0, 0);
@@ -55,7 +55,7 @@ FeedView::FeedView(FeedSubscription sub, QWidget* parent) : QWidget(parent), sub
     h->addWidget(status_dot_);
 
     title_ = new QLabel(sub_.name);
-    title_->setStyleSheet(QString("color:%1;font-size:11px;font-weight:700;").arg(fincept::ui::colors::TEXT_PRIMARY()));
+    title_->setStyleSheet(QString("color:%1;font-size:" + fincept::ui::fs(11) + ";font-weight:700;").arg(fincept::ui::colors::TEXT_PRIMARY()));
     h->addWidget(title_, 1);
 
     auto mkBtn = [&](const QString& glyph, const QString& tip) {

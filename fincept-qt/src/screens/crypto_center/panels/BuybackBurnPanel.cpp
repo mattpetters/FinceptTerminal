@@ -107,7 +107,7 @@ void BuybackBurnPanel::build_ui() {
     // Head
     auto* head = new QWidget(this);
     head->setObjectName(QStringLiteral("buybackBurnHead"));
-    head->setFixedHeight(ui::scaled_px(34));
+    head->setFixedHeight(fincept::ui::scaled_px(34));
     auto* hl = new QHBoxLayout(head);
     hl->setContentsMargins(12, 0, 12, 0);
     hl->setSpacing(8);
@@ -225,32 +225,32 @@ void BuybackBurnPanel::apply_theme() {
     using namespace ui::colors;
     const QString font = font_stack();
 
-    const QString ss = QStringLiteral("QWidget#buybackBurnPanel { background:%1; }"
+    const QString ss = QString("QWidget#buybackBurnPanel { background:%1; }"
                                       "QWidget#buybackBurnHead { background:%2; border-bottom:1px solid %3; }"
-                                      "QLabel#buybackBurnTitle { color:%4; font-family:%5; font-size:11px;"
+                                      "QLabel#buybackBurnTitle { color:%4; font-family:%5; font-size:" + fincept::ui::fs(11) + ";"
                                       "  font-weight:700; letter-spacing:1.4px; background:transparent; }"
-                                      "QLabel#buybackBurnHeadCaption { color:%6; font-family:%5; font-size:10px;"
+                                      "QLabel#buybackBurnHeadCaption { color:%6; font-family:%5; font-size:" + fincept::ui::fs(10) + ";"
                                       "  font-weight:600; letter-spacing:0.8px; background:transparent; }"
                                       "QLabel#buybackBurnPill { color:%7; background:%8; border:1px solid %3;"
-                                      "  font-family:%5; font-size:9px; font-weight:700; letter-spacing:1.2px;"
+                                      "  font-family:%5; font-size:" + fincept::ui::fs(9) + "; font-weight:700; letter-spacing:1.2px;"
                                       "  padding:2px 8px; }"
                                       "QLabel#buybackBurnPillDemo { color:%4; background:rgba(217,119,6,0.10);"
-                                      "  border:1px solid %11; font-family:%5; font-size:9px; font-weight:700;"
+                                      "  border:1px solid %11; font-family:%5; font-size:" + fincept::ui::fs(9) + "; font-weight:700;"
                                       "  letter-spacing:1.2px; padding:2px 8px; }"
 
                                       "QWidget#buybackBurnBody { background:%1; }"
-                                      "QLabel#buybackBurnSectionTitle { color:%4; font-family:%5; font-size:10px;"
+                                      "QLabel#buybackBurnSectionTitle { color:%4; font-family:%5; font-size:" + fincept::ui::fs(10) + ";"
                                       "  font-weight:700; letter-spacing:1.5px; background:transparent;"
                                       "  padding:0; margin-top:4px; }"
-                                      "QLabel#buybackBurnCaption { color:%6; font-family:%5; font-size:9px;"
+                                      "QLabel#buybackBurnCaption { color:%6; font-family:%5; font-size:" + fincept::ui::fs(9) + ";"
                                       "  font-weight:700; letter-spacing:1.2px; background:transparent; }"
-                                      "QLabel#buybackBurnValue { color:%7; font-family:%5; font-size:12px;"
+                                      "QLabel#buybackBurnValue { color:%7; font-family:%5; font-size:" + fincept::ui::fs(12) + ";"
                                       "  background:transparent; }"
-                                      "QLabel#buybackBurnValueAmber { color:%4; font-family:%5; font-size:13px;"
+                                      "QLabel#buybackBurnValueAmber { color:%4; font-family:%5; font-size:" + fincept::ui::fs(13) + ";"
                                       "  font-weight:700; background:transparent; }"
-                                      "QLabel#buybackBurnSubMeta { color:%6; font-family:%5; font-size:10px;"
+                                      "QLabel#buybackBurnSubMeta { color:%6; font-family:%5; font-size:" + fincept::ui::fs(10) + ";"
                                       "  background:transparent; }"
-                                      "QPushButton#buybackBurnSig { color:%4; font-family:%5; font-size:11px;"
+                                      "QPushButton#buybackBurnSig { color:%4; font-family:%5; font-size:" + fincept::ui::fs(11) + ";"
                                       "  text-decoration:underline; background:transparent; border:none;"
                                       "  padding:0; text-align:right; }"
                                       "QPushButton#buybackBurnSig:hover { color:%10; }"
@@ -259,9 +259,9 @@ void BuybackBurnPanel::apply_theme() {
 
                                       "QFrame#buybackBurnErrorStrip { background:rgba(220,38,38,0.10);"
                                       "  border:1px solid %9; }"
-                                      "QLabel#buybackBurnErrorIcon { color:%9; font-family:%5; font-size:13px;"
+                                      "QLabel#buybackBurnErrorIcon { color:%9; font-family:%5; font-size:" + fincept::ui::fs(13) + ";"
                                       "  font-weight:700; background:transparent; }"
-                                      "QLabel#buybackBurnErrorText { color:%9; font-family:%5; font-size:11px;"
+                                      "QLabel#buybackBurnErrorText { color:%9; font-family:%5; font-size:" + fincept::ui::fs(11) + ";"
                                       "  background:transparent; }")
                            .arg(BG_BASE(),                  // %1
                                 BG_SURFACE(),               // %2

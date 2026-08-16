@@ -60,11 +60,11 @@ QWidget* QuantModulePanel::build_gs_quant_panel() {
     auto add_sample_btn = [this](QLineEdit* edit, QWidget* parent, unsigned seed, const QString& tip) -> QPushButton* {
         auto* btn = new QPushButton(tr("LOAD SAMPLE"), parent);
         btn->setCursor(Qt::PointingHandCursor);
-        btn->setFixedHeight(ui::scaled_px(22));
+        btn->setFixedHeight(fincept::ui::scaled_px(22));
         btn->setToolTip(tip);
         btn->setStyleSheet(
             QString("QPushButton { color:%1; background:transparent; border:1px solid %2;"
-                    "padding:0 8px; font-size:9px; font-weight:700; letter-spacing:0.5px; border-radius:2px; }"
+                    "padding:0 8px; font-size:" + fincept::ui::fs(9) + "; font-weight:700; letter-spacing:0.5px; border-radius:2px; }"
                     "QPushButton:hover { color:%3; border-color:%3; background:rgba(255,255,255,0.04); }")
                 .arg(ui::colors::TEXT_TERTIARY(), ui::colors::BORDER_DIM(), module_.color.name()));
         QPointer<QLineEdit> guard(edit);
@@ -273,7 +273,7 @@ QWidget* QuantModulePanel::build_gs_quant_panel() {
                                   "weighted portfolio. Allocations need not sum to 100% — they will be normalized."),
                                stress);
     st_hint->setWordWrap(true);
-    st_hint->setStyleSheet(QString("color:%1; font-size:10px;").arg(ui::colors::TEXT_TERTIARY()));
+    st_hint->setStyleSheet(QString("color:%1; font-size:" + fincept::ui::fs(10) + ";").arg(ui::colors::TEXT_TERTIARY()));
     svl->addWidget(st_hint);
     auto* stress_run = make_run_button(tr("RUN STRESS TEST"), stress);
     connect(stress_run, &QPushButton::clicked, this, [this]() {
@@ -472,7 +472,7 @@ void QuantModulePanel::display_gs_result(const QString& command, const QJsonObje
                 new QLabel(tr("Drawdown: peak %1  →  trough %2  →  recovery %3")
                                .arg(peak, trough, recov.isEmpty() || recov == "None" ? QStringLiteral("—") : recov));
             dd_lbl->setStyleSheet(
-                QString("color:%1; font-size:10px; font-family:'Courier New';"
+                QString("color:%1; font-size:" + fincept::ui::fs(10) + "; font-family:'Courier New';"
                         "padding:6px 10px; background:%2; border:1px solid %3;")
                     .arg(ui::colors::TEXT_SECONDARY(), ui::colors::BG_SURFACE(), ui::colors::BORDER_DIM()));
             results_layout_->addWidget(dd_lbl);
@@ -560,7 +560,7 @@ void QuantModulePanel::display_gs_result(const QString& command, const QJsonObje
                                        .arg(d.value("vol").toDouble() * 100, 0, 'f', 1)
                                        .arg(d.value("expiry_years").toDouble(), 0, 'f', 3));
         summary->setStyleSheet(
-            QString("color:%1; font-size:11px; font-family:'Courier New'; font-weight:700;"
+            QString("color:%1; font-size:" + fincept::ui::fs(11) + "; font-family:'Courier New'; font-weight:700;"
                     "padding:8px 10px; background:%2; border:1px solid %3;")
                 .arg(ui::colors::TEXT_PRIMARY(), ui::colors::BG_SURFACE(), ui::colors::BORDER_DIM()));
         results_layout_->addWidget(summary);
@@ -613,7 +613,7 @@ void QuantModulePanel::display_gs_result(const QString& command, const QJsonObje
         // Header strip with position + confidence
         auto* hdr = new QLabel(
             tr("Position %1  |  Confidence %2%  |  1-day horizon").arg(gs_fmt_money(pos)).arg(conf * 100, 0, 'f', 1));
-        hdr->setStyleSheet(QString("color:%1; font-size:11px; font-family:'Courier New'; font-weight:700;"
+        hdr->setStyleSheet(QString("color:%1; font-size:" + fincept::ui::fs(11) + "; font-family:'Courier New'; font-weight:700;"
                                    "padding:8px 10px; background:%2; border:1px solid %3;")
                                .arg(ui::colors::TEXT_PRIMARY(), ui::colors::BG_SURFACE(), ui::colors::BORDER_DIM()));
         results_layout_->addWidget(hdr);
@@ -658,7 +658,7 @@ void QuantModulePanel::display_gs_result(const QString& command, const QJsonObje
         table->setSelectionMode(QAbstractItemView::NoSelection);
         table->horizontalHeader()->setSectionResizeMode(QHeaderView::Stretch);
         table->setStyleSheet(table_ss());
-        table->setMaximumHeight(ui::scaled_px(150));
+        table->setMaximumHeight(fincept::ui::scaled_px(150));
 
         const QList<QPair<QString, QJsonObject>> rows = {
             {tr("Parametric (Variance-Covariance)"), parm},
@@ -702,7 +702,7 @@ void QuantModulePanel::display_gs_result(const QString& command, const QJsonObje
         for (auto it = positions.begin(); it != positions.end(); ++it)
             parts << QString("%1: %2").arg(it.key(), gs_fmt_money(it.value().toDouble()));
         auto* alloc = new QLabel(tr("Portfolio %1  |  %2").arg(gs_fmt_money(pos), parts.join("  •  ")));
-        alloc->setStyleSheet(QString("color:%1; font-size:11px; font-family:'Courier New';"
+        alloc->setStyleSheet(QString("color:%1; font-size:" + fincept::ui::fs(11) + "; font-family:'Courier New';"
                                      "padding:8px 10px; background:%2; border:1px solid %3;")
                                  .arg(ui::colors::TEXT_PRIMARY(), ui::colors::BG_SURFACE(), ui::colors::BORDER_DIM()));
         results_layout_->addWidget(alloc);
@@ -741,7 +741,7 @@ void QuantModulePanel::display_gs_result(const QString& command, const QJsonObje
 
         // Worst/best name strip
         auto* wb = new QLabel(tr("Worst:  %1   |   Best:  %2").arg(worst_name, best_name));
-        wb->setStyleSheet(QString("color:%1; font-size:10px; font-family:'Courier New';"
+        wb->setStyleSheet(QString("color:%1; font-size:" + fincept::ui::fs(10) + "; font-family:'Courier New';"
                                   "padding:6px 10px; background:%2; border-left:3px solid %3;")
                               .arg(ui::colors::TEXT_SECONDARY(), ui::colors::BG_SURFACE(), ui::colors::WARNING()));
         results_layout_->addWidget(wb);
@@ -807,7 +807,7 @@ void QuantModulePanel::display_gs_result(const QString& command, const QJsonObje
         auto* hdr =
             new QLabel(tr("%1  |  %2  |  %3  →  %4  |  Initial %5")
                            .arg(strategy.toUpper().replace('_', ' '), ticker, start, end, gs_fmt_money(init_cap)));
-        hdr->setStyleSheet(QString("color:%1; font-size:11px; font-family:'Courier New'; font-weight:700;"
+        hdr->setStyleSheet(QString("color:%1; font-size:" + fincept::ui::fs(11) + "; font-family:'Courier New'; font-weight:700;"
                                    "padding:8px 10px; background:%2; border:1px solid %3;")
                                .arg(ui::colors::TEXT_PRIMARY(), ui::colors::BG_SURFACE(), ui::colors::BORDER_DIM()));
         results_layout_->addWidget(hdr);
@@ -853,7 +853,7 @@ void QuantModulePanel::display_gs_result(const QString& command, const QJsonObje
             auto* curve_lbl = new QLabel(tr("Equity curve: %1 samples  |  Range %2 → %3")
                                              .arg(curve.size())
                                              .arg(gs_fmt_money(curve_min), gs_fmt_money(curve_max)));
-            curve_lbl->setStyleSheet(QString("color:%1; font-size:10px; font-family:'Courier New';"
+            curve_lbl->setStyleSheet(QString("color:%1; font-size:" + fincept::ui::fs(10) + "; font-family:'Courier New';"
                                              "padding:6px 10px; background:%2; border-left:3px solid %3;")
                                          .arg(ui::colors::TEXT_SECONDARY(), ui::colors::BG_SURFACE(), accent));
             results_layout_->addWidget(curve_lbl);
@@ -868,7 +868,7 @@ void QuantModulePanel::display_gs_result(const QString& command, const QJsonObje
             eq_table->setSelectionMode(QAbstractItemView::NoSelection);
             eq_table->horizontalHeader()->setSectionResizeMode(QHeaderView::Stretch);
             eq_table->setStyleSheet(table_ss());
-            eq_table->setMaximumHeight(ui::scaled_px(280));
+            eq_table->setMaximumHeight(fincept::ui::scaled_px(280));
             int row = 0;
             for (int i = 0; i < curve.size(); i += step) {
                 const auto o = curve[i].toObject();

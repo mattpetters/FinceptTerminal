@@ -55,7 +55,7 @@ void PlanningView::build_ui() {
     tabs_->tabBar()->setUsesScrollButtons(false);
     tabs_->setStyleSheet(QString("QTabWidget::pane { border:0; background:%1; }"
                                  "QTabBar::tab { background:%2; color:%3; padding:6px 16px; border:0;"
-                                 "  border-bottom:2px solid transparent; font-size:9px; font-weight:700;"
+                                 "  border-bottom:2px solid transparent; font-size:" + fincept::ui::fs(9) + "; font-weight:700;"
                                  "  letter-spacing:0.5px; min-width:72px; }"
                                  "QTabBar::tab:selected { color:%4; border-bottom:2px solid %4; }"
                                  "QTabBar::tab:hover { color:%5; }")
@@ -77,7 +77,7 @@ QWidget* PlanningView::build_retirement_tab() {
 
     // Left: inputs
     auto* input_panel = new QWidget(this);
-    input_panel->setFixedWidth(ui::scaled_px(320));
+    input_panel->setFixedWidth(fincept::ui::scaled_px(320));
     input_panel->setStyleSheet(
         QString("background:%1; border:1px solid %2;").arg(ui::colors::BG_RAISED(), ui::colors::BORDER_DIM()));
     auto* input_layout = new QVBoxLayout(input_panel);
@@ -86,13 +86,13 @@ QWidget* PlanningView::build_retirement_tab() {
 
     input_title_ = new QLabel(tr("RETIREMENT CALCULATOR"));
     input_title_->setStyleSheet(
-        QString("color:%1; font-size:11px; font-weight:700; letter-spacing:1px;").arg(ui::colors::AMBER()));
+        QString("color:%1; font-size:" + fincept::ui::fs(11) + "; font-weight:700; letter-spacing:1px;").arg(ui::colors::AMBER()));
     input_layout->addWidget(input_title_);
 
     retire_assump_note_ = new QLabel;
     retire_assump_note_->setWordWrap(true);
     retire_assump_note_->setStyleSheet(
-        QString("color:%1; font-size:9px; padding:2px 0 4px 0;").arg(ui::colors::CYAN()));
+        QString("color:%1; font-size:" + fincept::ui::fs(9) + "; padding:2px 0 4px 0;").arg(ui::colors::CYAN()));
     input_layout->addWidget(retire_assump_note_);
 
     auto* form = new QFormLayout;
@@ -100,14 +100,14 @@ QWidget* PlanningView::build_retirement_tab() {
     form->setLabelAlignment(Qt::AlignRight);
 
     auto style_spin = [](QDoubleSpinBox* sb) {
-        sb->setFixedHeight(ui::scaled_px(26));
+        sb->setFixedHeight(fincept::ui::scaled_px(26));
         sb->setStyleSheet(
             QString("QDoubleSpinBox { background:%1; color:%2; border:1px solid %3;"
-                    "  padding:0 8px; font-size:11px; }"
+                    "  padding:0 8px; font-size:" + fincept::ui::fs(11) + "; }"
                     "QDoubleSpinBox:focus { border-color:%4; }")
                 .arg(ui::colors::BG_BASE(), ui::colors::TEXT_PRIMARY(), ui::colors::BORDER_DIM(), ui::colors::AMBER()));
     };
-    auto label_style = QString("color:%1; font-size:10px;").arg(ui::colors::TEXT_SECONDARY());
+    auto label_style = QString("color:%1; font-size:" + fincept::ui::fs(10) + ";").arg(ui::colors::TEXT_SECONDARY());
 
     current_age_ = new QDoubleSpinBox;
     current_age_->setRange(18, 100);
@@ -181,10 +181,10 @@ QWidget* PlanningView::build_retirement_tab() {
     input_layout->addLayout(form);
 
     calc_btn_ = new QPushButton(tr("CALCULATE"));
-    calc_btn_->setFixedHeight(ui::scaled_px(28));
+    calc_btn_->setFixedHeight(fincept::ui::scaled_px(28));
     calc_btn_->setCursor(Qt::PointingHandCursor);
     calc_btn_->setStyleSheet(
-        QString("QPushButton { background:%1; color:#000; border:none; font-size:10px; font-weight:700; }"
+        QString("QPushButton { background:%1; color:#000; border:none; font-size:" + fincept::ui::fs(10) + "; font-weight:700; }"
                 "QPushButton:hover { background:%2; }")
             .arg(ui::colors::AMBER(), ui::colors::WARNING()));
     connect(calc_btn_, &QPushButton::clicked, this, &PlanningView::recalculate);
@@ -201,7 +201,7 @@ QWidget* PlanningView::build_retirement_tab() {
 
     res_title_ = new QLabel(tr("PROJECTION RESULTS"));
     res_title_->setStyleSheet(
-        QString("color:%1; font-size:12px; font-weight:700; letter-spacing:1px;").arg(ui::colors::AMBER()));
+        QString("color:%1; font-size:" + fincept::ui::fs(12) + "; font-weight:700; letter-spacing:1px;").arg(ui::colors::AMBER()));
     res_layout->addWidget(res_title_);
 
     auto* grid = new QGridLayout;
@@ -217,12 +217,12 @@ QWidget* PlanningView::build_retirement_tab() {
         cl->setSpacing(2);
 
         title_label = new QLabel(label);
-        title_label->setStyleSheet(QString("color:%1; font-size:8px; font-weight:700; letter-spacing:0.5px;")
+        title_label->setStyleSheet(QString("color:%1; font-size:" + fincept::ui::fs(8) + "; font-weight:700; letter-spacing:0.5px;")
                                        .arg(ui::colors::TEXT_TERTIARY()));
         cl->addWidget(title_label);
 
         val_label = new QLabel("--");
-        val_label->setStyleSheet(QString("color:%1; font-size:18px; font-weight:700;").arg(color));
+        val_label->setStyleSheet(QString("color:%1; font-size:" + fincept::ui::fs(18) + "; font-weight:700;").arg(color));
         cl->addWidget(val_label);
 
         grid->addWidget(card, r, c);
@@ -239,7 +239,7 @@ QWidget* PlanningView::build_retirement_tab() {
     retire_mc_label_ = new QLabel;
     retire_mc_label_->setWordWrap(true);
     retire_mc_label_->setStyleSheet(
-        QString("color:%1; font-size:11px; padding:8px 12px 0 12px; background:transparent;")
+        QString("color:%1; font-size:" + fincept::ui::fs(11) + "; padding:8px 12px 0 12px; background:transparent;")
             .arg(ui::colors::TEXT_PRIMARY()));
     res_layout->addWidget(retire_mc_label_);
 
@@ -247,21 +247,21 @@ QWidget* PlanningView::build_retirement_tab() {
     retire_stress_label_ = new QLabel;
     retire_stress_label_->setWordWrap(true);
     retire_stress_label_->setStyleSheet(
-        QString("color:%1; font-size:11px; padding:2px 12px 0 12px; background:transparent;")
+        QString("color:%1; font-size:" + fincept::ui::fs(11) + "; padding:2px 12px 0 12px; background:transparent;")
             .arg(ui::colors::NEGATIVE()));
     res_layout->addWidget(retire_stress_label_);
 
     status_label_ = new QLabel;
     status_label_->setWordWrap(true);
-    status_label_->setStyleSheet(QString("color:%1; font-size:12px; padding:12px;").arg(ui::colors::TEXT_SECONDARY()));
+    status_label_->setStyleSheet(QString("color:%1; font-size:" + fincept::ui::fs(12) + "; padding:12px;").arg(ui::colors::TEXT_SECONDARY()));
     res_layout->addWidget(status_label_);
 
     // Cross-link: optimize the portfolio for the return this plan needs.
     retire_optimize_btn_ = new QPushButton(tr("⚙  OPTIMIZE PORTFOLIO FOR THIS GOAL"));
     retire_optimize_btn_->setCursor(Qt::PointingHandCursor);
-    retire_optimize_btn_->setFixedHeight(ui::scaled_px(28));
+    retire_optimize_btn_->setFixedHeight(fincept::ui::scaled_px(28));
     retire_optimize_btn_->setStyleSheet(
-        QString("QPushButton { background:transparent; color:%1; border:1px solid %1; font-size:10px;"
+        QString("QPushButton { background:transparent; color:%1; border:1px solid %1; font-size:" + fincept::ui::fs(10) + ";"
                 "  font-weight:700; letter-spacing:1px; } QPushButton:hover { background:%2; color:#000; }")
             .arg(ui::colors::CYAN(), ui::colors::CYAN()));
     connect(retire_optimize_btn_, &QPushButton::clicked, this, [this]() {
@@ -299,18 +299,18 @@ QWidget* PlanningView::build_goals_tab() {
     layout->setSpacing(24);
 
     auto style_spin = [](QDoubleSpinBox* sb) {
-        sb->setFixedHeight(ui::scaled_px(26));
+        sb->setFixedHeight(fincept::ui::scaled_px(26));
         sb->setStyleSheet(
             QString("QDoubleSpinBox { background:%1; color:%2; border:1px solid %3;"
-                    "  padding:0 8px; font-size:11px; }"
+                    "  padding:0 8px; font-size:" + fincept::ui::fs(11) + "; }"
                     "QDoubleSpinBox:focus { border-color:%4; }")
                 .arg(ui::colors::BG_BASE(), ui::colors::TEXT_PRIMARY(), ui::colors::BORDER_DIM(), ui::colors::AMBER()));
     };
-    const QString label_style = QString("color:%1; font-size:10px;").arg(ui::colors::TEXT_SECONDARY());
+    const QString label_style = QString("color:%1; font-size:" + fincept::ui::fs(10) + ";").arg(ui::colors::TEXT_SECONDARY());
 
     // ── Left: inputs ──────────────────────────────────────────────────────────
     auto* input_panel = new QWidget(this);
-    input_panel->setFixedWidth(ui::scaled_px(320));
+    input_panel->setFixedWidth(fincept::ui::scaled_px(320));
     input_panel->setStyleSheet(
         QString("background:%1; border:1px solid %2;").arg(ui::colors::BG_RAISED(), ui::colors::BORDER_DIM()));
     auto* input_layout = new QVBoxLayout(input_panel);
@@ -319,7 +319,7 @@ QWidget* PlanningView::build_goals_tab() {
 
     goals_title_ = new QLabel(tr("GOAL-BASED PLANNING"));
     goals_title_->setStyleSheet(
-        QString("color:%1; font-size:11px; font-weight:700; letter-spacing:1px;").arg(ui::colors::AMBER()));
+        QString("color:%1; font-size:" + fincept::ui::fs(11) + "; font-weight:700; letter-spacing:1px;").arg(ui::colors::AMBER()));
     input_layout->addWidget(goals_title_);
 
     auto* form = new QFormLayout;
@@ -327,9 +327,9 @@ QWidget* PlanningView::build_goals_tab() {
     form->setLabelAlignment(Qt::AlignRight);
 
     goal_name_ = new QLineEdit(tr("House Down Payment"));
-    goal_name_->setFixedHeight(ui::scaled_px(26));
+    goal_name_->setFixedHeight(fincept::ui::scaled_px(26));
     goal_name_->setStyleSheet(
-        QString("QLineEdit { background:%1; color:%2; border:1px solid %3; padding:0 8px; font-size:11px; }"
+        QString("QLineEdit { background:%1; color:%2; border:1px solid %3; padding:0 8px; font-size:" + fincept::ui::fs(11) + "; }"
                 "QLineEdit:focus { border-color:%4; }")
             .arg(ui::colors::BG_BASE(), ui::colors::TEXT_PRIMARY(), ui::colors::BORDER_DIM(), ui::colors::AMBER()));
     l_goal_name_ = new QLabel(tr("Goal:"));
@@ -388,10 +388,10 @@ QWidget* PlanningView::build_goals_tab() {
     input_layout->addLayout(form);
 
     goals_calc_btn_ = new QPushButton(tr("ADD / UPDATE GOAL"));
-    goals_calc_btn_->setFixedHeight(ui::scaled_px(28));
+    goals_calc_btn_->setFixedHeight(fincept::ui::scaled_px(28));
     goals_calc_btn_->setCursor(Qt::PointingHandCursor);
     goals_calc_btn_->setStyleSheet(
-        QString("QPushButton { background:%1; color:#000; border:none; font-size:10px; font-weight:700; }"
+        QString("QPushButton { background:%1; color:#000; border:none; font-size:" + fincept::ui::fs(10) + "; font-weight:700; }"
                 "QPushButton:hover { background:%2; }")
             .arg(ui::colors::AMBER(), ui::colors::WARNING()));
     connect(goals_calc_btn_, &QPushButton::clicked, this, [this]() {
@@ -411,7 +411,7 @@ QWidget* PlanningView::build_goals_tab() {
 
     goals_res_title_ = new QLabel(tr("GOAL PROJECTION"));
     goals_res_title_->setStyleSheet(
-        QString("color:%1; font-size:12px; font-weight:700; letter-spacing:1px;").arg(ui::colors::AMBER()));
+        QString("color:%1; font-size:" + fincept::ui::fs(12) + "; font-weight:700; letter-spacing:1px;").arg(ui::colors::AMBER()));
     res_layout->addWidget(goals_res_title_);
 
     auto* grid = new QGridLayout;
@@ -425,11 +425,11 @@ QWidget* PlanningView::build_goals_tab() {
         cl->setContentsMargins(12, 8, 12, 8);
         cl->setSpacing(2);
         title_label = new QLabel(label);
-        title_label->setStyleSheet(QString("color:%1; font-size:8px; font-weight:700; letter-spacing:0.5px;")
+        title_label->setStyleSheet(QString("color:%1; font-size:" + fincept::ui::fs(8) + "; font-weight:700; letter-spacing:0.5px;")
                                        .arg(ui::colors::TEXT_TERTIARY()));
         cl->addWidget(title_label);
         val_label = new QLabel("--");
-        val_label->setStyleSheet(QString("color:%1; font-size:18px; font-weight:700;").arg(color));
+        val_label->setStyleSheet(QString("color:%1; font-size:" + fincept::ui::fs(18) + "; font-weight:700;").arg(color));
         cl->addWidget(val_label);
         grid->addWidget(card, r, c);
     };
@@ -442,19 +442,19 @@ QWidget* PlanningView::build_goals_tab() {
     goal_mc_label_ = new QLabel;
     goal_mc_label_->setWordWrap(true);
     goal_mc_label_->setTextFormat(Qt::RichText);
-    goal_mc_label_->setStyleSheet(QString("color:%1; font-size:11px; padding:0 12px;").arg(ui::colors::TEXT_PRIMARY()));
+    goal_mc_label_->setStyleSheet(QString("color:%1; font-size:" + fincept::ui::fs(11) + "; padding:0 12px;").arg(ui::colors::TEXT_PRIMARY()));
     res_layout->addWidget(goal_mc_label_);
 
     goal_status_label_ = new QLabel;
     goal_status_label_->setWordWrap(true);
     goal_status_label_->setStyleSheet(
-        QString("color:%1; font-size:12px; padding:12px;").arg(ui::colors::TEXT_SECONDARY()));
+        QString("color:%1; font-size:" + fincept::ui::fs(12) + "; padding:12px;").arg(ui::colors::TEXT_SECONDARY()));
     res_layout->addWidget(goal_status_label_);
 
     // ── Saved goals list (per-portfolio, with funding %) ─────────────────────
     auto* saved_title = new QLabel(tr("SAVED GOALS"));
     saved_title->setStyleSheet(
-        QString("color:%1; font-size:10px; font-weight:700; letter-spacing:1px; padding:0 0 0 12px;")
+        QString("color:%1; font-size:" + fincept::ui::fs(10) + "; font-weight:700; letter-spacing:1px; padding:0 0 0 12px;")
             .arg(ui::colors::TEXT_TERTIARY()));
     res_layout->addWidget(saved_title);
 
@@ -467,8 +467,8 @@ QWidget* PlanningView::build_goals_tab() {
     goals_list_->setSelectionBehavior(QAbstractItemView::SelectRows);
     goals_list_->setSelectionMode(QAbstractItemView::SingleSelection);
     goals_list_->setStyleSheet(
-        QString("QTableWidget { background:%1; color:%2; border:1px solid %3; gridline-color:%3; font-size:11px; }"
-                "QHeaderView::section { background:%4; color:%5; border:0; padding:5px; font-size:9px;"
+        QString("QTableWidget { background:%1; color:%2; border:1px solid %3; gridline-color:%3; font-size:" + fincept::ui::fs(11) + "; }"
+                "QHeaderView::section { background:%4; color:%5; border:0; padding:5px; font-size:" + fincept::ui::fs(9) + ";"
                 "  font-weight:700; letter-spacing:0.5px; }")
             .arg(ui::colors::BG_BASE(), ui::colors::TEXT_PRIMARY(), ui::colors::BORDER_DIM(), ui::colors::BG_SURFACE(),
                  ui::colors::TEXT_SECONDARY()));
@@ -492,10 +492,10 @@ QWidget* PlanningView::build_goals_tab() {
     res_layout->addWidget(goals_list_, 1);
 
     goal_remove_btn_ = new QPushButton(tr("REMOVE SELECTED GOAL"));
-    goal_remove_btn_->setFixedHeight(ui::scaled_px(24));
+    goal_remove_btn_->setFixedHeight(fincept::ui::scaled_px(24));
     goal_remove_btn_->setCursor(Qt::PointingHandCursor);
     goal_remove_btn_->setStyleSheet(
-        QString("QPushButton { background:transparent; color:%1; border:1px solid %2; font-size:9px;"
+        QString("QPushButton { background:transparent; color:%1; border:1px solid %2; font-size:" + fincept::ui::fs(9) + ";"
                 "  font-weight:700; } QPushButton:hover { color:%3; border-color:%3; }")
             .arg(ui::colors::TEXT_TERTIARY(), ui::colors::BORDER_DIM(), ui::colors::NEGATIVE()));
     connect(goal_remove_btn_, &QPushButton::clicked, this, &PlanningView::remove_selected_goal);
@@ -512,18 +512,18 @@ QWidget* PlanningView::build_savings_tab() {
     layout->setSpacing(24);
 
     auto style_spin = [](QDoubleSpinBox* sb) {
-        sb->setFixedHeight(ui::scaled_px(26));
+        sb->setFixedHeight(fincept::ui::scaled_px(26));
         sb->setStyleSheet(
             QString("QDoubleSpinBox { background:%1; color:%2; border:1px solid %3;"
-                    "  padding:0 8px; font-size:11px; }"
+                    "  padding:0 8px; font-size:" + fincept::ui::fs(11) + "; }"
                     "QDoubleSpinBox:focus { border-color:%4; }")
                 .arg(ui::colors::BG_BASE(), ui::colors::TEXT_PRIMARY(), ui::colors::BORDER_DIM(), ui::colors::AMBER()));
     };
-    const QString label_style = QString("color:%1; font-size:10px;").arg(ui::colors::TEXT_SECONDARY());
+    const QString label_style = QString("color:%1; font-size:" + fincept::ui::fs(10) + ";").arg(ui::colors::TEXT_SECONDARY());
 
     // ── Left: inputs ──────────────────────────────────────────────────────────
     auto* input_panel = new QWidget(this);
-    input_panel->setFixedWidth(ui::scaled_px(320));
+    input_panel->setFixedWidth(fincept::ui::scaled_px(320));
     input_panel->setStyleSheet(
         QString("background:%1; border:1px solid %2;").arg(ui::colors::BG_RAISED(), ui::colors::BORDER_DIM()));
     auto* input_layout = new QVBoxLayout(input_panel);
@@ -532,18 +532,18 @@ QWidget* PlanningView::build_savings_tab() {
 
     savings_title_ = new QLabel(tr("SAVINGS RATE ANALYSIS"));
     savings_title_->setStyleSheet(
-        QString("color:%1; font-size:11px; font-weight:700; letter-spacing:1px;").arg(ui::colors::AMBER()));
+        QString("color:%1; font-size:" + fincept::ui::fs(11) + "; font-weight:700; letter-spacing:1px;").arg(ui::colors::AMBER()));
     input_layout->addWidget(savings_title_);
 
     savings_desc_ = new QLabel(tr("Projects wealth accumulation across a range of savings rates, "
                                   "starting from your current portfolio value."));
     savings_desc_->setWordWrap(true);
-    savings_desc_->setStyleSheet(QString("color:%1; font-size:10px;").arg(ui::colors::TEXT_TERTIARY()));
+    savings_desc_->setStyleSheet(QString("color:%1; font-size:" + fincept::ui::fs(10) + ";").arg(ui::colors::TEXT_TERTIARY()));
     input_layout->addWidget(savings_desc_);
 
     sav_assump_note_ = new QLabel;
     sav_assump_note_->setWordWrap(true);
-    sav_assump_note_->setStyleSheet(QString("color:%1; font-size:9px; padding:2px 0;").arg(ui::colors::CYAN()));
+    sav_assump_note_->setStyleSheet(QString("color:%1; font-size:" + fincept::ui::fs(9) + "; padding:2px 0;").arg(ui::colors::CYAN()));
     input_layout->addWidget(sav_assump_note_);
 
     auto* form = new QFormLayout;
@@ -592,10 +592,10 @@ QWidget* PlanningView::build_savings_tab() {
     input_layout->addLayout(form);
 
     savings_calc_btn_ = new QPushButton(tr("CALCULATE"));
-    savings_calc_btn_->setFixedHeight(ui::scaled_px(28));
+    savings_calc_btn_->setFixedHeight(fincept::ui::scaled_px(28));
     savings_calc_btn_->setCursor(Qt::PointingHandCursor);
     savings_calc_btn_->setStyleSheet(
-        QString("QPushButton { background:%1; color:#000; border:none; font-size:10px; font-weight:700; }"
+        QString("QPushButton { background:%1; color:#000; border:none; font-size:" + fincept::ui::fs(10) + "; font-weight:700; }"
                 "QPushButton:hover { background:%2; }")
             .arg(ui::colors::AMBER(), ui::colors::WARNING()));
     connect(savings_calc_btn_, &QPushButton::clicked, this, &PlanningView::recalculate_savings);
@@ -612,7 +612,7 @@ QWidget* PlanningView::build_savings_tab() {
 
     savings_res_title_ = new QLabel(tr("WEALTH BY SAVINGS RATE"));
     savings_res_title_->setStyleSheet(
-        QString("color:%1; font-size:12px; font-weight:700; letter-spacing:1px;").arg(ui::colors::AMBER()));
+        QString("color:%1; font-size:" + fincept::ui::fs(12) + "; font-weight:700; letter-spacing:1px;").arg(ui::colors::AMBER()));
     res_layout->addWidget(savings_res_title_);
 
     savings_table_ = new QTableWidget;
@@ -624,8 +624,8 @@ QWidget* PlanningView::build_savings_tab() {
     savings_table_->setEditTriggers(QAbstractItemView::NoEditTriggers);
     savings_table_->setSelectionMode(QAbstractItemView::NoSelection);
     savings_table_->setStyleSheet(
-        QString("QTableWidget { background:%1; color:%2; border:1px solid %3; gridline-color:%3; font-size:11px; }"
-                "QHeaderView::section { background:%4; color:%5; border:0; padding:6px; font-size:9px;"
+        QString("QTableWidget { background:%1; color:%2; border:1px solid %3; gridline-color:%3; font-size:" + fincept::ui::fs(11) + "; }"
+                "QHeaderView::section { background:%4; color:%5; border:0; padding:6px; font-size:" + fincept::ui::fs(9) + ";"
                 "  font-weight:700; letter-spacing:0.5px; }")
             .arg(ui::colors::BG_BASE(), ui::colors::TEXT_PRIMARY(), ui::colors::BORDER_DIM(), ui::colors::BG_SURFACE(),
                  ui::colors::TEXT_SECONDARY()));
@@ -634,7 +634,7 @@ QWidget* PlanningView::build_savings_tab() {
     savings_status_label_ = new QLabel;
     savings_status_label_->setWordWrap(true);
     savings_status_label_->setStyleSheet(
-        QString("color:%1; font-size:12px; padding:8px;").arg(ui::colors::TEXT_SECONDARY()));
+        QString("color:%1; font-size:" + fincept::ui::fs(12) + "; padding:8px;").arg(ui::colors::TEXT_SECONDARY()));
     res_layout->addWidget(savings_status_label_);
 
     layout->addWidget(results, 1);
@@ -674,7 +674,7 @@ void PlanningView::recalculate_goals() {
 
     const bool on_track = projected >= target;
     const char* col = on_track ? ui::colors::POSITIVE : ui::colors::WARNING;
-    goal_progress_label_->setStyleSheet(QString("color:%1; font-size:18px; font-weight:700;").arg(col));
+    goal_progress_label_->setStyleSheet(QString("color:%1; font-size:" + fincept::ui::fs(18) + "; font-weight:700;").arg(col));
 
     const QString name = goal_name_->text().trimmed().isEmpty() ? tr("this goal") : goal_name_->text().trimmed();
     if (on_track) {
@@ -688,7 +688,7 @@ void PlanningView::recalculate_goals() {
                                         .arg(QString::number(progress, 'f', 0))
                                         .arg(QString::number(target, 'f', 0)));
         goal_status_label_->setStyleSheet(
-            QString("color:%1; font-size:12px; padding:12px;").arg(ui::colors::POSITIVE()));
+            QString("color:%1; font-size:" + fincept::ui::fs(12) + "; padding:12px;").arg(ui::colors::POSITIVE()));
     } else {
         goal_status_label_->setText(tr("⚠ Short of %1. At %2 %3/month you reach %2 %4 (%5%). "
                                        "Save %2 %6/month to hit the %2 %7 target in %8 years.")
@@ -701,7 +701,7 @@ void PlanningView::recalculate_goals() {
                                         .arg(QString::number(target, 'f', 0))
                                         .arg(years));
         goal_status_label_->setStyleSheet(
-            QString("color:%1; font-size:12px; padding:12px;").arg(ui::colors::WARNING()));
+            QString("color:%1; font-size:" + fincept::ui::fs(12) + "; padding:12px;").arg(ui::colors::WARNING()));
     }
 
     // Monte Carlo probability of hitting this goal, calibrated to portfolio vol.
@@ -1207,7 +1207,7 @@ void PlanningView::recalculate() {
     const char* gap_color = gap >= 0 ? ui::colors::POSITIVE : ui::colors::NEGATIVE;
     gap_label_->setText(
         QString("%1%2 %3").arg(gap >= 0 ? "+" : "").arg(currency_).arg(QString::number(std::abs(gap), 'f', 0)));
-    gap_label_->setStyleSheet(QString("color:%1; font-size:18px; font-weight:700;").arg(gap_color));
+    gap_label_->setStyleSheet(QString("color:%1; font-size:" + fincept::ui::fs(18) + "; font-weight:700;").arg(gap_color));
 
     if (gap >= 0) {
         status_label_->setText(tr("\u2713 On track! Your projected retirement fund of %1 %2 "
@@ -1216,7 +1216,7 @@ void PlanningView::recalculate() {
                                    .arg(QString::number(projected, 'f', 0))
                                    .arg(QString::number(target, 'f', 0))
                                    .arg(QString::number(gap, 'f', 0)));
-        status_label_->setStyleSheet(QString("color:%1; font-size:12px; padding:12px;").arg(ui::colors::POSITIVE()));
+        status_label_->setStyleSheet(QString("color:%1; font-size:" + fincept::ui::fs(12) + "; padding:12px;").arg(ui::colors::POSITIVE()));
     } else {
         // Annuity factor. Guard both degenerate inputs: a zero real return
         // (expected return == inflation, a perfectly plausible entry) made the
@@ -1232,7 +1232,7 @@ void PlanningView::recalculate() {
                                    .arg(currency_)
                                    .arg(QString::number(std::abs(gap), 'f', 0))
                                    .arg(QString::number(needed_monthly, 'f', 0)));
-        status_label_->setStyleSheet(QString("color:%1; font-size:12px; padding:12px;").arg(ui::colors::WARNING()));
+        status_label_->setStyleSheet(QString("color:%1; font-size:" + fincept::ui::fs(12) + "; padding:12px;").arg(ui::colors::WARNING()));
     }
 
     // \u2500\u2500 Monte Carlo (probabilistic, calibrated to portfolio vol)

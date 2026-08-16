@@ -27,7 +27,7 @@ static QString pin_input_style() {
     return QString("QLineEdit {"
                    "  background: %1; color: %2;"
                    "  border: 1px solid %3;"
-                   "  font-size: 24px; letter-spacing: 12px;"
+                   "  font-size:" + fincept::ui::fs(24) + "; letter-spacing: 12px;"
                    "  font-family: 'Consolas','Courier New',monospace;"
                    "  selection-background-color: %4; selection-color: %5;"
                    "}"
@@ -40,7 +40,7 @@ static QString btn_primary() {
     return QString("QPushButton {"
                    "  background: rgba(217,119,6,0.1); color: %1;"
                    "  border: 1px solid %2;"
-                   "  padding: 0 16px; font-size: 14px; font-weight: 700;"
+                   "  padding: 0 16px; font-size:" + fincept::ui::fs(14) + "; font-weight: 700;"
                    "  font-family: 'Consolas','Courier New',monospace;"
                    "}"
                    "QPushButton:hover { background: %1; color: %3; }"
@@ -53,7 +53,7 @@ static QString btn_danger() {
     return QString("QPushButton {"
                    "  background: rgba(220,38,38,0.1); color: %1;"
                    "  border: 1px solid #7f1d1d;"
-                   "  padding: 0 16px; font-size: 14px; font-weight: 700;"
+                   "  padding: 0 16px; font-size:" + fincept::ui::fs(14) + "; font-weight: 700;"
                    "  font-family: 'Consolas','Courier New',monospace;"
                    "}"
                    "QPushButton:hover { background: %1; color: %2; }"
@@ -63,20 +63,20 @@ static QString btn_danger() {
 }
 
 static QString label_style() {
-    return QString("color: %1; font-size: 13px; font-weight: 700;"
+    return QString("color: %1; font-size:" + fincept::ui::fs(13) + "; font-weight: 700;"
                    "background: transparent; letter-spacing: 0.5px;"
                    "font-family: 'Consolas','Courier New',monospace;")
         .arg(ui::colors::TEXT_SECONDARY());
 }
 
 static QString muted_style() {
-    return QString("color: %1; font-size: 13px; background: transparent;"
+    return QString("color: %1; font-size:" + fincept::ui::fs(13) + "; background: transparent;"
                    "font-family: 'Consolas','Courier New',monospace;")
         .arg(ui::colors::TEXT_TERTIARY());
 }
 
 static QString error_style() {
-    return QString("color: %1; font-size: 13px;"
+    return QString("color: %1; font-size:" + fincept::ui::fs(13) + ";"
                    "background: rgba(220,38,38,0.08);"
                    "border: 1px solid #7f1d1d; padding: 6px 8px;"
                    "font-family: 'Consolas','Courier New',monospace;")
@@ -140,8 +140,8 @@ LockScreen::LockScreen(QWidget* parent) : QWidget(parent) {
     root->addLayout(overlay, 1);
 
     pages_ = new QStackedWidget;
-    pages_->setMinimumWidth(ui::scaled_px(420));
-    pages_->setMaximumWidth(ui::scaled_px(520));
+    pages_->setMinimumWidth(fincept::ui::scaled_px(420));
+    pages_->setMaximumWidth(fincept::ui::scaled_px(520));
     pages_->setStyleSheet("background: transparent;");
 
     build_setup_page();
@@ -225,13 +225,13 @@ void LockScreen::build_setup_page() {
     vl->setSpacing(10);
 
     auto* header = new QWidget(this);
-    header->setFixedHeight(ui::scaled_px(38));
+    header->setFixedHeight(fincept::ui::scaled_px(38));
     header->setStyleSheet(QString("background: %1; border: none;").arg(ui::colors::BG_RAISED()));
     auto* hl = new QHBoxLayout(header);
     hl->setContentsMargins(14, 0, 14, 0);
 
     setup_title_ = new QLabel;
-    setup_title_->setStyleSheet(QString("color: %1; font-size: 14px; font-weight: 700;"
+    setup_title_->setStyleSheet(QString("color: %1; font-size:" + fincept::ui::fs(14) + "; font-weight: 700;"
                                         "background: transparent; letter-spacing: 1px;"
                                         "font-family: 'Consolas','Courier New',monospace;")
                                     .arg(ui::colors::AMBER()));
@@ -239,7 +239,7 @@ void LockScreen::build_setup_page() {
     hl->addStretch();
 
     setup_badge_ = new QLabel;
-    setup_badge_->setStyleSheet(QString("color: %1; font-size: 12px; font-weight: 700;"
+    setup_badge_->setStyleSheet(QString("color: %1; font-size:" + fincept::ui::fs(12) + "; font-weight: 700;"
                                         "background: transparent; letter-spacing: 0.5px;"
                                         "font-family: 'Consolas','Courier New',monospace;")
                                     .arg(ui::colors::NEGATIVE()));
@@ -253,7 +253,7 @@ void LockScreen::build_setup_page() {
 
     setup_info_ = new QLabel;
     setup_info_->setWordWrap(true);
-    setup_info_->setStyleSheet(QString("color: %1; font-size: 12px; background: transparent;"
+    setup_info_->setStyleSheet(QString("color: %1; font-size:" + fincept::ui::fs(12) + "; background: transparent;"
                                        "font-family: 'Consolas','Courier New',monospace;")
                                    .arg(ui::colors::TEXT_DIM()));
     vl->addWidget(setup_info_);
@@ -269,7 +269,7 @@ void LockScreen::build_setup_page() {
     setup_pin_input_->setMaxLength(6);
     setup_pin_input_->setAlignment(Qt::AlignCenter);
     setup_pin_input_->setEchoMode(QLineEdit::Password);
-    setup_pin_input_->setFixedHeight(ui::scaled_px(44));
+    setup_pin_input_->setFixedHeight(fincept::ui::scaled_px(44));
     setup_pin_input_->setStyleSheet(pin_input_style());
     harden_pin_input(setup_pin_input_);
     vl->addWidget(setup_pin_input_);
@@ -283,7 +283,7 @@ void LockScreen::build_setup_page() {
     setup_confirm_input_->setMaxLength(6);
     setup_confirm_input_->setAlignment(Qt::AlignCenter);
     setup_confirm_input_->setEchoMode(QLineEdit::Password);
-    setup_confirm_input_->setFixedHeight(ui::scaled_px(44));
+    setup_confirm_input_->setFixedHeight(fincept::ui::scaled_px(44));
     setup_confirm_input_->setStyleSheet(pin_input_style());
     harden_pin_input(setup_confirm_input_);
     vl->addWidget(setup_confirm_input_);
@@ -297,14 +297,14 @@ void LockScreen::build_setup_page() {
     vl->addWidget(make_separator());
 
     setup_btn_ = new QPushButton;
-    setup_btn_->setFixedHeight(ui::scaled_px(34));
+    setup_btn_->setFixedHeight(fincept::ui::scaled_px(34));
     setup_btn_->setStyleSheet(btn_primary());
     connect(setup_btn_, &QPushButton::clicked, this, &LockScreen::on_setup_submit);
     vl->addWidget(setup_btn_);
 
     setup_note_ = new QLabel;
     setup_note_->setWordWrap(true);
-    setup_note_->setStyleSheet(QString("color: %1; font-size: 11px; background: transparent;"
+    setup_note_->setStyleSheet(QString("color: %1; font-size:" + fincept::ui::fs(11) + "; background: transparent;"
                                        "font-family: 'Consolas','Courier New',monospace;")
                                    .arg(ui::colors::TEXT_DIM()));
     setup_note_->setAlignment(Qt::AlignCenter);
@@ -337,13 +337,13 @@ void LockScreen::build_unlock_page() {
     vl->setSpacing(10);
 
     auto* header = new QWidget(this);
-    header->setFixedHeight(ui::scaled_px(38));
+    header->setFixedHeight(fincept::ui::scaled_px(38));
     header->setStyleSheet(QString("background: %1; border: none;").arg(ui::colors::BG_RAISED()));
     auto* hl = new QHBoxLayout(header);
     hl->setContentsMargins(14, 0, 14, 0);
 
     unlock_title_ = new QLabel;
-    unlock_title_->setStyleSheet(QString("color: %1; font-size: 14px; font-weight: 700;"
+    unlock_title_->setStyleSheet(QString("color: %1; font-size:" + fincept::ui::fs(14) + "; font-weight: 700;"
                                          "background: transparent; letter-spacing: 1px;"
                                          "font-family: 'Consolas','Courier New',monospace;")
                                      .arg(ui::colors::AMBER()));
@@ -351,7 +351,7 @@ void LockScreen::build_unlock_page() {
     hl->addStretch();
 
     unlock_badge_ = new QLabel;
-    unlock_badge_->setStyleSheet(QString("color: %1; font-size: 12px; font-weight: 700;"
+    unlock_badge_->setStyleSheet(QString("color: %1; font-size:" + fincept::ui::fs(12) + "; font-weight: 700;"
                                          "background: transparent; letter-spacing: 0.5px;"
                                          "font-family: 'Consolas','Courier New',monospace;")
                                      .arg(ui::colors::POSITIVE()));
@@ -373,14 +373,14 @@ void LockScreen::build_unlock_page() {
     unlock_pin_input_->setMaxLength(6);
     unlock_pin_input_->setAlignment(Qt::AlignCenter);
     unlock_pin_input_->setEchoMode(QLineEdit::Password);
-    unlock_pin_input_->setFixedHeight(ui::scaled_px(48));
+    unlock_pin_input_->setFixedHeight(fincept::ui::scaled_px(48));
     unlock_pin_input_->setStyleSheet(pin_input_style());
     harden_pin_input(unlock_pin_input_);
     vl->addWidget(unlock_pin_input_);
 
     unlock_lockout_label_ = new QLabel;
     unlock_lockout_label_->setWordWrap(true);
-    unlock_lockout_label_->setStyleSheet(QString("color: %1; font-size: 12px;"
+    unlock_lockout_label_->setStyleSheet(QString("color: %1; font-size:" + fincept::ui::fs(12) + ";"
                                                  "background: rgba(202,138,4,0.08);"
                                                  "border: 1px solid #713f12; padding: 6px 8px;"
                                                  "font-family: 'Consolas','Courier New',monospace;")
@@ -395,7 +395,7 @@ void LockScreen::build_unlock_page() {
     vl->addWidget(unlock_error_);
 
     unlock_attempts_ = new QLabel;
-    unlock_attempts_->setStyleSheet(QString("color: %1; font-size: 12px; background: transparent;"
+    unlock_attempts_->setStyleSheet(QString("color: %1; font-size:" + fincept::ui::fs(12) + "; background: transparent;"
                                             "font-family: 'Consolas','Courier New',monospace;")
                                         .arg(ui::colors::TEXT_DIM()));
     unlock_attempts_->setAlignment(Qt::AlignCenter);
@@ -405,7 +405,7 @@ void LockScreen::build_unlock_page() {
     vl->addWidget(make_separator());
 
     unlock_btn_ = new QPushButton;
-    unlock_btn_->setFixedHeight(ui::scaled_px(34));
+    unlock_btn_->setFixedHeight(fincept::ui::scaled_px(34));
     unlock_btn_->setStyleSheet(btn_primary());
     connect(unlock_btn_, &QPushButton::clicked, this, &LockScreen::on_unlock_submit);
     vl->addWidget(unlock_btn_);
@@ -416,7 +416,7 @@ void LockScreen::build_unlock_page() {
     unlock_forgot_btn_ = new QPushButton(tr("Forgot PIN?  Sign in again"));
     unlock_forgot_btn_->setCursor(Qt::PointingHandCursor);
     unlock_forgot_btn_->setStyleSheet(QString("QPushButton{color:%1; background:transparent; border:none;"
-                                              "font-size:12px; text-decoration:underline;"
+                                              "font-size:" + fincept::ui::fs(12) + "; text-decoration:underline;"
                                               "font-family:'Consolas','Courier New',monospace;}"
                                               "QPushButton:hover{color:%2;}")
                                           .arg(ui::colors::TEXT_DIM(), ui::colors::AMBER()));
@@ -450,13 +450,13 @@ void LockScreen::build_lockout_page() {
     vl->setSpacing(10);
 
     auto* header = new QWidget(this);
-    header->setFixedHeight(ui::scaled_px(38));
+    header->setFixedHeight(fincept::ui::scaled_px(38));
     header->setStyleSheet(QString("background: %1; border: none;").arg(ui::colors::BG_RAISED()));
     auto* hl = new QHBoxLayout(header);
     hl->setContentsMargins(14, 0, 14, 0);
 
     lockout_title_ = new QLabel;
-    lockout_title_->setStyleSheet(QString("color: %1; font-size: 14px; font-weight: 700;"
+    lockout_title_->setStyleSheet(QString("color: %1; font-size:" + fincept::ui::fs(14) + "; font-weight: 700;"
                                           "background: transparent; letter-spacing: 1px;"
                                           "font-family: 'Consolas','Courier New',monospace;")
                                       .arg(ui::colors::NEGATIVE()));
@@ -464,7 +464,7 @@ void LockScreen::build_lockout_page() {
     hl->addStretch();
 
     lockout_badge_ = new QLabel;
-    lockout_badge_->setStyleSheet(QString("color: %1; font-size: 12px; font-weight: 700;"
+    lockout_badge_->setStyleSheet(QString("color: %1; font-size:" + fincept::ui::fs(12) + "; font-weight: 700;"
                                           "background: transparent; letter-spacing: 0.5px;"
                                           "font-family: 'Consolas','Courier New',monospace;")
                                       .arg(ui::colors::NEGATIVE()));
@@ -473,7 +473,7 @@ void LockScreen::build_lockout_page() {
 
     lockout_msg_ = new QLabel;
     lockout_msg_->setWordWrap(true);
-    lockout_msg_->setStyleSheet(QString("color: %1; font-size: 14px; background: transparent;"
+    lockout_msg_->setStyleSheet(QString("color: %1; font-size:" + fincept::ui::fs(14) + "; background: transparent;"
                                         "font-family: 'Consolas','Courier New',monospace;")
                                     .arg(ui::colors::TEXT_SECONDARY()));
     vl->addWidget(lockout_msg_);
@@ -481,7 +481,7 @@ void LockScreen::build_lockout_page() {
     vl->addWidget(make_separator());
 
     lockout_reauth_btn_ = new QPushButton;
-    lockout_reauth_btn_->setFixedHeight(ui::scaled_px(34));
+    lockout_reauth_btn_->setFixedHeight(fincept::ui::scaled_px(34));
     lockout_reauth_btn_->setStyleSheet(btn_danger());
     connect(lockout_reauth_btn_, &QPushButton::clicked, this, [this]() { emit reauth_requested(); });
     vl->addWidget(lockout_reauth_btn_);

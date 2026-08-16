@@ -14,6 +14,7 @@
 #include <QPainter>
 
 #include <algorithm>
+#include "ui/theme/Theme.h"
 
 namespace fincept::workflow {
 
@@ -146,7 +147,7 @@ void NodeItem::paint(QPainter* painter, const QStyleOptionGraphicsItem*, QWidget
         cp.drawText(QRectF(8, 0, 24, kHeaderHeight), Qt::AlignVCenter, type_def_.icon_text);
 
         // Node name
-        mono.setPointSize(9);
+        mono.setPointSize(fincept::ui::scaled_px(9));
         mono.setBold(true);
         cp.setFont(mono);
         cp.setPen(QColor(t.text_primary));
@@ -155,7 +156,7 @@ void NodeItem::paint(QPainter* painter, const QStyleOptionGraphicsItem*, QWidget
         cp.drawText(name_rect, Qt::AlignVCenter, elided);
 
         // ── Port labels ────────────────────────────────────────────
-        mono.setPointSize(8);
+        mono.setPointSize(fincept::ui::scaled_px(8));
         mono.setBold(false);
         cp.setFont(mono);
         cp.setPen(QColor(t.text_secondary));
@@ -274,7 +275,7 @@ void NodeItem::contextMenuEvent(QGraphicsSceneContextMenuEvent* event) {
     const auto& tm = ui::ThemeManager::instance().tokens();
     QMenu menu;
     menu.setStyleSheet(QString("QMenu { background: %1; color: %2; border: 1px solid %3;"
-                               "  font-family: Consolas; font-size: 12px; }"
+                               "  font-family: Consolas; font-size:" + fincept::ui::fs(12) + "; }"
                                "QMenu::item { padding: 4px 20px; }"
                                "QMenu::item:selected { background: %4; color: %5; }"
                                "QMenu::separator { background: %3; height: 1px; margin: 2px 6px; }")

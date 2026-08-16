@@ -23,26 +23,26 @@ static QString kDialogStyle() {
                "QDialog { background: %1; color: %2; font-family: %13; }"
                // Inputs (API key/secret/password/TOTP)
                "QLineEdit { background: %3; border: 1px solid %4; color: %2; padding: 6px; "
-               "           font-size: 13px; font-family: %13; }"
+               "           font-size:" + fincept::ui::fs(13) + "; font-family: %13; }"
                "QLineEdit:focus { border-color: %5; }"
                // Labels by role
-               "QLabel#credTitle { color: %6; font-size: 14px; font-weight: 700; letter-spacing: 0.5px; font-family: "
+               "QLabel#credTitle { color: %6; font-size:" + fincept::ui::fs(14) + "; font-weight: 700; letter-spacing: 0.5px; font-family: "
                "%13; }"
-               "QLabel#credInfo { color: %7; font-size: 12px; font-family: %13; }"
-               "QLabel#credFieldLabel { color: %7; font-size: 12px; font-weight: 700; letter-spacing: 0.5px; "
+               "QLabel#credInfo { color: %7; font-size:" + fincept::ui::fs(12) + "; font-family: %13; }"
+               "QLabel#credFieldLabel { color: %7; font-size:" + fincept::ui::fs(12) + "; font-weight: 700; letter-spacing: 0.5px; "
                "font-family: %13; }"
-               "QLabel#credTotpCode { color: %6; font-size: 18px; font-weight: 700; letter-spacing: 2px; font-family: "
+               "QLabel#credTotpCode { color: %6; font-size:" + fincept::ui::fs(18) + "; font-weight: 700; letter-spacing: 2px; font-family: "
                "%13; }"
-               "QLabel#credTotpCountdown { color: %8; font-size: 11px; font-family: %13; }"
-               "QLabel#credStatusErr { color: %9; font-size: 12px; font-family: %13; }"
-               "QLabel#credStatusOk { color: %10; font-size: 12px; font-family: %13; }"
-               "QLabel#credStatusWarn { color: %11; font-size: 12px; font-family: %13; }"
+               "QLabel#credTotpCountdown { color: %8; font-size:" + fincept::ui::fs(11) + "; font-family: %13; }"
+               "QLabel#credStatusErr { color: %9; font-size:" + fincept::ui::fs(12) + "; font-family: %13; }"
+               "QLabel#credStatusOk { color: %10; font-size:" + fincept::ui::fs(12) + "; font-family: %13; }"
+               "QLabel#credStatusWarn { color: %11; font-size:" + fincept::ui::fs(12) + "; font-family: %13; }"
                // Buttons
                "QPushButton#credClearBtn { background: rgba(220,38,38,0.1); color: %9; border: 1px solid %12; "
-               "                          padding: 6px 16px; font-weight: 700; font-size: 12px; font-family: %13; }"
+               "                          padding: 6px 16px; font-weight: 700; font-size:" + fincept::ui::fs(12) + "; font-family: %13; }"
                "QPushButton#credClearBtn:hover { background: %9; color: %2; }"
                "QPushButton#credSaveBtn { background: rgba(217,119,6,0.1); color: %6; border: 1px solid %14; "
-               "                         padding: 6px 16px; font-weight: 700; font-size: 12px; font-family: %13; }"
+               "                         padding: 6px 16px; font-weight: 700; font-size:" + fincept::ui::fs(12) + "; font-family: %13; }"
                "QPushButton#credSaveBtn:hover { background: %6; color: %1; }")
         .arg(colors::BG_BASE(),        // %1
              colors::TEXT_PRIMARY(),   // %2
@@ -66,7 +66,7 @@ namespace fincept::screens::crypto {
 CryptoCredentials::CryptoCredentials(const QString& exchange_id, QWidget* parent)
     : QDialog(parent), exchange_id_(exchange_id) {
     setWindowTitle(tr("API Credentials — %1").arg(exchange_id.toUpper()));
-    setMinimumWidth(ui::scaled_px(400));
+    setMinimumWidth(fincept::ui::scaled_px(400));
     // ONE dialog-level stylesheet drives all widgets via objectName selectors.
     setStyleSheet(kDialogStyle());
 
@@ -93,7 +93,7 @@ CryptoCredentials::CryptoCredentials(const QString& exchange_id, QWidget* parent
     layout->addWidget(key_field_label_);
     key_edit_ = new QLineEdit;
     key_edit_->setPlaceholderText(tr("Enter API key"));
-    key_edit_->setFixedHeight(ui::scaled_px(28));
+    key_edit_->setFixedHeight(fincept::ui::scaled_px(28));
     layout->addWidget(key_edit_);
 
     // API Secret
@@ -103,7 +103,7 @@ CryptoCredentials::CryptoCredentials(const QString& exchange_id, QWidget* parent
     secret_edit_ = new QLineEdit;
     secret_edit_->setPlaceholderText(tr("Enter API secret"));
     secret_edit_->setEchoMode(QLineEdit::Password);
-    secret_edit_->setFixedHeight(ui::scaled_px(28));
+    secret_edit_->setFixedHeight(fincept::ui::scaled_px(28));
     layout->addWidget(secret_edit_);
 
     // Password / API passphrase — required by OKX, KuCoin, Bitget, Coinbase.
@@ -113,7 +113,7 @@ CryptoCredentials::CryptoCredentials(const QString& exchange_id, QWidget* parent
     password_edit_ = new QLineEdit;
     password_edit_->setPlaceholderText(tr("Optional"));
     password_edit_->setEchoMode(QLineEdit::Password);
-    password_edit_->setFixedHeight(ui::scaled_px(28));
+    password_edit_->setFixedHeight(fincept::ui::scaled_px(28));
     layout->addWidget(password_edit_);
 
     // Wallet address + private key — required by Hyperliquid (DEX-style auth)
@@ -123,7 +123,7 @@ CryptoCredentials::CryptoCredentials(const QString& exchange_id, QWidget* parent
     layout->addWidget(wallet_field_label_);
     wallet_edit_ = new QLineEdit;
     wallet_edit_->setPlaceholderText(tr("Enter wallet address (0x…)"));
-    wallet_edit_->setFixedHeight(ui::scaled_px(28));
+    wallet_edit_->setFixedHeight(fincept::ui::scaled_px(28));
     layout->addWidget(wallet_edit_);
 
     private_key_field_label_ = new QLabel(tr("PRIVATE KEY"));
@@ -132,7 +132,7 @@ CryptoCredentials::CryptoCredentials(const QString& exchange_id, QWidget* parent
     private_key_edit_ = new QLineEdit;
     private_key_edit_->setPlaceholderText(tr("Enter private key"));
     private_key_edit_->setEchoMode(QLineEdit::Password);
-    private_key_edit_->setFixedHeight(ui::scaled_px(28));
+    private_key_edit_->setFixedHeight(fincept::ui::scaled_px(28));
     layout->addWidget(private_key_edit_);
 
     // TOTP section
@@ -144,7 +144,7 @@ CryptoCredentials::CryptoCredentials(const QString& exchange_id, QWidget* parent
     totp_secret_edit_ = new QLineEdit;
     totp_secret_edit_->setPlaceholderText(tr("Base32 secret (optional)"));
     totp_secret_edit_->setEchoMode(QLineEdit::Password);
-    totp_secret_edit_->setFixedHeight(ui::scaled_px(28));
+    totp_secret_edit_->setFixedHeight(fincept::ui::scaled_px(28));
     layout->addWidget(totp_secret_edit_);
 
     auto* totp_row = new QHBoxLayout;

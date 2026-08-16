@@ -28,7 +28,7 @@ static QString input_style() {
     return QString("QLineEdit {"
                    "  background: %1; color: %2;"
                    "  border: 1px solid %3;"
-                   "  padding: 6px 10px; font-size: 15px;"
+                   "  padding: 6px 10px; font-size:" + fincept::ui::fs(15) + ";"
                    "  font-family: 'Consolas','Courier New',monospace;"
                    "  selection-background-color: %4; selection-color: %5;"
                    "}"
@@ -42,7 +42,7 @@ static QString btn_primary() {
     return QString("QPushButton {"
                    "  background: rgba(217,119,6,0.1); color: %1;"
                    "  border: 1px solid %2;"
-                   "  padding: 0 16px; font-size: 14px; font-weight: 700;"
+                   "  padding: 0 16px; font-size:" + fincept::ui::fs(14) + "; font-weight: 700;"
                    "  font-family: 'Consolas','Courier New',monospace;"
                    "}"
                    "QPushButton:hover { background: %1; color: %3; }"
@@ -57,7 +57,7 @@ static QString btn_google() {
     return QString("QPushButton {"
                    "  background: #ffffff; color: #3c4043;"
                    "  border: 1px solid #dadce0; border-radius: 2px;"
-                   "  padding: 0 16px; font-size: 14px; font-weight: 700;"
+                   "  padding: 0 16px; font-size:" + fincept::ui::fs(14) + "; font-weight: 700;"
                    "  font-family: 'Consolas','Courier New',monospace;"
                    "}"
                    "QPushButton:hover { background: #f5f6f7; border-color: #c6c8ca; }"
@@ -109,7 +109,7 @@ static QString btn_standard() {
     return QString("QPushButton {"
                    "  background: %1; color: %2;"
                    "  border: 1px solid %3;"
-                   "  padding: 0 12px; font-size: 14px; font-weight: 700;"
+                   "  padding: 0 12px; font-size:" + fincept::ui::fs(14) + "; font-weight: 700;"
                    "  font-family: 'Consolas','Courier New',monospace;"
                    "}"
                    "QPushButton:hover { color: %4; background: %5; }")
@@ -121,7 +121,7 @@ static QString btn_danger() {
     return QString("QPushButton {"
                    "  background: rgba(220,38,38,0.1); color: %1;"
                    "  border: 1px solid #7f1d1d;"
-                   "  padding: 0 16px; font-size: 14px; font-weight: 700;"
+                   "  padding: 0 16px; font-size:" + fincept::ui::fs(14) + "; font-weight: 700;"
                    "  font-family: 'Consolas','Courier New',monospace;"
                    "}"
                    "QPushButton:hover { background: %1; color: %2; }"
@@ -133,7 +133,7 @@ static QString btn_danger() {
 static QString link_style() {
     return QString("QPushButton {"
                    "  color: %1; background: transparent; border: none;"
-                   "  font-size: 13px; font-weight: 400;"
+                   "  font-size:" + fincept::ui::fs(13) + "; font-weight: 400;"
                    "  font-family: 'Consolas','Courier New',monospace;"
                    "}"
                    "QPushButton:hover { color: %2; }")
@@ -141,14 +141,14 @@ static QString link_style() {
 }
 
 static QString label_style() {
-    return QString("color: %1; font-size: 13px; font-weight: 700;"
+    return QString("color: %1; font-size:" + fincept::ui::fs(13) + "; font-weight: 700;"
                    "background: transparent; letter-spacing: 0.5px;"
                    "font-family: 'Consolas','Courier New',monospace;")
         .arg(ui::colors::TEXT_SECONDARY());
 }
 
 static QString muted_style() {
-    return QString("color: %1; font-size: 13px; background: transparent;"
+    return QString("color: %1; font-size:" + fincept::ui::fs(13) + "; background: transparent;"
                    "font-family: 'Consolas','Courier New',monospace;")
         .arg(ui::colors::TEXT_TERTIARY());
 }
@@ -180,8 +180,8 @@ LoginScreen::LoginScreen(QWidget* parent) : QWidget(parent) {
     root->addLayout(overlay, 1);
 
     pages_ = new QStackedWidget;
-    pages_->setMinimumWidth(ui::scaled_px(480));
-    pages_->setMaximumWidth(ui::scaled_px(620));
+    pages_->setMinimumWidth(fincept::ui::scaled_px(480));
+    pages_->setMaximumWidth(fincept::ui::scaled_px(620));
     pages_->setStyleSheet("background: transparent;");
 
     build_login_page();
@@ -284,13 +284,13 @@ void LoginScreen::build_login_page() {
 
     // Header bar
     auto* header = new QWidget(this);
-    header->setFixedHeight(ui::scaled_px(38));
+    header->setFixedHeight(fincept::ui::scaled_px(38));
     header->setStyleSheet(QString("background: %1; border: none;").arg(ui::colors::BG_RAISED()));
     auto* hl = new QHBoxLayout(header);
     hl->setContentsMargins(14, 0, 14, 0);
 
     login_title_ = new QLabel;
-    login_title_->setStyleSheet(QString("color: %1; font-size: 14px; font-weight: 700;"
+    login_title_->setStyleSheet(QString("color: %1; font-size:" + fincept::ui::fs(14) + "; font-weight: 700;"
                                         "background: transparent; letter-spacing: 1px;"
                                         "font-family: 'Consolas','Courier New',monospace;")
                                     .arg(ui::colors::AMBER()));
@@ -299,7 +299,7 @@ void LoginScreen::build_login_page() {
 
     // Brand mark — not translated.
     auto* brand = new QLabel(QStringLiteral("FINCEPT"));
-    brand->setStyleSheet(QString("color: %1; font-size: 12px; font-weight: 700;"
+    brand->setStyleSheet(QString("color: %1; font-size:" + fincept::ui::fs(12) + "; font-weight: 700;"
                                  "background: transparent; letter-spacing: 0.5px;"
                                  "font-family: 'Consolas','Courier New',monospace;")
                              .arg(ui::colors::TEXT_DIM()));
@@ -318,7 +318,7 @@ void LoginScreen::build_login_page() {
     vl->addWidget(email_lbl_);
 
     email_input_ = new QLineEdit;
-    email_input_->setFixedHeight(ui::scaled_px(34));
+    email_input_->setFixedHeight(fincept::ui::scaled_px(34));
     email_input_->setStyleSheet(input_style());
     vl->addWidget(email_input_);
 
@@ -335,12 +335,12 @@ void LoginScreen::build_login_page() {
 
     password_input_ = new QLineEdit;
     password_input_->setEchoMode(QLineEdit::Password);
-    password_input_->setFixedHeight(ui::scaled_px(34));
+    password_input_->setFixedHeight(fincept::ui::scaled_px(34));
     password_input_->setStyleSheet(input_style());
     prl->addWidget(password_input_);
 
     show_pw_btn_ = new QPushButton;
-    show_pw_btn_->setFixedSize(ui::scaled_px(58), ui::scaled_px(34));
+    show_pw_btn_->setFixedSize(fincept::ui::scaled_px(58), fincept::ui::scaled_px(34));
     show_pw_btn_->setStyleSheet(btn_standard());
     connect(show_pw_btn_, &QPushButton::clicked, this, [this]() {
         bool hidden = password_input_->echoMode() == QLineEdit::Password;
@@ -353,7 +353,7 @@ void LoginScreen::build_login_page() {
     // Error
     error_label_ = new QLabel;
     error_label_->setWordWrap(true);
-    error_label_->setStyleSheet(QString("color: %1; font-size: 13px;"
+    error_label_->setStyleSheet(QString("color: %1; font-size:" + fincept::ui::fs(13) + ";"
                                         "background: rgba(220,38,38,0.08);"
                                         "border: 1px solid #7f1d1d; padding: 6px 8px;"
                                         "font-family: 'Consolas','Courier New',monospace;")
@@ -374,7 +374,7 @@ void LoginScreen::build_login_page() {
     brl->addStretch();
 
     login_btn_ = new QPushButton;
-    login_btn_->setFixedHeight(ui::scaled_px(32));
+    login_btn_->setFixedHeight(fincept::ui::scaled_px(32));
     login_btn_->setStyleSheet(btn_primary());
     connect(login_btn_, &QPushButton::clicked, this, &LoginScreen::on_login);
     brl->addWidget(login_btn_);
@@ -387,7 +387,7 @@ void LoginScreen::build_login_page() {
     vl->addWidget(or_lbl_);
 
     google_btn_ = new QPushButton;
-    google_btn_->setFixedHeight(ui::scaled_px(38));
+    google_btn_->setFixedHeight(fincept::ui::scaled_px(38));
     google_btn_->setStyleSheet(btn_google());
     google_btn_->setIcon(QIcon(google_g_pixmap(18)));
     google_btn_->setIconSize(QSize(18, 18));
@@ -414,7 +414,7 @@ void LoginScreen::build_login_page() {
 
     signup_btn_ = new QPushButton;
     signup_btn_->setStyleSheet(QString("QPushButton { color: %1; background: transparent; border: none;"
-                                       "  font-size: 13px; font-weight: 700;"
+                                       "  font-size:" + fincept::ui::fs(13) + "; font-weight: 700;"
                                        "  font-family: 'Consolas','Courier New',monospace; }"
                                        "QPushButton:hover { color: %2; }")
                                    .arg(ui::colors::AMBER(), ui::colors::TEXT_PRIMARY()));
@@ -461,13 +461,13 @@ void LoginScreen::build_mfa_page() {
     vl->setSpacing(10);
 
     auto* header = new QWidget(this);
-    header->setFixedHeight(ui::scaled_px(38));
+    header->setFixedHeight(fincept::ui::scaled_px(38));
     header->setStyleSheet(QString("background: %1; border: none;").arg(ui::colors::BG_RAISED()));
     auto* hl = new QHBoxLayout(header);
     hl->setContentsMargins(14, 0, 14, 0);
 
     mfa_title_ = new QLabel;
-    mfa_title_->setStyleSheet(QString("color: %1; font-size: 14px; font-weight: 700;"
+    mfa_title_->setStyleSheet(QString("color: %1; font-size:" + fincept::ui::fs(14) + "; font-weight: 700;"
                                       "background: transparent; letter-spacing: 1px;"
                                       "font-family: 'Consolas','Courier New',monospace;")
                                   .arg(ui::colors::AMBER()));
@@ -475,7 +475,7 @@ void LoginScreen::build_mfa_page() {
     hl->addStretch();
 
     mfa_indicator_ = new QLabel;
-    mfa_indicator_->setStyleSheet(QString("color: %1; font-size: 12px; font-weight: 700;"
+    mfa_indicator_->setStyleSheet(QString("color: %1; font-size:" + fincept::ui::fs(12) + "; font-weight: 700;"
                                           "background: transparent; letter-spacing: 0.5px;"
                                           "font-family: 'Consolas','Courier New',monospace;")
                                       .arg(ui::colors::POSITIVE()));
@@ -497,11 +497,11 @@ void LoginScreen::build_mfa_page() {
     mfa_input_->setPlaceholderText(QStringLiteral("000000"));
     mfa_input_->setMaxLength(6);
     mfa_input_->setAlignment(Qt::AlignCenter);
-    mfa_input_->setFixedHeight(ui::scaled_px(40));
+    mfa_input_->setFixedHeight(fincept::ui::scaled_px(40));
     mfa_input_->setStyleSheet(QString("QLineEdit {"
                                       "  background: %1; color: %2;"
                                       "  border: 1px solid %3;"
-                                      "  font-size: 20px; letter-spacing: 10px;"
+                                      "  font-size:" + fincept::ui::fs(20) + "; letter-spacing: 10px;"
                                       "  font-family: 'Consolas','Courier New',monospace;"
                                       "  selection-background-color: %4; selection-color: %5;"
                                       "}"
@@ -512,7 +512,7 @@ void LoginScreen::build_mfa_page() {
 
     mfa_error_ = new QLabel;
     mfa_error_->setWordWrap(true);
-    mfa_error_->setStyleSheet(QString("color: %1; font-size: 13px;"
+    mfa_error_->setStyleSheet(QString("color: %1; font-size:" + fincept::ui::fs(13) + ";"
                                       "background: rgba(220,38,38,0.08);"
                                       "border: 1px solid #7f1d1d; padding: 6px 8px;"
                                       "font-family: 'Consolas','Courier New',monospace;")
@@ -521,7 +521,7 @@ void LoginScreen::build_mfa_page() {
     vl->addWidget(mfa_error_);
 
     mfa_verify_btn_ = new QPushButton;
-    mfa_verify_btn_->setFixedHeight(ui::scaled_px(32));
+    mfa_verify_btn_->setFixedHeight(fincept::ui::scaled_px(32));
     mfa_verify_btn_->setStyleSheet(btn_primary());
     connect(mfa_verify_btn_, &QPushButton::clicked, this, &LoginScreen::on_mfa_verify);
     vl->addWidget(mfa_verify_btn_);
@@ -559,13 +559,13 @@ void LoginScreen::build_conflict_page() {
     vl->setSpacing(10);
 
     auto* header = new QWidget(this);
-    header->setFixedHeight(ui::scaled_px(38));
+    header->setFixedHeight(fincept::ui::scaled_px(38));
     header->setStyleSheet(QString("background: %1; border: none;").arg(ui::colors::BG_RAISED()));
     auto* hl = new QHBoxLayout(header);
     hl->setContentsMargins(14, 0, 14, 0);
 
     conflict_title_ = new QLabel;
-    conflict_title_->setStyleSheet(QString("color: %1; font-size: 14px; font-weight: 700;"
+    conflict_title_->setStyleSheet(QString("color: %1; font-size:" + fincept::ui::fs(14) + "; font-weight: 700;"
                                            "background: transparent; letter-spacing: 1px;"
                                            "font-family: 'Consolas','Courier New',monospace;")
                                        .arg(ui::colors::WARNING()));
@@ -573,7 +573,7 @@ void LoginScreen::build_conflict_page() {
     hl->addStretch();
 
     conflict_warning_lbl_ = new QLabel;
-    conflict_warning_lbl_->setStyleSheet(QString("color: %1; font-size: 12px; font-weight: 700;"
+    conflict_warning_lbl_->setStyleSheet(QString("color: %1; font-size:" + fincept::ui::fs(12) + "; font-weight: 700;"
                                                  "background: transparent; letter-spacing: 0.5px;"
                                                  "font-family: 'Consolas','Courier New',monospace;")
                                              .arg(ui::colors::WARNING()));
@@ -582,7 +582,7 @@ void LoginScreen::build_conflict_page() {
 
     conflict_msg_ = new QLabel;
     conflict_msg_->setWordWrap(true);
-    conflict_msg_->setStyleSheet(QString("color: %1; font-size: 14px; background: transparent;"
+    conflict_msg_->setStyleSheet(QString("color: %1; font-size:" + fincept::ui::fs(14) + "; background: transparent;"
                                          "font-family: 'Consolas','Courier New',monospace;")
                                      .arg(ui::colors::TEXT_SECONDARY()));
     vl->addWidget(conflict_msg_);
@@ -590,13 +590,13 @@ void LoginScreen::build_conflict_page() {
     vl->addWidget(make_separator());
 
     force_login_btn_ = new QPushButton;
-    force_login_btn_->setFixedHeight(ui::scaled_px(32));
+    force_login_btn_->setFixedHeight(fincept::ui::scaled_px(32));
     force_login_btn_->setStyleSheet(btn_danger());
     connect(force_login_btn_, &QPushButton::clicked, this, &LoginScreen::on_force_login);
     vl->addWidget(force_login_btn_);
 
     cancel_btn_ = new QPushButton;
-    cancel_btn_->setFixedHeight(ui::scaled_px(32));
+    cancel_btn_->setFixedHeight(fincept::ui::scaled_px(32));
     cancel_btn_->setStyleSheet(btn_standard());
     connect(cancel_btn_, &QPushButton::clicked, this, [this]() { pages_->setCurrentIndex(0); });
     vl->addWidget(cancel_btn_);

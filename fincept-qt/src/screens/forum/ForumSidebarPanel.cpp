@@ -31,7 +31,7 @@ ForumSidebarPanel::ForumSidebarPanel(QWidget* parent) : QWidget(parent) {
 }
 
 void ForumSidebarPanel::build_ui() {
-    setFixedWidth(ui::scaled_px(240));
+    setFixedWidth(fincept::ui::scaled_px(240));
     setStyleSheet(
         QString("background:%1;border-right:1px solid %2;").arg(ui::colors::BG_BASE(), ui::colors::BORDER_DIM()));
 
@@ -41,7 +41,7 @@ void ForumSidebarPanel::build_ui() {
 
     // ── Brand header with gradient accent ─────────────────────────────────────
     auto* brand = new QWidget(this);
-    brand->setFixedHeight(ui::scaled_px(56));
+    brand->setFixedHeight(fincept::ui::scaled_px(56));
     brand->setStyleSheet(QString("background:qlineargradient(x1:0,y1:0,x2:0,y2:1,"
                                  "stop:0 %1,stop:1 %2);"
                                  "border-bottom:1px solid %3;")
@@ -57,10 +57,10 @@ void ForumSidebarPanel::build_ui() {
     brand_hl->setSpacing(10);
 
     auto* brand_icon = new QLabel("◈");
-    brand_icon->setStyleSheet(QString("color:%1;font-size:20px;background:transparent;").arg(ui::colors::AMBER()));
+    brand_icon->setStyleSheet(QString("color:%1;font-size:" + fincept::ui::fs(20) + ";background:transparent;").arg(ui::colors::AMBER()));
 
     brand_title_ = new QLabel(tr("COMMUNITY"));
-    brand_title_->setStyleSheet(QString("color:%1;font-size:13px;font-weight:700;letter-spacing:2px;"
+    brand_title_->setStyleSheet(QString("color:%1;font-size:" + fincept::ui::fs(13) + ";font-weight:700;letter-spacing:2px;"
                                         "background:transparent;%2")
                                     .arg(ui::colors::TEXT_PRIMARY(), M(13)));
 
@@ -87,9 +87,9 @@ void ForumSidebarPanel::build_ui() {
     pc_hl->setSpacing(12);
 
     avatar_lbl_ = new QLabel("?");
-    avatar_lbl_->setFixedSize(ui::scaled_px(36), ui::scaled_px(36));
+    avatar_lbl_->setFixedSize(fincept::ui::scaled_px(36), fincept::ui::scaled_px(36));
     avatar_lbl_->setAlignment(Qt::AlignCenter);
-    avatar_lbl_->setStyleSheet(QString("color:%1;font-size:14px;font-weight:700;background:%2;"
+    avatar_lbl_->setStyleSheet(QString("color:%1;font-size:" + fincept::ui::fs(14) + ";font-weight:700;background:%2;"
                                        "border-radius:18px;%3")
                                    .arg(ui::colors::BG_BASE(), ui::colors::AMBER(), M(14)));
 
@@ -98,16 +98,16 @@ void ForumSidebarPanel::build_ui() {
     profile_info->setContentsMargins(0, 0, 0, 0);
 
     profile_name_lbl_ = new QLabel(tr("Loading..."));
-    profile_name_lbl_->setStyleSheet(QString("color:%1;font-size:12px;font-weight:700;background:transparent;%2")
+    profile_name_lbl_->setStyleSheet(QString("color:%1;font-size:" + fincept::ui::fs(12) + ";font-weight:700;background:transparent;%2")
                                          .arg(ui::colors::TEXT_PRIMARY(), M(12)));
 
     profile_sub_lbl_ = new QLabel("...");
     profile_sub_lbl_->setStyleSheet(
-        QString("color:%1;font-size:10px;background:transparent;%2").arg(ui::colors::TEXT_TERTIARY(), M(10)));
+        QString("color:%1;font-size:" + fincept::ui::fs(10) + ";background:transparent;%2").arg(ui::colors::TEXT_TERTIARY(), M(10)));
 
     profile_rep_lbl_ = new QLabel;
     profile_rep_lbl_->setStyleSheet(
-        QString("color:%1;font-size:10px;font-weight:700;background:transparent;%2").arg(ui::colors::AMBER(), M(10)));
+        QString("color:%1;font-size:" + fincept::ui::fs(10) + ";font-weight:700;background:transparent;%2").arg(ui::colors::AMBER(), M(10)));
 
     profile_info->addWidget(profile_name_lbl_);
     profile_info->addWidget(profile_sub_lbl_);
@@ -119,7 +119,7 @@ void ForumSidebarPanel::build_ui() {
 
     // ── Search bar ────────────────────────────────────────────────────────────
     auto* search_wrap = new QWidget(this);
-    search_wrap->setFixedHeight(ui::scaled_px(40));
+    search_wrap->setFixedHeight(fincept::ui::scaled_px(40));
     search_wrap->setStyleSheet(
         QString("background:%1;border-bottom:1px solid %2;").arg(ui::colors::BG_BASE(), ui::colors::BORDER_DIM()));
     auto* search_hl = new QHBoxLayout(search_wrap);
@@ -128,14 +128,14 @@ void ForumSidebarPanel::build_ui() {
 
     auto* search_icon = new QLabel("⌕");
     search_icon->setStyleSheet(
-        QString("color:%1;font-size:14px;background:transparent;").arg(ui::colors::TEXT_TERTIARY()));
-    search_icon->setFixedWidth(ui::scaled_px(16));
+        QString("color:%1;font-size:" + fincept::ui::fs(14) + ";background:transparent;").arg(ui::colors::TEXT_TERTIARY()));
+    search_icon->setFixedWidth(fincept::ui::scaled_px(16));
 
     search_input_ = new QLineEdit;
     search_input_->setPlaceholderText(tr("Search discussions..."));
     search_input_->setStyleSheet(QString("QLineEdit{background:rgba(255,255,255,0.03);color:%1;"
                                          "border:1px solid %2;padding:3px 10px;"
-                                         "font-size:11px;border-radius:3px;%3}"
+                                         "font-size:" + fincept::ui::fs(11) + ";border-radius:3px;%3}"
                                          "QLineEdit:focus{border-color:%4;color:%5;"
                                          "background:rgba(255,255,255,0.05);}"
                                          "QLineEdit::placeholder{color:%6;}")
@@ -169,13 +169,13 @@ void ForumSidebarPanel::build_ui() {
 
     // ── Quick stats row ───────────────────────────────────────────────────────
     auto* stats_hdr = new QWidget(this);
-    stats_hdr->setFixedHeight(ui::scaled_px(22));
+    stats_hdr->setFixedHeight(fincept::ui::scaled_px(22));
     stats_hdr->setStyleSheet(
         QString("background:%1;border-bottom:1px solid %2;").arg(ui::colors::BG_SURFACE(), ui::colors::BORDER_DIM()));
     auto* sh_hl = new QHBoxLayout(stats_hdr);
     sh_hl->setContentsMargins(14, 0, 14, 0);
     activity_hdr_ = new QLabel(tr("ACTIVITY"));
-    activity_hdr_->setStyleSheet(QString("color:%1;font-size:9px;font-weight:700;letter-spacing:1.5px;"
+    activity_hdr_->setStyleSheet(QString("color:%1;font-size:" + fincept::ui::fs(9) + ";font-weight:700;letter-spacing:1.5px;"
                                          "background:transparent;%2")
                                      .arg(ui::colors::TEXT_TERTIARY(), M(9)));
     sh_hl->addWidget(activity_hdr_);
@@ -197,9 +197,9 @@ void ForumSidebarPanel::build_ui() {
         cvl->setSpacing(1);
         out = new QLabel("--");
         out->setStyleSheet(
-            QString("color:%1;font-size:16px;font-weight:700;background:transparent;%2").arg(color, M(16)));
+            QString("color:%1;font-size:" + fincept::ui::fs(16) + ";font-weight:700;background:transparent;%2").arg(color, M(16)));
         lbl_out = new QLabel(label);
-        lbl_out->setStyleSheet(QString("color:%1;font-size:8px;letter-spacing:0.8px;background:transparent;%2")
+        lbl_out->setStyleSheet(QString("color:%1;font-size:" + fincept::ui::fs(8) + ";letter-spacing:0.8px;background:transparent;%2")
                                    .arg(ui::colors::TEXT_DIM(), M(8)));
         cvl->addWidget(out);
         cvl->addWidget(lbl_out);
@@ -213,13 +213,13 @@ void ForumSidebarPanel::build_ui() {
 
     // ── Trending button ───────────────────────────────────────────────────────
     trending_btn_ = new QPushButton;
-    trending_btn_->setFixedHeight(ui::scaled_px(34));
+    trending_btn_->setFixedHeight(fincept::ui::scaled_px(34));
     trending_btn_->setCursor(Qt::PointingHandCursor);
     trending_btn_->setText(tr("  ▲  TRENDING POSTS"));
     trending_btn_->setStyleSheet(
         QString("QPushButton{background:rgba(217,119,6,0.04);color:%1;border:none;"
                 "border-bottom:1px solid %2;text-align:left;padding:0 14px;"
-                "font-size:11px;font-weight:600;%3}"
+                "font-size:" + fincept::ui::fs(11) + ";font-weight:600;%3}"
                 "QPushButton:hover{background:rgba(217,119,6,0.1);color:%4;}")
             .arg(ui::colors::TEXT_SECONDARY(), ui::colors::BORDER_DIM(), M(11), ui::colors::AMBER()));
     connect(trending_btn_, &QPushButton::clicked, this, &ForumSidebarPanel::trending_clicked);
@@ -227,25 +227,25 @@ void ForumSidebarPanel::build_ui() {
 
     // ── Channels section ──────────────────────────────────────────────────────
     auto* chan_hdr = new QWidget(this);
-    chan_hdr->setFixedHeight(ui::scaled_px(26));
+    chan_hdr->setFixedHeight(fincept::ui::scaled_px(26));
     chan_hdr->setStyleSheet(
         QString("background:%1;border-bottom:1px solid %2;").arg(ui::colors::BG_BASE(), ui::colors::BORDER_DIM()));
     auto* ch_hl = new QHBoxLayout(chan_hdr);
     ch_hl->setContentsMargins(14, 0, 14, 0);
     ch_hl->setSpacing(6);
     auto* ch_dot = new QLabel("●");
-    ch_dot->setStyleSheet(QString("color:%1;font-size:6px;background:transparent;").arg(ui::colors::AMBER()));
+    ch_dot->setStyleSheet(QString("color:%1;font-size:" + fincept::ui::fs(6) + ";background:transparent;").arg(ui::colors::AMBER()));
     channels_hdr_ = new QLabel(tr("CHANNELS"));
-    channels_hdr_->setStyleSheet(QString("color:%1;font-size:9px;font-weight:700;letter-spacing:1.5px;"
+    channels_hdr_->setStyleSheet(QString("color:%1;font-size:" + fincept::ui::fs(9) + ";font-weight:700;letter-spacing:1.5px;"
                                          "background:transparent;%2")
                                      .arg(ui::colors::TEXT_TERTIARY(), M(9)));
 
     new_post_btn_ = new QPushButton("+");
-    new_post_btn_->setFixedSize(ui::scaled_px(18), ui::scaled_px(18));
+    new_post_btn_->setFixedSize(fincept::ui::scaled_px(18), fincept::ui::scaled_px(18));
     new_post_btn_->setCursor(Qt::PointingHandCursor);
     new_post_btn_->setToolTip(tr("New post"));
     new_post_btn_->setStyleSheet(QString("QPushButton{background:transparent;color:%1;border:none;"
-                                         "font-size:14px;font-weight:700;%2}"
+                                         "font-size:" + fincept::ui::fs(14) + ";font-weight:700;%2}"
                                          "QPushButton:hover{color:%3;}")
                                      .arg(ui::colors::TEXT_DIM(), M(14), ui::colors::AMBER()));
     connect(new_post_btn_, &QPushButton::clicked, this, [this]() {
@@ -268,7 +268,7 @@ void ForumSidebarPanel::build_ui() {
 
     // ── Leaderboard section ───────────────────────────────────────────────────
     auto* lb_hdr = new QWidget(this);
-    lb_hdr->setFixedHeight(ui::scaled_px(26));
+    lb_hdr->setFixedHeight(fincept::ui::scaled_px(26));
     lb_hdr->setStyleSheet(QString("background:%1;border-top:1px solid %2;"
                                   "border-bottom:1px solid %2;")
                               .arg(ui::colors::BG_BASE(), ui::colors::BORDER_DIM()));
@@ -276,9 +276,9 @@ void ForumSidebarPanel::build_ui() {
     lb_hl->setContentsMargins(14, 0, 14, 0);
     lb_hl->setSpacing(6);
     auto* lb_dot = new QLabel("★");
-    lb_dot->setStyleSheet(QString("color:%1;font-size:8px;background:transparent;").arg(ui::colors::AMBER()));
+    lb_dot->setStyleSheet(QString("color:%1;font-size:" + fincept::ui::fs(8) + ";background:transparent;").arg(ui::colors::AMBER()));
     leaderboard_hdr_ = new QLabel(tr("LEADERBOARD"));
-    leaderboard_hdr_->setStyleSheet(QString("color:%1;font-size:9px;font-weight:700;letter-spacing:1.5px;"
+    leaderboard_hdr_->setStyleSheet(QString("color:%1;font-size:" + fincept::ui::fs(9) + ";font-weight:700;letter-spacing:1.5px;"
                                             "background:transparent;%2")
                                         .arg(ui::colors::TEXT_TERTIARY(), M(9)));
     lb_hl->addWidget(lb_dot);
@@ -293,8 +293,8 @@ void ForumSidebarPanel::build_ui() {
     contrib_layout_->setSpacing(0);
 
     auto* ph = new QLabel(tr("  loading..."));
-    ph->setFixedHeight(ui::scaled_px(28));
-    ph->setStyleSheet(QString("color:%1;font-size:10px;background:transparent;%2").arg(ui::colors::TEXT_DIM(), M(10)));
+    ph->setFixedHeight(fincept::ui::scaled_px(28));
+    ph->setStyleSheet(QString("color:%1;font-size:" + fincept::ui::fs(10) + ";background:transparent;%2").arg(ui::colors::TEXT_DIM(), M(10)));
     contrib_layout_->addWidget(ph);
     body_vl->addWidget(contrib_container_);
 
@@ -310,7 +310,7 @@ void ForumSidebarPanel::set_my_profile(const services::ForumProfile& profile) {
     QString color = profile.avatar_color.isEmpty() ? ui::colors::AMBER() : profile.avatar_color;
     QString initials = profile.display_name.isEmpty() ? "?" : profile.display_name.left(2).toUpper();
     avatar_lbl_->setText(initials);
-    avatar_lbl_->setStyleSheet(QString("color:%1;font-size:14px;font-weight:700;background:%2;"
+    avatar_lbl_->setStyleSheet(QString("color:%1;font-size:" + fincept::ui::fs(14) + ";font-weight:700;background:%2;"
                                        "border-radius:18px;%3")
                                    .arg(ui::colors::BG_BASE(), color, M(14)));
 
@@ -364,8 +364,8 @@ void ForumSidebarPanel::set_loading(bool on) {
         delete item;
     }
     auto* ph = new QLabel(tr("  loading…"));
-    ph->setFixedHeight(ui::scaled_px(28));
-    ph->setStyleSheet(QString("color:%1;font-size:10px;background:transparent;%2").arg(ui::colors::TEXT_DIM(), M(10)));
+    ph->setFixedHeight(fincept::ui::scaled_px(28));
+    ph->setStyleSheet(QString("color:%1;font-size:" + fincept::ui::fs(10) + ";background:transparent;%2").arg(ui::colors::TEXT_DIM(), M(10)));
     contrib_layout_->addWidget(ph);
 }
 
@@ -385,7 +385,7 @@ void ForumSidebarPanel::rebuild_categories() {
         QString color = cat.color.isEmpty() ? ui::colors::AMBER() : cat.color;
 
         auto* row = new QWidget(this);
-        row->setFixedHeight(ui::scaled_px(34));
+        row->setFixedHeight(fincept::ui::scaled_px(34));
         row->setCursor(Qt::PointingHandCursor);
         row->setStyleSheet(active ? QString("background:rgba(255,255,255,0.03);"
                                             "border-bottom:1px solid %1;"
@@ -402,26 +402,26 @@ void ForumSidebarPanel::rebuild_categories() {
 
         // Hash icon
         auto* hash = new QLabel("#");
-        hash->setFixedWidth(ui::scaled_px(14));
-        hash->setStyleSheet(QString("color:%1;font-size:13px;font-weight:600;background:transparent;%2")
+        hash->setFixedWidth(fincept::ui::scaled_px(14));
+        hash->setStyleSheet(QString("color:%1;font-size:" + fincept::ui::fs(13) + ";font-weight:600;background:transparent;%2")
                                 .arg(active ? ui::colors::TEXT_SECONDARY() : ui::colors::TEXT_DIM(), M(13)));
 
         // Name
         auto* name_lbl = new QLabel(cat.name.toLower().replace(' ', '-'));
-        name_lbl->setStyleSheet(active ? QString("color:%1;font-size:12px;font-weight:600;"
+        name_lbl->setStyleSheet(active ? QString("color:%1;font-size:" + fincept::ui::fs(12) + ";font-weight:600;"
                                                  "background:transparent;%2")
                                              .arg(ui::colors::TEXT_PRIMARY(), M(12))
-                                       : QString("color:%1;font-size:12px;background:transparent;%2")
+                                       : QString("color:%1;font-size:" + fincept::ui::fs(12) + ";background:transparent;%2")
                                              .arg(ui::colors::TEXT_SECONDARY(), M(12)));
 
         // Post count badge
         auto* count_lbl = new QLabel;
         if (cat.post_count > 0) {
             count_lbl->setText(QString::number(cat.post_count));
-            count_lbl->setFixedHeight(ui::scaled_px(18));
-            count_lbl->setMinimumWidth(ui::scaled_px(24));
+            count_lbl->setFixedHeight(fincept::ui::scaled_px(18));
+            count_lbl->setMinimumWidth(fincept::ui::scaled_px(24));
             count_lbl->setAlignment(Qt::AlignCenter);
-            count_lbl->setStyleSheet(QString("color:%1;font-size:9px;font-weight:700;"
+            count_lbl->setStyleSheet(QString("color:%1;font-size:" + fincept::ui::fs(9) + ";font-weight:700;"
                                              "background:rgba(255,255,255,0.04);"
                                              "border-radius:9px;padding:0 6px;%2")
                                          .arg(ui::colors::TEXT_TERTIARY(), M(9)));
@@ -459,9 +459,9 @@ void ForumSidebarPanel::rebuild_contributors() {
 
     if (contributors_.isEmpty()) {
         auto* ph = new QLabel(tr("  No contributors yet"));
-        ph->setFixedHeight(ui::scaled_px(28));
+        ph->setFixedHeight(fincept::ui::scaled_px(28));
         ph->setStyleSheet(
-            QString("color:%1;font-size:10px;background:transparent;%2").arg(ui::colors::TEXT_DIM(), M(10)));
+            QString("color:%1;font-size:" + fincept::ui::fs(10) + ";background:transparent;%2").arg(ui::colors::TEXT_DIM(), M(10)));
         contrib_layout_->addWidget(ph);
         return;
     }
@@ -474,7 +474,7 @@ void ForumSidebarPanel::rebuild_contributors() {
     for (int i = 0; i < std::min(5, (int)contributors_.size()); ++i) {
         const auto& c = contributors_[i];
         auto* row = new QWidget(this);
-        row->setFixedHeight(ui::scaled_px(32));
+        row->setFixedHeight(fincept::ui::scaled_px(32));
         row->setStyleSheet(
             QString("background:%1;border-bottom:1px solid %2;")
                 .arg(i % 2 == 0 ? ui::colors::BG_BASE() : ui::colors::BG_SURFACE(), ui::colors::BORDER_DIM()));
@@ -484,7 +484,7 @@ void ForumSidebarPanel::rebuild_contributors() {
 
         // Rank
         auto* rank = new QLabel(i < 3 ? medals[i] : QString::number(i + 1));
-        rank->setFixedWidth(ui::scaled_px(18));
+        rank->setFixedWidth(fincept::ui::scaled_px(18));
         rank->setAlignment(Qt::AlignCenter);
         rank->setStyleSheet(QString("color:%1;font-size:%2px;font-weight:700;"
                                     "background:transparent;%3")
@@ -494,20 +494,20 @@ void ForumSidebarPanel::rebuild_contributors() {
 
         // Avatar
         auto* av = new QLabel(c.display_name.left(1).toUpper());
-        av->setFixedSize(ui::scaled_px(22), ui::scaled_px(22));
+        av->setFixedSize(fincept::ui::scaled_px(22), fincept::ui::scaled_px(22));
         av->setAlignment(Qt::AlignCenter);
-        av->setStyleSheet(QString("color:%1;font-size:10px;font-weight:700;background:%2;"
+        av->setStyleSheet(QString("color:%1;font-size:" + fincept::ui::fs(10) + ";font-weight:700;background:%2;"
                                   "border-radius:11px;%3")
                               .arg(ui::colors::BG_BASE(), det_color(c.display_name), M(10)));
 
         // Name
         auto* name = new QLabel(c.display_name.left(12));
         name->setStyleSheet(
-            QString("color:%1;font-size:11px;background:transparent;%2").arg(ui::colors::TEXT_SECONDARY(), M(11)));
+            QString("color:%1;font-size:" + fincept::ui::fs(11) + ";background:transparent;%2").arg(ui::colors::TEXT_SECONDARY(), M(11)));
 
         // Rep
         auto* rep = new QLabel(QString("★%1").arg(c.reputation));
-        rep->setStyleSheet(QString("color:%1;font-size:10px;font-weight:600;"
+        rep->setStyleSheet(QString("color:%1;font-size:" + fincept::ui::fs(10) + ";font-weight:600;"
                                    "background:transparent;%2")
                                .arg(rank_colors[i], M(10)));
         rep->setAlignment(Qt::AlignRight | Qt::AlignVCenter);

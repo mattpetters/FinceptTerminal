@@ -70,7 +70,7 @@ void CommandBar::on_text_changed(const QString& text) {
             rl->setContentsMargins(10, 6, 10, 6);
             auto* hint = new QLabel(QString("Type a symbol or name to search %1s...").arg(active_asset_type_));
             hint->setStyleSheet(
-                QString("color:%1;font-size:11px;font-family:'Consolas',monospace;background:transparent;")
+                QString("color:%1;font-size:" + fincept::ui::fs(11) + ";font-family:'Consolas',monospace;background:transparent;")
                     .arg(colors::TEXT_TERTIARY.get()));
             rl->addWidget(hint);
             item->setSizeHint(QSize(0, 30));
@@ -162,7 +162,7 @@ void CommandBar::on_text_changed(const QString& text) {
                     hl2->setContentsMargins(10, 6, 10, 6);
                     auto* lbl = new QLabel(QString("Press Enter to close all except %1")
                                                .arg(resolve_screen_id(first_token).toUpper().replace("_", " ")));
-                    lbl->setStyleSheet(QString("color:%1;font-size:11px;"
+                    lbl->setStyleSheet(QString("color:%1;font-size:" + fincept::ui::fs(11) + ";"
                                                "font-family:'Consolas',monospace;background:transparent;")
                                            .arg(colors::AMBER.get()));
                     hl2->addWidget(lbl);
@@ -221,17 +221,17 @@ void CommandBar::on_text_changed(const QString& text) {
         hl->setSpacing(6);
 
         auto* alias_lbl = new QLabel(cmd.aliases.first().toUpper());
-        alias_lbl->setStyleSheet(QString("color:%1;font-size:11px;font-weight:700;"
+        alias_lbl->setStyleSheet(QString("color:%1;font-size:" + fincept::ui::fs(11) + ";font-weight:700;"
                                          "font-family:'Consolas',monospace;background:transparent;")
                                      .arg(colors::TEXT_PRIMARY.get()));
-        alias_lbl->setFixedWidth(ui::scaled_px(72));
+        alias_lbl->setFixedWidth(fincept::ui::scaled_px(72));
 
         auto* sep_lbl = new QLabel(QStringLiteral("\u203A"));
         sep_lbl->setStyleSheet(
-            QString("color:%1;font-size:12px;background:transparent;").arg(colors::TEXT_TERTIARY.get()));
+            QString("color:%1;font-size:" + fincept::ui::fs(12) + ";background:transparent;").arg(colors::TEXT_TERTIARY.get()));
 
         auto* name_lbl = new QLabel(cmd.name);
-        name_lbl->setStyleSheet(QString("color:%1;font-size:11px;background:transparent;"
+        name_lbl->setStyleSheet(QString("color:%1;font-size:" + fincept::ui::fs(11) + ";background:transparent;"
                                         "font-family:'Consolas',monospace;")
                                     .arg(colors::TEXT_SECONDARY.get()));
 
@@ -241,7 +241,7 @@ void CommandBar::on_text_changed(const QString& text) {
 
         if (!cmd.shortcut.isEmpty()) {
             auto* sc_lbl = new QLabel(cmd.shortcut);
-            sc_lbl->setStyleSheet(QString("color:%1;font-size:10px;font-family:'Consolas',monospace;"
+            sc_lbl->setStyleSheet(QString("color:%1;font-size:" + fincept::ui::fs(10) + ";font-family:'Consolas',monospace;"
                                           "background:transparent;")
                                       .arg(colors::TEXT_DIM.get()));
             hl->addWidget(sc_lbl);

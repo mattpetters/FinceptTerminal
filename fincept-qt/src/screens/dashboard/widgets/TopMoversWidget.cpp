@@ -9,7 +9,7 @@ namespace fincept::screens::widgets {
 TopMoversWidget::TopMoversWidget(QWidget* parent) : BaseWidget(tr("TOP MOVERS"), parent) {
     // Tab toggle
     auto* tab_bar = new QWidget(this);
-    tab_bar->setFixedHeight(ui::scaled_px(26));
+    tab_bar->setFixedHeight(fincept::ui::scaled_px(26));
     auto* tl = new QHBoxLayout(tab_bar);
     tl->setContentsMargins(4, 2, 4, 2);
     tl->setSpacing(0);
@@ -118,13 +118,13 @@ void TopMoversWidget::show_tab(bool gainers) {
     if (tab_style_dirty) {
         tab_style_applied_ = true;
         auto active_g = QString("QPushButton { background: %1; color: %2; border: none; "
-                                "font-size:" + ui::fs(9) + "; font-weight: bold; padding: 4px; }")
+                                "font-size:" + fincept::ui::fs(9) + "; font-weight: bold; padding: 4px; }")
                             .arg(ui::colors::POSITIVE(), ui::colors::BG_BASE());
         auto active_l = QString("QPushButton { background: %1; color: %2; border: none; "
-                                "font-size:" + ui::fs(9) + "; font-weight: bold; padding: 4px; }")
+                                "font-size:" + fincept::ui::fs(9) + "; font-weight: bold; padding: 4px; }")
                             .arg(ui::colors::NEGATIVE(), ui::colors::BG_BASE());
         auto inactive = QString("QPushButton { background: %1; color: %2; border: none; "
-                                "font-size:" + ui::fs(9) + "; font-weight: bold; padding: 4px; }")
+                                "font-size:" + fincept::ui::fs(9) + "; font-weight: bold; padding: 4px; }")
                             .arg(ui::colors::BG_SURFACE(), ui::colors::TEXT_TERTIARY());
 
         gainers_btn_->setStyleSheet(gainers ? active_g : inactive);

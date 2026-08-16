@@ -9,7 +9,7 @@
 namespace fincept::ui {
 
 NavigationBar::NavigationBar(QWidget* parent) : QWidget(parent) {
-    setFixedHeight(ui::scaled_px(38));
+    setFixedHeight(fincept::ui::scaled_px(38));
     setObjectName("navBar");
 
     auto* hl = new QHBoxLayout(this);
@@ -44,7 +44,7 @@ NavigationBar::NavigationBar(QWidget* parent) : QWidget(parent) {
     hl->addWidget(mk("  |  ", "navSep"));
 
     logout_btn_ = new QPushButton(tr("LOGOUT"));
-    logout_btn_->setFixedHeight(ui::scaled_px(24));
+    logout_btn_->setFixedHeight(fincept::ui::scaled_px(24));
     logout_btn_->setCursor(Qt::PointingHandCursor);
     logout_btn_->setObjectName("navLogout");
     connect(logout_btn_, &QPushButton::clicked, this, &NavigationBar::logout_clicked);

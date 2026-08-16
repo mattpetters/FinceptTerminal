@@ -114,7 +114,7 @@ inline QLabel* ratio_row(QWidget* parent_vl_owner, const QString& label, const Q
 inline QTableWidget* make_table() {
     auto* t = new QTableWidget;
     t->setAlternatingRowColors(true);
-    t->setStyleSheet(QString(R"(
+    t->setStyleSheet(fincept::ui::scale_qss_font_sizes(QString(R"(
         QTableWidget {
             background:%1; alternate-background-color:%2;
             gridline-color:%3; color:%4; border:0; font-size:10px;
@@ -126,7 +126,7 @@ inline QTableWidget* make_table() {
         QTableWidget::item { padding:2px 6px; }
     )")
                          .arg(ui::colors::BG_SURFACE(), ui::colors::BG_BASE(), ui::colors::BORDER_DIM(),
-                              ui::colors::TEXT_PRIMARY(), ui::colors::BG_RAISED(), ui::colors::TEXT_SECONDARY()));
+                              ui::colors::TEXT_PRIMARY(), ui::colors::BG_RAISED(), ui::colors::TEXT_SECONDARY())));
     t->horizontalHeader()->setStretchLastSection(false);
     t->verticalHeader()->setDefaultSectionSize(24);
     t->verticalHeader()->hide();

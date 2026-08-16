@@ -118,14 +118,14 @@ void WorldBankHealthPanel::build_controls(QHBoxLayout* thl) {
     indicator_combo_ = new QComboBox;
     for (const auto& ind : kWbHealthIndicators)
         indicator_combo_->addItem(ind.label, ind.command);
-    indicator_combo_->setFixedHeight(ui::scaled_px(26));
-    indicator_combo_->setMinimumWidth(ui::scaled_px(200));
+    indicator_combo_->setFixedHeight(fincept::ui::scaled_px(26));
+    indicator_combo_->setMinimumWidth(fincept::ui::scaled_px(200));
 
     country_combo_ = new QComboBox;
     for (const auto& c : kWbHealthCountries)
         country_combo_->addItem(c.first, c.second);
-    country_combo_->setFixedHeight(ui::scaled_px(26));
-    country_combo_->setMinimumWidth(ui::scaled_px(130));
+    country_combo_->setFixedHeight(fincept::ui::scaled_px(26));
+    country_combo_->setMinimumWidth(fincept::ui::scaled_px(130));
 
     thl->addWidget(indicator_lbl_ = lbl(tr("INDICATOR")));
     thl->addWidget(indicator_combo_);

@@ -40,17 +40,17 @@ void PerformanceRiskView::build_ui() {
 
     chart_title_ = new QLabel(tr("NAV PERFORMANCE (FROM SNAPSHOTS)"));
     chart_title_->setStyleSheet(
-        QString("color:%1; font-size:11px; font-weight:700; letter-spacing:1px;").arg(ui::colors::AMBER()));
+        QString("color:%1; font-size:" + fincept::ui::fs(11) + "; font-weight:700; letter-spacing:1px;").arg(ui::colors::AMBER()));
     period_bar->addWidget(chart_title_);
     period_bar->addStretch();
 
     for (const auto& p : kPeriods) {
         auto* btn = new QPushButton(p);
-        btn->setFixedSize(ui::scaled_px(32), ui::scaled_px(20));
+        btn->setFixedSize(fincept::ui::scaled_px(32), fincept::ui::scaled_px(20));
         btn->setCheckable(true);
         btn->setCursor(Qt::PointingHandCursor);
         btn->setStyleSheet(QString("QPushButton { background:transparent; color:%1; border:none;"
-                                   "  font-size:9px; font-weight:700; }"
+                                   "  font-size:" + fincept::ui::fs(9) + "; font-weight:700; }"
                                    "QPushButton:checked { color:%2; border-bottom:2px solid %2; }"
                                    "QPushButton:hover { color:%3; }")
                                .arg(ui::colors::TEXT_TERTIARY(), ui::colors::AMBER(), ui::colors::TEXT_PRIMARY()));
@@ -83,8 +83,8 @@ void PerformanceRiskView::build_ui() {
 
     // ── Risk metric cards ──────────────────────────────────────────────────────
     metrics_header_ = new QLabel(tr("  RISK METRICS"));
-    metrics_header_->setFixedHeight(ui::scaled_px(24));
-    metrics_header_->setStyleSheet(QString("color:%1; font-size:10px; font-weight:700;"
+    metrics_header_->setFixedHeight(fincept::ui::scaled_px(24));
+    metrics_header_->setStyleSheet(QString("color:%1; font-size:" + fincept::ui::fs(10) + "; font-weight:700;"
                                            "letter-spacing:1px; background:%2;")
                                        .arg(ui::colors::TEXT_SECONDARY(), ui::colors::BG_SURFACE()));
     layout->addWidget(metrics_header_);
@@ -94,7 +94,7 @@ void PerformanceRiskView::build_ui() {
     rf_hint_ = new QLabel;
     rf_hint_->setWordWrap(true);
     rf_hint_->setStyleSheet(
-        QString("color:%1; font-size:9px; padding:2px 12px; background:transparent;").arg(ui::colors::WARNING()));
+        QString("color:%1; font-size:" + fincept::ui::fs(9) + "; padding:2px 12px; background:transparent;").arg(ui::colors::WARNING()));
     rf_hint_->setVisible(false);
     layout->addWidget(rf_hint_);
 
@@ -137,17 +137,17 @@ PerformanceRiskView::MetricCard PerformanceRiskView::add_metric_card(QLayout* pa
     MetricCard mc;
 
     mc.title = new QLabel(title);
-    mc.title->setStyleSheet(QString("color:%1; font-size:8px; font-weight:700;"
+    mc.title->setStyleSheet(QString("color:%1; font-size:" + fincept::ui::fs(8) + "; font-weight:700;"
                                     "letter-spacing:0.5px; border:none;")
                                 .arg(ui::colors::TEXT_TERTIARY()));
     cl->addWidget(mc.title);
 
     mc.value = new QLabel("--");
-    mc.value->setStyleSheet(QString("color:%1; font-size:18px; font-weight:700; border:none;").arg(color));
+    mc.value->setStyleSheet(QString("color:%1; font-size:" + fincept::ui::fs(18) + "; font-weight:700; border:none;").arg(color));
     cl->addWidget(mc.value);
 
     mc.desc = new QLabel(desc);
-    mc.desc->setStyleSheet(QString("color:%1; font-size:8px; border:none;").arg(ui::colors::TEXT_TERTIARY()));
+    mc.desc->setStyleSheet(QString("color:%1; font-size:" + fincept::ui::fs(8) + "; border:none;").arg(ui::colors::TEXT_TERTIARY()));
     cl->addWidget(mc.desc);
 
     auto* grid = static_cast<QGridLayout*>(parent_layout);
@@ -378,7 +378,7 @@ void PerformanceRiskView::update_metrics() {
     // shows "N/A" rather than a fabricated value.
     const QString na = tr("N/A");
     const QString dim_style =
-        QString("color:%1; font-size:18px; font-weight:700; border:none;").arg(ui::colors::TEXT_TERTIARY());
+        QString("color:%1; font-size:" + fincept::ui::fs(18) + "; font-weight:700; border:none;").arg(ui::colors::TEXT_TERTIARY());
 
     auto set_na = [&](MetricCard& card) {
         if (!card.value)
@@ -390,7 +390,7 @@ void PerformanceRiskView::update_metrics() {
         if (!card.value)
             return;
         card.value->setText(text);
-        card.value->setStyleSheet(QString("color:%1; font-size:18px; font-weight:700; border:none;").arg(color));
+        card.value->setStyleSheet(QString("color:%1; font-size:" + fincept::ui::fs(18) + "; font-weight:700; border:none;").arg(color));
     };
 
     // ── Sharpe ──────────────────────────────────────────────────────────────

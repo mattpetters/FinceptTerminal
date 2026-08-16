@@ -70,12 +70,12 @@ void ForumThreadPanel::build_ui() {
         spin_lbl_ = new QLabel("⣾");
         spin_lbl_->setAlignment(Qt::AlignCenter);
         spin_lbl_->setStyleSheet(
-            QString("color:%1;font-size:28px;background:transparent;%2").arg(ui::colors::AMBER(), M(28)));
+            QString("color:%1;font-size:" + fincept::ui::fs(28) + ";background:transparent;%2").arg(ui::colors::AMBER(), M(28)));
 
         loading_text_ = new QLabel(tr("Loading thread..."));
         loading_text_->setAlignment(Qt::AlignCenter);
         loading_text_->setStyleSheet(
-            QString("color:%1;font-size:11px;background:transparent;%2").arg(ui::colors::TEXT_TERTIARY(), M(11)));
+            QString("color:%1;font-size:" + fincept::ui::fs(11) + ";background:transparent;%2").arg(ui::colors::TEXT_TERTIARY(), M(11)));
 
         vl->addStretch();
         vl->addWidget(spin_lbl_);
@@ -100,7 +100,7 @@ void ForumThreadPanel::build_ui() {
 
     // ── Back bar with gradient accent ─────────────────────────────────────────
     auto* back_bar = new QWidget(this);
-    back_bar->setFixedHeight(ui::scaled_px(38));
+    back_bar->setFixedHeight(fincept::ui::scaled_px(38));
     back_bar->setStyleSheet(
         QString("background:%1;border-bottom:1px solid %2;").arg(ui::colors::BG_SURFACE(), ui::colors::BORDER_DIM()));
     auto* bb_hl = new QHBoxLayout(back_bar);
@@ -109,10 +109,10 @@ void ForumThreadPanel::build_ui() {
 
     back_btn_ = new QPushButton(tr("←  Back to Feed"));
     back_btn_->setCursor(Qt::PointingHandCursor);
-    back_btn_->setFixedHeight(ui::scaled_px(28));
+    back_btn_->setFixedHeight(fincept::ui::scaled_px(28));
     back_btn_->setStyleSheet(QString("QPushButton{background:rgba(255,255,255,0.03);"
                                      "color:%1;border:1px solid %2;"
-                                     "font-size:11px;font-weight:600;padding:0 14px;"
+                                     "font-size:" + fincept::ui::fs(11) + ";font-weight:600;padding:0 14px;"
                                      "border-radius:4px;%3}"
                                      "QPushButton:hover{color:%4;border-color:%5;"
                                      "background:rgba(255,255,255,0.06);}")
@@ -151,7 +151,7 @@ void ForumThreadPanel::build_ui() {
     hdr_outer_hl->setContentsMargins(0, 0, 0, 0);
 
     auto* hdr_w = new QWidget(this);
-    hdr_w->setMaximumWidth(ui::scaled_px(860));
+    hdr_w->setMaximumWidth(fincept::ui::scaled_px(860));
     hdr_w->setStyleSheet("background:transparent;");
     auto* hdr_vl = new QVBoxLayout(hdr_w);
     hdr_vl->setContentsMargins(32, 24, 32, 20);
@@ -165,15 +165,15 @@ void ForumThreadPanel::build_ui() {
     chip_hl->setSpacing(12);
 
     t_cat_chip_ = new QLabel;
-    t_cat_chip_->setFixedHeight(ui::scaled_px(20));
-    t_cat_chip_->setStyleSheet(QString("color:%1;font-size:9px;font-weight:700;letter-spacing:1px;"
+    t_cat_chip_->setFixedHeight(fincept::ui::scaled_px(20));
+    t_cat_chip_->setStyleSheet(QString("color:%1;font-size:" + fincept::ui::fs(9) + ";font-weight:700;letter-spacing:1px;"
                                        "background:transparent;border:1px solid %1;"
                                        "padding:2px 10px;border-radius:10px;%2")
                                    .arg(ui::colors::AMBER(), M(9)));
 
     t_meta_lbl_ = new QLabel;
     t_meta_lbl_->setStyleSheet(
-        QString("color:%1;font-size:10px;background:transparent;%2").arg(ui::colors::TEXT_TERTIARY(), M(10)));
+        QString("color:%1;font-size:" + fincept::ui::fs(10) + ";background:transparent;%2").arg(ui::colors::TEXT_TERTIARY(), M(10)));
 
     chip_hl->addWidget(t_cat_chip_);
     chip_hl->addStretch();
@@ -183,7 +183,7 @@ void ForumThreadPanel::build_ui() {
     // Title — hero size
     t_title_lbl_ = new QLabel;
     t_title_lbl_->setWordWrap(true);
-    t_title_lbl_->setStyleSheet(QString("color:%1;font-size:22px;font-weight:700;line-height:1.3;"
+    t_title_lbl_->setStyleSheet(QString("color:%1;font-size:" + fincept::ui::fs(22) + ";font-weight:700;line-height:1.3;"
                                         "background:transparent;%2")
                                     .arg(ui::colors::TEXT_PRIMARY(), M(22)));
     hdr_vl->addWidget(t_title_lbl_);
@@ -194,7 +194,7 @@ void ForumThreadPanel::build_ui() {
     t_author_lbl_->setTextInteractionFlags(Qt::TextBrowserInteraction);
     t_author_lbl_->setOpenExternalLinks(false);
     t_author_lbl_->setStyleSheet(
-        QString("color:%1;font-size:12px;background:transparent;%2").arg(ui::colors::TEXT_TERTIARY(), M(12)));
+        QString("color:%1;font-size:" + fincept::ui::fs(12) + ";background:transparent;%2").arg(ui::colors::TEXT_TERTIARY(), M(12)));
     connect(t_author_lbl_, &QLabel::linkActivated, this, [this](const QString& link) {
         // Only ever act on our own scheme — never hand an arbitrary href from
         // forum content to the shell.
@@ -226,8 +226,8 @@ void ForumThreadPanel::build_ui() {
     t_body_lbl_->setWordWrap(true);
     t_body_lbl_->setTextFormat(Qt::PlainText);
     t_body_lbl_->setAlignment(Qt::AlignTop | Qt::AlignLeft);
-    t_body_lbl_->setMaximumWidth(ui::scaled_px(860));
-    t_body_lbl_->setStyleSheet(QString("color:%1;font-size:13px;line-height:1.8;background:transparent;"
+    t_body_lbl_->setMaximumWidth(fincept::ui::scaled_px(860));
+    t_body_lbl_->setStyleSheet(QString("color:%1;font-size:" + fincept::ui::fs(13) + ";line-height:1.8;background:transparent;"
                                        "padding:20px 32px;%2")
                                    .arg(ui::colors::TEXT_SECONDARY(), M(13)));
 
@@ -238,7 +238,7 @@ void ForumThreadPanel::build_ui() {
 
     // ── Engagement bar — centered, modern pill buttons ────────────────────────
     auto* eng_outer = new QWidget(this);
-    eng_outer->setFixedHeight(ui::scaled_px(48));
+    eng_outer->setFixedHeight(fincept::ui::scaled_px(48));
     eng_outer->setStyleSheet(QString("background:%1;border-top:1px solid %2;"
                                      "border-bottom:1px solid %2;")
                                  .arg(ui::colors::BG_SURFACE(), ui::colors::BORDER_DIM()));
@@ -246,18 +246,18 @@ void ForumThreadPanel::build_ui() {
     eng_outer_hl->setContentsMargins(0, 0, 0, 0);
 
     auto* eng_w = new QWidget(this);
-    eng_w->setMaximumWidth(ui::scaled_px(860));
+    eng_w->setMaximumWidth(fincept::ui::scaled_px(860));
     eng_w->setStyleSheet("background:transparent;");
     auto* eng_hl = new QHBoxLayout(eng_w);
     eng_hl->setContentsMargins(32, 0, 32, 0);
     eng_hl->setSpacing(12);
 
     up_btn_ = new QPushButton(tr("▲  Upvote"));
-    up_btn_->setFixedHeight(ui::scaled_px(30));
+    up_btn_->setFixedHeight(fincept::ui::scaled_px(30));
     up_btn_->setCursor(Qt::PointingHandCursor);
     up_btn_->setStyleSheet(QString("QPushButton{background:rgba(217,119,6,0.06);"
                                    "color:%1;border:1px solid rgba(217,119,6,0.2);"
-                                   "font-size:11px;font-weight:700;padding:0 16px;"
+                                   "font-size:" + fincept::ui::fs(11) + ";font-weight:700;padding:0 16px;"
                                    "border-radius:15px;%2}"
                                    "QPushButton:hover{color:%3;"
                                    "border-color:rgba(217,119,6,0.5);"
@@ -273,18 +273,18 @@ void ForumThreadPanel::build_ui() {
     });
 
     t_likes_lbl_ = new QLabel("▲ 0");
-    t_likes_lbl_->setStyleSheet(QString("color:%1;font-size:12px;font-weight:600;"
+    t_likes_lbl_->setStyleSheet(QString("color:%1;font-size:" + fincept::ui::fs(12) + ";font-weight:600;"
                                         "background:transparent;padding:0 8px;%2")
                                     .arg(ui::colors::TEXT_TERTIARY(), M(12)));
 
     t_replies_lbl_ = new QLabel(tr("◆ %1 replies").arg(0));
-    t_replies_lbl_->setStyleSheet(QString("color:%1;font-size:12px;background:transparent;"
+    t_replies_lbl_->setStyleSheet(QString("color:%1;font-size:" + fincept::ui::fs(12) + ";background:transparent;"
                                           "padding:0 8px;%2")
                                       .arg(ui::colors::TEXT_TERTIARY(), M(12)));
 
     t_views_lbl_ = new QLabel(tr("◉ %1 views").arg(0));
     t_views_lbl_->setStyleSheet(
-        QString("color:%1;font-size:12px;background:transparent;%2").arg(ui::colors::TEXT_DIM(), M(12)));
+        QString("color:%1;font-size:" + fincept::ui::fs(12) + ";background:transparent;%2").arg(ui::colors::TEXT_DIM(), M(12)));
 
     eng_hl->addWidget(up_btn_);
     eng_hl->addWidget(t_likes_lbl_);
@@ -299,23 +299,23 @@ void ForumThreadPanel::build_ui() {
 
     // ── Comments section header ───────────────────────────────────────────────
     auto* com_hdr_outer = new QWidget(this);
-    com_hdr_outer->setFixedHeight(ui::scaled_px(32));
+    com_hdr_outer->setFixedHeight(fincept::ui::scaled_px(32));
     com_hdr_outer->setStyleSheet(
         QString("background:%1;border-bottom:1px solid %2;").arg(ui::colors::BG_SURFACE(), ui::colors::BORDER_DIM()));
     auto* com_hdr_hl = new QHBoxLayout(com_hdr_outer);
     com_hdr_hl->setContentsMargins(0, 0, 0, 0);
 
     auto* com_hdr_inner = new QWidget(this);
-    com_hdr_inner->setMaximumWidth(ui::scaled_px(860));
+    com_hdr_inner->setMaximumWidth(fincept::ui::scaled_px(860));
     com_hdr_inner->setStyleSheet("background:transparent;");
     auto* chi = new QHBoxLayout(com_hdr_inner);
     chi->setContentsMargins(32, 0, 32, 0);
     chi->setSpacing(8);
 
     auto* com_dot = new QLabel("◆");
-    com_dot->setStyleSheet(QString("color:%1;font-size:8px;background:transparent;").arg(ui::colors::CYAN()));
+    com_dot->setStyleSheet(QString("color:%1;font-size:" + fincept::ui::fs(8) + ";background:transparent;").arg(ui::colors::CYAN()));
     replies_hdr_ = new QLabel(tr("REPLIES"));
-    replies_hdr_->setStyleSheet(QString("color:%1;font-size:10px;font-weight:700;letter-spacing:1.5px;"
+    replies_hdr_->setStyleSheet(QString("color:%1;font-size:" + fincept::ui::fs(10) + ";font-weight:700;letter-spacing:1.5px;"
                                         "background:transparent;%2")
                                     .arg(ui::colors::TEXT_TERTIARY(), M(10)));
     chi->addWidget(com_dot);
@@ -334,7 +334,7 @@ void ForumThreadPanel::build_ui() {
     com_outer_hl->setContentsMargins(0, 0, 0, 0);
 
     t_comments_w_ = new QWidget(this);
-    t_comments_w_->setMaximumWidth(ui::scaled_px(860));
+    t_comments_w_->setMaximumWidth(fincept::ui::scaled_px(860));
     t_comments_w_->setStyleSheet(QString("background:%1;").arg(ui::colors::BG_BASE()));
     t_comments_vl_ = new QVBoxLayout(t_comments_w_);
     t_comments_vl_->setContentsMargins(0, 0, 0, 0);
@@ -351,7 +351,7 @@ void ForumThreadPanel::build_ui() {
 
     // ── Compose bar — modern with gradient accent ─────────────────────────────
     auto* compose = new QWidget(this);
-    compose->setFixedHeight(ui::scaled_px(54));
+    compose->setFixedHeight(fincept::ui::scaled_px(54));
     compose->setStyleSheet(
         QString("background:%1;border-top:1px solid %2;").arg(ui::colors::BG_SURFACE(), ui::colors::BORDER_DIM()));
     auto* comp_vl = new QVBoxLayout(compose);
@@ -370,7 +370,7 @@ void ForumThreadPanel::build_ui() {
     comp_outer_hl->setContentsMargins(0, 0, 0, 0);
 
     auto* comp_inner = new QWidget(this);
-    comp_inner->setMaximumWidth(ui::scaled_px(860));
+    comp_inner->setMaximumWidth(fincept::ui::scaled_px(860));
     comp_inner->setStyleSheet("background:transparent;");
     auto* comp_hl = new QHBoxLayout(comp_inner);
     comp_hl->setContentsMargins(32, 8, 32, 8);
@@ -378,9 +378,9 @@ void ForumThreadPanel::build_ui() {
 
     t_reply_input_ = new QLineEdit;
     t_reply_input_->setPlaceholderText(tr("Write a reply..."));
-    t_reply_input_->setFixedHeight(ui::scaled_px(34));
+    t_reply_input_->setFixedHeight(fincept::ui::scaled_px(34));
     t_reply_input_->setStyleSheet(QString("QLineEdit{background:rgba(255,255,255,0.03);color:%1;"
-                                          "border:1px solid %2;padding:6px 14px;font-size:12px;"
+                                          "border:1px solid %2;padding:6px 14px;font-size:" + fincept::ui::fs(12) + ";"
                                           "border-radius:4px;%3}"
                                           "QLineEdit:focus{border-color:%4;color:%5;"
                                           "background:rgba(255,255,255,0.05);}"
@@ -390,10 +390,10 @@ void ForumThreadPanel::build_ui() {
                                            ui::colors::TEXT_DIM()));
 
     send_btn_ = new QPushButton(tr("Reply"));
-    send_btn_->setFixedSize(ui::scaled_px(80), ui::scaled_px(34));
+    send_btn_->setFixedSize(fincept::ui::scaled_px(80), fincept::ui::scaled_px(34));
     send_btn_->setCursor(Qt::PointingHandCursor);
     send_btn_->setStyleSheet(QString("QPushButton{background:rgba(217,119,6,0.1);color:%1;"
-                                     "border:1px solid rgba(217,119,6,0.25);font-size:12px;"
+                                     "border:1px solid rgba(217,119,6,0.25);font-size:" + fincept::ui::fs(12) + ";"
                                      "font-weight:700;border-radius:4px;%2}"
                                      "QPushButton:hover{background:rgba(217,119,6,0.2);color:%3;"
                                      "border-color:rgba(217,119,6,0.5);}")
@@ -453,7 +453,7 @@ void ForumThreadPanel::show_post(const services::ForumPostDetail& detail) {
         detail.post.category_color.isEmpty() ? det_color(detail.post.category_name) : detail.post.category_color;
 
     t_cat_chip_->setText(detail.post.category_name.toUpper());
-    t_cat_chip_->setStyleSheet(QString("color:%1;font-size:9px;font-weight:700;letter-spacing:1px;"
+    t_cat_chip_->setStyleSheet(QString("color:%1;font-size:" + fincept::ui::fs(9) + ";font-weight:700;letter-spacing:1px;"
                                        "background:transparent;border:1px solid %1;"
                                        "padding:2px 10px;border-radius:10px;%2")
                                    .arg(cc, M(9)));
@@ -467,12 +467,12 @@ void ForumThreadPanel::show_post(const services::ForumPostDetail& detail) {
     // (and let arbitrary forum-supplied HTML into the view).
     QString avc = det_color(detail.post.author_display_name);
     QString ini = detail.post.author_display_name.isEmpty() ? "?" : detail.post.author_display_name.left(2).toUpper();
-    t_author_lbl_->setText(QString("<span style='background:%1;color:%2;font-size:10px;"
+    t_author_lbl_->setText(QString("<span style='background:%1;color:%2;font-size:" + fincept::ui::fs(10) + ";"
                                    "font-family:Consolas;padding:3px 6px;font-weight:700;"
                                    "border-radius:12px;'>%3</span>"
                                    "&nbsp;&nbsp;"
                                    "<a href='author:%4' style='color:%5;text-decoration:none;"
-                                   "font-family:Consolas;font-size:12px;font-weight:600;'>%6</a>")
+                                   "font-family:Consolas;font-size:" + fincept::ui::fs(12) + ";font-weight:600;'>%6</a>")
                                .arg(avc, ui::colors::BG_BASE(), ini.toHtmlEscaped(),
                                     QString(detail.post.author_name).toHtmlEscaped(), ui::colors::TEXT_SECONDARY(),
                                     detail.post.author_display_name.toHtmlEscaped()));
@@ -483,7 +483,7 @@ void ForumThreadPanel::show_post(const services::ForumPostDetail& detail) {
     bool voted = (detail.post.user_vote == "up");
     QString lc = voted || detail.post.likes > 0 ? ui::colors::AMBER() : ui::colors::TEXT_DIM();
     t_likes_lbl_->setText(QString("▲ %1").arg(detail.post.likes));
-    t_likes_lbl_->setStyleSheet(QString("color:%1;font-size:12px;font-weight:600;"
+    t_likes_lbl_->setStyleSheet(QString("color:%1;font-size:" + fincept::ui::fs(12) + ";font-weight:600;"
                                         "background:transparent;padding:0 8px;%2")
                                     .arg(lc, M(12)));
 
@@ -505,7 +505,7 @@ void ForumThreadPanel::rebuild_comments() {
 
     if (current_.comments.isEmpty()) {
         auto* noc = new QWidget(this);
-        noc->setMinimumHeight(ui::scaled_px(80));
+        noc->setMinimumHeight(fincept::ui::scaled_px(80));
         noc->setStyleSheet("background:transparent;");
         auto* nvl = new QVBoxLayout(noc);
         nvl->setAlignment(Qt::AlignCenter);
@@ -513,18 +513,18 @@ void ForumThreadPanel::rebuild_comments() {
 
         auto* icon = new QLabel("◇");
         icon->setAlignment(Qt::AlignCenter);
-        icon->setStyleSheet(QString("color:%1;font-size:24px;background:transparent;").arg(ui::colors::BORDER_DIM()));
+        icon->setStyleSheet(QString("color:%1;font-size:" + fincept::ui::fs(24) + ";background:transparent;").arg(ui::colors::BORDER_DIM()));
 
         auto* nl = new QLabel(tr("NO REPLIES YET"));
         nl->setAlignment(Qt::AlignCenter);
-        nl->setStyleSheet(QString("color:%1;font-size:11px;font-weight:700;letter-spacing:1.5px;"
+        nl->setStyleSheet(QString("color:%1;font-size:" + fincept::ui::fs(11) + ";font-weight:700;letter-spacing:1.5px;"
                                   "background:transparent;%2")
                               .arg(ui::colors::TEXT_TERTIARY(), M(11)));
 
         auto* sub = new QLabel(tr("Be the first to share your thoughts"));
         sub->setAlignment(Qt::AlignCenter);
         sub->setStyleSheet(
-            QString("color:%1;font-size:10px;background:transparent;%2").arg(ui::colors::TEXT_DIM(), M(10)));
+            QString("color:%1;font-size:" + fincept::ui::fs(10) + ";background:transparent;%2").arg(ui::colors::TEXT_DIM(), M(10)));
 
         nvl->addWidget(icon);
         nvl->addWidget(nl);
@@ -554,32 +554,32 @@ void ForumThreadPanel::rebuild_comments() {
 
         // Thread accent line
         auto* tline = new QWidget(this);
-        tline->setFixedSize(3, ui::scaled_px(22));
+        tline->setFixedSize(3, fincept::ui::scaled_px(22));
         tline->setStyleSheet(QString("background:%1;border-radius:1px;").arg(avc));
 
         // Circular avatar
         auto* cav = new QLabel(c.author_display_name.left(2).toUpper());
-        cav->setFixedSize(ui::scaled_px(24), ui::scaled_px(24));
+        cav->setFixedSize(fincept::ui::scaled_px(24), fincept::ui::scaled_px(24));
         cav->setAlignment(Qt::AlignCenter);
-        cav->setStyleSheet(QString("color:%1;font-size:9px;font-weight:700;background:%2;"
+        cav->setStyleSheet(QString("color:%1;font-size:" + fincept::ui::fs(9) + ";font-weight:700;background:%2;"
                                    "border-radius:12px;%3")
                                .arg(ui::colors::BG_BASE(), avc, M(9)));
 
         // Author name
         auto* cname = new QLabel(c.author_display_name);
-        cname->setStyleSheet(QString("color:%1;font-size:12px;font-weight:600;"
+        cname->setStyleSheet(QString("color:%1;font-size:" + fincept::ui::fs(12) + ";font-weight:600;"
                                      "background:transparent;%2")
                                  .arg(ui::colors::TEXT_PRIMARY(), M(12)));
 
         // Time
         auto* ctime = new QLabel(rel_time(c.created_at));
         ctime->setStyleSheet(
-            QString("color:%1;font-size:10px;background:transparent;%2").arg(ui::colors::TEXT_DIM(), M(10)));
+            QString("color:%1;font-size:" + fincept::ui::fs(10) + ";background:transparent;%2").arg(ui::colors::TEXT_DIM(), M(10)));
 
         // Likes
         bool voted = (c.user_vote == "up");
         auto* clikes = new QLabel(QString("▲ %1").arg(c.likes));
-        clikes->setStyleSheet(QString("color:%1;font-size:10px;font-weight:600;"
+        clikes->setStyleSheet(QString("color:%1;font-size:" + fincept::ui::fs(10) + ";font-weight:600;"
                                       "background:transparent;%2")
                                   .arg(voted || c.likes > 0 ? ui::colors::AMBER() : ui::colors::TEXT_DIM(), M(10)));
 
@@ -597,7 +597,7 @@ void ForumThreadPanel::rebuild_comments() {
         cbody->setWordWrap(true);
         cbody->setTextFormat(Qt::PlainText);
         cbody->setAlignment(Qt::AlignTop | Qt::AlignLeft);
-        cbody->setStyleSheet(QString("color:%1;font-size:12px;line-height:1.6;"
+        cbody->setStyleSheet(QString("color:%1;font-size:" + fincept::ui::fs(12) + ";line-height:1.6;"
                                      "background:transparent;padding-left:38px;%2")
                                  .arg(ui::colors::TEXT_SECONDARY(), M(12)));
         cvl->addWidget(cbody);
@@ -611,15 +611,15 @@ void ForumThreadPanel::rebuild_comments() {
 
         auto mk_act = [&](const QString& lbl, const QString& col, const QString& vt) {
             auto* b = new QPushButton(lbl);
-            b->setFixedHeight(ui::scaled_px(18));
+            b->setFixedHeight(fincept::ui::scaled_px(18));
             b->setCursor(Qt::PointingHandCursor);
             bool a = (c.user_vote == vt);
             b->setStyleSheet(a ? QString("QPushButton{background:transparent;color:%1;"
-                                         "border:none;font-size:10px;font-weight:700;"
+                                         "border:none;font-size:" + fincept::ui::fs(10) + ";font-weight:700;"
                                          "padding:0;%2}")
                                      .arg(col, M(10))
                                : QString("QPushButton{background:transparent;color:%1;"
-                                         "border:none;font-size:10px;padding:0;%2}"
+                                         "border:none;font-size:" + fincept::ui::fs(10) + ";padding:0;%2}"
                                          "QPushButton:hover{color:%3;}")
                                      .arg(ui::colors::TEXT_DIM(), M(10), col));
             auto uuid = c.comment_uuid;

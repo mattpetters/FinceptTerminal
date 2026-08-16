@@ -137,7 +137,7 @@ void SecuritySection::build_ui() {
     vl->addSpacing(4);
 
     sec_change_pin_btn_ = new QPushButton(tr("Change PIN"));
-    sec_change_pin_btn_->setFixedWidth(ui::scaled_px(140));
+    sec_change_pin_btn_->setFixedWidth(fincept::ui::scaled_px(140));
     sec_change_pin_btn_->setStyleSheet(btn_secondary_ss());
     vl->addWidget(sec_change_pin_btn_);
 
@@ -152,7 +152,7 @@ void SecuritySection::build_ui() {
         input->setPlaceholderText(placeholder);
         input->setMaxLength(6);
         input->setEchoMode(QLineEdit::Password);
-        input->setFixedWidth(ui::scaled_px(200));
+        input->setFixedWidth(fincept::ui::scaled_px(200));
         input->setStyleSheet(input_ss());
         // Match the lock screen's hardening: digits only, no predictive text,
         // no IME candidate window, no context menu (paste-based scripting).
@@ -195,7 +195,7 @@ void SecuritySection::build_ui() {
     cpfl->addWidget(sec_pin_success_);
 
     save_pin_btn_ = new QPushButton(tr("Update PIN"));
-    save_pin_btn_->setFixedWidth(ui::scaled_px(140));
+    save_pin_btn_->setFixedWidth(fincept::ui::scaled_px(140));
     save_pin_btn_->setStyleSheet(btn_primary_ss());
     cpfl->addWidget(save_pin_btn_);
 
@@ -327,7 +327,7 @@ void SecuritySection::build_ui() {
 
     // ── SAVE ──────────────────────────────────────────────────────────────────
     save_btn_ = new QPushButton(tr("Save Security Settings"));
-    save_btn_->setFixedWidth(ui::scaled_px(200));
+    save_btn_->setFixedWidth(fincept::ui::scaled_px(200));
     save_btn_->setStyleSheet(btn_primary_ss());
     connect(save_btn_, &QPushButton::clicked, this, [this]() {
         if (property(kSecurityReadFailedProp).toBool()) {
@@ -430,20 +430,20 @@ void SecuritySection::build_ui() {
 
     audit_note_ = new QLabel(tr("Recent security events (PIN setup, failed unlocks, inactivity locks)."));
     audit_note_->setWordWrap(true);
-    audit_note_->setStyleSheet(QString("color:%1;font-size:12px;background:transparent;").arg(ui::colors::TEXT_DIM()));
+    audit_note_->setStyleSheet(QString("color:%1;font-size:" + fincept::ui::fs(12) + ";background:transparent;").arg(ui::colors::TEXT_DIM()));
     vl->addWidget(audit_note_);
 
     sec_audit_list_ = new QListWidget;
-    sec_audit_list_->setFixedHeight(ui::scaled_px(180));
+    sec_audit_list_->setFixedHeight(fincept::ui::scaled_px(180));
     sec_audit_list_->setStyleSheet(
         QString("QListWidget { background:%1; color:%2; border:1px solid %3;"
-                "font-family:'Consolas','Courier New',monospace; font-size:12px; }"
+                "font-family:'Consolas','Courier New',monospace; font-size:" + fincept::ui::fs(12) + "; }"
                 "QListWidget::item { padding:2px 6px; }")
             .arg(ui::colors::BG_SURFACE(), ui::colors::TEXT_PRIMARY(), ui::colors::BORDER_DIM()));
     vl->addWidget(sec_audit_list_);
 
     refresh_audit_btn_ = new QPushButton(tr("Refresh"));
-    refresh_audit_btn_->setFixedWidth(ui::scaled_px(140));
+    refresh_audit_btn_->setFixedWidth(fincept::ui::scaled_px(140));
     refresh_audit_btn_->setStyleSheet(btn_secondary_ss());
     connect(refresh_audit_btn_, &QPushButton::clicked, this, [this]() { refresh_audit_log(); });
     vl->addWidget(refresh_audit_btn_);

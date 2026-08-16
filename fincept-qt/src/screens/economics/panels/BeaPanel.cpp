@@ -119,7 +119,7 @@ BeaPanel::BeaPanel(QWidget* parent) : EconPanelBase(kBeaSourceId, kBeaColor, par
 
     // ── Left: category + indicator selector ──────────────────────────────────
     auto* left = new QWidget(this);
-    left->setFixedWidth(ui::scaled_px(210));
+    left->setFixedWidth(fincept::ui::scaled_px(210));
     left->setStyleSheet(sidebar_style());
     auto* lvl = new QVBoxLayout(left);
     lvl->setContentsMargins(0, 0, 0, 0);
@@ -128,7 +128,7 @@ BeaPanel::BeaPanel(QWidget* parent) : EconPanelBase(kBeaSourceId, kBeaColor, par
     // Category header
     auto* cat_hdr = new QWidget(this);
     cat_hdr->setStyleSheet(section_hdr_style());
-    cat_hdr->setFixedHeight(ui::scaled_px(32));
+    cat_hdr->setFixedHeight(fincept::ui::scaled_px(32));
     auto* chl = new QHBoxLayout(cat_hdr);
     chl->setContentsMargins(8, 0, 8, 0);
     category_lbl_ = new QLabel(tr("CATEGORY"));
@@ -136,7 +136,7 @@ BeaPanel::BeaPanel(QWidget* parent) : EconPanelBase(kBeaSourceId, kBeaColor, par
     category_combo_ = new QComboBox;
     for (const auto& c : kBeaCategories)
         category_combo_->addItem(c.label);
-    category_combo_->setFixedHeight(ui::scaled_px(22));
+    category_combo_->setFixedHeight(fincept::ui::scaled_px(22));
     connect(category_combo_, &QComboBox::currentIndexChanged, this, &BeaPanel::on_category_changed);
     chl->addWidget(category_lbl_);
     chl->addWidget(category_combo_, 1);
@@ -146,7 +146,7 @@ BeaPanel::BeaPanel(QWidget* parent) : EconPanelBase(kBeaSourceId, kBeaColor, par
     indicator_search_ = new QLineEdit;
     indicator_search_->setPlaceholderText(tr("Filter indicators…"));
     indicator_search_->setStyleSheet(search_input_style());
-    indicator_search_->setFixedHeight(ui::scaled_px(28));
+    indicator_search_->setFixedHeight(fincept::ui::scaled_px(28));
     connect(indicator_search_, &QLineEdit::textChanged, this, &BeaPanel::on_indicator_filter);
     lvl->addWidget(indicator_search_);
 
@@ -192,14 +192,14 @@ void BeaPanel::build_controls(QHBoxLayout* thl) {
     start_input_ = new QLineEdit;
     start_input_->setPlaceholderText(tr("Start year"));
     start_input_->setText("2000");
-    start_input_->setFixedHeight(ui::scaled_px(26));
-    start_input_->setFixedWidth(ui::scaled_px(75));
+    start_input_->setFixedHeight(fincept::ui::scaled_px(26));
+    start_input_->setFixedWidth(fincept::ui::scaled_px(75));
 
     end_input_ = new QLineEdit;
     end_input_->setPlaceholderText(tr("End year"));
     end_input_->setText(QString::number(QDate::currentDate().year()));
-    end_input_->setFixedHeight(ui::scaled_px(26));
-    end_input_->setFixedWidth(ui::scaled_px(75));
+    end_input_->setFixedHeight(fincept::ui::scaled_px(26));
+    end_input_->setFixedWidth(fincept::ui::scaled_px(75));
 
     thl->addWidget(from_lbl_ = make_lbl(tr("FROM")));
     thl->addWidget(start_input_);

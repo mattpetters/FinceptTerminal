@@ -66,7 +66,7 @@ QWidget* LlmConfigSection::build_providers_tab() {
 
 QWidget* LlmConfigSection::build_provider_list_panel() {
     auto* panel = new QWidget(this);
-    panel->setFixedWidth(ui::scaled_px(220));
+    panel->setFixedWidth(fincept::ui::scaled_px(220));
     panel->setStyleSheet("background:" + QString(ui::colors::BG_BASE()) + ";border-right:1px solid " +
                          QString(ui::colors::BORDER_DIM()) + ";");
 
@@ -208,7 +208,7 @@ QWidget* LlmConfigSection::build_form_panel() {
                           "border-radius:3px;padding:6px;}"
                           "QLineEdit:focus{border:1px solid " +
                           QString(ui::colors::AMBER()) + ";}");
-        le->setMinimumWidth(ui::scaled_px(320));
+        le->setMinimumWidth(fincept::ui::scaled_px(320));
     };
     auto lbl_style = [](QLabel* l) { l->setStyleSheet("color:" + QString(ui::colors::TEXT_SECONDARY()) + ";"); };
 
@@ -236,7 +236,7 @@ QWidget* LlmConfigSection::build_form_panel() {
     auto* model_row = new QHBoxLayout;
     model_combo_ = new QComboBox;
     model_combo_->setEditable(true);
-    model_combo_->setMinimumWidth(ui::scaled_px(260));
+    model_combo_->setMinimumWidth(fincept::ui::scaled_px(260));
     model_combo_->lineEdit()->setPlaceholderText(tr("Select or type model..."));
     model_combo_->setStyleSheet("QComboBox{background:" + QString(ui::colors::BG_RAISED()) +
                                 ";color:" + QString(ui::colors::TEXT_PRIMARY()) + ";border:1px solid " +
@@ -262,8 +262,8 @@ QWidget* LlmConfigSection::build_form_panel() {
     model_row->addWidget(model_combo_, 1);
 
     fetch_btn_ = new QPushButton(tr("Fetch"));
-    fetch_btn_->setFixedHeight(ui::scaled_px(30));
-    fetch_btn_->setFixedWidth(ui::scaled_px(60));
+    fetch_btn_->setFixedHeight(fincept::ui::scaled_px(30));
+    fetch_btn_->setFixedWidth(fincept::ui::scaled_px(60));
     fetch_btn_->setStyleSheet(
         "QPushButton{background:" + QString(ui::colors::BG_RAISED()) + ";color:" + QString(ui::colors::AMBER()) +
         ";border:1px solid " + QString(ui::colors::BORDER_BRIGHT()) +
@@ -306,7 +306,7 @@ QWidget* LlmConfigSection::build_form_panel() {
     // Buttons
     auto* btn_row = new QHBoxLayout;
     save_btn_ = new QPushButton(tr("Save & Set Active"));
-    save_btn_->setFixedHeight(ui::scaled_px(34));
+    save_btn_->setFixedHeight(fincept::ui::scaled_px(34));
     save_btn_->setStyleSheet(
         "QPushButton{background:" + QString(ui::colors::AMBER()) + ";color:" + QString(ui::colors::BG_BASE()) +
         ";border:none;border-radius:4px;"
@@ -319,7 +319,7 @@ QWidget* LlmConfigSection::build_form_panel() {
     connect(save_btn_, &QPushButton::clicked, this, &LlmConfigSection::on_save_provider);
 
     test_btn_ = new QPushButton(tr("Test Connection"));
-    test_btn_->setFixedHeight(ui::scaled_px(34));
+    test_btn_->setFixedHeight(fincept::ui::scaled_px(34));
     test_btn_->setStyleSheet("QPushButton{background:" + QString(ui::colors::BG_RAISED()) +
                              ";color:" + QString(ui::colors::TEXT_PRIMARY()) + ";border:1px solid " +
                              QString(ui::colors::BORDER_BRIGHT()) +
@@ -368,7 +368,7 @@ QWidget* LlmConfigSection::build_global_panel() {
     temp_spin_->setSingleStep(0.05);
     temp_spin_->setValue(0.7);
     temp_spin_->setDecimals(2);
-    temp_spin_->setFixedWidth(ui::scaled_px(100));
+    temp_spin_->setFixedWidth(fincept::ui::scaled_px(100));
     temp_spin_->setStyleSheet("QDoubleSpinBox{background:" + QString(ui::colors::BG_RAISED()) +
                               ";color:" + QString(ui::colors::TEXT_PRIMARY()) + ";border:1px solid " +
                               QString(ui::colors::BORDER_MED()) +
@@ -386,7 +386,7 @@ QWidget* LlmConfigSection::build_global_panel() {
     tokens_spin_->setRange(100, 32000);
     tokens_spin_->setSingleStep(100);
     tokens_spin_->setValue(4096);
-    tokens_spin_->setFixedWidth(ui::scaled_px(100));
+    tokens_spin_->setFixedWidth(fincept::ui::scaled_px(100));
     tokens_spin_->setStyleSheet("QSpinBox{background:" + QString(ui::colors::BG_RAISED()) +
                                 ";color:" + QString(ui::colors::TEXT_PRIMARY()) + ";border:1px solid " +
                                 QString(ui::colors::BORDER_MED()) +
@@ -408,7 +408,7 @@ QWidget* LlmConfigSection::build_global_panel() {
     tool_rounds_spin_->setRange(1, 200);
     tool_rounds_spin_->setSingleStep(5);
     tool_rounds_spin_->setValue(40);
-    tool_rounds_spin_->setFixedWidth(ui::scaled_px(100));
+    tool_rounds_spin_->setFixedWidth(fincept::ui::scaled_px(100));
     tool_rounds_spin_->setStyleSheet("QSpinBox{background:" + QString(ui::colors::BG_RAISED()) +
                                      ";color:" + QString(ui::colors::TEXT_PRIMARY()) + ";border:1px solid " +
                                      QString(ui::colors::BORDER_MED()) +
@@ -424,7 +424,7 @@ QWidget* LlmConfigSection::build_global_panel() {
     system_prompt_lbl_->setStyleSheet("color:" + QString(ui::colors::TEXT_SECONDARY()) + ";");
     system_prompt_ = new QPlainTextEdit;
     system_prompt_->setPlaceholderText(tr("Optional system prompt for the LLM..."));
-    system_prompt_->setFixedHeight(ui::scaled_px(60));
+    system_prompt_->setFixedHeight(fincept::ui::scaled_px(60));
     system_prompt_->setStyleSheet("QPlainTextEdit{background:" + QString(ui::colors::BG_RAISED()) +
                                   ";color:" + QString(ui::colors::TEXT_PRIMARY()) + ";border:1px solid " +
                                   QString(ui::colors::BORDER_MED()) +
@@ -439,8 +439,8 @@ QWidget* LlmConfigSection::build_global_panel() {
     vl->addLayout(row);
 
     save_global_btn_ = new QPushButton(tr("Save Global Settings"));
-    save_global_btn_->setFixedHeight(ui::scaled_px(30));
-    save_global_btn_->setFixedWidth(ui::scaled_px(180));
+    save_global_btn_->setFixedHeight(fincept::ui::scaled_px(30));
+    save_global_btn_->setFixedWidth(fincept::ui::scaled_px(180));
     save_global_btn_->setStyleSheet("QPushButton{background:" + QString(ui::colors::BG_RAISED()) + ";color:" +
                                     QString(ui::colors::AMBER()) + ";border:1px solid " + QString(ui::colors::AMBER()) +
                                     ";"

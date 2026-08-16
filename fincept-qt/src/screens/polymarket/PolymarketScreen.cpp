@@ -153,14 +153,14 @@ void PolymarketScreen::build_ui() {
     // Browse panel: slightly wider for readability, fixed range so it
     // never squeezes so small cards become unreadable.
     browse_panel_ = new PolymarketBrowsePanel;
-    browse_panel_->setMinimumWidth(ui::scaled_px(300));
-    browse_panel_->setMaximumWidth(ui::scaled_px(460));
+    browse_panel_->setMinimumWidth(fincept::ui::scaled_px(300));
+    browse_panel_->setMaximumWidth(fincept::ui::scaled_px(460));
 
     detail_panel_ = new PolymarketDetailPanel;
 
     // Order blotter: collapsed by default, expands when account is connected.
     order_blotter_ = new PolymarketOrderBlotter;
-    order_blotter_->setMinimumHeight(ui::scaled_px(110));
+    order_blotter_->setMinimumHeight(fincept::ui::scaled_px(110));
     order_blotter_->setVisible(false);
 
     auto* detail_splitter = new QSplitter(Qt::Vertical);
@@ -173,8 +173,8 @@ void PolymarketScreen::build_ui() {
     detail_splitter->setSizes({700, 160});
 
     leaderboard_ = new PolymarketLeaderboard;
-    leaderboard_->setMinimumWidth(ui::scaled_px(260));
-    leaderboard_->setMaximumWidth(ui::scaled_px(320));
+    leaderboard_->setMinimumWidth(fincept::ui::scaled_px(260));
+    leaderboard_->setMaximumWidth(fincept::ui::scaled_px(320));
     leaderboard_->setVisible(false);
 
     splitter->addWidget(browse_panel_);

@@ -23,7 +23,7 @@
 
 namespace {
 static const QString kIn =
-    QString("background:%1;color:%2;border:1px solid %3;padding:4px 8px;font-size:12px;")
+    QString("background:%1;color:%2;border:1px solid %3;padding:4px 8px;font-size:" + fincept::ui::fs(12) + ";")
         .arg(fincept::ui::colors::BG_RAISED(), fincept::ui::colors::TEXT_PRIMARY(), fincept::ui::colors::BORDER_MED());
 } // namespace
 
@@ -61,8 +61,8 @@ void PlannerViewPanel::build_ui() {
 
 QWidget* PlannerViewPanel::build_templates_panel() {
     auto* p = new QWidget(this);
-    p->setMinimumWidth(ui::scaled_px(200));
-    p->setMaximumWidth(ui::scaled_px(300));
+    p->setMinimumWidth(fincept::ui::scaled_px(200));
+    p->setMaximumWidth(fincept::ui::scaled_px(300));
     p->setStyleSheet(
         QString("background:%1;border-right:1px solid %2;").arg(ui::colors::BG_SURFACE(), ui::colors::BORDER_DIM()));
     auto* vl = new QVBoxLayout(p);
@@ -71,19 +71,19 @@ QWidget* PlannerViewPanel::build_templates_panel() {
 
     templates_title_ = new QLabel(tr("PLAN TEMPLATES"));
     templates_title_->setStyleSheet(
-        QString("color:%1;font-size:11px;font-weight:700;letter-spacing:1px;").arg(ui::colors::AMBER()));
+        QString("color:%1;font-size:" + fincept::ui::fs(11) + ";font-weight:700;letter-spacing:1px;").arg(ui::colors::AMBER()));
     vl->addWidget(templates_title_);
 
     // ── LLM Profile picker ───────────────────────────────────────────────────
     llm_profile_title_ = new QLabel(tr("LLM PROFILE:"));
     llm_profile_title_->setStyleSheet(
-        QString("color:%1;font-size:10px;font-weight:700;letter-spacing:1px;").arg(ui::colors::TEXT_SECONDARY()));
+        QString("color:%1;font-size:" + fincept::ui::fs(10) + ";font-weight:700;letter-spacing:1px;").arg(ui::colors::TEXT_SECONDARY()));
     vl->addWidget(llm_profile_title_);
 
     llm_profile_combo_ = new QComboBox;
     llm_profile_combo_->setToolTip(tr("LLM profile used for plan generation and execution"));
     llm_profile_combo_->setStyleSheet(
-        QString("QComboBox{background:%1;color:%2;border:1px solid %3;padding:4px 8px;font-size:11px;}"
+        QString("QComboBox{background:%1;color:%2;border:1px solid %3;padding:4px 8px;font-size:" + fincept::ui::fs(11) + ";}"
                 "QComboBox::drop-down{border:none;}")
             .arg(ui::colors::BG_RAISED(), ui::colors::TEXT_PRIMARY(), ui::colors::BORDER_MED()));
     llm_profile_combo_->addItem(tr("Default (Global)"), QString{});
@@ -97,13 +97,13 @@ QWidget* PlannerViewPanel::build_templates_panel() {
 
     portfolio_title_ = new QLabel(tr("PORTFOLIO:"));
     portfolio_title_->setStyleSheet(
-        QString("color:%1;font-size:10px;font-weight:700;letter-spacing:1px;").arg(ui::colors::TEXT_SECONDARY()));
+        QString("color:%1;font-size:" + fincept::ui::fs(10) + ";font-weight:700;letter-spacing:1px;").arg(ui::colors::TEXT_SECONDARY()));
     vl->addWidget(portfolio_title_);
 
     portfolio_combo_ = new QComboBox;
     portfolio_combo_->setToolTip(tr("Portfolio to use as context for rebalance / analysis plans"));
     portfolio_combo_->setStyleSheet(
-        QString("QComboBox{background:%1;color:%2;border:1px solid %3;padding:4px 8px;font-size:11px;}"
+        QString("QComboBox{background:%1;color:%2;border:1px solid %3;padding:4px 8px;font-size:" + fincept::ui::fs(11) + ";}"
                 "QComboBox::drop-down{border:none;}")
             .arg(ui::colors::BG_RAISED(), ui::colors::TEXT_PRIMARY(), ui::colors::BORDER_MED()));
     portfolio_combo_->addItem(tr("None"), QString{});
@@ -120,7 +120,7 @@ QWidget* PlannerViewPanel::build_templates_panel() {
     template_list_ = new QListWidget;
     template_list_->addItems({tr("Stock Analysis Plan"), tr("Portfolio Rebalance Plan"), tr("Market Overview Plan"),
                               tr("Risk Assessment Plan"), tr("Sector Rotation Plan")});
-    template_list_->setStyleSheet(QString("QListWidget{background:%1;border:1px solid %2;color:%3;font-size:12px;}"
+    template_list_->setStyleSheet(QString("QListWidget{background:%1;border:1px solid %2;color:%3;font-size:" + fincept::ui::fs(12) + ";}"
                                           "QListWidget::item{padding:6px 8px;border-bottom:1px solid %2;}"
                                           "QListWidget::item:selected{background:%4;}"
                                           "QListWidget::item:hover{background:%5;}")
@@ -130,13 +130,13 @@ QWidget* PlannerViewPanel::build_templates_panel() {
 
     custom_query_title_ = new QLabel(tr("CUSTOM PLAN QUERY"));
     custom_query_title_->setStyleSheet(
-        QString("color:%1;font-size:10px;font-weight:700;letter-spacing:1px;padding-top:8px;")
+        QString("color:%1;font-size:" + fincept::ui::fs(10) + ";font-weight:700;letter-spacing:1px;padding-top:8px;")
             .arg(ui::colors::TEXT_SECONDARY()));
     vl->addWidget(custom_query_title_);
 
     custom_query_ = new QPlainTextEdit;
     custom_query_->setPlaceholderText(tr("Describe what you want to plan..."));
-    custom_query_->setMaximumHeight(ui::scaled_px(100));
+    custom_query_->setMaximumHeight(fincept::ui::scaled_px(100));
     custom_query_->setStyleSheet(QString("QPlainTextEdit{%1}").arg(kIn));
     vl->addWidget(custom_query_);
 
@@ -144,7 +144,7 @@ QWidget* PlannerViewPanel::build_templates_panel() {
     generate_btn_->setCursor(Qt::PointingHandCursor);
     generate_btn_->setStyleSheet(
         QString("QPushButton{background:%1;color:%2;border:none;padding:8px;"
-                "font-size:11px;font-weight:700;letter-spacing:1px;}QPushButton:hover{background:%3;}"
+                "font-size:" + fincept::ui::fs(11) + ";font-weight:700;letter-spacing:1px;}QPushButton:hover{background:%3;}"
                 "QPushButton:disabled{background:%4;color:%5;}")
             .arg(ui::colors::AMBER(), ui::colors::BG_BASE(), ui::colors::ORANGE(), ui::colors::BG_RAISED(),
                  ui::colors::TEXT_TERTIARY()));
@@ -153,7 +153,7 @@ QWidget* PlannerViewPanel::build_templates_panel() {
     // History section
     history_header_ = new QLabel(tr("PLAN HISTORY"));
     history_header_->setStyleSheet(
-        QString("color:%1;font-size:10px;font-weight:700;letter-spacing:1px;padding-top:12px;")
+        QString("color:%1;font-size:" + fincept::ui::fs(10) + ";font-weight:700;letter-spacing:1px;padding-top:12px;")
             .arg(ui::colors::TEXT_SECONDARY()));
     vl->addWidget(history_header_);
 
@@ -163,9 +163,9 @@ QWidget* PlannerViewPanel::build_templates_panel() {
     vl->addWidget(history_search_);
 
     history_list_ = new QListWidget;
-    history_list_->setMaximumHeight(ui::scaled_px(120));
+    history_list_->setMaximumHeight(fincept::ui::scaled_px(120));
     history_list_->setStyleSheet(
-        QString("QListWidget{background:%1;border:1px solid %2;color:%3;font-size:11px;}"
+        QString("QListWidget{background:%1;border:1px solid %2;color:%3;font-size:" + fincept::ui::fs(11) + ";}"
                 "QListWidget::item{padding:4px 6px;border-bottom:1px solid %2;}"
                 "QListWidget::item:selected{background:%4;}")
             .arg(ui::colors::BG_BASE(), ui::colors::BORDER_DIM(), ui::colors::TEXT_PRIMARY(), ui::colors::AMBER_DIM()));
@@ -188,21 +188,21 @@ QWidget* PlannerViewPanel::build_plan_editor() {
     auto* hdr = new QHBoxLayout;
     plan_editor_title_ = new QLabel(tr("EXECUTION PLAN"));
     plan_editor_title_->setStyleSheet(
-        QString("color:%1;font-size:11px;font-weight:700;letter-spacing:1px;").arg(ui::colors::AMBER()));
+        QString("color:%1;font-size:" + fincept::ui::fs(11) + ";font-weight:700;letter-spacing:1px;").arg(ui::colors::AMBER()));
     hdr->addWidget(plan_editor_title_);
     plan_status_ = new QLabel;
-    plan_status_->setStyleSheet(QString("color:%1;font-size:10px;background:%2;padding:1px 6px;border-radius:2px;")
+    plan_status_->setStyleSheet(QString("color:%1;font-size:" + fincept::ui::fs(10) + ";background:%2;padding:1px 6px;border-radius:2px;")
                                     .arg(ui::colors::TEXT_SECONDARY(), ui::colors::BG_RAISED()));
     hdr->addWidget(plan_status_);
     hdr->addStretch();
     progress_label_ = new QLabel;
-    progress_label_->setStyleSheet(QString("color:%1;font-size:10px;").arg(ui::colors::TEXT_TERTIARY()));
+    progress_label_->setStyleSheet(QString("color:%1;font-size:" + fincept::ui::fs(10) + ";").arg(ui::colors::TEXT_TERTIARY()));
     hdr->addWidget(progress_label_);
     vl->addLayout(hdr);
 
     // Progress bar
     progress_bar_ = new QProgressBar;
-    progress_bar_->setFixedHeight(ui::scaled_px(4));
+    progress_bar_->setFixedHeight(fincept::ui::scaled_px(4));
     progress_bar_->setTextVisible(false);
     progress_bar_->setStyleSheet(QString("QProgressBar{background:%1;border:none;}"
                                          "QProgressBar::chunk{background:%2;}")
@@ -223,11 +223,11 @@ QWidget* PlannerViewPanel::build_plan_editor() {
     steps_table_->setSelectionBehavior(QAbstractItemView::SelectRows);
     steps_table_->setEditTriggers(QAbstractItemView::DoubleClicked);
     steps_table_->setStyleSheet(
-        QString("QTableWidget{background:%1;color:%2;border:1px solid %3;gridline-color:%3;font-size:12px;}"
+        QString("QTableWidget{background:%1;color:%2;border:1px solid %3;gridline-color:%3;font-size:" + fincept::ui::fs(12) + ";}"
                 "QTableWidget::item{padding:6px;}"
                 "QTableWidget::item:selected{background:%4;}"
                 "QHeaderView::section{background:%5;color:%6;border:none;padding:6px;"
-                "font-size:10px;font-weight:600;letter-spacing:1px;}")
+                "font-size:" + fincept::ui::fs(10) + ";font-weight:600;letter-spacing:1px;}")
             .arg(ui::colors::BG_BASE(), ui::colors::TEXT_PRIMARY(), ui::colors::BORDER_DIM(), ui::colors::AMBER_DIM(),
                  ui::colors::BG_RAISED(), ui::colors::TEXT_SECONDARY()));
     vl->addWidget(steps_table_, 1);
@@ -238,7 +238,7 @@ QWidget* PlannerViewPanel::build_plan_editor() {
         auto* b = new QPushButton(text);
         b->setCursor(Qt::PointingHandCursor);
         b->setStyleSheet(QString("QPushButton{background:transparent;color:%1;border:1px solid %2;padding:4px 8px;"
-                                 "font-size:9px;font-weight:600;}QPushButton:hover{background:%3;}")
+                                 "font-size:" + fincept::ui::fs(9) + ";font-weight:600;}QPushButton:hover{background:%3;}")
                              .arg(color, ui::colors::BORDER_MED(), ui::colors::BG_HOVER()));
         return b;
     };
@@ -260,7 +260,7 @@ QWidget* PlannerViewPanel::build_plan_editor() {
     execute_btn_->setEnabled(false);
     execute_btn_->setStyleSheet(
         QString("QPushButton{background:%1;color:%2;border:none;padding:10px;"
-                "font-size:11px;font-weight:700;letter-spacing:1px;}QPushButton:hover{background:%1;}"
+                "font-size:" + fincept::ui::fs(11) + ";font-weight:700;letter-spacing:1px;}QPushButton:hover{background:%1;}"
                 "QPushButton:disabled{background:%3;color:%4;}")
             .arg(ui::colors::POSITIVE(), ui::colors::TEXT_PRIMARY(), ui::colors::BG_RAISED(),
                  ui::colors::TEXT_TERTIARY()));
@@ -272,8 +272,8 @@ QWidget* PlannerViewPanel::build_plan_editor() {
 
 QWidget* PlannerViewPanel::build_results_panel() {
     auto* p = new QWidget(this);
-    p->setMinimumWidth(ui::scaled_px(260));
-    p->setMaximumWidth(ui::scaled_px(450));
+    p->setMinimumWidth(fincept::ui::scaled_px(260));
+    p->setMaximumWidth(fincept::ui::scaled_px(450));
     p->setStyleSheet(
         QString("background:%1;border-left:1px solid %2;").arg(ui::colors::BG_SURFACE(), ui::colors::BORDER_DIM()));
     auto* vl = new QVBoxLayout(p);
@@ -283,13 +283,13 @@ QWidget* PlannerViewPanel::build_results_panel() {
     auto* hdr = new QHBoxLayout;
     result_header_ = new QLabel(tr("STEP RESULT"));
     result_header_->setStyleSheet(
-        QString("color:%1;font-size:10px;font-weight:700;letter-spacing:1px;").arg(ui::colors::TEXT_SECONDARY()));
+        QString("color:%1;font-size:" + fincept::ui::fs(10) + ";font-weight:700;letter-spacing:1px;").arg(ui::colors::TEXT_SECONDARY()));
     hdr->addWidget(result_header_);
     hdr->addStretch();
     copy_btn_ = new QPushButton(tr("COPY"));
     copy_btn_->setCursor(Qt::PointingHandCursor);
     copy_btn_->setStyleSheet(QString("QPushButton{background:transparent;color:%1;border:1px solid %2;padding:2px 8px;"
-                                     "font-size:9px;font-weight:600;}QPushButton:hover{background:%3;}")
+                                     "font-size:" + fincept::ui::fs(9) + ";font-weight:600;}QPushButton:hover{background:%3;}")
                                  .arg(ui::colors::TEXT_SECONDARY(), ui::colors::BORDER_MED(), ui::colors::BG_HOVER()));
     hdr->addWidget(copy_btn_);
     vl->addLayout(hdr);
@@ -297,7 +297,7 @@ QWidget* PlannerViewPanel::build_results_panel() {
     result_display_ = new QTextEdit;
     result_display_->setReadOnly(true);
     result_display_->setStyleSheet(
-        QString("QTextEdit{background:%1;color:%2;border:1px solid %3;padding:8px;font-size:12px;}"
+        QString("QTextEdit{background:%1;color:%2;border:1px solid %3;padding:8px;font-size:" + fincept::ui::fs(12) + ";}"
                 "QScrollBar:vertical{background:%1;width:6px;}"
                 "QScrollBar::handle:vertical{background:%4;min-height:20px;}")
             .arg(ui::colors::BG_BASE(), ui::colors::TEXT_PRIMARY(), ui::colors::BORDER_DIM(),
@@ -332,7 +332,7 @@ void PlannerViewPanel::setup_connections() {
         execute_btn_->setEnabled(true);
         save_plan_to_history();
         plan_status_->setText(tr("READY"));
-        plan_status_->setStyleSheet(QString("color:%1;font-size:10px;background:%2;padding:1px 6px;border-radius:2px;")
+        plan_status_->setStyleSheet(QString("color:%1;font-size:" + fincept::ui::fs(10) + ";background:%2;padding:1px 6px;border-radius:2px;")
                                         .arg(ui::colors::POSITIVE(), ui::colors::BG_RAISED()));
     });
 
@@ -347,7 +347,7 @@ void PlannerViewPanel::setup_connections() {
         current_plan_ = plan;
         plan_status_->setText(plan.has_failed ? tr("FAILED") : tr("COMPLETED"));
         plan_status_->setStyleSheet(
-            QString("color:%1;font-size:10px;background:%2;padding:1px 6px;border-radius:2px;")
+            QString("color:%1;font-size:" + fincept::ui::fs(10) + ";background:%2;padding:1px 6px;border-radius:2px;")
                 .arg(plan.has_failed ? ui::colors::NEGATIVE() : ui::colors::POSITIVE(), ui::colors::BG_RAISED()));
 
         int completed = 0;
@@ -378,7 +378,7 @@ void PlannerViewPanel::setup_connections() {
             progress_bar_->setValue(0);
             plan_status_->setText(tr("ERROR"));
             plan_status_->setStyleSheet(
-                QString("color:%1;font-size:10px;background:%2;padding:1px 6px;border-radius:2px;")
+                QString("color:%1;font-size:" + fincept::ui::fs(10) + ";background:%2;padding:1px 6px;border-radius:2px;")
                     .arg(ui::colors::NEGATIVE(), ui::colors::BG_RAISED()));
             result_display_->setPlainText("Error: " + msg);
         }
@@ -439,7 +439,7 @@ void PlannerViewPanel::generate_plan() {
     progress_bar_->setValue(0);
     plan_status_->setText(tr("GENERATING"));
     loading_overlay_->show_loading("GENERATING PLAN…");
-    plan_status_->setStyleSheet(QString("color:%1;font-size:10px;background:%2;padding:1px 6px;border-radius:2px;")
+    plan_status_->setStyleSheet(QString("color:%1;font-size:" + fincept::ui::fs(10) + ";background:%2;padding:1px 6px;border-radius:2px;")
                                     .arg(ui::colors::AMBER(), ui::colors::BG_RAISED()));
     QJsonObject cfg;
     if (llm_profile_combo_) {
@@ -465,7 +465,7 @@ void PlannerViewPanel::execute_plan() {
     progress_bar_->setValue(0);
     plan_status_->setText(tr("EXECUTING"));
     loading_overlay_->show_loading("EXECUTING PLAN…");
-    plan_status_->setStyleSheet(QString("color:%1;font-size:10px;background:%2;padding:1px 6px;border-radius:2px;")
+    plan_status_->setStyleSheet(QString("color:%1;font-size:" + fincept::ui::fs(10) + ";background:%2;padding:1px 6px;border-radius:2px;")
                                     .arg(ui::colors::AMBER(), ui::colors::BG_RAISED()));
 
     QJsonObject pj;

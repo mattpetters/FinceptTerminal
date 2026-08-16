@@ -78,7 +78,7 @@ void AIQuantLabScreen::build_ui() {
 
 QWidget* AIQuantLabScreen::build_top_bar() {
     top_bar_ = new QWidget(this);
-    top_bar_->setFixedHeight(ui::scaled_px(40));
+    top_bar_->setFixedHeight(fincept::ui::scaled_px(40));
 
     auto* hl = new QHBoxLayout(top_bar_);
     hl->setContentsMargins(8, 0, 8, 0);
@@ -91,7 +91,7 @@ QWidget* AIQuantLabScreen::build_top_bar() {
 
     // Separator
     auto* div = new QWidget(top_bar_);
-    div->setFixedSize(1, ui::scaled_px(20));
+    div->setFixedSize(1, fincept::ui::scaled_px(20));
     div->setObjectName("aqTopDiv");
     hl->addWidget(div);
 
@@ -101,7 +101,7 @@ QWidget* AIQuantLabScreen::build_top_bar() {
     badge_scroll_->setVerticalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
     badge_scroll_->setFrameShape(QFrame::NoFrame);
     badge_scroll_->setWidgetResizable(true);
-    badge_scroll_->setFixedHeight(ui::scaled_px(34));
+    badge_scroll_->setFixedHeight(fincept::ui::scaled_px(34));
 
     badge_bar_ = new QWidget(this);
     auto* bhl = new QHBoxLayout(badge_bar_);
@@ -114,7 +114,7 @@ QWidget* AIQuantLabScreen::build_top_bar() {
         btn->setToolTip(mod.label);
         btn->setCheckable(true);
         btn->setCursor(Qt::PointingHandCursor);
-        btn->setFixedHeight(ui::scaled_px(26));
+        btn->setFixedHeight(fincept::ui::scaled_px(26));
         // Short labels ("FACTOR", "BTEST") are meaningless to a screen reader —
         // announce the full module name instead.
         btn->setAccessibleName(mod.label);
@@ -140,7 +140,7 @@ QWidget* AIQuantLabScreen::build_top_bar() {
 
 QWidget* AIQuantLabScreen::build_left_sidebar() {
     left_panel_ = new QWidget(this);
-    left_panel_->setFixedWidth(ui::scaled_px(200));
+    left_panel_->setFixedWidth(fincept::ui::scaled_px(200));
 
     auto* vl = new QVBoxLayout(left_panel_);
     vl->setContentsMargins(0, 0, 0, 0);
@@ -149,7 +149,7 @@ QWidget* AIQuantLabScreen::build_left_sidebar() {
     // Header
     auto* header = new QWidget(left_panel_);
     header->setObjectName("aqSidebarHeader");
-    header->setFixedHeight(ui::scaled_px(36));
+    header->setFixedHeight(fincept::ui::scaled_px(36));
     auto* hhl = new QHBoxLayout(header);
     hhl->setContentsMargins(12, 0, 12, 0);
     sidebar_title_ = new QLabel(header);
@@ -206,7 +206,7 @@ QWidget* AIQuantLabScreen::build_left_sidebar() {
 
 QWidget* AIQuantLabScreen::build_right_sidebar() {
     right_panel_ = new QWidget(this);
-    right_panel_->setFixedWidth(ui::scaled_px(220));
+    right_panel_->setFixedWidth(fincept::ui::scaled_px(220));
 
     auto* vl = new QVBoxLayout(right_panel_);
     vl->setContentsMargins(12, 12, 12, 12);
@@ -279,7 +279,7 @@ QWidget* AIQuantLabScreen::build_right_sidebar() {
 
 QWidget* AIQuantLabScreen::build_status_bar() {
     status_bar_ = new QWidget(this);
-    status_bar_->setFixedHeight(ui::scaled_px(24));
+    status_bar_->setFixedHeight(fincept::ui::scaled_px(24));
 
     auto* hl = new QHBoxLayout(status_bar_);
     hl->setContentsMargins(12, 0, 12, 0);
@@ -432,7 +432,7 @@ void AIQuantLabScreen::update_sidebar_selection() {
         const QString rgb = QString("%1,%2,%3").arg(mod.color.red()).arg(mod.color.green()).arg(mod.color.blue());
 
         module_buttons_[i]->setStyleSheet(QString("QPushButton { text-align:left; padding:6px 12px; border:none;"
-                                                  "border-left:2px solid %1; color:%2; font-size:10px;"
+                                                  "border-left:2px solid %1; color:%2; font-size:" + fincept::ui::fs(10) + ";"
                                                   "font-weight:%3; background:%4; }"
                                                   "QPushButton:hover { background:rgba(%5,0.08); color:%6; }")
                                               .arg(active ? mod.color.name() : "transparent")
@@ -448,7 +448,7 @@ void AIQuantLabScreen::update_sidebar_selection() {
         const QString rgb = QString("%1,%2,%3").arg(mod.color.red()).arg(mod.color.green()).arg(mod.color.blue());
 
         badge_buttons_[i]->setStyleSheet(
-            QString("QPushButton { color:%1; font-size:9px; font-weight:%2;"
+            QString("QPushButton { color:%1; font-size:" + fincept::ui::fs(9) + "; font-weight:%2;"
                     "padding:0 8px; border:1px solid %3; border-radius:2px; background:%4; }"
                     "QPushButton:hover { color:%5; border-color:rgba(%6,0.4);"
                     "background:rgba(%6,0.08); }")
@@ -464,7 +464,7 @@ void AIQuantLabScreen::update_right_panel() {
     const auto& mod = modules_[active_index_];
     right_title_->setText(mod.label.toUpper());
     right_title_->setStyleSheet(
-        QString("color:%1; font-weight:700; font-size:11px; background:transparent;").arg(mod.color.name()));
+        QString("color:%1; font-weight:700; font-size:" + fincept::ui::fs(11) + "; background:transparent;").arg(mod.color.name()));
     right_category_->setText(tr("%1 module").arg(QString(mod.category).replace('_', '/')));
     right_desc_->setText(mod.description);
     right_script_->setText(tr("Script: %1").arg(mod.script));

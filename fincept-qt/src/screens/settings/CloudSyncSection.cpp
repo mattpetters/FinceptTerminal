@@ -151,7 +151,7 @@ void CloudSyncSection::build_ui() {
     }
 
     refresh_btn_ = new QPushButton(tr("Refresh now"));
-    refresh_btn_->setFixedWidth(ui::scaled_px(140));
+    refresh_btn_->setFixedWidth(fincept::ui::scaled_px(140));
     refresh_btn_->setStyleSheet(btn_secondary_ss());
     vl->addWidget(refresh_btn_);
 

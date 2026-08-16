@@ -38,7 +38,7 @@ GovDataUKPanel::GovDataUKPanel(QWidget* parent) : QWidget(parent) {
         const QString cb = QString::number(cc.blue());
         QString s;
         s += QString("#govPopularBtn { background:transparent; color:%1; border:1px solid %1;"
-                     "  font-size:10px; font-weight:700; padding:4px 10px; }")
+                     "  font-size:" + fincept::ui::fs(10) + "; font-weight:700; padding:4px 10px; }")
                  .arg(c);
         s += QString("#govPopularBtn:hover { background:rgba(%1,%2,%3,0.12); }").arg(cr, cg, cb);
         return s;
@@ -71,7 +71,7 @@ void GovDataUKPanel::build_ui() {
     // Breadcrumb bar
     breadcrumb_ = new QWidget(this);
     breadcrumb_->setObjectName("govBreadcrumb");
-    breadcrumb_->setFixedHeight(ui::scaled_px(24));
+    breadcrumb_->setFixedHeight(fincept::ui::scaled_px(24));
     auto* bcl = new QHBoxLayout(breadcrumb_);
     bcl->setContentsMargins(14, 0, 14, 0);
     bcl->setSpacing(4);
@@ -168,7 +168,7 @@ void GovDataUKPanel::build_ui() {
 QWidget* GovDataUKPanel::build_toolbar() {
     auto* bar = new QWidget(this);
     bar->setObjectName("govPanelToolbar");
-    bar->setFixedHeight(ui::scaled_px(36));
+    bar->setFixedHeight(fincept::ui::scaled_px(36));
 
     auto* hl = new QHBoxLayout(bar);
     hl->setContentsMargins(10, 0, 10, 0);
@@ -232,8 +232,8 @@ QWidget* GovDataUKPanel::build_toolbar() {
     // Search input (placeholder set in retranslateUi)
     search_input_ = new QLineEdit;
     search_input_->setObjectName("govSearch");
-    search_input_->setFixedWidth(ui::scaled_px(200));
-    search_input_->setFixedHeight(ui::scaled_px(26));
+    search_input_->setFixedWidth(fincept::ui::scaled_px(200));
+    search_input_->setFixedHeight(fincept::ui::scaled_px(26));
     connect(search_input_, &QLineEdit::returnPressed, this, &GovDataUKPanel::on_search);
     hl->addWidget(search_input_);
 
@@ -599,13 +599,13 @@ void GovDataUKPanel::update_breadcrumb() {
 // ── Status helpers ────────────────────────────────────────────────────────────
 
 void GovDataUKPanel::show_loading(const QString& message) {
-    status_label_->setStyleSheet(QString("color:%1; font-size:13px; background:transparent;").arg(kGovDataUKColor));
+    status_label_->setStyleSheet(QString("color:%1; font-size:" + fincept::ui::fs(13) + "; background:transparent;").arg(kGovDataUKColor));
     status_label_->setText(message);
     content_stack_->setCurrentIndex(Status);
 }
 
 void GovDataUKPanel::show_error(const QString& message) {
-    status_label_->setStyleSheet(QString("color:%1; font-size:12px; background:transparent;").arg(colors::NEGATIVE()));
+    status_label_->setStyleSheet(QString("color:%1; font-size:" + fincept::ui::fs(12) + "; background:transparent;").arg(colors::NEGATIVE()));
     status_label_->setText(tr("Error: %1").arg(message));
     content_stack_->setCurrentIndex(Status);
 }

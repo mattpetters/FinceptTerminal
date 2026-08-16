@@ -97,7 +97,7 @@ static QString render_chart_to_file(const QString& chart_type, const QString& ti
     chart->setBackgroundBrush(QBrush(bg_col));
     chart->setTitleBrush(QBrush(QColor(theme.heading_color)));
     QFont title_font;
-    title_font.setPointSize(10);
+    title_font.setPointSize(fincept::ui::scaled_px(10));
     title_font.setBold(true);
     chart->setTitleFont(title_font);
 
@@ -107,7 +107,7 @@ static QString render_chart_to_file(const QString& chart_type, const QString& ti
             auto* slice = series->append(labels.value(i, QString::number(i + 1)), values[i]);
             slice->setLabelVisible(true);
             QFont lf;
-            lf.setPointSize(8);
+            lf.setPointSize(fincept::ui::scaled_px(8));
             slice->setLabelFont(lf);
         }
         // Colour slices with accent + variations
@@ -136,7 +136,7 @@ static QString render_chart_to_file(const QString& chart_type, const QString& ti
         axisX->append(labels);
         axisX->setLabelsColor(text_col);
         QFont axf;
-        axf.setPointSize(8);
+        axf.setPointSize(fincept::ui::scaled_px(8));
         axisX->setLabelsFont(axf);
         chart->addAxis(axisX, Qt::AlignBottom);
         series->attachAxis(axisX);
@@ -164,7 +164,7 @@ static QString render_chart_to_file(const QString& chart_type, const QString& ti
         axisX->append(labels);
         axisX->setLabelsColor(text_col);
         QFont axf;
-        axf.setPointSize(8);
+        axf.setPointSize(fincept::ui::scaled_px(8));
         axisX->setLabelsFont(axf);
         axisX->setGridLineColor(QColor(theme.divider_color));
         chart->addAxis(axisX, Qt::AlignBottom);
@@ -285,8 +285,8 @@ void DocumentCanvas::clear_pages() {
 QTextEdit* DocumentCanvas::new_page(const ReportTheme& theme) {
     auto* page = new QTextEdit(container_);
     page->setReadOnly(true);
-    page->setFixedWidth(ui::scaled_px(794));     // A4 at 96 dpi
-    page->setMinimumHeight(ui::scaled_px(1123)); // A4 height
+    page->setFixedWidth(fincept::ui::scaled_px(794));     // A4 at 96 dpi
+    page->setMinimumHeight(fincept::ui::scaled_px(1123)); // A4 height
     page->setStyleSheet(QString("QTextEdit {"
                                 "  background: %1;"
                                 "  color: %2;"

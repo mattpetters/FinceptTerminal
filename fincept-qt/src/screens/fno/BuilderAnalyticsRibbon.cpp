@@ -56,9 +56,9 @@ BuilderAnalyticsRibbon::BuilderAnalyticsRibbon(QWidget* parent) : QWidget(parent
     setObjectName("fnoBuilderRibbon");
     setStyleSheet(
         QString("#fnoBuilderRibbon { background:%1; border-bottom:1px solid %2; }"
-                "#fnoRbnKey { color:%3; font-size:9px; font-weight:700; "
+                "#fnoRbnKey { color:%3; font-size:" + fincept::ui::fs(9) + "; font-weight:700; "
                 "  letter-spacing:0.6px; background:transparent; }"
-                "#fnoRbnVal { color:%4; font-size:11px; font-weight:700; background:transparent; }"
+                "#fnoRbnVal { color:%4; font-size:" + fincept::ui::fs(11) + "; font-weight:700; background:transparent; }"
                 "QLabel[pnl=\"positive\"] { color: #16a34a; }"
                 "QLabel[pnl=\"negative\"] { color: #dc2626; }"
                 "QLabel[pnl=\"neutral\"]  { color: %4; }")
@@ -73,7 +73,7 @@ void BuilderAnalyticsRibbon::setup_ui() {
 
     // Row 1
     auto* row1_w = new QWidget(this);
-    row1_w->setFixedHeight(ui::scaled_px(22));
+    row1_w->setFixedHeight(fincept::ui::scaled_px(22));
     auto* row1 = new QHBoxLayout(row1_w);
     row1->setContentsMargins(6, 2, 6, 2);
     row1->setSpacing(0);
@@ -87,7 +87,7 @@ void BuilderAnalyticsRibbon::setup_ui() {
 
     // Row 2
     auto* row2_w = new QWidget(this);
-    row2_w->setFixedHeight(ui::scaled_px(22));
+    row2_w->setFixedHeight(fincept::ui::scaled_px(22));
     auto* row2 = new QHBoxLayout(row2_w);
     row2->setContentsMargins(6, 2, 6, 2);
     row2->setSpacing(0);

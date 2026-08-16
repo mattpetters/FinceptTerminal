@@ -397,7 +397,7 @@ ReportBuilderScreen::~ReportBuilderScreen() {
 
 QWidget* ReportBuilderScreen::build_toolbar() {
     auto* bar = new QWidget(this);
-    bar->setFixedHeight(ui::scaled_px(36));
+    bar->setFixedHeight(fincept::ui::scaled_px(36));
     bar->setStyleSheet(QString("background: %1;").arg(ui::colors::HEADER()));
 
     auto* hl = new QHBoxLayout(bar);
@@ -406,13 +406,13 @@ QWidget* ReportBuilderScreen::build_toolbar() {
 
     auto make_panel_toggle = [&](const char* glyph, const QString& tooltip, const char* shortcut) {
         auto* b = new QPushButton(glyph);
-        b->setFixedSize(ui::scaled_px(26), ui::scaled_px(26));
+        b->setFixedSize(fincept::ui::scaled_px(26), fincept::ui::scaled_px(26));
         b->setCursor(Qt::PointingHandCursor);
         b->setToolTip(tooltip);
         if (shortcut)
             b->setShortcut(QKeySequence(shortcut));
         b->setStyleSheet(QString("QPushButton{background:transparent;color:%1;border:1px solid %2;"
-                                 "border-radius:0px;font-size:14px;font-weight:700;padding:0;}"
+                                 "border-radius:0px;font-size:" + fincept::ui::fs(14) + ";font-weight:700;padding:0;}"
                                  "QPushButton:hover{background:%3;color:%4;border-color:%4;}")
                              .arg(ui::colors::TEXT_SECONDARY(), ui::colors::BORDER_DIM(), ui::colors::BG_HOVER(),
                                   ui::colors::AMBER()));
@@ -425,14 +425,14 @@ QWidget* ReportBuilderScreen::build_toolbar() {
 
     toolbar_title_ = new QLabel(tr("REPORT BUILDER"));
     toolbar_title_->setStyleSheet(
-        QString("color: %1; font-size: 14px; font-weight: bold; background: transparent;").arg(ui::colors::AMBER()));
+        QString("color: %1; font-size:" + fincept::ui::fs(14) + "; font-weight: bold; background: transparent;").arg(ui::colors::AMBER()));
     hl->addWidget(toolbar_title_);
 
     hl->addStretch();
 
     auto make_btn = [&](const QString& text) {
         auto* b = new QPushButton(text);
-        b->setFixedHeight(ui::scaled_px(26));
+        b->setFixedHeight(fincept::ui::scaled_px(26));
         hl->addWidget(b);
         return b;
     };

@@ -51,7 +51,7 @@ SettingsScreen::SettingsScreen(QWidget* parent) : QWidget(parent) {
     nav_ = new QWidget(this);
     // Sidebar must grow with the font or long entries like "Storage Cache"
     // truncate at larger base sizes.
-    nav_->setFixedWidth(ui::scaled_px(200));
+    nav_->setFixedWidth(fincept::ui::scaled_px(200));
     auto* nvl = new QVBoxLayout(nav_);
     nvl->setContentsMargins(8, 16, 8, 8);
     nvl->setSpacing(2);
@@ -99,7 +99,7 @@ SettingsScreen::SettingsScreen(QWidget* parent) : QWidget(parent) {
 
     auto make_btn = [&](const QString& source_key, int idx, const QString& keywords = {}) {
         auto* btn = new QPushButton;
-        btn->setFixedHeight(ui::scaled_px(32));
+        btn->setFixedHeight(fincept::ui::scaled_px(32));
         btn->setCheckable(true);
         btn->setStyleSheet(nav_btn_ss());
         btn->setProperty("settingsSectionIndex", idx);
@@ -119,7 +119,7 @@ SettingsScreen::SettingsScreen(QWidget* parent) : QWidget(parent) {
 
     auto add_scope_header = [&](const QString& key) {
         auto* h = new QLabel;
-        h->setStyleSheet(QString("color:%1;font-size:10px;font-weight:700;"
+        h->setStyleSheet(QString("color:%1;font-size:" + fincept::ui::fs(10) + ";font-weight:700;"
                                  "letter-spacing:1.2px;padding:8px 6px 4px 6px;")
                              .arg(ui::colors::TEXT_DIM()));
         nvl->addWidget(h);
@@ -286,7 +286,7 @@ void SettingsScreen::refresh_theme() {
         for (auto* lbl : scope_headers_) {
             if (!lbl)
                 continue;
-            lbl->setStyleSheet(QString("color:%1;font-size:10px;font-weight:700;"
+            lbl->setStyleSheet(QString("color:%1;font-size:" + fincept::ui::fs(10) + ";font-weight:700;"
                                        "letter-spacing:1.2px;padding:8px 6px 4px 6px;")
                                    .arg(ui::colors::TEXT_DIM()));
         }

@@ -12,13 +12,13 @@ namespace fincept::workflow {
 
 static QString deploy_input_style() {
     return QString("background: %1; color: %2; border: 1px solid %3;"
-                   "font-family: Consolas; font-size: 12px; padding: 6px 8px;")
+                   "font-family: Consolas; font-size:" + fincept::ui::fs(12) + "; padding: 6px 8px;")
         .arg(ui::colors::BG_HOVER(), ui::colors::TEXT_PRIMARY(), ui::colors::BORDER_MED());
 }
 
 DeployDialog::DeployDialog(const QString& current_name, QWidget* parent) : QDialog(parent) {
     setWindowTitle(tr("Save & Run Workflow"));
-    setFixedSize(ui::scaled_px(420), ui::scaled_px(320));
+    setFixedSize(fincept::ui::scaled_px(420), fincept::ui::scaled_px(320));
     setStyleSheet(QString("QDialog { background: %1; }").arg(ui::colors::BG_SURFACE()));
     build_ui(current_name);
 }
@@ -37,7 +37,7 @@ void DeployDialog::build_ui(const QString& current_name) {
 
     // ── Title ──────────────────────────────────────────────────────
     title_label_ = new QLabel(tr("SAVE & RUN WORKFLOW"));
-    title_label_->setStyleSheet(QString("color: %1; font-family: Consolas; font-size: 14px;"
+    title_label_->setStyleSheet(QString("color: %1; font-family: Consolas; font-size:" + fincept::ui::fs(14) + ";"
                                         "font-weight: bold; letter-spacing: 0.5px;")
                                     .arg(ui::colors::AMBER()));
     root->addWidget(title_label_);
@@ -50,7 +50,7 @@ void DeployDialog::build_ui(const QString& current_name) {
 
     // ── Name ───────────────────────────────────────────────────────
     name_label_ = new QLabel(tr("WORKFLOW NAME"));
-    name_label_->setStyleSheet(QString("color: %1; font-family: Consolas; font-size: 11px; font-weight: bold;")
+    name_label_->setStyleSheet(QString("color: %1; font-family: Consolas; font-size:" + fincept::ui::fs(11) + "; font-weight: bold;")
                                    .arg(ui::colors::TEXT_SECONDARY()));
     root->addWidget(name_label_);
 
@@ -61,13 +61,13 @@ void DeployDialog::build_ui(const QString& current_name) {
 
     // ── Description ────────────────────────────────────────────────
     desc_label_ = new QLabel(tr("DESCRIPTION"));
-    desc_label_->setStyleSheet(QString("color: %1; font-family: Consolas; font-size: 11px; font-weight: bold;")
+    desc_label_->setStyleSheet(QString("color: %1; font-family: Consolas; font-size:" + fincept::ui::fs(11) + "; font-weight: bold;")
                                    .arg(ui::colors::TEXT_SECONDARY()));
     root->addWidget(desc_label_);
 
     desc_edit_ = new QPlainTextEdit;
     desc_edit_->setPlaceholderText(tr("Describe what this workflow does..."));
-    desc_edit_->setMaximumHeight(ui::scaled_px(80));
+    desc_edit_->setMaximumHeight(fincept::ui::scaled_px(80));
     desc_edit_->setStyleSheet(QString("QPlainTextEdit { %1 } QPlainTextEdit:focus { border: 1px solid %2; }")
                                   .arg(deploy_input_style(), ui::colors::AMBER()));
     root->addWidget(desc_edit_);
@@ -79,10 +79,10 @@ void DeployDialog::build_ui(const QString& current_name) {
     btn_row->setSpacing(8);
 
     cancel_btn_ = new QPushButton(tr("CANCEL"));
-    cancel_btn_->setFixedHeight(ui::scaled_px(28));
+    cancel_btn_->setFixedHeight(fincept::ui::scaled_px(28));
     cancel_btn_->setStyleSheet(QString("QPushButton {"
                                        "  background: %1; color: %2; border: 1px solid %3;"
-                                       "  font-family: Consolas; font-size: 11px; font-weight: bold; padding: 0 16px;"
+                                       "  font-family: Consolas; font-size:" + fincept::ui::fs(11) + "; font-weight: bold; padding: 0 16px;"
                                        "}"
                                        "QPushButton:hover { color: %4; background: %5; }")
                                    .arg(ui::colors::BG_HOVER(), ui::colors::TEXT_SECONDARY(), ui::colors::BORDER_MED(),
@@ -93,11 +93,11 @@ void DeployDialog::build_ui(const QString& current_name) {
     btn_row->addStretch();
 
     draft_btn_ = new QPushButton(tr("SAVE DRAFT"));
-    draft_btn_->setFixedHeight(ui::scaled_px(28));
+    draft_btn_->setFixedHeight(fincept::ui::scaled_px(28));
     draft_btn_->setStyleSheet(
         QString("QPushButton {"
                 "  background: %1; color: %2; border: 1px solid %3;"
-                "  font-family: Consolas; font-size: 11px; font-weight: bold; padding: 0 16px;"
+                "  font-family: Consolas; font-size:" + fincept::ui::fs(11) + "; font-weight: bold; padding: 0 16px;"
                 "}"
                 "QPushButton:hover { background: %4; }")
             .arg(ui::colors::BG_HOVER(), ui::colors::TEXT_PRIMARY(), ui::colors::BORDER_MED(), ui::colors::BG_HOVER()));
@@ -108,12 +108,12 @@ void DeployDialog::build_ui(const QString& current_name) {
     btn_row->addWidget(draft_btn_);
 
     deploy_btn_ = new QPushButton(tr("SAVE & RUN"));
-    deploy_btn_->setFixedHeight(ui::scaled_px(28));
+    deploy_btn_->setFixedHeight(fincept::ui::scaled_px(28));
     deploy_btn_->setStyleSheet(
         QString("QPushButton {"
                 "  background: %1; color: %2;"
                 "  border: 1px solid %3; font-family: Consolas;"
-                "  font-size: 11px; font-weight: bold; padding: 0 16px;"
+                "  font-size:" + fincept::ui::fs(11) + "; font-weight: bold; padding: 0 16px;"
                 "}"
                 "QPushButton:hover { background: %2; color: %4; }")
             .arg(ui::colors::ACCENT_BG(), ui::colors::AMBER(), ui::colors::AMBER_DIM(), ui::colors::BG_BASE()));

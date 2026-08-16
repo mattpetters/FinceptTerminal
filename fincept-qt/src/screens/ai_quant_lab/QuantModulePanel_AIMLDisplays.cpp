@@ -96,7 +96,7 @@ void QuantModulePanel::display_rl_trading_result(const QString& command, const Q
             auto* lbl = new QLabel(msg);
             lbl->setWordWrap(true);
             lbl->setStyleSheet(
-                QString("color:%1; font-size:11px; padding:8px 10px; background:%2; border-left:3px solid %3;")
+                QString("color:%1; font-size:" + fincept::ui::fs(11) + "; padding:8px 10px; background:%2; border-left:3px solid %3;")
                     .arg(ui::colors::TEXT_PRIMARY(), ui::colors::BG_SURFACE(), accent));
             results_layout_->addWidget(lbl);
         }
@@ -538,7 +538,7 @@ void QuantModulePanel::display_meta_learning_result(const QString& command, cons
         if (!key_list.isEmpty()) {
             auto* lbl = new QLabel(tr("Composition: %1").arg(key_list.join("  +  ")));
             lbl->setWordWrap(true);
-            lbl->setStyleSheet(QString("color:%1; font-family:'Courier New'; font-size:11px;"
+            lbl->setStyleSheet(QString("color:%1; font-family:'Courier New'; font-size:" + fincept::ui::fs(11) + ";"
                                        "padding:8px 10px; background:%2; border-left:3px solid %3;")
                                    .arg(ui::colors::TEXT_PRIMARY(), ui::colors::BG_SURFACE(), accent));
             results_layout_->addWidget(lbl);

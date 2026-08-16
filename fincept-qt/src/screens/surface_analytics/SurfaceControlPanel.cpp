@@ -33,7 +33,7 @@ namespace {
 
 QString section_title_qss() {
     return QString("QGroupBox { background:%1; border:1px solid %2; border-radius:3px; "
-                   "margin-top:10px; padding:10px 8px 8px 8px; color:%3; font-size:9px; "
+                   "margin-top:10px; padding:10px 8px 8px 8px; color:%3; font-size:" + fincept::ui::fs(9) + "; "
                    "font-weight:bold; }"
                    "QGroupBox::title { subcontrol-origin:margin; subcontrol-position:top left; "
                    "left:10px; padding:0 4px; color:%4; }")
@@ -45,7 +45,7 @@ QString section_title_qss() {
 
 QString line_edit_qss() {
     return QString("QLineEdit { background:%1; color:%2; border:1px solid %3; "
-                   "padding:4px 6px; font-size:10px; border-radius:2px; }"
+                   "padding:4px 6px; font-size:" + fincept::ui::fs(10) + "; border-radius:2px; }"
                    "QLineEdit:focus { border-color:%4; }")
         .arg(colors::BG_HOVER())
         .arg(colors::TEXT_PRIMARY())
@@ -55,7 +55,7 @@ QString line_edit_qss() {
 
 QString combo_qss() {
     return QString("QComboBox { background:%1; color:%2; border:1px solid %3; "
-                   "padding:3px 6px; font-size:10px; border-radius:2px; }"
+                   "padding:3px 6px; font-size:" + fincept::ui::fs(10) + "; border-radius:2px; }"
                    "QComboBox::drop-down { border:none; width:18px; }"
                    "QComboBox QAbstractItemView { background:%1; color:%2; "
                    "selection-background-color:%4; }")
@@ -67,7 +67,7 @@ QString combo_qss() {
 
 QString small_btn_qss() {
     return QString("QToolButton, QPushButton { background:%1; color:%2; border:1px solid %3; "
-                   "padding:3px 8px; font-size:9px; border-radius:2px; }"
+                   "padding:3px 8px; font-size:" + fincept::ui::fs(9) + "; border-radius:2px; }"
                    "QToolButton:hover, QPushButton:hover { background:%3; color:%4; }"
                    "QPushButton:disabled { background:%1; color:%5; border-color:%1; }")
         .arg(colors::BG_RAISED())
@@ -80,14 +80,14 @@ QString small_btn_qss() {
 QString fetch_btn_qss(bool enabled) {
     if (!enabled) {
         return QString("QPushButton { background:%1; color:%2; border:1px solid %3; "
-                       "padding:8px 12px; font-size:10px; font-weight:bold; border-radius:2px; }")
+                       "padding:8px 12px; font-size:" + fincept::ui::fs(10) + "; font-weight:bold; border-radius:2px; }")
             .arg(colors::BG_HOVER())
             .arg(colors::TEXT_DIM())
             .arg(colors::BORDER_DIM());
     }
     return QString("QPushButton { background:rgba(31,77,153,255); color:%1; "
                    "border:1px solid rgba(64,140,255,140); padding:8px 12px; "
-                   "font-size:10px; font-weight:bold; border-radius:2px; }"
+                   "font-size:" + fincept::ui::fs(10) + "; font-weight:bold; border-radius:2px; }"
                    "QPushButton:hover { background:rgba(46,102,191,255); }")
         .arg(colors::INFO());
 }
@@ -132,8 +132,8 @@ SurfaceControlPanel::SurfaceControlPanel(QWidget* parent) : QWidget(parent) {
 
 void SurfaceControlPanel::setup_ui() {
     setStyleSheet(QString("background:%1; color:%2;").arg(colors::BG_BASE()).arg(colors::TEXT_PRIMARY()));
-    setMinimumWidth(ui::scaled_px(300));
-    setMaximumWidth(ui::scaled_px(360));
+    setMinimumWidth(fincept::ui::scaled_px(300));
+    setMaximumWidth(fincept::ui::scaled_px(360));
 
     auto* outer = new QVBoxLayout(this);
     outer->setContentsMargins(0, 0, 0, 0);
@@ -141,7 +141,7 @@ void SurfaceControlPanel::setup_ui() {
 
     // ── Header ─────────────────────────────────────────────────────────────
     header_label_ = new QLabel(tr("CONTROL PANEL"), this);
-    header_label_->setStyleSheet(QString("background:%1; color:%2; font-size:10px; font-weight:bold; "
+    header_label_->setStyleSheet(QString("background:%1; color:%2; font-size:" + fincept::ui::fs(10) + "; font-weight:bold; "
                                          "padding:8px 10px; border-bottom:1px solid %3;")
                                      .arg(colors::BG_SURFACE())
                                      .arg(colors::TEXT_PRIMARY())
@@ -158,25 +158,25 @@ void SurfaceControlPanel::setup_ui() {
 
     providers_title_ = new QLabel(tr("DATA PROVIDERS"), providers_box_);
     providers_title_->setStyleSheet(
-        QString("color:%1; font-size:9px; font-weight:bold; letter-spacing:0.5px;").arg(colors::TEXT_DIM()));
+        QString("color:%1; font-size:" + fincept::ui::fs(9) + "; font-weight:bold; letter-spacing:0.5px;").arg(colors::TEXT_DIM()));
     prov_layout->addWidget(providers_title_);
 
     auto add_provider_row = [&](const QString& key, const QString& label) {
         auto* row = new QHBoxLayout();
         row->setSpacing(5);
         auto* dot = new QLabel("●", providers_box_);
-        dot->setStyleSheet(QString("color:%1; font-size:11px;").arg(colors::TEXT_DIM()));
-        dot->setFixedWidth(ui::scaled_px(10));
+        dot->setStyleSheet(QString("color:%1; font-size:" + fincept::ui::fs(11) + ";").arg(colors::TEXT_DIM()));
+        dot->setFixedWidth(fincept::ui::scaled_px(10));
         row->addWidget(dot);
         auto* name_lbl = new QLabel(label, providers_box_);
-        name_lbl->setStyleSheet(QString("color:%1; font-size:10px; font-family:Consolas;").arg(colors::TEXT_PRIMARY()));
-        name_lbl->setMinimumWidth(ui::scaled_px(80));
+        name_lbl->setStyleSheet(QString("color:%1; font-size:" + fincept::ui::fs(10) + "; font-family:Consolas;").arg(colors::TEXT_PRIMARY()));
+        name_lbl->setMinimumWidth(fincept::ui::scaled_px(80));
         row->addWidget(name_lbl);
         auto* state_lbl = new QLabel(tr("not configured"), providers_box_);
-        state_lbl->setStyleSheet(QString("color:%1; font-size:9px;").arg(colors::TEXT_DIM()));
+        state_lbl->setStyleSheet(QString("color:%1; font-size:" + fincept::ui::fs(9) + ";").arg(colors::TEXT_DIM()));
         row->addWidget(state_lbl, 1);
         auto* detail_lbl = new QLabel("", providers_box_);
-        detail_lbl->setStyleSheet(QString("color:%1; font-size:9px; font-family:Consolas;").arg(colors::TEXT_DIM()));
+        detail_lbl->setStyleSheet(QString("color:%1; font-size:" + fincept::ui::fs(9) + "; font-family:Consolas;").arg(colors::TEXT_DIM()));
         row->addWidget(detail_lbl);
         prov_layout->addLayout(row);
         provider_dot_[key] = dot;
@@ -218,7 +218,7 @@ void SurfaceControlPanel::setup_ui() {
     footer_layout->setContentsMargins(8, 8, 8, 8);
     fetch_btn_ = new QPushButton(tr("FETCH"), footer);
     fetch_btn_->setStyleSheet(fetch_btn_qss(true));
-    fetch_btn_->setMinimumHeight(ui::scaled_px(34));
+    fetch_btn_->setMinimumHeight(fincept::ui::scaled_px(34));
     fetch_btn_->setAccessibleName(tr("Fetch this surface from Databento"));
     connect(fetch_btn_, &QPushButton::clicked, this, &SurfaceControlPanel::on_fetch_clicked);
     footer_layout->addWidget(fetch_btn_);
@@ -260,7 +260,7 @@ QGroupBox* SurfaceControlPanel::build_asset_section() {
     auto* row = new QHBoxLayout();
     row->setSpacing(6);
     dataset_lbl_ = new QLabel(tr("Dataset:"), gb);
-    dataset_lbl_->setStyleSheet(QString("color:%1; font-size:9px;").arg(colors::TEXT_SECONDARY()));
+    dataset_lbl_->setStyleSheet(QString("color:%1; font-size:" + fincept::ui::fs(9) + ";").arg(colors::TEXT_SECONDARY()));
     row->addWidget(dataset_lbl_);
     dataset_combo_ = new QComboBox(gb);
     dataset_combo_->setStyleSheet(combo_qss());
@@ -270,7 +270,7 @@ QGroupBox* SurfaceControlPanel::build_asset_section() {
     l->addLayout(row);
 
     spot_label_ = new QLabel(tr("Spot: —"), gb);
-    spot_label_->setStyleSheet(QString("color:%1; font-size:9px;").arg(colors::TEXT_DIM()));
+    spot_label_->setStyleSheet(QString("color:%1; font-size:" + fincept::ui::fs(9) + ";").arg(colors::TEXT_DIM()));
     l->addWidget(spot_label_);
 
     symbol_edit_->setAccessibleName(tr("Underlying symbol"));
@@ -280,7 +280,7 @@ QGroupBox* SurfaceControlPanel::build_asset_section() {
     tier_badge_ = new QLabel("DEMO", gb);
     tier_badge_->setAccessibleName(tr("Data tier"));
     tier_badge_->setAlignment(Qt::AlignCenter);
-    tier_badge_->setStyleSheet(QString("background:%1; color:#000; font-size:9px; font-weight:bold; "
+    tier_badge_->setStyleSheet(QString("background:%1; color:#000; font-size:" + fincept::ui::fs(9) + "; font-weight:bold; "
                                        "padding:2px 6px; border-radius:2px; max-width:80px;")
                                    .arg(colors::TEXT_DIM()));
     l->addWidget(tier_badge_, 0, Qt::AlignLeft);
@@ -305,8 +305,8 @@ QGroupBox* SurfaceControlPanel::build_dates_section() {
         auto* row = new QHBoxLayout();
         row->setSpacing(6);
         auto* lbl = new QLabel(title, gb);
-        lbl->setStyleSheet(QString("color:%1; font-size:9px;").arg(colors::TEXT_SECONDARY()));
-        lbl->setMinimumWidth(ui::scaled_px(40));
+        lbl->setStyleSheet(QString("color:%1; font-size:" + fincept::ui::fs(9) + ";").arg(colors::TEXT_SECONDARY()));
+        lbl->setMinimumWidth(fincept::ui::scaled_px(40));
         label_out = lbl;
         row->addWidget(lbl);
         target = new QDateEdit(def, gb);
@@ -355,8 +355,8 @@ QGroupBox* SurfaceControlPanel::build_options_section() {
         auto* row = new QHBoxLayout();
         row->setSpacing(6);
         auto* lbl = new QLabel(title, gb);
-        lbl->setStyleSheet(QString("color:%1; font-size:9px;").arg(colors::TEXT_SECONDARY()));
-        lbl->setMinimumWidth(ui::scaled_px(110));
+        lbl->setStyleSheet(QString("color:%1; font-size:" + fincept::ui::fs(9) + ";").arg(colors::TEXT_SECONDARY()));
+        lbl->setMinimumWidth(fincept::ui::scaled_px(110));
         label_out = lbl;
         row->addWidget(lbl);
         target = new QSpinBox(gb);
@@ -382,8 +382,8 @@ QGroupBox* SurfaceControlPanel::build_options_section() {
     auto* iv_row = new QHBoxLayout();
     iv_row->setSpacing(6);
     iv_method_lbl_ = new QLabel(tr("IV method:"), gb);
-    iv_method_lbl_->setStyleSheet(QString("color:%1; font-size:9px;").arg(colors::TEXT_SECONDARY()));
-    iv_method_lbl_->setMinimumWidth(ui::scaled_px(110));
+    iv_method_lbl_->setStyleSheet(QString("color:%1; font-size:" + fincept::ui::fs(9) + ";").arg(colors::TEXT_SECONDARY()));
+    iv_method_lbl_->setMinimumWidth(fincept::ui::scaled_px(110));
     iv_row->addWidget(iv_method_lbl_);
     iv_method_combo_ = new QComboBox(gb);
     iv_method_combo_->addItems({"Brent", "Bisection", "Newton-Raphson"});
@@ -411,27 +411,27 @@ QGroupBox* SurfaceControlPanel::build_basket_section() {
     input_row->addWidget(basket_input_, 1);
     basket_add_btn_ = new QPushButton("+", gb);
     basket_add_btn_->setStyleSheet(small_btn_qss());
-    basket_add_btn_->setFixedWidth(ui::scaled_px(26));
+    basket_add_btn_->setFixedWidth(fincept::ui::scaled_px(26));
     connect(basket_add_btn_, &QPushButton::clicked, this, &SurfaceControlPanel::on_basket_add);
     connect(basket_input_, &QLineEdit::returnPressed, this, &SurfaceControlPanel::on_basket_add);
     input_row->addWidget(basket_add_btn_);
     basket_remove_btn_ = new QPushButton("–", gb);
     basket_remove_btn_->setStyleSheet(small_btn_qss());
-    basket_remove_btn_->setFixedWidth(ui::scaled_px(26));
+    basket_remove_btn_->setFixedWidth(fincept::ui::scaled_px(26));
     connect(basket_remove_btn_, &QPushButton::clicked, this, &SurfaceControlPanel::on_basket_remove);
     input_row->addWidget(basket_remove_btn_);
     l->addLayout(input_row);
 
     basket_list_ = new QListWidget(gb);
     basket_list_->setStyleSheet(QString("QListWidget { background:%1; color:%2; "
-                                        "border:1px solid %3; font-size:10px; }"
+                                        "border:1px solid %3; font-size:" + fincept::ui::fs(10) + "; }"
                                         "QListWidget::item:selected { background:%4; color:%5; }")
                                     .arg(colors::BG_HOVER())
                                     .arg(colors::TEXT_PRIMARY())
                                     .arg(colors::BORDER_MED())
                                     .arg(colors::BG_RAISED())
                                     .arg(colors::TEXT_PRIMARY()));
-    basket_list_->setMinimumHeight(ui::scaled_px(110));
+    basket_list_->setMinimumHeight(fincept::ui::scaled_px(110));
     for (const QString& t : state_.basket)
         basket_list_->addItem(t);
     l->addWidget(basket_list_);
@@ -450,13 +450,13 @@ QGroupBox* SurfaceControlPanel::build_metrics_section() {
         auto* row = new QHBoxLayout();
         row->setSpacing(6);
         auto* lbl = new QLabel(label, gb);
-        lbl->setStyleSheet(QString("color:%1; font-size:9px; font-family:Consolas;").arg(colors::TEXT_SECONDARY()));
-        lbl->setMinimumWidth(ui::scaled_px(80));
+        lbl->setStyleSheet(QString("color:%1; font-size:" + fincept::ui::fs(9) + "; font-family:Consolas;").arg(colors::TEXT_SECONDARY()));
+        lbl->setMinimumWidth(fincept::ui::scaled_px(80));
         name_out = lbl;
         row->addWidget(lbl);
         target = new QLabel("—", gb);
         target->setStyleSheet(
-            QString("color:%1; font-size:10px; font-family:Consolas; font-weight:bold;").arg(colors::TEXT_PRIMARY()));
+            QString("color:%1; font-size:" + fincept::ui::fs(10) + "; font-family:Consolas; font-weight:bold;").arg(colors::TEXT_PRIMARY()));
         row->addWidget(target, 1, Qt::AlignRight);
         l->addLayout(row);
     };
@@ -481,7 +481,7 @@ QGroupBox* SurfaceControlPanel::build_lineage_section() {
     lineage_label_ = new QLabel("—", gb);
     lineage_label_->setWordWrap(true);
     lineage_label_->setStyleSheet(
-        QString("color:%1; font-size:9px; font-family:Consolas;").arg(colors::TEXT_SECONDARY()));
+        QString("color:%1; font-size:" + fincept::ui::fs(9) + "; font-family:Consolas;").arg(colors::TEXT_SECONDARY()));
     l->addWidget(lineage_label_);
     return gb;
 }
@@ -515,7 +515,7 @@ void SurfaceControlPanel::set_capability(ChartType type) {
     const SurfaceTier shown_tier = synthetic_ ? SurfaceTier::DEMO : cap.tier;
     QColor bg = tier_color(shown_tier);
     tier_badge_->setText(tier_name(shown_tier));
-    tier_badge_->setStyleSheet(QString("background:%1; color:#000; font-size:9px; font-weight:bold; "
+    tier_badge_->setStyleSheet(QString("background:%1; color:#000; font-size:" + fincept::ui::fs(9) + "; font-weight:bold; "
                                        "padding:2px 6px; border-radius:2px; max-width:80px;")
                                    .arg(bg.name()));
 
@@ -807,9 +807,9 @@ void SurfaceControlPanel::set_provider_status(const QString& provider_name, cons
     } else if (provider_state == "not configured") {
         text = tr("not configured");
     }
-    dot->setStyleSheet(QString("color:%1; font-size:11px;").arg(color));
+    dot->setStyleSheet(QString("color:%1; font-size:" + fincept::ui::fs(11) + ";").arg(color));
     lbl->setText(text);
-    lbl->setStyleSheet(QString("color:%1; font-size:9px;").arg(color));
+    lbl->setStyleSheet(QString("color:%1; font-size:" + fincept::ui::fs(9) + ";").arg(color));
     if (dt)
         dt->setText(detail);
 }

@@ -25,80 +25,80 @@ namespace {
 using namespace fincept::ui;
 
 static const QString kStyle =
-    QStringLiteral("#akScreen { background: %1; }"
+    QString("#akScreen { background: %1; }"
 
                    "#akHeader { background: %2; border-bottom: 2px solid %3; }"
-                   "#akHeaderTitle { color: %4; font-size: 12px; font-weight: 700; background: transparent; }"
-                   "#akHeaderSub { color: %5; font-size: 9px; letter-spacing: 0.5px; background: transparent; }"
-                   "#akHeaderBadge { color: %6; font-size: 8px; font-weight: 700; "
+                   "#akHeaderTitle { color: %4; font-size:" + fincept::ui::fs(12) + "; font-weight: 700; background: transparent; }"
+                   "#akHeaderSub { color: %5; font-size:" + fincept::ui::fs(9) + "; letter-spacing: 0.5px; background: transparent; }"
+                   "#akHeaderBadge { color: %6; font-size:" + fincept::ui::fs(8) + "; font-weight: 700; "
                    "  background: rgba(22,163,74,0.2); padding: 2px 6px; }"
 
                    "#akSourceGrid { background: %1; }"
                    "#akSourceBtn { background: %7; color: %5; border: 1px solid %8; "
-                   "  font-size: 9px; font-weight: 700; padding: 6px 4px; text-align: center; }"
+                   "  font-size:" + fincept::ui::fs(9) + "; font-weight: 700; padding: 6px 4px; text-align: center; }"
                    "#akSourceBtn:hover { color: %4; border-color: %9; }"
                    "#akSourceBtn[active=\"true\"] { background: rgba(217,119,6,0.15); "
                    "  color: %3; border-color: %3; }"
 
                    "#akEndpointPanel { background: %7; border-right: 1px solid %8; }"
                    "#akSearchInput { background: %1; color: %4; border: 1px solid %8; "
-                   "  padding: 4px 8px; font-size: 11px; }"
+                   "  padding: 4px 8px; font-size:" + fincept::ui::fs(11) + "; }"
                    "#akSearchInput:focus { border-color: %9; }"
-                   "#akEndpointCount { color: %5; font-size: 9px; font-weight: 700; background: transparent; }"
-                   "#akEndpointList { background: %1; border: none; outline: none; font-size: 11px; }"
+                   "#akEndpointCount { color: %5; font-size:" + fincept::ui::fs(9) + "; font-weight: 700; background: transparent; }"
+                   "#akEndpointList { background: %1; border: none; outline: none; font-size:" + fincept::ui::fs(11) + "; }"
                    "#akEndpointList::item { color: %5; padding: 4px 8px; border-bottom: 1px solid %8; }"
                    "#akEndpointList::item:hover { color: %4; background: %10; }"
                    "#akEndpointList::item:selected { color: %3; background: rgba(217,119,6,0.1); "
                    "  border-left: 2px solid %3; }"
 
                    "#akParamsPanel { background: %7; border-bottom: 1px solid %8; }"
-                   "#akParamLabel { color: %5; font-size: 9px; font-weight: 700; background: transparent; }"
+                   "#akParamLabel { color: %5; font-size:" + fincept::ui::fs(9) + "; font-weight: 700; background: transparent; }"
                    "#akParamInput { background: %1; color: %4; border: 1px solid %8; "
-                   "  padding: 3px 6px; font-size: 11px; }"
+                   "  padding: 3px 6px; font-size:" + fincept::ui::fs(11) + "; }"
                    "#akParamInput:focus { border-color: %9; }"
                    "QComboBox { background: %1; color: %4; border: 1px solid %8; "
-                   "  padding: 3px 6px; font-size: 11px; }"
+                   "  padding: 3px 6px; font-size:" + fincept::ui::fs(11) + "; }"
                    "QComboBox::drop-down { border: none; width: 16px; }"
                    "QComboBox QAbstractItemView { background: %2; color: %4; border: 1px solid %8; "
                    "  selection-background-color: %3; }"
 
                    "#akExecBtn { background: %3; color: %1; border: none; padding: 4px 16px; "
-                   "  font-size: 9px; font-weight: 700; }"
+                   "  font-size:" + fincept::ui::fs(9) + "; font-weight: 700; }"
                    "#akExecBtn:hover { background: #FF8800; }"
                    "#akExecBtn:disabled { background: %11; color: %12; }"
 
                    "#akViewToggle { background: %7; color: %5; border: 1px solid %8; "
-                   "  padding: 4px 10px; font-size: 9px; font-weight: 700; }"
+                   "  padding: 4px 10px; font-size:" + fincept::ui::fs(9) + "; font-weight: 700; }"
                    "#akViewToggle:hover { color: %4; }"
 
                    "#akRefreshBtn { background: %7; color: %5; border: 1px solid %8; "
-                   "  padding: 4px 10px; font-size: 9px; font-weight: 700; }"
+                   "  padding: 4px 10px; font-size:" + fincept::ui::fs(9) + "; font-weight: 700; }"
                    "#akRefreshBtn:hover { color: %4; }"
                    "#akRefreshBtn:disabled { color: %12; }"
 
                    "#akDataPanel { background: %1; }"
-                   "#akDataStatus { color: %5; font-size: 11px; background: transparent; }"
-                   "#akRecordCount { color: %13; font-size: 9px; font-weight: 700; background: transparent; }"
+                   "#akDataStatus { color: %5; font-size:" + fincept::ui::fs(11) + "; background: transparent; }"
+                   "#akRecordCount { color: %13; font-size:" + fincept::ui::fs(9) + "; font-weight: 700; background: transparent; }"
 
                    "QTableWidget { background: %1; color: %4; border: none; gridline-color: %8; "
-                   "  font-size: 11px; }"
+                   "  font-size:" + fincept::ui::fs(11) + "; }"
                    "QTableWidget::item { padding: 2px 6px; border-bottom: 1px solid %8; }"
                    "QTableWidget::item:selected { background: rgba(217,119,6,0.1); color: %3; }"
                    "QHeaderView::section { background: %2; color: %5; border: none; "
                    "  border-bottom: 1px solid %8; border-right: 1px solid %8; "
-                   "  padding: 4px 6px; font-size: 10px; font-weight: 700; }"
+                   "  padding: 4px 6px; font-size:" + fincept::ui::fs(10) + "; font-weight: 700; }"
 
-                   "#akJsonView { background: %1; color: %13; border: none; font-size: 11px; }"
+                   "#akJsonView { background: %1; color: %13; border: none; font-size:" + fincept::ui::fs(11) + "; }"
 
                    "#akErrorPanel { background: rgba(220,38,38,0.1); border: 1px solid %14; }"
-                   "#akErrorText { color: %14; font-size: 10px; background: transparent; }"
-                   "#akErrorLabel { color: %14; font-size: 9px; font-weight: 700; background: transparent; }"
+                   "#akErrorText { color: %14; font-size:" + fincept::ui::fs(10) + "; background: transparent; }"
+                   "#akErrorLabel { color: %14; font-size:" + fincept::ui::fs(9) + "; font-weight: 700; background: transparent; }"
 
                    "#akStatusBar { background: %2; border-top: 1px solid %8; }"
-                   "#akStatusText { color: %5; font-size: 9px; background: transparent; }"
-                   "#akStatusHighlight { color: %13; font-size: 9px; background: transparent; }"
+                   "#akStatusText { color: %5; font-size:" + fincept::ui::fs(9) + "; background: transparent; }"
+                   "#akStatusHighlight { color: %13; font-size:" + fincept::ui::fs(9) + "; background: transparent; }"
 
-                   "#akEmptyState { color: %12; font-size: 13px; background: transparent; }"
+                   "#akEmptyState { color: %12; font-size:" + fincept::ui::fs(13) + "; background: transparent; }"
 
                    "QScrollBar:vertical { background: %1; width: 6px; }"
                    "QScrollBar::handle:vertical { background: %8; min-height: 20px; }"
@@ -245,8 +245,8 @@ void AkShareScreen::setup_ui() {
     left_vl->setContentsMargins(0, 0, 0, 0);
     left_vl->setSpacing(0);
     left_vl->addWidget(create_endpoint_panel());
-    left->setMinimumWidth(ui::scaled_px(220));
-    left->setMaximumWidth(ui::scaled_px(350));
+    left->setMinimumWidth(fincept::ui::scaled_px(220));
+    left->setMaximumWidth(fincept::ui::scaled_px(350));
 
     // Right: params + data
     auto* right = new QWidget(this);
@@ -271,7 +271,7 @@ void AkShareScreen::setup_ui() {
 QWidget* AkShareScreen::create_header() {
     auto* bar = new QWidget(this);
     bar->setObjectName("akHeader");
-    bar->setFixedHeight(ui::scaled_px(42));
+    bar->setFixedHeight(fincept::ui::scaled_px(42));
 
     auto* hl = new QHBoxLayout(bar);
     hl->setContentsMargins(16, 0, 16, 0);
@@ -300,7 +300,7 @@ QWidget* AkShareScreen::create_source_grid() {
 
     auto* scroll = new QScrollArea;
     scroll->setWidgetResizable(true);
-    scroll->setFixedHeight(ui::scaled_px(80));
+    scroll->setFixedHeight(fincept::ui::scaled_px(80));
     scroll->setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
     scroll->setVerticalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
 
@@ -377,7 +377,7 @@ QWidget* AkShareScreen::create_endpoint_panel() {
 QWidget* AkShareScreen::create_params_panel() {
     auto* panel = new QWidget(this);
     panel->setObjectName("akParamsPanel");
-    panel->setFixedHeight(ui::scaled_px(38));
+    panel->setFixedHeight(fincept::ui::scaled_px(38));
 
     auto* hl = new QHBoxLayout(panel);
     hl->setContentsMargins(12, 4, 12, 4);
@@ -388,7 +388,7 @@ QWidget* AkShareScreen::create_params_panel() {
     sym_label_->setObjectName("akParamLabel");
     param_symbol_ = new QLineEdit("000001");
     param_symbol_->setObjectName("akParamInput");
-    param_symbol_->setFixedWidth(ui::scaled_px(90));
+    param_symbol_->setFixedWidth(fincept::ui::scaled_px(90));
     param_symbol_->setAccessibleName(tr("Symbol parameter"));
     connect(param_symbol_, &QLineEdit::returnPressed, this, &AkShareScreen::on_execute);
 
@@ -398,7 +398,7 @@ QWidget* AkShareScreen::create_params_panel() {
     param_start_ = new QLineEdit;
     param_start_->setObjectName("akParamInput");
     param_start_->setPlaceholderText("YYYY-MM-DD");
-    param_start_->setFixedWidth(ui::scaled_px(100));
+    param_start_->setFixedWidth(fincept::ui::scaled_px(100));
 
     // End date
     end_label_ = new QLabel(tr("END"));
@@ -406,14 +406,14 @@ QWidget* AkShareScreen::create_params_panel() {
     param_end_ = new QLineEdit;
     param_end_->setObjectName("akParamInput");
     param_end_->setPlaceholderText("YYYY-MM-DD");
-    param_end_->setFixedWidth(ui::scaled_px(100));
+    param_end_->setFixedWidth(fincept::ui::scaled_px(100));
 
     // Period
     period_label_ = new QLabel(tr("PERIOD"));
     period_label_->setObjectName("akParamLabel");
     param_period_ = new QComboBox;
     param_period_->addItems({"daily", "weekly", "monthly"});
-    param_period_->setFixedWidth(ui::scaled_px(90));
+    param_period_->setFixedWidth(fincept::ui::scaled_px(90));
     // Not wired: AKShare endpoints take `period` positionally per-function, so a
     // generic pass-through is unsafe. Disable rather than pretend it filters.
     param_period_->setEnabled(false);
@@ -423,7 +423,7 @@ QWidget* AkShareScreen::create_params_panel() {
     exec_btn_ = new QPushButton(tr("EXECUTE"));
     exec_btn_->setObjectName("akExecBtn");
     exec_btn_->setCursor(Qt::PointingHandCursor);
-    exec_btn_->setFixedWidth(ui::scaled_px(80));
+    exec_btn_->setFixedWidth(fincept::ui::scaled_px(80));
     connect(exec_btn_, &QPushButton::clicked, this, &AkShareScreen::on_execute);
 
     hl->addWidget(sym_label_);
@@ -466,7 +466,7 @@ QWidget* AkShareScreen::create_data_panel() {
 
     // Toolbar row
     auto* toolbar = new QWidget(this);
-    toolbar->setFixedHeight(ui::scaled_px(30));
+    toolbar->setFixedHeight(fincept::ui::scaled_px(30));
     auto* tbl = new QHBoxLayout(toolbar);
     tbl->setContentsMargins(12, 0, 12, 0);
     tbl->setSpacing(8);
@@ -481,13 +481,13 @@ QWidget* AkShareScreen::create_data_panel() {
     view_toggle_btn_ = new QPushButton(tr("JSON"));
     view_toggle_btn_->setObjectName("akViewToggle");
     view_toggle_btn_->setCursor(Qt::PointingHandCursor);
-    view_toggle_btn_->setFixedWidth(ui::scaled_px(50));
+    view_toggle_btn_->setFixedWidth(fincept::ui::scaled_px(50));
     connect(view_toggle_btn_, &QPushButton::clicked, this, &AkShareScreen::on_view_toggle);
 
     refresh_btn_ = new QPushButton(tr("REFRESH"));
     refresh_btn_->setObjectName("akRefreshBtn");
     refresh_btn_->setCursor(Qt::PointingHandCursor);
-    refresh_btn_->setFixedWidth(ui::scaled_px(70));
+    refresh_btn_->setFixedWidth(fincept::ui::scaled_px(70));
     refresh_btn_->setEnabled(false);
     connect(refresh_btn_, &QPushButton::clicked, this, &AkShareScreen::on_refresh);
 
@@ -525,7 +525,7 @@ QWidget* AkShareScreen::create_data_panel() {
 QWidget* AkShareScreen::create_status_bar() {
     auto* bar = new QWidget(this);
     bar->setObjectName("akStatusBar");
-    bar->setFixedHeight(ui::scaled_px(26));
+    bar->setFixedHeight(fincept::ui::scaled_px(26));
 
     auto* hl = new QHBoxLayout(bar);
     hl->setContentsMargins(16, 0, 16, 0);
@@ -696,7 +696,7 @@ void AkShareScreen::populate_endpoint_list(const QJsonObject& result) {
             header->setForeground(QColor(colors::AMBER()));
             auto f = header->font();
             f.setBold(true);
-            f.setPointSize(8);
+            f.setPointSize(fincept::ui::scaled_px(8));
             header->setFont(f);
             endpoint_list_->addItem(header);
 

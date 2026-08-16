@@ -104,7 +104,7 @@ void LockPanel::build_ui() {
     // Head
     auto* head = new QWidget(this);
     head->setObjectName(QStringLiteral("lockPanelHead"));
-    head->setFixedHeight(ui::scaled_px(34));
+    head->setFixedHeight(fincept::ui::scaled_px(34));
     auto* hl = new QHBoxLayout(head);
     hl->setContentsMargins(12, 0, 12, 0);
     hl->setSpacing(8);
@@ -134,7 +134,7 @@ void LockPanel::build_ui() {
         col_l->addWidget(amount_caption_);
         amount_input_ = new QLineEdit(body);
         amount_input_->setObjectName(QStringLiteral("lockPanelInput"));
-        amount_input_->setFixedHeight(ui::scaled_px(34));
+        amount_input_->setFixedHeight(fincept::ui::scaled_px(34));
         amount_input_->setPlaceholderText(QStringLiteral("0"));
         auto* validator = new QDoubleValidator(0.0, 1e12, 6, this);
         validator->setNotation(QDoubleValidator::StandardNotation);
@@ -149,15 +149,15 @@ void LockPanel::build_ui() {
         col_t->addWidget(token_caption_);
         token_chip_ = new QLabel(tr("$FNCPT"), body);
         token_chip_->setObjectName(QStringLiteral("lockPanelTokenChip"));
-        token_chip_->setFixedHeight(ui::scaled_px(34));
+        token_chip_->setFixedHeight(fincept::ui::scaled_px(34));
         token_chip_->setAlignment(Qt::AlignCenter);
-        token_chip_->setMinimumWidth(ui::scaled_px(80));
+        token_chip_->setMinimumWidth(fincept::ui::scaled_px(80));
         col_t->addWidget(token_chip_);
         row->addLayout(col_t);
 
         max_button_ = new QPushButton(tr("MAX"), body);
         max_button_->setObjectName(QStringLiteral("lockPanelButton"));
-        max_button_->setFixedHeight(ui::scaled_px(34));
+        max_button_->setFixedHeight(fincept::ui::scaled_px(34));
         max_button_->setCursor(Qt::PointingHandCursor);
         row->addWidget(max_button_);
         bl->addLayout(row);
@@ -243,7 +243,7 @@ void LockPanel::build_ui() {
         status_label_->setObjectName(QStringLiteral("lockPanelMeta"));
         lock_button_ = new QPushButton(tr("LOCK"), body);
         lock_button_->setObjectName(QStringLiteral("lockPanelPrimaryButton"));
-        lock_button_->setFixedHeight(ui::scaled_px(34));
+        lock_button_->setFixedHeight(fincept::ui::scaled_px(34));
         lock_button_->setCursor(Qt::PointingHandCursor);
         lock_button_->setEnabled(false);
         row->addWidget(status_label_, 1);
@@ -294,47 +294,47 @@ void LockPanel::apply_theme() {
     const QString font = font_stack();
 
     const QString ss =
-        QStringLiteral("QWidget#lockPanel { background:%1; }"
+        QString("QWidget#lockPanel { background:%1; }"
                        "QWidget#lockPanelHead { background:%2; border-bottom:1px solid %3; }"
-                       "QLabel#lockPanelTitle { color:%4; font-family:%5; font-size:11px;"
+                       "QLabel#lockPanelTitle { color:%4; font-family:%5; font-size:" + fincept::ui::fs(11) + ";"
                        "  font-weight:700; letter-spacing:1.4px; background:transparent; }"
-                       "QLabel#lockPanelHeadCaption { color:%6; font-family:%5; font-size:10px;"
+                       "QLabel#lockPanelHeadCaption { color:%6; font-family:%5; font-size:" + fincept::ui::fs(10) + ";"
                        "  font-weight:600; letter-spacing:0.8px; background:transparent; }"
                        "QWidget#lockPanelBody { background:%1; }"
-                       "QLabel#lockPanelCaption { color:%6; font-family:%5; font-size:9px;"
+                       "QLabel#lockPanelCaption { color:%6; font-family:%5; font-size:" + fincept::ui::fs(9) + ";"
                        "  font-weight:700; letter-spacing:1.4px; background:transparent; }"
-                       "QLabel#lockPanelMeta { color:%6; font-family:%5; font-size:10px;"
+                       "QLabel#lockPanelMeta { color:%6; font-family:%5; font-size:" + fincept::ui::fs(10) + ";"
                        "  background:transparent; }"
                        "QLineEdit#lockPanelInput { background:%2; color:%7; border:1px solid %3;"
-                       "  font-family:%5; font-size:16px; padding:0 8px; }"
+                       "  font-family:%5; font-size:" + fincept::ui::fs(16) + "; padding:0 8px; }"
                        "QLineEdit#lockPanelInput:focus { border-color:%4; }"
                        "QLabel#lockPanelTokenChip { background:%8; color:%4; border:1px solid %3;"
-                       "  font-family:%5; font-size:13px; font-weight:700; letter-spacing:1.2px; }"
+                       "  font-family:%5; font-size:" + fincept::ui::fs(13) + "; font-weight:700; letter-spacing:1.2px; }"
 
                        "QRadioButton#lockPanelDurationRadio { color:%7; font-family:%5;"
-                       "  font-size:11px; font-weight:700; letter-spacing:1px;"
+                       "  font-size:" + fincept::ui::fs(11) + "; font-weight:700; letter-spacing:1px;"
                        "  background:transparent; padding:6px 10px; border:1px solid %3; }"
                        "QRadioButton#lockPanelDurationRadio:checked { color:%4; border-color:%12;"
                        "  background:rgba(217,119,6,0.10); }"
                        "QRadioButton#lockPanelDurationRadio::indicator { width:0; height:0; }"
 
                        "QFrame#lockPanelPreviewBlock { background:%8; border:1px solid %3; }"
-                       "QLabel#lockPanelPreviewValue { color:%7; font-family:%5; font-size:11px;"
+                       "QLabel#lockPanelPreviewValue { color:%7; font-family:%5; font-size:" + fincept::ui::fs(11) + ";"
                        "  background:transparent; }"
 
                        "QFrame#lockPanelErrorStrip { background:rgba(220,38,38,0.10);"
                        "  border:1px solid %9; }"
-                       "QLabel#lockPanelErrorIcon { color:%9; font-family:%5; font-size:13px;"
+                       "QLabel#lockPanelErrorIcon { color:%9; font-family:%5; font-size:" + fincept::ui::fs(13) + ";"
                        "  font-weight:700; background:transparent; }"
-                       "QLabel#lockPanelErrorText { color:%9; font-family:%5; font-size:11px;"
+                       "QLabel#lockPanelErrorText { color:%9; font-family:%5; font-size:" + fincept::ui::fs(11) + ";"
                        "  background:transparent; }"
 
                        "QPushButton#lockPanelButton { background:%8; color:%6; border:1px solid %3;"
-                       "  font-family:%5; font-size:11px; font-weight:700; letter-spacing:1px;"
+                       "  font-family:%5; font-size:" + fincept::ui::fs(11) + "; font-weight:700; letter-spacing:1px;"
                        "  padding:0 14px; }"
                        "QPushButton#lockPanelButton:hover { background:%10; color:%7; border-color:%11; }"
                        "QPushButton#lockPanelPrimaryButton { background:rgba(217,119,6,0.10); color:%4;"
-                       "  border:1px solid %12; font-family:%5; font-size:12px; font-weight:700;"
+                       "  border:1px solid %12; font-family:%5; font-size:" + fincept::ui::fs(12) + "; font-weight:700;"
                        "  letter-spacing:1.5px; padding:0 18px; }"
                        "QPushButton#lockPanelPrimaryButton:hover { background:%4; color:%1; }"
                        "QPushButton#lockPanelPrimaryButton:disabled { background:%8; color:%6;"

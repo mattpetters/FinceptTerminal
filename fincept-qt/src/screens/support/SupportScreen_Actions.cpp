@@ -181,12 +181,12 @@ void SupportScreen::rebuild_ticket_rows() {
             // Top: subject + status dot
             auto* top = new QHBoxLayout;
             auto* sdot = lbl("●", status_color(status), 9);
-            sdot->setFixedWidth(ui::scaled_px(14));
+            sdot->setFixedWidth(fincept::ui::scaled_px(14));
             top->addWidget(sdot);
             auto* subj = lbl(subject, ui::colors::TEXT_PRIMARY(), 12, true);
             subj->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Preferred);
             // Elide long subjects
-            subj->setMaximumWidth(ui::scaled_px(220));
+            subj->setMaximumWidth(fincept::ui::scaled_px(220));
             top->addWidget(subj, 1);
 
             if (is_demo) {
@@ -209,7 +209,7 @@ void SupportScreen::rebuild_ticket_rows() {
 
             // Wrap in QPushButton for click
             auto* btn = new QPushButton;
-            btn->setFixedHeight(ui::scaled_px(66));
+            btn->setFixedHeight(fincept::ui::scaled_px(66));
             btn->setStyleSheet(QString("QPushButton { background:transparent; border:none;"
                                        " border-bottom:1px solid %1; padding:0; text-align:left; }"
                                        "QPushButton:hover { background:%2; }")
@@ -240,7 +240,7 @@ void SupportScreen::rebuild_ticket_rows() {
                 detail_subject_lbl_->setText(sub_c);
 
                 detail_status_lbl_->setText(" " + status_label(st_c) + " ");
-                detail_status_lbl_->setStyleSheet(QString("background:%1;color:%2;font-size:10px;font-weight:700;"
+                detail_status_lbl_->setStyleSheet(QString("background:%1;color:%2;font-size:" + fincept::ui::fs(10) + ";font-weight:700;"
                                                           "padding:0 10px;letter-spacing:0.5px;%3")
                                                       .arg(status_color(st_c), ui::colors::BG_BASE(), MF));
 

@@ -44,7 +44,7 @@ AlphaArenaScreen::AlphaArenaScreen(QWidget* parent) : QWidget(parent) {
     disclaimer_ = new QLabel(tr("⚠ LIVE MODE — orders are sent to Hyperliquid with real funds. "
                                 "Past performance ≠ future results. Not financial advice."));
     disclaimer_->setStyleSheet("background:#5C1F1F;color:#FFD;padding:4px 12px;font-weight:700;"
-                               "font-size:11px;");
+                               "font-size:" + fincept::ui::fs(11) + ";");
     disclaimer_->hide();
     root->addWidget(disclaimer_);
 
@@ -65,23 +65,23 @@ AlphaArenaScreen::AlphaArenaScreen(QWidget* parent) : QWidget(parent) {
 
 QWidget* AlphaArenaScreen::build_header() {
     auto* hdr = new QWidget;
-    hdr->setFixedHeight(ui::scaled_px(38));
+    hdr->setFixedHeight(fincept::ui::scaled_px(38));
     hdr->setStyleSheet("background:#141414;border-bottom:1px solid #2A2A2A;");
     auto* h = new QHBoxLayout(hdr);
     h->setContentsMargins(10, 0, 10, 0);
     h->setSpacing(8);
     auto* title = new QLabel(tr("ALPHA ARENA"));
-    title->setStyleSheet("color:#FF8800;font-weight:700;font-size:12px;border:none;");
+    title->setStyleSheet("color:#FF8800;font-weight:700;font-size:" + fincept::ui::fs(12) + ";border:none;");
     h->addWidget(title);
     venue_badge_ = new QLabel(tr("PAPER"));
     status_badge_ = new QLabel(tr("IDLE"));
     round_label_ = new QLabel(tr("ROUND 0"));
     countdown_label_ = new QLabel(QStringLiteral("--"));
     for (auto* b : {venue_badge_, status_badge_})
-        b->setStyleSheet("background:#222;color:#888;padding:1px 7px;font-weight:700;font-size:10px;");
-    round_label_->setStyleSheet("color:#BBB;font-size:11px;border:none;"
+        b->setStyleSheet("background:#222;color:#888;padding:1px 7px;font-weight:700;font-size:" + fincept::ui::fs(10) + ";");
+    round_label_->setStyleSheet("color:#BBB;font-size:" + fincept::ui::fs(11) + ";border:none;"
                                 "font-family:'Consolas','Courier New',monospace;");
-    countdown_label_->setStyleSheet("color:#888;font-size:11px;border:none;"
+    countdown_label_->setStyleSheet("color:#888;font-size:" + fincept::ui::fs(11) + ";border:none;"
                                     "font-family:'Consolas','Courier New',monospace;");
     h->addWidget(venue_badge_);
     h->addWidget(status_badge_);
@@ -89,7 +89,7 @@ QWidget* AlphaArenaScreen::build_header() {
     h->addWidget(countdown_label_);
     h->addStretch(1);
     switcher_ = new QComboBox;
-    switcher_->setMinimumWidth(ui::scaled_px(180));
+    switcher_->setMinimumWidth(fincept::ui::scaled_px(180));
     connect(switcher_, &QComboBox::activated, this,
             [this](int idx) { show_competition(switcher_->itemData(idx).toString()); });
     h->addWidget(switcher_);
@@ -127,7 +127,7 @@ QWidget* AlphaArenaScreen::build_header() {
     auto* new_btn = new QPushButton(tr("+ NEW"));
     new_btn->setStyleSheet("background:#FF8800;color:#000;font-weight:700;");
     for (auto* b : {pause_btn_, force_btn_, kill_btn_, new_btn})
-        b->setFixedHeight(ui::scaled_px(24));
+        b->setFixedHeight(fincept::ui::scaled_px(24));
     connect(new_btn, &QPushButton::clicked, this, &AlphaArenaScreen::on_new_competition);
     for (auto* b : {pause_btn_, force_btn_, kill_btn_, new_btn})
         h->addWidget(b);
@@ -138,7 +138,7 @@ QWidget* AlphaArenaScreen::build_header() {
 // + inline cadence editor (right: CADENCE [spin]s ✓).
 QWidget* AlphaArenaScreen::build_ticker_strip() {
     auto* strip = new QWidget;
-    strip->setFixedHeight(ui::scaled_px(24));
+    strip->setFixedHeight(fincept::ui::scaled_px(24));
     strip->setStyleSheet("background:#0D0D0D;border-bottom:1px solid #2A2A2A;");
     auto* h = new QHBoxLayout(strip);
     h->setContentsMargins(10, 0, 10, 0);
@@ -146,25 +146,25 @@ QWidget* AlphaArenaScreen::build_ticker_strip() {
 
     ticker_ = new QLabel(QStringLiteral("--"));
     ticker_->setTextFormat(Qt::RichText);
-    ticker_->setStyleSheet("color:#777;font-size:11px;border:none;"
+    ticker_->setStyleSheet("color:#777;font-size:" + fincept::ui::fs(11) + ";border:none;"
                            "font-family:'Consolas','Courier New',monospace;");
     h->addWidget(ticker_, 1);
 
     auto* cad = new QLabel(tr("CADENCE"));
-    cad->setStyleSheet("color:#777;font-size:10px;font-weight:700;border:none;");
+    cad->setStyleSheet("color:#777;font-size:" + fincept::ui::fs(10) + ";font-weight:700;border:none;");
     h->addWidget(cad);
     cadence_spin_ = new QSpinBox;
     cadence_spin_->setRange(60, 3600);
     cadence_spin_->setValue(180);
     cadence_spin_->setSuffix(QStringLiteral("s"));
-    cadence_spin_->setFixedHeight(ui::scaled_px(18));
+    cadence_spin_->setFixedHeight(fincept::ui::scaled_px(18));
     cadence_spin_->setToolTip(tr("Round cadence (60–3600 seconds)"));
-    cadence_spin_->setStyleSheet("QSpinBox{background:#141414;color:#DDD;border:1px solid #2A2A2A;font-size:11px;"
+    cadence_spin_->setStyleSheet("QSpinBox{background:#141414;color:#DDD;border:1px solid #2A2A2A;font-size:" + fincept::ui::fs(11) + ";"
                                  " padding:0 2px;font-family:'Consolas','Courier New',monospace;}");
     h->addWidget(cadence_spin_);
     auto* apply = new QPushButton(QStringLiteral("✓"));
     apply->setToolTip(tr("Apply cadence to the running competition"));
-    apply->setFixedSize(ui::scaled_px(20), ui::scaled_px(18));
+    apply->setFixedSize(fincept::ui::scaled_px(20), fincept::ui::scaled_px(18));
     apply->setCursor(Qt::PointingHandCursor);
     apply->setStyleSheet("QPushButton{background:#222;color:#FF8800;border:1px solid #2A2A2A;"
                          "font-weight:700;padding:0;}QPushButton:hover{background:#2A2A2A;}");
@@ -182,14 +182,14 @@ QWidget* AlphaArenaScreen::build_empty_state() {
     v->addStretch(2);
     auto* big = new QLabel(tr("ALPHA ARENA"));
     big->setAlignment(Qt::AlignCenter);
-    big->setStyleSheet("color:#FF8800;font-size:28px;font-weight:800;");
+    big->setStyleSheet("color:#FF8800;font-size:" + fincept::ui::fs(28) + ";font-weight:800;");
     auto* sub = new QLabel(tr("Pit LLMs against each other in a live crypto trading competition.\n"
                               "Real Hyperliquid market data · paper money · any provider, or free with Ollama."));
     sub->setAlignment(Qt::AlignCenter);
-    sub->setStyleSheet("color:#999;font-size:13px;");
+    sub->setStyleSheet("color:#999;font-size:" + fincept::ui::fs(13) + ";");
     auto* cta = new QPushButton(tr("+  NEW COMPETITION"));
-    cta->setFixedSize(ui::scaled_px(260), ui::scaled_px(44));
-    cta->setStyleSheet("background:#FF8800;color:#000;font-weight:800;font-size:14px;");
+    cta->setFixedSize(fincept::ui::scaled_px(260), fincept::ui::scaled_px(44));
+    cta->setStyleSheet("background:#FF8800;color:#000;font-weight:800;font-size:" + fincept::ui::fs(14) + ";");
     connect(cta, &QPushButton::clicked, this, &AlphaArenaScreen::on_new_competition);
     v->addWidget(big);
     v->addWidget(sub);
@@ -417,8 +417,8 @@ void AlphaArenaScreen::show_competition(const QString& id) {
     last_mids_.clear(); // fresh ticker baseline for the new competition
     venue_badge_->setText(comp.value().live_mode ? tr("HYPERLIQUID • LIVE") : tr("PAPER"));
     venue_badge_->setStyleSheet(comp.value().live_mode
-                                    ? "background:#5C1F1F;color:#FFD;padding:1px 7px;font-weight:700;font-size:10px;"
-                                    : "background:#222;color:#0F0;padding:1px 7px;font-weight:700;font-size:10px;");
+                                    ? "background:#5C1F1F;color:#FFD;padding:1px 7px;font-weight:700;font-size:" + fincept::ui::fs(10) + ";"
+                                    : "background:#222;color:#0F0;padding:1px 7px;font-weight:700;font-size:" + fincept::ui::fs(10) + ";");
     update_badges(comp.value().status);
     refresh_dashboard();
     reload_competitions();
@@ -561,10 +561,10 @@ void AlphaArenaScreen::on_new_competition() {
 void AlphaArenaScreen::update_badges(const QString& status) {
     status_badge_->setText(status.isEmpty() ? tr("IDLE") : status.toUpper());
     if (status == QLatin1String("running")) {
-        status_badge_->setStyleSheet("background:#0A4A18;color:#0F0;padding:1px 7px;font-weight:700;font-size:10px;");
+        status_badge_->setStyleSheet("background:#0A4A18;color:#0F0;padding:1px 7px;font-weight:700;font-size:" + fincept::ui::fs(10) + ";");
         pause_btn_->setText(tr("⏸ PAUSE"));
     } else {
-        status_badge_->setStyleSheet("background:#222;color:#888;padding:1px 7px;font-weight:700;font-size:10px;");
+        status_badge_->setStyleSheet("background:#222;color:#888;padding:1px 7px;font-weight:700;font-size:" + fincept::ui::fs(10) + ";");
         pause_btn_->setText(tr("▶ RESUME"));
     }
 }

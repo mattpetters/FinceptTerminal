@@ -97,7 +97,7 @@ void QuantModulePanel::display_factor_discovery_result(const QString& command, c
             auto* lbl = new QLabel("⚠ " + warning);
             lbl->setWordWrap(true);
             lbl->setStyleSheet(
-                QString("color:%1; font-size:11px; padding:8px 10px; background:%2; border-left:3px solid %3;")
+                QString("color:%1; font-size:" + fincept::ui::fs(11) + "; padding:8px 10px; background:%2; border-left:3px solid %3;")
                     .arg(ui::colors::TEXT_PRIMARY(), ui::colors::BG_SURFACE(), ui::colors::WARNING()));
             results_layout_->addWidget(lbl);
         }
@@ -113,7 +113,7 @@ void QuantModulePanel::display_factor_discovery_result(const QString& command, c
                 text += tr(" … +%1 more").arg(names.size() - show);
             auto* lbl = new QLabel(text);
             lbl->setWordWrap(true);
-            lbl->setStyleSheet(QString("color:%1; font-family:'Courier New'; font-size:10px;"
+            lbl->setStyleSheet(QString("color:%1; font-family:'Courier New'; font-size:" + fincept::ui::fs(10) + ";"
                                        "padding:6px 10px; background:%2; border-left:3px solid %3;")
                                    .arg(ui::colors::TEXT_SECONDARY(), ui::colors::BG_SURFACE(), accent));
             results_layout_->addWidget(lbl);
@@ -371,7 +371,7 @@ void QuantModulePanel::display_model_library_result(const QString& command, cons
                 lst << v.toString();
             auto* lbl = new QLabel(tr("Handlers: %1").arg(lst.join(", ")));
             lbl->setWordWrap(true);
-            lbl->setStyleSheet(QString("color:%1; font-family:'Courier New'; font-size:10px;"
+            lbl->setStyleSheet(QString("color:%1; font-family:'Courier New'; font-size:" + fincept::ui::fs(10) + ";"
                                        "padding:6px 10px; background:%2; border-left:3px solid %3;")
                                    .arg(ui::colors::TEXT_SECONDARY(), ui::colors::BG_SURFACE(), accent));
             results_layout_->addWidget(lbl);
@@ -503,7 +503,7 @@ void QuantModulePanel::display_live_signals_result(const QString& command, const
             auto* lbl = new QLabel("⚠ " + warning);
             lbl->setWordWrap(true);
             lbl->setStyleSheet(
-                QString("color:%1; font-size:11px; padding:8px 10px; background:%2; border-left:3px solid %3;")
+                QString("color:%1; font-size:" + fincept::ui::fs(11) + "; padding:8px 10px; background:%2; border-left:3px solid %3;")
                     .arg(ui::colors::TEXT_PRIMARY(), ui::colors::BG_SURFACE(), ui::colors::WARNING()));
             results_layout_->addWidget(lbl);
         }
@@ -518,7 +518,7 @@ void QuantModulePanel::display_live_signals_result(const QString& command, const
                 text += tr(" … +%1 more").arg(names.size() - show);
             auto* lbl = new QLabel(text);
             lbl->setWordWrap(true);
-            lbl->setStyleSheet(QString("color:%1; font-family:'Courier New'; font-size:10px;"
+            lbl->setStyleSheet(QString("color:%1; font-family:'Courier New'; font-size:" + fincept::ui::fs(10) + ";"
                                        "padding:6px 10px; background:%2; border-left:3px solid %3;")
                                    .arg(ui::colors::TEXT_SECONDARY(), ui::colors::BG_SURFACE(), accent));
             results_layout_->addWidget(lbl);

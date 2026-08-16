@@ -277,7 +277,7 @@ static QPushButton* make_cta_card(const QString& glyph, const QString& title, co
                                   QLabel** out_subtitle = nullptr) {
     auto* btn = new QPushButton(parent);
     btn->setCursor(Qt::PointingHandCursor);
-    btn->setFixedSize(ui::scaled_px(220), ui::scaled_px(140));
+    btn->setFixedSize(fincept::ui::scaled_px(220), fincept::ui::scaled_px(140));
     btn->setObjectName("pfCtaCard");
     btn->setProperty("accent", accent_hex);
     // Square corners — DESIGN_SYSTEM rule 9.1 forbids border-radius.
@@ -293,13 +293,13 @@ static QPushButton* make_cta_card(const QString& glyph, const QString& title, co
     v->setAlignment(Qt::AlignTop | Qt::AlignLeft);
 
     auto* icon = new QLabel(glyph);
-    icon->setStyleSheet(QString("color:%1; font-size:22px; background:transparent; border:none;").arg(accent_hex));
+    icon->setStyleSheet(QString("color:%1; font-size:" + fincept::ui::fs(22) + "; background:transparent; border:none;").arg(accent_hex));
     v->addWidget(icon);
 
     v->addSpacing(4);
 
     auto* h = new QLabel(title);
-    h->setStyleSheet(QString("color:%1; font-size:13px; font-weight:700; letter-spacing:0.5px;"
+    h->setStyleSheet(QString("color:%1; font-size:" + fincept::ui::fs(13) + "; font-weight:700; letter-spacing:0.5px;"
                              " background:transparent; border:none;")
                          .arg(ui::colors::TEXT_PRIMARY()));
     v->addWidget(h);
@@ -308,7 +308,7 @@ static QPushButton* make_cta_card(const QString& glyph, const QString& title, co
 
     auto* p = new QLabel(subtitle);
     p->setWordWrap(true);
-    p->setStyleSheet(QString("color:%1; font-size:11px; line-height:1.4; background:transparent; border:none;")
+    p->setStyleSheet(QString("color:%1; font-size:" + fincept::ui::fs(11) + "; line-height:1.4; background:transparent; border:none;")
                          .arg(ui::colors::TEXT_TERTIARY()));
     v->addWidget(p);
     if (out_subtitle)
@@ -345,19 +345,19 @@ QWidget* PortfolioScreen::build_empty_state() {
 
     auto* accent_dot = new QLabel("\u25C6"); // diamond
     accent_dot->setAlignment(Qt::AlignCenter);
-    accent_dot->setStyleSheet(QString("color:%1; font-size:14px; letter-spacing:4px;").arg(ui::colors::AMBER()));
+    accent_dot->setStyleSheet(QString("color:%1; font-size:" + fincept::ui::fs(14) + "; letter-spacing:4px;").arg(ui::colors::AMBER()));
     layout->addWidget(accent_dot);
 
     empty_title_label_ = new QLabel(tr("PORTFOLIO WORKSPACE"));
     empty_title_label_->setAlignment(Qt::AlignCenter);
     empty_title_label_->setStyleSheet(
-        QString("color:%1; font-size:18px; font-weight:700; letter-spacing:2px;").arg(ui::colors::TEXT_PRIMARY()));
+        QString("color:%1; font-size:" + fincept::ui::fs(18) + "; font-weight:700; letter-spacing:2px;").arg(ui::colors::TEXT_PRIMARY()));
     layout->addWidget(empty_title_label_);
 
     empty_sub_label_ = new QLabel(tr("Create, import, or explore a sample portfolio to get started."));
     empty_sub_label_->setAlignment(Qt::AlignCenter);
     empty_sub_label_->setStyleSheet(
-        QString("color:%1; font-size:12px; letter-spacing:0.2px;").arg(ui::colors::TEXT_SECONDARY()));
+        QString("color:%1; font-size:" + fincept::ui::fs(12) + "; letter-spacing:0.2px;").arg(ui::colors::TEXT_SECONDARY()));
     layout->addWidget(empty_sub_label_);
 
     layout->addSpacing(24);
@@ -445,7 +445,7 @@ QWidget* PortfolioScreen::build_loading_state() {
     loading_label_ = new QLabel(tr("Loading portfolio data…"));
     loading_label_->setAlignment(Qt::AlignCenter);
     loading_label_->setStyleSheet(
-        QString("color:%1; font-size:11px; font-weight:600; letter-spacing:0.8px;").arg(ui::colors::AMBER()));
+        QString("color:%1; font-size:" + fincept::ui::fs(11) + "; font-weight:600; letter-spacing:0.8px;").arg(ui::colors::AMBER()));
     outer->addWidget(loading_label_);
 
     // Pulsing opacity animation for the skeleton group (subtle, ≤20 fps per P9)
@@ -563,7 +563,7 @@ QWidget* PortfolioScreen::build_main_view() {
     top_split->setStretchFactor(0, 0); // heatmap fixed-ish (200-240 via setMin/MaxWidth)
     top_split->setStretchFactor(1, 7); // chart takes the lion's share
     top_split->setStretchFactor(2, 3); // sector ~30% of remaining
-    sector_panel_->setMinimumWidth(ui::scaled_px(280));
+    sector_panel_->setMinimumWidth(fincept::ui::scaled_px(280));
     // Initial pixel sizes — splitter respects min/max so heatmap clamps to 220
     // even if we ask for 500. Without setSizes the splitter sometimes gives
     // the chart 100% on first paint until a layout tick fires.
@@ -592,18 +592,18 @@ QWidget* PortfolioScreen::build_main_view() {
     // Count badge — square hairline rectangle.
     positions_count_label_ = new QLabel("0");
     positions_count_label_->setAlignment(Qt::AlignCenter);
-    positions_count_label_->setMinimumWidth(ui::scaled_px(22));
-    positions_count_label_->setFixedHeight(ui::scaled_px(16));
+    positions_count_label_->setMinimumWidth(fincept::ui::scaled_px(22));
+    positions_count_label_->setFixedHeight(fincept::ui::scaled_px(16));
     positions_count_label_->setStyleSheet(
         QString("color:%1; background:%2; border:1px solid %3;"
-                "  font-size:10px; font-weight:700; padding:0 6px;")
+                "  font-size:" + fincept::ui::fs(10) + "; font-weight:700; padding:0 6px;")
             .arg(ui::colors::TEXT_SECONDARY(), ui::colors::BG_RAISED(), ui::colors::BORDER_DIM()));
     header_hl->addWidget(positions_count_label_);
 
     // Filter field — right-aligned, framed so it reads as an input. Square (rule 9.1).
     auto* filter_wrap = new QWidget(this);
-    filter_wrap->setFixedHeight(ui::scaled_px(22));
-    filter_wrap->setMinimumWidth(ui::scaled_px(200));
+    filter_wrap->setFixedHeight(fincept::ui::scaled_px(22));
+    filter_wrap->setMinimumWidth(fincept::ui::scaled_px(200));
     filter_wrap->setObjectName("pfFilterWrap");
     filter_wrap->setStyleSheet(QString("#pfFilterWrap { background:%1; border:1px solid %2; }"
                                        "#pfFilterWrap:focus-within { border-color:%3; }")
@@ -614,14 +614,14 @@ QWidget* PortfolioScreen::build_main_view() {
 
     auto* filter_icon = new QLabel("\u2315"); // ⌕ search glyph
     filter_icon->setStyleSheet(
-        QString("color:%1; font-size:12px; background:transparent; border:none;").arg(ui::colors::TEXT_TERTIARY()));
+        QString("color:%1; font-size:" + fincept::ui::fs(12) + "; background:transparent; border:none;").arg(ui::colors::TEXT_TERTIARY()));
     filter_hl->addWidget(filter_icon);
 
     positions_filter_edit_ = new QLineEdit;
     positions_filter_edit_->setPlaceholderText(tr("Filter positions…"));
     positions_filter_edit_->setStyleSheet(
         QString("QLineEdit { background:transparent; color:%1; border:none;"
-                "  font-size:11px; font-family:%2; }"
+                "  font-size:" + fincept::ui::fs(11) + "; font-family:%2; }"
                 "QLineEdit:focus { color:%3; }")
             .arg(ui::colors::TEXT_SECONDARY(), ui::fonts::DATA_FAMILY, ui::colors::TEXT_PRIMARY()));
     filter_hl->addWidget(positions_filter_edit_, 1);
@@ -676,7 +676,7 @@ QWidget* PortfolioScreen::build_main_view() {
     // Guarantee the positions table is tall enough to read several rows even on
     // shorter windows (it still expands to fill the 60% stretch when space
     // allows). The table itself shows a vertical scrollbar as-needed.
-    blotter_->setMinimumHeight(ui::scaled_px(300));
+    blotter_->setMinimumHeight(fincept::ui::scaled_px(300));
     blotter_layout->addWidget(blotter_, 1);
 
     root_layout->addWidget(blotter_section, 60); // 60% of vertical space
@@ -685,7 +685,7 @@ QWidget* PortfolioScreen::build_main_view() {
     // Sits at the bottom of the main view, full-width. Defaults open at 140px;
     // user can collapse via the chevron in its header.
     txn_panel_ = new PortfolioTxnPanel;
-    txn_panel_->setFixedHeight(ui::scaled_px(240));
+    txn_panel_->setFixedHeight(fincept::ui::scaled_px(240));
     root_layout->addWidget(txn_panel_);
     connect(txn_panel_, &PortfolioTxnPanel::collapse_toggled, this, [this](bool collapsed) {
         // Header is 30px, table content is the rest. When collapsed, shrink

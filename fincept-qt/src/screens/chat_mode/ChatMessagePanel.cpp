@@ -22,21 +22,21 @@ static constexpr const char* FONT = "'Consolas','Courier New',monospace";
 
 static QString user_bubble_ss() {
     return QString("background:rgba(120,53,15,0.35);color:%1;border:1px solid rgba(217,119,6,0.2);"
-                   "border-radius:0px;padding:8px 12px;font-size:14px;"
+                   "border-radius:0px;padding:8px 12px;font-size:" + fincept::ui::fs(14) + ";"
                    "font-family:'Consolas','Courier New',monospace;")
         .arg(ui::colors::TEXT_PRIMARY());
 }
 
 static QString ai_bubble_ss() {
     return QString("background:%1;color:%2;border:1px solid %3;"
-                   "border-radius:0px;padding:8px 12px;font-size:14px;"
+                   "border-radius:0px;padding:8px 12px;font-size:" + fincept::ui::fs(14) + ";"
                    "font-family:'Consolas','Courier New',monospace;")
         .arg(ui::colors::BG_SURFACE(), ui::colors::TEXT_PRIMARY(), ui::colors::BORDER_DIM());
 }
 
 static QString error_bubble_ss() {
     return QString("background:rgba(50,12,12,0.7);color:%1;border:1px solid rgba(220,38,38,0.2);"
-                   "border-radius:0px;padding:8px 12px;font-size:13px;"
+                   "border-radius:0px;padding:8px 12px;font-size:" + fincept::ui::fs(13) + ";"
                    "font-family:'Consolas','Courier New',monospace;")
         .arg(ui::colors::NEGATIVE());
 }
@@ -82,7 +82,7 @@ void ChatMessagePanel::build_ui() {
 
 QWidget* ChatMessagePanel::build_header() {
     auto* hdr = new QWidget(this);
-    hdr->setFixedHeight(ui::scaled_px(34));
+    hdr->setFixedHeight(fincept::ui::scaled_px(34));
     hdr->setStyleSheet(
         QString("background:%1;border-bottom:1px solid %2;").arg(ui::colors::BG_SURFACE(), ui::colors::BORDER_DIM()));
     auto* hl = new QHBoxLayout(hdr);
@@ -90,30 +90,30 @@ QWidget* ChatMessagePanel::build_header() {
     hl->setSpacing(10);
 
     hdr_title_lbl_ = new QLabel(tr("New Conversation"));
-    hdr_title_lbl_->setStyleSheet(QString("color:%1;font-size:14px;font-weight:600;"
+    hdr_title_lbl_->setStyleSheet(QString("color:%1;font-size:" + fincept::ui::fs(14) + ";font-weight:600;"
                                           "font-family:%2;background:transparent;")
                                       .arg(ui::colors::TEXT_PRIMARY(), FONT));
     hl->addWidget(hdr_title_lbl_);
     hl->addStretch();
 
     hdr_credits_lbl_ = new QLabel;
-    hdr_credits_lbl_->setStyleSheet(QString("color:%1;font-size:12px;font-weight:600;"
+    hdr_credits_lbl_->setStyleSheet(QString("color:%1;font-size:" + fincept::ui::fs(12) + ";font-weight:600;"
                                             "font-family:%2;background:transparent;")
                                         .arg(ui::colors::CYAN(), FONT));
     hl->addWidget(hdr_credits_lbl_);
 
     hdr_tools_lbl_ = new QLabel;
-    hdr_tools_lbl_->setStyleSheet(QString("color:%1;font-size:12px;font-family:%2;background:transparent;")
+    hdr_tools_lbl_->setStyleSheet(QString("color:%1;font-size:" + fincept::ui::fs(12) + ";font-family:%2;background:transparent;")
                                       .arg(ui::colors::TEXT_TERTIARY(), FONT));
     hl->addWidget(hdr_tools_lbl_);
 
     // "LITE"/"DEEP" are fixed mode identifiers (also used in logic) — not translated.
     mode_btn_ = new QPushButton("LITE");
-    mode_btn_->setFixedHeight(ui::scaled_px(22));
+    mode_btn_->setFixedHeight(fincept::ui::scaled_px(22));
     mode_btn_->setToolTip(tr("Toggle Lite / Deep mode"));
     mode_btn_->setStyleSheet(
         QString("QPushButton{background:%1;color:%2;border:1px solid %3;"
-                "border-radius:0px;font-size:11px;font-weight:600;padding:0 10px;"
+                "border-radius:0px;font-size:" + fincept::ui::fs(11) + ";font-weight:600;padding:0 10px;"
                 "font-family:%4;letter-spacing:0.5px;}"
                 "QPushButton:hover{background:%5;border-color:%2;}")
             .arg(ui::colors::BG_RAISED(), ui::colors::AMBER(), ui::colors::BORDER_MED(), FONT, ui::colors::BG_HOVER()));
@@ -126,7 +126,7 @@ QWidget* ChatMessagePanel::build_header() {
 
     hdr_tokens_lbl_ = new QLabel(tr("%1 tokens").arg(0));
     hdr_tokens_lbl_->setStyleSheet(
-        QString("color:%1;font-size:12px;font-family:%2;background:transparent;").arg(ui::colors::TEXT_DIM(), FONT));
+        QString("color:%1;font-size:" + fincept::ui::fs(12) + ";font-family:%2;background:transparent;").arg(ui::colors::TEXT_DIM(), FONT));
     hl->addWidget(hdr_tokens_lbl_);
 
     return hdr;
@@ -181,7 +181,7 @@ QWidget* ChatMessagePanel::build_welcome() {
 
     welcome_logo_lbl_ = new QLabel(tr("FINCEPT AGENT"));
     welcome_logo_lbl_->setAlignment(Qt::AlignCenter);
-    welcome_logo_lbl_->setStyleSheet(QString("color:%1;font-size:20px;font-weight:700;letter-spacing:1px;"
+    welcome_logo_lbl_->setStyleSheet(QString("color:%1;font-size:" + fincept::ui::fs(20) + ";font-weight:700;letter-spacing:1px;"
                                              "font-family:%2;background:transparent;")
                                          .arg(ui::colors::AMBER(), FONT));
     vl->addWidget(welcome_logo_lbl_);
@@ -190,7 +190,7 @@ QWidget* ChatMessagePanel::build_welcome() {
                                      "Markets, equities, portfolio, macro insights."));
     welcome_sub_lbl_->setAlignment(Qt::AlignCenter);
     welcome_sub_lbl_->setWordWrap(true);
-    welcome_sub_lbl_->setStyleSheet(QString("color:%1;font-size:13px;font-family:%2;background:transparent;")
+    welcome_sub_lbl_->setStyleSheet(QString("color:%1;font-size:" + fincept::ui::fs(13) + ";font-family:%2;background:transparent;")
                                         .arg(ui::colors::TEXT_TERTIARY(), FONT));
     vl->addWidget(welcome_sub_lbl_);
 
@@ -205,7 +205,7 @@ QWidget* ChatMessagePanel::build_welcome() {
         auto* btn = new QPushButton(text);
         welcome_chips_.append(btn);
         btn->setStyleSheet(QString("QPushButton{background:%1;color:%2;border:1px solid %3;"
-                                   "border-radius:0px;padding:6px 12px;font-size:12px;"
+                                   "border-radius:0px;padding:6px 12px;font-size:" + fincept::ui::fs(12) + ";"
                                    "font-family:%4;}"
                                    "QPushButton:hover{background:%5;color:%6;border-color:%7;}")
                                .arg(ui::colors::BG_RAISED(), ui::colors::TEXT_SECONDARY(), ui::colors::BORDER_DIM(),
@@ -222,7 +222,7 @@ QWidget* ChatMessagePanel::build_welcome() {
 
 QWidget* ChatMessagePanel::build_typing_indicator() {
     typing_indicator_ = new QWidget(this);
-    typing_indicator_->setFixedHeight(ui::scaled_px(26));
+    typing_indicator_->setFixedHeight(fincept::ui::scaled_px(26));
     typing_indicator_->setStyleSheet(QString("background:%1;").arg(ui::colors::BG_BASE()));
     typing_indicator_->setVisible(false);
 
@@ -231,19 +231,19 @@ QWidget* ChatMessagePanel::build_typing_indicator() {
     hl->setSpacing(6);
 
     typing_label_ = new QLabel(tr("Agent"));
-    typing_label_->setStyleSheet(QString("color:%1;font-size:12px;font-weight:600;"
+    typing_label_->setStyleSheet(QString("color:%1;font-size:" + fincept::ui::fs(12) + ";font-weight:600;"
                                          "font-family:%2;background:transparent;")
                                      .arg(ui::colors::AMBER(), FONT));
     hl->addWidget(typing_label_);
 
     typing_dots_lbl_ = new QLabel(".");
     typing_dots_lbl_->setStyleSheet(
-        QString("color:%1;font-size:12px;background:transparent;font-family:%2;").arg(ui::colors::AMBER(), FONT));
+        QString("color:%1;font-size:" + fincept::ui::fs(12) + ";background:transparent;font-family:%2;").arg(ui::colors::AMBER(), FONT));
     hl->addWidget(typing_dots_lbl_);
 
     typing_status_lbl_ = new QLabel;
     typing_status_lbl_->setStyleSheet(
-        QString("color:%1;font-size:11px;background:transparent;font-family:%2;").arg(ui::colors::TEXT_DIM(), FONT));
+        QString("color:%1;font-size:" + fincept::ui::fs(11) + ";background:transparent;font-family:%2;").arg(ui::colors::TEXT_DIM(), FONT));
     hl->addWidget(typing_status_lbl_);
     hl->addStretch();
 
@@ -264,9 +264,9 @@ QWidget* ChatMessagePanel::build_input_area() {
     input_box_ = new QPlainTextEdit;
     input_box_->setPlaceholderText(tr("Ask anything... (Enter to send, Shift+Enter for new line)"));
     input_box_->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Fixed);
-    input_box_->setFixedHeight(ui::scaled_px(36));
+    input_box_->setFixedHeight(fincept::ui::scaled_px(36));
     input_box_->setStyleSheet(QString("QPlainTextEdit{background:%1;color:%2;border:1px solid %3;"
-                                      "border-radius:0px;padding:6px 12px;font-size:14px;font-family:%4;}"
+                                      "border-radius:0px;padding:6px 12px;font-size:" + fincept::ui::fs(14) + ";font-family:%4;}"
                                       "QPlainTextEdit:focus{border:1px solid %5;}"
                                       "QScrollBar:vertical{background:%1;width:4px;}"
                                       "QScrollBar::handle:vertical{background:%6;}"
@@ -284,7 +284,7 @@ QWidget* ChatMessagePanel::build_input_area() {
 
     char_lbl_ = new QLabel("0 / 4000");
     char_lbl_->setStyleSheet(
-        QString("color:%1;font-size:11px;font-family:%2;background:transparent;").arg(ui::colors::TEXT_DIM(), FONT));
+        QString("color:%1;font-size:" + fincept::ui::fs(11) + ";font-family:%2;background:transparent;").arg(ui::colors::TEXT_DIM(), FONT));
     bottom->addWidget(char_lbl_);
     bottom->addStretch();
 
@@ -292,7 +292,7 @@ QWidget* ChatMessagePanel::build_input_area() {
         const QString text = input_box_->toPlainText();
         char_lbl_->setText(QString("%1 / 4000").arg(text.length()));
         if (text.isEmpty()) {
-            input_box_->setFixedHeight(ui::scaled_px(36));
+            input_box_->setFixedHeight(fincept::ui::scaled_px(36));
             emit draft_changed();
             return;
         }
@@ -306,10 +306,10 @@ QWidget* ChatMessagePanel::build_input_area() {
     });
 
     optimize_btn_ = new QPushButton(tr("Optimize"));
-    optimize_btn_->setFixedHeight(ui::scaled_px(26));
+    optimize_btn_->setFixedHeight(fincept::ui::scaled_px(26));
     optimize_btn_->setToolTip(tr("Optimize prompt with AI"));
     optimize_btn_->setStyleSheet(QString("QPushButton{background:%1;color:%2;border:1px solid %3;"
-                                         "border-radius:0px;font-size:12px;padding:0 10px;font-family:%4;}"
+                                         "border-radius:0px;font-size:" + fincept::ui::fs(12) + ";padding:0 10px;font-family:%4;}"
                                          "QPushButton:hover{background:%5;color:%6;border-color:%6;}"
                                          "QPushButton:disabled{color:%7;border-color:%1;}")
                                      .arg(ui::colors::BG_RAISED(), ui::colors::TEXT_SECONDARY(),
@@ -319,7 +319,7 @@ QWidget* ChatMessagePanel::build_input_area() {
     bottom->addWidget(optimize_btn_);
 
     stop_btn_ = new QPushButton(tr("Stop"));
-    stop_btn_->setFixedHeight(ui::scaled_px(26));
+    stop_btn_->setFixedHeight(fincept::ui::scaled_px(26));
     stop_btn_->setVisible(false);
     stop_btn_->setAccessibleName(tr("Stop generating"));
     stop_btn_->setToolTip(tr("Stop generating (Esc)"));
@@ -327,18 +327,18 @@ QWidget* ChatMessagePanel::build_input_area() {
     stop_btn_->setShortcut(QKeySequence(Qt::Key_Escape));
     stop_btn_->setStyleSheet(QString("QPushButton{background:rgba(50,12,12,0.7);color:%1;"
                                      "border:1px solid rgba(220,38,38,0.2);border-radius:0px;"
-                                     "font-size:12px;padding:0 12px;font-family:%2;}"
+                                     "font-size:" + fincept::ui::fs(12) + ";padding:0 12px;font-family:%2;}"
                                      "QPushButton:hover{background:rgba(60,15,15,0.8);}")
                                  .arg(ui::colors::NEGATIVE(), FONT));
     connect(stop_btn_, &QPushButton::clicked, this, []() { ChatModeService::instance().abort_stream(); });
     bottom->addWidget(stop_btn_);
 
     send_btn_ = new QPushButton(tr("Send"));
-    send_btn_->setFixedHeight(ui::scaled_px(26));
+    send_btn_->setFixedHeight(fincept::ui::scaled_px(26));
     send_btn_->setAccessibleName(tr("Send message"));
     send_btn_->setStyleSheet(
         QString("QPushButton{background:%1;color:%2;border:none;"
-                "border-radius:0px;font-size:12px;font-weight:600;padding:0 16px;"
+                "border-radius:0px;font-size:" + fincept::ui::fs(12) + ";font-weight:600;padding:0 16px;"
                 "font-family:%3;}"
                 "QPushButton:hover{background:#b45309;}"
                 "QPushButton:disabled{background:%4;color:%5;}")
@@ -457,13 +457,13 @@ void ChatMessagePanel::add_message_bubble(const QString& role, const QString& co
     meta->setSpacing(6);
     auto* role_lbl = new QLabel(role == "user" ? tr("You") : tr("Agent"));
     role_lbl->setStyleSheet(
-        QString("color:%1;font-size:11px;font-weight:600;font-family:%2;"
+        QString("color:%1;font-size:" + fincept::ui::fs(11) + ";font-weight:600;font-family:%2;"
                 "background:transparent;letter-spacing:0.5px;")
             .arg(role == "user" ? QString(ui::colors::TEXT_SECONDARY()) : QString(ui::colors::AMBER()), FONT));
     meta->addWidget(role_lbl);
     if (!timestamp.isEmpty()) {
         auto* ts = new QLabel(timestamp.left(16));
-        ts->setStyleSheet(QString("color:%1;font-size:11px;font-family:%2;"
+        ts->setStyleSheet(QString("color:%1;font-size:" + fincept::ui::fs(11) + ";font-family:%2;"
                                   "background:transparent;")
                               .arg(ui::colors::TEXT_DIM(), FONT));
         meta->addWidget(ts);
@@ -488,14 +488,14 @@ QTextEdit* ChatMessagePanel::add_streaming_bubble() {
     bubble->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Fixed);
     bubble->setVerticalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
     bubble->setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
-    bubble->setFixedHeight(ui::scaled_px(40));
+    bubble->setFixedHeight(fincept::ui::scaled_px(40));
 
     auto* row = new QWidget(this);
     auto* row_vl = new QVBoxLayout(row);
     row_vl->setContentsMargins(0, 0, 0, 0);
     row_vl->setSpacing(2);
     auto* lbl = new QLabel(tr("Agent"));
-    lbl->setStyleSheet(QString("color:%1;font-size:11px;font-weight:600;font-family:%2;"
+    lbl->setStyleSheet(QString("color:%1;font-size:" + fincept::ui::fs(11) + ";font-weight:600;font-family:%2;"
                                "background:transparent;letter-spacing:0.5px;")
                            .arg(ui::colors::AMBER(), FONT));
     row_vl->addWidget(lbl);
@@ -530,7 +530,7 @@ void ChatMessagePanel::insert_collapsed_thinking_card(int before_index) {
     auto* header = new QPushButton(summary);
     header->setCursor(Qt::PointingHandCursor);
     header->setStyleSheet(QString("QPushButton{background:transparent;color:%1;border:none;"
-                                  "font-size:11px;font-family:%2;text-align:left;padding:2px 0;}"
+                                  "font-size:" + fincept::ui::fs(11) + ";font-family:%2;text-align:left;padding:2px 0;}"
                                   "QPushButton:hover{color:%3;}")
                               .arg(ui::colors::TEXT_TERTIARY(), FONT, ui::colors::TEXT_SECONDARY()));
     vl->addWidget(header);
@@ -545,14 +545,14 @@ void ChatMessagePanel::insert_collapsed_thinking_card(int before_index) {
     const QString merged = pending_thinking_.join(" ").left(1000);
     auto* thought = new QLabel(merged);
     thought->setWordWrap(true);
-    thought->setStyleSheet(QString("color:%1;font-size:11px;font-style:italic;"
+    thought->setStyleSheet(QString("color:%1;font-size:" + fincept::ui::fs(11) + ";font-style:italic;"
                                    "font-family:%2;background:transparent;")
                                .arg(ui::colors::TEXT_DIM(), FONT));
     dvl->addWidget(thought);
 
     for (const auto& [name, ms] : pending_tools_) {
         auto* line = new QLabel(QString(":: %1 %2ms").arg(name).arg(ms));
-        line->setStyleSheet(QString("color:%1;font-size:11px;font-family:%2;"
+        line->setStyleSheet(QString("color:%1;font-size:" + fincept::ui::fs(11) + ";font-family:%2;"
                                     "background:transparent;")
                                 .arg(ui::colors::AMBER(), FONT));
         dvl->addWidget(line);

@@ -163,7 +163,7 @@ void SwapPanel::build_ui() {
 
     auto* head = new QWidget(this);
     head->setObjectName(QStringLiteral("swapPanelHead"));
-    head->setFixedHeight(ui::scaled_px(34));
+    head->setFixedHeight(fincept::ui::scaled_px(34));
     auto* head_l = new QHBoxLayout(head);
     head_l->setContentsMargins(12, 0, 12, 0);
     head_l->setSpacing(8);
@@ -194,7 +194,7 @@ void SwapPanel::build_ui() {
         col_l->addWidget(pay_caption_);
         amount_input_ = new QLineEdit(body);
         amount_input_->setObjectName(QStringLiteral("swapPanelInput"));
-        amount_input_->setFixedHeight(ui::scaled_px(34));
+        amount_input_->setFixedHeight(fincept::ui::scaled_px(34));
         amount_input_->setPlaceholderText(QStringLiteral("0.00"));
         auto* validator = new QDoubleValidator(0.0, 1e12, 9, this);
         validator->setNotation(QDoubleValidator::StandardNotation);
@@ -209,14 +209,14 @@ void SwapPanel::build_ui() {
         col_t->addWidget(from_caption_);
         from_combo_ = new QComboBox(body);
         from_combo_->setObjectName(QStringLiteral("swapPanelCombo"));
-        from_combo_->setFixedHeight(ui::scaled_px(34));
-        from_combo_->setMinimumWidth(ui::scaled_px(140));
+        from_combo_->setFixedHeight(fincept::ui::scaled_px(34));
+        from_combo_->setMinimumWidth(fincept::ui::scaled_px(140));
         col_t->addWidget(from_combo_);
         row->addLayout(col_t);
 
         max_button_ = new QPushButton(tr("MAX"), body);
         max_button_->setObjectName(QStringLiteral("swapPanelButton"));
-        max_button_->setFixedHeight(ui::scaled_px(34));
+        max_button_->setFixedHeight(fincept::ui::scaled_px(34));
         max_button_->setCursor(Qt::PointingHandCursor);
         row->addWidget(max_button_);
         bl->addLayout(row);
@@ -238,7 +238,7 @@ void SwapPanel::build_ui() {
         col_l->addWidget(receive_caption_);
         out_amount_label_ = new QLabel(QStringLiteral("—"), body);
         out_amount_label_->setObjectName(QStringLiteral("swapPanelOutAmount"));
-        out_amount_label_->setFixedHeight(ui::scaled_px(34));
+        out_amount_label_->setFixedHeight(fincept::ui::scaled_px(34));
         col_l->addWidget(out_amount_label_);
         row->addLayout(col_l, 1);
 
@@ -249,8 +249,8 @@ void SwapPanel::build_ui() {
         col_t->addWidget(to_caption_);
         to_combo_ = new QComboBox(body);
         to_combo_->setObjectName(QStringLiteral("swapPanelCombo"));
-        to_combo_->setFixedHeight(ui::scaled_px(34));
-        to_combo_->setMinimumWidth(ui::scaled_px(140));
+        to_combo_->setFixedHeight(fincept::ui::scaled_px(34));
+        to_combo_->setMinimumWidth(fincept::ui::scaled_px(140));
         col_t->addWidget(to_combo_);
         row->addLayout(col_t);
         bl->addLayout(row);
@@ -306,7 +306,7 @@ void SwapPanel::build_ui() {
         status_label_->setObjectName(QStringLiteral("swapPanelMeta"));
         swap_button_ = new QPushButton(tr("SWAP"), body);
         swap_button_->setObjectName(QStringLiteral("swapPanelPrimaryButton"));
-        swap_button_->setFixedHeight(ui::scaled_px(34));
+        swap_button_->setFixedHeight(fincept::ui::scaled_px(34));
         swap_button_->setCursor(Qt::PointingHandCursor);
         swap_button_->setEnabled(false);
         row->addWidget(status_label_, 1);
@@ -350,50 +350,50 @@ void SwapPanel::apply_theme() {
     const QString font = font_stack();
 
     const QString ss =
-        QStringLiteral("QWidget#swapPanel { background:%1; }"
+        QString("QWidget#swapPanel { background:%1; }"
                        "QWidget#swapPanelHead { background:%2; border-bottom:1px solid %3; }"
-                       "QLabel#swapPanelTitle { color:%4; font-family:%5; font-size:11px;"
+                       "QLabel#swapPanelTitle { color:%4; font-family:%5; font-size:" + fincept::ui::fs(11) + ";"
                        "  font-weight:700; letter-spacing:1.4px; background:transparent; }"
-                       "QLabel#swapPanelHeadStatus { color:%6; font-family:%5; font-size:10px;"
+                       "QLabel#swapPanelHeadStatus { color:%6; font-family:%5; font-size:" + fincept::ui::fs(10) + ";"
                        "  font-weight:700; letter-spacing:1.2px; background:transparent; }"
                        "QWidget#swapPanelBody { background:%1; }"
-                       "QLabel#swapPanelCaption { color:%6; font-family:%5; font-size:9px;"
+                       "QLabel#swapPanelCaption { color:%6; font-family:%5; font-size:" + fincept::ui::fs(9) + ";"
                        "  font-weight:700; letter-spacing:1.4px; background:transparent; }"
-                       "QLabel#swapPanelMeta { color:%6; font-family:%5; font-size:10px;"
+                       "QLabel#swapPanelMeta { color:%6; font-family:%5; font-size:" + fincept::ui::fs(10) + ";"
                        "  background:transparent; }"
 
                        // Inputs
                        "QLineEdit#swapPanelInput { background:%2; color:%7; border:1px solid %3;"
-                       "  font-family:%5; font-size:16px; padding:0 8px; }"
+                       "  font-family:%5; font-size:" + fincept::ui::fs(16) + "; padding:0 8px; }"
                        "QLineEdit#swapPanelInput:focus { border-color:%4; }"
                        "QComboBox#swapPanelCombo { background:%2; color:%7; border:1px solid %3;"
-                       "  font-family:%5; font-size:11px; padding:0 8px; }"
+                       "  font-family:%5; font-size:" + fincept::ui::fs(11) + "; padding:0 8px; }"
                        "QComboBox#swapPanelCombo::drop-down { border:none; width:18px; }"
 
                        // Out amount
                        "QLabel#swapPanelOutAmount { background:%8; color:%7; border:1px solid %3;"
-                       "  font-family:%5; font-size:16px; padding:0 8px; }"
+                       "  font-family:%5; font-size:" + fincept::ui::fs(16) + "; padding:0 8px; }"
 
                        // Details block
                        "QFrame#swapPanelDetailsBlock { background:%8; border:1px solid %3; }"
-                       "QLabel#swapPanelDetailValue { color:%7; font-family:%5; font-size:11px;"
+                       "QLabel#swapPanelDetailValue { color:%7; font-family:%5; font-size:" + fincept::ui::fs(11) + ";"
                        "  background:transparent; }"
 
                        // Error strip
                        "QFrame#swapPanelErrorStrip { background:rgba(220,38,38,0.10);"
                        "  border:1px solid %9; }"
-                       "QLabel#swapPanelErrorIcon { color:%9; font-family:%5; font-size:13px;"
+                       "QLabel#swapPanelErrorIcon { color:%9; font-family:%5; font-size:" + fincept::ui::fs(13) + ";"
                        "  font-weight:700; background:transparent; }"
-                       "QLabel#swapPanelErrorText { color:%9; font-family:%5; font-size:11px;"
+                       "QLabel#swapPanelErrorText { color:%9; font-family:%5; font-size:" + fincept::ui::fs(11) + ";"
                        "  background:transparent; }"
 
                        // Buttons
                        "QPushButton#swapPanelButton { background:%8; color:%6; border:1px solid %3;"
-                       "  font-family:%5; font-size:11px; font-weight:700; letter-spacing:1px;"
+                       "  font-family:%5; font-size:" + fincept::ui::fs(11) + "; font-weight:700; letter-spacing:1px;"
                        "  padding:0 14px; }"
                        "QPushButton#swapPanelButton:hover { background:%10; color:%7; border-color:%11; }"
                        "QPushButton#swapPanelPrimaryButton { background:rgba(217,119,6,0.10); color:%4;"
-                       "  border:1px solid %12; font-family:%5; font-size:12px; font-weight:700;"
+                       "  border:1px solid %12; font-family:%5; font-size:" + fincept::ui::fs(12) + "; font-weight:700;"
                        "  letter-spacing:1.5px; padding:0 18px; }"
                        "QPushButton#swapPanelPrimaryButton:hover { background:%4; color:%1; }"
                        "QPushButton#swapPanelPrimaryButton:disabled { background:%8; color:%6;"

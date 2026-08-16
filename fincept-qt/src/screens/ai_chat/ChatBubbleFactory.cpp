@@ -73,7 +73,7 @@ static QString format_timestamp(const QString& timestamp) {
 
 static QPushButton* make_copy_button(const QString& initial_text) {
     auto* btn = new QPushButton(QObject::tr("Copy"));
-    btn->setFixedHeight(ui::scaled_px(20));
+    btn->setFixedHeight(fincept::ui::scaled_px(20));
     btn->setCursor(Qt::PointingHandCursor);
     btn->setStyleSheet(QString("QPushButton{background:transparent;color:%1;border:1px solid %2;"
                                "border-radius:0px;padding:0 8px;font-size:%3px;}"

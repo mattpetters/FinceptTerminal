@@ -13,7 +13,7 @@ namespace fincept::ui {
 
 PushpinBar::PushpinBar(QWidget* parent) : QWidget(parent) {
     setObjectName("pushpinBar");
-    setFixedHeight(ui::scaled_px(30));
+    setFixedHeight(fincept::ui::scaled_px(30));
     setStyleSheet("#pushpinBar{background:#111827;border-bottom:1px solid #374151;}");
 
     auto* outer = new QHBoxLayout(this);
@@ -39,7 +39,7 @@ PushpinBar::PushpinBar(QWidget* parent) : QWidget(parent) {
     scroll_->setWidget(strip_);
 
     empty_hint_ = new QLabel(tr("Drag any symbol here to pin"), strip_);
-    empty_hint_->setStyleSheet("color:#6b7280;font-size:11px;font-style:italic;");
+    empty_hint_->setStyleSheet("color:#6b7280;font-size:" + fincept::ui::fs(11) + ";font-style:italic;");
 
     // Dropping a symbol anywhere on the bar pins it.
     symbol_dnd::installDropFilter(this, [](const SymbolRef& ref, SymbolGroup) { PushpinService::instance().pin(ref); });

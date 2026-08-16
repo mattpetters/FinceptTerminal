@@ -61,7 +61,7 @@ static QString cat_hex(int i) {
 
 static QLabel* make_sep(QWidget* parent) {
     auto* s = new QLabel("|", parent);
-    s->setStyleSheet(QString("color:%1; font-size:11px; background:transparent;"
+    s->setStyleSheet(QString("color:%1; font-size:" + fincept::ui::fs(11) + "; background:transparent;"
                              " font-family:%2;")
                          .arg(colors::BORDER_MED())
                          .arg(MONO));
@@ -70,7 +70,7 @@ static QLabel* make_sep(QWidget* parent) {
 
 static QString btn_inactive() {
     return QString("QPushButton { background:%1; border:1px solid %2; color:%3;"
-                   " font-size:11px; font-weight:bold; font-family:%4;"
+                   " font-size:" + fincept::ui::fs(11) + "; font-weight:bold; font-family:%4;"
                    " padding:0 10px; }"
                    "QPushButton:hover { background:%5; color:%6; border-color:%7; }")
         .arg(colors::BG_RAISED())
@@ -138,7 +138,7 @@ void SurfaceAnalyticsScreen::setup_ui() {
     demo_banner_->setAlignment(Qt::AlignCenter);
     demo_banner_->setAccessibleName(tr("Synthetic data warning"));
     demo_banner_->setStyleSheet(QString("background:rgba(217,119,6,0.18); color:%1; border-bottom:1px solid %2;"
-                                        " font-size:10px; font-weight:bold; letter-spacing:0.4px; padding:5px 8px;")
+                                        " font-size:" + fincept::ui::fs(10) + "; font-weight:bold; letter-spacing:0.4px; padding:5px 8px;")
                                     .arg(colors::AMBER())
                                     .arg(colors::AMBER_DIM()));
     rvl->addWidget(demo_banner_);
@@ -178,7 +178,7 @@ void SurfaceAnalyticsScreen::setup_ui() {
 // ── Category bar (32px, Obsidian tab style) ──────────────────────────────────
 QWidget* SurfaceAnalyticsScreen::build_category_bar() {
     auto* bar = new QWidget(this);
-    bar->setFixedHeight(ui::scaled_px(32));
+    bar->setFixedHeight(fincept::ui::scaled_px(32));
     bar->setStyleSheet(QString("QWidget { background:%1; border-bottom:1px solid %2; }")
                            .arg(colors::BG_SURFACE())
                            .arg(colors::BORDER_DIM()));
@@ -191,12 +191,12 @@ QWidget* SurfaceAnalyticsScreen::build_category_bar() {
     for (int i = 0; i < (int)categories.size(); i++) {
         bool active = (i == active_category_);
         auto* btn = new QPushButton(categories[i].name, bar);
-        btn->setFixedHeight(ui::scaled_px(32));
+        btn->setFixedHeight(fincept::ui::scaled_px(32));
 
         if (active) {
             btn->setStyleSheet(QString("QPushButton { background:#b45309; color:%1;"
                                        " border:none; border-bottom:2px solid %2;"
-                                       " padding:0 14px; font-size:11px; font-weight:bold;"
+                                       " padding:0 14px; font-size:" + fincept::ui::fs(11) + "; font-weight:bold;"
                                        " font-family:%3; }"
                                        "QPushButton:hover { background:#b45309; }")
                                    .arg(colors::TEXT_PRIMARY())
@@ -204,7 +204,7 @@ QWidget* SurfaceAnalyticsScreen::build_category_bar() {
                                    .arg(MONO));
         } else {
             btn->setStyleSheet(QString("QPushButton { background:transparent; color:%1;"
-                                       " border:none; padding:0 14px; font-size:11px;"
+                                       " border:none; padding:0 14px; font-size:" + fincept::ui::fs(11) + ";"
                                        " font-family:%2; }"
                                        "QPushButton:hover { background:%3; color:%4; }")
                                    .arg(colors::TEXT_TERTIARY())
@@ -222,7 +222,7 @@ QWidget* SurfaceAnalyticsScreen::build_category_bar() {
 
     // Right controls — flat Obsidian buttons
     import_btn_ = new QPushButton(tr("IMPORT CSV"), bar);
-    import_btn_->setFixedHeight(ui::scaled_px(20));
+    import_btn_->setFixedHeight(fincept::ui::scaled_px(20));
     import_btn_->setStyleSheet(btn_inactive());
     connect(import_btn_, &QPushButton::clicked, this, &SurfaceAnalyticsScreen::on_import_csv);
     hl->addWidget(import_btn_);
@@ -234,9 +234,9 @@ QWidget* SurfaceAnalyticsScreen::build_category_bar() {
     btn_3d_ = new QPushButton(tr("3D"), bar);
     btn_table_ = new QPushButton(tr("TABLE"), bar);
     btn_line_ = new QPushButton(tr("LINE"), bar);
-    btn_3d_->setFixedHeight(ui::scaled_px(20));
-    btn_table_->setFixedHeight(ui::scaled_px(20));
-    btn_line_->setFixedHeight(ui::scaled_px(20));
+    btn_3d_->setFixedHeight(fincept::ui::scaled_px(20));
+    btn_table_->setFixedHeight(fincept::ui::scaled_px(20));
+    btn_line_->setFixedHeight(fincept::ui::scaled_px(20));
     btn_3d_->setCheckable(true);
     btn_table_->setCheckable(true);
     btn_line_->setCheckable(true);
@@ -258,7 +258,7 @@ QWidget* SurfaceAnalyticsScreen::build_category_bar() {
     hl->addSpacing(4);
 
     refresh_btn_ = new QPushButton(tr("REFRESH"), bar);
-    refresh_btn_->setFixedHeight(ui::scaled_px(20));
+    refresh_btn_->setFixedHeight(fincept::ui::scaled_px(20));
     refresh_btn_->setStyleSheet(btn_inactive());
     connect(refresh_btn_, &QPushButton::clicked, this, &SurfaceAnalyticsScreen::on_refresh);
     hl->addWidget(refresh_btn_);
@@ -269,7 +269,7 @@ QWidget* SurfaceAnalyticsScreen::build_category_bar() {
 // ── Surface chip bar (26px, hairline) ────────────────────────────────────────
 QWidget* SurfaceAnalyticsScreen::build_surface_bar() {
     auto* bar = new QWidget(this);
-    bar->setFixedHeight(ui::scaled_px(26));
+    bar->setFixedHeight(fincept::ui::scaled_px(26));
     bar->setStyleSheet(QString("QWidget { background:%1; border-bottom:1px solid %2; }")
                            .arg(colors::BG_SURFACE())
                            .arg(colors::BORDER_DIM()));
@@ -287,7 +287,7 @@ QWidget* SurfaceAnalyticsScreen::build_surface_bar() {
 
     // Category label prefix
     auto* cat_lbl = new QLabel(QString("■ %1").arg(categories[active_category_].name), bar);
-    cat_lbl->setStyleSheet(QString("color:%1; font-size:11px; font-weight:bold; background:transparent;"
+    cat_lbl->setStyleSheet(QString("color:%1; font-size:" + fincept::ui::fs(11) + "; font-weight:bold; background:transparent;"
                                    " font-family:%2;")
                                .arg(acol)
                                .arg(MONO));
@@ -299,11 +299,11 @@ QWidget* SurfaceAnalyticsScreen::build_surface_bar() {
         const char* name = chart_type_name(cat.types[i]);
 
         auto* btn = new QPushButton(name, bar);
-        btn->setFixedHeight(ui::scaled_px(18));
+        btn->setFixedHeight(fincept::ui::scaled_px(18));
 
         if (active) {
             btn->setStyleSheet(QString("QPushButton { background:rgba(217,119,6,0.12); border:1px solid %1; color:%2;"
-                                       " font-size:11px; font-weight:bold; font-family:%3; padding:0 8px; }"
+                                       " font-size:" + fincept::ui::fs(11) + "; font-weight:bold; font-family:%3; padding:0 8px; }"
                                        "QPushButton:hover { background:%2; color:%4; }")
                                    .arg(colors::AMBER_DIM())
                                    .arg(colors::AMBER())
@@ -311,7 +311,7 @@ QWidget* SurfaceAnalyticsScreen::build_surface_bar() {
                                    .arg(colors::BG_BASE()));
         } else {
             btn->setStyleSheet(QString("QPushButton { background:transparent; border:none; color:%1;"
-                                       " font-size:11px; font-family:%2; padding:0 8px; }"
+                                       " font-size:" + fincept::ui::fs(11) + "; font-family:%2; padding:0 8px; }"
                                        "QPushButton:hover { color:%3; border-bottom:1px solid %4; }")
                                    .arg(colors::TEXT_SECONDARY())
                                    .arg(MONO)
@@ -330,7 +330,7 @@ QWidget* SurfaceAnalyticsScreen::build_surface_bar() {
 void SurfaceAnalyticsScreen::apply_view_mode_buttons() {
     auto active = [&]() {
         return QString("QPushButton { background:rgba(217,119,6,0.18); color:%1; "
-                       "border:1px solid %2; padding:0 10px; font-size:11px; "
+                       "border:1px solid %2; padding:0 10px; font-size:" + fincept::ui::fs(11) + "; "
                        "font-weight:bold; font-family:%3; }")
             .arg(colors::AMBER())
             .arg(colors::AMBER_DIM())

@@ -137,7 +137,7 @@ QString run_btn_style() {
 
 QString chip_style() {
     return QString("color:%1;background:%2;border:1px solid %3;border-radius:2px;"
-                   "padding:3px 8px;font-size:9px;font-weight:700;letter-spacing:1px;font-family:%4;")
+                   "padding:3px 8px;font-size:" + fincept::ui::fs(9) + ";font-weight:700;letter-spacing:1px;font-family:%4;")
         .arg(ui::colors::AMBER(), ui::colors::ACCENT_BG(), ui::colors::AMBER_DIM())
         .arg(ui::fonts::DATA_FAMILY());
 }
@@ -290,7 +290,7 @@ void StrategyBuilderPanel::build_ui() {
 QWidget* StrategyBuilderPanel::build_top_toolbar() {
     auto* toolbar = new QWidget(this);
     toolbar->setObjectName(QStringLiteral("builderToolbar"));
-    toolbar->setFixedHeight(ui::scaled_px(48));
+    toolbar->setFixedHeight(fincept::ui::scaled_px(48));
     toolbar->setStyleSheet(QString("QWidget#builderToolbar{background:%1;border-bottom:1px solid %2;}")
                                .arg(ui::colors::BG_RAISED(), ui::colors::BORDER_DIM()));
     auto* layout = new QHBoxLayout(toolbar);
@@ -304,7 +304,7 @@ QWidget* StrategyBuilderPanel::build_top_toolbar() {
     };
     auto divider = [this]() {
         auto* d = new QWidget(this);
-        d->setFixedSize(1, ui::scaled_px(24));
+        d->setFixedSize(1, fincept::ui::scaled_px(24));
         d->setStyleSheet(QString("background:%1;").arg(ui::colors::BORDER_DIM()));
         return d;
     };
@@ -313,12 +313,12 @@ QWidget* StrategyBuilderPanel::build_top_toolbar() {
     name_edit_ = new QLineEdit(this);
     name_edit_->setObjectName(QStringLiteral("builderNameEdit"));
     name_edit_->setPlaceholderText(tr("Strategy Name"));
-    name_edit_->setMinimumWidth(ui::scaled_px(150));
+    name_edit_->setMinimumWidth(fincept::ui::scaled_px(150));
 
     desc_edit_ = new QLineEdit(this);
     desc_edit_->setObjectName(QStringLiteral("builderDescEdit"));
     desc_edit_->setPlaceholderText(tr("Description (optional)"));
-    desc_edit_->setMinimumWidth(ui::scaled_px(150));
+    desc_edit_->setMinimumWidth(fincept::ui::scaled_px(150));
 
     // ── Config group: timeframe (a saved strategy property) + template loader ──
     timeframe_combo_ = new QComboBox(this);
@@ -440,7 +440,7 @@ QWidget* StrategyBuilderPanel::build_right_panel() {
 
     // Symbol moved here from the top toolbar so it sits with the other test inputs.
     symbol_combo_ = new ui::algo::SymbolSearchCombo(this);
-    symbol_combo_->setMinimumWidth(ui::scaled_px(140));
+    symbol_combo_->setMinimumWidth(fincept::ui::scaled_px(140));
 
     bt_capital_ = new QDoubleSpinBox(this);
     bt_capital_->setObjectName(QStringLiteral("builderBtCapital"));
@@ -489,7 +489,7 @@ QWidget* StrategyBuilderPanel::build_right_panel() {
     backtest_btn_ = new QPushButton(tr("▶  RUN BACKTEST"), this);
     backtest_btn_->setObjectName(QStringLiteral("builderBacktestBtn"));
     backtest_btn_->setCursor(Qt::PointingHandCursor);
-    backtest_btn_->setMinimumHeight(ui::scaled_px(32));
+    backtest_btn_->setMinimumHeight(fincept::ui::scaled_px(32));
     backtest_btn_->setStyleSheet(run_btn_style());
     setup->addWidget(backtest_btn_);
 
@@ -549,7 +549,7 @@ void StrategyBuilderPanel::build_fno_section() {
     underlying_combo_ = new QComboBox(fno_section_);
     underlying_combo_->setObjectName(QStringLiteral("builderFnoUnderlying"));
     underlying_combo_->setToolTip(tr("Underlying instrument"));
-    underlying_combo_->setMinimumWidth(ui::scaled_px(100));
+    underlying_combo_->setMinimumWidth(fincept::ui::scaled_px(100));
     populate_underlyings();
 
     expiry_mode_combo_ = new QComboBox(fno_section_);
@@ -575,7 +575,7 @@ void StrategyBuilderPanel::build_fno_section() {
     layout->addWidget(analytics_ribbon_);
 
     payoff_chart_ = new fincept::screens::fno::PayoffChartWidget(fno_section_);
-    payoff_chart_->setMinimumHeight(ui::scaled_px(200));
+    payoff_chart_->setMinimumHeight(fincept::ui::scaled_px(200));
     layout->addWidget(payoff_chart_, 1);
 
     // Connect all preview-trigger signals to refresh_fno_preview()

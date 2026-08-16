@@ -46,7 +46,7 @@ MarketSentimentWidget::MarketSentimentWidget(QWidget* parent) : BaseWidget(tr("M
 
     // ── Sentiment bar ──
     auto* bar_container = new QWidget(this);
-    bar_container->setFixedHeight(ui::scaled_px(8));
+    bar_container->setFixedHeight(fincept::ui::scaled_px(8));
     auto* bar_layout = new QHBoxLayout(bar_container);
     bar_layout->setContentsMargins(0, 0, 0, 0);
     bar_layout->setSpacing(1);
@@ -120,10 +120,10 @@ MarketSentimentWidget::MarketSentimentWidget(QWidget* parent) : BaseWidget(tr("M
 void MarketSentimentWidget::apply_styles() {
     banner_->setStyleSheet(QString("background: %1; border-radius: 2px;").arg(ui::colors::BG_RAISED()));
     arrow_label_->setStyleSheet(
-        QString("font-size:" + ui::fs(18) + "; background: transparent; color: %1;").arg(ui::colors::TEXT_TERTIARY()));
-    score_label_->setStyleSheet(QString("color: %1; font-size:" + ui::fs(24) + "; font-weight: bold; background: transparent;")
+        QString("font-size:" + fincept::ui::fs(18) + "; background: transparent; color: %1;").arg(ui::colors::TEXT_TERTIARY()));
+    score_label_->setStyleSheet(QString("color: %1; font-size:" + fincept::ui::fs(24) + "; font-weight: bold; background: transparent;")
                                     .arg(ui::colors::TEXT_TERTIARY()));
-    verdict_label_->setStyleSheet(QString("color: %1; font-size:" + ui::fs(9) + "; font-weight: bold; background: transparent;")
+    verdict_label_->setStyleSheet(QString("color: %1; font-size:" + fincept::ui::fs(9) + "; font-weight: bold; background: transparent;")
                                       .arg(ui::colors::TEXT_TERTIARY()));
 
     bull_bar_->setStyleSheet(QString("background: %1; border-radius: 0;").arg(ui::colors::POSITIVE()));
@@ -131,22 +131,22 @@ void MarketSentimentWidget::apply_styles() {
     bear_bar_->setStyleSheet(QString("background: %1; border-radius: 0;").arg(ui::colors::NEGATIVE()));
 
     bull_label_->setStyleSheet(
-        QString("color: %1; font-size:" + ui::fs(9) + "; background: transparent;").arg(ui::colors::POSITIVE()));
+        QString("color: %1; font-size:" + fincept::ui::fs(9) + "; background: transparent;").arg(ui::colors::POSITIVE()));
     neutral_label_->setStyleSheet(
-        QString("color: %1; font-size:" + ui::fs(9) + "; background: transparent;").arg(ui::colors::TEXT_TERTIARY()));
+        QString("color: %1; font-size:" + fincept::ui::fs(9) + "; background: transparent;").arg(ui::colors::TEXT_TERTIARY()));
     bear_label_->setStyleSheet(
-        QString("color: %1; font-size:" + ui::fs(9) + "; background: transparent;").arg(ui::colors::NEGATIVE()));
+        QString("color: %1; font-size:" + fincept::ui::fs(9) + "; background: transparent;").arg(ui::colors::NEGATIVE()));
 
     separator_->setStyleSheet(QString("background: %1;").arg(ui::colors::BORDER_DIM()));
 
-    vix_title_label_->setStyleSheet(QString("color: %1; font-size:" + ui::fs(9) + "; font-weight: bold; background: transparent;")
+    vix_title_label_->setStyleSheet(QString("color: %1; font-size:" + fincept::ui::fs(9) + "; font-weight: bold; background: transparent;")
                                         .arg(ui::colors::TEXT_TERTIARY()));
     breadth_title_label_->setStyleSheet(
-        QString("color: %1; font-size:" + ui::fs(9) + "; font-weight: bold; background: transparent;")
+        QString("color: %1; font-size:" + fincept::ui::fs(9) + "; font-weight: bold; background: transparent;")
             .arg(ui::colors::TEXT_TERTIARY()));
-    vix_label_->setStyleSheet(QString("color: %1; font-size:" + ui::fs(10) + "; font-weight: bold; background: transparent;")
+    vix_label_->setStyleSheet(QString("color: %1; font-size:" + fincept::ui::fs(10) + "; font-weight: bold; background: transparent;")
                                   .arg(ui::colors::TEXT_PRIMARY()));
-    breadth_label_->setStyleSheet(QString("color: %1; font-size:" + ui::fs(10) + "; font-weight: bold; background: transparent;")
+    breadth_label_->setStyleSheet(QString("color: %1; font-size:" + fincept::ui::fs(10) + "; font-weight: bold; background: transparent;")
                                       .arg(ui::colors::TEXT_PRIMARY()));
 }
 
@@ -257,11 +257,11 @@ void MarketSentimentWidget::populate(const QVector<services::QuoteData>& quotes)
 
     score_label_->setText(QString("%1%2").arg(score > 0 ? "+" : "").arg(score));
     score_label_->setStyleSheet(
-        QString("color: %1; font-size:" + ui::fs(24) + "; font-weight: bold; background: transparent;").arg(score_color));
+        QString("color: %1; font-size:" + fincept::ui::fs(24) + "; font-weight: bold; background: transparent;").arg(score_color));
 
     verdict_label_->setText(verdict);
     verdict_label_->setStyleSheet(
-        QString("color: %1; font-size:" + ui::fs(9) + "; font-weight: bold; background: transparent;").arg(score_color));
+        QString("color: %1; font-size:" + fincept::ui::fs(9) + "; font-weight: bold; background: transparent;").arg(score_color));
 
     // Update bar proportions
     auto* bar_layout = qobject_cast<QHBoxLayout*>(bull_bar_->parentWidget()->layout());
@@ -282,12 +282,12 @@ void MarketSentimentWidget::populate(const QVector<services::QuoteData>& quotes)
                             : vix_price > 18 ? ui::colors::WARNING()
                                              : ui::colors::POSITIVE();
         vix_label_->setStyleSheet(
-            QString("color: %1; font-size:" + ui::fs(10) + "; font-weight: bold; background: transparent;").arg(vix_color));
+            QString("color: %1; font-size:" + fincept::ui::fs(10) + "; font-weight: bold; background: transparent;").arg(vix_color));
     }
 
     // Breadth
     breadth_label_->setText(QString("%1A / %2D").arg(bullish).arg(bearish));
-    breadth_label_->setStyleSheet(QString("color: %1; font-size:" + ui::fs(10) + "; font-weight: bold; background: transparent;")
+    breadth_label_->setStyleSheet(QString("color: %1; font-size:" + fincept::ui::fs(10) + "; font-weight: bold; background: transparent;")
                                       .arg(bullish > bearish ? ui::colors::POSITIVE() : ui::colors::NEGATIVE()));
 }
 

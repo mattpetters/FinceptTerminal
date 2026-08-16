@@ -259,8 +259,8 @@ void WatchlistScreen::build_ui() {
 
 QWidget* WatchlistScreen::build_sidebar() {
     sidebar_ = new QWidget(this);
-    sidebar_->setMinimumWidth(ui::scaled_px(180));
-    sidebar_->setMaximumWidth(ui::scaled_px(280));
+    sidebar_->setMinimumWidth(fincept::ui::scaled_px(180));
+    sidebar_->setMaximumWidth(fincept::ui::scaled_px(280));
 
     auto* lay = new QVBoxLayout(sidebar_);
     lay->setContentsMargins(0, 0, 0, 0);
@@ -268,7 +268,7 @@ QWidget* WatchlistScreen::build_sidebar() {
 
     // Panel header
     sidebar_header_ = new QWidget(this);
-    sidebar_header_->setFixedHeight(ui::scaled_px(34));
+    sidebar_header_->setFixedHeight(fincept::ui::scaled_px(34));
     auto* hl = new QHBoxLayout(sidebar_header_);
     hl->setContentsMargins(12, 0, 8, 0);
     hl->setSpacing(6);
@@ -278,7 +278,7 @@ QWidget* WatchlistScreen::build_sidebar() {
     hl->addStretch();
 
     add_wl_btn_ = new QPushButton("+");
-    add_wl_btn_->setFixedSize(ui::scaled_px(24), ui::scaled_px(24));
+    add_wl_btn_->setFixedSize(fincept::ui::scaled_px(24), fincept::ui::scaled_px(24));
     connect(add_wl_btn_, &QPushButton::clicked, this, &WatchlistScreen::on_add_watchlist);
     hl->addWidget(add_wl_btn_);
 
@@ -291,7 +291,7 @@ QWidget* WatchlistScreen::build_sidebar() {
 
     // Footer count
     wl_count_ = new QLabel(tr("0 lists"));
-    wl_count_->setFixedHeight(ui::scaled_px(26));
+    wl_count_->setFixedHeight(fincept::ui::scaled_px(26));
     wl_count_->setAlignment(Qt::AlignCenter);
     lay->addWidget(wl_count_);
 
@@ -309,7 +309,7 @@ QWidget* WatchlistScreen::build_main_panel() {
 
     // Top bar: title + controls
     top_bar_ = new QWidget(this);
-    top_bar_->setFixedHeight(ui::scaled_px(34));
+    top_bar_->setFixedHeight(fincept::ui::scaled_px(34));
     auto* tl = new QHBoxLayout(top_bar_);
     tl->setContentsMargins(14, 0, 14, 0);
     tl->setSpacing(8);
@@ -359,7 +359,7 @@ QWidget* WatchlistScreen::build_main_panel() {
 
     // Add stock bar
     add_bar_ = new QWidget(this);
-    add_bar_->setFixedHeight(ui::scaled_px(34));
+    add_bar_->setFixedHeight(fincept::ui::scaled_px(34));
     auto* al = new QHBoxLayout(add_bar_);
     al->setContentsMargins(14, 0, 14, 0);
     al->setSpacing(6);
@@ -369,7 +369,7 @@ QWidget* WatchlistScreen::build_main_panel() {
 
     add_input_ = new QLineEdit;
     add_input_->setPlaceholderText(tr("AAPL, MSFT, TSLA..."));
-    add_input_->setFixedHeight(ui::scaled_px(28));
+    add_input_->setFixedHeight(fincept::ui::scaled_px(28));
     al->addWidget(add_input_, 1);
 
     add_btn_ = new QPushButton(tr("ADD"));

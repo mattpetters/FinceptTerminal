@@ -93,14 +93,14 @@ QString FnoScreen::tab_detail_for(int index) {
 
 FnoScreen::FnoScreen(QWidget* parent) : QWidget(parent) {
     setObjectName("fnoScreen");
-    setStyleSheet(QStringLiteral("#fnoScreen { background:%1; }"
+    setStyleSheet(QString("#fnoScreen { background:%1; }"
                                  "#fnoTabBar { background:%1; border-bottom:1px solid %2; }"
                                  "#fnoTabBtn { background:transparent; color:%3; border:none; padding:8px 18px; "
-                                 "             font-size:10px; font-weight:700; letter-spacing:0.5px; }"
+                                 "             font-size:" + fincept::ui::fs(10) + "; font-weight:700; letter-spacing:0.5px; }"
                                  "#fnoTabBtn:hover { background:%4; color:%5; }"
                                  "#fnoTabBtn[active=\"true\"] { color:%6; border-bottom:2px solid %6; }"
-                                 "#fnoComingSoon { color:%3; font-size:14px; background:transparent; }"
-                                 "#fnoComingSoonHint { color:%7; font-size:11px; background:transparent; }")
+                                 "#fnoComingSoon { color:%3; font-size:" + fincept::ui::fs(14) + "; background:transparent; }"
+                                 "#fnoComingSoonHint { color:%7; font-size:" + fincept::ui::fs(11) + "; background:transparent; }")
                       .arg(colors::BG_BASE(), colors::BORDER_DIM(), colors::TEXT_SECONDARY(), colors::BG_HOVER(),
                            colors::TEXT_PRIMARY(), colors::AMBER(), colors::TEXT_DIM()));
 

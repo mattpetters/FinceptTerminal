@@ -65,7 +65,7 @@ void EquityValuationTab::build_ui() {
 void EquityValuationTab::build_dcf_section(QVBoxLayout* parent) {
     auto* box = new QGroupBox(tr("DCF MODEL"));
     box->setStyleSheet(QString("QGroupBox { border:1px solid %1; border-radius:4px; margin-top:8px;"
-                               "  font-size:11px; font-weight:700; color:%2; letter-spacing:1px; padding:8px; }"
+                               "  font-size:" + fincept::ui::fs(11) + "; font-weight:700; color:%2; letter-spacing:1px; padding:8px; }"
                                "QGroupBox::title { subcontrol-origin:margin; left:8px; }")
                            .arg(ui::colors::BORDER_DIM(), ui::colors::AMBER()));
 
@@ -86,8 +86,8 @@ void EquityValuationTab::build_dcf_section(QVBoxLayout* parent) {
         rl->setSpacing(8);
 
         auto* lbl = new QLabel(tr(label_key));
-        lbl->setStyleSheet(QString("color:%1; font-size:11px;").arg(ui::colors::TEXT_SECONDARY()));
-        lbl->setFixedWidth(ui::scaled_px(130));
+        lbl->setStyleSheet(QString("color:%1; font-size:" + fincept::ui::fs(11) + ";").arg(ui::colors::TEXT_SECONDARY()));
+        lbl->setFixedWidth(fincept::ui::scaled_px(130));
         i18n_labels_[lbl] = label_key;
 
         auto* spin = new QDoubleSpinBox;
@@ -95,9 +95,9 @@ void EquityValuationTab::build_dcf_section(QVBoxLayout* parent) {
         spin->setValue(def);
         spin->setSuffix(suffix);
         spin->setDecimals(dec);
-        spin->setFixedWidth(ui::scaled_px(120));
+        spin->setFixedWidth(fincept::ui::scaled_px(120));
         spin->setStyleSheet(QString("QDoubleSpinBox { background:%1; color:%2; border:1px solid %3;"
-                                    " padding:2px 4px; font-size:12px; }"
+                                    " padding:2px 4px; font-size:" + fincept::ui::fs(12) + "; }"
                                     "QDoubleSpinBox::up-button, QDoubleSpinBox::down-button { width:16px; }")
                                 .arg(ui::colors::BG_SURFACE(), ui::colors::TEXT_PRIMARY(), ui::colors::BORDER_DIM()));
 
@@ -117,8 +117,8 @@ void EquityValuationTab::build_dcf_section(QVBoxLayout* parent) {
 
     calc_btn_ = new QPushButton(tr("CALCULATE"));
     calc_btn_->setCursor(Qt::PointingHandCursor);
-    calc_btn_->setFixedHeight(ui::scaled_px(28));
-    calc_btn_->setStyleSheet(QString("QPushButton { background:%1; color:%2; border:0; font-size:12px;"
+    calc_btn_->setFixedHeight(fincept::ui::scaled_px(28));
+    calc_btn_->setStyleSheet(QString("QPushButton { background:%1; color:%2; border:0; font-size:" + fincept::ui::fs(12) + ";"
                                      " font-weight:700; letter-spacing:1px; border-radius:3px; }"
                                      "QPushButton:hover { background:%3; }"
                                      "QPushButton:disabled { background:%4; color:%5; }")
@@ -142,13 +142,13 @@ void EquityValuationTab::build_dcf_section(QVBoxLayout* parent) {
         h->setSpacing(8);
 
         auto* lbl = new QLabel(tr(label_key));
-        lbl->setStyleSheet(QString("color:%1; font-size:11px;").arg(ui::colors::TEXT_SECONDARY()));
-        lbl->setFixedWidth(ui::scaled_px(130));
+        lbl->setStyleSheet(QString("color:%1; font-size:" + fincept::ui::fs(11) + ";").arg(ui::colors::TEXT_SECONDARY()));
+        lbl->setFixedWidth(fincept::ui::scaled_px(130));
         i18n_labels_[lbl] = label_key;
 
         val_out = new QLabel(QStringLiteral("—"));
         QString col = val_color.isEmpty() ? QString(ui::colors::TEXT_PRIMARY()) : val_color;
-        val_out->setStyleSheet(QString("color:%1; font-size:14px; font-weight:700;").arg(col));
+        val_out->setStyleSheet(QString("color:%1; font-size:" + fincept::ui::fs(14) + "; font-weight:700;").arg(col));
 
         h->addWidget(lbl);
         h->addWidget(val_out);
@@ -162,8 +162,8 @@ void EquityValuationTab::build_dcf_section(QVBoxLayout* parent) {
 
     verdict_badge_ = new QLabel;
     verdict_badge_->setAlignment(Qt::AlignCenter);
-    verdict_badge_->setFixedHeight(ui::scaled_px(24));
-    verdict_badge_->setStyleSheet("font-size:11px; font-weight:700;");
+    verdict_badge_->setFixedHeight(fincept::ui::scaled_px(24));
+    verdict_badge_->setStyleSheet("font-size:" + fincept::ui::fs(11) + "; font-weight:700;");
     rl2->addWidget(verdict_badge_);
     rl2->addStretch();
 
@@ -174,7 +174,7 @@ void EquityValuationTab::build_dcf_section(QVBoxLayout* parent) {
 void EquityValuationTab::build_scoring_section(QVBoxLayout* parent) {
     auto* box = new QGroupBox(tr("CREDIT QUALITY"));
     box->setStyleSheet(QString("QGroupBox { border:1px solid %1; border-radius:4px; margin-top:8px;"
-                               "  font-size:11px; font-weight:700; color:%2; letter-spacing:1px; padding:8px; }"
+                               "  font-size:" + fincept::ui::fs(11) + "; font-weight:700; color:%2; letter-spacing:1px; padding:8px; }"
                                "QGroupBox::title { subcontrol-origin:margin; left:8px; }")
                            .arg(ui::colors::BORDER_DIM(), ui::colors::AMBER()));
 
@@ -183,7 +183,7 @@ void EquityValuationTab::build_scoring_section(QVBoxLayout* parent) {
 
     scoring_note_ = new QLabel(tr("Open FINANCIALS tab first to enable scoring."));
     scoring_note_->setStyleSheet(
-        QString("color:%1; font-size:11px; font-style:italic;").arg(ui::colors::TEXT_TERTIARY()));
+        QString("color:%1; font-size:" + fincept::ui::fs(11) + "; font-style:italic;").arg(ui::colors::TEXT_TERTIARY()));
     vl->addWidget(scoring_note_);
 
     auto make_score_row = [&](const char* label_key, QLabel*& val_out, QLabel*& badge_out) {
@@ -193,19 +193,19 @@ void EquityValuationTab::build_scoring_section(QVBoxLayout* parent) {
         h->setSpacing(12);
 
         auto* lbl = new QLabel(tr(label_key));
-        lbl->setStyleSheet(QString("color:%1; font-size:12px;").arg(ui::colors::TEXT_SECONDARY()));
-        lbl->setFixedWidth(ui::scaled_px(140));
+        lbl->setStyleSheet(QString("color:%1; font-size:" + fincept::ui::fs(12) + ";").arg(ui::colors::TEXT_SECONDARY()));
+        lbl->setFixedWidth(fincept::ui::scaled_px(140));
         i18n_labels_[lbl] = label_key;
 
         val_out = new QLabel(QStringLiteral("—"));
-        val_out->setStyleSheet(QString("color:%1; font-size:13px; font-weight:600;").arg(ui::colors::TEXT_PRIMARY()));
-        val_out->setFixedWidth(ui::scaled_px(60));
+        val_out->setStyleSheet(QString("color:%1; font-size:" + fincept::ui::fs(13) + "; font-weight:600;").arg(ui::colors::TEXT_PRIMARY()));
+        val_out->setFixedWidth(fincept::ui::scaled_px(60));
 
         badge_out = new QLabel;
         badge_out->setAlignment(Qt::AlignCenter);
-        badge_out->setFixedHeight(ui::scaled_px(20));
-        badge_out->setMinimumWidth(ui::scaled_px(160));
-        badge_out->setStyleSheet("font-size:10px; font-weight:700;");
+        badge_out->setFixedHeight(fincept::ui::scaled_px(20));
+        badge_out->setMinimumWidth(fincept::ui::scaled_px(160));
+        badge_out->setStyleSheet("font-size:" + fincept::ui::fs(10) + "; font-weight:700;");
 
         h->addWidget(lbl);
         h->addWidget(val_out);
@@ -224,7 +224,7 @@ void EquityValuationTab::build_scoring_section(QVBoxLayout* parent) {
 void EquityValuationTab::build_multiples_section(QVBoxLayout* parent) {
     auto* box = new QGroupBox(tr("ADVANCED MULTIPLES"));
     box->setStyleSheet(QString("QGroupBox { border:1px solid %1; border-radius:4px; margin-top:8px;"
-                               "  font-size:11px; font-weight:700; color:%2; letter-spacing:1px; padding:8px; }"
+                               "  font-size:" + fincept::ui::fs(11) + "; font-weight:700; color:%2; letter-spacing:1px; padding:8px; }"
                                "QGroupBox::title { subcontrol-origin:margin; left:8px; }")
                            .arg(ui::colors::BORDER_DIM(), ui::colors::AMBER()));
 
@@ -243,12 +243,12 @@ void EquityValuationTab::build_multiples_section(QVBoxLayout* parent) {
         h->setSpacing(8);
 
         auto* lbl = new QLabel(tr(label_key));
-        lbl->setStyleSheet(QString("color:%1; font-size:11px;").arg(ui::colors::TEXT_SECONDARY()));
-        lbl->setFixedWidth(ui::scaled_px(100));
+        lbl->setStyleSheet(QString("color:%1; font-size:" + fincept::ui::fs(11) + ";").arg(ui::colors::TEXT_SECONDARY()));
+        lbl->setFixedWidth(fincept::ui::scaled_px(100));
         i18n_labels_[lbl] = label_key;
 
         val_out = new QLabel(QStringLiteral("—"));
-        val_out->setStyleSheet(QString("color:%1; font-size:13px; font-weight:600;").arg(ui::colors::TEXT_PRIMARY()));
+        val_out->setStyleSheet(QString("color:%1; font-size:" + fincept::ui::fs(13) + "; font-weight:600;").arg(ui::colors::TEXT_PRIMARY()));
 
         h->addWidget(lbl);
         h->addWidget(val_out);
@@ -546,7 +546,7 @@ void EquityValuationTab::display_dcf_result(const QJsonValue& data) {
         QString col = margin_pct > 10    ? QString(ui::colors::POSITIVE())
                       : margin_pct < -10 ? QString(ui::colors::NEGATIVE())
                                          : QString(ui::colors::AMBER());
-        margin_val_->setStyleSheet(QString("color:%1; font-size:14px; font-weight:700;").arg(col));
+        margin_val_->setStyleSheet(QString("color:%1; font-size:" + fincept::ui::fs(14) + "; font-weight:700;").arg(col));
     }
 
     if (verdict_badge_) {
@@ -658,7 +658,7 @@ void EquityValuationTab::set_badge(QLabel* badge, const QString& text, const QSt
         return;
     badge->setText(text);
     badge->setStyleSheet(QString("background:%1; color:#000000; padding:2px 10px;"
-                                 " border-radius:3px; font-size:10px; font-weight:700;")
+                                 " border-radius:3px; font-size:" + fincept::ui::fs(10) + "; font-weight:700;")
                              .arg(hex_color));
 }
 

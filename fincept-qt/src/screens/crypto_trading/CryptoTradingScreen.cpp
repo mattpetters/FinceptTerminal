@@ -163,7 +163,7 @@ void CryptoTradingScreen::setup_ui() {
     // ── COMMAND BAR (34px) ────────────────────────────────────────────────────
     auto* cmd_bar = new QWidget(this);
     cmd_bar->setObjectName("cryptoCommandBar");
-    cmd_bar->setFixedHeight(ui::scaled_px(34));
+    cmd_bar->setFixedHeight(fincept::ui::scaled_px(34));
     auto* cmd_layout = new QHBoxLayout(cmd_bar);
     cmd_layout->setContentsMargins(8, 0, 8, 0);
     cmd_layout->setSpacing(6);
@@ -171,7 +171,7 @@ void CryptoTradingScreen::setup_ui() {
     // Exchange button + menu
     exchange_btn_ = new QPushButton("KRAKEN");
     exchange_btn_->setObjectName("cryptoExchangeBtn");
-    exchange_btn_->setFixedHeight(ui::scaled_px(22));
+    exchange_btn_->setFixedHeight(fincept::ui::scaled_px(22));
     exchange_btn_->setCursor(Qt::PointingHandCursor);
     exchange_menu_ = new QMenu(exchange_btn_);
     // Exchanges come from the single canonical list on ExchangeSessionManager,
@@ -192,8 +192,8 @@ void CryptoTradingScreen::setup_ui() {
     // Symbol input with autocomplete
     symbol_input_ = new QLineEdit("BTC/USDT");
     symbol_input_->setObjectName("cryptoSymbolInput");
-    symbol_input_->setFixedWidth(ui::scaled_px(120));
-    symbol_input_->setFixedHeight(ui::scaled_px(22));
+    symbol_input_->setFixedWidth(fincept::ui::scaled_px(120));
+    symbol_input_->setFixedHeight(fincept::ui::scaled_px(22));
     auto* completer = new QCompleter(watchlist_symbols_, symbol_input_);
     completer->setCaseSensitivity(Qt::CaseInsensitive);
     completer->setFilterMode(Qt::MatchContains);
@@ -252,7 +252,7 @@ void CryptoTradingScreen::setup_ui() {
     // API button
     api_btn_ = new QPushButton(tr("API"));
     api_btn_->setObjectName("cryptoApiBtn");
-    api_btn_->setFixedHeight(ui::scaled_px(22));
+    api_btn_->setFixedHeight(fincept::ui::scaled_px(22));
     api_btn_->setCursor(Qt::PointingHandCursor);
     cmd_layout->addWidget(api_btn_);
 
@@ -261,7 +261,7 @@ void CryptoTradingScreen::setup_ui() {
     mode_btn_->setObjectName("cryptoModeBtn");
     mode_btn_->setProperty("mode", "paper");
     mode_btn_->setCheckable(true);
-    mode_btn_->setFixedHeight(ui::scaled_px(22));
+    mode_btn_->setFixedHeight(fincept::ui::scaled_px(22));
     mode_btn_->setCursor(Qt::PointingHandCursor);
     cmd_layout->addWidget(mode_btn_);
 

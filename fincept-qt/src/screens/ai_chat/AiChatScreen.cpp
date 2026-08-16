@@ -116,7 +116,7 @@ void AiChatScreen::refresh_theme() {
     // Attach button
     if (attach_btn_)
         attach_btn_->setStyleSheet(QString("QPushButton{background:transparent;color:%1;border:1px solid %2;"
-                                           "border-radius:0px;font-size:20px;font-weight:700;}"
+                                           "border-radius:0px;font-size:" + fincept::ui::fs(20) + ";font-weight:700;}"
                                            "QPushButton:hover{background:rgba(217,119,6,0.15);border-color:%3;}")
                                        .arg(col::TEXT_PRIMARY(), col::BORDER_MED(), col::AMBER()));
 

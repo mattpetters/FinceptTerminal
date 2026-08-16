@@ -33,7 +33,7 @@ ComingSoonTab::ComingSoonTab(const QString& tab_name, const QString& phase_label
 
     auto* card = new QFrame(this);
     card->setObjectName(QStringLiteral("comingSoonCard"));
-    card->setFixedWidth(ui::scaled_px(460));
+    card->setFixedWidth(fincept::ui::scaled_px(460));
     auto* cl = new QVBoxLayout(card);
     cl->setContentsMargins(24, 22, 24, 22);
     cl->setSpacing(8);
@@ -83,15 +83,15 @@ void ComingSoonTab::apply_theme() {
     using namespace ui::colors;
     const QString font = cs_font_stack();
 
-    const QString ss = QStringLiteral("QWidget#comingSoonTab { background:%1; }"
+    const QString ss = QString("QWidget#comingSoonTab { background:%1; }"
                                       "QFrame#comingSoonCard { background:%2; border:1px solid %3; }"
-                                      "QLabel#comingSoonPhase { color:%4; font-family:%5; font-size:10px;"
+                                      "QLabel#comingSoonPhase { color:%4; font-family:%5; font-size:" + fincept::ui::fs(10) + ";"
                                       "  font-weight:700; letter-spacing:1.5px; background:transparent; }"
-                                      "QLabel#comingSoonTitle { color:%6; font-family:%5; font-size:18px;"
+                                      "QLabel#comingSoonTitle { color:%6; font-family:%5; font-size:" + fincept::ui::fs(18) + ";"
                                       "  font-weight:700; letter-spacing:1.4px; background:transparent; }"
-                                      "QLabel#comingSoonDescription { color:%7; font-family:%5; font-size:12px;"
+                                      "QLabel#comingSoonDescription { color:%7; font-family:%5; font-size:" + fincept::ui::fs(12) + ";"
                                       "  background:transparent; }"
-                                      "QLabel#comingSoonStatus { color:%8; font-family:%5; font-size:10px;"
+                                      "QLabel#comingSoonStatus { color:%8; font-family:%5; font-size:" + fincept::ui::fs(10) + ";"
                                       "  font-weight:700; letter-spacing:1.2px; background:transparent; }")
                            .arg(BG_BASE(),        // %1
                                 BG_SURFACE(),     // %2

@@ -31,7 +31,7 @@ using fincept::screens::backtesting_internal::pill_qss;
 
 QWidget* BacktestingScreen::build_top_bar() {
     auto* bar = new QWidget(this);
-    bar->setFixedHeight(ui::scaled_px(34));
+    bar->setFixedHeight(fincept::ui::scaled_px(34));
     bar->setStyleSheet(
         QString("background:%1; border-bottom:1px solid %2;").arg(ui::colors::BG_RAISED(), ui::colors::BORDER_DIM()));
 
@@ -51,7 +51,7 @@ QWidget* BacktestingScreen::build_top_bar() {
     hl->addWidget(brand_label_);
 
     auto* div = new QWidget(bar);
-    div->setFixedSize(1, ui::scaled_px(18));
+    div->setFixedSize(1, fincept::ui::scaled_px(18));
     div->setStyleSheet(QString("background:%1;").arg(ui::colors::BORDER_DIM()));
     hl->addWidget(div);
 
@@ -97,8 +97,8 @@ QWidget* BacktestingScreen::build_top_bar() {
 
 QWidget* BacktestingScreen::build_left_panel() {
     auto* panel = new QWidget(this);
-    panel->setMinimumWidth(ui::scaled_px(180));
-    panel->setMaximumWidth(ui::scaled_px(320));
+    panel->setMinimumWidth(fincept::ui::scaled_px(180));
+    panel->setMaximumWidth(fincept::ui::scaled_px(320));
     panel->setStyleSheet(
         QString("background:%1; border-right:1px solid %2;").arg(ui::colors::BG_SURFACE(), ui::colors::BORDER_DIM()));
 
@@ -216,7 +216,7 @@ QWidget* BacktestingScreen::build_center_panel() {
 
     // Header
     auto* header = new QWidget(panel);
-    header->setFixedHeight(ui::scaled_px(34));
+    header->setFixedHeight(fincept::ui::scaled_px(34));
     header->setStyleSheet(
         QString("background:%1; border-bottom:1px solid %2;").arg(ui::colors::BG_RAISED(), ui::colors::BORDER_DIM()));
     auto* hhl = new QHBoxLayout(header);
@@ -232,7 +232,7 @@ QWidget* BacktestingScreen::build_center_panel() {
 
     export_json_btn_ = new QPushButton(tr("EXPORT JSON"), header);
     export_json_btn_->setCursor(Qt::PointingHandCursor);
-    export_json_btn_->setFixedHeight(ui::scaled_px(22));
+    export_json_btn_->setFixedHeight(fincept::ui::scaled_px(22));
     export_json_btn_->setStyleSheet(QString("QPushButton { background:transparent; color:%1; border:1px solid %2; "
                                             "padding:0 10px; font-size:%3px; font-family:%4; }"
                                             "QPushButton:hover { color:%5; border-color:%5; }")
@@ -368,8 +368,8 @@ QWidget* BacktestingScreen::build_center_panel() {
 
 QWidget* BacktestingScreen::build_right_panel() {
     auto* panel = new QWidget(this);
-    panel->setMinimumWidth(ui::scaled_px(200));
-    panel->setMaximumWidth(ui::scaled_px(380));
+    panel->setMinimumWidth(fincept::ui::scaled_px(200));
+    panel->setMaximumWidth(fincept::ui::scaled_px(380));
     panel->setStyleSheet(
         QString("background:%1; border-left:1px solid %2;").arg(ui::colors::BG_SURFACE(), ui::colors::BORDER_DIM()));
 
@@ -1381,7 +1381,7 @@ QWidget* BacktestingScreen::build_right_panel() {
 
 QWidget* BacktestingScreen::build_status_bar() {
     auto* bar = new QWidget(this);
-    bar->setFixedHeight(ui::scaled_px(26));
+    bar->setFixedHeight(fincept::ui::scaled_px(26));
     bar->setStyleSheet(
         QString("background:%1; border-top:1px solid %2;").arg(ui::colors::BG_RAISED(), ui::colors::BORDER_DIM()));
     auto* hl = new QHBoxLayout(bar);

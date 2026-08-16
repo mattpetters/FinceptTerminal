@@ -36,7 +36,7 @@ enum LegCol { LSymbol = 0, LExchange, LSide, LQty, LType, LPrice, LProduct, LRem
 
 BasketOrdersDialog::BasketOrdersDialog(QWidget* parent) : QDialog(parent) {
     setWindowTitle(tr("Order Baskets"));
-    setMinimumSize(ui::scaled_px(860), ui::scaled_px(540));
+    setMinimumSize(fincept::ui::scaled_px(860), fincept::ui::scaled_px(540));
     setStyleSheet(QString("QDialog{background:%1;}").arg(colors::BG_BASE()));
 
     auto* root = new QHBoxLayout(this);
@@ -48,10 +48,10 @@ BasketOrdersDialog::BasketOrdersDialog(QWidget* parent) : QDialog(parent) {
     auto* lv = new QVBoxLayout(left);
     lv->setContentsMargins(8, 8, 4, 8);
     auto* title = new QLabel(tr("BASKETS"));
-    title->setStyleSheet("color:#808080;font-size:10px;font-weight:700;");
+    title->setStyleSheet("color:#808080;font-size:" + fincept::ui::fs(10) + ";font-weight:700;");
     lv->addWidget(title);
     basket_list_ = new QListWidget;
-    basket_list_->setStyleSheet("QListWidget{background:#080808;border:1px solid #1a1a1a;font-size:12px;}"
+    basket_list_->setStyleSheet("QListWidget{background:#080808;border:1px solid #1a1a1a;font-size:" + fincept::ui::fs(12) + ";}"
                                 "QListWidget::item{padding:6px 8px;}"
                                 "QListWidget::item:selected{background:rgba(217,119,6,0.15);color:#d97706;}");
     connect(basket_list_, &QListWidget::currentRowChanged, this, &BasketOrdersDialog::on_basket_selected);
@@ -62,7 +62,7 @@ BasketOrdersDialog::BasketOrdersDialog(QWidget* parent) : QDialog(parent) {
     for (auto* b : {new_btn_, delete_btn_}) {
         b->setCursor(Qt::PointingHandCursor);
         b->setStyleSheet("QPushButton{background:#111;border:1px solid #2a2a2a;color:#d97706;"
-                         "padding:5px 10px;font-size:11px;font-weight:600;}"
+                         "padding:5px 10px;font-size:" + fincept::ui::fs(11) + ";font-weight:600;}"
                          "QPushButton:hover{border-color:#d97706;}");
         lbtns->addWidget(b);
     }
@@ -84,7 +84,7 @@ BasketOrdersDialog::BasketOrdersDialog(QWidget* parent) : QDialog(parent) {
     save_btn_ = new QPushButton(tr("SAVE BASKET"));
     save_btn_->setCursor(Qt::PointingHandCursor);
     save_btn_->setStyleSheet("QPushButton{background:#111;border:1px solid #d97706;color:#d97706;"
-                             "padding:5px 12px;font-size:11px;font-weight:700;}"
+                             "padding:5px 12px;font-size:" + fincept::ui::fs(11) + ";font-weight:700;}"
                              "QPushButton:hover{background:#d97706;color:#080808;}");
     connect(save_btn_, &QPushButton::clicked, this, &BasketOrdersDialog::on_save_basket);
     name_row->addWidget(save_btn_);
@@ -99,14 +99,14 @@ BasketOrdersDialog::BasketOrdersDialog(QWidget* parent) : QDialog(parent) {
     legs_table_->setColumnWidth(LRemove, 36);
     legs_table_->verticalHeader()->setVisible(false);
     legs_table_->setEditTriggers(QAbstractItemView::NoEditTriggers);
-    legs_table_->setStyleSheet("QTableWidget{background:#080808;border:1px solid #1a1a1a;font-size:12px;}");
+    legs_table_->setStyleSheet("QTableWidget{background:#080808;border:1px solid #1a1a1a;font-size:" + fincept::ui::fs(12) + ";}");
     rv->addWidget(legs_table_, 1);
 
     // Add-leg row
     auto* add_row = new QHBoxLayout;
     leg_symbol_ = new QLineEdit;
     leg_symbol_->setPlaceholderText(tr("SYMBOL"));
-    leg_symbol_->setMaximumWidth(ui::scaled_px(140));
+    leg_symbol_->setMaximumWidth(fincept::ui::scaled_px(140));
     leg_exchange_ = new QComboBox;
     leg_exchange_->addItems({"NSE", "BSE", "NFO", "BFO", "MCX", "CDS"});
     leg_side_ = new QComboBox;
@@ -126,7 +126,7 @@ BasketOrdersDialog::BasketOrdersDialog(QWidget* parent) : QDialog(parent) {
     auto* add_btn = new QPushButton(tr("+ ADD"));
     add_btn->setCursor(Qt::PointingHandCursor);
     add_btn->setStyleSheet("QPushButton{background:#111;border:1px solid #2a2a2a;color:#d97706;"
-                           "padding:4px 10px;font-size:11px;font-weight:600;}"
+                           "padding:4px 10px;font-size:" + fincept::ui::fs(11) + ";font-weight:600;}"
                            "QPushButton:hover{border-color:#d97706;}");
     connect(add_btn, &QPushButton::clicked, this, &BasketOrdersDialog::on_add_leg);
     connect(leg_symbol_, &QLineEdit::returnPressed, this, &BasketOrdersDialog::on_add_leg);
@@ -140,7 +140,7 @@ BasketOrdersDialog::BasketOrdersDialog(QWidget* parent) : QDialog(parent) {
 
     status_label_ = new QLabel;
     status_label_->setWordWrap(true);
-    status_label_->setStyleSheet("color:#808080;font-size:11px;");
+    status_label_->setStyleSheet("color:#808080;font-size:" + fincept::ui::fs(11) + ";");
     rv->addWidget(status_label_);
 
     split->addWidget(right);
@@ -153,7 +153,7 @@ BasketOrdersDialog::BasketOrdersDialog(QWidget* parent) : QDialog(parent) {
 
 void BasketOrdersDialog::build_accounts_box(QVBoxLayout* into) {
     auto* cap = new QLabel(tr("EXECUTE ON"));
-    cap->setStyleSheet("color:#808080;font-size:10px;font-weight:700;margin-top:6px;");
+    cap->setStyleSheet("color:#808080;font-size:" + fincept::ui::fs(10) + ";font-weight:700;margin-top:6px;");
     into->addWidget(cap);
 
     auto* row = new QHBoxLayout;
@@ -163,7 +163,7 @@ void BasketOrdersDialog::build_accounts_box(QVBoxLayout* into) {
         const QString broker_name = broker ? broker->profile().display_name : account.broker_id;
         const QString mode_tag = account.trading_mode == "live" ? tr("LIVE") : tr("PAPER");
         auto* cb = new QCheckBox(QString("%1 [%2·%3]").arg(account.display_name, broker_name, mode_tag));
-        cb->setStyleSheet("QCheckBox{color:#9ca3af;font-size:11px;}");
+        cb->setStyleSheet("QCheckBox{color:#9ca3af;font-size:" + fincept::ui::fs(11) + ";}");
         account_cbs_.append(cb);
         account_ids_.append(account.account_id);
         row->addWidget(cb);
@@ -173,7 +173,7 @@ void BasketOrdersDialog::build_accounts_box(QVBoxLayout* into) {
     execute_btn_ = new QPushButton(tr("EXECUTE BASKET"));
     execute_btn_->setCursor(Qt::PointingHandCursor);
     execute_btn_->setStyleSheet("QPushButton{background:#052e16;border:1px solid #16a34a;color:#22c55e;"
-                                "padding:6px 16px;font-size:12px;font-weight:700;}"
+                                "padding:6px 16px;font-size:" + fincept::ui::fs(12) + ";font-weight:700;}"
                                 "QPushButton:hover{background:#16a34a;color:#080808;}");
     connect(execute_btn_, &QPushButton::clicked, this, &BasketOrdersDialog::on_execute);
     row->addWidget(execute_btn_);
@@ -238,7 +238,7 @@ void BasketOrdersDialog::on_save_basket() {
     const QString id = b->id;
     reload_baskets(id);
     status_label_->setText(tr("Basket saved"));
-    status_label_->setStyleSheet(QString("color:%1;font-size:11px;").arg(colors::POSITIVE()));
+    status_label_->setStyleSheet(QString("color:%1;font-size:" + fincept::ui::fs(11) + ";").arg(colors::POSITIVE()));
 }
 
 // ── Legs ─────────────────────────────────────────────────────────────────────
@@ -265,7 +265,7 @@ void BasketOrdersDialog::refresh_legs_table() {
                                                                 : tr("MIS"));
         auto* rm = new QPushButton(QStringLiteral("✕"));
         rm->setCursor(Qt::PointingHandCursor);
-        rm->setStyleSheet("QPushButton{background:transparent;border:none;color:#ef4444;font-size:12px;}");
+        rm->setStyleSheet("QPushButton{background:transparent;border:none;color:#ef4444;font-size:" + fincept::ui::fs(12) + ";}");
         connect(rm, &QPushButton::clicked, this, [this, i]() {
             if (auto* bb = current_basket()) {
                 if (i < bb->legs.size()) {
@@ -283,7 +283,7 @@ void BasketOrdersDialog::on_add_leg() {
     auto* b = current_basket();
     if (!b) {
         status_label_->setText(tr("Create or select a basket first"));
-        status_label_->setStyleSheet(QString("color:%1;font-size:11px;").arg(colors::NEGATIVE()));
+        status_label_->setStyleSheet(QString("color:%1;font-size:" + fincept::ui::fs(11) + ";").arg(colors::NEGATIVE()));
         return;
     }
     const QString symbol = leg_symbol_->text().trimmed().toUpper();
@@ -292,7 +292,7 @@ void BasketOrdersDialog::on_add_leg() {
     const bool is_limit = leg_type_->currentIndex() == 1;
     if (is_limit && leg_price_->value() <= 0.0) {
         status_label_->setText(tr("Enter a limit price for %1").arg(symbol));
-        status_label_->setStyleSheet(QString("color:%1;font-size:11px;").arg(colors::NEGATIVE()));
+        status_label_->setStyleSheet(QString("color:%1;font-size:" + fincept::ui::fs(11) + ";").arg(colors::NEGATIVE()));
         return;
     }
 
@@ -321,7 +321,7 @@ void BasketOrdersDialog::on_execute() {
     auto* b = current_basket();
     if (!b || b->legs.isEmpty()) {
         status_label_->setText(tr("Basket is empty — add legs first"));
-        status_label_->setStyleSheet(QString("color:%1;font-size:11px;").arg(colors::NEGATIVE()));
+        status_label_->setStyleSheet(QString("color:%1;font-size:" + fincept::ui::fs(11) + ";").arg(colors::NEGATIVE()));
         return;
     }
     QStringList selected;
@@ -334,7 +334,7 @@ void BasketOrdersDialog::on_execute() {
     }
     if (selected.isEmpty()) {
         status_label_->setText(tr("Select at least one account"));
-        status_label_->setStyleSheet(QString("color:%1;font-size:11px;").arg(colors::NEGATIVE()));
+        status_label_->setStyleSheet(QString("color:%1;font-size:" + fincept::ui::fs(11) + ";").arg(colors::NEGATIVE()));
         return;
     }
 
@@ -370,7 +370,7 @@ void BasketOrdersDialog::on_execute() {
     }
     if (immediate.isEmpty()) {
         status_label_->setText(tr("%1 basket(s) queued for approval").arg(queued));
-        status_label_->setStyleSheet(QString("color:%1;font-size:11px;").arg(colors::AMBER()));
+        status_label_->setStyleSheet(QString("color:%1;font-size:" + fincept::ui::fs(11) + ";").arg(colors::AMBER()));
         return;
     }
 
@@ -379,7 +379,7 @@ void BasketOrdersDialog::on_execute() {
                                             .arg(immediate.size())
                                             .arg(queued)
                                       : tr("Executing on %1 account(s)…").arg(immediate.size()));
-    status_label_->setStyleSheet("color:#d97706;font-size:11px;");
+    status_label_->setStyleSheet("color:#d97706;font-size:" + fincept::ui::fs(11) + ";");
 
     // place_basket_orders runs on its own background thread per call and
     // invokes the callback on this (caller's) thread. Aggregate across accounts.
@@ -412,7 +412,7 @@ void BasketOrdersDialog::on_execute() {
                         msg += tr(" — ✗ %1 failed: %2").arg(tally->fail).arg(tally->errors.join("; "));
                     self->status_label_->setText(msg);
                     self->status_label_->setStyleSheet(
-                        QString("color:%1;font-size:11px;")
+                        QString("color:%1;font-size:" + fincept::ui::fs(11) + ";")
                             .arg(tally->fail == 0 ? colors::POSITIVE() : colors::NEGATIVE()));
                     self->execute_btn_->setEnabled(true);
                 }

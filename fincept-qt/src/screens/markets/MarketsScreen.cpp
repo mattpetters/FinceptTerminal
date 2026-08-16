@@ -328,7 +328,7 @@ void MarketsScreen::on_panel_config_changed(const MarketPanelConfig& cfg) {
 
 QWidget* MarketsScreen::build_header_bar() {
     auto* w = new QWidget(this);
-    w->setFixedHeight(ui::scaled_px(36));
+    w->setFixedHeight(fincept::ui::scaled_px(36));
     auto* h = new QHBoxLayout(w);
     h->setContentsMargins(12, 0, 12, 0);
     h->setSpacing(0);
@@ -381,7 +381,7 @@ QWidget* MarketsScreen::build_header_bar() {
     // Controls — all uniform dim style
     auto make_ctrl_btn = [&](const QString& label) -> QPushButton* {
         auto* b = new QPushButton(label);
-        b->setFixedHeight(ui::scaled_px(24));
+        b->setFixedHeight(fincept::ui::scaled_px(24));
         b->setCursor(Qt::PointingHandCursor);
         b->setFlat(true);
         b->setStyleSheet(QString("QPushButton{background:transparent;color:%1;border:none;"
@@ -415,8 +415,8 @@ QWidget* MarketsScreen::build_header_bar() {
 
     // Interval combo
     auto* iv = new QComboBox;
-    iv->setFixedHeight(ui::scaled_px(24));
-    iv->setFixedWidth(ui::scaled_px(56));
+    iv->setFixedHeight(fincept::ui::scaled_px(24));
+    iv->setFixedWidth(fincept::ui::scaled_px(56));
     iv->addItem(tr("5M"), 300000);
     iv->addItem(tr("10M"), 600000);
     iv->addItem(tr("15M"), 900000);

@@ -60,7 +60,7 @@ using namespace fincept::ui;
 QWidget* McpServersScreen::create_header() {
     auto* bar = new QWidget(this);
     bar->setObjectName("mcpHeader");
-    bar->setFixedHeight(ui::scaled_px(44));
+    bar->setFixedHeight(fincept::ui::scaled_px(44));
 
     auto* hl = new QHBoxLayout(bar);
     hl->setContentsMargins(16, 0, 16, 0);
@@ -118,7 +118,7 @@ QWidget* McpServersScreen::create_marketplace_view() {
 
     // Category sidebar
     auto* sidebar = new QWidget(this);
-    sidebar->setFixedWidth(ui::scaled_px(130));
+    sidebar->setFixedWidth(fincept::ui::scaled_px(130));
     auto* svl = new QVBoxLayout(sidebar);
     svl->setContentsMargins(0, 0, 0, 0);
     svl->setSpacing(0);
@@ -126,7 +126,7 @@ QWidget* McpServersScreen::create_marketplace_view() {
     // Category sidebar header (text set in retranslateUi)
     cat_header_lbl_ = new QLabel;
     cat_header_lbl_->setObjectName("mcpStatusText");
-    cat_header_lbl_->setFixedHeight(ui::scaled_px(32));
+    cat_header_lbl_->setFixedHeight(fincept::ui::scaled_px(32));
     cat_header_lbl_->setAlignment(Qt::AlignVCenter | Qt::AlignLeft);
     svl->addWidget(cat_header_lbl_);
 
@@ -198,7 +198,7 @@ QWidget* McpServersScreen::create_installed_view() {
     add_server_btn_ = new QPushButton;
     add_server_btn_->setObjectName("addSrvBtn");
     add_server_btn_->setCursor(Qt::PointingHandCursor);
-    add_server_btn_->setFixedHeight(ui::scaled_px(38));
+    add_server_btn_->setFixedHeight(fincept::ui::scaled_px(38));
     add_server_btn_->setAccessibleName(tr("Add a custom MCP server"));
     connect(add_server_btn_, &QPushButton::clicked, this, &McpServersScreen::on_add_server);
     vl->addWidget(add_server_btn_);
@@ -215,7 +215,7 @@ QWidget* McpServersScreen::create_tools_view() {
     vl->setSpacing(0);
 
     auto* toolbar = new QWidget(this);
-    toolbar->setFixedHeight(ui::scaled_px(32));
+    toolbar->setFixedHeight(fincept::ui::scaled_px(32));
     auto* tbl = new QHBoxLayout(toolbar);
     tbl->setContentsMargins(12, 0, 12, 0);
     // Toolbar label (text set in retranslateUi)
@@ -246,7 +246,7 @@ QWidget* McpServersScreen::create_tools_view() {
 QWidget* McpServersScreen::create_status_bar() {
     auto* bar = new QWidget(this);
     bar->setObjectName("mcpStatusBar");
-    bar->setFixedHeight(ui::scaled_px(26));
+    bar->setFixedHeight(fincept::ui::scaled_px(26));
     auto* hl = new QHBoxLayout(bar);
     hl->setContentsMargins(16, 0, 16, 0);
     // Screen label + active-view label (text set in retranslateUi)
@@ -352,7 +352,7 @@ void McpServersScreen::populate_marketplace() {
             auto* desc_lbl = new QLabel(e.description);
             desc_lbl->setObjectName("mktCardDesc");
             desc_lbl->setWordWrap(true);
-            desc_lbl->setMaximumHeight(ui::scaled_px(42)); // ~2 lines
+            desc_lbl->setMaximumHeight(fincept::ui::scaled_px(42)); // ~2 lines
             vl->addWidget(desc_lbl);
 
             vl->addStretch(1);
@@ -400,7 +400,7 @@ void McpServersScreen::populate_marketplace() {
                 auto* add_btn = new QPushButton(tr("ADD"));
                 add_btn->setObjectName("mktAddBtn");
                 add_btn->setCursor(Qt::PointingHandCursor);
-                add_btn->setFixedWidth(ui::scaled_px(56));
+                add_btn->setFixedWidth(fincept::ui::scaled_px(56));
                 add_btn->setAccessibleName(tr("Add %1").arg(e.name));
                 connect(add_btn, &QPushButton::clicked, this, [this, i]() { on_install_server(i); });
                 bottom->addWidget(add_btn);
@@ -490,7 +490,7 @@ QWidget* McpServersScreen::build_server_card(const McpServerConfig& s) {
     auto* toggle_btn = new QPushButton(running ? tr("● ENABLED") : (starting ? tr("⟳ STARTING...") : tr("○ DISABLED")));
     toggle_btn->setObjectName(running ? "cardToggleOn" : "cardToggleOff");
     toggle_btn->setCursor(Qt::PointingHandCursor);
-    toggle_btn->setFixedWidth(ui::scaled_px(110));
+    toggle_btn->setFixedWidth(fincept::ui::scaled_px(110));
     toggle_btn->setAccessibleName(running ? tr("Stop %1").arg(s.name) : tr("Start %1").arg(s.name));
     if (starting)
         toggle_btn->setEnabled(false);
@@ -572,7 +572,7 @@ QWidget* McpServersScreen::build_server_card(const McpServerConfig& s) {
     // LOGS expander — fetch off-thread to avoid mutex stall
     QTextEdit* log_view = new QTextEdit;
     log_view->setReadOnly(true);
-    log_view->setFixedHeight(ui::scaled_px(140));
+    log_view->setFixedHeight(fincept::ui::scaled_px(140));
     log_view->hide();
 
     auto* logs_btn = new QPushButton(tr("LOGS"));

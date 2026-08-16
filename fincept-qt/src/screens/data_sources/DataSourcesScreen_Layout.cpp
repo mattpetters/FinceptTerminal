@@ -113,7 +113,7 @@ void DataSourcesScreen::setup_ui() {
 QWidget* DataSourcesScreen::build_screen_header() {
     auto* bar = new QWidget(this);
     bar->setObjectName("dsScreenHeader");
-    bar->setFixedHeight(ui::scaled_px(38));
+    bar->setFixedHeight(fincept::ui::scaled_px(38));
 
     auto* hl = new QHBoxLayout(bar);
     hl->setContentsMargins(14, 0, 14, 0);
@@ -140,7 +140,7 @@ QWidget* DataSourcesScreen::build_screen_header() {
     search_edit_ = new QLineEdit;
     search_edit_->setObjectName("dsSearch");
     search_edit_->setPlaceholderText(tr("search connectors..."));
-    search_edit_->setFixedSize(ui::scaled_px(240), ui::scaled_px(26));
+    search_edit_->setFixedSize(fincept::ui::scaled_px(240), fincept::ui::scaled_px(26));
     search_edit_->setClearButtonEnabled(true);
     search_edit_->setAccessibleName(tr("Search connectors"));
     connect(search_edit_, &QLineEdit::textChanged, this, &DataSourcesScreen::on_search_changed);
@@ -152,7 +152,7 @@ QWidget* DataSourcesScreen::build_screen_header() {
     auto make_io_btn = [&](const QString& label, const QString& a11y, const QString& tip) -> QPushButton* {
         auto* btn = new QPushButton(label);
         btn->setObjectName("dsBtn");
-        btn->setFixedHeight(ui::scaled_px(26));
+        btn->setFixedHeight(fincept::ui::scaled_px(26));
         btn->setCursor(Qt::PointingHandCursor);
         btn->setAccessibleName(a11y);
         btn->setToolTip(tip);
@@ -200,7 +200,7 @@ QWidget* DataSourcesScreen::build_screen_header() {
 QWidget* DataSourcesScreen::build_stats_strip() {
     auto* strip = new QWidget(this);
     strip->setObjectName("dsStatRow");
-    strip->setFixedHeight(ui::scaled_px(58));
+    strip->setFixedHeight(fincept::ui::scaled_px(58));
 
     auto* hl = new QHBoxLayout(strip);
     hl->setContentsMargins(0, 0, 0, 0);
@@ -250,7 +250,7 @@ QWidget* DataSourcesScreen::build_stats_strip() {
 QWidget* DataSourcesScreen::build_tab_bar() {
     auto* bar = new QWidget(this);
     bar->setObjectName("dsTabBar");
-    bar->setFixedHeight(ui::scaled_px(32));
+    bar->setFixedHeight(fincept::ui::scaled_px(32));
 
     auto* hl = new QHBoxLayout(bar);
     hl->setContentsMargins(14, 0, 14, 0);
@@ -258,7 +258,7 @@ QWidget* DataSourcesScreen::build_tab_bar() {
 
     auto make_tab = [&](const QString& label, int page_idx) -> QPushButton* {
         auto* btn = new QPushButton(label);
-        btn->setFixedHeight(ui::scaled_px(32));
+        btn->setFixedHeight(fincept::ui::scaled_px(32));
         btn->setCursor(Qt::PointingHandCursor);
         btn->setObjectName(page_idx == 0 ? "dsTabActive" : "dsTab");
         connect(btn, &QPushButton::clicked, this, [this, btn, page_idx]() {
@@ -329,8 +329,8 @@ QWidget* DataSourcesScreen::build_browse_page() {
 QWidget* DataSourcesScreen::build_category_panel() {
     auto* panel = new QWidget(this);
     panel->setObjectName("dsSidebar");
-    panel->setMinimumWidth(ui::scaled_px(150));
-    panel->setMaximumWidth(ui::scaled_px(220));
+    panel->setMinimumWidth(fincept::ui::scaled_px(150));
+    panel->setMaximumWidth(fincept::ui::scaled_px(220));
 
     auto* vl = new QVBoxLayout(panel);
     vl->setContentsMargins(0, 0, 0, 0);
@@ -339,7 +339,7 @@ QWidget* DataSourcesScreen::build_category_panel() {
     // Header
     auto* hdr = new QWidget(this);
     hdr->setObjectName("dsSidebarHeader");
-    hdr->setFixedHeight(ui::scaled_px(30));
+    hdr->setFixedHeight(fincept::ui::scaled_px(30));
     auto* hdr_hl = new QHBoxLayout(hdr);
     hdr_hl->setContentsMargins(14, 0, 14, 0);
     category_hdr_title_ = new QLabel(tr("CATEGORY"));
@@ -357,7 +357,7 @@ QWidget* DataSourcesScreen::build_category_panel() {
     // Provider ladder section
     auto* prov_hdr = new QWidget(this);
     prov_hdr->setObjectName("dsProviderHeader");
-    prov_hdr->setFixedHeight(ui::scaled_px(28));
+    prov_hdr->setFixedHeight(fincept::ui::scaled_px(28));
     auto* prov_hl = new QHBoxLayout(prov_hdr);
     prov_hl->setContentsMargins(14, 0, 14, 0);
     provider_hdr_title_ = new QLabel(tr("TOP PROVIDERS"));
@@ -368,7 +368,7 @@ QWidget* DataSourcesScreen::build_category_panel() {
     provider_ladder_ = new QListWidget;
     provider_ladder_->setObjectName("dsProviderLadder");
     provider_ladder_->setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
-    provider_ladder_->setFixedHeight(ui::scaled_px(120));
+    provider_ladder_->setFixedHeight(fincept::ui::scaled_px(120));
     connect(provider_ladder_, &QListWidget::itemClicked, this, &DataSourcesScreen::on_provider_ladder_activated);
     vl->addWidget(provider_ladder_);
 
@@ -390,7 +390,7 @@ QWidget* DataSourcesScreen::build_connector_panel() {
     // Panel header
     auto* hdr = new QWidget(this);
     hdr->setObjectName("dsConnHeader");
-    hdr->setFixedHeight(ui::scaled_px(30));
+    hdr->setFixedHeight(fincept::ui::scaled_px(30));
     auto* hdr_hl = new QHBoxLayout(hdr);
     hdr_hl->setContentsMargins(12, 0, 12, 0);
     hdr_hl->setSpacing(8);
@@ -454,7 +454,7 @@ QWidget* DataSourcesScreen::build_connector_panel() {
 QWidget* DataSourcesScreen::build_detail_panel() {
     auto* panel = new QWidget(this);
     panel->setObjectName("dsDetail");
-    panel->setMinimumWidth(ui::scaled_px(240));
+    panel->setMinimumWidth(fincept::ui::scaled_px(240));
 
     auto* vl = new QVBoxLayout(panel);
     vl->setContentsMargins(0, 0, 0, 0);
@@ -463,7 +463,7 @@ QWidget* DataSourcesScreen::build_detail_panel() {
     // Panel header
     auto* hdr = new QWidget(this);
     hdr->setObjectName("dsDetailHeader");
-    hdr->setFixedHeight(ui::scaled_px(30));
+    hdr->setFixedHeight(fincept::ui::scaled_px(30));
     auto* hdr_hl = new QHBoxLayout(hdr);
     hdr_hl->setContentsMargins(12, 0, 12, 0);
     inspector_hdr_title_ = new QLabel(tr("INSPECTOR"));
@@ -487,7 +487,7 @@ QWidget* DataSourcesScreen::build_detail_panel() {
     // Identity block (symbol + name + description)
     auto* id_block = new QWidget(this);
     id_block->setObjectName("dsInfoRow");
-    id_block->setFixedHeight(ui::scaled_px(64));
+    id_block->setFixedHeight(fincept::ui::scaled_px(64));
     auto* id_hl = new QHBoxLayout(id_block);
     id_hl->setContentsMargins(12, 10, 12, 10);
     id_hl->setSpacing(10);
@@ -514,7 +514,7 @@ QWidget* DataSourcesScreen::build_detail_panel() {
     auto make_info_row = [&](const QString& label, QLabel** value_out, QLabel** label_out) -> QWidget* {
         auto* row = new QWidget(this);
         row->setObjectName("dsInfoRow");
-        row->setFixedHeight(ui::scaled_px(28));
+        row->setFixedHeight(fincept::ui::scaled_px(28));
         auto* hl = new QHBoxLayout(row);
         hl->setContentsMargins(12, 0, 12, 0);
         hl->setSpacing(0);
@@ -543,7 +543,7 @@ QWidget* DataSourcesScreen::build_detail_panel() {
     // ── Fields section label ─────────────────────────────────────────────────
     auto* fields_hdr = new QWidget(this);
     fields_hdr->setObjectName("dsConnHeader");
-    fields_hdr->setFixedHeight(ui::scaled_px(26));
+    fields_hdr->setFixedHeight(fincept::ui::scaled_px(26));
     auto* fh_hl = new QHBoxLayout(fields_hdr);
     fh_hl->setContentsMargins(12, 0, 12, 0);
     config_fields_label_ = new QLabel(tr("CONFIG FIELDS"));
@@ -566,13 +566,13 @@ QWidget* DataSourcesScreen::build_detail_panel() {
     field_table_->setSelectionMode(QAbstractItemView::NoSelection);
     field_table_->setEditTriggers(QAbstractItemView::NoEditTriggers);
     field_table_->horizontalHeader()->setHighlightSections(false);
-    field_table_->setMaximumHeight(ui::scaled_px(120));
+    field_table_->setMaximumHeight(fincept::ui::scaled_px(120));
     body_vl->addWidget(field_table_);
 
     // ── Saved connections section ────────────────────────────────────────────
     auto* conns_hdr = new QWidget(this);
     conns_hdr->setObjectName("dsConnHeader");
-    conns_hdr->setFixedHeight(ui::scaled_px(26));
+    conns_hdr->setFixedHeight(fincept::ui::scaled_px(26));
     auto* ch_hl = new QHBoxLayout(conns_hdr);
     ch_hl->setContentsMargins(12, 0, 12, 0);
     detail_saved_conns_label_ = new QLabel(tr("SAVED CONNECTIONS"));
@@ -582,7 +582,7 @@ QWidget* DataSourcesScreen::build_detail_panel() {
 
     detail_connections_list_ = new QListWidget;
     detail_connections_list_->setObjectName("dsDetailConnList");
-    detail_connections_list_->setMaximumHeight(ui::scaled_px(110));
+    detail_connections_list_->setMaximumHeight(fincept::ui::scaled_px(110));
     detail_connections_list_->setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
     connect(detail_connections_list_, &QListWidget::itemClicked, this,
             &DataSourcesScreen::on_detail_connection_activated);
@@ -597,7 +597,7 @@ QWidget* DataSourcesScreen::build_detail_panel() {
 
     new_connection_btn_ = new QPushButton(tr("+ ADD CONNECTION"));
     new_connection_btn_->setObjectName("dsBtnAccent");
-    new_connection_btn_->setFixedHeight(ui::scaled_px(28));
+    new_connection_btn_->setFixedHeight(fincept::ui::scaled_px(28));
     new_connection_btn_->setCursor(Qt::PointingHandCursor);
     new_connection_btn_->setEnabled(false);
     new_connection_btn_->setAccessibleName(tr("Add connection for the selected connector"));
@@ -609,7 +609,7 @@ QWidget* DataSourcesScreen::build_detail_panel() {
 
     edit_connection_btn_ = new QPushButton(tr("EDIT"));
     edit_connection_btn_->setObjectName("dsBtn");
-    edit_connection_btn_->setFixedHeight(ui::scaled_px(26));
+    edit_connection_btn_->setFixedHeight(fincept::ui::scaled_px(26));
     edit_connection_btn_->setCursor(Qt::PointingHandCursor);
     edit_connection_btn_->setEnabled(false);
     edit_connection_btn_->setAccessibleName(tr("Edit selected connection"));
@@ -619,7 +619,7 @@ QWidget* DataSourcesScreen::build_detail_panel() {
 
     test_connection_btn_ = new QPushButton(tr("TEST"));
     test_connection_btn_->setObjectName("dsBtnGreen");
-    test_connection_btn_->setFixedHeight(ui::scaled_px(26));
+    test_connection_btn_->setFixedHeight(fincept::ui::scaled_px(26));
     test_connection_btn_->setCursor(Qt::PointingHandCursor);
     test_connection_btn_->setEnabled(false);
     test_connection_btn_->setAccessibleName(tr("Test selected connection"));
@@ -653,7 +653,7 @@ QWidget* DataSourcesScreen::build_connections_page() {
     // Panel header
     auto* hdr = new QWidget(this);
     hdr->setObjectName("dsConnsHeader");
-    hdr->setFixedHeight(ui::scaled_px(30));
+    hdr->setFixedHeight(fincept::ui::scaled_px(30));
     auto* hdr_hl = new QHBoxLayout(hdr);
     hdr_hl->setContentsMargins(12, 0, 12, 0);
     hdr_hl->setSpacing(8);
@@ -666,7 +666,7 @@ QWidget* DataSourcesScreen::build_connections_page() {
     conns_add_btn_ = new QPushButton(tr("+ ADD"));
     conns_add_btn_->setObjectName("dsBtnAccent");
     auto* add_conn_btn = conns_add_btn_;
-    add_conn_btn->setFixedHeight(ui::scaled_px(24));
+    add_conn_btn->setFixedHeight(fincept::ui::scaled_px(24));
     add_conn_btn->setCursor(Qt::PointingHandCursor);
     connect(add_conn_btn, &QPushButton::clicked, this, &DataSourcesScreen::on_connection_add);
     hdr_hl->addWidget(add_conn_btn);
@@ -676,7 +676,7 @@ QWidget* DataSourcesScreen::build_connections_page() {
     // Toolbar
     auto* toolbar = new QWidget(this);
     toolbar->setObjectName("dsConnsToolbar");
-    toolbar->setFixedHeight(ui::scaled_px(32));
+    toolbar->setFixedHeight(fincept::ui::scaled_px(32));
     auto* tb_hl = new QHBoxLayout(toolbar);
     tb_hl->setContentsMargins(10, 0, 10, 0);
     tb_hl->setSpacing(6);
@@ -685,7 +685,7 @@ QWidget* DataSourcesScreen::build_connections_page() {
     conn_search_edit_ = new QLineEdit;
     conn_search_edit_->setObjectName("dsSearchConn");
     conn_search_edit_->setPlaceholderText(tr("filter connections..."));
-    conn_search_edit_->setFixedSize(ui::scaled_px(220), ui::scaled_px(22));
+    conn_search_edit_->setFixedSize(fincept::ui::scaled_px(220), fincept::ui::scaled_px(22));
     conn_search_edit_->setClearButtonEnabled(true);
     conn_search_edit_->setAccessibleName(tr("Filter saved connections"));
     connect(conn_search_edit_, &QLineEdit::textChanged, this, &DataSourcesScreen::on_connections_search_changed);
@@ -697,7 +697,7 @@ QWidget* DataSourcesScreen::build_connections_page() {
     // the whole store — say so, because the labels imply otherwise.
     bulk_enable_btn_ = new QPushButton(tr("ENABLE ALL"));
     bulk_enable_btn_->setObjectName("dsBtnGreen");
-    bulk_enable_btn_->setFixedHeight(ui::scaled_px(22));
+    bulk_enable_btn_->setFixedHeight(fincept::ui::scaled_px(22));
     bulk_enable_btn_->setCursor(Qt::PointingHandCursor);
     bulk_enable_btn_->setAccessibleName(tr("Enable all listed connections"));
     bulk_enable_btn_->setToolTip(tr("Enables every connection currently listed (the filter applies)"));
@@ -706,7 +706,7 @@ QWidget* DataSourcesScreen::build_connections_page() {
 
     bulk_disable_btn_ = new QPushButton(tr("DISABLE ALL"));
     bulk_disable_btn_->setObjectName("dsBtn");
-    bulk_disable_btn_->setFixedHeight(ui::scaled_px(22));
+    bulk_disable_btn_->setFixedHeight(fincept::ui::scaled_px(22));
     bulk_disable_btn_->setCursor(Qt::PointingHandCursor);
     bulk_disable_btn_->setAccessibleName(tr("Disable all listed connections"));
     bulk_disable_btn_->setToolTip(tr("Disables every connection currently listed (the filter applies)"));
@@ -715,7 +715,7 @@ QWidget* DataSourcesScreen::build_connections_page() {
 
     bulk_delete_btn_ = new QPushButton(tr("DELETE SEL"));
     bulk_delete_btn_->setObjectName("dsBtnDanger");
-    bulk_delete_btn_->setFixedHeight(ui::scaled_px(22));
+    bulk_delete_btn_->setFixedHeight(fincept::ui::scaled_px(22));
     bulk_delete_btn_->setCursor(Qt::PointingHandCursor);
     bulk_delete_btn_->setAccessibleName(tr("Delete selected connections"));
     connect(bulk_delete_btn_, &QPushButton::clicked, this, &DataSourcesScreen::on_bulk_delete_selected);

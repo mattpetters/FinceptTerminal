@@ -1,5 +1,7 @@
 #include "ui/theme/ThemeManager.h"
 
+#include "ui/theme/Theme.h"
+
 #include "core/logging/Logger.h"
 
 #include <QApplication>
@@ -301,7 +303,11 @@ void ThemeManager::rebuild_and_apply() {
         qApp->setFont(f);
     }
 
-    QString qss = build_global_qss();
+    // The global sheet args the base size into some rules but hardcodes
+    // `font-size: 11px` / `13px` in others, so those never responded to the
+    // Font Size setting. Rescale the finished sheet rather than hand-editing
+    // rules inside a raw string literal.
+    QString qss = scale_qss_font_sizes(build_global_qss());
     LOG_INFO("ThemeManager", QString("Global QSS length: %1 chars").arg(qss.length()));
     if (qss != cached_qss_) {
         LOG_INFO("ThemeManager", "QSS changed — calling qApp->setStyleSheet()");

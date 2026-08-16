@@ -11,7 +11,7 @@ namespace fincept::ui {
 
 LayoutSaveAsDialog::LayoutSaveAsDialog(QWidget* parent, const QString& initial_name) : QDialog(parent) {
     setWindowTitle(tr("Save Layout As"));
-    setMinimumWidth(ui::scaled_px(360));
+    setMinimumWidth(fincept::ui::scaled_px(360));
 
     auto* vl = new QVBoxLayout(this);
     name_label_ = new QLabel(tr("Layout name:"));

@@ -117,22 +117,22 @@ void CftcPanel::build_controls(QHBoxLayout* thl) {
     market_combo_ = new QComboBox;
     for (const auto& m : kMarkets)
         market_combo_->addItem(m.first, m.second);
-    market_combo_->setFixedHeight(ui::scaled_px(26));
-    market_combo_->setMinimumWidth(ui::scaled_px(160));
+    market_combo_->setFixedHeight(fincept::ui::scaled_px(26));
+    market_combo_->setMinimumWidth(fincept::ui::scaled_px(160));
 
     // Report types and views are fixed UI labels — text set in retranslateUi();
     // only the code is meaningful as item data here.
     report_type_combo_ = new QComboBox;
     for (const auto& r : kReportTypes)
         report_type_combo_->addItem(r.first, r.second);
-    report_type_combo_->setFixedHeight(ui::scaled_px(26));
-    report_type_combo_->setMinimumWidth(ui::scaled_px(130));
+    report_type_combo_->setFixedHeight(fincept::ui::scaled_px(26));
+    report_type_combo_->setMinimumWidth(fincept::ui::scaled_px(130));
 
     view_combo_ = new QComboBox;
     for (const auto& v : kViews)
         view_combo_->addItem(v.first, v.second);
-    view_combo_->setFixedHeight(ui::scaled_px(26));
-    view_combo_->setMinimumWidth(ui::scaled_px(145));
+    view_combo_->setFixedHeight(fincept::ui::scaled_px(26));
+    view_combo_->setMinimumWidth(fincept::ui::scaled_px(145));
 
     thl->addWidget(market_lbl_ = make_lbl(tr("MARKET")));
     thl->addWidget(market_combo_);
@@ -148,7 +148,7 @@ void CftcPanel::build_sentiment_widget() {
     using namespace ui::colors;
 
     const auto card_bg = QString("background:%1; border:1px solid %2;").arg(BG_RAISED(), BORDER_DIM());
-    const auto lbl_ss = QString("color:%1; font-size:9px; font-weight:700;"
+    const auto lbl_ss = QString("color:%1; font-size:" + fincept::ui::fs(9) + "; font-weight:700;"
                                 " letter-spacing:1px; background:transparent;")
                             .arg(TEXT_SECONDARY());
 
@@ -166,13 +166,13 @@ void CftcPanel::build_sentiment_widget() {
 
     sent_title_lbl_ = new QLabel(tr("COT MARKET SENTIMENT"));
     sent_title_lbl_->setStyleSheet(
-        QString("color:%1; font-size:12px; font-weight:700; background:transparent;").arg(TEXT_PRIMARY()));
+        QString("color:%1; font-size:" + fincept::ui::fs(12) + "; font-weight:700; background:transparent;").arg(TEXT_PRIMARY()));
 
     sent_market_lbl_ = new QLabel("—");
     sent_market_lbl_->setStyleSheet(
-        QString("color:%1; font-size:11px; font-weight:700; background:transparent;").arg(color_));
+        QString("color:%1; font-size:" + fincept::ui::fs(11) + "; font-weight:700; background:transparent;").arg(color_));
     sent_date_lbl_ = new QLabel("—");
-    sent_date_lbl_->setStyleSheet(QString("color:%1; font-size:10px; background:transparent;").arg(TEXT_TERTIARY()));
+    sent_date_lbl_->setStyleSheet(QString("color:%1; font-size:" + fincept::ui::fs(10) + "; background:transparent;").arg(TEXT_TERTIARY()));
 
     hdr_hl->addWidget(sent_title_lbl_);
     hdr_hl->addStretch(1);
@@ -190,7 +190,7 @@ void CftcPanel::build_sentiment_widget() {
                          QLabel*& title_out, QLabel*& desc_out) {
         auto* card = new QWidget(this);
         card->setStyleSheet(card_bg);
-        card->setMinimumHeight(ui::scaled_px(120));
+        card->setMinimumHeight(fincept::ui::scaled_px(120));
         auto* cvl = new QVBoxLayout(card);
         cvl->setContentsMargins(14, 12, 14, 12);
         cvl->setSpacing(4);
@@ -203,10 +203,10 @@ void CftcPanel::build_sentiment_widget() {
         bias_out->setObjectName("econStatVal");
 
         net_out = new QLabel(tr("Net: —"));
-        net_out->setStyleSheet(QString("color:%1; font-size:10px; background:transparent;").arg(TEXT_TERTIARY()));
+        net_out->setStyleSheet(QString("color:%1; font-size:" + fincept::ui::fs(10) + "; background:transparent;").arg(TEXT_TERTIARY()));
 
         auto* d = new QLabel(desc);
-        d->setStyleSheet(QString("color:%1; font-size:9px; background:transparent;").arg(TEXT_DIM()));
+        d->setStyleSheet(QString("color:%1; font-size:" + fincept::ui::fs(9) + "; background:transparent;").arg(TEXT_DIM()));
         d->setWordWrap(true);
         desc_out = d;
 
@@ -234,7 +234,7 @@ void CftcPanel::build_sentiment_widget() {
     sent_oi_caption_->setStyleSheet(lbl_ss);
     sent_oi_lbl_ = new QLabel("—");
     sent_oi_lbl_->setStyleSheet(
-        QString("color:%1; font-size:13px; font-weight:700; background:transparent;").arg(TEXT_PRIMARY()));
+        QString("color:%1; font-size:" + fincept::ui::fs(13) + "; font-weight:700; background:transparent;").arg(TEXT_PRIMARY()));
 
     sent_oi_trend_caption_ = new QLabel(tr("OI TREND"));
     sent_oi_trend_caption_->setStyleSheet(lbl_ss);

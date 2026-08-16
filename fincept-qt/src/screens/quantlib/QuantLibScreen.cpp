@@ -227,8 +227,8 @@ void QuantLibScreen::setup_ui() {
     splitter->setHandleWidth(1);
 
     auto* sidebar = create_sidebar();
-    sidebar->setMinimumWidth(ui::scaled_px(200));
-    sidebar->setMaximumWidth(ui::scaled_px(260));
+    sidebar->setMinimumWidth(fincept::ui::scaled_px(200));
+    sidebar->setMaximumWidth(fincept::ui::scaled_px(260));
 
     auto* center = create_center_panel();
     auto* right = create_right_panel();
@@ -264,7 +264,7 @@ void QuantLibScreen::setup_ui() {
 QWidget* QuantLibScreen::create_header() {
     auto* bar = new QWidget(this);
     bar->setObjectName("qlHeader");
-    bar->setFixedHeight(ui::scaled_px(42));
+    bar->setFixedHeight(fincept::ui::scaled_px(42));
 
     auto* hl = new QHBoxLayout(bar);
     hl->setContentsMargins(16, 0, 16, 0);
@@ -372,7 +372,7 @@ QWidget* QuantLibScreen::create_center_panel() {
 
     auto* ephdr = new QWidget(this);
     ephdr->setObjectName("qlPanelHeader");
-    ephdr->setFixedHeight(ui::scaled_px(34));
+    ephdr->setFixedHeight(fincept::ui::scaled_px(34));
     auto* ephl = new QHBoxLayout(ephdr);
     ephl->setContentsMargins(12, 0, 12, 0);
     endpoint_panel_title_ = new QLabel(tr("ENDPOINT"));
@@ -397,7 +397,7 @@ QWidget* QuantLibScreen::create_center_panel() {
     param_input1_ = new QLineEdit;
     param_input1_->setPlaceholderText(
         "{\"spot\": 100, \"strike\": 105, \"r\": 0.05, \"sigma\": 0.2, \"T\": 1.0, \"option_type\": \"call\"}");
-    param_input1_->setMinimumHeight(ui::scaled_px(28));
+    param_input1_->setMinimumHeight(fincept::ui::scaled_px(28));
     ebl->addWidget(param_input1_);
 
     // Quick-fill helpers
@@ -432,7 +432,7 @@ QWidget* QuantLibScreen::create_center_panel() {
     exec_btn_ = new QPushButton(tr("EXECUTE COMPUTATION"));
     exec_btn_->setObjectName("qlExecBtn");
     exec_btn_->setCursor(Qt::PointingHandCursor);
-    exec_btn_->setFixedHeight(ui::scaled_px(34));
+    exec_btn_->setFixedHeight(fincept::ui::scaled_px(34));
     exec_btn_->setToolTip(tr("Send the request body to the selected endpoint (Ctrl+Enter)"));
     connect(exec_btn_, &QPushButton::clicked, this, &QuantLibScreen::on_execute);
     ebl->addWidget(exec_btn_);
@@ -469,7 +469,7 @@ QWidget* QuantLibScreen::create_right_panel() {
 
     // Toolbar
     auto* toolbar = new QWidget(this);
-    toolbar->setFixedHeight(ui::scaled_px(32));
+    toolbar->setFixedHeight(fincept::ui::scaled_px(32));
     auto* tbl = new QHBoxLayout(toolbar);
     tbl->setContentsMargins(12, 0, 12, 0);
     results_title_ = new QLabel(tr("RESULTS"));
@@ -503,7 +503,7 @@ QWidget* QuantLibScreen::create_right_panel() {
 QWidget* QuantLibScreen::create_status_bar() {
     auto* bar = new QWidget(this);
     bar->setObjectName("qlStatusBar");
-    bar->setFixedHeight(ui::scaled_px(26));
+    bar->setFixedHeight(fincept::ui::scaled_px(26));
 
     auto* hl = new QHBoxLayout(bar);
     hl->setContentsMargins(16, 0, 16, 0);

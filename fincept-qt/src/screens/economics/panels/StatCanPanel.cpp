@@ -57,8 +57,8 @@ void StatCanPanel::build_controls(QHBoxLayout* thl) {
     series_combo_ = new QComboBox;
     for (const auto& s : kStatCanSeries)
         series_combo_->addItem(s.label, s.command);
-    series_combo_->setFixedHeight(ui::scaled_px(26));
-    series_combo_->setMinimumWidth(ui::scaled_px(240));
+    series_combo_->setFixedHeight(fincept::ui::scaled_px(26));
+    series_combo_->setMinimumWidth(fincept::ui::scaled_px(240));
 
     // Show description as tooltip
     for (int i = 0; i < kStatCanSeries.size(); ++i)

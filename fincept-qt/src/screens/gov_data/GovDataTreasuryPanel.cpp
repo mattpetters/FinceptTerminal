@@ -36,7 +36,7 @@ static QString build_treasury_style() {
     s += QString("#govTreasuryToolbar { background:%1; border-bottom:1px solid %2; }").arg(t.bg_raised, t.border_dim);
 
     s += QString("#govTreasTab { background:transparent; color:%1; border:1px solid %2;"
-                 "  font-size:10px; font-weight:700; padding:4px 12px; letter-spacing:0.5px; }")
+                 "  font-size:" + fincept::ui::fs(10) + "; font-weight:700; padding:4px 12px; letter-spacing:0.5px; }")
              .arg(t.text_secondary, t.border_dim);
     s += QString("#govTreasTab:hover { color:%1; background:%2; }").arg(t.text_primary, t.bg_hover);
     s += QString("#govTreasTab:checked { background:rgba(%1,%2,%3,0.12); color:%4;"
@@ -44,28 +44,28 @@ static QString build_treasury_style() {
              .arg(cr, cg, cb, c);
 
     s += QString("#govFetchBtn { background:%1; color:%2; border:none;"
-                 "  font-size:10px; font-weight:700; padding:4px 14px; }")
+                 "  font-size:" + fincept::ui::fs(10) + "; font-weight:700; padding:4px 14px; }")
              .arg(c, t.bg_base);
     s += QString("#govFetchBtn:hover { background:%1; }").arg(cc.lighter(120).name());
     s += QString("#govFetchBtn:disabled { background:%1; color:%2; }").arg(t.border_dim, t.text_dim);
     s += QString("#govCsvBtn { background:transparent; color:%1; border:1px solid %2;"
-                 "  font-size:10px; font-weight:700; padding:4px 10px; }")
+                 "  font-size:" + fincept::ui::fs(10) + "; font-weight:700; padding:4px 10px; }")
              .arg(t.text_secondary, t.border_dim);
     s += QString("#govCsvBtn:hover { color:%1; background:%2; }").arg(t.text_primary, t.bg_hover);
 
     // Filter bar
     s +=
         QString("#govTreasuryFilterBar { background:%1; border-bottom:1px solid %2; }").arg(t.bg_surface, t.border_dim);
-    s += QString("#govTreasuryFilterLabel { color:%1; font-size:9px; font-weight:700;"
+    s += QString("#govTreasuryFilterLabel { color:%1; font-size:" + fincept::ui::fs(9) + "; font-weight:700;"
                  "  letter-spacing:0.5px; background:transparent; }")
              .arg(t.text_secondary);
 
     s += QString("QDateEdit { background:%1; color:%2; border:1px solid %3;"
-                 "  font-size:11px; padding:2px 6px; }")
+                 "  font-size:" + fincept::ui::fs(11) + "; padding:2px 6px; }")
              .arg(t.bg_base, t.text_primary, t.border_dim);
     s += "QDateEdit::drop-down { border:none; }";
     s += QString("QComboBox { background:%1; color:%2; border:1px solid %3;"
-                 "  font-size:11px; padding:2px 6px; }")
+                 "  font-size:" + fincept::ui::fs(11) + "; padding:2px 6px; }")
              .arg(t.bg_base, t.text_primary, t.border_dim);
     s += "QComboBox::drop-down { border:none; }";
     s += QString("QComboBox QAbstractItemView { background:%1; color:%2;"
@@ -73,29 +73,29 @@ static QString build_treasury_style() {
              .arg(t.bg_raised, t.text_primary, t.border_dim);
 
     s += QString("QTableWidget { background:%1; color:%2; border:none;"
-                 "  gridline-color:%3; font-size:11px; alternate-background-color:%4; }")
+                 "  gridline-color:%3; font-size:" + fincept::ui::fs(11) + "; alternate-background-color:%4; }")
              .arg(t.bg_base, t.text_primary, t.border_dim, t.bg_surface);
     s += QString("QTableWidget::item { padding:5px 8px; border-bottom:1px solid %1; }").arg(t.border_dim);
     s += QString("QTableWidget::item:selected { background:rgba(%1,%2,%3,0.1); color:%4; }").arg(cr, cg, cb, c);
     s += QString("QHeaderView::section { background:%1; color:%2; border:none;"
                  "  border-bottom:2px solid %3; border-right:1px solid %3;"
-                 "  padding:5px 8px; font-size:10px; font-weight:700; letter-spacing:0.5px; }")
+                 "  padding:5px 8px; font-size:" + fincept::ui::fs(10) + "; font-weight:700; letter-spacing:0.5px; }")
              .arg(t.bg_raised, t.text_secondary, t.border_dim);
 
     // Summary cards
     s += QString("#govSummaryPage { background:%1; }").arg(t.bg_base);
     s += QString("#govSumCard { background:%1; border:1px solid %2; }").arg(t.bg_surface, t.border_dim);
     s += QString("#govSumCard:hover { border-color:%1; }").arg(t.border_bright);
-    s += QString("#govSumLabel { color:%1; font-size:8px; font-weight:700;"
+    s += QString("#govSumLabel { color:%1; font-size:" + fincept::ui::fs(8) + "; font-weight:700;"
                  "  letter-spacing:1px; background:transparent; }")
              .arg(t.text_secondary);
-    s += QString("#govSumValue { color:%1; font-size:16px; font-weight:700; background:transparent; }").arg(c);
-    s += QString("#govSumSub   { color:%1; font-size:9px; background:transparent; }").arg(t.text_secondary);
+    s += QString("#govSumValue { color:%1; font-size:" + fincept::ui::fs(16) + "; font-weight:700; background:transparent; }").arg(c);
+    s += QString("#govSumSub   { color:%1; font-size:" + fincept::ui::fs(9) + "; background:transparent; }").arg(t.text_secondary);
 
     // Status page
     s += QString("#govStatusPage { background:%1; }").arg(t.bg_base);
-    s += QString("#govStatusMsg { color:%1; font-size:13px; background:transparent; }").arg(t.text_secondary);
-    s += QString("#govStatusErr { color:%1; font-size:12px; background:transparent; }").arg(t.negative);
+    s += QString("#govStatusMsg { color:%1; font-size:" + fincept::ui::fs(13) + "; background:transparent; }").arg(t.text_secondary);
+    s += QString("#govStatusErr { color:%1; font-size:" + fincept::ui::fs(12) + "; background:transparent; }").arg(t.negative);
 
     s += QString("QScrollBar:vertical { background:%1; width:5px; }").arg(t.bg_base);
     s += QString("QScrollBar::handle:vertical { background:%1; min-height:20px; }").arg(t.border_dim);
@@ -167,7 +167,7 @@ void GovDataTreasuryPanel::build_ui() {
     auto make_card = [&](QLabel*& title_out, QLabel*& val_out, QLabel** sub_out = nullptr) {
         auto* card = new QWidget(this);
         card->setObjectName("govSumCard");
-        card->setMinimumWidth(ui::scaled_px(110));
+        card->setMinimumWidth(fincept::ui::scaled_px(110));
         auto* cvl = new QVBoxLayout(card);
         cvl->setContentsMargins(12, 8, 12, 8);
         cvl->setSpacing(2);
@@ -197,7 +197,7 @@ void GovDataTreasuryPanel::build_ui() {
 
     // Breakdown table
     breakdown_hdr_lbl_ = new QLabel;
-    breakdown_hdr_lbl_->setStyleSheet(QString("color:%1; font-size:9px; font-weight:700; letter-spacing:1px;"
+    breakdown_hdr_lbl_->setStyleSheet(QString("color:%1; font-size:" + fincept::ui::fs(9) + "; font-weight:700; letter-spacing:1px;"
                                               " background:transparent; margin-top:8px;")
                                           .arg(kGovDataTreasuryColor));
     svl->addWidget(breakdown_hdr_lbl_);
@@ -208,7 +208,7 @@ void GovDataTreasuryPanel::build_ui() {
     type_breakdown_table_->setEditTriggers(QAbstractItemView::NoEditTriggers);
     type_breakdown_table_->verticalHeader()->setVisible(false);
     type_breakdown_table_->setAlternatingRowColors(true);
-    type_breakdown_table_->setMaximumHeight(ui::scaled_px(200));
+    type_breakdown_table_->setMaximumHeight(fincept::ui::scaled_px(200));
     svl->addWidget(type_breakdown_table_);
     svl->addStretch(1);
     content_stack_->addWidget(summary_page);
@@ -231,7 +231,7 @@ void GovDataTreasuryPanel::build_ui() {
 QWidget* GovDataTreasuryPanel::build_toolbar() {
     auto* bar = new QWidget(this);
     bar->setObjectName("govTreasuryToolbar");
-    bar->setFixedHeight(ui::scaled_px(36));
+    bar->setFixedHeight(fincept::ui::scaled_px(36));
 
     auto* hl = new QHBoxLayout(bar);
     hl->setContentsMargins(10, 0, 10, 0);
@@ -280,7 +280,7 @@ QWidget* GovDataTreasuryPanel::build_toolbar() {
 QWidget* GovDataTreasuryPanel::build_filter_bar() {
     auto* bar = new QWidget(this);
     bar->setObjectName("govTreasuryFilterBar");
-    bar->setFixedHeight(ui::scaled_px(34));
+    bar->setFixedHeight(fincept::ui::scaled_px(34));
 
     auto* hl = new QHBoxLayout(bar);
     hl->setContentsMargins(14, 0, 14, 0);
@@ -294,7 +294,7 @@ QWidget* GovDataTreasuryPanel::build_filter_bar() {
     start_date_ = new QDateEdit(QDate::currentDate().addMonths(-1));
     start_date_->setCalendarPopup(true);
     start_date_->setDisplayFormat("yyyy-MM-dd");
-    start_date_->setFixedHeight(ui::scaled_px(24));
+    start_date_->setFixedHeight(fincept::ui::scaled_px(24));
     hl->addWidget(start_date_);
 
     filter_to_lbl_ = new QLabel;
@@ -309,7 +309,7 @@ QWidget* GovDataTreasuryPanel::build_filter_bar() {
     end_date_ = new QDateEdit(end);
     end_date_->setCalendarPopup(true);
     end_date_->setDisplayFormat("yyyy-MM-dd");
-    end_date_->setFixedHeight(ui::scaled_px(24));
+    end_date_->setFixedHeight(fincept::ui::scaled_px(24));
     hl->addWidget(end_date_);
 
     hl->addSpacing(16);
@@ -326,7 +326,7 @@ QWidget* GovDataTreasuryPanel::build_filter_bar() {
     security_type_->addItem(QString(), "bond");
     security_type_->addItem(QString(), "tips");
     security_type_->addItem(QString(), "frn");
-    security_type_->setFixedHeight(ui::scaled_px(24));
+    security_type_->setFixedHeight(fincept::ui::scaled_px(24));
     hl->addWidget(security_type_);
 
     hl->addStretch(1);
@@ -579,13 +579,13 @@ void GovDataTreasuryPanel::populate_summary(const QJsonObject& json) {
 
 void GovDataTreasuryPanel::show_loading(const QString& message) {
     status_label_->setStyleSheet(
-        QString("color:%1; font-size:13px; background:transparent;").arg(kGovDataTreasuryColor));
+        QString("color:%1; font-size:" + fincept::ui::fs(13) + "; background:transparent;").arg(kGovDataTreasuryColor));
     status_label_->setText(message);
     content_stack_->setCurrentIndex(3);
 }
 
 void GovDataTreasuryPanel::show_error(const QString& message) {
-    status_label_->setStyleSheet(QString("color:%1; font-size:12px; background:transparent;").arg(colors::NEGATIVE()));
+    status_label_->setStyleSheet(QString("color:%1; font-size:" + fincept::ui::fs(12) + "; background:transparent;").arg(colors::NEGATIVE()));
     status_label_->setText(tr("Error: %1").arg(message));
     content_stack_->setCurrentIndex(3);
 }

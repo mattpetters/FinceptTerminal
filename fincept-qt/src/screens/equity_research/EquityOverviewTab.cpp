@@ -114,7 +114,7 @@ QLabel* EquityOverviewTab::add_row_(QFrame* panel, const char* key, const char* 
 // ══════════════════════════════════════════════════════════════════════════════
 
 ResearchCandleCanvas::ResearchCandleCanvas(QWidget* parent) : QWidget(parent) {
-    setMinimumHeight(ui::scaled_px(250));
+    setMinimumHeight(fincept::ui::scaled_px(250));
     setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Expanding);
 }
 
@@ -386,14 +386,14 @@ void EquityOverviewTab::build_ui() {
 
     auto* col1 = build_col1();
     col1->setSizePolicy(QSizePolicy::Preferred, QSizePolicy::Expanding);
-    col1->setFixedWidth(ui::scaled_px(220));
+    col1->setFixedWidth(fincept::ui::scaled_px(220));
 
     auto* chart = build_chart_panel();
     chart->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Expanding);
 
     auto* col4 = build_col4();
     col4->setSizePolicy(QSizePolicy::Preferred, QSizePolicy::Expanding);
-    col4->setFixedWidth(ui::scaled_px(220));
+    col4->setFixedWidth(fincept::ui::scaled_px(220));
 
     top->addWidget(col1);
     top->addWidget(chart, 1);
@@ -474,20 +474,20 @@ QWidget* EquityOverviewTab::build_chart_panel() {
     btn_row->setContentsMargins(0, 0, 0, 0);
 
     auto* period_lbl = new QLabel(tr("PERIOD"));
-    period_lbl->setStyleSheet(QString("color:%1;font-size:12px;font-weight:600;background:transparent;border:0;")
+    period_lbl->setStyleSheet(QString("color:%1;font-size:" + fincept::ui::fs(12) + ";font-weight:600;background:transparent;border:0;")
                                   .arg(ui::colors::TEXT_SECONDARY()));
     btn_row->addWidget(period_lbl);
     i18n_labels_.insert(period_lbl, QT_TR_NOOP("PERIOD"));
 
     auto btn_style_inactive =
         QString("QPushButton{background:transparent;color:%1;border:1px solid %2;"
-                "border-radius:2px;padding:3px 10px;font-size:12px;font-weight:700;font-family:'Consolas',monospace;}"
+                "border-radius:2px;padding:3px 10px;font-size:" + fincept::ui::fs(12) + ";font-weight:700;font-family:'Consolas',monospace;}"
                 "QPushButton:hover{border-color:%3;background:%4;}")
             .arg(ui::colors::TEXT_SECONDARY(), ui::colors::BORDER_DIM(), ui::colors::AMBER(), ui::colors::BG_RAISED());
 
     auto btn_style_active =
         QString("QPushButton{background:%1;color:%2;border:1px solid %1;"
-                "border-radius:2px;padding:3px 10px;font-size:12px;font-weight:700;font-family:'Consolas',monospace;}")
+                "border-radius:2px;padding:3px 10px;font-size:" + fincept::ui::fs(12) + ";font-weight:700;font-family:'Consolas',monospace;}")
             .arg(ui::colors::AMBER(), ui::colors::BG_BASE());
 
     auto make_btn = [&](const QString& label, QPushButton*& out, const QString& period) {
@@ -535,13 +535,13 @@ void EquityOverviewTab::switch_period(QPushButton* btn, const QString& period) {
     // Update button styles
     auto inactive =
         QString("QPushButton{background:transparent;color:%1;border:1px solid %2;"
-                "border-radius:2px;padding:3px 10px;font-size:12px;font-weight:700;font-family:'Consolas',monospace;}"
+                "border-radius:2px;padding:3px 10px;font-size:" + fincept::ui::fs(12) + ";font-weight:700;font-family:'Consolas',monospace;}"
                 "QPushButton:hover{border-color:%3;background:%4;}")
             .arg(ui::colors::TEXT_SECONDARY(), ui::colors::BORDER_DIM(), ui::colors::AMBER(), ui::colors::BG_RAISED());
 
     auto active =
         QString("QPushButton{background:%1;color:%2;border:1px solid %1;"
-                "border-radius:2px;padding:3px 10px;font-size:12px;font-weight:700;font-family:'Consolas',monospace;}")
+                "border-radius:2px;padding:3px 10px;font-size:" + fincept::ui::fs(12) + ";font-weight:700;font-family:'Consolas',monospace;}")
             .arg(ui::colors::AMBER(), ui::colors::BG_BASE());
 
     for (auto* b : {btn_1m_, btn_3m_, btn_6m_, btn_1y_, btn_5y_})
@@ -579,7 +579,7 @@ QWidget* EquityOverviewTab::build_analyst_panel() {
     rec_key_label_ = new QLabel(QString::fromUtf8("\xe2\x80\x94"));
     rec_key_label_->setAlignment(Qt::AlignCenter);
     rec_key_label_->setStyleSheet(QString("background:%1;color:%2;border-radius:2px;padding:3px 8px;"
-                                          "font-size:12px;font-weight:700;")
+                                          "font-size:" + fincept::ui::fs(12) + ";font-weight:700;")
                                       .arg(ui::colors::BG_RAISED(), ui::colors::TEXT_SECONDARY()));
     static_cast<QVBoxLayout*>(p->layout())->addWidget(rec_key_label_);
     static_cast<QVBoxLayout*>(p->layout())->addStretch();
@@ -765,7 +765,7 @@ void EquityOverviewTab::render_info(const services::equity::StockInfo& info) {
     }
     rec_key_label_->setText(rec_text.isEmpty() ? QString::fromUtf8("\xe2\x80\x94") : rec_text);
     rec_key_label_->setStyleSheet(QString("background:%1;color:%2;border-radius:2px;padding:3px 8px;"
-                                          "font-size:12px;font-weight:700;")
+                                          "font-size:" + fincept::ui::fs(12) + ";font-weight:700;")
                                       .arg(ui::colors::BG_RAISED(), rec_color));
 
     // Profitability

@@ -303,7 +303,7 @@ void QuantModulePanel::display_feature_engineering_result(const QString& command
                 lst << v.toString();
             auto* lbl = new QLabel(tr("Available: %1").arg(lst.join(", ")));
             lbl->setWordWrap(true);
-            lbl->setStyleSheet(QString("color:%1; font-family:'Courier New'; font-size:10px;"
+            lbl->setStyleSheet(QString("color:%1; font-family:'Courier New'; font-size:" + fincept::ui::fs(10) + ";"
                                        "padding:6px 10px; background:%2; border-left:3px solid %3;")
                                    .arg(ui::colors::TEXT_PRIMARY(), ui::colors::BG_SURFACE(), accent));
             results_layout_->addWidget(lbl);

@@ -61,8 +61,8 @@ void EcbPanel::build_controls(QHBoxLayout* thl) {
     series_combo_ = new QComboBox;
     for (const auto& s : kEcbSeries)
         series_combo_->addItem(s.label, s.command + "|" + s.arg);
-    series_combo_->setFixedHeight(ui::scaled_px(26));
-    series_combo_->setMinimumWidth(ui::scaled_px(220));
+    series_combo_->setFixedHeight(fincept::ui::scaled_px(26));
+    series_combo_->setMinimumWidth(fincept::ui::scaled_px(220));
 
     thl->addWidget(series_lbl_ = lbl(tr("SERIES")));
     thl->addWidget(series_combo_);

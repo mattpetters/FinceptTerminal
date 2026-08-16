@@ -31,7 +31,7 @@ PropertiesPanel::PropertiesPanel(QWidget* parent) : QWidget(parent) {
     // Use min/max width pair (not setFixedWidth) so the parent splitter can
     // drive resize and the collapse animation can drive maximumWidth → 0.
     setMinimumWidth(0);
-    setMaximumWidth(ui::scaled_px(280));
+    setMaximumWidth(fincept::ui::scaled_px(280));
     setStyleSheet(QString("background: %1; border-left: 1px solid %2;").arg(ui::colors::PANEL(), ui::colors::BORDER()));
 
     auto* vl = new QVBoxLayout(this);
@@ -54,7 +54,7 @@ void PropertiesPanel::build_empty_page() {
     empty_label_ = new QLabel(tr("Select a component\nto edit properties"));
     empty_label_->setAlignment(Qt::AlignCenter);
     empty_label_->setStyleSheet(
-        QString("color: %1; font-size: 13px; background: transparent;").arg(ui::colors::MUTED()));
+        QString("color: %1; font-size:" + fincept::ui::fs(13) + "; background: transparent;").arg(ui::colors::MUTED()));
     vl->addWidget(empty_label_);
 
     stack_->addWidget(empty_widget_);
@@ -88,7 +88,7 @@ void PropertiesPanel::show_empty() {
 // Helper to add a styled label
 static QLabel* make_label(const QString& text) {
     auto* lbl = new QLabel(text);
-    lbl->setStyleSheet(QString("color: %1; font-size: 12px; background: transparent;").arg(ui::colors::GRAY()));
+    lbl->setStyleSheet(QString("color: %1; font-size:" + fincept::ui::fs(12) + "; background: transparent;").arg(ui::colors::GRAY()));
     return lbl;
 }
 
@@ -113,7 +113,7 @@ void PropertiesPanel::show_properties(const ReportComponent* component, int inde
     // Title
     auto* title = new QLabel(QString("— %1 —").arg(component->type.toUpper()));
     title->setAlignment(Qt::AlignCenter);
-    title->setStyleSheet(QString("color: %1; font-size: 12px; font-weight: bold; background: %2; "
+    title->setStyleSheet(QString("color: %1; font-size:" + fincept::ui::fs(12) + "; font-weight: bold; background: %2; "
                                  "padding: 6px; border-bottom: 1px solid %3;")
                              .arg(ui::colors::AMBER(), ui::colors::BG_RAISED(), ui::colors::BORDER()));
     editor_layout_->addWidget(title);
@@ -124,8 +124,8 @@ void PropertiesPanel::show_properties(const ReportComponent* component, int inde
         editor_layout_->addWidget(make_label(tr("Content:")));
         auto* edit = new QTextEdit;
         edit->setPlainText(component->content);
-        edit->setMinimumHeight(ui::scaled_px(80));
-        edit->setMaximumHeight(ui::scaled_px(220));
+        edit->setMinimumHeight(fincept::ui::scaled_px(80));
+        edit->setMaximumHeight(fincept::ui::scaled_px(220));
         connect(edit, &QTextEdit::textChanged, this,
                 [this, edit]() { emit content_changed(current_index_, edit->toPlainText()); });
         editor_layout_->addWidget(edit);
@@ -159,12 +159,12 @@ void PropertiesPanel::show_properties(const ReportComponent* component, int inde
         // Cell editor table
         editor_layout_->addWidget(make_label(tr("Cell data:")));
         auto* cell_table = new QTableWidget(rows, cols);
-        cell_table->setMinimumHeight(ui::scaled_px(150));
-        cell_table->setMaximumHeight(ui::scaled_px(250));
+        cell_table->setMinimumHeight(fincept::ui::scaled_px(150));
+        cell_table->setMaximumHeight(fincept::ui::scaled_px(250));
         cell_table->horizontalHeader()->setVisible(false);
         cell_table->verticalHeader()->setVisible(false);
         cell_table->setStyleSheet(
-            QString("QTableWidget { background: %1; color: %2; border: 1px solid %3; font-size: 11px; }"
+            QString("QTableWidget { background: %1; color: %2; border: 1px solid %3; font-size:" + fincept::ui::fs(11) + "; }"
                     "QTableWidget::item { padding: 3px; } "
                     "QTableWidget::item:selected { background: %4; }")
                 .arg(ui::colors::DARK(), ui::colors::GRAY(), ui::colors::BORDER(), ui::colors::BG_RAISED()));
@@ -238,7 +238,7 @@ void PropertiesPanel::show_properties(const ReportComponent* component, int inde
         editor_layout_->addWidget(make_label(tr("Data (CSV values, e.g. 10,20,15,30):")));
         auto* data_edit = new QTextEdit;
         data_edit->setPlainText(component->config.value("data", ""));
-        data_edit->setMaximumHeight(ui::scaled_px(80));
+        data_edit->setMaximumHeight(fincept::ui::scaled_px(80));
         data_edit->setPlaceholderText("10,25,18,40,32,55");
         connect(data_edit, &QTextEdit::textChanged, this,
                 [this, data_edit]() { emit config_changed(current_index_, "data", data_edit->toPlainText()); });
@@ -278,7 +278,7 @@ void PropertiesPanel::show_properties(const ReportComponent* component, int inde
         hr_hl->addWidget(hist_ticker, 1);
 
         auto* hist_btn = new QPushButton(tr("Fetch"));
-        hist_btn->setFixedWidth(ui::scaled_px(52));
+        hist_btn->setFixedWidth(fincept::ui::scaled_px(52));
         hist_btn->setStyleSheet(
             QString("QPushButton { background: %1; color: %2; font-weight: bold; border: 1px solid %3; }"
                     "QPushButton:hover { background: %4; }")
@@ -294,7 +294,7 @@ void PropertiesPanel::show_properties(const ReportComponent* component, int inde
 
         auto* hint = new QLabel(tr("Tip: re-select component after\nediting data to re-render."));
         hint->setWordWrap(true);
-        hint->setStyleSheet(QString("color: %1; font-size: 10px; background: transparent;").arg(ui::colors::MUTED()));
+        hint->setStyleSheet(QString("color: %1; font-size:" + fincept::ui::fs(10) + "; background: transparent;").arg(ui::colors::MUTED()));
         editor_layout_->addWidget(hint);
     }
 
@@ -319,7 +319,7 @@ void PropertiesPanel::show_properties(const ReportComponent* component, int inde
         tr_hl->addWidget(ticker_edit, 1);
 
         auto* fetch_stats_btn = new QPushButton(tr("Fetch"));
-        fetch_stats_btn->setFixedWidth(ui::scaled_px(52));
+        fetch_stats_btn->setFixedWidth(fincept::ui::scaled_px(52));
         fetch_stats_btn->setStyleSheet(
             QString("QPushButton { background: %1; color: %2; font-weight: bold; border: 1px solid %3; }"
                     "QPushButton:hover { background: %4; }")
@@ -341,8 +341,8 @@ void PropertiesPanel::show_properties(const ReportComponent* component, int inde
         editor_layout_->addWidget(make_label(tr("Stats (one per line, Label:Value):")));
         auto* data_edit = new QTextEdit;
         data_edit->setPlainText(component->config.value("data", ""));
-        data_edit->setMinimumHeight(ui::scaled_px(120));
-        data_edit->setMaximumHeight(ui::scaled_px(200));
+        data_edit->setMinimumHeight(fincept::ui::scaled_px(120));
+        data_edit->setMaximumHeight(fincept::ui::scaled_px(200));
         data_edit->setPlaceholderText("P/E Ratio: 28.4\n"
                                       "Market Cap: $2.9T\n"
                                       "52W High: $199.62\n"
@@ -377,7 +377,7 @@ void PropertiesPanel::show_properties(const ReportComponent* component, int inde
         editor_layout_->addWidget(make_label(tr("Content:")));
         auto* body_edit = new QTextEdit;
         body_edit->setPlainText(component->content);
-        body_edit->setMaximumHeight(ui::scaled_px(120));
+        body_edit->setMaximumHeight(fincept::ui::scaled_px(120));
         connect(body_edit, &QTextEdit::textChanged, this,
                 [this, body_edit]() { emit content_changed(current_index_, body_edit->toPlainText()); });
         editor_layout_->addWidget(body_edit);
@@ -409,7 +409,7 @@ void PropertiesPanel::show_properties(const ReportComponent* component, int inde
         editor_layout_->addWidget(make_label(tr("Price Series (CSV values):")));
         auto* data_edit = new QTextEdit;
         data_edit->setPlainText(component->config.value("data", ""));
-        data_edit->setMaximumHeight(ui::scaled_px(80));
+        data_edit->setMaximumHeight(fincept::ui::scaled_px(80));
         data_edit->setPlaceholderText("175,178,182,179,185,188,186,190,189");
         connect(data_edit, &QTextEdit::textChanged, this,
                 [this, data_edit]() { emit config_changed(current_index_, "data", data_edit->toPlainText()); });
@@ -417,7 +417,7 @@ void PropertiesPanel::show_properties(const ReportComponent* component, int inde
 
         auto* hint = new QLabel(tr("Tip: re-select after editing\ndata to refresh sparkline."));
         hint->setWordWrap(true);
-        hint->setStyleSheet(QString("color: %1; font-size: 10px; background: transparent;").arg(ui::colors::MUTED()));
+        hint->setStyleSheet(QString("color: %1; font-size:" + fincept::ui::fs(10) + "; background: transparent;").arg(ui::colors::MUTED()));
         editor_layout_->addWidget(hint);
     }
 
@@ -427,7 +427,7 @@ void PropertiesPanel::show_properties(const ReportComponent* component, int inde
         auto* path_lbl = new QLabel(component->config.value("path", tr("(none)")));
         path_lbl->setWordWrap(true);
         path_lbl->setStyleSheet(
-            QString("color: %1; font-size: 11px; background: transparent;").arg(ui::colors::MUTED()));
+            QString("color: %1; font-size:" + fincept::ui::fs(11) + "; background: transparent;").arg(ui::colors::MUTED()));
         editor_layout_->addWidget(path_lbl);
 
         // Browse button
@@ -503,7 +503,7 @@ void PropertiesPanel::show_properties(const ReportComponent* component, int inde
         editor_layout_->addWidget(make_label(tr("Items (one per line):")));
         auto* edit = new QTextEdit;
         edit->setPlainText(component->content);
-        edit->setMaximumHeight(ui::scaled_px(160));
+        edit->setMaximumHeight(fincept::ui::scaled_px(160));
         connect(edit, &QTextEdit::textChanged, this,
                 [this, edit]() { emit content_changed(current_index_, edit->toPlainText()); });
         editor_layout_->addWidget(edit);
@@ -549,7 +549,7 @@ void PropertiesPanel::show_properties(const ReportComponent* component, int inde
                 new QLabel(tr("Price: %1   Chg: %2%")
                                .arg(component->config.value("price"), component->config.value("change_pct")));
             price_row->setStyleSheet(
-                QString("color: %1; font-size: 12px; background: transparent;").arg(ui::colors::AMBER()));
+                QString("color: %1; font-size:" + fincept::ui::fs(12) + "; background: transparent;").arg(ui::colors::AMBER()));
             editor_layout_->addWidget(price_row);
         }
     }
@@ -558,7 +558,7 @@ void PropertiesPanel::show_properties(const ReportComponent* component, int inde
     if (component->type == "page_break") {
         auto* info = new QLabel(tr("Inserts a page break\nin PDF/print output."));
         info->setAlignment(Qt::AlignCenter);
-        info->setStyleSheet(QString("color: %1; font-size: 11px; background: transparent;").arg(ui::colors::MUTED()));
+        info->setStyleSheet(QString("color: %1; font-size:" + fincept::ui::fs(11) + "; background: transparent;").arg(ui::colors::MUTED()));
         editor_layout_->addWidget(info);
     }
 
@@ -566,7 +566,7 @@ void PropertiesPanel::show_properties(const ReportComponent* component, int inde
     if (component->type == "toc") {
         auto* info = new QLabel(tr("Auto-generated from\nHeading components."));
         info->setAlignment(Qt::AlignCenter);
-        info->setStyleSheet(QString("color: %1; font-size: 11px; background: transparent;").arg(ui::colors::MUTED()));
+        info->setStyleSheet(QString("color: %1; font-size:" + fincept::ui::fs(11) + "; background: transparent;").arg(ui::colors::MUTED()));
         editor_layout_->addWidget(info);
     }
 

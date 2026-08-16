@@ -35,11 +35,11 @@ DeveloperSection::DeveloperSection(QWidget* parent) : QWidget(parent) {
                                   "All state is checkpointed to SQLite so tasks survive process restarts. "
                                   "Leave off for standard chatbot behavior."));
     agentic_desc_->setWordWrap(true);
-    agentic_desc_->setStyleSheet(QString("color:%1;font-size:11px;").arg(ui::colors::TEXT_SECONDARY()));
+    agentic_desc_->setStyleSheet(QString("color:%1;font-size:" + fincept::ui::fs(11) + ";").arg(ui::colors::TEXT_SECONDARY()));
     vl->addWidget(agentic_desc_);
 
     agentic_toggle_ = new QCheckBox(tr("Enable Agentic Mode"));
-    agentic_toggle_->setStyleSheet(QString("color:%1;font-size:12px;padding:4px 0;").arg(ui::colors::TEXT_PRIMARY()));
+    agentic_toggle_->setStyleSheet(QString("color:%1;font-size:" + fincept::ui::fs(12) + ";padding:4px 0;").arg(ui::colors::TEXT_PRIMARY()));
     {
         auto r = SettingsRepository::instance().get(QStringLiteral("agentic_mode_enabled"), QStringLiteral("false"));
         agentic_toggle_->setChecked(r.is_ok() && r.value() == QStringLiteral("true"));
@@ -68,7 +68,7 @@ DeveloperSection::DeveloperSection(QWidget* parent) : QWidget(parent) {
                                     "subscriber count, total publishes, and time since last publish. Refreshes "
                                     "once per second while this tab is visible."));
     inspector_desc_->setWordWrap(true);
-    inspector_desc_->setStyleSheet(QString("color:%1;font-size:11px;").arg(ui::colors::TEXT_SECONDARY()));
+    inspector_desc_->setStyleSheet(QString("color:%1;font-size:" + fincept::ui::fs(11) + ";").arg(ui::colors::TEXT_SECONDARY()));
     vl->addWidget(inspector_desc_);
 
     vl->addWidget(new devtools::DataHubInspector(this), 1);

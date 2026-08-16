@@ -17,7 +17,7 @@ namespace fincept::ui {
 
 LayoutOpenDialog::LayoutOpenDialog(QWidget* parent) : QDialog(parent) {
     setWindowTitle(tr("Open Layout"));
-    setMinimumSize(ui::scaled_px(560), ui::scaled_px(400));
+    setMinimumSize(fincept::ui::scaled_px(560), fincept::ui::scaled_px(400));
 
     auto* vl = new QVBoxLayout(this);
     list_ = new QListWidget;

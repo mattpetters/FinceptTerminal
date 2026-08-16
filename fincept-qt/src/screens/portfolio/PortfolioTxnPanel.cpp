@@ -32,7 +32,7 @@ void PortfolioTxnPanel::build_ui() {
     title_label_ = header.title_label;
 
     count_label_ = new QLabel;
-    count_label_->setStyleSheet(QString("color:%1; font-size:10px; font-weight:600;"
+    count_label_->setStyleSheet(QString("color:%1; font-size:" + fincept::ui::fs(10) + "; font-weight:600;"
                                         "  background:transparent;")
                                     .arg(ui::colors::TEXT_TERTIARY()));
     header.controls_slot->layout()->addWidget(count_label_);
@@ -40,11 +40,11 @@ void PortfolioTxnPanel::build_ui() {
     // Collapse chevron — ▼ when expanded (clicking will collapse), ▶ when
     // collapsed (clicking will expand).
     collapse_btn_ = new QPushButton("▾");
-    collapse_btn_->setFixedSize(ui::scaled_px(22), ui::scaled_px(22));
+    collapse_btn_->setFixedSize(fincept::ui::scaled_px(22), fincept::ui::scaled_px(22));
     collapse_btn_->setCursor(Qt::PointingHandCursor);
     collapse_btn_->setToolTip(tr("Collapse / expand transaction history"));
     collapse_btn_->setStyleSheet(QString("QPushButton { background:transparent; color:%1; border:1px solid %2;"
-                                         "  font-size:11px; font-weight:700; }"
+                                         "  font-size:" + fincept::ui::fs(11) + "; font-weight:700; }"
                                          "QPushButton:hover { color:%3; border-color:%3; }")
                                      .arg(ui::colors::TEXT_TERTIARY(), ui::colors::BORDER_DIM(), ui::colors::AMBER()));
     connect(collapse_btn_, &QPushButton::clicked, this, [this]() {
@@ -75,14 +75,14 @@ void PortfolioTxnPanel::build_ui() {
 
     table_->setStyleSheet(QString("QTableWidget {"
                                   "  background:%1; color:%2; border:none;"
-                                  "  font-size:11px; font-family:%3; gridline-color:%4;"
+                                  "  font-size:" + fincept::ui::fs(11) + "; font-family:%3; gridline-color:%4;"
                                   "}"
                                   "QTableWidget::item { padding:4px 8px; border-bottom:1px solid %4; }"
                                   "QTableWidget::item:selected { background:%5; color:%2; }"
                                   "QHeaderView::section {"
                                   "  background:%6; color:%7; border:none;"
                                   "  border-bottom:2px solid %4; border-right:1px solid %4;"
-                                  "  font-size:10px; font-weight:700;"
+                                  "  font-size:" + fincept::ui::fs(10) + "; font-weight:700;"
                                   "  letter-spacing:0.5px; padding:4px 8px; }"
                                   "QScrollBar:vertical { background:%1; width:5px; }"
                                   "QScrollBar::handle:vertical { background:%4; min-height:20px; }"

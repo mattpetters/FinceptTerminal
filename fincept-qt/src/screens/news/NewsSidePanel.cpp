@@ -10,7 +10,7 @@ namespace fincept::screens {
 
 NewsSidePanel::NewsSidePanel(QWidget* parent) : QWidget(parent) {
     setObjectName("newsDrawerPanel");
-    setFixedWidth(ui::scaled_px(280));
+    setFixedWidth(fincept::ui::scaled_px(280));
     hide(); // start hidden — toggled by INTEL button
 
     auto* outer = new QVBoxLayout(this);
@@ -20,7 +20,7 @@ NewsSidePanel::NewsSidePanel(QWidget* parent) : QWidget(parent) {
     // Drawer header with close button
     auto* header = new QWidget(this);
     header->setObjectName("newsDrawerHeader");
-    header->setFixedHeight(ui::scaled_px(30));
+    header->setFixedHeight(fincept::ui::scaled_px(30));
     auto* header_layout = new QHBoxLayout(header);
     header_layout->setContentsMargins(10, 0, 6, 0);
     header_layout->setSpacing(0);
@@ -32,7 +32,7 @@ NewsSidePanel::NewsSidePanel(QWidget* parent) : QWidget(parent) {
 
     auto* close_btn = new QPushButton("x", header);
     close_btn->setObjectName("newsDrawerCloseBtn");
-    close_btn->setFixedSize(ui::scaled_px(22), ui::scaled_px(22));
+    close_btn->setFixedSize(fincept::ui::scaled_px(22), fincept::ui::scaled_px(22));
     close_btn->setCursor(Qt::PointingHandCursor);
     connect(close_btn, &QPushButton::clicked, this, [this]() {
         toggle_drawer();
@@ -177,11 +177,11 @@ void NewsSidePanel::build_monitors_section(QVBoxLayout* parent) {
     monitor_input_ = new QLineEdit(add_row);
     monitor_input_->setObjectName("newsMonitorInput");
     monitor_input_->setPlaceholderText(tr("label: kw1, kw2"));
-    monitor_input_->setFixedHeight(ui::scaled_px(22));
+    monitor_input_->setFixedHeight(fincept::ui::scaled_px(22));
 
     auto* add_btn = new QPushButton("+", add_row);
     add_btn->setObjectName("newsMonitorAddBtn");
-    add_btn->setFixedSize(ui::scaled_px(22), ui::scaled_px(22));
+    add_btn->setFixedSize(fincept::ui::scaled_px(22), fincept::ui::scaled_px(22));
 
     add_layout->addWidget(monitor_input_, 1);
     add_layout->addWidget(add_btn);
@@ -310,7 +310,7 @@ void NewsSidePanel::update_monitors(const QVector<services::NewsMonitor>& monito
 
         // Color dot
         auto* dot = new QLabel(this);
-        dot->setFixedSize(ui::scaled_px(8), ui::scaled_px(8));
+        dot->setFixedSize(fincept::ui::scaled_px(8), fincept::ui::scaled_px(8));
         dot->setStyleSheet(QString("background: %1; border-radius: 0;").arg(monitor.color));
         hl->addWidget(dot);
 
@@ -323,7 +323,7 @@ void NewsSidePanel::update_monitors(const QVector<services::NewsMonitor>& monito
         // Toggle button
         auto* toggle = new QPushButton(monitor.enabled ? tr("ON") : tr("OFF"), this);
         toggle->setObjectName(monitor.enabled ? "newsMonitorToggleOn" : "newsMonitorToggleOff");
-        toggle->setFixedSize(ui::scaled_px(28), ui::scaled_px(18));
+        toggle->setFixedSize(fincept::ui::scaled_px(28), fincept::ui::scaled_px(18));
         toggle->setCursor(Qt::PointingHandCursor);
         QString mid = monitor.id;
         connect(toggle, &QPushButton::clicked, this, [this, mid]() { emit monitor_toggled(mid); });
@@ -332,7 +332,7 @@ void NewsSidePanel::update_monitors(const QVector<services::NewsMonitor>& monito
         // Delete button
         auto* del_btn = new QPushButton("x", this);
         del_btn->setObjectName("newsMonitorDeleteBtn");
-        del_btn->setFixedSize(ui::scaled_px(18), ui::scaled_px(18));
+        del_btn->setFixedSize(fincept::ui::scaled_px(18), fincept::ui::scaled_px(18));
         del_btn->setCursor(Qt::PointingHandCursor);
         connect(del_btn, &QPushButton::clicked, this, [this, mid]() { emit monitor_deleted(mid); });
         hl->addWidget(del_btn);

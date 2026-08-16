@@ -116,20 +116,20 @@ PaperBlotterPanel::PaperBlotterPanel(QWidget* parent) : QWidget(parent) {
 
 void PaperBlotterPanel::build_ui() {
     setObjectName("paperBlotter");
-    setStyleSheet(QStringLiteral("#paperBlotter { background:%1; } "
+    setStyleSheet(QString("#paperBlotter { background:%1; } "
                                  "QTableWidget { background:%1; color:%2; border:none; "
-                                 "  gridline-color:%3; font-size:11px; } "
+                                 "  gridline-color:%3; font-size:" + fincept::ui::fs(11) + "; } "
                                  "QHeaderView::section { background:%1; color:%4; border:none; "
-                                 "  border-bottom:1px solid %3; padding:5px 8px; font-size:10px; "
+                                 "  border-bottom:1px solid %3; padding:5px 8px; font-size:" + fincept::ui::fs(10) + "; "
                                  "  font-weight:700; } "
                                  "QTabWidget::pane { border:none; } "
                                  "QTabBar::tab { background:transparent; color:%4; padding:6px 14px; "
-                                 "  font-size:10px; font-weight:700; } "
+                                 "  font-size:" + fincept::ui::fs(10) + "; font-weight:700; } "
                                  "QTabBar::tab:selected { color:%5; border-bottom:2px solid %6; } "
                                  // Per-row Exit button styling lives HERE, applied once, instead of
                                  // a setStyleSheet() (== full CSS reparse) per button per refresh.
                                  "QPushButton#blotterExitBtn { background:transparent; color:%7; "
-                                 "  border:1px solid %7; padding:2px 10px; font-size:10px; font-weight:700; } "
+                                 "  border:1px solid %7; padding:2px 10px; font-size:" + fincept::ui::fs(10) + "; font-weight:700; } "
                                  "QPushButton#blotterExitBtn:hover { background:%7; color:%5; }")
                       .arg(colors::BG_BASE(), colors::TEXT_PRIMARY(), colors::BORDER_DIM(), colors::TEXT_SECONDARY(),
                            colors::TEXT_PRIMARY(), colors::AMBER(), colors::NEGATIVE()));
@@ -143,7 +143,7 @@ void PaperBlotterPanel::build_ui() {
     auto* bar_lay = new QHBoxLayout(bar);
     bar_lay->setContentsMargins(10, 6, 10, 6);
     summary_ = new QLabel(tr("No open paper positions"), bar);
-    summary_->setStyleSheet(QStringLiteral("color:%1;font-size:11px;font-weight:600;background:transparent;")
+    summary_->setStyleSheet(QString("color:%1;font-size:" + fincept::ui::fs(11) + ";font-weight:600;background:transparent;")
                                 .arg(colors::TEXT_SECONDARY()));
     summary_state_ = 0;
     summary_->setAccessibleName(tr("Paper trading summary"));
@@ -151,8 +151,8 @@ void PaperBlotterPanel::build_ui() {
     bar_lay->addStretch(1);
     square_all_btn_ = new QPushButton(tr("SQUARE OFF ALL"), bar);
     square_all_btn_->setCursor(Qt::PointingHandCursor);
-    square_all_btn_->setStyleSheet(QStringLiteral("QPushButton { background:%1; color:#fff; border:none; "
-                                                  "  padding:5px 14px; font-size:10px; font-weight:700; } "
+    square_all_btn_->setStyleSheet(QString("QPushButton { background:%1; color:#fff; border:none; "
+                                                  "  padding:5px 14px; font-size:" + fincept::ui::fs(10) + "; font-weight:700; } "
                                                   "QPushButton:disabled { background:%2; color:%3; }")
                                        .arg(colors::NEGATIVE(), colors::BG_HOVER(), colors::TEXT_DIM()));
     square_all_btn_->setAccessibleName(tr("Square off all open paper positions"));
@@ -363,10 +363,10 @@ void PaperBlotterPanel::update_summary(int open_count, double total_pnl, const Q
         return;
     summary_state_ = want;
     if (want == 0)
-        summary_->setStyleSheet(QStringLiteral("color:%1;font-size:11px;font-weight:600;background:transparent;")
+        summary_->setStyleSheet(QString("color:%1;font-size:" + fincept::ui::fs(11) + ";font-weight:600;background:transparent;")
                                     .arg(colors::TEXT_SECONDARY()));
     else
-        summary_->setStyleSheet(QStringLiteral("color:%1;font-size:11px;font-weight:700;background:transparent;")
+        summary_->setStyleSheet(QString("color:%1;font-size:" + fincept::ui::fs(11) + ";font-weight:700;background:transparent;")
                                     .arg(want == 1 ? colors::POSITIVE() : colors::NEGATIVE()));
 }
 

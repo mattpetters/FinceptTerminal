@@ -40,7 +40,7 @@ static QString list_ss() {
 }
 
 static QString section_lbl_ss() {
-    return QString("color:%1;font-weight:700;letter-spacing:1px;background:transparent;font-size:11px;")
+    return QString("color:%1;font-weight:700;letter-spacing:1px;background:transparent;font-size:" + fincept::ui::fs(11) + ";")
         .arg(ui::colors::TEXT_TERTIARY());
 }
 
@@ -52,7 +52,7 @@ MarketPanelEditor::MarketPanelEditor(const MarketPanelConfig& config, QWidget* p
 void MarketPanelEditor::build_ui() {
     setWindowTitle(config_.id.isEmpty() ? tr("New Panel") : tr("Edit Panel — %1").arg(config_.title));
     setModal(true);
-    setMinimumSize(ui::scaled_px(440), ui::scaled_px(520));
+    setMinimumSize(fincept::ui::scaled_px(440), fincept::ui::scaled_px(520));
     setStyleSheet(QString("QDialog{background:%1;color:%2;}").arg(ui::colors::BG_BASE(), ui::colors::TEXT_PRIMARY()));
 
     auto* root = new QVBoxLayout(this);
@@ -90,10 +90,10 @@ void MarketPanelEditor::build_ui() {
     tickers_hl->addWidget(tickers_lbl_);
     tickers_hl->addStretch();
     remove_btn_ = new QPushButton(tr("✕ REMOVE"));
-    remove_btn_->setFixedHeight(ui::scaled_px(20));
+    remove_btn_->setFixedHeight(fincept::ui::scaled_px(20));
     remove_btn_->setCursor(Qt::PointingHandCursor);
     remove_btn_->setStyleSheet(QString("QPushButton{background:transparent;color:%1;border:1px solid %1;"
-                                       "padding:0 8px;font-size:11px;font-weight:bold;}"
+                                       "padding:0 8px;font-size:" + fincept::ui::fs(11) + ";font-weight:bold;}"
                                        "QPushButton:hover{color:%2;border-color:%2;}")
                                    .arg(ui::colors::BORDER_MED(), ui::colors::NEGATIVE()));
     connect(remove_btn_, &QPushButton::clicked, this, &MarketPanelEditor::on_remove_selected);
@@ -102,7 +102,7 @@ void MarketPanelEditor::build_ui() {
 
     ticker_list_ = new QListWidget;
     ticker_list_->setStyleSheet(list_ss());
-    ticker_list_->setFixedHeight(ui::scaled_px(150));
+    ticker_list_->setFixedHeight(fincept::ui::scaled_px(150));
     connect(ticker_list_, &QListWidget::itemDoubleClicked, this, [this](QListWidgetItem*) { on_remove_selected(); });
     root->addWidget(ticker_list_);
 
@@ -136,7 +136,7 @@ void MarketPanelEditor::build_ui() {
     // Floating dropdown — parented to dialog, floats above layout
     dropdown_ = new QListWidget(this);
     dropdown_->setStyleSheet(list_ss());
-    dropdown_->setFixedHeight(ui::scaled_px(160));
+    dropdown_->setFixedHeight(fincept::ui::scaled_px(160));
     dropdown_->setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
     dropdown_->hide();
     connect(dropdown_, &QListWidget::itemClicked, this,
@@ -182,7 +182,7 @@ void MarketPanelEditor::build_ui() {
     error_lbl_->setWordWrap(true);
     error_lbl_->setVisible(false);
     error_lbl_->setStyleSheet(
-        QString("color:%1;background:transparent;font-size:11px;font-weight:bold;").arg(ui::colors::NEGATIVE()));
+        QString("color:%1;background:transparent;font-size:" + fincept::ui::fs(11) + ";font-weight:bold;").arg(ui::colors::NEGATIVE()));
     root->addWidget(error_lbl_);
 
     root->addWidget(btns);

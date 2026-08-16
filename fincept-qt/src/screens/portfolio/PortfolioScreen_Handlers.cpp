@@ -79,7 +79,7 @@ void PortfolioScreen::on_portfolio_selected(const QString& id) {
     if (loading_label_) {
         loading_label_->setText(tr("Loading portfolio data…"));
         loading_label_->setStyleSheet(
-            QString("color:%1; font-size:11px; font-weight:600; letter-spacing:0.8px;").arg(ui::colors::AMBER()));
+            QString("color:%1; font-size:" + fincept::ui::fs(11) + "; font-weight:600; letter-spacing:0.8px;").arg(ui::colors::AMBER()));
     }
     active_detail_ = std::nullopt;
     command_bar_->set_detail_view(std::nullopt);
@@ -192,7 +192,7 @@ void PortfolioScreen::on_summary_error(QString portfolio_id, QString error) {
                                     ? tr("Could not load this portfolio. Press ↻ (F5) to retry.")
                                     : tr("Could not load this portfolio: %1\nPress ↻ (F5) to retry.").arg(error));
         loading_label_->setStyleSheet(
-            QString("color:%1; font-size:11px; font-weight:600; letter-spacing:0.8px;").arg(ui::colors::NEGATIVE()));
+            QString("color:%1; font-size:" + fincept::ui::fs(11) + "; font-weight:600; letter-spacing:0.8px;").arg(ui::colors::NEGATIVE()));
     }
     update_content_state();
 }

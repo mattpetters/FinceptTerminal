@@ -170,7 +170,7 @@ void EquityResearchScreen::build_ui() {
     tab_widget_->tabBar()->setElideMode(Qt::ElideNone);
     tab_widget_->tabBar()->setExpanding(false);
     tab_widget_->setUsesScrollButtons(true);
-    tab_widget_->setStyleSheet(QString(R"(
+    tab_widget_->setStyleSheet(fincept::ui::scale_qss_font_sizes(QString(R"(
         QTabWidget::pane { border:0; background:%1; }
         QTabBar::tab {
             background:%2; color:%3; padding:8px 18px;
@@ -181,7 +181,7 @@ void EquityResearchScreen::build_ui() {
         QTabBar::tab:hover    { color:%5; }
     )")
                                    .arg(ui::colors::BG_BASE(), ui::colors::BG_SURFACE(), ui::colors::TEXT_SECONDARY(),
-                                        ui::colors::AMBER(), ui::colors::TEXT_PRIMARY()));
+                                        ui::colors::AMBER(), ui::colors::TEXT_PRIMARY())));
 
     // Create one instance of each tab widget.
     // Each tab is its own class that knows how to display its own content.
@@ -218,7 +218,7 @@ void EquityResearchScreen::build_ui() {
 // ═══════════════════════════════════════════════════════════════════════════════
 QWidget* EquityResearchScreen::build_title_bar() {
     auto* container = new QWidget(this);
-    container->setFixedHeight(ui::scaled_px(48));
+    container->setFixedHeight(fincept::ui::scaled_px(48));
     container->setStyleSheet(
         QString("background:%1; border-bottom:1px solid %2;").arg(ui::colors::BG_SURFACE(), ui::colors::BORDER_DIM()));
 
@@ -246,7 +246,7 @@ QWidget* EquityResearchScreen::build_title_bar() {
     auto make_trade_btn = [&](const QString& text, const QString& color) -> QPushButton* {
         auto* b = new QPushButton(text, container);
         b->setCursor(Qt::PointingHandCursor);
-        b->setFixedHeight(ui::scaled_px(24));
+        b->setFixedHeight(fincept::ui::scaled_px(24));
         b->setStyleSheet(
             QString("QPushButton { background:transparent; color:%1; border:1px solid %1;"
                     "padding:0 14px; font-size:%2px; font-family:%3; font-weight:700; letter-spacing:1px; }"
@@ -267,7 +267,7 @@ QWidget* EquityResearchScreen::build_title_bar() {
     // BACKTEST button — sends user to the backtesting screen with this symbol
     auto* backtest_btn = new QPushButton(tr("BACKTEST"), container);
     backtest_btn->setCursor(Qt::PointingHandCursor);
-    backtest_btn->setFixedHeight(ui::scaled_px(24));
+    backtest_btn->setFixedHeight(fincept::ui::scaled_px(24));
     backtest_btn->setStyleSheet(
         QString("QPushButton { background:transparent; color:%1; border:1px solid %2;"
                 "padding:0 10px; font-size:%3px; font-family:%4; font-weight:700; letter-spacing:0.5px; }"
@@ -292,7 +292,7 @@ QWidget* EquityResearchScreen::build_title_bar() {
     // CSV download button — opens a dialog to download price history
     auto* csv_btn = new QPushButton(tr("↓ CSV"), container);
     csv_btn->setCursor(Qt::PointingHandCursor);
-    csv_btn->setFixedHeight(ui::scaled_px(24));
+    csv_btn->setFixedHeight(fincept::ui::scaled_px(24));
     csv_btn->setToolTip(tr("Download price history (CSV) from Yahoo Finance"));
     csv_btn->setStyleSheet(
         QString("QPushButton { background:transparent; color:%1; border:1px solid %2;"
@@ -320,7 +320,7 @@ QWidget* EquityResearchScreen::build_title_bar() {
 // ═══════════════════════════════════════════════════════════════════════════════
 QWidget* EquityResearchScreen::build_quote_bar() {
     auto* bar = new QFrame;
-    bar->setFixedHeight(ui::scaled_px(44));
+    bar->setFixedHeight(fincept::ui::scaled_px(44));
     bar->setStyleSheet(
         QString("background:%1; border-bottom:1px solid %2;").arg(ui::colors::BG_RAISED(), ui::colors::BORDER_DIM()));
 
@@ -549,7 +549,7 @@ void EquityResearchScreen::on_download_csv_clicked() {
     auto* dlg = new QDialog(this);
     dlg->setWindowTitle(tr("Download Price Data — %1").arg(symbol));
     dlg->setModal(true);
-    dlg->setMinimumWidth(ui::scaled_px(380));
+    dlg->setMinimumWidth(fincept::ui::scaled_px(380));
 
     auto* root = new QVBoxLayout(dlg);
     root->setContentsMargins(16, 16, 16, 16);

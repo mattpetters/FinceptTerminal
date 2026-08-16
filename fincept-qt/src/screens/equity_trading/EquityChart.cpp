@@ -118,7 +118,7 @@ constexpr double kZoomOutFactor = 1.0 / kZoomInFactor;
 QFont scene_font() {
     QFont f;
     f.setFamily(QStringLiteral("Consolas"));
-    f.setPointSize(9);
+    f.setPointSize(fincept::ui::scaled_px(9));
     f.setWeight(QFont::DemiBold);
     return f;
 }
@@ -359,7 +359,7 @@ EquityChart::EquityChart(QWidget* parent) : QWidget(parent) {
     ohlc_tooltip_->setAttribute(Qt::WA_TransparentForMouseEvents);
     ohlc_tooltip_->move(12, 12);
 
-    setMinimumHeight(ui::scaled_px(280));
+    setMinimumHeight(fincept::ui::scaled_px(280));
 
     // --- Overlay engine ---
     overlay_mgr_ = new fincept::ui::ChartOverlayManager(this);
@@ -861,10 +861,10 @@ void EquityChart::on_hover_position(const QPointF& chart_value_pos, const QPoint
         // (e.g. 79655.40 vs 9.50) don't push the values into different
         // columns from row to row. font-family:Consolas keeps digits aligned.
         const QString tpl =
-            QStringLiteral("<div style='font-family:Consolas,Courier New,monospace;'>"
-                           "<div style='color:%1;font-size:10px;font-weight:700;letter-spacing:0.8px;"
+            QString("<div style='font-family:Consolas,Courier New,monospace;'>"
+                           "<div style='color:%1;font-size:" + fincept::ui::fs(10) + ";font-weight:700;letter-spacing:0.8px;"
                            "  margin-bottom:6px;'>%2</div>"
-                           "<table cellspacing='0' cellpadding='0' style='border-spacing:0;font-size:12px;'>"
+                           "<table cellspacing='0' cellpadding='0' style='border-spacing:0;font-size:" + fincept::ui::fs(12) + ";'>"
                            "<tr>"
                            "  <td style='color:%1;font-weight:700;padding-right:10px;'>O</td>"
                            "  <td style='color:%3;text-align:right;'>%4</td>"

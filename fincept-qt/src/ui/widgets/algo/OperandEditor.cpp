@@ -72,7 +72,7 @@ void OperandEditor::build_ui() {
 
     indicator_combo_ = new QComboBox(this);
     indicator_combo_->setObjectName(QStringLiteral("operandIndicator"));
-    indicator_combo_->setMinimumWidth(ui::scaled_px(130));
+    indicator_combo_->setMinimumWidth(fincept::ui::scaled_px(130));
     populate_indicators();
     // Type-to-search across the indicator catalog (contains match, case-insensitive).
     indicator_combo_->setEditable(true);
@@ -108,7 +108,7 @@ void OperandEditor::build_ui() {
 
     field_combo_ = new QComboBox(this);
     field_combo_->setObjectName(QStringLiteral("operandField"));
-    field_combo_->setMinimumWidth(ui::scaled_px(80));
+    field_combo_->setMinimumWidth(fincept::ui::scaled_px(80));
     row->addWidget(field_combo_);
 
     // Advanced (opt-in): compare against an earlier bar. Hidden behind a toggle so
@@ -116,7 +116,7 @@ void OperandEditor::build_ui() {
     offset_btn_ = new QPushButton(tr("⋯ bar"), this);
     offset_btn_->setObjectName(QStringLiteral("operandOffsetToggle"));
     offset_btn_->setCheckable(true);
-    offset_btn_->setFixedHeight(ui::scaled_px(22));
+    offset_btn_->setFixedHeight(fincept::ui::scaled_px(22));
     offset_btn_->setToolTip(tr("Advanced: compare this against an earlier bar (e.g. 1 bar ago)"));
     offset_combo_ = new QComboBox(this);
     offset_combo_->setObjectName(QStringLiteral("operandOffset"));
@@ -204,7 +204,7 @@ void OperandEditor::rebuild_params() {
         spin->setDecimals(p.decimals);
         spin->setSingleStep(p.step);
         spin->setValue(p.def);
-        spin->setMaximumWidth(ui::scaled_px(70));
+        spin->setMaximumWidth(fincept::ui::scaled_px(70));
         connect(spin, QOverload<double>::of(&QDoubleSpinBox::valueChanged), this, [this](double) { emit changed(); });
         params_layout_->addWidget(lbl);
         params_layout_->addWidget(spin);

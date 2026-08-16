@@ -14,8 +14,8 @@ namespace fincept::screens::alpha_arena {
 
 EquityCurveWidget::EquityCurveWidget(QWidget* parent) : QWidget(parent) {
     setMouseTracking(true);
-    setMinimumHeight(ui::scaled_px(220));
-    setMinimumWidth(ui::scaled_px(160)); // plot_rect() inverts below ~76px; keep a sane floor
+    setMinimumHeight(fincept::ui::scaled_px(220));
+    setMinimumWidth(fincept::ui::scaled_px(160)); // plot_rect() inverts below ~76px; keep a sane floor
 }
 
 void EquityCurveWidget::set_data(QVector<EquitySeries> series, double baseline) {

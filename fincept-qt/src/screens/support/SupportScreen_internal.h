@@ -19,7 +19,7 @@ inline constexpr const char* MF = "font-family:'Inter','Segoe UI','Consolas',mon
 inline QString SS_INPUT() {
     return QString("QLineEdit, QTextEdit, QComboBox {"
                    "  background: %1; color: %2; border: 1px solid %3;"
-                   "  padding: 7px 10px; font-size: 12px; %4 }"
+                   "  padding: 7px 10px; font-size:" + fincept::ui::fs(12) + "; %4 }"
                    "QLineEdit:focus, QTextEdit:focus { border-color: %5; outline: none; }"
                    "QComboBox::drop-down { border: none; width: 22px; }"
                    "QComboBox::down-arrow { width: 10px; height: 10px; }"
@@ -35,7 +35,7 @@ inline QString SS_INPUT() {
 
 inline QString SS_BTN_PRIMARY() {
     return QString("QPushButton { background: %1; color: %2; border: none;"
-                   "  padding: 8px 20px; font-size: 12px; font-weight: 600; %3 }"
+                   "  padding: 8px 20px; font-size:" + fincept::ui::fs(12) + "; font-weight: 600; %3 }"
                    "QPushButton:hover { background: %4; }"
                    "QPushButton:pressed { background: %5; }"
                    "QPushButton:disabled { background: %6; color: %7; }")
@@ -45,7 +45,7 @@ inline QString SS_BTN_PRIMARY() {
 
 inline QString SS_BTN_SUCCESS() {
     return QString("QPushButton { background: %1; color: %2; border: none;"
-                   "  padding: 8px 20px; font-size: 12px; font-weight: 600; %3 }"
+                   "  padding: 8px 20px; font-size:" + fincept::ui::fs(12) + "; font-weight: 600; %3 }"
                    "QPushButton:hover { background: #15803d; }"
                    "QPushButton:pressed { background: #14532d; }"
                    "QPushButton:disabled { background: %4; color: %5; }")
@@ -55,7 +55,7 @@ inline QString SS_BTN_SUCCESS() {
 
 inline QString SS_BTN_DANGER() {
     return QString("QPushButton { background: transparent; color: %1; border: 1px solid %1;"
-                   "  padding: 6px 14px; font-size: 11px; font-weight: 600; %2 }"
+                   "  padding: 6px 14px; font-size:" + fincept::ui::fs(11) + "; font-weight: 600; %2 }"
                    "QPushButton:hover { background: %1; color: %3; }"
                    "QPushButton:disabled { border-color: %4; color: %4; }")
         .arg(fincept::ui::colors::NEGATIVE(), MF, fincept::ui::colors::BG_BASE(), fincept::ui::colors::TEXT_DIM());
@@ -63,7 +63,7 @@ inline QString SS_BTN_DANGER() {
 
 inline QString SS_BTN_OUTLINE() {
     return QString("QPushButton { background: transparent; color: %1; border: 1px solid %1;"
-                   "  padding: 6px 14px; font-size: 11px; font-weight: 600; %2 }"
+                   "  padding: 6px 14px; font-size:" + fincept::ui::fs(11) + "; font-weight: 600; %2 }"
                    "QPushButton:hover { background: %1; color: %3; }"
                    "QPushButton:disabled { border-color: %4; color: %4; }")
         .arg(fincept::ui::colors::POSITIVE(), MF, fincept::ui::colors::BG_BASE(), fincept::ui::colors::TEXT_DIM());
@@ -71,7 +71,7 @@ inline QString SS_BTN_OUTLINE() {
 
 inline QString SS_BTN_GHOST() {
     return QString("QPushButton { background: transparent; color: %1; border: 1px solid %2;"
-                   "  padding: 5px 12px; font-size: 11px; font-weight: 500; %3 }"
+                   "  padding: 5px 12px; font-size:" + fincept::ui::fs(11) + "; font-weight: 500; %3 }"
                    "QPushButton:hover { background: %2; color: %4; }"
                    "QPushButton:pressed { background: %5; }")
         .arg(fincept::ui::colors::TEXT_SECONDARY(), fincept::ui::colors::BORDER_MED(), MF,
@@ -100,8 +100,8 @@ inline QFrame* hsep() {
 inline QLabel* status_badge(const QString& text, const QString& bg, const QString& fg) {
     auto* b = new QLabel(text);
     b->setAlignment(Qt::AlignCenter);
-    b->setFixedHeight(ui::scaled_px(20));
-    b->setStyleSheet(QString("background:%1;color:%2;font-size:9px;font-weight:700;"
+    b->setFixedHeight(fincept::ui::scaled_px(20));
+    b->setStyleSheet(QString("background:%1;color:%2;font-size:" + fincept::ui::fs(9) + ";font-weight:700;"
                              "padding:0 8px;letter-spacing:0.5px;%3")
                          .arg(bg, fg, MF));
     return b;

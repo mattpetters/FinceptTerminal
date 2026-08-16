@@ -63,7 +63,7 @@ void CrashRecoveryDialog::build_ui() {
     // ── Title bar (amber accent stripe + title) ──────────────────────────
     auto* title_bar = new QWidget(this);
     title_bar->setObjectName(QStringLiteral("recoveryTitleBar"));
-    title_bar->setFixedHeight(ui::scaled_px(44));
+    title_bar->setFixedHeight(fincept::ui::scaled_px(44));
     auto* tbl = new QHBoxLayout(title_bar);
     tbl->setContentsMargins(20, 0, 20, 0);
     tbl->setSpacing(12);
@@ -96,7 +96,7 @@ void CrashRecoveryDialog::build_ui() {
     // Section header above the list — column labels, terminal-style.
     auto* col_header = new QWidget(body);
     col_header->setObjectName(QStringLiteral("recoveryColHeader"));
-    col_header->setFixedHeight(ui::scaled_px(24));
+    col_header->setFixedHeight(fincept::ui::scaled_px(24));
     auto* chl = new QHBoxLayout(col_header);
     chl->setContentsMargins(10, 0, 10, 0);
     col_name_ = new QLabel(tr("SESSION"), col_header);
@@ -130,7 +130,7 @@ void CrashRecoveryDialog::build_ui() {
     // ── Action bar at bottom (separator + buttons) ───────────────────────
     auto* action_bar = new QWidget(this);
     action_bar->setObjectName(QStringLiteral("recoveryActionBar"));
-    action_bar->setFixedHeight(ui::scaled_px(56));
+    action_bar->setFixedHeight(fincept::ui::scaled_px(56));
     auto* abl = new QHBoxLayout(action_bar);
     abl->setContentsMargins(20, 12, 20, 12);
     abl->setSpacing(8);
@@ -206,7 +206,7 @@ void CrashRecoveryDialog::apply_styles() {
     // Fincept-terminal aesthetic: zero radii, sharp 1px borders, monospaced
     // tracking on labels. Single dialog stylesheet keyed by objectName so
     // children inherit without per-widget styling.
-    setStyleSheet(
+    setStyleSheet(fincept::ui::scale_qss_font_sizes(
         QString(R"(
         QDialog#CrashRecoveryDialog {
             background: %1;
@@ -368,7 +368,7 @@ void CrashRecoveryDialog::apply_styles() {
             height: 0;
         }
     )")
-            .arg(kBgBase, kText, kTextDim, kTextMuted, kBgSurface, kBorder, kBgRaised, kAmber, kAmberDim, kRed));
+            .arg(kBgBase, kText, kTextDim, kTextMuted, kBgSurface, kBorder, kBgRaised, kAmber, kAmberDim, kRed)));
 }
 
 void CrashRecoveryDialog::populate_snapshots() {
@@ -429,7 +429,7 @@ void CrashRecoveryDialog::populate_snapshots() {
                                         "font-weight:700;letter-spacing:1px;")
                                     .arg(kTextDim, kBgRaised));
         kind_lbl->setAlignment(Qt::AlignLeft | Qt::AlignVCenter);
-        kind_lbl->setMaximumWidth(ui::scaled_px(80));
+        kind_lbl->setMaximumWidth(fincept::ui::scaled_px(80));
 
         left->addWidget(name_lbl);
         left->addWidget(kind_lbl, 0, Qt::AlignLeft);

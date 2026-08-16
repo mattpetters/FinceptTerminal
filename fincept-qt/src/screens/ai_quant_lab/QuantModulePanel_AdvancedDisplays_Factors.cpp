@@ -482,7 +482,7 @@ void QuantModulePanel::display_strategy_builder_result(const QString& command, c
         auto* lbl = new QLabel(desc);
         lbl->setWordWrap(true);
         lbl->setStyleSheet(
-            QString("color:%1; font-size:11px; padding:8px 10px; background:%2; border-left:3px solid %3;")
+            QString("color:%1; font-size:" + fincept::ui::fs(11) + "; padding:8px 10px; background:%2; border-left:3px solid %3;")
                 .arg(ui::colors::TEXT_PRIMARY(), ui::colors::BG_SURFACE(), accent));
         results_layout_->addWidget(lbl);
     }
@@ -493,7 +493,7 @@ void QuantModulePanel::display_strategy_builder_result(const QString& command, c
             sf_list << "• " + v.toString();
         auto* sf_lbl = new QLabel(tr("Suitable for:\n%1").arg(sf_list.join("\n")));
         sf_lbl->setWordWrap(true);
-        sf_lbl->setStyleSheet(QString("color:%1; font-size:10px; padding:6px 10px;").arg(ui::colors::TEXT_SECONDARY()));
+        sf_lbl->setStyleSheet(QString("color:%1; font-size:" + fincept::ui::fs(10) + "; padding:6px 10px;").arg(ui::colors::TEXT_SECONDARY()));
         results_layout_->addWidget(sf_lbl);
     }
 

@@ -53,8 +53,8 @@ void FiscalDataPanel::build_controls(QHBoxLayout* thl) {
     series_combo_ = new QComboBox;
     for (const auto& s : kFiscalDataSeries)
         series_combo_->addItem(s.label, s.command);
-    series_combo_->setFixedHeight(ui::scaled_px(26));
-    series_combo_->setMinimumWidth(ui::scaled_px(240));
+    series_combo_->setFixedHeight(fincept::ui::scaled_px(26));
+    series_combo_->setMinimumWidth(fincept::ui::scaled_px(240));
 
     thl->addWidget(dataset_lbl_);
     thl->addWidget(series_combo_);

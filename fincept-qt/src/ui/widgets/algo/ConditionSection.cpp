@@ -31,11 +31,11 @@ ConditionSection::ConditionSection(Type type, QWidget* parent) : QWidget(parent)
     and_btn_ = new QPushButton(tr("ALL (AND)"), this);
     and_btn_->setObjectName(QStringLiteral("logicBtnAnd"));
     and_btn_->setCheckable(true);
-    and_btn_->setFixedHeight(ui::scaled_px(22));
+    and_btn_->setFixedHeight(fincept::ui::scaled_px(22));
     or_btn_ = new QPushButton(tr("ANY (OR)"), this);
     or_btn_->setObjectName(QStringLiteral("logicBtnOr"));
     or_btn_->setCheckable(true);
-    or_btn_->setFixedHeight(ui::scaled_px(22));
+    or_btn_->setFixedHeight(fincept::ui::scaled_px(22));
     header->addWidget(and_btn_);
     header->addWidget(or_btn_);
     main_layout->addLayout(header);

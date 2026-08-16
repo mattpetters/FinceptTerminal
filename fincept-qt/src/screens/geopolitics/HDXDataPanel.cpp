@@ -65,7 +65,7 @@ void HDXDataPanel::build_ui() {
 
     // Header with view tabs
     auto* header = new QWidget(this);
-    header->setFixedHeight(ui::scaled_px(48));
+    header->setFixedHeight(fincept::ui::scaled_px(48));
     header->setStyleSheet(
         QString("background:%1; border-bottom:1px solid %2;").arg(ui::colors::BG_RAISED(), ui::colors::BORDER_DIM()));
     auto* hhl = new QHBoxLayout(header);
@@ -80,7 +80,7 @@ void HDXDataPanel::build_ui() {
     hhl->addWidget(title_lbl_);
 
     auto* div = new QWidget(header);
-    div->setFixedSize(1, ui::scaled_px(20));
+    div->setFixedSize(1, fincept::ui::scaled_px(20));
     div->setStyleSheet(QString("background:%1;").arg(ui::colors::BORDER_DIM()));
     hhl->addWidget(div);
 
@@ -108,7 +108,7 @@ void HDXDataPanel::build_ui() {
 
     search_edit_ = new QLineEdit(header);
     search_edit_->setPlaceholderText(tr("Search HDX datasets..."));
-    search_edit_->setFixedWidth(ui::scaled_px(240));
+    search_edit_->setFixedWidth(fincept::ui::scaled_px(240));
     search_edit_->setStyleSheet(QString("QLineEdit { background:%1; color:%2; border:1px solid %3;"
                                         "font-family:%4; font-size:%5px; padding:4px 8px; }"
                                         "QLineEdit:focus { border-color:%6; }")
@@ -126,7 +126,7 @@ void HDXDataPanel::build_ui() {
     hhl->addWidget(search_edit_);
 
     dataset_count_ = new QLabel(tr("0 datasets"), header);
-    dataset_count_->setFixedHeight(ui::scaled_px(22));
+    dataset_count_->setFixedHeight(fincept::ui::scaled_px(22));
     dataset_count_->setStyleSheet(QString("color:%1; font-size:%2px; font-family:%3; padding:2px 6px;"
                                           "background:rgba(%4,0.08); border:1px solid rgba(%4,0.25); font-weight:700;")
                                       .arg(ui::colors::CYAN())
@@ -202,7 +202,7 @@ void HDXDataPanel::build_ui() {
 
     // Explorer filter bar
     explorer_bar_ = new QWidget(this);
-    explorer_bar_->setFixedHeight(ui::scaled_px(44));
+    explorer_bar_->setFixedHeight(fincept::ui::scaled_px(44));
     explorer_bar_->setStyleSheet(
         QString("background:%1; border-top:1px solid %2;").arg(ui::colors::BG_RAISED(), ui::colors::BORDER_DIM()));
     auto* ehl = new QHBoxLayout(explorer_bar_);

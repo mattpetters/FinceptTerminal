@@ -21,7 +21,7 @@ namespace fincept::screens::widgets {
 // ══════════════════════════════════════════════════════════════════════════════
 
 CandleCanvas::CandleCanvas(QWidget* parent) : QWidget(parent) {
-    setMinimumHeight(ui::scaled_px(120));
+    setMinimumHeight(fincept::ui::scaled_px(120));
     setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Expanding);
 }
 

@@ -76,7 +76,7 @@ CellNavigator::CellNavigator(QWidget* parent) : QWidget(parent) {
     layout->setSpacing(0);
 
     auto* header = new QWidget(this);
-    header->setFixedHeight(ui::scaled_px(32));
+    header->setFixedHeight(fincept::ui::scaled_px(32));
     header->setStyleSheet(
         QString("background:%1; border-bottom:1px solid %2;").arg(colors::BG_RAISED(), colors::BORDER_DIM()));
     auto* header_layout = new QHBoxLayout(header);

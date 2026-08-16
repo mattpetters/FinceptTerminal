@@ -7,7 +7,7 @@ DockToolBar::DockToolBar(QWidget* parent) : QToolBar("Main Toolbar", parent) {
     setMovable(false);
     setFloatable(false);
     setAllowedAreas(Qt::TopToolBarArea);
-    setFixedHeight(ui::scaled_px(32));
+    setFixedHeight(fincept::ui::scaled_px(32));
     setStyleSheet("QToolBar{border:none;spacing:0;padding:0;margin:0;}");
 
     inner_ = new ToolBar(this);

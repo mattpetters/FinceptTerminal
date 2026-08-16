@@ -101,18 +101,18 @@ inline QString toolbar_btn_ss() {
 }
 
 inline QString section_label_ss() {
-    return QString("color:%1; font-size:12px; font-weight:700; font-family:%2;"
+    return QString("color:%1; font-size:" + fincept::ui::fs(12) + "; font-weight:700; font-family:%2;"
                    "letter-spacing:1px; padding-bottom:4px; border-bottom:1px solid %3;")
         .arg(C(fincept::ui::colors::AMBER), F(fincept::ui::fonts::DATA_FAMILY), C(fincept::ui::colors::BORDER_DIM));
 }
 
 inline QString tiny_label_ss() {
-    return QString("color:%1; font-size:10px; font-weight:700; font-family:%2; letter-spacing:1px;")
+    return QString("color:%1; font-size:" + fincept::ui::fs(10) + "; font-weight:700; font-family:%2; letter-spacing:1px;")
         .arg(C(fincept::ui::colors::TEXT_SECONDARY), F(fincept::ui::fonts::DATA_FAMILY));
 }
 
 inline QString detail_text_ss() {
-    return QString("color:%1; font-size:12px; font-family:%2;")
+    return QString("color:%1; font-size:" + fincept::ui::fs(12) + "; font-family:%2;")
         .arg(C(fincept::ui::colors::TEXT_SECONDARY), F(fincept::ui::fonts::DATA_FAMILY));
 }
 

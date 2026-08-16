@@ -102,11 +102,11 @@ QWidget* ProfilesSection::build_content() {
         if (name == pm.active()) {
             auto* badge = new QLabel(tr("ACTIVE"));
             badge->setStyleSheet(
-                QString("color:%1;font-weight:700;font-size:10px;background:transparent;").arg(ui::colors::AMBER()));
+                QString("color:%1;font-weight:700;font-size:" + fincept::ui::fs(10) + ";background:transparent;").arg(ui::colors::AMBER()));
             hl->addWidget(badge);
         } else {
             auto* switch_btn = new QPushButton(tr("Switch"));
-            switch_btn->setFixedWidth(ui::scaled_px(72));
+            switch_btn->setFixedWidth(fincept::ui::scaled_px(72));
             switch_btn->setStyleSheet(btn_secondary_ss());
             switch_btn->setAccessibleName(tr("Switch to profile %1").arg(name));
             connect(switch_btn, &QPushButton::clicked, this, [this, name]() {

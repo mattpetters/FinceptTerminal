@@ -14,6 +14,7 @@
 #include <QPainterPath>
 #include <QPixmap>
 #include <QWidget>
+#include "ui/theme/Theme.h"
 
 namespace fincept::symbol_dnd {
 
@@ -21,7 +22,7 @@ static QPixmap make_drag_pixmap(const SymbolRef& ref) {
     // Amber pill with the ticker. Small enough not to block the drop target.
     QFont font;
     font.setBold(true);
-    font.setPointSize(10);
+    font.setPointSize(fincept::ui::scaled_px(10));
     QFontMetrics fm(font);
     const QString text = ref.symbol;
     const int text_w = fm.horizontalAdvance(text);

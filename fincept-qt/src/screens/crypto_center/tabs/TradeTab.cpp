@@ -72,14 +72,14 @@ void TradeTab::apply_theme() {
     using namespace ui::colors;
     const QString font = trade_font_stack();
 
-    const QString ss = QStringLiteral("QWidget#tradeTab { background:%1; }"
+    const QString ss = QString("QWidget#tradeTab { background:%1; }"
                                       "QFrame#tradeTabPanelHost { background:%2; border:1px solid %3; }"
                                       "QWidget#tradeTabPanelHead { background:%4; border-bottom:1px solid %3; }"
-                                      "QLabel#tradeTabPanelTitle { color:%5; font-family:%6; font-size:11px;"
+                                      "QLabel#tradeTabPanelTitle { color:%5; font-family:%6; font-size:" + fincept::ui::fs(11) + ";"
                                       "  font-weight:700; letter-spacing:1.2px; background:transparent; }"
-                                      "QLabel#tradeTabPanelStatus { color:%7; font-family:%6; font-size:10px;"
+                                      "QLabel#tradeTabPanelStatus { color:%7; font-family:%6; font-size:" + fincept::ui::fs(10) + ";"
                                       "  font-weight:700; letter-spacing:1.2px; background:transparent; }"
-                                      "QLabel#tradeTabPlaceholderBody { color:%8; font-family:%6; font-size:11px;"
+                                      "QLabel#tradeTabPlaceholderBody { color:%8; font-family:%6; font-size:" + fincept::ui::fs(11) + ";"
                                       "  background:transparent; }")
                            .arg(BG_BASE(),         // %1
                                 BG_SURFACE(),      // %2

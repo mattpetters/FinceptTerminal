@@ -82,7 +82,7 @@ PolymarketActivityFeed::PolymarketActivityFeed(QWidget* parent) : QWidget(parent
     table_->setSelectionBehavior(QAbstractItemView::SelectRows);
     table_->setShowGrid(false);
     table_->setStyleSheet(QString("QTableWidget {"
-                                  "  background: %1; color: %2; border: none; font-size: 10px;"
+                                  "  background: %1; color: %2; border: none; font-size:" + fincept::ui::fs(10) + ";"
                                   "}"
                                   "QTableWidget::item {"
                                   "  padding: 3px 8px; border-bottom: 1px solid %3;"
@@ -91,7 +91,7 @@ PolymarketActivityFeed::PolymarketActivityFeed(QWidget* parent) : QWidget(parent
                                   "QHeaderView::section {"
                                   "  background: %5; color: %6; border: none;"
                                   "  border-bottom: 1px solid %3;"
-                                  "  padding: 5px 8px; font-size: 8px; font-weight: 700; letter-spacing: 0.5px;"
+                                  "  padding: 5px 8px; font-size:" + fincept::ui::fs(8) + "; font-weight: 700; letter-spacing: 0.5px;"
                                   "}"
                                   "QScrollBar:vertical { background: %1; width: 4px; border: none; }"
                                   "QScrollBar::handle:vertical { background: %3; min-height: 20px; }"

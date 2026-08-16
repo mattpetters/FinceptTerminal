@@ -21,7 +21,7 @@ PolymarketPriceChart::PolymarketPriceChart(QWidget* parent) : QWidget(parent) {
 
     // ── Toolbar ───────────────────────────────────────────────────────────
     auto* toolbar_widget = new QWidget(this);
-    toolbar_widget->setFixedHeight(ui::scaled_px(36));
+    toolbar_widget->setFixedHeight(fincept::ui::scaled_px(36));
     toolbar_widget->setStyleSheet(
         QString("background: %1; border-bottom: 1px solid %2;").arg(colors::BG_RAISED(), colors::BORDER_DIM()));
     auto* toolbar = new QHBoxLayout(toolbar_widget);
@@ -30,14 +30,14 @@ PolymarketPriceChart::PolymarketPriceChart(QWidget* parent) : QWidget(parent) {
 
     const QString combo_css =
         QString("QComboBox { background: %1; color: %2; border: 1px solid %3; "
-                "  padding: 2px 6px; font-size: 9px; font-weight: 600; }"
+                "  padding: 2px 6px; font-size:" + fincept::ui::fs(9) + "; font-weight: 600; }"
                 "QComboBox::drop-down { border: none; width: 12px; }"
                 "QComboBox QAbstractItemView { background: %1; color: %2; border: 1px solid %3; }")
             .arg(colors::BG_BASE(), colors::TEXT_PRIMARY(), colors::BORDER_MED());
 
     interval_lbl_ = new QLabel(tr("INTERVAL"));
     auto* lbl = interval_lbl_;
-    lbl->setStyleSheet(QString("color: %1; font-size: 8px; font-weight: 700; letter-spacing: 0.5px; "
+    lbl->setStyleSheet(QString("color: %1; font-size:" + fincept::ui::fs(8) + "; font-weight: 700; letter-spacing: 0.5px; "
                                "background: transparent;")
                            .arg(colors::TEXT_SECONDARY()));
     toolbar->addWidget(lbl);
@@ -45,7 +45,7 @@ PolymarketPriceChart::PolymarketPriceChart(QWidget* parent) : QWidget(parent) {
     interval_combo_ = new QComboBox;
     interval_combo_->addItems({tr("1H"), tr("6H"), tr("1D"), tr("1W"), tr("1M"), tr("ALL")});
     interval_combo_->setCurrentIndex(2);
-    interval_combo_->setFixedSize(ui::scaled_px(62), ui::scaled_px(24));
+    interval_combo_->setFixedSize(fincept::ui::scaled_px(62), fincept::ui::scaled_px(24));
     interval_combo_->setStyleSheet(combo_css);
     connect(interval_combo_, QOverload<int>::of(&QComboBox::currentIndexChanged), this, [this](int idx) {
         if (idx >= 0 && idx < INTERVAL_VALUES.size())
@@ -61,7 +61,7 @@ PolymarketPriceChart::PolymarketPriceChart(QWidget* parent) : QWidget(parent) {
     toolbar->addWidget(olbl);
 
     outcome_combo_ = new QComboBox;
-    outcome_combo_->setFixedSize(ui::scaled_px(100), ui::scaled_px(24));
+    outcome_combo_->setFixedSize(fincept::ui::scaled_px(100), fincept::ui::scaled_px(24));
     outcome_combo_->setStyleSheet(combo_css);
     connect(outcome_combo_, QOverload<int>::of(&QComboBox::currentIndexChanged), this,
             &PolymarketPriceChart::outcome_changed);
@@ -71,7 +71,7 @@ PolymarketPriceChart::PolymarketPriceChart(QWidget* parent) : QWidget(parent) {
 
     price_label_ = new QLabel;
     price_label_->setStyleSheet(
-        QString("color: %1; font-size: 13px; font-weight: 700; background: transparent;").arg(colors::AMBER()));
+        QString("color: %1; font-size:" + fincept::ui::fs(13) + "; font-weight: 700; background: transparent;").arg(colors::AMBER()));
     toolbar->addWidget(price_label_);
 
     vl->addWidget(toolbar_widget);
@@ -81,7 +81,7 @@ PolymarketPriceChart::PolymarketPriceChart(QWidget* parent) : QWidget(parent) {
     auto* ccl = new QVBoxLayout(chart_container_);
     ccl->setContentsMargins(8, 8, 8, 8);
     auto* empty = new QLabel(tr("Select a market to view its price chart"));
-    empty->setStyleSheet(QString("color: %1; font-size: 12px; background: transparent;").arg(colors::TEXT_DIM()));
+    empty->setStyleSheet(QString("color: %1; font-size:" + fincept::ui::fs(12) + "; background: transparent;").arg(colors::TEXT_DIM()));
     empty->setAlignment(Qt::AlignCenter);
     ccl->addWidget(empty);
     vl->addWidget(chart_container_, 1);
@@ -101,7 +101,7 @@ void PolymarketPriceChart::set_price_history(const PriceHistory& history) {
 
     if (history.points.isEmpty()) {
         auto* empty = new QLabel(tr("No price history available"));
-        empty->setStyleSheet(QString("color: %1; font-size: 13px; background: transparent;").arg(colors::TEXT_DIM()));
+        empty->setStyleSheet(QString("color: %1; font-size:" + fincept::ui::fs(13) + "; background: transparent;").arg(colors::TEXT_DIM()));
         empty->setAlignment(Qt::AlignCenter);
         layout->addWidget(empty);
         return;
@@ -131,7 +131,7 @@ void PolymarketPriceChart::set_presentation(const ExchangePresentation& p) {
     // Price readout tracks the exchange accent so the header colour doesn't
     // stay amber after a swap to Kalshi (teal) / vice versa.
     if (price_label_) {
-        price_label_->setStyleSheet(QString("color: %1; font-size: 13px; font-weight: 700; background: transparent;")
+        price_label_->setStyleSheet(QString("color: %1; font-size:" + fincept::ui::fs(13) + "; font-weight: 700; background: transparent;")
                                         .arg(presentation_.accent.name()));
     }
     if (has_last_history_)

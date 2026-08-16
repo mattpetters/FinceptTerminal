@@ -99,7 +99,7 @@ QPushButton#deleteLegBtn:hover {
 
 FnoLegRuleEditor::FnoLegRuleEditor(QWidget* parent) : QWidget(parent) {
     setObjectName(QStringLiteral("fnoLegRuleEditor"));
-    setStyleSheet(QString::fromLatin1(kStyle));
+    setStyleSheet(fincept::ui::scale_qss_font_sizes(QString::fromLatin1(kStyle)));
 
     auto* layout = new QVBoxLayout(this);
     layout->setContentsMargins(0, 0, 0, 0);
@@ -129,7 +129,7 @@ FnoLegRuleEditor::FnoLegRuleEditor(QWidget* parent) : QWidget(parent) {
     btn_row->setContentsMargins(0, 2, 0, 0);
     auto* add_btn = new QPushButton(tr("Add Leg"), this);
     add_btn->setObjectName(QStringLiteral("addLegBtn"));
-    add_btn->setFixedHeight(ui::scaled_px(26));
+    add_btn->setFixedHeight(fincept::ui::scaled_px(26));
     btn_row->addWidget(add_btn);
     btn_row->addStretch();
     layout->addLayout(btn_row);
@@ -187,7 +187,7 @@ void FnoLegRuleEditor::add_row(const fincept::algo::fno::AlgoFnoLeg& leg) {
     // Delete button
     auto* del_btn = new QPushButton(QStringLiteral("✕"), this);
     del_btn->setObjectName(QStringLiteral("deleteLegBtn"));
-    del_btn->setFixedSize(ui::scaled_px(26), ui::scaled_px(22));
+    del_btn->setFixedSize(fincept::ui::scaled_px(26), fincept::ui::scaled_px(22));
     table_->setCellWidget(row, kColDelete, del_btn);
 
     // Connect change signals — use this->table_ capture to scan for current row

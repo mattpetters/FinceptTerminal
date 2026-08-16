@@ -122,7 +122,7 @@ void AlgoTradingScreen::build_ui() {
 
 QWidget* AlgoTradingScreen::build_top_bar() {
     auto* bar = new QWidget(this);
-    bar->setFixedHeight(ui::scaled_px(40));
+    bar->setFixedHeight(fincept::ui::scaled_px(40));
     bar->setStyleSheet(
         QString("background:%1; border-bottom:1px solid %2;").arg(ui::colors::BG_BASE(), ui::colors::BORDER_DIM()));
 
@@ -132,13 +132,13 @@ QWidget* AlgoTradingScreen::build_top_bar() {
 
     // Title + subtitle matching Economics header style
     title_label_ = new QLabel(tr("ALGO TRADING"), bar);
-    title_label_->setStyleSheet(QString("color:%1; font-size:12px; font-weight:700;"
+    title_label_->setStyleSheet(QString("color:%1; font-size:" + fincept::ui::fs(12) + "; font-weight:700;"
                                         "letter-spacing:1.5px; background:transparent;")
                                     .arg(ui::colors::TEXT_PRIMARY()));
     hl->addWidget(title_label_);
 
     auto* div = new QWidget(bar);
-    div->setFixedSize(1, ui::scaled_px(20));
+    div->setFixedSize(1, fincept::ui::scaled_px(20));
     div->setStyleSheet(QString("background:%1;").arg(ui::colors::BORDER_DIM()));
     hl->addWidget(div);
 
@@ -150,7 +150,7 @@ QWidget* AlgoTradingScreen::build_top_bar() {
     for (int i = 0; i < tabs.size(); ++i) {
         auto* btn = new QPushButton(tabs[i], bar);
         btn->setCursor(Qt::PointingHandCursor);
-        btn->setStyleSheet(QString("QPushButton { color:%1; font-size:10px; font-family:%2;"
+        btn->setStyleSheet(QString("QPushButton { color:%1; font-size:" + fincept::ui::fs(10) + "; font-family:%2;"
                                    "padding:4px 12px; border:none;"
                                    "background:transparent; font-weight:400; }"
                                    "QPushButton:hover { color:%3; }")
@@ -184,7 +184,7 @@ void AlgoTradingScreen::update_deploy_badge() {
                                         .arg(active_deployments_ - live_deployments_));
     deploy_count_label_->setAccessibleName(deploy_count_label_->toolTip());
     deploy_count_label_->setStyleSheet(
-        QString("color:%1; font-size:9px; font-weight:700; font-family:%2;"
+        QString("color:%1; font-size:" + fincept::ui::fs(9) + "; font-weight:700; font-family:%2;"
                 "padding:3px 8px; background:rgba(%3,0.08);"
                 "border:1px solid rgba(%3,0.25); border-radius:2px;")
             .arg(has_live ? ui::colors::NEGATIVE() : ui::colors::POSITIVE())
@@ -194,26 +194,26 @@ void AlgoTradingScreen::update_deploy_badge() {
 
 QWidget* AlgoTradingScreen::build_status_bar() {
     auto* bar = new QWidget(this);
-    bar->setFixedHeight(ui::scaled_px(24));
+    bar->setFixedHeight(fincept::ui::scaled_px(24));
     bar->setStyleSheet(
         QString("background:%1; border-top:1px solid %2;").arg(ui::colors::BG_RAISED(), ui::colors::BORDER_DIM()));
     auto* hl = new QHBoxLayout(bar);
     hl->setContentsMargins(12, 0, 12, 0);
     hl->setSpacing(16);
-    auto s = QString("color:%1; font-size:8px; font-family:%2;")
+    auto s = QString("color:%1; font-size:" + fincept::ui::fs(8) + "; font-family:%2;")
                  .arg(ui::colors::TEXT_TERTIARY())
                  .arg(ui::fonts::DATA_FAMILY);
     engine_caption_ = new QLabel(tr("ENGINE:"), bar);
     engine_caption_->setStyleSheet(s);
     auto* v1 = new QLabel("ALGO v1.0", bar);
-    v1->setStyleSheet(QString("color:%1; font-size:8px; font-weight:700; font-family:%2;")
+    v1->setStyleSheet(QString("color:%1; font-size:" + fincept::ui::fs(8) + "; font-weight:700; font-family:%2;")
                           .arg(ui::colors::TEXT_PRIMARY())
                           .arg(ui::fonts::DATA_FAMILY));
     hl->addWidget(engine_caption_);
     hl->addWidget(v1);
     hl->addStretch();
     status_label_ = new QLabel(tr("IDLE"), bar);
-    status_label_->setStyleSheet(QString("color:%1; font-size:8px; font-weight:700; font-family:%2;")
+    status_label_->setStyleSheet(QString("color:%1; font-size:" + fincept::ui::fs(8) + "; font-weight:700; font-family:%2;")
                                      .arg(ui::colors::POSITIVE())
                                      .arg(ui::fonts::DATA_FAMILY));
     hl->addWidget(status_label_);
@@ -239,12 +239,12 @@ void AlgoTradingScreen::update_tab_buttons() {
     QStringList colors = {"#FF6B35", "#00E5FF", "#FFC400", "#FF4081", "#00D66F", "#A78BFA"};
     for (int i = 0; i < tab_buttons_.size(); ++i) {
         bool active = (i == active_tab_);
-        tab_buttons_[i]->setStyleSheet(active ? QString("QPushButton { color:%1; font-size:10px; font-family:%2;"
+        tab_buttons_[i]->setStyleSheet(active ? QString("QPushButton { color:%1; font-size:" + fincept::ui::fs(10) + "; font-family:%2;"
                                                         " padding:4px 12px; border:none; border-bottom:2px solid %1;"
                                                         " background:transparent; font-weight:700; }")
                                                     .arg(colors[i])
                                                     .arg(ui::fonts::DATA_FAMILY())
-                                              : QString("QPushButton { color:%1; font-size:10px; font-family:%2;"
+                                              : QString("QPushButton { color:%1; font-size:" + fincept::ui::fs(10) + "; font-family:%2;"
                                                         " padding:4px 12px; border:none;"
                                                         " background:transparent; font-weight:400; }"
                                                         "QPushButton:hover { color:%3; }")

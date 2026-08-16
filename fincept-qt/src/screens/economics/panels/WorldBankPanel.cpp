@@ -55,7 +55,7 @@ WorldBankPanel::WorldBankPanel(QWidget* parent) : EconPanelBase(kWorldBankSource
 
     // ── Left: country + indicator selectors ──────────────────────────────────
     auto* left = new QWidget(this);
-    left->setFixedWidth(ui::scaled_px(220));
+    left->setFixedWidth(fincept::ui::scaled_px(220));
     left->setStyleSheet(sidebar_style());
     auto* lvl = new QVBoxLayout(left);
     lvl->setContentsMargins(0, 0, 0, 0);
@@ -138,7 +138,7 @@ void WorldBankPanel::build_controls(QHBoxLayout* thl) {
     date_preset_->addItem(tr("20 Years"), 20);
     date_preset_->addItem(tr("50 Years"), 50);
     date_preset_->setCurrentIndex(1);
-    date_preset_->setFixedHeight(ui::scaled_px(26));
+    date_preset_->setFixedHeight(fincept::ui::scaled_px(26));
     thl->addWidget(years_lbl_);
     thl->addWidget(date_preset_);
 }

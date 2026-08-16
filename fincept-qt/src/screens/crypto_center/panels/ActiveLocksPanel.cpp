@@ -113,7 +113,7 @@ void ActiveLocksPanel::build_ui() {
     // Head
     auto* head = new QWidget(this);
     head->setObjectName(QStringLiteral("activeLocksHead"));
-    head->setFixedHeight(ui::scaled_px(34));
+    head->setFixedHeight(fincept::ui::scaled_px(34));
     auto* hl = new QHBoxLayout(head);
     hl->setContentsMargins(12, 0, 12, 0);
     hl->setSpacing(8);
@@ -160,7 +160,7 @@ void ActiveLocksPanel::build_ui() {
     empty_state_ = new QLabel(tr("No active locks. Lock $FNCPT above to start earning yield."), body);
     empty_state_->setObjectName(QStringLiteral("activeLocksEmpty"));
     empty_state_->setAlignment(Qt::AlignCenter);
-    empty_state_->setMinimumHeight(ui::scaled_px(120));
+    empty_state_->setMinimumHeight(fincept::ui::scaled_px(120));
     bl->addWidget(empty_state_);
 
     // Error strip
@@ -187,33 +187,33 @@ void ActiveLocksPanel::apply_theme() {
     const QString font = font_stack();
 
     const QString ss =
-        QStringLiteral("QWidget#activeLocksPanel { background:%1; }"
+        QString("QWidget#activeLocksPanel { background:%1; }"
                        "QWidget#activeLocksHead { background:%2; border-bottom:1px solid %3; }"
-                       "QLabel#activeLocksTitle { color:%4; font-family:%5; font-size:11px;"
+                       "QLabel#activeLocksTitle { color:%4; font-family:%5; font-size:" + fincept::ui::fs(11) + ";"
                        "  font-weight:700; letter-spacing:1.4px; background:transparent; }"
-                       "QLabel#activeLocksHeadCaption { color:%6; font-family:%5; font-size:10px;"
+                       "QLabel#activeLocksHeadCaption { color:%6; font-family:%5; font-size:" + fincept::ui::fs(10) + ";"
                        "  font-weight:600; letter-spacing:0.8px; background:transparent; }"
                        "QLabel#activeLocksPill { color:%7; background:%8; border:1px solid %3;"
-                       "  font-family:%5; font-size:9px; font-weight:700; letter-spacing:1.2px;"
+                       "  font-family:%5; font-size:" + fincept::ui::fs(9) + "; font-weight:700; letter-spacing:1.2px;"
                        "  padding:2px 8px; }"
                        "QLabel#activeLocksPillDemo { color:%4; background:rgba(217,119,6,0.10);"
-                       "  border:1px solid %11; font-family:%5; font-size:9px; font-weight:700;"
+                       "  border:1px solid %11; font-family:%5; font-size:" + fincept::ui::fs(9) + "; font-weight:700;"
                        "  letter-spacing:1.2px; padding:2px 8px; }"
                        "QWidget#activeLocksBody { background:%1; }"
                        "QTableWidget#activeLocksTable { background:%1; color:%7; gridline-color:%3;"
                        "  border:none; selection-background-color:%10; selection-color:%7;"
-                       "  font-family:%5; font-size:11px; }"
+                       "  font-family:%5; font-size:" + fincept::ui::fs(11) + "; }"
                        "QTableWidget#activeLocksTable::item { padding:6px 10px; border-bottom:1px solid %3; }"
                        "QHeaderView::section { background:%8; color:%6; padding:6px 10px;"
                        "  border:none; border-bottom:1px solid %3; font-family:%5;"
-                       "  font-size:9px; font-weight:700; letter-spacing:1.4px; }"
-                       "QLabel#activeLocksEmpty { color:%6; font-family:%5; font-size:11px;"
+                       "  font-size:" + fincept::ui::fs(9) + "; font-weight:700; letter-spacing:1.4px; }"
+                       "QLabel#activeLocksEmpty { color:%6; font-family:%5; font-size:" + fincept::ui::fs(11) + ";"
                        "  background:transparent; }"
                        "QFrame#activeLocksErrorStrip { background:rgba(220,38,38,0.10);"
                        "  border:1px solid %9; }"
-                       "QLabel#activeLocksErrorIcon { color:%9; font-family:%5; font-size:13px;"
+                       "QLabel#activeLocksErrorIcon { color:%9; font-family:%5; font-size:" + fincept::ui::fs(13) + ";"
                        "  font-weight:700; background:transparent; }"
-                       "QLabel#activeLocksErrorText { color:%9; font-family:%5; font-size:11px;"
+                       "QLabel#activeLocksErrorText { color:%9; font-family:%5; font-size:" + fincept::ui::fs(11) + ";"
                        "  background:transparent; }")
             // One arg per marker, in ascending marker order. QString::arg fills
             // the LOWEST marker present, so a gap in the numbering silently

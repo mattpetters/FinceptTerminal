@@ -169,7 +169,7 @@ void CommandBar::on_asset_results(const QJsonArray& results) {
         auto* rl = new QHBoxLayout(row);
         rl->setContentsMargins(10, 6, 10, 6);
         auto* lbl = new QLabel(tr("No results found"));
-        lbl->setStyleSheet(QString("color:%1;font-size:11px;font-family:'Consolas',monospace;background:transparent;")
+        lbl->setStyleSheet(QString("color:%1;font-size:" + fincept::ui::fs(11) + ";font-family:'Consolas',monospace;background:transparent;")
                                .arg(colors::TEXT_TERTIARY.get()));
         rl->addWidget(lbl);
         item->setSizeHint(QSize(0, 30));
@@ -204,23 +204,23 @@ void CommandBar::on_asset_results(const QJsonArray& results) {
         hl->setSpacing(8);
 
         auto* sym_lbl = new QLabel(yf_symbol);
-        sym_lbl->setStyleSheet(QString("color:%1;font-size:12px;font-weight:700;"
+        sym_lbl->setStyleSheet(QString("color:%1;font-size:" + fincept::ui::fs(12) + ";font-weight:700;"
                                        "font-family:'Consolas',monospace;background:transparent;")
                                    .arg(colors::TEXT_PRIMARY.get()));
-        sym_lbl->setFixedWidth(ui::scaled_px(110));
+        sym_lbl->setFixedWidth(fincept::ui::scaled_px(110));
 
         auto* name_lbl = new QLabel(name);
-        name_lbl->setStyleSheet(QString("color:%1;font-size:11px;background:transparent;"
+        name_lbl->setStyleSheet(QString("color:%1;font-size:" + fincept::ui::fs(11) + ";background:transparent;"
                                         "font-family:'Consolas',monospace;")
                                     .arg(colors::TEXT_SECONDARY.get()));
-        name_lbl->setMaximumWidth(ui::scaled_px(200));
+        name_lbl->setMaximumWidth(fincept::ui::scaled_px(200));
 
         hl->addWidget(sym_lbl);
         hl->addWidget(name_lbl, 1);
 
         if (!exchange.isEmpty()) {
             auto* exch_lbl = new QLabel(exchange);
-            exch_lbl->setStyleSheet(QString("color:%1;font-size:10px;font-family:'Consolas',monospace;"
+            exch_lbl->setStyleSheet(QString("color:%1;font-size:" + fincept::ui::fs(10) + ";font-family:'Consolas',monospace;"
                                             "background:transparent;")
                                         .arg(colors::TEXT_TERTIARY.get()));
             hl->addWidget(exch_lbl);
@@ -228,7 +228,7 @@ void CommandBar::on_asset_results(const QJsonArray& results) {
 
         // Type badge
         auto* type_lbl = new QLabel(type.toUpper());
-        type_lbl->setStyleSheet(QString("color:%1;font-size:9px;font-weight:700;"
+        type_lbl->setStyleSheet(QString("color:%1;font-size:" + fincept::ui::fs(9) + ";font-weight:700;"
                                         "font-family:'Consolas',monospace;background:%2;"
                                         "padding:1px 4px;border-radius:2px;")
                                     .arg(colors::AMBER.get())

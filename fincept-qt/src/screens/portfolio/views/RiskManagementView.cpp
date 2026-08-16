@@ -86,7 +86,7 @@ void RiskManagementView::build_ui() {
     tabs_->setDocumentMode(true);
     tabs_->setStyleSheet(QString("QTabWidget::pane { border:0; background:%1; }"
                                  "QTabBar::tab { background:%2; color:%3; padding:8px 18px; border:0;"
-                                 "  border-bottom:2px solid transparent; font-size:10px; font-weight:700;"
+                                 "  border-bottom:2px solid transparent; font-size:" + fincept::ui::fs(10) + "; font-weight:700;"
                                  "  letter-spacing:1px; }"
                                  "QTabBar::tab:selected { color:%4; border-bottom:2px solid %4; }"
                                  "QTabBar::tab:hover { color:%5; }")
@@ -105,11 +105,11 @@ void RiskManagementView::build_ui() {
 
     stress_title_ = new QLabel(tr("PORTFOLIO STRESS TESTING"));
     stress_title_->setStyleSheet(
-        QString("color:%1; font-size:12px; font-weight:700; letter-spacing:1px;").arg(ui::colors::AMBER()));
+        QString("color:%1; font-size:" + fincept::ui::fs(12) + "; font-weight:700; letter-spacing:1px;").arg(ui::colors::AMBER()));
     stress_layout->addWidget(stress_title_);
 
     stress_note_ = new QLabel(tr("Estimated impact of historical and hypothetical market scenarios"));
-    stress_note_->setStyleSheet(QString("color:%1; font-size:9px;").arg(ui::colors::TEXT_TERTIARY()));
+    stress_note_->setStyleSheet(QString("color:%1; font-size:" + fincept::ui::fs(9) + ";").arg(ui::colors::TEXT_TERTIARY()));
     stress_layout->addWidget(stress_note_);
 
     stress_table_ = new QTableWidget;
@@ -125,10 +125,10 @@ void RiskManagementView::build_ui() {
     stress_table_->setColumnWidth(1, 240);
     stress_table_->setColumnWidth(2, 100);
     stress_table_->setColumnWidth(3, 120);
-    stress_table_->setStyleSheet(QString("QTableWidget { background:%1; color:%2; border:none; font-size:11px; }"
+    stress_table_->setStyleSheet(QString("QTableWidget { background:%1; color:%2; border:none; font-size:" + fincept::ui::fs(11) + "; }"
                                          "QTableWidget::item { padding:4px 8px; border-bottom:1px solid %3; }"
                                          "QHeaderView::section { background:%4; color:%5; border:none;"
-                                         "  border-bottom:2px solid %6; padding:4px 8px; font-size:9px;"
+                                         "  border-bottom:2px solid %6; padding:4px 8px; font-size:" + fincept::ui::fs(9) + ";"
                                          "  font-weight:700; letter-spacing:0.5px; }")
                                      .arg(ui::colors::BG_BASE(), ui::colors::TEXT_PRIMARY(), ui::colors::BORDER_DIM(),
                                           ui::colors::BG_SURFACE(), ui::colors::TEXT_SECONDARY(), ui::colors::AMBER()));
@@ -142,7 +142,7 @@ void RiskManagementView::build_ui() {
 
     contrib_title_ = new QLabel(tr("RISK CONTRIBUTION BY HOLDING"));
     contrib_title_->setStyleSheet(
-        QString("color:%1; font-size:12px; font-weight:700; letter-spacing:1px;").arg(ui::colors::AMBER()));
+        QString("color:%1; font-size:" + fincept::ui::fs(12) + "; font-weight:700; letter-spacing:1px;").arg(ui::colors::AMBER()));
     contrib_layout->addWidget(contrib_title_);
 
     contrib_table_ = new QTableWidget;
@@ -154,10 +154,10 @@ void RiskManagementView::build_ui() {
     contrib_table_->setShowGrid(false);
     contrib_table_->verticalHeader()->setVisible(false);
     contrib_table_->horizontalHeader()->setStretchLastSection(true);
-    contrib_table_->setStyleSheet(QString("QTableWidget { background:%1; color:%2; border:none; font-size:11px; }"
+    contrib_table_->setStyleSheet(QString("QTableWidget { background:%1; color:%2; border:none; font-size:" + fincept::ui::fs(11) + "; }"
                                           "QTableWidget::item { padding:4px 8px; border-bottom:1px solid %3; }"
                                           "QHeaderView::section { background:%4; color:%5; border:none;"
-                                          "  border-bottom:2px solid %6; padding:4px 8px; font-size:9px;"
+                                          "  border-bottom:2px solid %6; padding:4px 8px; font-size:" + fincept::ui::fs(9) + ";"
                                           "  font-weight:700; letter-spacing:0.5px; }")
                                       .arg(ui::colors::BG_BASE(), ui::colors::TEXT_PRIMARY(), ui::colors::BORDER_DIM(),
                                            ui::colors::BG_SURFACE(), ui::colors::TEXT_SECONDARY(),
@@ -231,7 +231,7 @@ void RiskManagementView::update_overview() {
 
     auto* title = new QLabel(tr("PORTFOLIO RISK OVERVIEW"));
     title->setStyleSheet(
-        QString("color:%1; font-size:12px; font-weight:700; letter-spacing:1px;").arg(ui::colors::AMBER()));
+        QString("color:%1; font-size:" + fincept::ui::fs(12) + "; font-weight:700; letter-spacing:1px;").arg(ui::colors::AMBER()));
     layout->addWidget(title);
 
     // Compute basic risk metrics
@@ -286,17 +286,17 @@ void RiskManagementView::update_overview() {
         cl->setSpacing(2);
 
         auto* lbl = new QLabel(label);
-        lbl->setStyleSheet(QString("color:%1; font-size:8px; font-weight:700; letter-spacing:0.5px;")
+        lbl->setStyleSheet(QString("color:%1; font-size:" + fincept::ui::fs(8) + "; font-weight:700; letter-spacing:0.5px;")
                                .arg(ui::colors::TEXT_TERTIARY()));
         cl->addWidget(lbl);
 
         auto* val = new QLabel(value);
-        val->setStyleSheet(QString("color:%1; font-size:16px; font-weight:700;").arg(color));
+        val->setStyleSheet(QString("color:%1; font-size:" + fincept::ui::fs(16) + "; font-weight:700;").arg(color));
         cl->addWidget(val);
 
         if (!sub.isEmpty()) {
             auto* s = new QLabel(sub);
-            s->setStyleSheet(QString("color:%1; font-size:8px;").arg(ui::colors::TEXT_TERTIARY()));
+            s->setStyleSheet(QString("color:%1; font-size:" + fincept::ui::fs(8) + ";").arg(ui::colors::TEXT_TERTIARY()));
             cl->addWidget(s);
         }
 

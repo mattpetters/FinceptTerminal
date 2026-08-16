@@ -173,16 +173,16 @@ ScreenerSubTab::ScreenerSubTab(QWidget* parent) : QWidget(parent) {
     setObjectName("fnoScreenerTab");
     setStyleSheet(QString("#fnoScreenerTab { background:%1; }"
                           "#fnoScreenerHeader { background:%2; border-bottom:1px solid %3; }"
-                          "#fnoScreenerLabel { color:%4; font-size:9px; font-weight:700; "
+                          "#fnoScreenerLabel { color:%4; font-size:" + fincept::ui::fs(9) + "; font-weight:700; "
                           "                     letter-spacing:0.4px; background:transparent; }"
-                          "#fnoScreenerCount { color:%4; font-size:10px; background:transparent; padding:6px 12px; }"
+                          "#fnoScreenerCount { color:%4; font-size:" + fincept::ui::fs(10) + "; background:transparent; padding:6px 12px; }"
                           "QDoubleSpinBox, QSpinBox { background:%2; color:%5; border:1px solid %3; "
-                          "                            padding:2px 4px; font-size:11px; min-width:70px; }"
+                          "                            padding:2px 4px; font-size:" + fincept::ui::fs(11) + "; min-width:70px; }"
                           "QTableView { background:%1; color:%5; border:1px solid %3; "
                           "              gridline-color:%3; selection-background-color:%6; }"
                           "QHeaderView::section { background:%2; color:%4; border:none; "
                           "                       border-bottom:1px solid %3; padding:5px 8px; "
-                          "                       font-size:9px; font-weight:700; letter-spacing:0.4px; }")
+                          "                       font-size:" + fincept::ui::fs(9) + "; font-weight:700; letter-spacing:0.4px; }")
                       .arg(colors::BG_BASE(),        // %1
                            colors::BG_RAISED(),      // %2
                            colors::BORDER_DIM(),     // %3

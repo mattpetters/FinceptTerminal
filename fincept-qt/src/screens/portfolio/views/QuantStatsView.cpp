@@ -56,10 +56,10 @@ static void style_table(QTableWidget* t) {
     t->setShowGrid(false);
     t->verticalHeader()->setVisible(false);
     t->horizontalHeader()->setStretchLastSection(true);
-    t->setStyleSheet(QString("QTableWidget { background:%1; color:%2; border:none; font-size:11px; }"
+    t->setStyleSheet(QString("QTableWidget { background:%1; color:%2; border:none; font-size:" + fincept::ui::fs(11) + "; }"
                              "QTableWidget::item { padding:4px 8px; border-bottom:1px solid %3; }"
                              "QHeaderView::section { background:%4; color:%5; border:none;"
-                             "  border-bottom:2px solid %6; padding:4px 8px; font-size:9px;"
+                             "  border-bottom:2px solid %6; padding:4px 8px; font-size:" + fincept::ui::fs(9) + ";"
                              "  font-weight:700; letter-spacing:0.5px; }")
                          .arg(ui::colors::BG_BASE(), ui::colors::TEXT_PRIMARY(), ui::colors::BORDER_DIM(),
                               ui::colors::BG_SURFACE(), ui::colors::TEXT_SECONDARY(), ui::colors::AMBER()));
@@ -74,7 +74,7 @@ static QWidget* make_placeholder(const QString& msg, QLabel** out_label = nullpt
     auto* lbl = new QLabel(msg);
     lbl->setAlignment(Qt::AlignCenter);
     lbl->setWordWrap(true);
-    lbl->setStyleSheet(QString("color:%1; font-size:11px;").arg(ui::colors::TEXT_TERTIARY()));
+    lbl->setStyleSheet(QString("color:%1; font-size:" + fincept::ui::fs(11) + ";").arg(ui::colors::TEXT_TERTIARY()));
     lay->addStretch();
     lay->addWidget(lbl);
     lay->addStretch();
@@ -98,7 +98,7 @@ void QuantStatsView::build_ui() {
 
     // ── Header bar ────────────────────────────────────────────────────────────
     auto* header = new QWidget(this);
-    header->setFixedHeight(ui::scaled_px(36));
+    header->setFixedHeight(fincept::ui::scaled_px(36));
     header->setStyleSheet(
         QString("background:%1; border-bottom:1px solid %2;").arg(ui::colors::BG_SURFACE(), ui::colors::AMBER()));
 
@@ -108,20 +108,20 @@ void QuantStatsView::build_ui() {
 
     title_lbl_ = new QLabel(tr("QUANTSTATS ANALYSIS"));
     title_lbl_->setStyleSheet(
-        QString("color:%1; font-size:11px; font-weight:700; letter-spacing:1px;").arg(ui::colors::AMBER()));
+        QString("color:%1; font-size:" + fincept::ui::fs(11) + "; font-weight:700; letter-spacing:1px;").arg(ui::colors::AMBER()));
     h_lay->addWidget(title_lbl_);
     h_lay->addStretch();
 
     qs_status_ = new QLabel;
-    qs_status_->setStyleSheet(QString("color:%1; font-size:9px;").arg(ui::colors::TEXT_TERTIARY()));
+    qs_status_->setStyleSheet(QString("color:%1; font-size:" + fincept::ui::fs(9) + ";").arg(ui::colors::TEXT_TERTIARY()));
     h_lay->addWidget(qs_status_);
 
     qs_run_btn_ = new QPushButton(tr("\u25B6 RUN QUANTSTATS"));
-    qs_run_btn_->setFixedHeight(ui::scaled_px(22));
+    qs_run_btn_->setFixedHeight(fincept::ui::scaled_px(22));
     qs_run_btn_->setCursor(Qt::PointingHandCursor);
     qs_run_btn_->setStyleSheet(
         QString("QPushButton { background:%1; color:#000; border:none;"
-                "  padding:0 12px; font-size:9px; font-weight:700; }"
+                "  padding:0 12px; font-size:" + fincept::ui::fs(9) + "; font-weight:700; }"
                 "QPushButton:hover { background:%2; }"
                 "QPushButton:disabled { background:%3; color:%4; }")
             .arg(ui::colors::AMBER(), ui::colors::WARNING(), ui::colors::BG_RAISED(), ui::colors::TEXT_TERTIARY()));
@@ -138,7 +138,7 @@ void QuantStatsView::build_ui() {
     tabs_->setDocumentMode(true);
     tabs_->setStyleSheet(QString("QTabWidget::pane { border:0; background:%1; }"
                                  "QTabBar::tab { background:%2; color:%3; padding:6px 14px; border:0;"
-                                 "  border-bottom:2px solid transparent; font-size:9px; font-weight:700;"
+                                 "  border-bottom:2px solid transparent; font-size:" + fincept::ui::fs(9) + "; font-weight:700;"
                                  "  letter-spacing:0.5px; }"
                                  "QTabBar::tab:selected { color:%4; border-bottom:2px solid %4; }"
                                  "QTabBar::tab:hover { color:%5; }")
@@ -154,7 +154,7 @@ void QuantStatsView::build_ui() {
 
         metrics_section_lbl_ = new QLabel(tr("KEY PERFORMANCE INDICATORS"));
         metrics_section_lbl_->setStyleSheet(
-            QString("color:%1; font-size:11px; font-weight:700; letter-spacing:1px;").arg(ui::colors::AMBER()));
+            QString("color:%1; font-size:" + fincept::ui::fs(11) + "; font-weight:700; letter-spacing:1px;").arg(ui::colors::AMBER()));
         ml->addWidget(metrics_section_lbl_);
 
         metrics_table_ = new QTableWidget;
@@ -227,13 +227,13 @@ void QuantStatsView::build_ui() {
 
         mc_title_ = new QLabel(tr("MONTE CARLO SIMULATION"));
         mc_title_->setStyleSheet(
-            QString("color:%1; font-size:12px; font-weight:700; letter-spacing:1px;").arg(ui::colors::AMBER()));
+            QString("color:%1; font-size:" + fincept::ui::fs(12) + "; font-weight:700; letter-spacing:1px;").arg(ui::colors::AMBER()));
         mcl->addWidget(mc_title_);
 
         mc_desc_ = new QLabel(tr("Simulate 1,000 portfolio return paths using GBM to estimate probability\n"
                                  "distributions of future returns, drawdowns, and terminal wealth."));
         mc_desc_->setWordWrap(true);
-        mc_desc_->setStyleSheet(QString("color:%1; font-size:11px;").arg(ui::colors::TEXT_TERTIARY()));
+        mc_desc_->setStyleSheet(QString("color:%1; font-size:" + fincept::ui::fs(11) + ";").arg(ui::colors::TEXT_TERTIARY()));
         mcl->addWidget(mc_desc_);
 
         // Button row
@@ -241,11 +241,11 @@ void QuantStatsView::build_ui() {
         mc_btn_row->setSpacing(8);
 
         mc_run_btn_ = new QPushButton(tr("\u25B6 RUN MONTE CARLO (1000 paths)"));
-        mc_run_btn_->setFixedHeight(ui::scaled_px(28));
+        mc_run_btn_->setFixedHeight(fincept::ui::scaled_px(28));
         mc_run_btn_->setCursor(Qt::PointingHandCursor);
         mc_run_btn_->setStyleSheet(
             QString("QPushButton { background:%1; color:#000; border:none;"
-                    "  padding:0 16px; font-size:10px; font-weight:700; }"
+                    "  padding:0 16px; font-size:" + fincept::ui::fs(10) + "; font-weight:700; }"
                     "QPushButton:hover { background:%2; }"
                     "QPushButton:disabled { background:%3; color:%4; }")
                 .arg(ui::colors::AMBER(), ui::colors::WARNING(), ui::colors::BG_RAISED(), ui::colors::TEXT_TERTIARY()));
@@ -253,7 +253,7 @@ void QuantStatsView::build_ui() {
         mc_btn_row->addWidget(mc_run_btn_);
 
         mc_status_ = new QLabel;
-        mc_status_->setStyleSheet(QString("color:%1; font-size:10px;").arg(ui::colors::TEXT_TERTIARY()));
+        mc_status_->setStyleSheet(QString("color:%1; font-size:" + fincept::ui::fs(10) + ";").arg(ui::colors::TEXT_TERTIARY()));
         mc_btn_row->addWidget(mc_status_);
         mc_btn_row->addStretch();
         mcl->addLayout(mc_btn_row);
@@ -443,7 +443,7 @@ void QuantStatsView::update_metrics() {
             item->setForeground(QColor(ui::colors::AMBER()));
             item->setBackground(QColor(ui::colors::BG_RAISED()));
             QFont f = item->font();
-            f.setPointSize(8);
+            f.setPointSize(fincept::ui::scaled_px(8));
             f.setBold(true);
             item->setFont(f);
             metrics_table_->setItem(r, 0, item);
@@ -493,7 +493,7 @@ void QuantStatsView::update_returns() {
 
     auto* title = new QLabel(tr("RETURN DISTRIBUTION"));
     title->setStyleSheet(
-        QString("color:%1; font-size:11px; font-weight:700; letter-spacing:1px;").arg(ui::colors::AMBER()));
+        QString("color:%1; font-size:" + fincept::ui::fs(11) + "; font-weight:700; letter-spacing:1px;").arg(ui::colors::AMBER()));
     cl->addWidget(title);
 
     // Win/loss summary cards — 2-column grid
@@ -540,12 +540,12 @@ void QuantStatsView::update_returns() {
         card_l->setSpacing(4);
 
         auto* lbl = new QLabel(c.label);
-        lbl->setStyleSheet(QString("color:%1; font-size:9px; font-weight:700; letter-spacing:0.5px;")
+        lbl->setStyleSheet(QString("color:%1; font-size:" + fincept::ui::fs(9) + "; font-weight:700; letter-spacing:0.5px;")
                                .arg(ui::colors::TEXT_TERTIARY()));
         card_l->addWidget(lbl);
 
         auto* val_lbl = new QLabel(c.value);
-        val_lbl->setStyleSheet(QString("color:%1; font-size:18px; font-weight:700;").arg(c.color));
+        val_lbl->setStyleSheet(QString("color:%1; font-size:" + fincept::ui::fs(18) + "; font-weight:700;").arg(c.color));
         card_l->addWidget(val_lbl);
 
         grid->addWidget(card_w, row_i, col_i);
@@ -613,7 +613,7 @@ void QuantStatsView::update_drawdown() {
 
     auto* title = new QLabel(tr("DRAWDOWN & RISK METRICS"));
     title->setStyleSheet(
-        QString("color:%1; font-size:11px; font-weight:700; letter-spacing:1px;").arg(ui::colors::AMBER()));
+        QString("color:%1; font-size:" + fincept::ui::fs(11) + "; font-weight:700; letter-spacing:1px;").arg(ui::colors::AMBER()));
     cl->addWidget(title);
 
     // Prominent Max Drawdown display
@@ -629,11 +629,11 @@ void QuantStatsView::update_drawdown() {
 
     auto* hero_label = new QLabel(tr("MAX DRAWDOWN"));
     hero_label->setStyleSheet(
-        QString("color:%1; font-size:9px; font-weight:700; letter-spacing:1px;").arg(ui::colors::TEXT_TERTIARY()));
+        QString("color:%1; font-size:" + fincept::ui::fs(9) + "; font-weight:700; letter-spacing:1px;").arg(ui::colors::TEXT_TERTIARY()));
     hero_l->addWidget(hero_label);
 
     auto* hero_value = new QLabel(pct_str(max_dd));
-    hero_value->setStyleSheet(QString("color:%1; font-size:28px; font-weight:700;")
+    hero_value->setStyleSheet(QString("color:%1; font-size:" + fincept::ui::fs(28) + "; font-weight:700;")
                                   .arg(max_dd < 0 ? ui::colors::NEGATIVE() : ui::colors::POSITIVE()));
     hero_l->addWidget(hero_value);
     cl->addWidget(hero_w);
@@ -698,7 +698,7 @@ void QuantStatsView::update_rolling() {
 
     auto* title = new QLabel(tr("RISK-ADJUSTED RATIOS & WIN/LOSS BREAKDOWN"));
     title->setStyleSheet(
-        QString("color:%1; font-size:11px; font-weight:700; letter-spacing:1px;").arg(ui::colors::AMBER()));
+        QString("color:%1; font-size:" + fincept::ui::fs(11) + "; font-weight:700; letter-spacing:1px;").arg(ui::colors::AMBER()));
     cl->addWidget(title);
 
     // Ratios table
@@ -738,7 +738,7 @@ void QuantStatsView::update_rolling() {
 
     // Win/Loss breakdown
     auto* wl_title = new QLabel(tr("WIN / LOSS BREAKDOWN"));
-    wl_title->setStyleSheet(QString("color:%1; font-size:10px; font-weight:700; letter-spacing:0.5px;"
+    wl_title->setStyleSheet(QString("color:%1; font-size:" + fincept::ui::fs(10) + "; font-weight:700; letter-spacing:0.5px;"
                                     " margin-top:8px;")
                                 .arg(ui::colors::TEXT_SECONDARY()));
     cl->addWidget(wl_title);
@@ -802,7 +802,7 @@ void QuantStatsView::update_monte_carlo_chart() {
 
     // ── Summary stats strip ───────────────────────────────────────────────────
     auto* stats_bar = new QWidget(this);
-    stats_bar->setFixedHeight(ui::scaled_px(56));
+    stats_bar->setFixedHeight(fincept::ui::scaled_px(56));
     stats_bar->setStyleSheet(
         QString("background:%1; border-bottom:1px solid %2;").arg(ui::colors::BG_RAISED(), ui::colors::BORDER_MED()));
     auto* sb_lay = new QHBoxLayout(stats_bar);
@@ -834,11 +834,11 @@ void QuantStatsView::update_monte_carlo_chart() {
         col_l->setContentsMargins(0, 0, 0, 0);
         col_l->setSpacing(2);
         auto* lbl = new QLabel(s.label);
-        lbl->setStyleSheet(QString("color:%1; font-size:8px; font-weight:700; letter-spacing:0.5px;")
+        lbl->setStyleSheet(QString("color:%1; font-size:" + fincept::ui::fs(8) + "; font-weight:700; letter-spacing:0.5px;")
                                .arg(ui::colors::TEXT_TERTIARY()));
         col_l->addWidget(lbl);
         auto* val = new QLabel(s.value);
-        val->setStyleSheet(QString("color:%1; font-size:14px; font-weight:700;").arg(s.color));
+        val->setStyleSheet(QString("color:%1; font-size:" + fincept::ui::fs(14) + "; font-weight:700;").arg(s.color));
         col_l->addWidget(val);
         sb_lay->addWidget(col);
     }
@@ -950,7 +950,7 @@ void QuantStatsView::update_monte_carlo_chart() {
     auto* caption = new QLabel(tr("Showing %1 of 1000 simulated paths over 252 trading days (GBM)."
                                   " Bright line = median path.")
                                    .arg(n_shown));
-    caption->setStyleSheet(QString("color:%1; font-size:9px; padding:4px 16px;").arg(ui::colors::TEXT_TERTIARY()));
+    caption->setStyleSheet(QString("color:%1; font-size:" + fincept::ui::fs(9) + "; padding:4px 16px;").arg(ui::colors::TEXT_TERTIARY()));
     cl->addWidget(caption);
 
     mc_stack_->addWidget(content);
@@ -983,7 +983,7 @@ void QuantStatsView::run_quantstats() {
     qs_running_ = true;
     qs_run_btn_->setEnabled(false);
     qs_status_->setText(tr("Fetching 1-year price history..."));
-    qs_status_->setStyleSheet(QString("color:%1; font-size:9px;").arg(ui::colors::AMBER()));
+    qs_status_->setStyleSheet(QString("color:%1; font-size:" + fincept::ui::fs(9) + ";").arg(ui::colors::AMBER()));
 
     QStringList symbols;
     QList<double> weights;
@@ -1006,13 +1006,13 @@ void QuantStatsView::run_quantstats() {
 
                 if (!r.success) {
                     self->qs_status_->setText(tr("QuantStats: %1").arg(r.error));
-                    self->qs_status_->setStyleSheet(QString("color:%1; font-size:9px;").arg(ui::colors::NEGATIVE()));
+                    self->qs_status_->setStyleSheet(QString("color:%1; font-size:" + fincept::ui::fs(9) + ";").arg(ui::colors::NEGATIVE()));
                     return;
                 }
 
                 self->qs_data_ = r.data;
                 self->qs_status_->setText(tr("Complete"));
-                self->qs_status_->setStyleSheet(QString("color:%1; font-size:9px;").arg(ui::colors::POSITIVE()));
+                self->qs_status_->setStyleSheet(QString("color:%1; font-size:" + fincept::ui::fs(9) + ";").arg(ui::colors::POSITIVE()));
                 self->update_metrics();
                 self->update_returns();
                 self->update_drawdown();
@@ -1030,7 +1030,7 @@ void QuantStatsView::run_monte_carlo() {
     mc_running_ = true;
     mc_run_btn_->setEnabled(false);
     mc_status_->setText(tr("Running 1000 simulation paths..."));
-    mc_status_->setStyleSheet(QString("color:%1; font-size:10px;").arg(ui::colors::AMBER()));
+    mc_status_->setStyleSheet(QString("color:%1; font-size:" + fincept::ui::fs(10) + ";").arg(ui::colors::AMBER()));
 
     QStringList symbols;
     QList<double> weights;
@@ -1055,14 +1055,14 @@ void QuantStatsView::run_monte_carlo() {
                     if (!r.success) {
                         self->mc_status_->setText(tr("Monte Carlo: %1").arg(r.error));
                         self->mc_status_->setStyleSheet(
-                            QString("color:%1; font-size:10px;").arg(ui::colors::NEGATIVE()));
+                            QString("color:%1; font-size:" + fincept::ui::fs(10) + ";").arg(ui::colors::NEGATIVE()));
                         return;
                     }
 
                     self->mc_data_ = r.data;
                     self->mc_status_->setText(
                         tr("Complete — %1 paths simulated").arg(r.data["num_paths_shown"].toInt() > 0 ? "1000" : "0"));
-                    self->mc_status_->setStyleSheet(QString("color:%1; font-size:10px;").arg(ui::colors::POSITIVE()));
+                    self->mc_status_->setStyleSheet(QString("color:%1; font-size:" + fincept::ui::fs(10) + ";").arg(ui::colors::POSITIVE()));
                     self->update_monte_carlo_chart();
                 },
                 Qt::QueuedConnection);

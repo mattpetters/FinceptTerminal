@@ -58,7 +58,7 @@ void GovDataHKPanel::build_ui() {
     // Breadcrumb bar
     breadcrumb_ = new QWidget(this);
     breadcrumb_->setObjectName("govBreadcrumb");
-    breadcrumb_->setFixedHeight(ui::scaled_px(24));
+    breadcrumb_->setFixedHeight(fincept::ui::scaled_px(24));
     auto* bcl = new QHBoxLayout(breadcrumb_);
     bcl->setContentsMargins(14, 0, 14, 0);
     bcl->setSpacing(4);
@@ -139,7 +139,7 @@ void GovDataHKPanel::build_ui() {
 QWidget* GovDataHKPanel::build_toolbar() {
     auto* bar = new QWidget(this);
     bar->setObjectName("govPanelToolbar");
-    bar->setFixedHeight(ui::scaled_px(36));
+    bar->setFixedHeight(fincept::ui::scaled_px(36));
 
     auto* hl = new QHBoxLayout(bar);
     hl->setContentsMargins(10, 0, 10, 0);
@@ -173,8 +173,8 @@ QWidget* GovDataHKPanel::build_toolbar() {
 
     search_input_ = new QLineEdit;
     search_input_->setObjectName("govSearch");
-    search_input_->setFixedWidth(ui::scaled_px(210));
-    search_input_->setFixedHeight(ui::scaled_px(26));
+    search_input_->setFixedWidth(fincept::ui::scaled_px(210));
+    search_input_->setFixedHeight(fincept::ui::scaled_px(26));
     connect(search_input_, &QLineEdit::returnPressed, this, &GovDataHKPanel::on_fetch);
     hl->addWidget(search_input_);
 
@@ -536,13 +536,13 @@ void GovDataHKPanel::populate_resources(const QJsonArray& json) {
 // ── Status helpers ────────────────────────────────────────────────────────────
 
 void GovDataHKPanel::show_loading(const QString& message) {
-    status_label_->setStyleSheet(QString("color:%1; font-size:13px; background:transparent;").arg(kGovDataHKColor));
+    status_label_->setStyleSheet(QString("color:%1; font-size:" + fincept::ui::fs(13) + "; background:transparent;").arg(kGovDataHKColor));
     status_label_->setText(message);
     content_stack_->setCurrentIndex(Status);
 }
 
 void GovDataHKPanel::show_error(const QString& message) {
-    status_label_->setStyleSheet(QString("color:%1; font-size:12px; background:transparent;").arg(colors::NEGATIVE()));
+    status_label_->setStyleSheet(QString("color:%1; font-size:" + fincept::ui::fs(12) + "; background:transparent;").arg(colors::NEGATIVE()));
     status_label_->setText(tr("Error: %1").arg(message));
     content_stack_->setCurrentIndex(Status);
     LOG_ERROR("GovHK", message);
@@ -550,8 +550,8 @@ void GovDataHKPanel::show_error(const QString& message) {
 
 void GovDataHKPanel::show_status(const QString& message, bool is_error) {
     status_label_->setStyleSheet(
-        is_error ? QString("color:%1; font-size:12px; background:transparent;").arg(colors::NEGATIVE())
-                 : QString("color:%1; font-size:12px; background:transparent;").arg(colors::TEXT_SECONDARY()));
+        is_error ? QString("color:%1; font-size:" + fincept::ui::fs(12) + "; background:transparent;").arg(colors::NEGATIVE())
+                 : QString("color:%1; font-size:" + fincept::ui::fs(12) + "; background:transparent;").arg(colors::TEXT_SECONDARY()));
     status_label_->setText(message);
     content_stack_->setCurrentIndex(Status);
 }

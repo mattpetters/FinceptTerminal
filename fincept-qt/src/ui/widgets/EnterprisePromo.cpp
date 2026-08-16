@@ -77,7 +77,7 @@ void open_url(const QString& url) {
 UpgradeDialog::UpgradeDialog(QWidget* parent) : QDialog(parent) {
     setObjectName("upgradeDialog");
     setModal(true);
-    setMinimumWidth(ui::scaled_px(560));
+    setMinimumWidth(fincept::ui::scaled_px(560));
 
     auto* root = new QVBoxLayout(this);
     root->setContentsMargins(28, 24, 28, 20);
@@ -169,14 +169,14 @@ UpgradeDialog::UpgradeDialog(QWidget* parent) : QDialog(parent) {
     });
 
     setStyleSheet(QString("#upgradeDialog{background:%1;border:1px solid %2;}"
-                          "#upgradeKicker{color:%3;font-weight:700;letter-spacing:1px;font-size:11px;"
+                          "#upgradeKicker{color:%3;font-weight:700;letter-spacing:1px;font-size:" + fincept::ui::fs(11) + ";"
                           "  background:transparent;}"
-                          "#upgradeTitle{color:%4;font-size:20px;font-weight:700;background:transparent;}"
-                          "#upgradePitch{color:%5;font-size:13px;background:transparent;}"
-                          "#upgradeFeature{color:%4;font-size:12px;background:transparent;}"
-                          "#upgradePrice{color:%3;font-size:13px;font-weight:700;background:transparent;}"
-                          "#upgradeNote{color:%6;font-size:11px;background:transparent;}"
-                          "#upgradeDontShow{color:%6;font-size:11px;background:transparent;}")
+                          "#upgradeTitle{color:%4;font-size:" + fincept::ui::fs(20) + ";font-weight:700;background:transparent;}"
+                          "#upgradePitch{color:%5;font-size:" + fincept::ui::fs(13) + ";background:transparent;}"
+                          "#upgradeFeature{color:%4;font-size:" + fincept::ui::fs(12) + ";background:transparent;}"
+                          "#upgradePrice{color:%3;font-size:" + fincept::ui::fs(13) + ";font-weight:700;background:transparent;}"
+                          "#upgradeNote{color:%6;font-size:" + fincept::ui::fs(11) + ";background:transparent;}"
+                          "#upgradeDontShow{color:%6;font-size:" + fincept::ui::fs(11) + ";background:transparent;}")
                       .arg(colors::BG_SURFACE())     // %1
                       .arg(colors::BORDER_DIM())     // %2
                       .arg(colors::AMBER())          // %3
@@ -300,10 +300,10 @@ QWidget* make_enterprise_banner(QWidget* parent) {
     hl->addWidget(btn, 0, Qt::AlignVCenter);
 
     panel->setStyleSheet(QString("#entBanner{background:%1;border:1px solid %2;}"
-                                 "#entBannerHead{color:%2;font-weight:700;letter-spacing:1px;font-size:12px;"
+                                 "#entBannerHead{color:%2;font-weight:700;letter-spacing:1px;font-size:" + fincept::ui::fs(12) + ";"
                                  "  background:transparent;}"
-                                 "#entBannerSub{color:%3;font-size:12px;background:transparent;}"
-                                 "#entBannerNote{color:%4;font-size:11px;background:transparent;}")
+                                 "#entBannerSub{color:%3;font-size:" + fincept::ui::fs(12) + ";background:transparent;}"
+                                 "#entBannerNote{color:%4;font-size:" + fincept::ui::fs(11) + ";background:transparent;}")
                              .arg(colors::BG_SURFACE())
                              .arg(colors::AMBER())
                              .arg(colors::TEXT_SECONDARY())

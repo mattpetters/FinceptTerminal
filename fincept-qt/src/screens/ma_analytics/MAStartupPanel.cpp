@@ -147,7 +147,7 @@ QWidget* MAModulePanel::build_startup_panel() {
     double defaults_val[] = {100e6, 40e6, 10e6};
     for (int i = 0; i < 3; ++i) {
         auto* lbl = new QLabel(scenarios[i], fc);
-        lbl->setStyleSheet(QString("color:%1; font-size:9px; font-weight:700; font-family:%2;"
+        lbl->setStyleSheet(QString("color:%1; font-size:" + fincept::ui::fs(9) + "; font-weight:700; font-family:%2;"
                                    "letter-spacing:1px;")
                                .arg(module_.color.name())
                                .arg(ui::fonts::DATA_FAMILY));

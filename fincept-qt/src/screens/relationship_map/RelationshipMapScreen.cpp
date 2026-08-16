@@ -93,7 +93,7 @@ void RelationshipMapScreen::build_ui() {
 
     // ── Header Bar ───────────────────────────────────────────────────────
     auto* header = new QWidget(this);
-    header->setFixedHeight(ui::scaled_px(44));
+    header->setFixedHeight(fincept::ui::scaled_px(44));
     header->setStyleSheet(
         QString("background: %1; border-bottom: 1px solid %2;").arg(colors::BG_RAISED(), colors::BORDER_DIM()));
     auto* hhl = new QHBoxLayout(header);
@@ -101,7 +101,7 @@ void RelationshipMapScreen::build_ui() {
     hhl->setSpacing(10);
 
     header_title_ = new QLabel(tr("CORPORATE INTELLIGENCE MAP"));
-    header_title_->setStyleSheet(QString("color: %1; font-size: 12px; font-weight: 700; "
+    header_title_->setStyleSheet(QString("color: %1; font-size:" + fincept::ui::fs(12) + "; font-weight: 700; "
                                          "letter-spacing: 0.5px; %2")
                                      .arg(colors::AMBER(), MF()));
     hhl->addWidget(header_title_);
@@ -111,10 +111,10 @@ void RelationshipMapScreen::build_ui() {
     search_input_->setPlaceholderText(tr("Search assets (AAPL, Tesla, RELIANCE...)"));
     search_input_->setAccessibleName(tr("Search assets"));
     search_input_->setClearButtonEnabled(true);
-    search_input_->setFixedWidth(ui::scaled_px(320));
+    search_input_->setFixedWidth(fincept::ui::scaled_px(320));
     search_input_->setStyleSheet(
         QString("QLineEdit { background: %1; color: %2; border: 1px solid %3; "
-                "padding: 4px 10px; font-size: 12px; %4 }"
+                "padding: 4px 10px; font-size:" + fincept::ui::fs(12) + "; %4 }"
                 "QLineEdit:focus { border-color: %5; }")
             .arg(colors::BG_SURFACE(), colors::TEXT_PRIMARY(), colors::BORDER_DIM(), MF(), colors::AMBER()));
     connect(search_input_, &QLineEdit::returnPressed, this, &RelationshipMapScreen::on_search);
@@ -134,22 +134,22 @@ void RelationshipMapScreen::build_ui() {
     // four setStyleSheet() calls per row (i.e. ~40 full CSS reparses on every
     // debounced keystroke of the search box).
     search_dropdown_->setStyleSheet(
-        QString("QListWidget { background: %1; border: 1px solid %2; font-size: 11px; %3 }"
+        QString("QListWidget { background: %1; border: 1px solid %2; font-size:" + fincept::ui::fs(11) + "; %3 }"
                 "QListWidget::item { padding: 4px 8px; border-bottom: 1px solid %4; }"
                 "QListWidget::item:selected { background: %5; }"
                 "QListWidget::item:hover { background: %5; }"
                 "QWidget#relmapRow { background: transparent; }"
                 "QLabel { background: transparent; %3 }"
-                "QLabel#relmapSym { color: %6; font-size: 12px; font-weight: 700; }"
-                "QLabel#relmapName { color: %7; font-size: 11px; }"
-                "QLabel#relmapExch { color: %8; font-size: 9px; }"
-                "QLabel#relmapType { color: %6; font-size: 8px; font-weight: 700;"
+                "QLabel#relmapSym { color: %6; font-size:" + fincept::ui::fs(12) + "; font-weight: 700; }"
+                "QLabel#relmapName { color: %7; font-size:" + fincept::ui::fs(11) + "; }"
+                "QLabel#relmapExch { color: %8; font-size:" + fincept::ui::fs(9) + "; }"
+                "QLabel#relmapType { color: %6; font-size:" + fincept::ui::fs(8) + "; font-weight: 700;"
                 "  background: %5; padding: 1px 4px; border-radius: 2px; }"
-                "QLabel#relmapEmpty { color: %8; font-size: 11px; }")
+                "QLabel#relmapEmpty { color: %8; font-size:" + fincept::ui::fs(11) + "; }")
             .arg(colors::BG_SURFACE(), colors::AMBER_DIM(), MF(), colors::BORDER_DIM(), colors::BG_RAISED(),
                  colors::AMBER(), colors::TEXT_SECONDARY(), colors::TEXT_TERTIARY()));
-    search_dropdown_->setFixedWidth(ui::scaled_px(420));
-    search_dropdown_->setMaximumHeight(ui::scaled_px(320));
+    search_dropdown_->setFixedWidth(fincept::ui::scaled_px(420));
+    search_dropdown_->setMaximumHeight(fincept::ui::scaled_px(320));
     search_dropdown_->hide();
     search_dropdown_->raise();
     auto select_dropdown_item = [this](QListWidgetItem* item) {
@@ -178,10 +178,10 @@ void RelationshipMapScreen::build_ui() {
 
     search_btn_ = new QPushButton(tr("ANALYZE"));
     search_btn_->setCursor(Qt::PointingHandCursor);
-    search_btn_->setFixedHeight(ui::scaled_px(28));
+    search_btn_->setFixedHeight(fincept::ui::scaled_px(28));
     search_btn_->setStyleSheet(
         QString("QPushButton { background: rgba(217,119,6,0.15); color: %1; border: 1px solid %3; "
-                "padding: 0 14px; font-size: 11px; font-weight: 700; %2 }"
+                "padding: 0 14px; font-size:" + fincept::ui::fs(11) + "; font-weight: 700; %2 }"
                 "QPushButton:hover { background: %1; color: %4; }")
             .arg(colors::AMBER(), MF(), colors::AMBER_DIM(), colors::BG_BASE()));
     connect(search_btn_, &QPushButton::clicked, this, &RelationshipMapScreen::on_search);
@@ -192,10 +192,10 @@ void RelationshipMapScreen::build_ui() {
     // Fit / reset zoom button
     fit_btn_ = new QPushButton(tr("FIT"));
     fit_btn_->setCursor(Qt::PointingHandCursor);
-    fit_btn_->setFixedHeight(ui::scaled_px(28));
+    fit_btn_->setFixedHeight(fincept::ui::scaled_px(28));
     fit_btn_->setToolTip(tr("Fit graph to view (or press Home)"));
     fit_btn_->setStyleSheet(QString("QPushButton { background: transparent; color: %1; border: 1px solid %2; "
-                                    "padding: 0 10px; font-size: 10px; %3 }"
+                                    "padding: 0 10px; font-size:" + fincept::ui::fs(10) + "; %3 }"
                                     "QPushButton:hover { color: %4; border-color: %4; }")
                                 .arg(colors::TEXT_SECONDARY(), colors::BORDER_DIM(), MF(), colors::TEXT_PRIMARY()));
     connect(fit_btn_, &QPushButton::clicked, this, [this]() {
@@ -211,7 +211,7 @@ void RelationshipMapScreen::build_ui() {
     layout_combo_->addItem(tr("RADIAL"), (int)LayoutMode::Radial);
     layout_combo_->addItem(tr("FORCE"), (int)LayoutMode::Force);
     layout_combo_->setStyleSheet(QString("QComboBox { background: %1; color: %2; border: 1px solid %3; "
-                                         "padding: 3px 8px; font-size: 10px; %4 }")
+                                         "padding: 3px 8px; font-size:" + fincept::ui::fs(10) + "; %4 }")
                                      .arg(colors::BG_SURFACE(), colors::TEXT_SECONDARY(), colors::BORDER_DIM(), MF()));
     connect(layout_combo_, &QComboBox::currentIndexChanged, this, [this](int idx) {
         layout_mode_ = static_cast<LayoutMode>(layout_combo_->itemData(idx).toInt());
@@ -225,10 +225,10 @@ void RelationshipMapScreen::build_ui() {
     filter_btn_ = new QPushButton(tr("FILTERS"));
     filter_btn_->setCursor(Qt::PointingHandCursor);
     filter_btn_->setCheckable(true);
-    filter_btn_->setFixedHeight(ui::scaled_px(28));
+    filter_btn_->setFixedHeight(fincept::ui::scaled_px(28));
     filter_btn_->setStyleSheet(
         QString("QPushButton { background: transparent; color: %1; border: 1px solid %2; "
-                "padding: 0 10px; font-size: 10px; %3 }"
+                "padding: 0 10px; font-size:" + fincept::ui::fs(10) + "; %3 }"
                 "QPushButton:hover { color: %5; } "
                 "QPushButton:checked { background: rgba(217,119,6,0.1); color: %4; border-color: %6; }")
             .arg(colors::TEXT_SECONDARY(), colors::BORDER_DIM(), MF(), colors::AMBER(), colors::TEXT_PRIMARY(),
@@ -240,20 +240,20 @@ void RelationshipMapScreen::build_ui() {
 
     // ── Progress bar ─────────────────────────────────────────────────────
     auto* prog_row = new QWidget(this);
-    prog_row->setFixedHeight(ui::scaled_px(20));
+    prog_row->setFixedHeight(fincept::ui::scaled_px(20));
     prog_row->setStyleSheet(QString("background: %1;").arg(colors::BG_BASE()));
     auto* phl = new QHBoxLayout(prog_row);
     phl->setContentsMargins(12, 2, 12, 2);
 
     progress_label_ = new QLabel(tr("Ready"));
-    progress_label_->setStyleSheet(QString("color: %1; font-size: 9px; %2").arg(colors::TEXT_DIM(), MF()));
+    progress_label_->setStyleSheet(QString("color: %1; font-size:" + fincept::ui::fs(9) + "; %2").arg(colors::TEXT_DIM(), MF()));
     phl->addWidget(progress_label_);
 
     progress_bar_ = new QProgressBar;
     progress_bar_->setRange(0, 100);
     progress_bar_->setValue(0);
     progress_bar_->setTextVisible(false);
-    progress_bar_->setFixedHeight(ui::scaled_px(4));
+    progress_bar_->setFixedHeight(fincept::ui::scaled_px(4));
     progress_bar_->setStyleSheet(QString("QProgressBar { background: %1; border: none; }"
                                          "QProgressBar::chunk { background: %2; }")
                                      .arg(colors::BG_RAISED(), colors::AMBER()));
@@ -293,26 +293,26 @@ void RelationshipMapScreen::build_ui() {
 
     // ── Status bar ───────────────────────────────────────────────────────
     auto* status = new QWidget(this);
-    status->setFixedHeight(ui::scaled_px(24));
+    status->setFixedHeight(fincept::ui::scaled_px(24));
     status->setStyleSheet(
         QString("background: %1; border-top: 1px solid %2;").arg(colors::BG_RAISED(), colors::BORDER_DIM()));
     auto* shl = new QHBoxLayout(status);
     shl->setContentsMargins(12, 0, 12, 0);
 
     status_nodes_ = new QLabel(tr("READY"));
-    status_nodes_->setStyleSheet(QString("color: %1; font-size: 9px; %2").arg(colors::TEXT_DIM(), MF()));
+    status_nodes_->setStyleSheet(QString("color: %1; font-size:" + fincept::ui::fs(9) + "; %2").arg(colors::TEXT_DIM(), MF()));
     shl->addWidget(status_nodes_);
 
     shl->addStretch();
 
     status_quality_ = new QLabel("");
-    status_quality_->setStyleSheet(QString("color: %1; font-size: 9px; %2").arg(colors::TEXT_DIM(), MF()));
+    status_quality_->setStyleSheet(QString("color: %1; font-size:" + fincept::ui::fs(9) + "; %2").arg(colors::TEXT_DIM(), MF()));
     shl->addWidget(status_quality_);
 
     shl->addStretch();
 
     status_brand_ = new QLabel(tr("FINCEPT TERMINAL"));
-    status_brand_->setStyleSheet(QString("color: %1; font-size: 9px; font-weight: 700; %2").arg(colors::AMBER(), MF()));
+    status_brand_->setStyleSheet(QString("color: %1; font-size:" + fincept::ui::fs(9) + "; font-weight: 700; %2").arg(colors::AMBER(), MF()));
     shl->addWidget(status_brand_);
 
     root->addWidget(status);
@@ -340,7 +340,7 @@ void RelationshipMapScreen::build_ui() {
 
 QWidget* RelationshipMapScreen::build_filter_panel() {
     auto* panel = new QWidget(this);
-    panel->setFixedWidth(ui::scaled_px(200));
+    panel->setFixedWidth(fincept::ui::scaled_px(200));
     panel->setStyleSheet(
         QString("background: %1; border-right: 1px solid %2;").arg(colors::BG_SURFACE(), colors::BORDER_DIM()));
     auto* vl = new QVBoxLayout(panel);
@@ -348,7 +348,7 @@ QWidget* RelationshipMapScreen::build_filter_panel() {
     vl->setSpacing(8);
 
     filter_title_ = new QLabel(tr("FILTERS"));
-    filter_title_->setStyleSheet(QString("color: %1; font-size: 10px; font-weight: 700; "
+    filter_title_->setStyleSheet(QString("color: %1; font-size:" + fincept::ui::fs(10) + "; font-weight: 700; "
                                          "letter-spacing: 0.5px; %2")
                                      .arg(colors::AMBER(), MF()));
     vl->addWidget(filter_title_);
@@ -357,7 +357,7 @@ QWidget* RelationshipMapScreen::build_filter_panel() {
         auto* cb = new QCheckBox(label);
         cb->setChecked(state);
         QColor col = category_color(cat);
-        cb->setStyleSheet(QString("QCheckBox { color: %1; font-size: 11px; %2; spacing: 6px; }"
+        cb->setStyleSheet(QString("QCheckBox { color: %1; font-size:" + fincept::ui::fs(11) + "; %2; spacing: 6px; }"
                                   "QCheckBox::indicator { width: 12px; height: 12px; "
                                   "border: 1px solid %3; background: transparent; }"
                                   "QCheckBox::indicator:checked { background: %3; }")
@@ -391,7 +391,7 @@ QWidget* RelationshipMapScreen::build_filter_panel() {
 
 QWidget* RelationshipMapScreen::build_detail_panel() {
     auto* panel = new QWidget(this);
-    panel->setFixedWidth(ui::scaled_px(260));
+    panel->setFixedWidth(fincept::ui::scaled_px(260));
     panel->setStyleSheet(
         QString("background: %1; border-left: 1px solid %2;").arg(colors::BG_SURFACE(), colors::BORDER_DIM()));
     auto* vl = new QVBoxLayout(panel);
@@ -401,15 +401,15 @@ QWidget* RelationshipMapScreen::build_detail_panel() {
     auto* header = new QHBoxLayout;
     detail_title_ = new QLabel(tr("SELECT A NODE"));
     detail_title_->setStyleSheet(
-        QString("color: %1; font-size: 12px; font-weight: 700; %2").arg(colors::TEXT_PRIMARY(), MF()));
+        QString("color: %1; font-size:" + fincept::ui::fs(12) + "; font-weight: 700; %2").arg(colors::TEXT_PRIMARY(), MF()));
     header->addWidget(detail_title_);
     header->addStretch();
 
     auto* close_btn = new QPushButton("X");
-    close_btn->setFixedSize(ui::scaled_px(20), ui::scaled_px(20));
+    close_btn->setFixedSize(fincept::ui::scaled_px(20), fincept::ui::scaled_px(20));
     close_btn->setCursor(Qt::PointingHandCursor);
     close_btn->setStyleSheet(QString("QPushButton { color: %1; background: transparent; border: none; "
-                                     "font-size: 11px; %2 } QPushButton:hover { color: %3; }")
+                                     "font-size:" + fincept::ui::fs(11) + "; %2 } QPushButton:hover { color: %3; }")
                                  .arg(colors::TEXT_DIM(), MF(), colors::TEXT_PRIMARY()));
     connect(close_btn, &QPushButton::clicked, this, [this]() {
         detail_panel_->hide();
@@ -419,7 +419,7 @@ QWidget* RelationshipMapScreen::build_detail_panel() {
     vl->addLayout(header);
 
     detail_category_ = new QLabel("");
-    detail_category_->setStyleSheet(QString("color: %1; font-size: 9px; font-weight: 700; "
+    detail_category_->setStyleSheet(QString("color: %1; font-size:" + fincept::ui::fs(9) + "; font-weight: 700; "
                                             "letter-spacing: 0.5px; %2")
                                         .arg(colors::TEXT_TERTIARY(), MF()));
     vl->addWidget(detail_category_);
@@ -443,7 +443,7 @@ QWidget* RelationshipMapScreen::build_detail_panel() {
 
 QWidget* RelationshipMapScreen::build_legend() {
     auto* panel = new QWidget(this);
-    panel->setFixedWidth(ui::scaled_px(160));
+    panel->setFixedWidth(fincept::ui::scaled_px(160));
     panel->setStyleSheet(QString("background: rgba(10,10,10,0.9); border: 1px solid %1; "
                                  "border-radius: 2px;")
                              .arg(colors::BORDER_DIM()));
@@ -452,7 +452,7 @@ QWidget* RelationshipMapScreen::build_legend() {
     vl->setSpacing(3);
 
     legend_title_ = new QLabel(tr("LEGEND"));
-    legend_title_->setStyleSheet(QString("color: %1; font-size: 8px; font-weight: 700; "
+    legend_title_->setStyleSheet(QString("color: %1; font-size:" + fincept::ui::fs(8) + "; font-weight: 700; "
                                          "letter-spacing: 0.5px; %2")
                                      .arg(colors::TEXT_DIM(), MF()));
     vl->addWidget(legend_title_);
@@ -465,12 +465,12 @@ QWidget* RelationshipMapScreen::build_legend() {
         hl->setSpacing(6);
 
         auto* dot = new QLabel;
-        dot->setFixedSize(ui::scaled_px(8), ui::scaled_px(8));
+        dot->setFixedSize(fincept::ui::scaled_px(8), fincept::ui::scaled_px(8));
         dot->setStyleSheet(QString("background: %1; border-radius: 4px;").arg(category_color(cat).name()));
         hl->addWidget(dot);
 
         auto* lbl = new QLabel(category_label(cat));
-        lbl->setStyleSheet(QString("color: %1; font-size: 8px; %2").arg(colors::TEXT_TERTIARY(), MF()));
+        lbl->setStyleSheet(QString("color: %1; font-size:" + fincept::ui::fs(8) + "; %2").arg(colors::TEXT_TERTIARY(), MF()));
         hl->addWidget(lbl);
         hl->addStretch();
         vl->addWidget(row);
@@ -618,13 +618,13 @@ void RelationshipMapScreen::on_asset_results(const QList<fincept::services::Mark
 
         auto* sym_lbl = new QLabel(yf_symbol);
         sym_lbl->setObjectName(QStringLiteral("relmapSym"));
-        sym_lbl->setFixedWidth(ui::scaled_px(100));
+        sym_lbl->setFixedWidth(fincept::ui::scaled_px(100));
         hl->addWidget(sym_lbl);
 
         auto* name_lbl = new QLabel(name);
         name_lbl->setObjectName(QStringLiteral("relmapName"));
         name_lbl->setTextFormat(Qt::PlainText); // provider-supplied text
-        name_lbl->setMaximumWidth(ui::scaled_px(180));
+        name_lbl->setMaximumWidth(fincept::ui::scaled_px(180));
         hl->addWidget(name_lbl, 1);
 
         if (!exchange.isEmpty()) {
@@ -675,7 +675,7 @@ void RelationshipMapScreen::on_progress(int percent, const QString& message) {
     progress_label_->setText(message);
     // on_fetch_failed() paints this label red; without resetting it here every
     // subsequent successful fetch still reported progress in error red.
-    progress_label_->setStyleSheet(QString("color: %1; font-size: 9px; %2").arg(colors::TEXT_DIM(), MF()));
+    progress_label_->setStyleSheet(QString("color: %1; font-size:" + fincept::ui::fs(9) + "; %2").arg(colors::TEXT_DIM(), MF()));
 
     if (percent >= 100) {
         progress_bar_->hide();
@@ -706,7 +706,7 @@ void RelationshipMapScreen::on_fetch_failed(const QString& error) {
     progress_bar_->hide();
     progress_label_->setText(tr("Error: %1 — press ANALYZE to retry").arg(error.simplified().left(90)));
     progress_label_->setToolTip(error);
-    progress_label_->setStyleSheet(QString("color: %1; font-size: 9px; %2").arg(colors::NEGATIVE(), MF()));
+    progress_label_->setStyleSheet(QString("color: %1; font-size:" + fincept::ui::fs(9) + "; %2").arg(colors::NEGATIVE(), MF()));
     // Leave the previous graph up rather than a blank canvas; the status bar
     // still reports what is on screen.
     if (status_nodes_ && !has_data_)
@@ -732,7 +732,7 @@ void RelationshipMapScreen::on_node_selected(const QString& label, const QString
         detail_title_->setText(label);
         detail_category_->setText(category_text);
         detail_category_->setStyleSheet(
-            QString("color: %1; font-size: 9px; font-weight: 700; letter-spacing: 0.5px; %2")
+            QString("color: %1; font-size:" + fincept::ui::fs(9) + "; font-weight: 700; letter-spacing: 0.5px; %2")
                 .arg(colors::AMBER(), MF()));
 
         // Clear and repopulate properties
@@ -747,7 +747,7 @@ void RelationshipMapScreen::on_node_selected(const QString& label, const QString
         if (!sublabel.isEmpty()) {
             auto* sub = new QLabel(sublabel);
             sub->setWordWrap(true);
-            sub->setStyleSheet(QString("color: %1; font-size: 11px; %2").arg(colors::TEXT_SECONDARY(), MF()));
+            sub->setStyleSheet(QString("color: %1; font-size:" + fincept::ui::fs(11) + "; %2").arg(colors::TEXT_SECONDARY(), MF()));
             layout->addWidget(sub);
         }
 
@@ -763,7 +763,7 @@ void RelationshipMapScreen::on_node_selected(const QString& label, const QString
             if (label == current_data_.company.ticker) {
                 auto add_prop = [&](const QString& key, const QString& val) {
                     auto* row = new QLabel(tr("%1:  %2").arg(key, val));
-                    row->setStyleSheet(QString("color: %1; font-size: 10px; %2").arg(colors::TEXT_SECONDARY(), MF()));
+                    row->setStyleSheet(QString("color: %1; font-size:" + fincept::ui::fs(10) + "; %2").arg(colors::TEXT_SECONDARY(), MF()));
                     layout->addWidget(row);
                 };
                 add_prop(tr("Sector"), current_data_.company.sector);
@@ -784,7 +784,7 @@ void RelationshipMapScreen::on_node_selected(const QString& label, const QString
                     auto add_prop = [&](const QString& key, const QString& val) {
                         auto* row = new QLabel(tr("%1:  %2").arg(key, val));
                         row->setStyleSheet(
-                            QString("color: %1; font-size: 10px; %2").arg(colors::TEXT_SECONDARY(), MF()));
+                            QString("color: %1; font-size:" + fincept::ui::fs(10) + "; %2").arg(colors::TEXT_SECONDARY(), MF()));
                         layout->addWidget(row);
                     };
                     add_prop(tr("Mkt Cap"), QString("$%1B").arg(p.market_cap / 1e9, 0, 'f', 1));

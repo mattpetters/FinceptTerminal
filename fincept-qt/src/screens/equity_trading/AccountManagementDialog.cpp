@@ -181,21 +181,21 @@ static ExchangeArgs pack_custom_credentials(const QString& broker_id, const QMap
 
 AccountManagementDialog::AccountManagementDialog(QWidget* parent) : QDialog(parent) {
     setWindowTitle(tr("Manage Broker Accounts"));
-    setMinimumSize(ui::scaled_px(700), ui::scaled_px(480));
+    setMinimumSize(fincept::ui::scaled_px(700), fincept::ui::scaled_px(480));
     setStyleSheet(QString("QDialog { background: %1; color: %2; }"
-                          "QLabel#fieldLabel { color: %3; font-size: 11px; font-weight: 700; }"
-                          "QLabel#titleLabel { color: %4; font-size: 14px; font-weight: 700; }"
-                          "QLabel#statusLabel { font-size: 11px; }"
+                          "QLabel#fieldLabel { color: %3; font-size:" + fincept::ui::fs(11) + "; font-weight: 700; }"
+                          "QLabel#titleLabel { color: %4; font-size:" + fincept::ui::fs(14) + "; font-weight: 700; }"
+                          "QLabel#statusLabel { font-size:" + fincept::ui::fs(11) + "; }"
                           "QLineEdit { background: %5; border: 1px solid %6; color: %2;"
-                          "  padding: 6px; font-size: 12px; border-radius: 2px; }"
+                          "  padding: 6px; font-size:" + fincept::ui::fs(12) + "; border-radius: 2px; }"
                           "QLineEdit:focus { border-color: %4; }"
                           "QComboBox { background: %5; border: 1px solid %6; color: %2;"
-                          "  padding: 4px 6px; font-size: 12px; }"
+                          "  padding: 4px 6px; font-size:" + fincept::ui::fs(12) + "; }"
                           "QComboBox::drop-down { border: none; }"
                           "QComboBox QAbstractItemView { background: %7; color: %2;"
                           "  selection-background-color: rgba(217,119,6,0.3); }"
-                          "QPushButton { padding: 8px 16px; font-weight: 700; font-size: 12px; border-radius: 2px; }"
-                          "QListWidget { background: %5; border: 1px solid %6; color: %2; font-size: 12px; }"
+                          "QPushButton { padding: 8px 16px; font-weight: 700; font-size:" + fincept::ui::fs(12) + "; border-radius: 2px; }"
+                          "QListWidget { background: %5; border: 1px solid %6; color: %2; font-size:" + fincept::ui::fs(12) + "; }"
                           "QListWidget::item { padding: 6px 8px; }"
                           "QListWidget::item:selected { background: rgba(217,119,6,0.2); color: %4; }")
                       .arg(colors::BG_SURFACE(), colors::TEXT_PRIMARY(), colors::TEXT_SECONDARY(), colors::AMBER(),
@@ -296,7 +296,7 @@ void AccountManagementDialog::setup_ui() {
     auto* empty_layout = new QVBoxLayout(empty_page_);
     empty_label_ = new QLabel(tr("Select an account to configure credentials"));
     empty_label_->setAlignment(Qt::AlignCenter);
-    empty_label_->setStyleSheet(QString("color: %1; font-size: 12px;").arg(colors::TEXT_TERTIARY()));
+    empty_label_->setStyleSheet(QString("color: %1; font-size:" + fincept::ui::fs(12) + ";").arg(colors::TEXT_TERTIARY()));
     empty_layout->addWidget(empty_label_);
     right_stack_->addWidget(empty_page_);
 
@@ -376,7 +376,7 @@ void AccountManagementDialog::setup_ui() {
     // sends a real order with no confirmation at all. Say so, in place.
     approval_warning_ = new QLabel;
     approval_warning_->setWordWrap(true);
-    approval_warning_->setStyleSheet(QString("color:%1;font-size:10px;font-weight:700;").arg(colors::NEGATIVE()));
+    approval_warning_->setStyleSheet(QString("color:%1;font-size:" + fincept::ui::fs(10) + ";font-weight:700;").arg(colors::NEGATIVE()));
     approval_warning_->setVisible(false);
     right_col->addWidget(approval_warning_);
 
@@ -974,7 +974,7 @@ void AccountManagementDialog::build_zerodha_form() {
         l->setWordWrap(true);
         l->setTextFormat(Qt::RichText);
         l->setOpenExternalLinks(true);
-        l->setStyleSheet(QString("color:%1;font-size:11px;").arg(colors::TEXT_SECONDARY()));
+        l->setStyleSheet(QString("color:%1;font-size:" + fincept::ui::fs(11) + ";").arg(colors::TEXT_SECONDARY()));
         setup->addWidget(l);
     };
     add_step(tr("1. Create a Kite Connect app at <a "
@@ -1016,7 +1016,7 @@ void AccountManagementDialog::build_zerodha_form() {
         lay->addWidget(out);
         if (!hint.isEmpty()) {
             auto* h = new QLabel(hint);
-            h->setStyleSheet(QString("color:%1;font-size:10px;margin-bottom:4px;").arg(colors::TEXT_SECONDARY()));
+            h->setStyleSheet(QString("color:%1;font-size:" + fincept::ui::fs(10) + ";margin-bottom:4px;").arg(colors::TEXT_SECONDARY()));
             lay->addWidget(h);
         }
     };
@@ -1049,7 +1049,7 @@ void AccountManagementDialog::build_zerodha_form() {
     bv->addWidget(z_browser_btn_);
     z_manual_toggle_ = new QPushButton(tr("Redirect didn't work? Paste request_token manually"));
     z_manual_toggle_->setStyleSheet(QString("text-align:left;background:transparent;color:%1;"
-                                            "border:none;padding:4px 0;font-size:11px;")
+                                            "border:none;padding:4px 0;font-size:" + fincept::ui::fs(11) + ";")
                                         .arg(colors::TEXT_SECONDARY()));
     bv->addWidget(z_manual_toggle_);
     z_manual_panel_ = new QWidget;
@@ -1421,7 +1421,7 @@ void AccountManagementDialog::build_fyers_form() {
         l->setWordWrap(true);
         l->setTextFormat(Qt::RichText);
         l->setOpenExternalLinks(true);
-        l->setStyleSheet(QString("color:%1;font-size:11px;").arg(colors::TEXT_SECONDARY()));
+        l->setStyleSheet(QString("color:%1;font-size:" + fincept::ui::fs(11) + ";").arg(colors::TEXT_SECONDARY()));
         setup->addWidget(l);
     };
     add_step(tr("1. Create an API app at <a href='https://myapi.fyers.in/dashboard/'>myapi.fyers.in/dashboard</a>."));
@@ -1448,7 +1448,7 @@ void AccountManagementDialog::build_fyers_form() {
         lay->addWidget(out);
         if (!hint.isEmpty()) {
             auto* h = new QLabel(hint);
-            h->setStyleSheet(QString("color:%1;font-size:10px;margin-bottom:4px;").arg(colors::TEXT_SECONDARY()));
+            h->setStyleSheet(QString("color:%1;font-size:" + fincept::ui::fs(10) + ";margin-bottom:4px;").arg(colors::TEXT_SECONDARY()));
             lay->addWidget(h);
         }
     };
@@ -1467,7 +1467,7 @@ void AccountManagementDialog::build_fyers_form() {
     // Manual paste fallback
     f_manual_toggle_ = new QPushButton(tr("Redirect didn't work? Paste auth_code manually"));
     f_manual_toggle_->setStyleSheet(QString("text-align:left;background:transparent;color:%1;"
-                                            "border:none;padding:4px 0;font-size:11px;")
+                                            "border:none;padding:4px 0;font-size:" + fincept::ui::fs(11) + ";")
                                         .arg(colors::TEXT_SECONDARY()));
     v->addWidget(f_manual_toggle_);
 
@@ -1722,7 +1722,7 @@ void AccountManagementDialog::build_mt4_form() {
         l->setWordWrap(true);
         l->setTextFormat(Qt::RichText);
         l->setOpenExternalLinks(true);
-        l->setStyleSheet(QString("color:%1;font-size:11px;").arg(colors::TEXT_SECONDARY()));
+        l->setStyleSheet(QString("color:%1;font-size:" + fincept::ui::fs(11) + ";").arg(colors::TEXT_SECONDARY()));
         setup->addWidget(l);
     };
     add_step(tr("1. Create a free account at <a href='https://app.metaapi.cloud'>app.metaapi.cloud</a>."));
@@ -1749,16 +1749,18 @@ void AccountManagementDialog::build_mt4_form() {
         lay->addWidget(out);
         if (!hint.isEmpty()) {
             auto* h = new QLabel(hint);
-            h->setStyleSheet(QString("color:%1;font-size:10px;margin-bottom:4px;").arg(colors::TEXT_SECONDARY()));
+            h->setStyleSheet(QString("color:%1;font-size:" + fincept::ui::fs(10) + ";margin-bottom:4px;").arg(colors::TEXT_SECONDARY()));
             lay->addWidget(h);
         }
     };
 
     // MetaAPI Token + "Get Token" link
     add_labeled_field(v, tr("METAAPI TOKEN"), mt4_meta_token_, tr("Enter MetaAPI auth token..."), QString(), true);
+    // Font size is arg'd in rather than spliced into the literal: tr() needs a
+    // compile-time string, both to compile and for lupdate to extract it.
     auto* token_link = new QLabel(tr("<a href='https://app.metaapi.cloud/api-access/generate-token' "
-                                     "style='color:%1;font-size:10px;'>Get Token \xe2\x86\x92</a>")
-                                      .arg(colors::AMBER()));
+                                     "style='color:%1;font-size:%2;'>Get Token \xe2\x86\x92</a>")
+                                      .arg(QString(colors::AMBER()), fincept::ui::fs(10)));
     token_link->setTextFormat(Qt::RichText);
     token_link->setOpenExternalLinks(true);
     v->addWidget(token_link);

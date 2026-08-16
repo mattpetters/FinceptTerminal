@@ -339,7 +339,7 @@ void EquityTradingScreen::handle_token_expired(const QString& account_id) {
         return;
 
     conn_label_->setText(tr("\xe2\x9a\xa0 TOKEN EXPIRED — click ACCOUNTS"));
-    conn_label_->setStyleSheet(QString("color: %1; font-size: 10px; font-weight: 700;").arg(ui::colors::NEGATIVE()));
+    conn_label_->setStyleSheet(QString("color: %1; font-size:" + fincept::ui::fs(10) + "; font-weight: 700;").arg(ui::colors::NEGATIVE()));
     LOG_WARN(TAG, QString("Access token expired for account %1 — user must re-authenticate").arg(account_id));
     update_connection_status();
 }
@@ -661,7 +661,7 @@ void EquityTradingScreen::open_chart_order_ticket(bool is_buy, double price) {
 
     auto* hdr = new QLabel(
         QStringLiteral("%1  %2 · %3").arg(is_buy ? tr("BUY") : tr("SELL"), selected_symbol_, selected_exchange_), &dlg);
-    hdr->setStyleSheet(QString("font-weight:700;font-size:13px;color:%1;")
+    hdr->setStyleSheet(QString("font-weight:700;font-size:" + fincept::ui::fs(13) + ";color:%1;")
                            .arg(is_buy ? fincept::ui::colors::POSITIVE() : fincept::ui::colors::NEGATIVE()));
     form->addRow(hdr);
 
@@ -1030,7 +1030,7 @@ void EquityTradingScreen::open_order_ticket_for(const QString& symbol, const QSt
 
     auto* hdr = new QLabel(
         QStringLiteral("%1  %2 · %3 · %4").arg(is_buy ? tr("BUY") : tr("SELL"), symbol, exch, product.toUpper()), &dlg);
-    hdr->setStyleSheet(QString("font-weight:700;font-size:13px;color:%1;")
+    hdr->setStyleSheet(QString("font-weight:700;font-size:" + fincept::ui::fs(13) + ";color:%1;")
                            .arg(is_buy ? fincept::ui::colors::POSITIVE() : fincept::ui::colors::NEGATIVE()));
     form->addRow(hdr);
 

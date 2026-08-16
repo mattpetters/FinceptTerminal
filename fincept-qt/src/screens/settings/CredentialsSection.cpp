@@ -127,7 +127,7 @@ void CredentialsSection::build_ui() {
 
         auto* hdr = new QWidget(this);
         hdr->setObjectName(QStringLiteral("credHdr"));
-        hdr->setFixedHeight(ui::scaled_px(34));
+        hdr->setFixedHeight(fincept::ui::scaled_px(34));
         auto* hhl = new QHBoxLayout(hdr);
         hhl->setContentsMargins(12, 0, 12, 0);
         auto* name_lbl = new QLabel(name);
@@ -163,8 +163,8 @@ void CredentialsSection::build_ui() {
 
         auto* save_btn = new QPushButton(tr("Save"));
         save_btn->setObjectName(QStringLiteral("credSave"));
-        save_btn->setFixedHeight(ui::scaled_px(30));
-        save_btn->setFixedWidth(ui::scaled_px(70));
+        save_btn->setFixedHeight(fincept::ui::scaled_px(30));
+        save_btn->setFixedWidth(fincept::ui::scaled_px(70));
         save_btn->setAccessibleName(tr("Save %1 API key").arg(name));
         bhl->addWidget(save_btn);
         cred_save_btns_[key] = save_btn;

@@ -68,9 +68,9 @@ static QWidget* make_result_card(const NodeExecutionResult& result) {
 
     // Status badge
     auto* badge = new QLabel(ok ? "✓" : "✗");
-    badge->setFixedWidth(ui::scaled_px(16));
+    badge->setFixedWidth(fincept::ui::scaled_px(16));
     badge->setAlignment(Qt::AlignCenter);
-    badge->setStyleSheet(QString("color: %1; font-family: Consolas; font-size: 11px;"
+    badge->setStyleSheet(QString("color: %1; font-family: Consolas; font-size:" + fincept::ui::fs(11) + ";"
                                  " font-weight: bold;")
                              .arg(ok ? ui::colors::POSITIVE.get() : ui::colors::NEGATIVE.get()));
     hl->addWidget(badge);
@@ -78,7 +78,7 @@ static QWidget* make_result_card(const NodeExecutionResult& result) {
     // Node ID (truncated)
     auto* id_lbl = new QLabel(result.node_id.left(8) + "…");
     id_lbl->setStyleSheet(
-        QString("color: %1; font-family: Consolas; font-size: 9px;").arg(ui::colors::TEXT_TERTIARY()));
+        QString("color: %1; font-family: Consolas; font-size:" + fincept::ui::fs(9) + ";").arg(ui::colors::TEXT_TERTIARY()));
     id_lbl->setToolTip(result.node_id);
     hl->addWidget(id_lbl);
 
@@ -87,7 +87,7 @@ static QWidget* make_result_card(const NodeExecutionResult& result) {
     // Duration
     auto* dur_lbl = new QLabel(format_duration(result.duration_ms));
     dur_lbl->setStyleSheet(
-        QString("color: %1; font-family: Consolas; font-size: 9px;").arg(ui::colors::TEXT_TERTIARY()));
+        QString("color: %1; font-family: Consolas; font-size:" + fincept::ui::fs(9) + ";").arg(ui::colors::TEXT_TERTIARY()));
     hl->addWidget(dur_lbl);
 
     vl->addWidget(header_row);
@@ -100,7 +100,7 @@ static QWidget* make_result_card(const NodeExecutionResult& result) {
                                               : result.error);
         err->setWordWrap(true);
         err->setTextInteractionFlags(Qt::TextSelectableByMouse);
-        err->setStyleSheet(QString("color: %1; font-family: Consolas; font-size: 10px;"
+        err->setStyleSheet(QString("color: %1; font-family: Consolas; font-size:" + fincept::ui::fs(10) + ";"
                                    " background: transparent; padding: 2px 0;")
                                .arg(ui::colors::NEGATIVE()));
         vl->addWidget(err);
@@ -117,7 +117,7 @@ static QWidget* make_result_card(const NodeExecutionResult& result) {
             auto* text = new QLabel(response);
             text->setWordWrap(true);
             text->setTextInteractionFlags(Qt::TextSelectableByMouse);
-            text->setStyleSheet(QString("color: %1; font-family: Consolas; font-size: 10px;"
+            text->setStyleSheet(QString("color: %1; font-family: Consolas; font-size:" + fincept::ui::fs(10) + ";"
                                         " background: transparent; line-height: 1.4;")
                                     .arg(ui::colors::TEXT_PRIMARY()));
             vl->addWidget(text);
@@ -127,7 +127,7 @@ static QWidget* make_result_card(const NodeExecutionResult& result) {
                 auto* meta = new QLabel(QCoreApplication::translate("ExecutionResultsPanel", "Agent ran in %1ms")
                                             .arg(obj.value("exec_ms").toInt()));
                 meta->setStyleSheet(
-                    QString("color: %1; font-family: Consolas; font-size: 9px;").arg(ui::colors::TEXT_TERTIARY()));
+                    QString("color: %1; font-family: Consolas; font-size:" + fincept::ui::fs(9) + ";").arg(ui::colors::TEXT_TERTIARY()));
                 vl->addWidget(meta);
             }
         }
@@ -135,7 +135,7 @@ static QWidget* make_result_card(const NodeExecutionResult& result) {
         else if (obj.contains("price") && obj.contains("symbol")) {
             double price = obj["price"].toDouble();
             auto* price_lbl = new QLabel(QString("%1  $%2").arg(obj["symbol"].toString()).arg(price, 0, 'f', 2));
-            price_lbl->setStyleSheet(QString("color: %1; font-family: Consolas; font-size: 11px;"
+            price_lbl->setStyleSheet(QString("color: %1; font-family: Consolas; font-size:" + fincept::ui::fs(11) + ";"
                                              " font-weight: bold;")
                                          .arg(ui::colors::TEXT_PRIMARY()));
             vl->addWidget(price_lbl);
@@ -154,9 +154,9 @@ static QWidget* make_result_card(const NodeExecutionResult& result) {
                 rl->setSpacing(8);
 
                 auto* key = new QLabel(it.key() + ":");
-                key->setFixedWidth(ui::scaled_px(110));
+                key->setFixedWidth(fincept::ui::scaled_px(110));
                 key->setStyleSheet(
-                    QString("color: %1; font-family: Consolas; font-size: 10px;").arg(ui::colors::TEXT_SECONDARY()));
+                    QString("color: %1; font-family: Consolas; font-size:" + fincept::ui::fs(10) + ";").arg(ui::colors::TEXT_SECONDARY()));
                 rl->addWidget(key);
 
                 QString valStr = value_to_string(it.value());
@@ -164,7 +164,7 @@ static QWidget* make_result_card(const NodeExecutionResult& result) {
                 val->setWordWrap(true);
                 val->setTextInteractionFlags(Qt::TextSelectableByMouse);
                 val->setStyleSheet(
-                    QString("color: %1; font-family: Consolas; font-size: 10px;").arg(ui::colors::TEXT_PRIMARY()));
+                    QString("color: %1; font-family: Consolas; font-size:" + fincept::ui::fs(10) + ";").arg(ui::colors::TEXT_PRIMARY()));
                 rl->addWidget(val, 1);
 
                 gl->addWidget(row);
@@ -177,7 +177,7 @@ static QWidget* make_result_card(const NodeExecutionResult& result) {
         val->setWordWrap(true);
         val->setTextInteractionFlags(Qt::TextSelectableByMouse);
         val->setStyleSheet(
-            QString("color: %1; font-family: Consolas; font-size: 10px;").arg(ui::colors::TEXT_PRIMARY()));
+            QString("color: %1; font-family: Consolas; font-size:" + fincept::ui::fs(10) + ";").arg(ui::colors::TEXT_PRIMARY()));
         vl->addWidget(val);
     }
 
@@ -187,7 +187,7 @@ static QWidget* make_result_card(const NodeExecutionResult& result) {
 // ── ExecutionResultsPanel ──────────────────────────────────────────────────
 
 ExecutionResultsPanel::ExecutionResultsPanel(QWidget* parent) : QWidget(parent) {
-    setFixedHeight(ui::scaled_px(34)); // header-only until execution starts (collapsed by default)
+    setFixedHeight(fincept::ui::scaled_px(34)); // header-only until execution starts (collapsed by default)
     setObjectName("executionResultsPanel");
     build_ui();
     hide();
@@ -206,7 +206,7 @@ void ExecutionResultsPanel::build_ui() {
 
     // ── Header bar ────────────────────────────────────────────────
     auto* header = new QWidget(this);
-    header->setFixedHeight(ui::scaled_px(32));
+    header->setFixedHeight(fincept::ui::scaled_px(32));
     header->setStyleSheet(QString("background: %1;").arg(ui::colors::BORDER_DIM()));
     auto* hl = new QHBoxLayout(header);
     hl->setContentsMargins(10, 0, 8, 0);
@@ -214,9 +214,9 @@ void ExecutionResultsPanel::build_ui() {
 
     // Collapse toggle
     collapse_btn_ = new QPushButton("▸");
-    collapse_btn_->setFixedSize(ui::scaled_px(18), ui::scaled_px(18));
+    collapse_btn_->setFixedSize(fincept::ui::scaled_px(18), fincept::ui::scaled_px(18));
     collapse_btn_->setStyleSheet(QString("QPushButton { background: transparent; color: %1;"
-                                         "  border: none; font-size: 10px; }"
+                                         "  border: none; font-size:" + fincept::ui::fs(10) + "; }"
                                          "QPushButton:hover { color: %2; }")
                                      .arg(ui::colors::TEXT_SECONDARY(), ui::colors::TEXT_PRIMARY()));
     collapse_btn_->setToolTip(tr("Expand / Collapse"));
@@ -224,7 +224,7 @@ void ExecutionResultsPanel::build_ui() {
     hl->addWidget(collapse_btn_);
 
     title_label_ = new QLabel(tr("EXECUTION RESULTS"));
-    title_label_->setStyleSheet(QString("color: %1; font-family: Consolas; font-size: 10px;"
+    title_label_->setStyleSheet(QString("color: %1; font-family: Consolas; font-size:" + fincept::ui::fs(10) + ";"
                                         " font-weight: bold; letter-spacing: 0.5px;")
                                     .arg(ui::colors::AMBER()));
     hl->addWidget(title_label_);
@@ -232,7 +232,7 @@ void ExecutionResultsPanel::build_ui() {
     // Node counter badge
     node_counter_ = new QLabel("");
     node_counter_->setStyleSheet(
-        QString("color: %1; font-family: Consolas; font-size: 10px;").arg(ui::colors::TEXT_TERTIARY()));
+        QString("color: %1; font-family: Consolas; font-size:" + fincept::ui::fs(10) + ";").arg(ui::colors::TEXT_TERTIARY()));
     hl->addWidget(node_counter_);
 
     hl->addStretch();
@@ -240,21 +240,21 @@ void ExecutionResultsPanel::build_ui() {
     // Status label
     status_label_ = new QLabel(tr("IDLE"));
     status_label_->setStyleSheet(QString("color: %1; font-family: Consolas;"
-                                         " font-size: 10px; font-weight: bold;")
+                                         " font-size:" + fincept::ui::fs(10) + "; font-weight: bold;")
                                      .arg(ui::colors::TEXT_TERTIARY()));
     hl->addWidget(status_label_);
 
     // Separator
     auto* vsep = new QFrame;
-    vsep->setFixedSize(1, ui::scaled_px(16));
+    vsep->setFixedSize(1, fincept::ui::scaled_px(16));
     vsep->setStyleSheet(QString("background: %1; border: none;").arg(ui::colors::BORDER_MED()));
     hl->addWidget(vsep);
 
     // Clear button
     clear_btn_ = new QPushButton(tr("CLEAR"));
-    clear_btn_->setFixedHeight(ui::scaled_px(20));
+    clear_btn_->setFixedHeight(fincept::ui::scaled_px(20));
     clear_btn_->setStyleSheet(QString("QPushButton { background: transparent; color: %1;"
-                                      "  border: none; font-family: Consolas; font-size: 10px; }"
+                                      "  border: none; font-family: Consolas; font-size:" + fincept::ui::fs(10) + "; }"
                                       "QPushButton:hover { color: %2; }")
                                   .arg(ui::colors::TEXT_TERTIARY(), ui::colors::TEXT_PRIMARY()));
     connect(clear_btn_, &QPushButton::clicked, this, &ExecutionResultsPanel::clear);
@@ -262,9 +262,9 @@ void ExecutionResultsPanel::build_ui() {
 
     // Copy button
     copy_btn_ = new QPushButton(tr("COPY"));
-    copy_btn_->setFixedHeight(ui::scaled_px(20));
+    copy_btn_->setFixedHeight(fincept::ui::scaled_px(20));
     copy_btn_->setStyleSheet(QString("QPushButton { background: transparent; color: %1;"
-                                     "  border: none; font-family: Consolas; font-size: 10px; }"
+                                     "  border: none; font-family: Consolas; font-size:" + fincept::ui::fs(10) + "; }"
                                      "QPushButton:hover { color: %2; }")
                                  .arg(ui::colors::TEXT_TERTIARY(), ui::colors::AMBER()));
     copy_btn_->setToolTip(tr("Copy all results to clipboard"));
@@ -272,12 +272,12 @@ void ExecutionResultsPanel::build_ui() {
         QGuiApplication::clipboard()->setText(copy_buffer_);
         copy_btn_->setText(tr("COPIED!"));
         copy_btn_->setStyleSheet(QString("QPushButton { background: transparent; color: %1;"
-                                         "  border: none; font-family: Consolas; font-size: 10px; }")
+                                         "  border: none; font-family: Consolas; font-size:" + fincept::ui::fs(10) + "; }")
                                      .arg(ui::colors::POSITIVE()));
         QTimer::singleShot(1500, copy_btn_, [this]() {
             copy_btn_->setText(tr("COPY"));
             copy_btn_->setStyleSheet(QString("QPushButton { background: transparent; color: %1;"
-                                             "  border: none; font-family: Consolas; font-size: 10px; }"
+                                             "  border: none; font-family: Consolas; font-size:" + fincept::ui::fs(10) + "; }"
                                              "QPushButton:hover { color: %2; }")
                                          .arg(ui::colors::TEXT_TERTIARY(), ui::colors::AMBER()));
         });
@@ -331,7 +331,7 @@ void ExecutionResultsPanel::clear() {
     run_state_ = RunState::Idle;
     status_label_->setText(tr("IDLE"));
     status_label_->setStyleSheet(QString("color: %1; font-family: Consolas;"
-                                         " font-size: 10px; font-weight: bold;")
+                                         " font-size:" + fincept::ui::fs(10) + "; font-weight: bold;")
                                      .arg(ui::colors::TEXT_TERTIARY()));
 }
 
@@ -343,7 +343,7 @@ void ExecutionResultsPanel::set_started(const QString& workflow_id) {
     run_state_ = RunState::Running;
     status_label_->setText(tr("RUNNING…"));
     status_label_->setStyleSheet(QString("color: %1; font-family: Consolas;"
-                                         " font-size: 10px; font-weight: bold;")
+                                         " font-size:" + fincept::ui::fs(10) + "; font-weight: bold;")
                                      .arg(ui::colors::AMBER()));
 }
 
@@ -413,7 +413,7 @@ void ExecutionResultsPanel::refresh_node_counter() {
         counter += "  " + tr("%n error(s)", "", error_count_);
     node_counter_->setText(counter);
     node_counter_->setStyleSheet(
-        QString("color: %1; font-family: Consolas; font-size: 10px;")
+        QString("color: %1; font-family: Consolas; font-size:" + fincept::ui::fs(10) + ";")
             .arg(error_count_ > 0 ? ui::colors::NEGATIVE.get() : ui::colors::TEXT_TERTIARY.get()));
 }
 
@@ -447,7 +447,7 @@ void ExecutionResultsPanel::refresh_status_label() {
     }
     status_label_->setText(text);
     status_label_->setStyleSheet(QString("color: %1; font-family: Consolas;"
-                                         " font-size: 10px; font-weight: bold;")
+                                         " font-size:" + fincept::ui::fs(10) + "; font-weight: bold;")
                                      .arg(color));
 }
 

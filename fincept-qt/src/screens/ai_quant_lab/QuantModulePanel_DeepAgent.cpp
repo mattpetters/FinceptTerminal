@@ -78,7 +78,7 @@ QWidget* QuantModulePanel::build_deep_agent_panel() {
     task_edit->setPlaceholderText(tr("Describe your analysis task...\n"
                                      "e.g. \"Conduct a full investment analysis of NVDA: research fundamentals, "
                                      "assess risks, and give a buy/sell/hold recommendation with price target\""));
-    task_edit->setFixedHeight(ui::scaled_px(90));
+    task_edit->setFixedHeight(fincept::ui::scaled_px(90));
     task_edit->setStyleSheet(QString("QTextEdit { background:%1; color:%2; border:1px solid %3;"
                                      "font-family:%4; font-size:%5px; padding:6px; }")
                                  .arg(ui::colors::BG_RAISED(), ui::colors::TEXT_PRIMARY(), ui::colors::BORDER_MED())
@@ -140,7 +140,7 @@ QWidget* QuantModulePanel::build_deep_agent_panel() {
     agent_output_ = new QTextEdit(da_w);
     agent_output_->setReadOnly(true);
     agent_output_->setPlaceholderText(tr("Analysis results will appear here..."));
-    agent_output_->setMinimumHeight(ui::scaled_px(300));
+    agent_output_->setMinimumHeight(fincept::ui::scaled_px(300));
     agent_output_->setStyleSheet(output_ss());
     da_vl->addWidget(agent_output_, 1);
 
@@ -176,7 +176,7 @@ QWidget* QuantModulePanel::build_rd_agent_tab(QComboBox* llm_combo) {
 
     // ── Status bar ───────────────────────────────────────────────────────────
     auto* status_bar = new QWidget(w);
-    status_bar->setFixedHeight(ui::scaled_px(28));
+    status_bar->setFixedHeight(fincept::ui::scaled_px(28));
     status_bar->setStyleSheet(
         QString("background:%1; border-bottom:1px solid %2;").arg(ui::colors::BG_RAISED(), ui::colors::BORDER_DIM()));
     auto* sbl = new QHBoxLayout(status_bar);
@@ -286,7 +286,7 @@ QWidget* QuantModulePanel::build_rd_agent_tab(QComboBox* llm_combo) {
     auto* fm_task = new QTextEdit(fm_w);
     fm_task->setPlaceholderText(
         tr("Describe the factor hypothesis...\ne.g. \"Discover momentum-based alpha factors for US equities\""));
-    fm_task->setFixedHeight(ui::scaled_px(70));
+    fm_task->setFixedHeight(fincept::ui::scaled_px(70));
     fm_task->setStyleSheet(input_ss());
     fm_vl->addWidget(build_input_row(tr("Task Description"), fm_task, fm_w));
 
@@ -404,7 +404,7 @@ QWidget* QuantModulePanel::build_rd_agent_tab(QComboBox* llm_combo) {
     auto* qr_goal = new QTextEdit(qr_w);
     qr_goal->setPlaceholderText(
         tr("Research goal...\ne.g. \"Build a quantitative equity strategy for mid-cap US stocks\""));
-    qr_goal->setFixedHeight(ui::scaled_px(70));
+    qr_goal->setFixedHeight(fincept::ui::scaled_px(70));
     qr_goal->setStyleSheet(input_ss());
     qr_vl->addWidget(build_input_row(tr("Research Goal"), qr_goal, qr_w));
 
@@ -463,7 +463,7 @@ QWidget* QuantModulePanel::build_rd_agent_tab(QComboBox* llm_combo) {
     filter_combo->addItem(tr("completed"), QStringLiteral("completed"));
     filter_combo->addItem(tr("stopped"), QStringLiteral("stopped"));
     filter_combo->addItem(tr("failed"), QStringLiteral("failed"));
-    filter_combo->setFixedWidth(ui::scaled_px(120));
+    filter_combo->setFixedWidth(fincept::ui::scaled_px(120));
     filter_combo->setStyleSheet(combo_ss());
     tm_hl->addWidget(filter_combo);
 
@@ -483,7 +483,7 @@ QWidget* QuantModulePanel::build_rd_agent_tab(QComboBox* llm_combo) {
     auto* task_id_input = new QLineEdit(tm_toolbar);
     task_id_input->setPlaceholderText(tr("Task ID..."));
     task_id_input->setStyleSheet(input_ss());
-    task_id_input->setFixedWidth(ui::scaled_px(200));
+    task_id_input->setFixedWidth(fincept::ui::scaled_px(200));
     tm_hl->addWidget(task_id_input);
 
     auto* stop_btn = new QPushButton(tr("STOP"), tm_toolbar);
@@ -555,7 +555,7 @@ QWidget* QuantModulePanel::build_rd_agent_tab(QComboBox* llm_combo) {
     rd_agent_output_ = new QTextEdit(tm_w);
     rd_agent_output_->setReadOnly(true);
     rd_agent_output_->setPlaceholderText(tr("Select a task and click GET FACTORS / GET MODEL to view results..."));
-    rd_agent_output_->setFixedHeight(ui::scaled_px(160));
+    rd_agent_output_->setFixedHeight(fincept::ui::scaled_px(160));
     rd_agent_output_->setStyleSheet(output_ss());
     tm_vl->addWidget(rd_agent_output_);
 

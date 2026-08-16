@@ -3,6 +3,7 @@
 #include "ui/theme/ThemeManager.h"
 
 #include <QApplication>
+#include <QRegularExpression>
 
 namespace fincept::ui {
 
@@ -33,6 +34,22 @@ QString scaled_font_size(int design_px) {
         return QString::number(design_px) + QStringLiteral("px");
     const int scaled = qRound(design_px * static_cast<double>(base) / kDesignBase);
     return QString::number(qMax(kFloorPx, scaled)) + QStringLiteral("px");
+}
+
+QString scale_qss_font_sizes(const QString& qss) {
+    static const QRegularExpression re(QStringLiteral("font-size:\\s*(\\d+)px"));
+    QString out;
+    out.reserve(qss.size());
+    qsizetype last = 0;
+    auto it = re.globalMatch(qss);
+    while (it.hasNext()) {
+        const auto m = it.next();
+        out += qss.mid(last, m.capturedStart() - last);
+        out += QStringLiteral("font-size: ") + scaled_font_size(m.captured(1).toInt());
+        last = m.capturedEnd();
+    }
+    out += qss.mid(last);
+    return out;
 }
 
 int scaled_px(int design_px) {

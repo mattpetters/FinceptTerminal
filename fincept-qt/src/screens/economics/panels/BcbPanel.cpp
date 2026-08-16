@@ -67,8 +67,8 @@ void BcbPanel::build_controls(QHBoxLayout* thl) {
     series_combo_ = new QComboBox;
     for (const auto& s : kBcbSeries)
         series_combo_->addItem(s.label + " (" + s.unit + ")", s.command);
-    series_combo_->setFixedHeight(ui::scaled_px(26));
-    series_combo_->setMinimumWidth(ui::scaled_px(260));
+    series_combo_->setFixedHeight(fincept::ui::scaled_px(26));
+    series_combo_->setMinimumWidth(fincept::ui::scaled_px(260));
 
     thl->addWidget(series_lbl_);
     thl->addWidget(series_combo_);

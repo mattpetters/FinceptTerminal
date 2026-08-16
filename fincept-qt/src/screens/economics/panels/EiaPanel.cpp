@@ -85,13 +85,13 @@ void EiaPanel::build_controls(QHBoxLayout* thl) {
     source_combo_ = new QComboBox;
     source_combo_->addItem(tr("Weekly Petroleum (WPSR)"), "wpsr");
     source_combo_->addItem(tr("Short-Term Outlook (STEO)"), "steo");
-    source_combo_->setFixedHeight(ui::scaled_px(26));
-    source_combo_->setMinimumWidth(ui::scaled_px(200));
+    source_combo_->setFixedHeight(fincept::ui::scaled_px(26));
+    source_combo_->setMinimumWidth(fincept::ui::scaled_px(200));
     connect(source_combo_, &QComboBox::currentIndexChanged, this, &EiaPanel::on_source_changed);
 
     category_combo_ = new QComboBox;
-    category_combo_->setFixedHeight(ui::scaled_px(26));
-    category_combo_->setMinimumWidth(ui::scaled_px(260));
+    category_combo_->setFixedHeight(fincept::ui::scaled_px(26));
+    category_combo_->setMinimumWidth(fincept::ui::scaled_px(260));
 
     // Populate with WPSR categories initially
     for (const auto& c : kWpsrCategories)
@@ -99,7 +99,7 @@ void EiaPanel::build_controls(QHBoxLayout* thl) {
 
     apikey_notice_ = new QLabel(tr("No API key needed"));
     apikey_notice_->setStyleSheet(
-        QString("color:%1; font-size:9px; background:transparent;").arg(ui::colors::POSITIVE()));
+        QString("color:%1; font-size:" + fincept::ui::fs(9) + "; background:transparent;").arg(ui::colors::POSITIVE()));
 
     thl->addWidget(source_lbl_ = make_lbl(tr("SOURCE")));
     thl->addWidget(source_combo_);
@@ -116,7 +116,7 @@ void EiaPanel::on_source_changed(int index) {
             category_combo_->addItem(c.first, c.second);
         apikey_notice_->setText(tr("No API key needed"));
         apikey_notice_->setStyleSheet(
-            QString("color:%1; font-size:9px; background:transparent;").arg(ui::colors::POSITIVE()));
+            QString("color:%1; font-size:" + fincept::ui::fs(9) + "; background:transparent;").arg(ui::colors::POSITIVE()));
     } else {
         // STEO
         for (const auto& t : kSteoTables)

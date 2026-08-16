@@ -43,7 +43,7 @@ CrosshairChartView::CrosshairChartView(QChart* chart, QWidget* parent) : QChartV
     tooltip_ = new QLabel(this);
     tooltip_->setWindowFlags(Qt::ToolTip);
     tooltip_->setStyleSheet(QString("QLabel { background:%1; color:%2; border:1px solid %3;"
-                                    " font-size:11px; font-weight:600; padding:3px 6px; }")
+                                    " font-size:" + fincept::ui::fs(11) + "; font-weight:600; padding:3px 6px; }")
                                 .arg(ui::colors::BG_RAISED(), ui::colors::TEXT_PRIMARY(), ui::colors::BORDER_MED()));
     tooltip_->hide();
 }
@@ -139,11 +139,11 @@ void PortfolioPerfChart::build_ui() {
 
     for (const auto& p : kPeriods) {
         auto* btn = new QPushButton(p);
-        btn->setFixedSize(ui::scaled_px(32), ui::scaled_px(22));
+        btn->setFixedSize(fincept::ui::scaled_px(32), fincept::ui::scaled_px(22));
         btn->setCheckable(true);
         btn->setCursor(Qt::PointingHandCursor);
         btn->setStyleSheet(QString("QPushButton { background:transparent; color:%1; border:1px solid transparent;"
-                                   "  font-size:11px; font-weight:700; }"
+                                   "  font-size:" + fincept::ui::fs(11) + "; font-weight:700; }"
                                    "QPushButton:checked { color:%4; background:%2;"
                                    "  border:1px solid %2; }"
                                    "QPushButton:hover:!checked { color:%3; border-color:%5; }")
@@ -164,14 +164,14 @@ void PortfolioPerfChart::build_ui() {
     // Benchmark toggle (label updates when set_benchmark_history fires with a
     // non-SPY symbol — e.g. ^GSPTSE for CAD portfolios).
     benchmark_btn_ = new QPushButton(benchmark_symbol_);
-    benchmark_btn_->setFixedSize(ui::scaled_px(60), ui::scaled_px(22));
+    benchmark_btn_->setFixedSize(fincept::ui::scaled_px(60), fincept::ui::scaled_px(22));
     benchmark_btn_->setCheckable(true);
     benchmark_btn_->setCursor(Qt::PointingHandCursor);
     benchmark_btn_->setToolTip(tr("Overlay benchmark index (auto-selected by portfolio currency)"));
     benchmark_btn_->setAccessibleName(tr("Toggle benchmark overlay"));
     benchmark_btn_->setStyleSheet(
         QString("QPushButton { background:transparent; color:%1; border:1px solid %1;"
-                "  font-size:11px; font-weight:700; }"
+                "  font-size:" + fincept::ui::fs(11) + "; font-weight:700; }"
                 "QPushButton:checked { color:%4; background:%2; border:1px solid %2; }"
                 "QPushButton:hover:!checked { color:%3; border-color:%3; }")
             .arg(ui::colors::CYAN(), ui::colors::CYAN(), ui::colors::TEXT_PRIMARY(), ui::colors::BG_BASE()));
@@ -186,7 +186,7 @@ void PortfolioPerfChart::build_ui() {
     // when the portfolio and benchmark are in different currencies — without
     // this, comparing CAD NAV against USD SPY closes is meaningless.
     indexed_btn_ = new QPushButton("%");
-    indexed_btn_->setFixedSize(ui::scaled_px(28), ui::scaled_px(22));
+    indexed_btn_->setFixedSize(fincept::ui::scaled_px(28), fincept::ui::scaled_px(22));
     indexed_btn_->setCheckable(true);
     indexed_btn_->setCursor(Qt::PointingHandCursor);
     indexed_btn_->setToolTip(tr("Indexed view: rebase portfolio and benchmark to 100 at the start of\n"
@@ -194,7 +194,7 @@ void PortfolioPerfChart::build_ui() {
     indexed_btn_->setAccessibleName(tr("Toggle base-100 indexed view"));
     indexed_btn_->setStyleSheet(
         QString("QPushButton { background:transparent; color:%1; border:1px solid %1;"
-                "  font-size:11px; font-weight:700; }"
+                "  font-size:" + fincept::ui::fs(11) + "; font-weight:700; }"
                 "QPushButton:checked { color:%4; background:%2; border:1px solid %2; }"
                 "QPushButton:hover:!checked { color:%3; border-color:%3; }")
             .arg(ui::colors::TEXT_TERTIARY(), ui::colors::AMBER(), ui::colors::TEXT_PRIMARY(), ui::colors::BG_BASE()));
@@ -213,32 +213,32 @@ void PortfolioPerfChart::build_ui() {
 
     period_change_label_ = new QLabel;
     period_change_label_->setStyleSheet(
-        QString("color:%1; font-size:11px; font-weight:600;").arg(ui::colors::TEXT_PRIMARY()));
+        QString("color:%1; font-size:" + fincept::ui::fs(11) + "; font-weight:600;").arg(ui::colors::TEXT_PRIMARY()));
     info_bar->addWidget(period_change_label_);
 
     auto* sep1 = new QLabel("|");
-    sep1->setStyleSheet(QString("color:%1; font-size:11px;").arg(ui::colors::BORDER_MED()));
+    sep1->setStyleSheet(QString("color:%1; font-size:" + fincept::ui::fs(11) + ";").arg(ui::colors::BORDER_MED()));
     info_bar->addWidget(sep1);
 
     total_return_label_ = new QLabel;
     total_return_label_->setStyleSheet(
-        QString("color:%1; font-size:14px; font-weight:700;").arg(ui::colors::TEXT_PRIMARY()));
+        QString("color:%1; font-size:" + fincept::ui::fs(14) + "; font-weight:700;").arg(ui::colors::TEXT_PRIMARY()));
     info_bar->addWidget(total_return_label_);
 
     auto* sep2 = new QLabel("|");
-    sep2->setStyleSheet(QString("color:%1; font-size:11px;").arg(ui::colors::BORDER_MED()));
+    sep2->setStyleSheet(QString("color:%1; font-size:" + fincept::ui::fs(11) + ";").arg(ui::colors::BORDER_MED()));
     info_bar->addWidget(sep2);
 
     nav_label_ = new QLabel;
-    nav_label_->setStyleSheet(QString("color:%1; font-size:11px; font-weight:600;").arg(ui::colors::WARNING()));
+    nav_label_->setStyleSheet(QString("color:%1; font-size:" + fincept::ui::fs(11) + "; font-weight:600;").arg(ui::colors::WARNING()));
     info_bar->addWidget(nav_label_);
 
     auto* sep3 = new QLabel("|");
-    sep3->setStyleSheet(QString("color:%1; font-size:11px;").arg(ui::colors::BORDER_MED()));
+    sep3->setStyleSheet(QString("color:%1; font-size:" + fincept::ui::fs(11) + ";").arg(ui::colors::BORDER_MED()));
     info_bar->addWidget(sep3);
 
     cost_basis_label_ = new QLabel;
-    cost_basis_label_->setStyleSheet(QString("color:%1; font-size:11px;").arg(ui::colors::TEXT_TERTIARY()));
+    cost_basis_label_->setStyleSheet(QString("color:%1; font-size:" + fincept::ui::fs(11) + ";").arg(ui::colors::TEXT_TERTIARY()));
     cost_basis_label_->setToolTip(tr("Total cost basis — the dashed horizontal line on the chart."));
     info_bar->addWidget(cost_basis_label_);
 
@@ -628,13 +628,13 @@ void PortfolioPerfChart::update_chart() {
                                       .arg(current_period_)
                                       .arg(period_pnl_pct >= 0 ? "+" : "")
                                       .arg(QString::number(period_pnl_pct, 'f', 2)));
-    period_change_label_->setStyleSheet(QString("color:%1; font-size:11px; font-weight:600;").arg(pnl_color));
+    period_change_label_->setStyleSheet(QString("color:%1; font-size:" + fincept::ui::fs(11) + "; font-weight:600;").arg(pnl_color));
 
     const double total_pnl_pct = summary_.total_unrealized_pnl_percent;
     const char* total_color = total_pnl_pct >= 0 ? ui::colors::POSITIVE : ui::colors::NEGATIVE;
     total_return_label_->setText(
         tr("TOTAL  %1%2%").arg(total_pnl_pct >= 0 ? "+" : "").arg(QString::number(total_pnl_pct, 'f', 2)));
-    total_return_label_->setStyleSheet(QString("color:%1; font-size:14px; font-weight:700;").arg(total_color));
+    total_return_label_->setStyleSheet(QString("color:%1; font-size:" + fincept::ui::fs(14) + "; font-weight:700;").arg(total_color));
 
     nav_label_->setText(tr("NAV %1 %2").arg(currency_).arg(QString::number(live_nav, 'f', 2)) + benchmark_note);
     if (cost_basis_label_) {

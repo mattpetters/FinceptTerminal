@@ -32,14 +32,14 @@ namespace fincept::screens {
 
 CreatePortfolioDialog::CreatePortfolioDialog(QWidget* parent) : QDialog(parent) {
     setWindowTitle(tr("Create Portfolio"));
-    setFixedSize(ui::scaled_px(380), ui::scaled_px(260));
+    setFixedSize(fincept::ui::scaled_px(380), fincept::ui::scaled_px(260));
     setStyleSheet(QString("QDialog { background:%1; color:%2; }"
-                          "QLabel { color:%3; font-size:11px; }"
+                          "QLabel { color:%3; font-size:" + fincept::ui::fs(11) + "; }"
                           "QLineEdit { background:%4; color:%2; border:1px solid %5;"
-                          "  padding:6px 10px; font-size:12px; }"
+                          "  padding:6px 10px; font-size:" + fincept::ui::fs(12) + "; }"
                           "QLineEdit:focus { border-color:%6; }"
                           "QComboBox { background:%4; color:%2; border:1px solid %5;"
-                          "  padding:6px 10px; font-size:12px; }"
+                          "  padding:6px 10px; font-size:" + fincept::ui::fs(12) + "; }"
                           "QComboBox::drop-down { border:none; }"
                           "QComboBox QAbstractItemView { background:%4; color:%2;"
                           "  selection-background-color:%7; }")
@@ -54,7 +54,7 @@ CreatePortfolioDialog::CreatePortfolioDialog(QWidget* parent) : QDialog(parent) 
     // Header
     title_label_ = new QLabel(tr("CREATE NEW PORTFOLIO"));
     title_label_->setStyleSheet(
-        QString("color:%1; font-size:13px; font-weight:700; letter-spacing:1px;").arg(ui::colors::AMBER()));
+        QString("color:%1; font-size:" + fincept::ui::fs(13) + "; font-weight:700; letter-spacing:1px;").arg(ui::colors::AMBER()));
     layout->addWidget(title_label_);
 
     // Form
@@ -90,10 +90,10 @@ CreatePortfolioDialog::CreatePortfolioDialog(QWidget* parent) : QDialog(parent) 
     btn_layout->addStretch();
 
     cancel_btn_ = new QPushButton(tr("CANCEL"));
-    cancel_btn_->setFixedSize(ui::scaled_px(90), ui::scaled_px(30));
+    cancel_btn_->setFixedSize(fincept::ui::scaled_px(90), fincept::ui::scaled_px(30));
     cancel_btn_->setCursor(Qt::PointingHandCursor);
     cancel_btn_->setStyleSheet(QString("QPushButton { background:transparent; color:%1; border:1px solid %2;"
-                                       "  font-size:10px; font-weight:700; }"
+                                       "  font-size:" + fincept::ui::fs(10) + "; font-weight:700; }"
                                        "QPushButton:hover { background:%3; color:%4; }")
                                    .arg(ui::colors::TEXT_SECONDARY(), ui::colors::BORDER_MED(), ui::colors::BG_HOVER(),
                                         ui::colors::TEXT_PRIMARY()));
@@ -101,10 +101,10 @@ CreatePortfolioDialog::CreatePortfolioDialog(QWidget* parent) : QDialog(parent) 
     btn_layout->addWidget(cancel_btn_);
 
     create_btn_ = new QPushButton(tr("CREATE"));
-    create_btn_->setFixedSize(ui::scaled_px(90), ui::scaled_px(30));
+    create_btn_->setFixedSize(fincept::ui::scaled_px(90), fincept::ui::scaled_px(30));
     create_btn_->setCursor(Qt::PointingHandCursor);
     create_btn_->setStyleSheet(QString("QPushButton { background:%1; color:%3; border:none;"
-                                       "  font-size:10px; font-weight:700; }"
+                                       "  font-size:" + fincept::ui::fs(10) + "; font-weight:700; }"
                                        "QPushButton:hover { background:%2; }")
                                    .arg(ui::colors::AMBER(), ui::colors::WARNING(), ui::colors::BG_BASE()));
     connect(create_btn_, &QPushButton::clicked, this, [this]() {
@@ -178,7 +178,7 @@ QString CreatePortfolioDialog::currency() const {
 ConfirmDeleteDialog::ConfirmDeleteDialog(const QString& portfolio_name, QWidget* parent)
     : QDialog(parent), portfolio_name_(portfolio_name) {
     setWindowTitle(tr("Delete Portfolio"));
-    setFixedSize(ui::scaled_px(340), ui::scaled_px(160));
+    setFixedSize(fincept::ui::scaled_px(340), fincept::ui::scaled_px(160));
     setStyleSheet(
         QString("QDialog { background:%1; color:%2; }").arg(ui::colors::BG_SURFACE(), ui::colors::TEXT_PRIMARY()));
 
@@ -187,14 +187,14 @@ ConfirmDeleteDialog::ConfirmDeleteDialog(const QString& portfolio_name, QWidget*
     layout->setSpacing(12);
 
     icon_label_ = new QLabel(tr("\u26A0  DELETE PORTFOLIO"));
-    icon_label_->setStyleSheet(QString("color:%1; font-size:13px; font-weight:700;").arg(ui::colors::NEGATIVE()));
+    icon_label_->setStyleSheet(QString("color:%1; font-size:" + fincept::ui::fs(13) + "; font-weight:700;").arg(ui::colors::NEGATIVE()));
     layout->addWidget(icon_label_);
 
     msg_label_ = new QLabel(tr("Are you sure you want to delete \"%1\"?\n"
                                "This will remove all holdings and transactions.")
                                 .arg(portfolio_name_));
     msg_label_->setWordWrap(true);
-    msg_label_->setStyleSheet(QString("color:%1; font-size:11px;").arg(ui::colors::TEXT_SECONDARY()));
+    msg_label_->setStyleSheet(QString("color:%1; font-size:" + fincept::ui::fs(11) + ";").arg(ui::colors::TEXT_SECONDARY()));
     layout->addWidget(msg_label_);
 
     layout->addStretch();
@@ -203,21 +203,21 @@ ConfirmDeleteDialog::ConfirmDeleteDialog(const QString& portfolio_name, QWidget*
     btn_layout->addStretch();
 
     cancel_btn_ = new QPushButton(tr("CANCEL"));
-    cancel_btn_->setFixedSize(ui::scaled_px(90), ui::scaled_px(30));
+    cancel_btn_->setFixedSize(fincept::ui::scaled_px(90), fincept::ui::scaled_px(30));
     cancel_btn_->setCursor(Qt::PointingHandCursor);
     cancel_btn_->setStyleSheet(
         QString("QPushButton { background:transparent; color:%1; border:1px solid %2;"
-                "  font-size:10px; font-weight:700; }"
+                "  font-size:" + fincept::ui::fs(10) + "; font-weight:700; }"
                 "QPushButton:hover { background:%3; }")
             .arg(ui::colors::TEXT_SECONDARY(), ui::colors::BORDER_MED(), ui::colors::BG_HOVER()));
     connect(cancel_btn_, &QPushButton::clicked, this, &QDialog::reject);
     btn_layout->addWidget(cancel_btn_);
 
     delete_btn_ = new QPushButton(tr("DELETE"));
-    delete_btn_->setFixedSize(ui::scaled_px(90), ui::scaled_px(30));
+    delete_btn_->setFixedSize(fincept::ui::scaled_px(90), fincept::ui::scaled_px(30));
     delete_btn_->setCursor(Qt::PointingHandCursor);
     delete_btn_->setStyleSheet(QString("QPushButton { background:%1; color:%2; border:none;"
-                                       "  font-size:10px; font-weight:700; }"
+                                       "  font-size:" + fincept::ui::fs(10) + "; font-weight:700; }"
                                        "QPushButton:hover { background:%1; }")
                                    .arg(ui::colors::NEGATIVE(), ui::colors::TEXT_PRIMARY()));
     connect(delete_btn_, &QPushButton::clicked, this, &QDialog::accept);
@@ -259,11 +259,11 @@ static constexpr int kAssetSearchLimit = 10;
 
 AddAssetDialog::AddAssetDialog(QWidget* parent) : QDialog(parent) {
     setWindowTitle(tr("Add Asset"));
-    setFixedSize(ui::scaled_px(400), ui::scaled_px(260));
+    setFixedSize(fincept::ui::scaled_px(400), fincept::ui::scaled_px(260));
     setStyleSheet(QString("QDialog { background:%1; color:%2; }"
-                          "QLabel { color:%3; font-size:11px; }"
+                          "QLabel { color:%3; font-size:" + fincept::ui::fs(11) + "; }"
                           "QLineEdit { background:%4; color:%2; border:1px solid %5;"
-                          "  padding:6px 10px; font-size:12px; }"
+                          "  padding:6px 10px; font-size:" + fincept::ui::fs(12) + "; }"
                           "QLineEdit:focus { border-color:%6; }")
                       .arg(ui::colors::BG_SURFACE(), ui::colors::TEXT_PRIMARY(), ui::colors::TEXT_SECONDARY(),
                            ui::colors::BG_BASE(), ui::colors::BORDER_MED(), ui::colors::AMBER()));
@@ -274,12 +274,12 @@ AddAssetDialog::AddAssetDialog(QWidget* parent) : QDialog(parent) {
 
     title_label_ = new QLabel(tr("BUY ASSET"));
     title_label_->setStyleSheet(
-        QString("color:%1; font-size:13px; font-weight:700; letter-spacing:1px;").arg(ui::colors::POSITIVE()));
+        QString("color:%1; font-size:" + fincept::ui::fs(13) + "; font-weight:700; letter-spacing:1px;").arg(ui::colors::POSITIVE()));
     layout->addWidget(title_label_);
 
     // Hint label under title
     hint_label_ = new QLabel(tr("Type a ticker or company name to search"));
-    hint_label_->setStyleSheet(QString("color:%1; font-size:9px;").arg(ui::colors::TEXT_TERTIARY()));
+    hint_label_->setStyleSheet(QString("color:%1; font-size:" + fincept::ui::fs(9) + ";").arg(ui::colors::TEXT_TERTIARY()));
     layout->addWidget(hint_label_);
 
     auto* form = new QFormLayout;
@@ -308,21 +308,21 @@ AddAssetDialog::AddAssetDialog(QWidget* parent) : QDialog(parent) {
     btn_layout->addStretch();
 
     cancel_btn_ = new QPushButton(tr("CANCEL"));
-    cancel_btn_->setFixedSize(ui::scaled_px(80), ui::scaled_px(28));
+    cancel_btn_->setFixedSize(fincept::ui::scaled_px(80), fincept::ui::scaled_px(28));
     cancel_btn_->setCursor(Qt::PointingHandCursor);
     cancel_btn_->setStyleSheet(
         QString("QPushButton { background:transparent; color:%1; border:1px solid %2;"
-                "  font-size:10px; font-weight:700; }"
+                "  font-size:" + fincept::ui::fs(10) + "; font-weight:700; }"
                 "QPushButton:hover { background:%3; }")
             .arg(ui::colors::TEXT_SECONDARY(), ui::colors::BORDER_MED(), ui::colors::BG_HOVER()));
     connect(cancel_btn_, &QPushButton::clicked, this, &QDialog::reject);
     btn_layout->addWidget(cancel_btn_);
 
     add_btn_ = new QPushButton(tr("ADD"));
-    add_btn_->setFixedSize(ui::scaled_px(80), ui::scaled_px(28));
+    add_btn_->setFixedSize(fincept::ui::scaled_px(80), fincept::ui::scaled_px(28));
     add_btn_->setCursor(Qt::PointingHandCursor);
     add_btn_->setStyleSheet(QString("QPushButton { background:%1; color:%2; border:none;"
-                                    "  font-size:10px; font-weight:700; }"
+                                    "  font-size:" + fincept::ui::fs(10) + "; font-weight:700; }"
                                     "QPushButton:hover { background:%1; }")
                                 .arg(ui::colors::POSITIVE(), ui::colors::BG_BASE()));
     connect(add_btn_, &QPushButton::clicked, this, [this]() {
@@ -461,7 +461,7 @@ void AddAssetDialog::show_results(const QList<fincept::services::MarketSearchSer
         rl->setContentsMargins(10, 6, 10, 6);
         auto* lbl = new QLabel(tr("No results found"));
         lbl->setStyleSheet(
-            QString("color:%1; font-size:11px; font-family:'Consolas',monospace; background:transparent;")
+            QString("color:%1; font-size:" + fincept::ui::fs(11) + "; font-family:'Consolas',monospace; background:transparent;")
                 .arg(ui::colors::TEXT_TERTIARY()));
         rl->addWidget(lbl);
         item->setSizeHint(QSize(0, 28));
@@ -501,30 +501,30 @@ void AddAssetDialog::show_results(const QList<fincept::services::MarketSearchSer
         hl->setSpacing(8);
 
         auto* sym_lbl = new QLabel(yf_sym);
-        sym_lbl->setStyleSheet(QString("color:%1; font-size:12px; font-weight:700;"
+        sym_lbl->setStyleSheet(QString("color:%1; font-size:" + fincept::ui::fs(12) + "; font-weight:700;"
                                        "font-family:'Consolas',monospace; background:transparent;")
                                    .arg(ui::colors::TEXT_PRIMARY()));
-        sym_lbl->setFixedWidth(ui::scaled_px(100));
+        sym_lbl->setFixedWidth(fincept::ui::scaled_px(100));
 
         auto* name_lbl = new QLabel(name);
-        name_lbl->setStyleSheet(QString("color:%1; font-size:11px; background:transparent;"
+        name_lbl->setStyleSheet(QString("color:%1; font-size:" + fincept::ui::fs(11) + "; background:transparent;"
                                         "font-family:'Consolas',monospace;")
                                     .arg(ui::colors::TEXT_SECONDARY()));
-        name_lbl->setMaximumWidth(ui::scaled_px(180));
+        name_lbl->setMaximumWidth(fincept::ui::scaled_px(180));
 
         hl->addWidget(sym_lbl);
         hl->addWidget(name_lbl, 1);
 
         if (!exch.isEmpty()) {
             auto* exch_lbl = new QLabel(exch);
-            exch_lbl->setStyleSheet(QString("color:%1; font-size:10px; font-family:'Consolas',monospace;"
+            exch_lbl->setStyleSheet(QString("color:%1; font-size:" + fincept::ui::fs(10) + "; font-family:'Consolas',monospace;"
                                             "background:transparent;")
                                         .arg(ui::colors::TEXT_TERTIARY()));
             hl->addWidget(exch_lbl);
         }
 
         auto* type_lbl = new QLabel(type.toUpper());
-        type_lbl->setStyleSheet(QString("color:%1; font-size:9px; font-weight:700;"
+        type_lbl->setStyleSheet(QString("color:%1; font-size:" + fincept::ui::fs(9) + "; font-weight:700;"
                                         "font-family:'Consolas',monospace; background:%2;"
                                         "padding:1px 4px;")
                                     .arg(ui::colors::AMBER(), ui::colors::BORDER_DIM()));
@@ -659,11 +659,11 @@ double AddAssetDialog::price() const {
 SellAssetDialog::SellAssetDialog(const QString& symbol, double held_qty, QWidget* parent)
     : QDialog(parent), symbol_(symbol), held_qty_(held_qty) {
     setWindowTitle(tr("Sell Asset"));
-    setFixedSize(ui::scaled_px(340), ui::scaled_px(220));
+    setFixedSize(fincept::ui::scaled_px(340), fincept::ui::scaled_px(220));
     setStyleSheet(QString("QDialog { background:%1; color:%2; }"
-                          "QLabel { color:%3; font-size:11px; }"
+                          "QLabel { color:%3; font-size:" + fincept::ui::fs(11) + "; }"
                           "QLineEdit { background:%4; color:%2; border:1px solid %5;"
-                          "  padding:6px 10px; font-size:12px; }"
+                          "  padding:6px 10px; font-size:" + fincept::ui::fs(12) + "; }"
                           "QLineEdit:focus { border-color:%6; }")
                       .arg(ui::colors::BG_SURFACE(), ui::colors::TEXT_PRIMARY(), ui::colors::TEXT_SECONDARY(),
                            ui::colors::BG_BASE(), ui::colors::BORDER_MED(), ui::colors::AMBER()));
@@ -674,11 +674,11 @@ SellAssetDialog::SellAssetDialog(const QString& symbol, double held_qty, QWidget
 
     title_label_ = new QLabel(tr("SELL %1").arg(symbol_));
     title_label_->setStyleSheet(
-        QString("color:%1; font-size:13px; font-weight:700; letter-spacing:1px;").arg(ui::colors::NEGATIVE()));
+        QString("color:%1; font-size:" + fincept::ui::fs(13) + "; font-weight:700; letter-spacing:1px;").arg(ui::colors::NEGATIVE()));
     layout->addWidget(title_label_);
 
     held_label_ = new QLabel(tr("Currently holding: %1 shares").arg(QLocale().toString(held_qty_, 'f', 2)));
-    held_label_->setStyleSheet(QString("color:%1; font-size:10px;").arg(ui::colors::TEXT_TERTIARY()));
+    held_label_->setStyleSheet(QString("color:%1; font-size:" + fincept::ui::fs(10) + ";").arg(ui::colors::TEXT_TERTIARY()));
     layout->addWidget(held_label_);
 
     auto* form = new QFormLayout;
@@ -701,21 +701,21 @@ SellAssetDialog::SellAssetDialog(const QString& symbol, double held_qty, QWidget
     btn_layout->addStretch();
 
     cancel_btn_ = new QPushButton(tr("CANCEL"));
-    cancel_btn_->setFixedSize(ui::scaled_px(80), ui::scaled_px(28));
+    cancel_btn_->setFixedSize(fincept::ui::scaled_px(80), fincept::ui::scaled_px(28));
     cancel_btn_->setCursor(Qt::PointingHandCursor);
     cancel_btn_->setStyleSheet(
         QString("QPushButton { background:transparent; color:%1; border:1px solid %2;"
-                "  font-size:10px; font-weight:700; }"
+                "  font-size:" + fincept::ui::fs(10) + "; font-weight:700; }"
                 "QPushButton:hover { background:%3; }")
             .arg(ui::colors::TEXT_SECONDARY(), ui::colors::BORDER_MED(), ui::colors::BG_HOVER()));
     connect(cancel_btn_, &QPushButton::clicked, this, &QDialog::reject);
     btn_layout->addWidget(cancel_btn_);
 
     sell_btn_ = new QPushButton(tr("SELL"));
-    sell_btn_->setFixedSize(ui::scaled_px(80), ui::scaled_px(28));
+    sell_btn_->setFixedSize(fincept::ui::scaled_px(80), fincept::ui::scaled_px(28));
     sell_btn_->setCursor(Qt::PointingHandCursor);
     sell_btn_->setStyleSheet(QString("QPushButton { background:%1; color:%2; border:none;"
-                                     "  font-size:10px; font-weight:700; }"
+                                     "  font-size:" + fincept::ui::fs(10) + "; font-weight:700; }"
                                      "QPushButton:hover { background:%1; }")
                                  .arg(ui::colors::NEGATIVE(), ui::colors::TEXT_PRIMARY()));
     connect(sell_btn_, &QPushButton::clicked, this, [this]() {
@@ -800,16 +800,16 @@ double SellAssetDialog::price() const {
 ImportPortfolioDialog::ImportPortfolioDialog(const QVector<portfolio::Portfolio>& portfolios, QWidget* parent)
     : QDialog(parent) {
     setWindowTitle(tr("Import Portfolio"));
-    setFixedSize(ui::scaled_px(420), ui::scaled_px(330));
+    setFixedSize(fincept::ui::scaled_px(420), fincept::ui::scaled_px(330));
     setStyleSheet(QString("QDialog { background:%1; color:%2; }"
-                          "QLabel { color:%3; font-size:11px; }"
+                          "QLabel { color:%3; font-size:" + fincept::ui::fs(11) + "; }"
                           "QLineEdit { background:%4; color:%2; border:1px solid %5;"
-                          "  padding:6px 10px; font-size:12px; }"
+                          "  padding:6px 10px; font-size:" + fincept::ui::fs(12) + "; }"
                           "QLineEdit:focus { border-color:%6; }"
-                          "QRadioButton { color:%2; font-size:11px; spacing:6px; }"
+                          "QRadioButton { color:%2; font-size:" + fincept::ui::fs(11) + "; spacing:6px; }"
                           "QRadioButton::indicator { width:14px; height:14px; }"
                           "QComboBox { background:%4; color:%2; border:1px solid %5;"
-                          "  padding:6px 10px; font-size:12px; }"
+                          "  padding:6px 10px; font-size:" + fincept::ui::fs(12) + "; }"
                           "QComboBox::drop-down { border:none; }"
                           "QComboBox QAbstractItemView { background:%4; color:%2; }")
                       .arg(ui::colors::BG_SURFACE(), ui::colors::TEXT_PRIMARY(), ui::colors::TEXT_SECONDARY(),
@@ -821,7 +821,7 @@ ImportPortfolioDialog::ImportPortfolioDialog(const QVector<portfolio::Portfolio>
 
     title_label_ = new QLabel(tr("IMPORT PORTFOLIO"));
     title_label_->setStyleSheet(
-        QString("color:%1; font-size:13px; font-weight:700; letter-spacing:1px;").arg(ui::colors::CYAN()));
+        QString("color:%1; font-size:" + fincept::ui::fs(13) + "; font-weight:700; letter-spacing:1px;").arg(ui::colors::CYAN()));
     layout->addWidget(title_label_);
 
     // File picker
@@ -832,10 +832,10 @@ ImportPortfolioDialog::ImportPortfolioDialog(const QVector<portfolio::Portfolio>
     file_row->addWidget(file_edit_, 1);
 
     browse_btn_ = new QPushButton(tr("BROWSE"));
-    browse_btn_->setFixedSize(ui::scaled_px(80), ui::scaled_px(30));
+    browse_btn_->setFixedSize(fincept::ui::scaled_px(80), fincept::ui::scaled_px(30));
     browse_btn_->setCursor(Qt::PointingHandCursor);
     browse_btn_->setStyleSheet(QString("QPushButton { background:%1; color:%2; border:none;"
-                                       "  font-size:10px; font-weight:700; }"
+                                       "  font-size:" + fincept::ui::fs(10) + "; font-weight:700; }"
                                        "QPushButton:hover { background:%1; }")
                                    .arg(ui::colors::CYAN(), ui::colors::BG_BASE()));
     connect(browse_btn_, &QPushButton::clicked, this, &ImportPortfolioDialog::browse_file);
@@ -846,14 +846,14 @@ ImportPortfolioDialog::ImportPortfolioDialog(const QVector<portfolio::Portfolio>
     // Demo JSON download hint
     auto* demo_row = new QHBoxLayout;
     demo_hint_label_ = new QLabel(tr("Need a template? Download the demo portfolio JSON:"));
-    demo_hint_label_->setStyleSheet(QString("color:%1; font-size:9px;").arg(ui::colors::TEXT_TERTIARY()));
+    demo_hint_label_->setStyleSheet(QString("color:%1; font-size:" + fincept::ui::fs(9) + ";").arg(ui::colors::TEXT_TERTIARY()));
     demo_row->addWidget(demo_hint_label_, 1);
 
     demo_dl_btn_ = new QPushButton(tr("DOWNLOAD DEMO"));
-    demo_dl_btn_->setFixedSize(ui::scaled_px(120), ui::scaled_px(24));
+    demo_dl_btn_->setFixedSize(fincept::ui::scaled_px(120), fincept::ui::scaled_px(24));
     demo_dl_btn_->setCursor(Qt::PointingHandCursor);
     demo_dl_btn_->setStyleSheet(QString("QPushButton { background:transparent; color:%1; border:1px solid %1;"
-                                        "  font-size:9px; font-weight:700; letter-spacing:0.3px; }"
+                                        "  font-size:" + fincept::ui::fs(9) + "; font-weight:700; letter-spacing:0.3px; }"
                                         "QPushButton:hover { background:%1; color:%2; }")
                                     .arg(ui::colors::CYAN(), ui::colors::BG_BASE()));
     connect(demo_dl_btn_, &QPushButton::clicked, this, [this]() {
@@ -916,7 +916,7 @@ ImportPortfolioDialog::ImportPortfolioDialog(const QVector<portfolio::Portfolio>
     // Import mode
     mode_label_ = new QLabel(tr("IMPORT MODE"));
     mode_label_->setStyleSheet(
-        QString("color:%1; font-size:9px; font-weight:700; letter-spacing:0.5px;").arg(ui::colors::TEXT_TERTIARY()));
+        QString("color:%1; font-size:" + fincept::ui::fs(9) + "; font-weight:700; letter-spacing:0.5px;").arg(ui::colors::TEXT_TERTIARY()));
     layout->addWidget(mode_label_);
 
     new_radio_ = new QRadioButton(tr("Create new portfolio from file"));
@@ -935,7 +935,7 @@ ImportPortfolioDialog::ImportPortfolioDialog(const QVector<portfolio::Portfolio>
     connect(merge_radio_, &QRadioButton::toggled, target_cb_, &QComboBox::setEnabled);
 
     status_label_ = new QLabel;
-    status_label_->setStyleSheet(QString("color:%1; font-size:9px;").arg(ui::colors::TEXT_TERTIARY()));
+    status_label_->setStyleSheet(QString("color:%1; font-size:" + fincept::ui::fs(9) + ";").arg(ui::colors::TEXT_TERTIARY()));
     layout->addWidget(status_label_);
 
     layout->addStretch();
@@ -945,32 +945,32 @@ ImportPortfolioDialog::ImportPortfolioDialog(const QVector<portfolio::Portfolio>
     btn_layout->addStretch();
 
     cancel_btn_ = new QPushButton(tr("CANCEL"));
-    cancel_btn_->setFixedSize(ui::scaled_px(80), ui::scaled_px(28));
+    cancel_btn_->setFixedSize(fincept::ui::scaled_px(80), fincept::ui::scaled_px(28));
     cancel_btn_->setCursor(Qt::PointingHandCursor);
     cancel_btn_->setStyleSheet(
         QString("QPushButton { background:transparent; color:%1; border:1px solid %2;"
-                "  font-size:10px; font-weight:700; }"
+                "  font-size:" + fincept::ui::fs(10) + "; font-weight:700; }"
                 "QPushButton:hover { background:%3; }")
             .arg(ui::colors::TEXT_SECONDARY(), ui::colors::BORDER_MED(), ui::colors::BG_HOVER()));
     connect(cancel_btn_, &QPushButton::clicked, this, &QDialog::reject);
     btn_layout->addWidget(cancel_btn_);
 
     import_btn_ = new QPushButton(tr("IMPORT"));
-    import_btn_->setFixedSize(ui::scaled_px(80), ui::scaled_px(28));
+    import_btn_->setFixedSize(fincept::ui::scaled_px(80), fincept::ui::scaled_px(28));
     import_btn_->setCursor(Qt::PointingHandCursor);
     import_btn_->setStyleSheet(QString("QPushButton { background:%1; color:%2; border:none;"
-                                       "  font-size:10px; font-weight:700; }"
+                                       "  font-size:" + fincept::ui::fs(10) + "; font-weight:700; }"
                                        "QPushButton:hover { background:%1; }")
                                    .arg(ui::colors::CYAN(), ui::colors::BG_BASE()));
     connect(import_btn_, &QPushButton::clicked, this, [this]() {
         if (file_edit_->text().isEmpty()) {
             status_label_->setText(tr("Choose a JSON file first — press BROWSE."));
-            status_label_->setStyleSheet(QString("color:%1; font-size:9px;").arg(ui::colors::NEGATIVE()));
+            status_label_->setStyleSheet(QString("color:%1; font-size:" + fincept::ui::fs(9) + ";").arg(ui::colors::NEGATIVE()));
             return;
         }
         if (merge_radio_->isChecked() && target_cb_->count() == 0) {
             status_label_->setText(tr("No existing portfolio to merge into. Choose 'Create new' instead."));
-            status_label_->setStyleSheet(QString("color:%1; font-size:9px;").arg(ui::colors::NEGATIVE()));
+            status_label_->setStyleSheet(QString("color:%1; font-size:" + fincept::ui::fs(9) + ";").arg(ui::colors::NEGATIVE()));
             return;
         }
         accept();
@@ -1046,11 +1046,11 @@ QString ImportPortfolioDialog::merge_target_id() const {
 EditTransactionDialog::EditTransactionDialog(const portfolio::Transaction& txn, QWidget* parent)
     : QDialog(parent), txn_type_(txn.transaction_type), txn_symbol_(txn.symbol) {
     setWindowTitle(tr("Edit Transaction"));
-    setFixedSize(ui::scaled_px(380), ui::scaled_px(280));
+    setFixedSize(fincept::ui::scaled_px(380), fincept::ui::scaled_px(280));
     setStyleSheet(QString("QDialog { background:%1; color:%2; }"
-                          "QLabel { color:%3; font-size:11px; }"
+                          "QLabel { color:%3; font-size:" + fincept::ui::fs(11) + "; }"
                           "QLineEdit { background:%4; color:%2; border:1px solid %5;"
-                          "  padding:6px 10px; font-size:12px; }"
+                          "  padding:6px 10px; font-size:" + fincept::ui::fs(12) + "; }"
                           "QLineEdit:focus { border-color:%6; }")
                       .arg(ui::colors::BG_SURFACE(), ui::colors::TEXT_PRIMARY(), ui::colors::TEXT_SECONDARY(),
                            ui::colors::BG_BASE(), ui::colors::BORDER_MED(), ui::colors::AMBER()));
@@ -1061,7 +1061,7 @@ EditTransactionDialog::EditTransactionDialog(const portfolio::Transaction& txn, 
 
     title_label_ = new QLabel(tr("EDIT %1 — %2").arg(txn_type_, txn_symbol_));
     title_label_->setStyleSheet(
-        QString("color:%1; font-size:13px; font-weight:700; letter-spacing:1px;").arg(ui::colors::AMBER()));
+        QString("color:%1; font-size:" + fincept::ui::fs(13) + "; font-weight:700; letter-spacing:1px;").arg(ui::colors::AMBER()));
     layout->addWidget(title_label_);
 
     auto* form = new QFormLayout;
@@ -1084,7 +1084,7 @@ EditTransactionDialog::EditTransactionDialog(const portfolio::Transaction& txn, 
     }
     date_edit_->setStyleSheet(
         QString("QDateEdit { background:%1; color:%2; border:1px solid %3;"
-                "  padding:6px 10px; font-size:12px; }"
+                "  padding:6px 10px; font-size:" + fincept::ui::fs(12) + "; }"
                 "QDateEdit:focus { border-color:%4; }"
                 "QDateEdit::drop-down { border:none; width:18px; }"
                 "QCalendarWidget { background:%1; color:%2; }")
@@ -1104,21 +1104,21 @@ EditTransactionDialog::EditTransactionDialog(const portfolio::Transaction& txn, 
     btn_layout->addStretch();
 
     cancel_btn_ = new QPushButton(tr("CANCEL"));
-    cancel_btn_->setFixedSize(ui::scaled_px(80), ui::scaled_px(28));
+    cancel_btn_->setFixedSize(fincept::ui::scaled_px(80), fincept::ui::scaled_px(28));
     cancel_btn_->setCursor(Qt::PointingHandCursor);
     cancel_btn_->setStyleSheet(
         QString("QPushButton { background:transparent; color:%1; border:1px solid %2;"
-                "  font-size:10px; font-weight:700; }"
+                "  font-size:" + fincept::ui::fs(10) + "; font-weight:700; }"
                 "QPushButton:hover { background:%3; }")
             .arg(ui::colors::TEXT_SECONDARY(), ui::colors::BORDER_MED(), ui::colors::BG_HOVER()));
     connect(cancel_btn_, &QPushButton::clicked, this, &QDialog::reject);
     btn_layout->addWidget(cancel_btn_);
 
     save_btn_ = new QPushButton(tr("SAVE"));
-    save_btn_->setFixedSize(ui::scaled_px(80), ui::scaled_px(28));
+    save_btn_->setFixedSize(fincept::ui::scaled_px(80), fincept::ui::scaled_px(28));
     save_btn_->setCursor(Qt::PointingHandCursor);
     save_btn_->setStyleSheet(QString("QPushButton { background:%1; color:%3; border:none;"
-                                     "  font-size:10px; font-weight:700; }"
+                                     "  font-size:" + fincept::ui::fs(10) + "; font-weight:700; }"
                                      "QPushButton:hover { background:%2; }")
                                  .arg(ui::colors::AMBER(), ui::colors::WARNING(), ui::colors::BG_BASE()));
     connect(save_btn_, &QPushButton::clicked, this, [this]() {
@@ -1208,9 +1208,9 @@ SectorMappingDialog::SectorMappingDialog(const QVector<portfolio::HoldingWithQuo
     setWindowTitle(tr("Sector Mapping"));
     setFixedSize(440, std::min(500, 120 + static_cast<int>(holdings.size()) * 34));
     setStyleSheet(QString("QDialog { background:%1; color:%2; }"
-                          "QLabel { color:%3; font-size:11px; }"
+                          "QLabel { color:%3; font-size:" + fincept::ui::fs(11) + "; }"
                           "QComboBox { background:%4; color:%2; border:1px solid %5;"
-                          "  padding:4px 8px; font-size:11px; }"
+                          "  padding:4px 8px; font-size:" + fincept::ui::fs(11) + "; }"
                           "QComboBox::drop-down { border:none; }"
                           "QComboBox QAbstractItemView { background:%4; color:%2; }")
                       .arg(ui::colors::BG_SURFACE(), ui::colors::TEXT_PRIMARY(), ui::colors::TEXT_SECONDARY(),
@@ -1222,11 +1222,11 @@ SectorMappingDialog::SectorMappingDialog(const QVector<portfolio::HoldingWithQuo
 
     title_label_ = new QLabel(tr("MAP HOLDINGS TO SECTORS"));
     title_label_->setStyleSheet(
-        QString("color:%1; font-size:13px; font-weight:700; letter-spacing:1px;").arg(ui::colors::AMBER()));
+        QString("color:%1; font-size:" + fincept::ui::fs(13) + "; font-weight:700; letter-spacing:1px;").arg(ui::colors::AMBER()));
     layout->addWidget(title_label_);
 
     desc_label_ = new QLabel(tr("Assign each holding to a sector for allocation analysis."));
-    desc_label_->setStyleSheet(QString("color:%1; font-size:9px;").arg(ui::colors::TEXT_TERTIARY()));
+    desc_label_->setStyleSheet(QString("color:%1; font-size:" + fincept::ui::fs(9) + ";").arg(ui::colors::TEXT_TERTIARY()));
     layout->addWidget(desc_label_);
 
     // Scrollable grid
@@ -1266,21 +1266,21 @@ SectorMappingDialog::SectorMappingDialog(const QVector<portfolio::HoldingWithQuo
     btn_layout->addStretch();
 
     cancel_btn_ = new QPushButton(tr("CANCEL"));
-    cancel_btn_->setFixedSize(ui::scaled_px(80), ui::scaled_px(28));
+    cancel_btn_->setFixedSize(fincept::ui::scaled_px(80), fincept::ui::scaled_px(28));
     cancel_btn_->setCursor(Qt::PointingHandCursor);
     cancel_btn_->setStyleSheet(
         QString("QPushButton { background:transparent; color:%1; border:1px solid %2;"
-                "  font-size:10px; font-weight:700; }"
+                "  font-size:" + fincept::ui::fs(10) + "; font-weight:700; }"
                 "QPushButton:hover { background:%3; }")
             .arg(ui::colors::TEXT_SECONDARY(), ui::colors::BORDER_MED(), ui::colors::BG_HOVER()));
     connect(cancel_btn_, &QPushButton::clicked, this, &QDialog::reject);
     btn_layout->addWidget(cancel_btn_);
 
     save_btn_ = new QPushButton(tr("SAVE"));
-    save_btn_->setFixedSize(ui::scaled_px(80), ui::scaled_px(28));
+    save_btn_->setFixedSize(fincept::ui::scaled_px(80), fincept::ui::scaled_px(28));
     save_btn_->setCursor(Qt::PointingHandCursor);
     save_btn_->setStyleSheet(QString("QPushButton { background:%1; color:%3; border:none;"
-                                     "  font-size:10px; font-weight:700; }"
+                                     "  font-size:" + fincept::ui::fs(10) + "; font-weight:700; }"
                                      "QPushButton:hover { background:%2; }")
                                  .arg(ui::colors::AMBER(), ui::colors::WARNING(), ui::colors::BG_BASE()));
     connect(save_btn_, &QPushButton::clicked, this, &QDialog::accept);
@@ -1318,10 +1318,10 @@ QHash<QString, QString> SectorMappingDialog::sector_map() const {
 
 static QString kDividendStyle(const QString& accent) {
     return QString("QDialog { background:%1; color:%2; }"
-                   "QLabel { color:%3; font-size:11px; }"
+                   "QLabel { color:%3; font-size:" + fincept::ui::fs(11) + "; }"
                    "QLineEdit, QDateEdit, QComboBox {"
                    "  background:%4; color:%2; border:1px solid %5;"
-                   "  padding:5px 8px; font-size:12px; }"
+                   "  padding:5px 8px; font-size:" + fincept::ui::fs(12) + "; }"
                    "QLineEdit:focus, QDateEdit:focus { border-color:%6; }"
                    "QComboBox::drop-down { border:none; }"
                    "QComboBox QAbstractItemView { background:%4; color:%2;"
@@ -1332,7 +1332,7 @@ static QString kDividendStyle(const QString& accent) {
 
 AddDividendDialog::AddDividendDialog(const QStringList& symbols, QWidget* parent) : QDialog(parent) {
     setWindowTitle(tr("Record Dividend"));
-    setFixedSize(ui::scaled_px(360), ui::scaled_px(300));
+    setFixedSize(fincept::ui::scaled_px(360), fincept::ui::scaled_px(300));
     setStyleSheet(kDividendStyle(ui::colors::CYAN));
 
     auto* layout = new QVBoxLayout(this);
@@ -1341,7 +1341,7 @@ AddDividendDialog::AddDividendDialog(const QStringList& symbols, QWidget* parent
 
     title_label_ = new QLabel(tr("RECORD DIVIDEND"));
     title_label_->setStyleSheet(
-        QString("color:%1; font-size:13px; font-weight:700; letter-spacing:1px;").arg(ui::colors::CYAN()));
+        QString("color:%1; font-size:" + fincept::ui::fs(13) + "; font-weight:700; letter-spacing:1px;").arg(ui::colors::CYAN()));
     layout->addWidget(title_label_);
 
     auto* form = new QFormLayout;
@@ -1378,19 +1378,19 @@ AddDividendDialog::AddDividendDialog(const QStringList& symbols, QWidget* parent
     btn_row->addStretch();
 
     cancel_btn_ = new QPushButton(tr("CANCEL"));
-    cancel_btn_->setFixedHeight(ui::scaled_px(32));
+    cancel_btn_->setFixedHeight(fincept::ui::scaled_px(32));
     cancel_btn_->setStyleSheet(
         QString("QPushButton { background:transparent; color:%1; border:1px solid %2;"
-                "  font-size:10px; font-weight:700; padding:0 16px; }"
+                "  font-size:" + fincept::ui::fs(10) + "; font-weight:700; padding:0 16px; }"
                 "QPushButton:hover { background:%3; }")
             .arg(ui::colors::TEXT_SECONDARY(), ui::colors::BORDER_MED(), ui::colors::BG_HOVER()));
     connect(cancel_btn_, &QPushButton::clicked, this, &QDialog::reject);
     btn_row->addWidget(cancel_btn_);
 
     record_btn_ = new QPushButton(tr("RECORD"));
-    record_btn_->setFixedHeight(ui::scaled_px(32));
+    record_btn_->setFixedHeight(fincept::ui::scaled_px(32));
     record_btn_->setStyleSheet(QString("QPushButton { background:%1; color:%3; border:none;"
-                                       "  font-size:10px; font-weight:700; padding:0 16px; }"
+                                       "  font-size:" + fincept::ui::fs(10) + "; font-weight:700; padding:0 16px; }"
                                        "QPushButton:hover { background:%2; }")
                                    .arg(ui::colors::CYAN(), ui::colors::TEXT_PRIMARY(), ui::colors::BG_BASE()));
     connect(record_btn_, &QPushButton::clicked, this, [this]() {

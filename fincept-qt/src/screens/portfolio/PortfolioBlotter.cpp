@@ -113,7 +113,7 @@ void PortfolioBlotter::build_ui() {
     // LOWEST marker present, so the old %5-less numbering pushed AMBER onto
     // :hover and dropped BG_HOVER with an "Argument missing" warning.
     table_->setStyleSheet(QString("QTableWidget { background:%1; color:%2; border:none;"
-                                  "  font-size:11px; font-family:%3; gridline-color:transparent; }"
+                                  "  font-size:" + fincept::ui::fs(11) + "; font-family:%3; gridline-color:transparent; }"
                                   "QTableWidget::item { padding:5px 8px; border-bottom:1px solid %4; }"
                                   "QTableWidget::item:selected { background:rgba(217,119,6,0.10); color:%5; }"
                                   "QTableWidget::item:hover { background:%6; }"
@@ -133,7 +133,7 @@ void PortfolioBlotter::build_ui() {
     // 11px font (was 10px) to match the unified type scale.
     hdr->setStyleSheet(QString("QHeaderView::section { background:%1; color:%2; border:none;"
                                "  border-bottom:1px solid %3; border-right:1px solid %4;"
-                               "  padding:5px 8px; font-size:11px; font-weight:700;"
+                               "  padding:5px 8px; font-size:" + fincept::ui::fs(11) + "; font-weight:700;"
                                "  letter-spacing:0.5px; }")
                            .arg(ui::colors::BG_SURFACE(), ui::colors::TEXT_PRIMARY(), ui::colors::BORDER_MED(),
                                 ui::colors::BORDER_DIM()));
@@ -154,7 +154,7 @@ void PortfolioBlotter::build_ui() {
 void PortfolioBlotter::build_pagination_footer() {
     footer_ = new QWidget(this);
     footer_->setObjectName("pfBlotterFooter");
-    footer_->setFixedHeight(ui::scaled_px(28));
+    footer_->setFixedHeight(fincept::ui::scaled_px(28));
     footer_->setStyleSheet(QString("#pfBlotterFooter { background:%1; border-top:1px solid %2; }")
                                .arg(ui::colors::BG_SURFACE(), ui::colors::BORDER_DIM()));
 
@@ -165,7 +165,7 @@ void PortfolioBlotter::build_pagination_footer() {
     // ── Left: "Showing X-Y of Z" ─────────────────────────────────────────────
     footer_status_ = new QLabel(tr("Showing 0 of 0"));
     footer_status_->setStyleSheet(
-        QString("color:%1; font-size:10px; font-weight:600; background:transparent;").arg(ui::colors::TEXT_TERTIARY()));
+        QString("color:%1; font-size:" + fincept::ui::fs(10) + "; font-weight:600; background:transparent;").arg(ui::colors::TEXT_TERTIARY()));
     h->addWidget(footer_status_);
 
     h->addStretch(1);
@@ -175,11 +175,11 @@ void PortfolioBlotter::build_pagination_footer() {
     // dims to TEXT_DIM and removes hover hint.
     auto make_nav_btn = [](const QString& glyph, const QString& tip) {
         auto* b = new QPushButton(glyph);
-        b->setFixedSize(ui::scaled_px(22), ui::scaled_px(22));
+        b->setFixedSize(fincept::ui::scaled_px(22), fincept::ui::scaled_px(22));
         b->setCursor(Qt::PointingHandCursor);
         b->setToolTip(tip);
         b->setStyleSheet(QString("QPushButton { background:transparent; color:%1; border:1px solid %2;"
-                                 "  font-size:11px; font-weight:700; }"
+                                 "  font-size:" + fincept::ui::fs(11) + "; font-weight:700; }"
                                  "QPushButton:hover:enabled { color:%3; border-color:%3; }"
                                  "QPushButton:disabled { color:%4; border-color:%5; }")
                              .arg(ui::colors::TEXT_SECONDARY(), ui::colors::BORDER_DIM(), ui::colors::AMBER(),
@@ -196,10 +196,10 @@ void PortfolioBlotter::build_pagination_footer() {
     h->addWidget(btn_prev_);
 
     footer_page_label_ = new QLabel(tr("Page 1 of 1"));
-    footer_page_label_->setMinimumWidth(ui::scaled_px(80));
+    footer_page_label_->setMinimumWidth(fincept::ui::scaled_px(80));
     footer_page_label_->setAlignment(Qt::AlignCenter);
     footer_page_label_->setStyleSheet(
-        QString("color:%1; font-size:11px; font-weight:700; background:transparent;").arg(ui::colors::TEXT_PRIMARY()));
+        QString("color:%1; font-size:" + fincept::ui::fs(11) + "; font-weight:700; background:transparent;").arg(ui::colors::TEXT_PRIMARY()));
     h->addWidget(footer_page_label_);
 
     btn_next_ = make_nav_btn(QStringLiteral("›"), tr("Next page"));
@@ -214,18 +214,18 @@ void PortfolioBlotter::build_pagination_footer() {
     // ── Right: "Rows: [10 ▾]" ───────────────────────────────────────────────
     footer_rows_label_ = new QLabel(tr("Rows:"));
     footer_rows_label_->setStyleSheet(
-        QString("color:%1; font-size:10px; font-weight:600; background:transparent;").arg(ui::colors::TEXT_TERTIARY()));
+        QString("color:%1; font-size:" + fincept::ui::fs(10) + "; font-weight:600; background:transparent;").arg(ui::colors::TEXT_TERTIARY()));
     h->addWidget(footer_rows_label_);
 
     page_size_combo_ = new QComboBox(footer_);
-    page_size_combo_->setFixedHeight(ui::scaled_px(22));
+    page_size_combo_->setFixedHeight(fincept::ui::scaled_px(22));
     page_size_combo_->setCursor(Qt::PointingHandCursor);
     page_size_combo_->addItem("10", 10);
     page_size_combo_->addItem("20", 20);
     page_size_combo_->addItem("50", 50);
     page_size_combo_->addItem("100", 100);
     page_size_combo_->setStyleSheet(QString("QComboBox { background:%1; color:%2; border:1px solid %3;"
-                                            "  padding:0 6px; font-size:11px; font-weight:700; min-width:48px; }"
+                                            "  padding:0 6px; font-size:" + fincept::ui::fs(11) + "; font-weight:700; min-width:48px; }"
                                             "QComboBox::drop-down { border:none; width:14px; }"
                                             "QComboBox QAbstractItemView { background:%1; color:%2;"
                                             "  selection-background-color:%4; selection-color:%5; }")
@@ -806,7 +806,7 @@ void PortfolioBlotter::on_context_menu(const QPoint& pos) {
 
     QMenu menu(this);
     menu.setStyleSheet(QString("QMenu { background:%1; color:%2; border:1px solid %3; padding:4px; }"
-                               "QMenu::item { padding:6px 20px 6px 12px; font-size:11px; }"
+                               "QMenu::item { padding:6px 20px 6px 12px; font-size:" + fincept::ui::fs(11) + "; }"
                                "QMenu::item:selected { background:%4; color:%5; }"
                                "QMenu::separator { height:1px; background:%3; margin:3px 0; }")
                            .arg(ui::colors::BG_SURFACE(), ui::colors::TEXT_PRIMARY(), ui::colors::BORDER_MED(),
@@ -817,7 +817,7 @@ void PortfolioBlotter::on_context_menu(const QPoint& pos) {
     sym_label->setFont([&] {
         QFont f;
         f.setBold(true);
-        f.setPointSize(10);
+        f.setPointSize(fincept::ui::scaled_px(10));
         return f;
     }());
     menu.addSeparator();

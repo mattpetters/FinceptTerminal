@@ -204,7 +204,7 @@ void QuantModulePanel::display_cfa_result(const QString& command, const QJsonObj
         if (!h0.isEmpty()) {
             auto* note = new QLabel(tr("H₀: %1").arg(h0));
             note->setStyleSheet(
-                QString("color:%1; font-size:10px; padding:6px 10px; background:%2; border-left:3px solid %3;")
+                QString("color:%1; font-size:" + fincept::ui::fs(10) + "; padding:6px 10px; background:%2; border-left:3px solid %3;")
                     .arg(ui::colors::TEXT_SECONDARY(), ui::colors::BG_SURFACE(), accent));
             note->setWordWrap(true);
             results_layout_->addWidget(note);
@@ -263,7 +263,7 @@ void QuantModulePanel::display_cfa_result(const QString& command, const QJsonObj
         if (!coef_lines.isEmpty()) {
             auto* coef_lbl = new QLabel(tr("Coefficients: %1").arg(coef_lines.join("   ")));
             coef_lbl->setWordWrap(true);
-            coef_lbl->setStyleSheet(QString("color:%1; font-family:'Courier New'; font-size:10px;"
+            coef_lbl->setStyleSheet(QString("color:%1; font-family:'Courier New'; font-size:" + fincept::ui::fs(10) + ";"
                                             "padding:6px 10px; background:%2; border-left:3px solid %3;")
                                         .arg(ui::colors::TEXT_PRIMARY(), ui::colors::BG_SURFACE(), accent));
             results_layout_->addWidget(coef_lbl);
@@ -937,7 +937,7 @@ void QuantModulePanel::display_cfa_result(const QString& command, const QJsonObj
             if (items.isEmpty())
                 return;
             auto* hdr = new QLabel(tr("%1  (%2)").arg(title).arg(items.size()));
-            hdr->setStyleSheet(QString("color:%1; font-weight:700; font-size:10px; letter-spacing:1px;"
+            hdr->setStyleSheet(QString("color:%1; font-weight:700; font-size:" + fincept::ui::fs(10) + "; letter-spacing:1px;"
                                        "padding:6px 10px; background:%2; border-left:3px solid %3;")
                                    .arg(ui::colors::TEXT_PRIMARY(), ui::colors::BG_SURFACE(), bar_color));
             results_layout_->addWidget(hdr);
@@ -1008,13 +1008,13 @@ void QuantModulePanel::display_cfa_result(const QString& command, const QJsonObj
 
     // ── Raw JSON viewer (collapsed by default — capped height) ──────────────
     auto* raw_hdr = new QLabel(tr("RAW JSON"));
-    raw_hdr->setStyleSheet(QString("color:%1; font-size:9px; font-weight:700; letter-spacing:1px; margin-top:4px;")
+    raw_hdr->setStyleSheet(QString("color:%1; font-size:" + fincept::ui::fs(9) + "; font-weight:700; letter-spacing:1px; margin-top:4px;")
                                .arg(ui::colors::TEXT_TERTIARY()));
     results_layout_->addWidget(raw_hdr);
 
     auto* raw = new QTextEdit;
     raw->setReadOnly(true);
-    raw->setMaximumHeight(ui::scaled_px(180));
+    raw->setMaximumHeight(fincept::ui::scaled_px(180));
     raw->setPlainText(QJsonDocument(payload).toJson(QJsonDocument::Indented));
     raw->setStyleSheet(output_ss());
     results_layout_->addWidget(raw);
@@ -1022,7 +1022,7 @@ void QuantModulePanel::display_cfa_result(const QString& command, const QJsonObj
     // ── Export button ───────────────────────────────────────────────────────
     auto* export_btn = new QPushButton(tr("EXPORT RESULTS"));
     export_btn->setCursor(Qt::PointingHandCursor);
-    export_btn->setFixedHeight(ui::scaled_px(28));
+    export_btn->setFixedHeight(fincept::ui::scaled_px(28));
     export_btn->setStyleSheet(QString("QPushButton { background:transparent; color:%1; border:1px solid %2; "
                                       "font-size:%3px; font-family:%4; padding:0 12px; }"
                                       "QPushButton:hover { color:%1; background:rgba(255,255,255,0.05); }")

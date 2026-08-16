@@ -51,17 +51,17 @@ void CommandBar::show_slash_suggestions(const QString& partial) {
         hl->setSpacing(8);
 
         auto* slash_lbl = new QLabel(at.slash);
-        slash_lbl->setStyleSheet(QString("color:%1;font-size:12px;font-weight:700;"
+        slash_lbl->setStyleSheet(QString("color:%1;font-size:" + fincept::ui::fs(12) + ";font-weight:700;"
                                          "font-family:'Consolas',monospace;background:transparent;")
                                      .arg(colors::AMBER.get()));
-        slash_lbl->setFixedWidth(ui::scaled_px(80));
+        slash_lbl->setFixedWidth(fincept::ui::scaled_px(80));
 
         auto* sep_lbl = new QLabel(QStringLiteral("\u203A"));
         sep_lbl->setStyleSheet(
-            QString("color:%1;font-size:12px;background:transparent;").arg(colors::TEXT_TERTIARY.get()));
+            QString("color:%1;font-size:" + fincept::ui::fs(12) + ";background:transparent;").arg(colors::TEXT_TERTIARY.get()));
 
         auto* desc_lbl = new QLabel(at.description);
-        desc_lbl->setStyleSheet(QString("color:%1;font-size:11px;background:transparent;"
+        desc_lbl->setStyleSheet(QString("color:%1;font-size:" + fincept::ui::fs(11) + ";background:transparent;"
                                         "font-family:'Consolas',monospace;")
                                     .arg(colors::TEXT_SECONDARY.get()));
 
@@ -108,17 +108,17 @@ void CommandBar::show_dock_verb_suggestions(const QString& primary_id) {
         hl->setSpacing(8);
 
         auto* verb_lbl = new QLabel(v.verb.toUpper());
-        verb_lbl->setStyleSheet(QString("color:%1;font-size:11px;font-weight:700;"
+        verb_lbl->setStyleSheet(QString("color:%1;font-size:" + fincept::ui::fs(11) + ";font-weight:700;"
                                         "font-family:'Consolas',monospace;background:transparent;")
                                     .arg(colors::AMBER.get()));
-        verb_lbl->setFixedWidth(ui::scaled_px(64));
+        verb_lbl->setFixedWidth(fincept::ui::scaled_px(64));
 
         auto* sep = new QLabel(QStringLiteral("\u203A"));
-        sep->setStyleSheet(QString("color:%1;font-size:12px;background:transparent;").arg(colors::TEXT_TERTIARY.get()));
+        sep->setStyleSheet(QString("color:%1;font-size:" + fincept::ui::fs(12) + ";background:transparent;").arg(colors::TEXT_TERTIARY.get()));
 
         auto* hint_lbl = new QLabel(v.hint);
         hint_lbl->setStyleSheet(
-            QString("color:%1;font-size:11px;font-family:'Consolas',monospace;background:transparent;")
+            QString("color:%1;font-size:" + fincept::ui::fs(11) + ";font-family:'Consolas',monospace;background:transparent;")
                 .arg(colors::TEXT_SECONDARY.get()));
 
         hl->addWidget(verb_lbl);
@@ -146,7 +146,7 @@ void CommandBar::show_dock_secondary_suggestions(const QString& verb, const QStr
         auto* hl = new QHBoxLayout(row);
         hl->setContentsMargins(10, 4, 10, 4);
         auto* lbl = new QLabel(QString("%1 — pick a screen:").arg(verb.toUpper()));
-        lbl->setStyleSheet(QString("color:%1;font-size:10px;font-family:'Consolas',monospace;background:transparent;")
+        lbl->setStyleSheet(QString("color:%1;font-size:" + fincept::ui::fs(10) + ";font-family:'Consolas',monospace;background:transparent;")
                                .arg(colors::AMBER.get()));
         hl->addWidget(lbl);
         item->setSizeHint(QSize(0, 24));
@@ -166,17 +166,17 @@ void CommandBar::show_dock_secondary_suggestions(const QString& verb, const QStr
         hl->setSpacing(6);
 
         auto* alias_lbl = new QLabel(cmd.aliases.first().toUpper());
-        alias_lbl->setStyleSheet(QString("color:%1;font-size:11px;font-weight:700;"
+        alias_lbl->setStyleSheet(QString("color:%1;font-size:" + fincept::ui::fs(11) + ";font-weight:700;"
                                          "font-family:'Consolas',monospace;background:transparent;")
                                      .arg(colors::TEXT_PRIMARY.get()));
-        alias_lbl->setFixedWidth(ui::scaled_px(72));
+        alias_lbl->setFixedWidth(fincept::ui::scaled_px(72));
 
         auto* sep = new QLabel(QStringLiteral("\u203A"));
-        sep->setStyleSheet(QString("color:%1;font-size:12px;background:transparent;").arg(colors::TEXT_TERTIARY.get()));
+        sep->setStyleSheet(QString("color:%1;font-size:" + fincept::ui::fs(12) + ";background:transparent;").arg(colors::TEXT_TERTIARY.get()));
 
         auto* name_lbl = new QLabel(cmd.name);
         name_lbl->setStyleSheet(
-            QString("color:%1;font-size:11px;font-family:'Consolas',monospace;background:transparent;")
+            QString("color:%1;font-size:" + fincept::ui::fs(11) + ";font-family:'Consolas',monospace;background:transparent;")
                 .arg(colors::TEXT_SECONDARY.get()));
 
         hl->addWidget(alias_lbl);

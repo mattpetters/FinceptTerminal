@@ -24,7 +24,7 @@ namespace fincept::screens {
 KeyCaptureDialog::KeyCaptureDialog(KeyAction action, const QKeySequence& current, QWidget* parent)
     : QDialog(parent), action_(action), current_(current) {
     setWindowTitle(tr("Rebind: %1").arg(KeyConfigManager::instance().display_name(action)));
-    setFixedSize(ui::scaled_px(360), ui::scaled_px(200));
+    setFixedSize(fincept::ui::scaled_px(360), fincept::ui::scaled_px(200));
     setModal(true);
 
     auto* layout = new QVBoxLayout(this);
@@ -38,7 +38,7 @@ KeyCaptureDialog::KeyCaptureDialog(KeyAction action, const QKeySequence& current
     hint_label_->setStyleSheet(QString("color:%1;font-weight:bold;").arg(ui::colors::TEXT_PRIMARY()));
 
     captured_label_ = new QLabel;
-    captured_label_->setStyleSheet(QString("color:%1;font-size:16px;font-weight:700;").arg(ui::colors::AMBER()));
+    captured_label_->setStyleSheet(QString("color:%1;font-size:" + fincept::ui::fs(16) + ";font-weight:700;").arg(ui::colors::AMBER()));
     captured_label_->setAlignment(Qt::AlignCenter);
 
     conflict_label_ = new QLabel;
@@ -234,7 +234,7 @@ QWidget* KeybindingsSection::build_group(const QString& group_name, const QList<
         key_lbl->setAlignment(Qt::AlignRight | Qt::AlignVCenter);
 
         auto* reset_btn = new QPushButton(tr("Reset"));
-        reset_btn->setFixedSize(ui::scaled_px(56), ui::scaled_px(24));
+        reset_btn->setFixedSize(fincept::ui::scaled_px(56), fincept::ui::scaled_px(24));
         reset_btn->setStyleSheet(QString("QPushButton{background:%1;color:%2;border:1px solid %3;}"
                                          "QPushButton:hover{background:%4;}")
                                      .arg(ui::colors::BG_RAISED(), ui::colors::TEXT_SECONDARY(),

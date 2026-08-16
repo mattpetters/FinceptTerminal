@@ -138,11 +138,11 @@ OptionChainTable::OptionChainTable(QWidget* parent) : QTableView(parent) {
     });
 
     setStyleSheet(
-        QStringLiteral(
+        QString(
             "QTableView { background:%1; color:%2; border:1px solid %3; gridline-color:%3; "
             "selection-background-color:%4; }"
             "QHeaderView::section { background:%5; color:%6; border:none; border-bottom:1px solid %3; padding:4px 6px; "
-            "                       font-size:9px; font-weight:700; letter-spacing:0.4px; }"
+            "                       font-size:" + fincept::ui::fs(9) + "; font-weight:700; letter-spacing:0.4px; }"
             "QTableView::item { padding:0; }")
             .arg(colors::BG_BASE(), colors::TEXT_PRIMARY(), colors::BORDER_DIM(), colors::BG_HOVER(),
                  colors::BG_RAISED(), colors::TEXT_SECONDARY()));

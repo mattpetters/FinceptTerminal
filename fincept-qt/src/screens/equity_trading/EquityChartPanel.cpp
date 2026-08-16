@@ -28,7 +28,7 @@ EquityChartPanel::EquityChartPanel(QWidget* parent) : QWidget(parent) {
     // A QWebEngineView has a near-zero size hint until its page loads, so give
     // the panel a real minimum + expanding policy; otherwise the splitter
     // starves it and the bottom panel takes the whole center column.
-    setMinimumHeight(ui::scaled_px(200));
+    setMinimumHeight(fincept::ui::scaled_px(200));
     setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Expanding);
 
     auto* root = new QVBoxLayout(this);
@@ -74,13 +74,13 @@ void EquityChartPanel::build_kline_ui() {
     h->setSpacing(4);
 
     const QString inactive = QString("QPushButton{background:transparent;color:%1;border:1px solid %2;"
-                                     "border-radius:2px;padding:2px 9px;font-size:11px;font-weight:700;"
+                                     "border-radius:2px;padding:2px 9px;font-size:" + fincept::ui::fs(11) + ";font-weight:700;"
                                      "font-family:'Consolas',monospace;}"
                                      "QPushButton:hover{border-color:%3;color:%4;}")
                                  .arg(fincept::ui::colors::TEXT_SECONDARY(), fincept::ui::colors::BORDER_DIM(),
                                       fincept::ui::colors::AMBER(), fincept::ui::colors::TEXT_PRIMARY());
     const QString active = QString("QPushButton{background:%1;color:%2;border:1px solid %1;border-radius:2px;"
-                                   "padding:2px 9px;font-size:11px;font-weight:700;font-family:'Consolas',monospace;}")
+                                   "padding:2px 9px;font-size:" + fincept::ui::fs(11) + ";font-weight:700;font-family:'Consolas',monospace;}")
                                .arg(fincept::ui::colors::AMBER(), fincept::ui::colors::BG_BASE());
 
     for (int i = 0; i < 6; ++i) {

@@ -39,7 +39,7 @@ QChartView* make_chart_view(QChart* chart) {
     chart->setMargins(QMargins(4, 4, 4, 4));
     auto* view = new QChartView(chart);
     view->setRenderHint(QPainter::Antialiasing);
-    view->setMinimumHeight(ui::scaled_px(150));
+    view->setMinimumHeight(fincept::ui::scaled_px(150));
     return view;
 }
 
@@ -61,7 +61,7 @@ BacktestReportPanel::BacktestReportPanel(QWidget* parent) : QWidget(parent) {
     placeholder_->setObjectName(QStringLiteral("builderChartLabel"));
     placeholder_->setAlignment(Qt::AlignCenter);
     placeholder_->setWordWrap(true);
-    placeholder_->setMinimumHeight(ui::scaled_px(120));
+    placeholder_->setMinimumHeight(fincept::ui::scaled_px(120));
     root->addWidget(placeholder_);
 
     body_ = new QWidget(this);
@@ -261,26 +261,26 @@ void BacktestReportPanel::populate_heatmap(const QJsonObject& payload) {
     for (int m = 0; m < 12; ++m) {
         auto* h = new QLabel(QString::fromLatin1(mlabels[m]));
         h->setAlignment(Qt::AlignCenter);
-        h->setStyleSheet(QStringLiteral("color:#9CA3AF;font-size:8px;"));
+        h->setStyleSheet(QString("color:#9CA3AF;font-size:" + fincept::ui::fs(8) + ";"));
         heatmap_grid_->addWidget(h, 0, m + 1);
     }
 
     int row = 1;
     for (auto y = by_year.constBegin(); y != by_year.constEnd(); ++y, ++row) {
         auto* yl = new QLabel(QString::number(y.key()));
-        yl->setStyleSheet(QStringLiteral("color:#9CA3AF;font-size:8px;"));
+        yl->setStyleSheet(QString("color:#9CA3AF;font-size:" + fincept::ui::fs(8) + ";"));
         heatmap_grid_->addWidget(yl, row, 0);
         for (int m = 1; m <= 12; ++m) {
             auto* cell = new QLabel();
             cell->setAlignment(Qt::AlignCenter);
-            cell->setFixedHeight(ui::scaled_px(18));
-            cell->setMinimumWidth(ui::scaled_px(32));
+            cell->setFixedHeight(fincept::ui::scaled_px(18));
+            cell->setMinimumWidth(fincept::ui::scaled_px(32));
             if (y.value().contains(m)) {
                 const double r = y.value().value(m);
                 cell->setText(QString::number(r, 'f', 1));
                 QColor c(r >= 0 ? "#16A34A" : "#DC2626");
                 c.setAlphaF(std::min(0.85, 0.15 + std::abs(r) / 20.0));
-                cell->setStyleSheet(QStringLiteral("background:%1;color:#E5E7EB;font-size:8px;border-radius:2px;")
+                cell->setStyleSheet(QString("background:%1;color:#E5E7EB;font-size:" + fincept::ui::fs(8) + ";border-radius:2px;")
                                         .arg(c.name(QColor::HexArgb)));
             } else {
                 cell->setStyleSheet(QStringLiteral("background:#161616;border-radius:2px;"));
@@ -309,7 +309,7 @@ QWidget* BacktestReportPanel::build_trades() {
     trades_->setEditTriggers(QAbstractItemView::NoEditTriggers);
     trades_->setSelectionBehavior(QAbstractItemView::SelectRows);
     trades_->horizontalHeader()->setStretchLastSection(true);
-    trades_->setMinimumHeight(ui::scaled_px(160));
+    trades_->setMinimumHeight(fincept::ui::scaled_px(160));
     return trades_;
 }
 

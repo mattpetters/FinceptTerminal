@@ -40,7 +40,7 @@ static QString popup_ss() {
 }
 
 ToolBar::ToolBar(QWidget* parent) : QWidget(parent) {
-    setFixedHeight(ui::scaled_px(32));
+    setFixedHeight(fincept::ui::scaled_px(32));
     auto* hl = new QHBoxLayout(this);
     hl->setContentsMargins(4, 0, 6, 0);
     hl->setSpacing(0);
@@ -55,8 +55,8 @@ ToolBar::ToolBar(QWidget* parent) : QWidget(parent) {
     hl->addWidget(menu_bar_);
 
     command_bar_ = new CommandBar(this);
-    command_bar_->setMinimumWidth(ui::scaled_px(80));
-    command_bar_->setMaximumWidth(ui::scaled_px(240));
+    command_bar_->setMinimumWidth(fincept::ui::scaled_px(80));
+    command_bar_->setMaximumWidth(fincept::ui::scaled_px(240));
     command_bar_->setSizePolicy(QSizePolicy::Preferred, QSizePolicy::Fixed);
     connect(command_bar_, &CommandBar::navigate_to, this, &ToolBar::navigate_to);
     connect(command_bar_, &CommandBar::dock_command, this, &ToolBar::dock_command);
@@ -107,11 +107,11 @@ ToolBar::ToolBar(QWidget* parent) : QWidget(parent) {
     hl->addStretch(0);
 
     user_label_ = mk("---");
-    user_label_->setMaximumWidth(ui::scaled_px(120));
+    user_label_->setMaximumWidth(fincept::ui::scaled_px(120));
     hl->addWidget(user_label_);
     sep();
     credits_label_ = mk("---");
-    credits_label_->setMaximumWidth(ui::scaled_px(100));
+    credits_label_->setMaximumWidth(fincept::ui::scaled_px(100));
     hl->addWidget(credits_label_);
     sep();
     plan_btn_ = new QPushButton("---");
@@ -124,7 +124,7 @@ ToolBar::ToolBar(QWidget* parent) : QWidget(parent) {
     // credits/chat visibility toggles in apply_responsive_layout() index into
     // separators_ by position, so inserting one here would shift them.
     upgrade_btn_ = new QPushButton;
-    upgrade_btn_->setFixedHeight(ui::scaled_px(20));
+    upgrade_btn_->setFixedHeight(fincept::ui::scaled_px(20));
     upgrade_btn_->setCursor(Qt::PointingHandCursor);
     upgrade_btn_->setSizePolicy(QSizePolicy::Fixed, QSizePolicy::Fixed);
     connect(upgrade_btn_, &QPushButton::clicked, this, &ToolBar::upgrade_clicked);
@@ -132,7 +132,7 @@ ToolBar::ToolBar(QWidget* parent) : QWidget(parent) {
     sep();
 
     chat_mode_btn_ = new QPushButton;
-    chat_mode_btn_->setFixedHeight(ui::scaled_px(20));
+    chat_mode_btn_->setFixedHeight(fincept::ui::scaled_px(20));
     chat_mode_btn_->setCursor(Qt::PointingHandCursor);
     chat_mode_btn_->setSizePolicy(QSizePolicy::Fixed, QSizePolicy::Fixed);
     connect(chat_mode_btn_, &QPushButton::clicked, this, &ToolBar::chat_mode_toggled);
@@ -140,7 +140,7 @@ ToolBar::ToolBar(QWidget* parent) : QWidget(parent) {
     sep();
 
     logout_btn_ = new QPushButton;
-    logout_btn_->setFixedHeight(ui::scaled_px(20));
+    logout_btn_->setFixedHeight(fincept::ui::scaled_px(20));
     logout_btn_->setCursor(Qt::PointingHandCursor);
     logout_btn_->setSizePolicy(QSizePolicy::Fixed, QSizePolicy::Fixed);
     connect(logout_btn_, &QPushButton::clicked, this, &ToolBar::logout_clicked);

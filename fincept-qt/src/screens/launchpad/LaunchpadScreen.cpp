@@ -96,7 +96,7 @@ LaunchpadScreen* LaunchpadScreen::instance() {
 
 LaunchpadScreen::LaunchpadScreen(QWidget* parent) : QMainWindow(parent) {
     setWindowTitle(tr("Fincept Launchpad"));
-    setMinimumSize(ui::scaled_px(480), ui::scaled_px(320));
+    setMinimumSize(fincept::ui::scaled_px(480), fincept::ui::scaled_px(320));
     resize(480, 320);
 
     auto* central = new QWidget(this);
@@ -135,7 +135,7 @@ LaunchpadScreen::LaunchpadScreen(QWidget* parent) : QMainWindow(parent) {
     // One click restores the most-recent saved or auto-snapshot layout.
     // Hidden when nothing restorable exists (first run / fresh profile).
     btn_continue_ = new QPushButton;
-    btn_continue_->setMinimumHeight(ui::scaled_px(48));
+    btn_continue_->setMinimumHeight(fincept::ui::scaled_px(48));
     btn_continue_->setObjectName("launchpadContinueBtn");
     btn_continue_->setStyleSheet(lp_primary_btn_ss());
     connect(btn_continue_, &QPushButton::clicked, this, &LaunchpadScreen::on_continue);
@@ -150,13 +150,13 @@ LaunchpadScreen::LaunchpadScreen(QWidget* parent) : QMainWindow(parent) {
                  ui::colors::BG_HOVER(), ui::colors::TEXT_PRIMARY(), ui::colors::TEXT_DIM());
 
     btn_new_window_ = new QPushButton;
-    btn_new_window_->setMinimumHeight(ui::scaled_px(36));
+    btn_new_window_->setMinimumHeight(fincept::ui::scaled_px(36));
     btn_new_window_->setStyleSheet(secondary_ss);
     connect(btn_new_window_, &QPushButton::clicked, this, &LaunchpadScreen::on_new_window);
     vl->addWidget(btn_new_window_);
 
     btn_open_layout_ = new QPushButton;
-    btn_open_layout_->setMinimumHeight(ui::scaled_px(36));
+    btn_open_layout_->setMinimumHeight(fincept::ui::scaled_px(36));
     btn_open_layout_->setStyleSheet(secondary_ss);
     // Enabled state is driven by refresh_recent_layouts() based on whether
     // any saved layouts exist.
@@ -165,7 +165,7 @@ LaunchpadScreen::LaunchpadScreen(QWidget* parent) : QMainWindow(parent) {
     vl->addWidget(btn_open_layout_);
 
     btn_switch_profile_ = new QPushButton;
-    btn_switch_profile_->setMinimumHeight(ui::scaled_px(36));
+    btn_switch_profile_->setMinimumHeight(fincept::ui::scaled_px(36));
     btn_switch_profile_->setStyleSheet(secondary_ss);
     connect(btn_switch_profile_, &QPushButton::clicked, this, &LaunchpadScreen::on_switch_profile);
     vl->addWidget(btn_switch_profile_);
@@ -229,7 +229,7 @@ LaunchpadScreen::LaunchpadScreen(QWidget* parent) : QMainWindow(parent) {
         const auto& p = personas[i];
         auto* card = new QPushButton;
         card->setText(QString("%1\n\n%2").arg(p.display_name, p.description));
-        card->setMinimumHeight(ui::scaled_px(80));
+        card->setMinimumHeight(fincept::ui::scaled_px(80));
         card->setStyleSheet(lp_card_ss());
         card->setAccessibleName(p.display_name);
         card->setAccessibleDescription(p.description);

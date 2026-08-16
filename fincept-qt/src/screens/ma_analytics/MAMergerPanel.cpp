@@ -41,7 +41,7 @@ QWidget* MAModulePanel::build_merger_panel() {
     ad_vl->setSpacing(8);
 
     auto* sec_acq = new QLabel(tr("ACQUIRER"), ad);
-    sec_acq->setStyleSheet(QString("color:%1; font-size:9px; font-weight:700; font-family:%2;"
+    sec_acq->setStyleSheet(QString("color:%1; font-size:" + fincept::ui::fs(9) + "; font-weight:700; font-family:%2;"
                                    "letter-spacing:1px;")
                                .arg(module_.color.name())
                                .arg(ui::fonts::DATA_FAMILY));

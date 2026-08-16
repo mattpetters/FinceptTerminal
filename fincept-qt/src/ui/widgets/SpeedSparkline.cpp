@@ -12,7 +12,7 @@ namespace fincept::ui {
 
 SpeedSparkline::SpeedSparkline(QWidget* parent) : QWidget(parent) {
     setAttribute(Qt::WA_OpaquePaintEvent, false);
-    setMinimumSize(ui::scaled_px(80), ui::scaled_px(18));
+    setMinimumSize(fincept::ui::scaled_px(80), fincept::ui::scaled_px(18));
 }
 
 void SpeedSparkline::set_line_color(const QColor& c) {

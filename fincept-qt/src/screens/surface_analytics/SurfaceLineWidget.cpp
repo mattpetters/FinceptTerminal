@@ -16,7 +16,7 @@ namespace fincept::surface {
 using namespace fincept::ui;
 
 SurfaceLineWidget::SurfaceLineWidget(QWidget* parent) : QWidget(parent) {
-    setMinimumSize(ui::scaled_px(320), ui::scaled_px(240));
+    setMinimumSize(fincept::ui::scaled_px(320), fincept::ui::scaled_px(240));
     setAttribute(Qt::WA_OpaquePaintEvent);
 }
 

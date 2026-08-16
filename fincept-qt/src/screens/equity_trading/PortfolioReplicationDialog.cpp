@@ -35,7 +35,7 @@ QString fmt_money(double v) {
 
 PortfolioReplicationDialog::PortfolioReplicationDialog(QWidget* parent) : QDialog(parent) {
     setWindowTitle(tr("Replicate Portfolio → Paper"));
-    setMinimumSize(ui::scaled_px(820), ui::scaled_px(560));
+    setMinimumSize(fincept::ui::scaled_px(820), fincept::ui::scaled_px(560));
 
     auto* root = new QVBoxLayout(this);
 

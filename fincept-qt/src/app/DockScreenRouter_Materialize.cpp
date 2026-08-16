@@ -65,7 +65,7 @@ ads::CDockWidget* DockScreenRouter::create_dock_widget(const QString& id) {
     // Use dock-widget minimum size (not content size) so screens with large
     // internal canvases (like DashboardCanvas) don't prevent side-by-side splits.
     dw->setMinimumSizeHintMode(ads::CDockWidget::MinimumSizeHintFromDockWidget);
-    dw->setMinimumWidth(ui::scaled_px(200));
+    dw->setMinimumWidth(fincept::ui::scaled_px(200));
 
     // Register the dock widget early so attach_group_badge_to_tab() (called
     // from wrap_with_group_badge below) can resolve the tab via dock_widgets_.
@@ -127,7 +127,7 @@ ads::CDockWidget* DockScreenRouter::create_dock_widget(const QString& id) {
         placeholder->setAutoFillBackground(true);
         auto* lbl = new QLabel(title_for_id(id));
         lbl->setAlignment(Qt::AlignCenter);
-        lbl->setStyleSheet(QString("color:%1;font-size:14px;font-weight:500;").arg(QString(ui::colors::TEXT_DIM())));
+        lbl->setStyleSheet(QString("color:%1;font-size:" + fincept::ui::fs(14) + ";font-weight:500;").arg(QString(ui::colors::TEXT_DIM())));
         auto* vl = new QVBoxLayout(placeholder);
         vl->addWidget(lbl);
         dw->setWidget(placeholder);

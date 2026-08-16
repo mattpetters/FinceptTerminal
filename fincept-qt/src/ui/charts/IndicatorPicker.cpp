@@ -15,7 +15,7 @@ namespace fincept::ui {
 
 IndicatorPicker::IndicatorPicker(ChartOverlayManager* mgr, QWidget* parent) : QWidget(parent), mgr_(mgr) {
     setObjectName("indicatorPicker");
-    setFixedHeight(ui::scaled_px(28));
+    setFixedHeight(fincept::ui::scaled_px(28));
 
     auto* layout = new QHBoxLayout(this);
     layout->setContentsMargins(8, 0, 8, 0);
@@ -23,7 +23,7 @@ IndicatorPicker::IndicatorPicker(ChartOverlayManager* mgr, QWidget* parent) : QW
 
     add_btn_ = new QPushButton(tr("+ Indicator"));
     add_btn_->setObjectName("indicatorAddBtn");
-    add_btn_->setFixedHeight(ui::scaled_px(22));
+    add_btn_->setFixedHeight(fincept::ui::scaled_px(22));
     add_btn_->setCursor(Qt::PointingHandCursor);
     connect(add_btn_, &QPushButton::clicked, this, &IndicatorPicker::build_menu);
     layout->addWidget(add_btn_);
@@ -81,7 +81,7 @@ void IndicatorPicker::build_menu() {
 void IndicatorPicker::add_chip(const QString& id, const QString& name) {
     auto* chip = new QPushButton(name + QStringLiteral("  ×"), chip_container_);
     chip->setObjectName("indicatorChip");
-    chip->setFixedHeight(ui::scaled_px(20));
+    chip->setFixedHeight(fincept::ui::scaled_px(20));
     chip->setCursor(Qt::PointingHandCursor);
     chip->setProperty("layerId", id);
     connect(chip, &QPushButton::clicked, this, [this, id]() { emit indicator_removed(id); });

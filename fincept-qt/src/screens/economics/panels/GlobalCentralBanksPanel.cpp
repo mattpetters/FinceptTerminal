@@ -257,15 +257,15 @@ void GlobalCentralBanksPanel::build_controls(QHBoxLayout* thl) {
     bank_combo_ = new QComboBox;
     for (const auto& b : kBanks)
         bank_combo_->addItem(b.label);
-    bank_combo_->setFixedHeight(ui::scaled_px(26));
-    bank_combo_->setMinimumWidth(ui::scaled_px(230));
+    bank_combo_->setFixedHeight(fincept::ui::scaled_px(26));
+    bank_combo_->setMinimumWidth(fincept::ui::scaled_px(230));
 
     series_lbl_ = new QLabel(tr("SERIES"));
     series_lbl_->setStyleSheet(ctrl_label_style());
 
     series_combo_ = new QComboBox;
-    series_combo_->setFixedHeight(ui::scaled_px(26));
-    series_combo_->setMinimumWidth(ui::scaled_px(200));
+    series_combo_->setFixedHeight(fincept::ui::scaled_px(26));
+    series_combo_->setMinimumWidth(fincept::ui::scaled_px(200));
 
     // Populate series for the initial bank
     update_series_for_bank(0);
