@@ -106,6 +106,7 @@
 #include "trading/replication/PortfolioReplicationSelftest.h"
 #include "ui/notifications/DesktopNotifier.h"
 #include "ui/tables/LiveTableSelftest.h"
+#include "ui/tables/ColumnScaleSelftest.h"
 #include "ui/theme/Theme.h"
 #include "ui/theme/ThemeManager.h"
 #include "ui/widgets/EnterprisePromo.h"
@@ -1091,6 +1092,7 @@ int main(int argc, char* argv[]) {
         {"--selftest-feeds", &fincept::feeds::run_feed_selftest},
         {"--selftest-dock-layout", &fincept::layout::run_dock_layout_selftest},
         {"--selftest-live-table", &fincept::ui::run_live_table_selftest},
+        {"--selftest-column-scale", &fincept::ui::run_column_scale_selftest},
         {"--selftest-fno-algo", &fincept::algo::fno::run_fno_algo_selftest},
         {"--selftest-universe-scan", &fincept::algo::run_universe_scan_selftest},
         {"--selftest-paper", &fincept::trading::run_paper_trading_selftest},

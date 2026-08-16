@@ -1493,6 +1493,7 @@ set(UI_SOURCES
     # only TU that includes them, so it is their compile check — a header with
     # no includer is never compiled and can rot unnoticed.
     src/ui/tables/LiveTableSelftest.cpp
+    src/ui/tables/ColumnScaleSelftest.cpp
     src/ui/charts/ChartFactory.cpp
     src/ui/charts/ChartIndicators.cpp
     src/ui/charts/OverlayLayer.cpp
