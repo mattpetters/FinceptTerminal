@@ -47,8 +47,10 @@ Known gaps vs. the vendor feed
   week, and FEDFUNDS belongs to H.15, which publishes each business day.
   ``is_event_cadence`` rejects both; meeting dates need another source.
 
-``revised_from`` IS reachable, via ALFRED vintages
-(``realtime_start``/``realtime_end`` on observations) — not wired up yet.
+``revised_from`` IS populated, from ALFRED vintages: observations are
+fetched across all realtime windows, and the previous period rendered from
+its second-newest vintage is compared against its current one. Where the
+two differ, the figure was restated and the old reading is reported.
 """
 
 import json
@@ -390,8 +392,14 @@ def build_event(spec: Dict[str, Any], meta: Dict[str, Any], observations: List[D
     at or before today the newest observation is the actual and the split
     shifts by one.
     """
-    values = [o.get("value", "") for o in observations if o.get("value") not in (".", "", None)]
-    obs_dates = [o.get("date", "") for o in observations if o.get("value") not in (".", "", None)]
+    current_obs, prior_obs = split_vintages(observations)
+
+    def usable(rows):
+        return ([o["value"] for o in rows if o.get("value") not in (".", "", None)],
+                [o["date"] for o in rows if o.get("value") not in (".", "", None)])
+
+    values, obs_dates = usable(current_obs)
+    prior_values, _ = usable(prior_obs)
 
     rd = _parse(release_date)
     released = rd is not None and rd <= today
@@ -406,13 +414,19 @@ def build_event(spec: Dict[str, Any], meta: Dict[str, Any], observations: List[D
     if released:
         actual = format_value(values, transform, unit, scale)
         previous = format_value(values[1:], transform, unit, scale)
+        prior_previous = format_value(prior_values[1:], transform, unit, scale)
         ref_src = newest
     else:
         actual = ""
         previous = format_value(values, transform, unit, scale)
+        prior_previous = format_value(prior_values, transform, unit, scale)
         # Nothing has printed, so the row is about the period *after* the
         # newest observation — see advance_period().
         ref_src = advance_period(newest, freq) if newest else ""
+
+    # Only a genuine restatement is worth a column. When nothing was revised
+    # the two renderings are identical and this stays empty ("--").
+    revised_from = prior_previous if prior_previous and prior_previous != previous else ""
 
     series_id = spec["series"]
     return {
@@ -427,7 +441,7 @@ def build_event(spec: Dict[str, Any], meta: Dict[str, Any], observations: List[D
         "forecast": "",
         "consensus": "",
         "previous": previous,
-        "revised_from": "",
+        "revised_from": revised_from,
         "sentiment": "",
         "symbol": series_id,
         "importance": int(spec.get("importance", 1)),
@@ -495,16 +509,61 @@ def fetch_release_dates(release_id: int, today: date, ahead_days: int, back_days
     return {"dates": [d.get("date", "") for d in r.get("release_dates", [])]}
 
 
-def fetch_observations(series_id: str) -> Dict:
-    # 14 rows: yoy needs the value 12 periods back, plus one for the
-    # previous-period yoy when the release has already printed.
+def fetch_observations(series_id: str, today: Optional[date] = None) -> Dict:
+    """Observations including every vintage (i.e. ALFRED, not just FRED).
+
+    The wide realtime window is what makes `revised_from` possible: without
+    it FRED collapses each observation to its current value and the fact
+    that June payrolls were restated from 158,984 to 158,881 is invisible.
+
+    Four years of history at up to a handful of vintages each fits well
+    inside the row limit, and yoy only needs to reach 13 periods back.
+    """
+    today = today or date.today()
     r = fred_get(
         "series/observations",
-        {"series_id": series_id, "sort_order": "desc", "limit": 14},
+        {
+            "series_id": series_id,
+            "realtime_start": "1776-07-04",  # FRED's own "beginning of time"
+            "realtime_end": "9999-12-31",
+            "observation_start": (today - timedelta(days=4 * 365)).isoformat(),
+            "sort_order": "desc",
+            "limit": 400,
+        },
     )
     if "error" in r:
         return r
     return {"observations": r.get("observations", [])}
+
+
+def split_vintages(observations: List[Dict[str, str]]):
+    """Split an all-vintages response into current and pre-revision series.
+
+    ALFRED returns one row per (observation date, vintage). Grouping by
+    observation date and taking the newest vintage reproduces exactly what
+    a plain FRED query returns; taking the second-newest reconstructs what
+    the number looked like before its most recent restatement.
+
+    Both are returned descending by observation date, the order every
+    transform in this module expects.
+    """
+    by_date: Dict[str, List[Dict[str, str]]] = {}
+    for o in observations:
+        d = o.get("date", "")
+        if not d:
+            continue
+        by_date.setdefault(d, []).append(o)
+
+    current: List[Dict[str, str]] = []
+    prior: List[Dict[str, str]] = []
+    for d in sorted(by_date, reverse=True):
+        vintages = sorted(by_date[d], key=lambda o: o.get("realtime_start", ""))
+        current.append({"date": d, "value": vintages[-1].get("value", "")})
+        # No second vintage means the figure has never been revised, so its
+        # pre-revision value is itself.
+        older = vintages[-2] if len(vintages) >= 2 else vintages[-1]
+        prior.append({"date": d, "value": older.get("value", "")})
+    return current, prior
 
 
 def build_calendar(ahead_days: int = 30, back_days: int = 3, limit: int = 25) -> Dict:

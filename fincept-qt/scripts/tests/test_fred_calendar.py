@@ -306,6 +306,86 @@ def test_build_event_survives_no_observations():
     assert WIDGET_FIELDS.issubset(ev.keys())
 
 
+# ── split_vintages / revised_from ─────────────────────────────────────────
+
+
+# Real ALFRED shape, taken from a live PAYEMS response: June 2026 was
+# restated from 158,984 down to 158,881 by the August release.
+PAYEMS_VINTAGES = [
+    {"date": "2026-07-01", "realtime_start": "2026-08-07", "realtime_end": "9999-12-31", "value": "158858"},
+    {"date": "2026-06-01", "realtime_start": "2026-07-02", "realtime_end": "2026-08-06", "value": "158984"},
+    {"date": "2026-06-01", "realtime_start": "2026-08-07", "realtime_end": "9999-12-31", "value": "158881"},
+    {"date": "2026-05-01", "realtime_start": "2026-06-05", "realtime_end": "2026-07-01", "value": "159001"},
+    {"date": "2026-05-01", "realtime_start": "2026-08-07", "realtime_end": "9999-12-31", "value": "158861"},
+]
+
+
+def test_split_vintages_current_matches_a_plain_fred_query():
+    # The newest vintage per observation date is exactly what FRED returns
+    # without realtime params — this must not change existing behaviour.
+    current, _ = fc.split_vintages(PAYEMS_VINTAGES)
+    assert [(o["date"], o["value"]) for o in current] == [
+        ("2026-07-01", "158858"),
+        ("2026-06-01", "158881"),
+        ("2026-05-01", "158861"),
+    ]
+
+
+def test_split_vintages_prior_reconstructs_the_pre_revision_reading():
+    _, prior = fc.split_vintages(PAYEMS_VINTAGES)
+    assert [(o["date"], o["value"]) for o in prior] == [
+        ("2026-07-01", "158858"),  # never revised — its own value
+        ("2026-06-01", "158984"),  # the reading before the August restatement
+        ("2026-05-01", "159001"),
+    ]
+
+
+def test_split_vintages_is_descending_by_observation_date():
+    current, prior = fc.split_vintages(PAYEMS_VINTAGES)
+    dates = [o["date"] for o in current]
+    assert dates == sorted(dates, reverse=True)
+    assert [o["date"] for o in prior] == dates
+
+
+def test_split_vintages_handles_an_unrevised_series():
+    obs = [{"date": "2026-07-01", "realtime_start": "2026-08-07", "value": "4.2"}]
+    current, prior = fc.split_vintages(obs)
+    assert current == prior
+
+
+def test_split_vintages_ignores_rows_without_a_date():
+    current, _ = fc.split_vintages([{"value": "1"}] + PAYEMS_VINTAGES)
+    assert len(current) == 3
+
+
+def test_revised_from_reports_the_restated_previous_print():
+    # Payrolls print the month-over-month change, so the revision must be
+    # rendered through the same transform, not as a raw level.
+    spec = {"series": "PAYEMS", "event": "Non Farm Payrolls", "category": "Labour",
+            "importance": 3, "transform": "chg", "unit": "K", "scale": 1.0}
+    meta = {"frequency_short": "M", "release_name": "Employment Situation"}
+    ev = fc.build_event(spec, meta, PAYEMS_VINTAGES, "2026-09-04", TODAY)
+    # Current: 158858 - 158881 = -23K. Pre-revision: 158858 - 158984 = -126K.
+    assert ev["previous"] == "-23K"
+    assert ev["revised_from"] == "-126K"
+
+
+def test_revised_from_is_empty_when_nothing_was_restated():
+    ev = fc.build_event(SPEC, META, OBS, "2026-09-04", TODAY)
+    assert ev["revised_from"] == ""
+
+
+def test_observations_request_spans_every_vintage(stub):
+    # Without the wide realtime window FRED collapses each observation to
+    # its current value and revisions become invisible.
+    fc.build_calendar()
+    obs_calls = [p for e, p in stub.calls if e == "series/observations"]
+    assert obs_calls
+    for p in obs_calls:
+        assert p["realtime_start"] == "1776-07-04"
+        assert p["realtime_end"] == "9999-12-31"
+
+
 # ── sort_events ───────────────────────────────────────────────────────────
 
 

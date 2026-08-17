@@ -6,6 +6,7 @@
 #include "screens/settings/SettingsRowHelpers.h"
 #include "screens/settings/SettingsStyles.h"
 #include "core/config/CreditGuard.h"
+#include "services/economics/FredCalendarService.h"
 #include "storage/repositories/SettingsRepository.h"
 #include "ui/theme/Theme.h"
 #include "ui/theme/ThemeManager.h"
@@ -251,6 +252,28 @@ void AppearanceSection::build_ui() {
     connect(credit_spend_toggle_, &QCheckBox::toggled, this,
             [](bool on) { fincept::CreditGuard::set_allowed(on); });
 
+    // Sits next to the credit toggle because it is the same decision: the
+    // vendor calendar is one of the endpoints that bills per refresh.
+    // Values are stable keys, not the display text, so relabelling or
+    // translating the entries cannot silently change the stored setting.
+    calendar_source_ = new QComboBox;
+    calendar_source_->addItem(tr("FRED — free"), QStringLiteral("fred"));
+    calendar_source_->addItem(tr("Fincept — uses credits"), QStringLiteral("fincept"));
+    calendar_source_->setStyleSheet(combo_ss());
+    calendar_source_->setAccessibleName(tr("Economic calendar source"));
+    auto* calendar_row =
+        make_row(tr("Economic Calendar"), calendar_source_,
+                 tr("Where upcoming releases come from. FRED is free and unmetered but has no "
+                    "consensus forecasts. Takes effect at next launch."));
+    capture_row_labels(calendar_row, &calendar_source_label_, &calendar_source_desc_);
+    vl->addWidget(calendar_row);
+
+    connect(calendar_source_, &QComboBox::currentIndexChanged, this, [this](int idx) {
+        if (idx < 0)
+            return;
+        fincept::services::FredCalendarService::set_source(calendar_source_->itemData(idx).toString());
+    });
+
     animations_toggle_ = new QCheckBox(tr("Enable Animations"));
     animations_toggle_->setChecked(true);
     animations_toggle_->setStyleSheet(check_ss());
@@ -382,6 +405,13 @@ void AppearanceSection::reload() {
     load_check(ticker_bar_toggle_, "appearance.show_ticker_bar", true);
     load_check(animations_toggle_, "appearance.animations", true);
     load_check(credit_spend_toggle_, fincept::CreditGuard::setting_key(), false);
+
+    // Matched on itemData, not display text — see the combo's construction.
+    if (calendar_source_) {
+        const QSignalBlocker block(calendar_source_);
+        const int idx = calendar_source_->findData(fincept::services::FredCalendarService::source());
+        calendar_source_->setCurrentIndex(idx >= 0 ? idx : 0);
+    }
 
     setProperty(kAppearanceReadFailedProp, read_failed);
     if (save_btn_) {

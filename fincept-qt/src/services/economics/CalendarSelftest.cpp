@@ -52,6 +52,34 @@ int run_calendar_selftest() {
     out << "source setting  : " << FredCalendarService::source() << "\n";
     out << "topic           : " << topic << "\n";
 
+    // Round-trip the source setting the Settings combo writes to, then put
+    // it back. main() picks the producer from this, so a silent read/write
+    // failure here would quietly re-enable the metered endpoint.
+    int failures = 0;
+    {
+        const QString original = FredCalendarService::source();
+
+        FredCalendarService::set_source(QStringLiteral("fincept"));
+        if (!FredCalendarService::vendor_source_selected()) {
+            out << "FAILED — source setting did not round-trip to \"fincept\"\n";
+            ++failures;
+        }
+        FredCalendarService::set_source(QStringLiteral("fred"));
+        if (FredCalendarService::vendor_source_selected()) {
+            out << "FAILED — source setting did not round-trip back to \"fred\"\n";
+            ++failures;
+        }
+        // An empty or unwritten value must resolve to the free source, not
+        // the billed one — same default-safe rule as CreditGuard.
+        FredCalendarService::set_source(QString());
+        if (FredCalendarService::source() != QLatin1String("fred")) {
+            out << "FAILED — an empty source setting does not fall back to FRED\n";
+            ++failures;
+        }
+
+        FredCalendarService::set_source(original);
+    }
+
     auto& hub = datahub::DataHub::instance();
     FredCalendarService::instance().ensure_registered_with_hub();
 
@@ -100,7 +128,6 @@ int run_calendar_selftest() {
     }
 
     // ── Schema ────────────────────────────────────────────────────────────
-    int failures = 0;
     QSet<QString> missing;
     int bad_importance = 0;
     for (const auto& v : events) {
@@ -146,8 +173,14 @@ int run_calendar_selftest() {
                            .arg(lbl->fontMetrics().horizontalAdvance(lbl->text()))
                            .arg(lbl->width());
 
+    int revised = 0;
+    for (const auto& v : events)
+        if (!v.toObject().value(QStringLiteral("revised_from")).toString().isEmpty())
+            ++revised;
+
     out << "events          : " << events.size() << "\n";
     out << "labels rendered : " << labels.size() << "\n";
+    out << "with a revision : " << revised << "  (ALFRED vintages; shown in the row tooltip)\n";
 
     // A populated calendar paints roughly nine labels per row plus a header
     // row. Far fewer means the widget showed a status message ("No events
