@@ -58,6 +58,8 @@
 #include "services/cloud/WorkflowCloudAdapter.h"
 #include "services/dbnomics/DBnomicsService.h"
 #include "services/economics/EconomicsService.h"
+#include "services/economics/CalendarSelftest.h"
+#include "services/economics/FredCalendarService.h"
 #include "services/economics/MacroCalendarService.h"
 #include "services/feeds/FeedSelfTest.h"
 #include "services/forum/ForumService.h"
@@ -415,7 +417,14 @@ int main(int argc, char* argv[]) {
     // perceived latency drops without changing functional behavior.
     fincept::services::NewsService::instance().ensure_registered_with_hub();
     fincept::services::EconomicsService::instance().ensure_registered_with_hub();
-    fincept::services::MacroCalendarService::instance().ensure_registered_with_hub();
+    // Exactly one calendar producer owns `econ:calendar:upcoming`. Both
+    // publish the same schema; FRED is free and is the default. Registering
+    // both would leave DataHub::rebuild_pattern_index() to pick between two
+    // equal-length prefixes, which it has no tiebreak for.
+    if (fincept::services::FredCalendarService::vendor_source_selected())
+        fincept::services::MacroCalendarService::instance().ensure_registered_with_hub();
+    else
+        fincept::services::FredCalendarService::instance().ensure_registered_with_hub();
     fincept::trading::DataStreamManager::instance().ensure_registered_with_hub();
     fincept::services::geo::GeopoliticsService::instance().ensure_registered_with_hub();
     fincept::services::maritime::MaritimeService::instance().ensure_registered_with_hub();
@@ -460,7 +469,7 @@ int main(int argc, char* argv[]) {
 
         // Non-quote topics used by the default template.
         topics.append(QStringLiteral("news:general"));
-        topics.append(QStringLiteral("econ:fincept:upcoming_events"));
+        topics.append(QString::fromLatin1(fincept::services::FredCalendarService::topic()));
 
         // De-duplicate (several add_quotes calls overlap on common symbols).
         topics.removeDuplicates();
@@ -1093,6 +1102,7 @@ int main(int argc, char* argv[]) {
         {"--selftest-dock-layout", &fincept::layout::run_dock_layout_selftest},
         {"--selftest-live-table", &fincept::ui::run_live_table_selftest},
         {"--selftest-column-scale", &fincept::ui::run_column_scale_selftest},
+        {"--selftest-calendar", &fincept::services::run_calendar_selftest},
         {"--selftest-fno-algo", &fincept::algo::fno::run_fno_algo_selftest},
         {"--selftest-universe-scan", &fincept::algo::run_universe_scan_selftest},
         {"--selftest-paper", &fincept::trading::run_paper_trading_selftest},

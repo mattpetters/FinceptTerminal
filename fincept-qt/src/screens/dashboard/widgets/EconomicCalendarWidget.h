@@ -11,8 +11,11 @@
 namespace fincept::screens::widgets {
 
 /// Economic Calendar Widget — consumes the DataHub topic
-/// `econ:fincept:upcoming_events` (HTTP-backed by `MacroCalendarService`).
-/// All cadence is owned by the hub scheduler.
+/// `econ:calendar:upcoming`, filled by whichever producer is configured:
+/// `FredCalendarService` (free, the default) or `MacroCalendarService`
+/// (the metered vendor endpoint). Both publish the identical schema, so
+/// this widget is source-agnostic. All cadence is owned by the hub
+/// scheduler.
 class EconomicCalendarWidget : public BaseWidget {
     Q_OBJECT
   public:

@@ -1350,6 +1350,8 @@ set(SERVICE_SOURCES
     src/services/quantlib/QuantLibClient.cpp
     src/services/economics/EconomicsService.cpp
     src/services/economics/MacroCalendarService.cpp
+    src/services/economics/FredCalendarService.cpp
+    src/services/economics/CalendarSelftest.cpp
     # AgentService is split across multiple files; see AgentService.cpp header.
     src/services/agents/AgentService.cpp
     src/services/agents/AgentService_Discovery.cpp

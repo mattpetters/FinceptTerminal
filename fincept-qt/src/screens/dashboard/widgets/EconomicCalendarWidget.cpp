@@ -8,7 +8,7 @@
 #include <QJsonObject>
 
 namespace {
-constexpr const char* kTopic = "econ:fincept:upcoming_events";
+constexpr const char* kTopic = "econ:calendar:upcoming";
 
 // Fixed column widths so header + rows line up regardless of event-name
 // length. QHBoxLayout's stretch factors alone don't align columns when

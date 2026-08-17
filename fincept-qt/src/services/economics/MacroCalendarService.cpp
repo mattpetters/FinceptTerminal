@@ -15,7 +15,10 @@
 namespace fincept::services {
 
 namespace {
-constexpr const char* kTopic = "econ:fincept:upcoming_events";
+// Shared with FredCalendarService — the topic is "upcoming economic
+// events", and which vendor fills it is an implementation detail. Exactly
+// one producer registers; see FredCalendarService::source().
+constexpr const char* kTopic = "econ:calendar:upcoming";
 
 // Path appended to AppConfig::api_base_url(). Requests go through the shared
 // HttpClient, which attaches the signed-in user's session key (X-API-Key /
@@ -66,7 +69,8 @@ void MacroCalendarService::ensure_registered_with_hub() {
     hub.set_policy(QString::fromLatin1(kTopic), policy);
 
     hub_registered_ = true;
-    LOG_INFO("MacroCalendarService", "Registered with DataHub (econ:fincept:upcoming_events)");
+    LOG_INFO("MacroCalendarService", QString("Registered with DataHub (%1) — metered vendor source")
+                                         .arg(QString::fromLatin1(kTopic)));
 }
 
 QStringList MacroCalendarService::topic_patterns() const {
