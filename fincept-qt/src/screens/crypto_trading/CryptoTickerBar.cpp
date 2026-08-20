@@ -99,7 +99,7 @@ void CryptoTickerBar::update_data(double price, double change_pct, double high, 
     // Only update style on state flip — P7
     if (positive != last_positive_) {
         change_label_->setStyleSheet(
-            QString("color: %1; font-size: 12px; font-weight: 700; background: transparent; border: none;")
+            QString("color: %1; font-size:" + fincept::ui::fs(12) + "; font-weight: 700; background: transparent; border: none;")
                 .arg(positive ? colors::POSITIVE() : colors::NEGATIVE()));
         last_positive_ = positive;
     }

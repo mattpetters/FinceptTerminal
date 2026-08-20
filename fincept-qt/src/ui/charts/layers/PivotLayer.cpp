@@ -1,4 +1,5 @@
 #include "ui/charts/layers/PivotLayer.h"
+#include "ui/theme/Theme.h"
 
 namespace fincept::ui {
 
@@ -35,13 +36,13 @@ void PivotLayer::compute(const QVector<CandleData>& candles) {
         levels.append({price, label, color, Qt::DotLine});
     };
 
-    add(r.pp, "PP", QColor("#e5e5e5"));
-    add(r.r1, "R1", QColor("#16a34a"));
-    add(r.r2, "R2", QColor("#16a34a"));
-    add(r.r3, "R3", QColor("#16a34a"));
-    add(r.s1, "S1", QColor("#dc2626"));
-    add(r.s2, "S2", QColor("#dc2626"));
-    add(r.s3, "S3", QColor("#dc2626"));
+    add(r.pp, "PP", QColor(fincept::ui::colors::TEXT_PRIMARY()));
+    add(r.r1, "R1", QColor(fincept::ui::colors::POSITIVE()));
+    add(r.r2, "R2", QColor(fincept::ui::colors::POSITIVE()));
+    add(r.r3, "R3", QColor(fincept::ui::colors::POSITIVE()));
+    add(r.s1, "S1", QColor(fincept::ui::colors::NEGATIVE()));
+    add(r.s2, "S2", QColor(fincept::ui::colors::NEGATIVE()));
+    add(r.s3, "S3", QColor(fincept::ui::colors::NEGATIVE()));
 
     set_levels(levels);
 }

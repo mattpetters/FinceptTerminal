@@ -155,7 +155,7 @@ QWidget* QuantModulePanel::build_backtesting_panel() {
 
     auto* open_terminal = make_run_button(tr("OPEN IN BACKTESTING TERMINAL"), w);
     open_terminal->setStyleSheet(QString("QPushButton { background:transparent; color:%1; border:1px solid %2;"
-                                         "padding:8px 16px; font-size:11px; font-weight:700; }"
+                                         "padding:" + fincept::ui::pxs(8) + " " + fincept::ui::pxs(16) + "; font-size:" + fincept::ui::fs(11) + "; font-weight:700; }"
                                          "QPushButton:hover { background:%1; color:%3; }")
                                      .arg(ui::colors::AMBER(), ui::colors::AMBER_DIM(), ui::colors::BG_BASE()));
     connect(open_terminal, &QPushButton::clicked, this, [this]() {
@@ -223,8 +223,8 @@ void QuantModulePanel::display_backtest_result(const QJsonObject& payload) {
     const QString border_dim = ui::colors::BORDER_DIM();
     const QString border_med = ui::colors::BORDER_MED();
     const QString font_data = ui::fonts::DATA_FAMILY;
-    const int fs_sm = ui::fonts::SMALL;
-    const int fs_lg = ui::fonts::HEADER;
+    const int fs_sm = ui::fonts::SMALL();
+    const int fs_lg = ui::fonts::HEADER();
 
     // ── 1. Header bar ──────────────────────────────────────────────────────
     auto* header_w = new QWidget;
@@ -243,7 +243,7 @@ void QuantModulePanel::display_backtest_result(const QJsonObject& payload) {
 
     auto make_chip = [&](const QString& text, const QString& fg, const QString& bg_hex) -> QLabel* {
         auto* c = new QLabel(text);
-        c->setStyleSheet(QString("color:%1; background:%2; border-radius:3px; padding:2px 8px;"
+        c->setStyleSheet(QString("color:%1; background:%2; border-radius:3px; padding:2px " + fincept::ui::pxs(8) + ";"
                                  "font-size:%3px; font-family:%4; font-weight:600;")
                              .arg(fg, bg_hex)
                              .arg(fs_sm)
@@ -424,14 +424,14 @@ void QuantModulePanel::display_backtest_result(const QJsonObject& payload) {
 
         auto* chart_view = new QChartView(chart);
         chart_view->setRenderHint(QPainter::Antialiasing);
-        chart_view->setFixedHeight(280);
+        chart_view->setFixedHeight(fincept::ui::scaled_px(280));
         chart_view->setStyleSheet(
             QString("background:%1; border:1px solid %2; border-radius:4px;").arg(bg_surface, border_dim));
 
         // Chart title label above
         auto* chart_title = new QLabel(tr("EQUITY CURVE"));
         chart_title->setStyleSheet(QString("color:%1; font-size:%2px; font-family:%3; font-weight:700;"
-                                           "letter-spacing:1px; padding:8px 0 2px 0;")
+                                           "letter-spacing:1px; padding:" + fincept::ui::pxs(8) + " 0 2px 0;")
                                        .arg(text_s)
                                        .arg(fs_sm)
                                        .arg(font_data));
@@ -485,7 +485,7 @@ void QuantModulePanel::display_backtest_result(const QJsonObject& payload) {
     // ── 5. Export button ───────────────────────────────────────────────────
     auto* export_btn = new QPushButton(tr("EXPORT JSON"));
     export_btn->setCursor(Qt::PointingHandCursor);
-    export_btn->setFixedHeight(28);
+    export_btn->setFixedHeight(fincept::ui::scaled_px(28));
     export_btn->setStyleSheet(QString("QPushButton { background:transparent; color:%1; border:1px solid %2;"
                                       "font-size:%3px; font-family:%4; padding:0 14px; border-radius:3px; }"
                                       "QPushButton:hover { background:rgba(255,255,255,0.05); }")

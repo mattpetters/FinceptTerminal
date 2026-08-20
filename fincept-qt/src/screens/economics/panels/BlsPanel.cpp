@@ -12,6 +12,7 @@
 
 #include "core/logging/Logger.h"
 #include "services/economics/EconomicsService.h"
+#include "ui/theme/Theme.h"
 
 #include <QHBoxLayout>
 #include <QJsonArray>
@@ -23,7 +24,6 @@ namespace {
 
 static constexpr const char* kBlsScript = "bls_data.py";
 static constexpr const char* kBlsSourceId = "bls";
-static constexpr const char* kBlsColor = "#DC2626"; // BLS red
 
 struct BlsPreset {
     QString label;
@@ -49,7 +49,7 @@ static const QList<BlsPreset> kBlsPresets = {
 
 } // namespace
 
-BlsPanel::BlsPanel(QWidget* parent) : EconPanelBase(kBlsSourceId, kBlsColor, parent) {
+BlsPanel::BlsPanel(QWidget* parent) : EconPanelBase(kBlsSourceId, fincept::ui::colors::NEGATIVE(), parent) {
     build_base_ui(this);
     connect(&services::EconomicsService::instance(), &services::EconomicsService::result_ready, this,
             &BlsPanel::on_result);
@@ -70,8 +70,8 @@ void BlsPanel::build_controls(QHBoxLayout* thl) {
     preset_combo_ = new QComboBox;
     for (const auto& p : kBlsPresets)
         preset_combo_->addItem(p.label, p.command + "|" + p.series_id);
-    preset_combo_->setFixedHeight(26);
-    preset_combo_->setMinimumWidth(240);
+    preset_combo_->setFixedHeight(fincept::ui::scaled_px(26));
+    preset_combo_->setMinimumWidth(fincept::ui::scaled_px(240));
 
     connect(preset_combo_, &QComboBox::currentIndexChanged, this, [this](int idx) {
         if (idx > 0 && idx < kBlsPresets.size()) {
@@ -86,8 +86,8 @@ void BlsPanel::build_controls(QHBoxLayout* thl) {
 
     series_input_ = new QLineEdit;
     series_input_->setPlaceholderText(tr("e.g. CES0000000001"));
-    series_input_->setFixedHeight(26);
-    series_input_->setFixedWidth(140);
+    series_input_->setFixedHeight(fincept::ui::scaled_px(26));
+    series_input_->setFixedWidth(fincept::ui::scaled_px(140));
 
     thl->addWidget(preset_lbl_ = lbl(tr("PRESET")));
     thl->addWidget(preset_combo_);

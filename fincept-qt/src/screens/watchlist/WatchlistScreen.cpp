@@ -40,26 +40,26 @@ static QString accent_btn_style() {
     QColor acc(colors::AMBER());
     auto rgb = QString("%1,%2,%3").arg(acc.red()).arg(acc.green()).arg(acc.blue());
     return QString("QPushButton { background:rgba(%1,0.1); color:%2; "
-                   "border:1px solid %3; padding:0 12px; height:24px; "
+                   "border:1px solid %3; padding:0 12px; height:" + fincept::ui::pxs(24) + "; "
                    "font-size:%4px; font-weight:700; font-family:%5; }"
                    "QPushButton:hover { background:%2; color:%6; }")
         .arg(rgb)
         .arg(colors::AMBER())
         .arg(colors::AMBER_DIM())
-        .arg(fonts::TINY)
+        .arg(fonts::TINY())
         .arg(fonts::DATA_FAMILY())
         .arg(colors::BG_BASE());
 }
 
 static QString std_btn_style() {
     return QString("QPushButton { background:%1; color:%2; border:1px solid %3; "
-                   "padding:0 10px; height:24px; "
+                   "padding:0 10px; height:" + fincept::ui::pxs(24) + "; "
                    "font-size:%4px; font-weight:700; font-family:%5; }"
                    "QPushButton:hover { color:%6; background:%7; }")
         .arg(colors::BG_RAISED())
         .arg(colors::TEXT_SECONDARY())
         .arg(colors::BORDER_DIM())
-        .arg(fonts::TINY)
+        .arg(fonts::TINY())
         .arg(fonts::DATA_FAMILY())
         .arg(colors::TEXT_PRIMARY())
         .arg(colors::BG_HOVER());
@@ -69,12 +69,12 @@ static QString danger_btn_style() {
     QColor neg(colors::NEGATIVE());
     auto rgb = QString("%1,%2,%3").arg(neg.red()).arg(neg.green()).arg(neg.blue());
     return QString("QPushButton { background:rgba(%1,0.1); color:%2; "
-                   "border:1px solid rgba(%1,0.3); padding:0 10px; height:24px; "
+                   "border:1px solid rgba(%1,0.3); padding:0 10px; height:" + fincept::ui::pxs(24) + "; "
                    "font-size:%3px; font-weight:700; font-family:%4; }"
                    "QPushButton:hover { background:%2; color:%5; }")
         .arg(rgb)
         .arg(colors::NEGATIVE())
-        .arg(fonts::TINY)
+        .arg(fonts::TINY())
         .arg(fonts::DATA_FAMILY())
         .arg(colors::TEXT_PRIMARY());
 }
@@ -83,13 +83,13 @@ static QString input_style() {
     QColor acc(colors::AMBER());
     auto acc_rgb = QString("%1,%2,%3").arg(acc.red()).arg(acc.green()).arg(acc.blue());
     return QString("QLineEdit { background:%1; color:%2; border:1px solid %3; "
-                   "padding:3px 6px; font-size:%4px; font-family:%5; height:28px; }"
+                   "padding:3px " + fincept::ui::pxs(6) + "; font-size:%4px; font-family:%5; height:" + fincept::ui::pxs(28) + "; }"
                    "QLineEdit:focus { border-color:%6; }"
                    "QLineEdit::selection { background:%7; color:%8; }")
         .arg(colors::BG_BASE())
         .arg(colors::TEXT_PRIMARY())
         .arg(colors::BORDER_DIM())
-        .arg(fonts::SMALL)
+        .arg(fonts::SMALL())
         .arg(fonts::DATA_FAMILY())
         .arg(colors::BORDER_BRIGHT())
         .arg(colors::AMBER())
@@ -98,12 +98,12 @@ static QString input_style() {
 
 static QString list_style() {
     return QString("QListWidget { background:%1; border:none; font-family:%2; font-size:%3px; }"
-                   "QListWidget::item { padding:6px 12px; color:%4; border-bottom:1px solid %5; height:26px; }"
+                   "QListWidget::item { padding:" + fincept::ui::pxs(6) + " " + fincept::ui::pxs(12) + "; color:%4; border-bottom:1px solid %5; height:" + fincept::ui::pxs(26) + "; }"
                    "QListWidget::item:selected { background:%6; }"
                    "QListWidget::item:hover { background:%6; }")
         .arg(colors::BG_SURFACE())
         .arg(fonts::DATA_FAMILY())
-        .arg(fonts::TINY)
+        .arg(fonts::TINY())
         .arg(colors::TEXT_PRIMARY())
         .arg(colors::BORDER_DIM())
         .arg(colors::BG_HOVER());
@@ -259,8 +259,8 @@ void WatchlistScreen::build_ui() {
 
 QWidget* WatchlistScreen::build_sidebar() {
     sidebar_ = new QWidget(this);
-    sidebar_->setMinimumWidth(180);
-    sidebar_->setMaximumWidth(280);
+    sidebar_->setMinimumWidth(fincept::ui::scaled_px(180));
+    sidebar_->setMaximumWidth(fincept::ui::scaled_px(280));
 
     auto* lay = new QVBoxLayout(sidebar_);
     lay->setContentsMargins(0, 0, 0, 0);
@@ -268,7 +268,7 @@ QWidget* WatchlistScreen::build_sidebar() {
 
     // Panel header
     sidebar_header_ = new QWidget(this);
-    sidebar_header_->setFixedHeight(34);
+    sidebar_header_->setFixedHeight(fincept::ui::scaled_px(34));
     auto* hl = new QHBoxLayout(sidebar_header_);
     hl->setContentsMargins(12, 0, 8, 0);
     hl->setSpacing(6);
@@ -278,7 +278,7 @@ QWidget* WatchlistScreen::build_sidebar() {
     hl->addStretch();
 
     add_wl_btn_ = new QPushButton("+");
-    add_wl_btn_->setFixedSize(24, 24);
+    add_wl_btn_->setFixedSize(fincept::ui::scaled_px(24), fincept::ui::scaled_px(24));
     connect(add_wl_btn_, &QPushButton::clicked, this, &WatchlistScreen::on_add_watchlist);
     hl->addWidget(add_wl_btn_);
 
@@ -291,7 +291,7 @@ QWidget* WatchlistScreen::build_sidebar() {
 
     // Footer count
     wl_count_ = new QLabel(tr("0 lists"));
-    wl_count_->setFixedHeight(26);
+    wl_count_->setFixedHeight(fincept::ui::scaled_px(26));
     wl_count_->setAlignment(Qt::AlignCenter);
     lay->addWidget(wl_count_);
 
@@ -309,7 +309,7 @@ QWidget* WatchlistScreen::build_main_panel() {
 
     // Top bar: title + controls
     top_bar_ = new QWidget(this);
-    top_bar_->setFixedHeight(34);
+    top_bar_->setFixedHeight(fincept::ui::scaled_px(34));
     auto* tl = new QHBoxLayout(top_bar_);
     tl->setContentsMargins(14, 0, 14, 0);
     tl->setSpacing(8);
@@ -359,7 +359,7 @@ QWidget* WatchlistScreen::build_main_panel() {
 
     // Add stock bar
     add_bar_ = new QWidget(this);
-    add_bar_->setFixedHeight(34);
+    add_bar_->setFixedHeight(fincept::ui::scaled_px(34));
     auto* al = new QHBoxLayout(add_bar_);
     al->setContentsMargins(14, 0, 14, 0);
     al->setSpacing(6);
@@ -369,7 +369,7 @@ QWidget* WatchlistScreen::build_main_panel() {
 
     add_input_ = new QLineEdit;
     add_input_->setPlaceholderText(tr("AAPL, MSFT, TSLA..."));
-    add_input_->setFixedHeight(28);
+    add_input_->setFixedHeight(fincept::ui::scaled_px(28));
     al->addWidget(add_input_, 1);
 
     add_btn_ = new QPushButton(tr("ADD"));
@@ -462,7 +462,7 @@ void WatchlistScreen::refresh_theme() {
         sidebar_title_->setStyleSheet(QString("color:%1; font-size:%2px; font-weight:700; letter-spacing:0.5px; "
                                               "font-family:%3; background:transparent;")
                                           .arg(colors::AMBER())
-                                          .arg(fonts::TINY)
+                                          .arg(fonts::TINY())
                                           .arg(fonts::DATA_FAMILY()));
 
     if (add_wl_btn_)
@@ -476,7 +476,7 @@ void WatchlistScreen::refresh_theme() {
             QString("background:%1; color:%2; font-size:%3px; border-top:1px solid %4; font-family:%5;")
                 .arg(colors::BG_SURFACE())
                 .arg(colors::TEXT_TERTIARY())
-                .arg(fonts::TINY)
+                .arg(fonts::TINY())
                 .arg(colors::BORDER_DIM())
                 .arg(fonts::DATA_FAMILY()));
 
@@ -492,13 +492,13 @@ void WatchlistScreen::refresh_theme() {
         panel_title_->setStyleSheet(
             QString("color:%1; font-size:%2px; font-weight:700; font-family:%3; background:transparent;")
                 .arg(colors::TEXT_PRIMARY())
-                .arg(fonts::SMALL)
+                .arg(fonts::SMALL())
                 .arg(fonts::DATA_FAMILY()));
 
     if (stock_count_)
         stock_count_->setStyleSheet(QString("color:%1; font-size:%2px; font-family:%3; background:transparent;")
                                         .arg(colors::TEXT_TERTIARY())
-                                        .arg(fonts::TINY)
+                                        .arg(fonts::TINY())
                                         .arg(fonts::DATA_FAMILY()));
 
     if (refresh_btn_)
@@ -522,7 +522,7 @@ void WatchlistScreen::refresh_theme() {
         add_label_->setStyleSheet(QString("color:%1; font-size:%2px; font-weight:700; letter-spacing:0.5px; "
                                           "font-family:%3; background:transparent;")
                                       .arg(colors::TEXT_SECONDARY())
-                                      .arg(fonts::TINY)
+                                      .arg(fonts::TINY())
                                       .arg(fonts::DATA_FAMILY()));
 
     if (add_input_)
@@ -537,7 +537,7 @@ void WatchlistScreen::refresh_theme() {
     if (empty_label_)
         empty_label_->setStyleSheet(QString("color:%1; font-size:%2px; font-family:%3; background:transparent;")
                                         .arg(colors::TEXT_TERTIARY())
-                                        .arg(fonts::SMALL)
+                                        .arg(fonts::SMALL())
                                         .arg(fonts::DATA_FAMILY()));
 }
 

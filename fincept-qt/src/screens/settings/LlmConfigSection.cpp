@@ -93,7 +93,7 @@ void LlmConfigSection::build_ui() {
 
     // Title bar
     auto* title_bar = new QWidget(this);
-    title_bar->setFixedHeight(44);
+    title_bar->setFixedHeight(fincept::ui::scaled_px(44));
     title_bar->setStyleSheet("background:" + QString(ui::colors::BG_SURFACE()) + ";border-bottom:1px solid " +
                              QString(ui::colors::BORDER_DIM()) + ";");
     auto* tbl = new QHBoxLayout(title_bar);
@@ -110,7 +110,7 @@ void LlmConfigSection::build_ui() {
                                ";}"
                                "QTabBar::tab{background:" +
                                QString(ui::colors::BG_SURFACE()) + ";color:" + QString(ui::colors::TEXT_SECONDARY()) +
-                               ";padding:8px 20px;"
+                               ";padding:" + fincept::ui::pxs(8) + " " + fincept::ui::pxs(20) + ";"
                                "font-weight:600;letter-spacing:1px;border-bottom:2px solid transparent;}"
                                "QTabBar::tab:selected{color:" +
                                QString(ui::colors::AMBER()) + ";border-bottom:2px solid " +

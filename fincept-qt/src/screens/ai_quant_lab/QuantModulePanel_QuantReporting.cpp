@@ -61,11 +61,11 @@ QWidget* QuantModulePanel::build_quant_reporting_panel() {
     auto add_sample_btn = [this](QLineEdit* edit, QWidget* parent, unsigned seed, const QString& tip) -> QPushButton* {
         auto* btn = new QPushButton(tr("LOAD SAMPLE"), parent);
         btn->setCursor(Qt::PointingHandCursor);
-        btn->setFixedHeight(22);
+        btn->setFixedHeight(fincept::ui::scaled_px(22));
         btn->setToolTip(tip);
         btn->setStyleSheet(
             QString("QPushButton { color:%1; background:transparent; border:1px solid %2;"
-                    "padding:0 8px; font-size:9px; font-weight:700; letter-spacing:0.5px; border-radius:2px; }"
+                    "padding:0 8px; font-size:" + fincept::ui::fs(9) + "; font-weight:700; letter-spacing:0.5px; border-radius:2px; }"
                     "QPushButton:hover { color:%3; border-color:%3; background:rgba(255,255,255,0.04); }")
                 .arg(ui::colors::TEXT_TERTIARY(), ui::colors::BORDER_DIM(), module_.color.name()));
         QPointer<QLineEdit> guard(edit);
@@ -232,7 +232,7 @@ QWidget* QuantModulePanel::build_quant_reporting_panel() {
                       "and rolling annualized volatility."),
                    rk_tab);
     rk_hint->setWordWrap(true);
-    rk_hint->setStyleSheet(QString("color:%1; font-size:10px;").arg(ui::colors::TEXT_TERTIARY()));
+    rk_hint->setStyleSheet(QString("color:%1; font-size:" + fincept::ui::fs(10) + ";").arg(ui::colors::TEXT_TERTIARY()));
     rkvl->addWidget(rk_hint);
 
     auto* rk_run = make_run_button(tr("BUILD RISK REPORT"), rk_tab);
@@ -357,7 +357,7 @@ QWidget* QuantModulePanel::build_quant_reporting_panel() {
                       "A monotone Q1→Q5 progression indicates a clean factor; non-monotone hints at noise."),
                    fq_tab);
     fq_hint->setWordWrap(true);
-    fq_hint->setStyleSheet(QString("color:%1; font-size:10px;").arg(ui::colors::TEXT_TERTIARY()));
+    fq_hint->setStyleSheet(QString("color:%1; font-size:" + fincept::ui::fs(10) + ";").arg(ui::colors::TEXT_TERTIARY()));
     fqvl->addWidget(fq_hint);
 
     auto* fq_run = make_run_button(tr("ANALYZE FACTOR QUANTILES"), fq_tab);
@@ -464,8 +464,8 @@ void QuantModulePanel::display_quant_reporting_result(const QString& command, co
                                    .arg(d.value("method").toString().toUpper())
                                    .arg(d.value("window").toInt())
                                    .arg(d.value("n_rolling_points").toInt()));
-        hdr->setStyleSheet(QString("color:%1; font-size:11px; font-family:'Courier New'; font-weight:700;"
-                                   "padding:8px 10px; background:%2; border-left:3px solid %3;")
+        hdr->setStyleSheet(QString("color:%1; font-size:" + fincept::ui::fs(11) + "; font-family:'Courier New'; font-weight:700;"
+                                   "padding:" + fincept::ui::pxs(8) + " " + fincept::ui::pxs(10) + "; background:%2; border-left:3px solid %3;")
                                .arg(ui::colors::TEXT_PRIMARY(), ui::colors::BG_SURFACE(), accent));
         results_layout_->addWidget(hdr);
 
@@ -550,7 +550,7 @@ void QuantModulePanel::display_quant_reporting_result(const QString& command, co
                 };
                 add_v(1, o.value("ic").toDouble());
                 add_v(2, o.value("rank_ic").toDouble());
-                table->setRowHeight(r, 22);
+                table->setRowHeight(r, fincept::ui::scaled_px(22));
             }
             results_layout_->addWidget(table);
         }
@@ -575,8 +575,8 @@ void QuantModulePanel::display_quant_reporting_result(const QString& command, co
 
         auto* hdr =
             new QLabel(tr("%1   |   %2 OBS").arg(d.value("title").toString()).arg(d.value("n_observations").toInt()));
-        hdr->setStyleSheet(QString("color:%1; font-size:11px; font-family:'Courier New'; font-weight:700;"
-                                   "padding:8px 10px; background:%2; border-left:3px solid %3;")
+        hdr->setStyleSheet(QString("color:%1; font-size:" + fincept::ui::fs(11) + "; font-family:'Courier New'; font-weight:700;"
+                                   "padding:" + fincept::ui::pxs(8) + " " + fincept::ui::pxs(10) + "; background:%2; border-left:3px solid %3;")
                                .arg(ui::colors::TEXT_PRIMARY(), ui::colors::BG_SURFACE(), accent));
         results_layout_->addWidget(hdr);
 
@@ -654,7 +654,7 @@ void QuantModulePanel::display_quant_reporting_result(const QString& command, co
                     bi->setTextAlignment(Qt::AlignRight | Qt::AlignVCenter);
                     table->setItem(r, 3, bi);
                 }
-                table->setRowHeight(r, 22);
+                table->setRowHeight(r, fincept::ui::scaled_px(22));
             }
             results_layout_->addWidget(table);
         }
@@ -677,8 +677,8 @@ void QuantModulePanel::display_quant_reporting_result(const QString& command, co
         const double avg_vol = d.value("avg_rolling_vol").toDouble();
 
         auto* hdr = new QLabel(tr("ROLLING WINDOW: %1 DAYS").arg(d.value("rolling_window").toInt()));
-        hdr->setStyleSheet(QString("color:%1; font-size:11px; font-family:'Courier New'; font-weight:700;"
-                                   "padding:8px 10px; background:%2; border-left:3px solid %3;")
+        hdr->setStyleSheet(QString("color:%1; font-size:" + fincept::ui::fs(11) + "; font-family:'Courier New'; font-weight:700;"
+                                   "padding:" + fincept::ui::pxs(8) + " " + fincept::ui::pxs(10) + "; background:%2; border-left:3px solid %3;")
                                .arg(ui::colors::TEXT_PRIMARY(), ui::colors::BG_SURFACE(), accent));
         results_layout_->addWidget(hdr);
 
@@ -727,8 +727,8 @@ void QuantModulePanel::display_quant_reporting_result(const QString& command, co
                            .arg(trough_i)
                            .arg(trough_i - peak_i)
                            .arg(recov_i >= 0 ? tr("recovered @ obs %1").arg(recov_i) : tr("not yet recovered")));
-        timeline->setStyleSheet(QString("color:%1; font-size:10px; font-family:'Courier New';"
-                                        "padding:6px 10px; background:%2; border-left:3px solid %3;")
+        timeline->setStyleSheet(QString("color:%1; font-size:" + fincept::ui::fs(10) + "; font-family:'Courier New';"
+                                        "padding:" + fincept::ui::pxs(6) + " " + fincept::ui::pxs(10) + "; background:%2; border-left:3px solid %3;")
                                     .arg(ui::colors::TEXT_SECONDARY(), ui::colors::BG_SURFACE(),
                                          recovered ? ui::colors::POSITIVE() : ui::colors::WARNING()));
         results_layout_->addWidget(timeline);
@@ -757,8 +757,8 @@ void QuantModulePanel::display_quant_reporting_result(const QString& command, co
                                    .arg(d.value("n_quantiles").toInt())
                                    .arg(verdict));
         const bool good = verdict.contains("STRONG") || verdict.contains("MODERATE");
-        hdr->setStyleSheet(QString("color:%1; font-size:11px; font-family:'Courier New'; font-weight:700;"
-                                   "padding:8px 10px; background:%2; border-left:3px solid %3;")
+        hdr->setStyleSheet(QString("color:%1; font-size:" + fincept::ui::fs(11) + "; font-family:'Courier New'; font-weight:700;"
+                                   "padding:" + fincept::ui::pxs(8) + " " + fincept::ui::pxs(10) + "; background:%2; border-left:3px solid %3;")
                                .arg(ui::colors::TEXT_PRIMARY(), ui::colors::BG_SURFACE(),
                                     good ? ui::colors::POSITIVE() : ui::colors::WARNING()));
         results_layout_->addWidget(hdr);
@@ -814,7 +814,7 @@ void QuantModulePanel::display_quant_reporting_result(const QString& command, co
                 auto* wi = new QTableWidgetItem(QString::number(q.value("win_rate_pct").toDouble(), 'f', 1) + "%");
                 wi->setTextAlignment(Qt::AlignRight | Qt::AlignVCenter);
                 table->setItem(i, 5, wi);
-                table->setRowHeight(i, 24);
+                table->setRowHeight(i, fincept::ui::scaled_px(24));
             }
             results_layout_->addWidget(table);
         }
@@ -837,8 +837,8 @@ void QuantModulePanel::display_quant_reporting_result(const QString& command, co
 
         auto* hdr = new QLabel(tr("%1 QUANTILES   |   %2").arg(n_q).arg(verdict));
         const bool good = verdict.contains("STRONG");
-        hdr->setStyleSheet(QString("color:%1; font-size:11px; font-family:'Courier New'; font-weight:700;"
-                                   "padding:8px 10px; background:%2; border-left:3px solid %3;")
+        hdr->setStyleSheet(QString("color:%1; font-size:" + fincept::ui::fs(11) + "; font-family:'Courier New'; font-weight:700;"
+                                   "padding:" + fincept::ui::pxs(8) + " " + fincept::ui::pxs(10) + "; background:%2; border-left:3px solid %3;")
                                .arg(ui::colors::TEXT_PRIMARY(), ui::colors::BG_SURFACE(),
                                     good ? ui::colors::POSITIVE() : ui::colors::WARNING()));
         results_layout_->addWidget(hdr);
@@ -897,7 +897,7 @@ void QuantModulePanel::display_quant_reporting_result(const QString& command, co
                 auto* wi = new QTableWidgetItem(QString::number(q.value("win_rate_pct").toDouble(), 'f', 1) + "%");
                 wi->setTextAlignment(Qt::AlignRight | Qt::AlignVCenter);
                 table->setItem(i, 6, wi);
-                table->setRowHeight(i, 26);
+                table->setRowHeight(i, fincept::ui::scaled_px(26));
             }
             results_layout_->addWidget(table);
         }

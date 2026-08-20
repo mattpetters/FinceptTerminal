@@ -44,7 +44,7 @@ NewsDetailPanel::NewsDetailPanel(QWidget* parent) : QWidget(parent) {
     // Panel header with close button
     auto* header = new QWidget(this);
     header->setObjectName("newsDetailHeader");
-    header->setFixedHeight(30);
+    header->setFixedHeight(fincept::ui::scaled_px(30));
     auto* header_layout = new QHBoxLayout(header);
     header_layout->setContentsMargins(10, 0, 6, 0);
     header_layout->setSpacing(0);
@@ -56,7 +56,7 @@ NewsDetailPanel::NewsDetailPanel(QWidget* parent) : QWidget(parent) {
 
     close_btn_ = new QPushButton("x", header);
     close_btn_->setObjectName("newsDetailCloseBtn");
-    close_btn_->setFixedSize(22, 22);
+    close_btn_->setFixedSize(fincept::ui::scaled_px(22), fincept::ui::scaled_px(22));
     close_btn_->setCursor(Qt::PointingHandCursor);
     connect(close_btn_, &QPushButton::clicked, this, &NewsDetailPanel::close_panel);
     header_layout->addWidget(close_btn_);
@@ -205,7 +205,7 @@ QWidget* NewsDetailPanel::build_content_view() {
     // cell — no fixed widths, so nothing can overflow the panel.
     for (QPushButton* b :
          {open_btn_, copy_btn_, copy_title_btn_, analyze_btn_, save_btn_, bookmark_btn_, translate_btn_}) {
-        b->setFixedHeight(24);
+        b->setFixedHeight(fincept::ui::scaled_px(24));
         b->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Fixed);
     }
 
@@ -411,7 +411,7 @@ QWidget* NewsDetailPanel::build_content_view() {
     // Credits footer (e.g. "Credits used: 1 / remaining: 9").
     ai_credits_ = new QLabel(analysis_section_);
     ai_credits_->setObjectName("newsDetailAiCredits");
-    ai_credits_->setStyleSheet("color:#94a3b8; font-size:10px;");
+    ai_credits_->setStyleSheet("color:#94a3b8; font-size:" + fincept::ui::fs(10) + ";");
     ai_credits_->hide();
     analysis_layout->addWidget(ai_credits_);
 
@@ -518,13 +518,13 @@ void NewsDetailPanel::show_article(const services::NewsArticle& article) {
     QString pcolor = services::priority_color(article.priority);
     priority_badge_->setText(pstr);
     priority_badge_->setStyleSheet(
-        QString("background: %1; color: %2; padding: 1px 6px;").arg(pcolor, ui::colors::TEXT_PRIMARY()));
+        QString("background: %1; color: %2; padding:1px " + fincept::ui::pxs(6) + ";").arg(pcolor, ui::colors::TEXT_PRIMARY()));
 
     // Sentiment badge
     QString sstr = services::sentiment_string(article.sentiment);
     QString scolor = services::sentiment_color(article.sentiment);
     sentiment_badge_->setText(sstr);
-    sentiment_badge_->setStyleSheet(QString("color: %1; padding: 1px 4px;").arg(scolor));
+    sentiment_badge_->setStyleSheet(QString("color: %1; padding:1px " + fincept::ui::pxs(4) + ";").arg(scolor));
 
     // Tier badge
     QStringList tier_names = {"", "WIRE", "MAJOR", "SPECIALTY", "BLOG"};
@@ -865,7 +865,7 @@ void NewsDetailPanel::show_monitor_matches(const QVector<QPair<services::NewsMon
         hl->setSpacing(4);
 
         auto* dot = new QLabel(row);
-        dot->setFixedSize(6, 6);
+        dot->setFixedSize(fincept::ui::scaled_px(6), fincept::ui::scaled_px(6));
         dot->setStyleSheet(QString("background: %1;").arg(monitor.color));
         hl->addWidget(dot);
 

@@ -45,7 +45,7 @@ PortfolioInsightsPanel::PortfolioInsightsPanel(QWidget* parent) : QWidget(parent
     setObjectName("PortfolioInsightsPanel");
     setFocusPolicy(Qt::StrongFocus);
     setAttribute(Qt::WA_StyledBackground, true);
-    setFixedWidth(560);
+    setFixedWidth(fincept::ui::scaled_px(560));
     build_ui();
     hide();
 
@@ -189,27 +189,27 @@ void PortfolioInsightsPanel::build_ui() {
 
     // ── Header ────────────────────────────────────────────────────────────────
     auto* header = new QWidget(this);
-    header->setFixedHeight(44);
+    header->setFixedHeight(fincept::ui::scaled_px(44));
     header->setStyleSheet(QString("background:%1; border-bottom:1px solid %2;").arg(surface, border));
     auto* hl = new QHBoxLayout(header);
     hl->setContentsMargins(16, 0, 8, 0);
     hl->setSpacing(8);
 
     header_title_ = new QLabel(tr("PORTFOLIO INSIGHTS"));
-    header_title_->setStyleSheet(QString("color:%1; font-size:11px; font-weight:800; letter-spacing:2px;").arg(amber));
+    header_title_->setStyleSheet(QString("color:%1; font-size:" + fincept::ui::fs(11) + "; font-weight:800; letter-spacing:2px;").arg(amber));
     hl->addWidget(header_title_);
 
     header_status_ = new QLabel;
-    header_status_->setStyleSheet(QString("color:%1; font-size:10px;").arg(text2));
+    header_status_->setStyleSheet(QString("color:%1; font-size:" + fincept::ui::fs(10) + ";").arg(text2));
     hl->addWidget(header_status_);
     hl->addStretch();
 
     header_close_btn_ = new QPushButton("×");
-    header_close_btn_->setFixedSize(28, 28);
+    header_close_btn_->setFixedSize(fincept::ui::scaled_px(28), fincept::ui::scaled_px(28));
     header_close_btn_->setCursor(Qt::PointingHandCursor);
     header_close_btn_->setToolTip(tr("Close  (Esc)"));
     header_close_btn_->setStyleSheet(QString("QPushButton { background:transparent; border:none; color:%1;"
-                                             "  font-size:20px; font-weight:300; }"
+                                             "  font-size:" + fincept::ui::fs(20) + "; font-weight:300; }"
                                              "QPushButton:hover { color:%2; background:%3; }")
                                          .arg(text2, text1, hover));
     connect(header_close_btn_, &QPushButton::clicked, this, [this]() {
@@ -221,7 +221,7 @@ void PortfolioInsightsPanel::build_ui() {
 
     // ── Tab bar ───────────────────────────────────────────────────────────────
     auto* tab_bar = new QWidget(this);
-    tab_bar->setFixedHeight(36);
+    tab_bar->setFixedHeight(fincept::ui::scaled_px(36));
     tab_bar->setStyleSheet(QString("background:%1; border-bottom:1px solid %2;").arg(bg, border_dim));
     auto* tl = new QHBoxLayout(tab_bar);
     tl->setContentsMargins(0, 0, 0, 0);
@@ -232,8 +232,8 @@ void PortfolioInsightsPanel::build_ui() {
         b->setCheckable(true);
         b->setCursor(Qt::PointingHandCursor);
         b->setStyleSheet(QString("QPushButton { background:transparent; color:%1; border:none;"
-                                 "  border-bottom:2px solid transparent; padding:8px 0;"
-                                 "  font-size:10px; font-weight:700; letter-spacing:1.5px; }"
+                                 "  border-bottom:2px solid transparent; padding:" + fincept::ui::pxs(8) + " 0;"
+                                 "  font-size:" + fincept::ui::fs(10) + "; font-weight:700; letter-spacing:1.5px; }"
                                  "QPushButton:checked { color:%2; border-bottom:2px solid %2;"
                                  "  background:rgba(217,119,6,0.06); }"
                                  "QPushButton:hover:!checked { color:%3; }")
@@ -280,7 +280,7 @@ QWidget* PortfolioInsightsPanel::build_ai_page() {
 
     ai_type_label_ = new QLabel(tr("ANALYSIS TYPE"));
     ai_type_label_->setStyleSheet(
-        QString("color:%1; font-size:9px; font-weight:700; letter-spacing:1.5px;").arg(text3));
+        QString("color:%1; font-size:" + fincept::ui::fs(9) + "; font-weight:700; letter-spacing:1.5px;").arg(text3));
     cl->addWidget(ai_type_label_);
 
     auto* pill_row = new QHBoxLayout;
@@ -289,9 +289,9 @@ QWidget* PortfolioInsightsPanel::build_ai_page() {
         auto* p = new QPushButton(txt);
         p->setCheckable(true);
         p->setCursor(Qt::PointingHandCursor);
-        p->setFixedHeight(28);
+        p->setFixedHeight(fincept::ui::scaled_px(28));
         p->setStyleSheet(QString("QPushButton { background:%1; color:%2; border:1px solid %3;"
-                                 "  padding:0 14px; font-size:10px; font-weight:700; letter-spacing:1px; }"
+                                 "  padding:0 14px; font-size:" + fincept::ui::fs(10) + "; font-weight:700; letter-spacing:1px; }"
                                  "QPushButton:checked { background:rgba(217,119,6,0.15); color:%4;"
                                  "  border:1px solid %4; }"
                                  "QPushButton:hover:!checked { color:%5; border:1px solid %5; }")
@@ -310,9 +310,9 @@ QWidget* PortfolioInsightsPanel::build_ai_page() {
 
     ai_run_ = new QPushButton(tr("RUN FULL ANALYSIS"));
     ai_run_->setCursor(Qt::PointingHandCursor);
-    ai_run_->setFixedHeight(36);
+    ai_run_->setFixedHeight(fincept::ui::scaled_px(36));
     ai_run_->setStyleSheet(QString("QPushButton { background:%1; color:%2; border:none;"
-                                   "  font-size:11px; font-weight:700; letter-spacing:2px; }"
+                                   "  font-size:" + fincept::ui::fs(11) + "; font-weight:700; letter-spacing:2px; }"
                                    "QPushButton:hover { background:%3; }"
                                    "QPushButton:disabled { background:%4; color:%5; }")
                                .arg(amber, bg, ui::colors::AMBER_DIM(), border_dim, text3));
@@ -320,7 +320,7 @@ QWidget* PortfolioInsightsPanel::build_ai_page() {
     cl->addWidget(ai_run_);
 
     ai_meta_ = new QLabel;
-    ai_meta_->setStyleSheet(QString("color:%1; font-size:9px;").arg(text3));
+    ai_meta_->setStyleSheet(QString("color:%1; font-size:" + fincept::ui::fs(9) + ";").arg(text3));
     cl->addWidget(ai_meta_);
 
     lay->addWidget(cfg);
@@ -328,8 +328,8 @@ QWidget* PortfolioInsightsPanel::build_ai_page() {
     // Results
     ai_content_ = new QTextBrowser(page);
     ai_content_->setOpenExternalLinks(true);
-    ai_content_->setStyleSheet(QString("QTextBrowser { background:%1; color:%2; border:none; padding:16px;"
-                                       "  font-size:12px; }")
+    ai_content_->setStyleSheet(QString("QTextBrowser { background:%1; color:%2; border:none; padding:" + fincept::ui::pxs(16) + ";"
+                                       "  font-size:" + fincept::ui::fs(12) + "; }")
                                    .arg(bg, text1));
     lay->addWidget(ai_content_, 1);
     render_empty(ai_content_, tr("Select an analysis type and press RUN.\n\n"
@@ -363,14 +363,14 @@ QWidget* PortfolioInsightsPanel::build_agent_page() {
 
     agent_select_label_ = new QLabel(tr("SELECT AGENT"));
     agent_select_label_->setStyleSheet(
-        QString("color:%1; font-size:9px; font-weight:700; letter-spacing:1.5px;").arg(text3));
+        QString("color:%1; font-size:" + fincept::ui::fs(9) + "; font-weight:700; letter-spacing:1.5px;").arg(text3));
     cl->addWidget(agent_select_label_);
 
     agent_cb_ = new QComboBox;
-    agent_cb_->setFixedHeight(30);
+    agent_cb_->setFixedHeight(fincept::ui::scaled_px(30));
     agent_cb_->setStyleSheet(QString("QComboBox { background:%1; color:%2; border:1px solid %3;"
-                                     "  padding:0 10px; font-size:11px; }"
-                                     "QComboBox::drop-down { border:none; width:20px; }"
+                                     "  padding:0 10px; font-size:" + fincept::ui::fs(11) + "; }"
+                                     "QComboBox::drop-down { border:none; width:" + fincept::ui::pxs(20) + "; }"
                                      "QComboBox QAbstractItemView { background:%1; color:%2; border:1px solid %3;"
                                      "  selection-background-color:rgba(217,119,6,0.15); }")
                                  .arg(bg, text1, border_dim));
@@ -397,14 +397,14 @@ QWidget* PortfolioInsightsPanel::build_agent_page() {
 
     agent_desc_ = new QLabel;
     agent_desc_->setWordWrap(true);
-    agent_desc_->setStyleSheet(QString("color:%1; font-size:10px; line-height:1.5;").arg(text2));
+    agent_desc_->setStyleSheet(QString("color:%1; font-size:" + fincept::ui::fs(10) + "; line-height:1.5;").arg(text2));
     cl->addWidget(agent_desc_);
 
     agent_run_ = new QPushButton(tr("RUN AGENT"));
     agent_run_->setCursor(Qt::PointingHandCursor);
-    agent_run_->setFixedHeight(36);
+    agent_run_->setFixedHeight(fincept::ui::scaled_px(36));
     agent_run_->setStyleSheet(QString("QPushButton { background:%1; color:%2; border:none;"
-                                      "  font-size:11px; font-weight:700; letter-spacing:2px; }"
+                                      "  font-size:" + fincept::ui::fs(11) + "; font-weight:700; letter-spacing:2px; }"
                                       "QPushButton:hover { background:%3; }"
                                       "QPushButton:disabled { background:%4; color:%5; }")
                                   .arg(amber, bg, ui::colors::AMBER_DIM(), border_dim, text3));
@@ -412,15 +412,15 @@ QWidget* PortfolioInsightsPanel::build_agent_page() {
     cl->addWidget(agent_run_);
 
     agent_meta_ = new QLabel;
-    agent_meta_->setStyleSheet(QString("color:%1; font-size:9px;").arg(text3));
+    agent_meta_->setStyleSheet(QString("color:%1; font-size:" + fincept::ui::fs(9) + ";").arg(text3));
     cl->addWidget(agent_meta_);
 
     lay->addWidget(cfg);
 
     agent_content_ = new QTextBrowser(page);
     agent_content_->setOpenExternalLinks(true);
-    agent_content_->setStyleSheet(QString("QTextBrowser { background:%1; color:%2; border:none; padding:16px;"
-                                          "  font-size:12px; }")
+    agent_content_->setStyleSheet(QString("QTextBrowser { background:%1; color:%2; border:none; padding:" + fincept::ui::pxs(16) + ";"
+                                          "  font-size:" + fincept::ui::fs(12) + "; }")
                                       .arg(bg, text1));
     lay->addWidget(agent_content_, 1);
     render_empty(agent_content_, tr("Load a saved agent above and press RUN."));
@@ -760,7 +760,7 @@ void PortfolioInsightsPanel::render_error(QTextBrowser* target, const QString& m
         return;
     QString safe = message;
     safe.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace("\n", "<br>");
-    target->setHtml(QString("<div style='color:%1; font-size:12px; line-height:1.55;'>"
+    target->setHtml(QString("<div style='color:%1; font-size:" + fincept::ui::fs(12) + "; line-height:1.55;'>"
                             "<div style='color:%2; font-weight:700; letter-spacing:1px; margin-bottom:8px;'>"
                             "⚠ %4</div>%3</div>")
                         .arg(ui::colors::TEXT_PRIMARY(), ui::colors::NEGATIVE(), safe, tr("ERROR")));
@@ -834,7 +834,7 @@ void PortfolioInsightsPanel::render_empty(QTextBrowser* target, const QString& h
         return;
     QString safe = hint;
     safe.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace("\n", "<br>");
-    target->setHtml(QString("<div style='color:%1; font-size:11px; line-height:1.7; padding-top:8px;'>%2</div>")
+    target->setHtml(QString("<div style='color:%1; font-size:" + fincept::ui::fs(11) + "; line-height:1.7; padding-top:8px;'>%2</div>")
                         .arg(ui::colors::TEXT_TERTIARY(), safe));
 }
 

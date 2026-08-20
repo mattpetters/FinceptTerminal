@@ -153,7 +153,7 @@ void NotificationsSection::build_ui() {
     auto* scroll = new QScrollArea;
     scroll->setWidgetResizable(true);
     scroll->setStyleSheet(QString("QScrollArea { border: none; background: transparent; }"
-                                  "QScrollBar:vertical { background: %1; width: 6px; }"
+                                  "QScrollBar:vertical { background: %1; width:" + fincept::ui::pxs(6) + "; }"
                                   "QScrollBar::handle:vertical { background: %2; border-radius: 3px; }"
                                   "QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical { height: 0; }")
                               .arg(ui::colors::BG_SURFACE(), ui::colors::BORDER_MED()));
@@ -182,7 +182,7 @@ void NotificationsSection::build_ui() {
 
         // Header row
         auto* head = new QWidget(this);
-        head->setFixedHeight(36);
+        head->setFixedHeight(fincept::ui::scaled_px(36));
         head->setStyleSheet("background: transparent;");
         head->setCursor(Qt::PointingHandCursor);
         auto* hl = new QHBoxLayout(head);
@@ -246,7 +246,7 @@ void NotificationsSection::build_ui() {
         thl->setSpacing(8);
 
         pw.test_btn = new QPushButton(tr("Test Send"));
-        pw.test_btn->setFixedWidth(100);
+        pw.test_btn->setFixedWidth(fincept::ui::scaled_px(100));
         pw.test_btn->setStyleSheet(btn_secondary_ss());
 
         pw.status_lbl = new QLabel;
@@ -387,7 +387,8 @@ void NotificationsSection::build_ui() {
 
     // Save
     save_btn_ = new QPushButton(tr("Save All Providers"));
-    save_btn_->setFixedWidth(200);
+    // No fixed width: Qt sizes a button to its label. Any pinned value
+    // clips once the base font grows.
     save_btn_->setStyleSheet(btn_primary_ss());
     connect(save_btn_, &QPushButton::clicked, this, [this]() {
         auto& repo = SettingsRepository::instance();

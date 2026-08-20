@@ -232,7 +232,7 @@ QWidget* QuantModulePanel::build_online_learning_panel() {
     mt_info->setWordWrap(true);
     mt_info->setStyleSheet(QString("color:%1; font-size:%2px; font-family:%3;")
                                .arg(ui::colors::TEXT_SECONDARY())
-                               .arg(ui::fonts::SMALL)
+                               .arg(ui::fonts::SMALL())
                                .arg(ui::fonts::DATA_FAMILY));
     mtvl->addWidget(mt_info);
     auto* mt_list = make_run_button(tr("LIST ALL MODELS"), models_tab);
@@ -406,7 +406,7 @@ QWidget* QuantModulePanel::build_meta_learning_panel() {
     sel_info->setWordWrap(true);
     sel_info->setStyleSheet(QString("color:%1; font-size:%2px; font-family:%3;")
                                 .arg(ui::colors::TEXT_SECONDARY())
-                                .arg(ui::fonts::SMALL)
+                                .arg(ui::fonts::SMALL())
                                 .arg(ui::fonts::DATA_FAMILY));
     selvl->addWidget(sel_info);
     auto* sel_list_btn = make_run_button(tr("LIST AVAILABLE MODELS"), sel_tab);
@@ -554,7 +554,7 @@ QWidget* QuantModulePanel::build_rolling_retraining_panel() {
                                   "Click Refresh to load the latest state."),
                                list_tab);
     lt_info->setWordWrap(true);
-    lt_info->setStyleSheet(QString("color:%1; font-size:11px;").arg(ui::colors::TEXT_SECONDARY()));
+    lt_info->setStyleSheet(QString("color:%1; font-size:" + fincept::ui::fs(11) + ";").arg(ui::colors::TEXT_SECONDARY()));
     ltvl->addWidget(lt_info);
 
     // Schedule cards container (scrollable)
@@ -562,7 +562,7 @@ QWidget* QuantModulePanel::build_rolling_retraining_panel() {
     scroll->setWidgetResizable(true);
     scroll->setFrameShape(QFrame::NoFrame);
     scroll->setStyleSheet(QString("QScrollArea{background:transparent;border:none;}"
-                                  "QScrollBar:vertical{background:%1;width:6px;border-radius:3px;}"
+                                  "QScrollBar:vertical{background:%1;width:" + fincept::ui::pxs(6) + ";border-radius:3px;}"
                                   "QScrollBar::handle:vertical{background:%2;border-radius:3px;}")
                               .arg(ui::colors::BG_BASE(), ui::colors::BORDER_MED()));
     auto* cards_w = new QWidget;
@@ -637,7 +637,7 @@ QWidget* QuantModulePanel::build_rolling_retraining_panel() {
 
     auto* rr_preview = make_run_button(tr("PREVIEW WINDOWS"), btn_row);
     rr_preview->setStyleSheet(QString("QPushButton{background:%1;color:%2;border:1px solid %1;border-radius:4px;"
-                                      "font-size:11px;font-weight:700;padding:6px 14px;}"
+                                      "font-size:" + fincept::ui::fs(11) + ";font-weight:700;padding:" + fincept::ui::pxs(6) + " " + fincept::ui::pxs(14) + ";}"
                                       "QPushButton:hover{background:%3;}")
                                   .arg(ui::colors::BG_RAISED(), accent, ui::colors::BG_HOVER()));
     connect(rr_preview, &QPushButton::clicked, this, [this]() {
@@ -734,7 +734,7 @@ QWidget* QuantModulePanel::build_rolling_retraining_panel() {
                                   "Long runs can take many minutes with no intermediate output."),
                                retrain_tab);
     rt_info->setWordWrap(true);
-    rt_info->setStyleSheet(QString("color:%1; font-size:11px;").arg(ui::colors::TEXT_SECONDARY()));
+    rt_info->setStyleSheet(QString("color:%1; font-size:" + fincept::ui::fs(11) + ";").arg(ui::colors::TEXT_SECONDARY()));
     retrainvl->addWidget(rt_info);
 
     auto* rr_exec_id = new QLineEdit(retrain_tab);
@@ -752,7 +752,7 @@ QWidget* QuantModulePanel::build_rolling_retraining_panel() {
     rr_progress->setFormat(tr("Idle"));
     rr_progress->setStyleSheet(
         QString("QProgressBar{background:%1;border:1px solid %2;border-radius:4px;"
-                "color:%3;font-size:11px;font-weight:600;text-align:center;height:20px;}"
+                "color:%3;font-size:" + fincept::ui::fs(11) + ";font-weight:600;text-align:center;height:" + fincept::ui::pxs(20) + ";}"
                 "QProgressBar::chunk{background:%4;border-radius:3px;}")
             .arg(ui::colors::BG_RAISED(), ui::colors::BORDER_MED(), ui::colors::TEXT_PRIMARY(), accent));
     retrainvl->addWidget(rr_progress);
@@ -763,7 +763,7 @@ QWidget* QuantModulePanel::build_rolling_retraining_panel() {
     rr_log->setReadOnly(true);
     rr_log->setPlaceholderText(tr("Per-window training log appears here when the run completes..."));
     rr_log->setStyleSheet(output_ss());
-    rr_log->setMinimumHeight(140);
+    rr_log->setMinimumHeight(fincept::ui::scaled_px(140));
     retrainvl->addWidget(rr_log, 1);
 
     auto* rr_exec = make_run_button(tr("EXECUTE RETRAIN NOW"), retrain_tab);

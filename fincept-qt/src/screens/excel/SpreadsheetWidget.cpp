@@ -402,7 +402,7 @@ void SpreadsheetWidget::build_ui(int rows, int cols) {
 
     // Formula bar
     auto* formula_row = new QWidget(this);
-    formula_row->setFixedHeight(28);
+    formula_row->setFixedHeight(fincept::ui::scaled_px(28));
     formula_row->setStyleSheet(
         QString("background:%1; border-bottom:1px solid %2;").arg(colors::BG_RAISED(), colors::BORDER_MED()));
 
@@ -411,22 +411,22 @@ void SpreadsheetWidget::build_ui(int rows, int cols) {
     fhl->setSpacing(6);
 
     cell_ref_label_ = new QLabel("A1", formula_row);
-    cell_ref_label_->setFixedWidth(50);
+    cell_ref_label_->setFixedWidth(fincept::ui::scaled_px(50));
     cell_ref_label_->setAlignment(Qt::AlignCenter);
-    cell_ref_label_->setStyleSheet(QString("color:%1; font-family:%2; font-size:11px; font-weight:700;"
+    cell_ref_label_->setStyleSheet(QString("color:%1; font-family:%2; font-size:" + fincept::ui::fs(11) + "; font-weight:700;"
                                            " border-right:1px solid %3; padding-right:6px;")
                                        .arg(colors::AMBER(), fonts::DATA_FAMILY, colors::BORDER_MED()));
     fhl->addWidget(cell_ref_label_);
 
     auto* fx_label = new QLabel("fx", formula_row);
-    fx_label->setStyleSheet(QString("color:%1; font-family:%2; font-size:11px; font-weight:700;")
+    fx_label->setStyleSheet(QString("color:%1; font-family:%2; font-size:" + fincept::ui::fs(11) + "; font-weight:700;")
                                 .arg(colors::TEXT_TERTIARY(), fonts::DATA_FAMILY));
     fhl->addWidget(fx_label);
 
     formula_bar_ = new QLineEdit(formula_row);
     formula_bar_->setStyleSheet(
         QString("QLineEdit { background:%1; color:%2; border:none;"
-                " font-family:%3; font-size:11px; padding:2px 4px; }"
+                " font-family:%3; font-size:" + fincept::ui::fs(11) + "; padding:2px " + fincept::ui::pxs(4) + "; }"
                 "QLineEdit:focus { background:%4; }")
             .arg(colors::BG_RAISED(), colors::TEXT_PRIMARY(), fonts::DATA_FAMILY, colors::BG_HOVER()));
     connect(formula_bar_, &QLineEdit::returnPressed, this, &SpreadsheetWidget::on_formula_bar_return);
@@ -444,10 +444,10 @@ void SpreadsheetWidget::build_ui(int rows, int cols) {
     table_->setSelectionMode(QAbstractItemView::ExtendedSelection);
     table_->setEditTriggers(QAbstractItemView::DoubleClicked | QAbstractItemView::EditKeyPressed |
                             QAbstractItemView::AnyKeyPressed);
-    table_->verticalHeader()->setDefaultSectionSize(22);
-    table_->horizontalHeader()->setDefaultSectionSize(80);
-    table_->horizontalHeader()->setMinimumSectionSize(30);
-    table_->verticalHeader()->setMinimumSectionSize(18);
+    table_->verticalHeader()->setDefaultSectionSize(fincept::ui::scaled_px(22));
+    table_->horizontalHeader()->setDefaultSectionSize(fincept::ui::scaled_px(80));
+    table_->horizontalHeader()->setMinimumSectionSize(fincept::ui::scaled_px(30));
+    table_->verticalHeader()->setMinimumSectionSize(fincept::ui::scaled_px(18));
     table_->setAlternatingRowColors(false);
     table_->setContextMenuPolicy(Qt::CustomContextMenu);
 
@@ -464,12 +464,12 @@ void SpreadsheetWidget::build_ui(int rows, int cols) {
 
     // Dark theme styling
     table_->setStyleSheet(QString("QTableWidget { background:%1; color:%2; gridline-color:%3;"
-                                  "  font-family:%4; font-size:11px; border:none; }"
-                                  "QTableWidget::item { padding:2px 4px; }"
+                                  "  font-family:%4; font-size:" + fincept::ui::fs(11) + "; border:none; }"
+                                  "QTableWidget::item { padding:2px " + fincept::ui::pxs(4) + "; }"
                                   "QTableWidget::item:selected { background:%5; }"
                                   "QHeaderView::section { background:%6; color:%7; border:none;"
                                   "  border-right:1px solid %3; border-bottom:1px solid %3;"
-                                  "  font-family:%4; font-size:10px; font-weight:600; padding:3px 4px; }"
+                                  "  font-family:%4; font-size:" + fincept::ui::fs(10) + "; font-weight:600; padding:3px " + fincept::ui::pxs(4) + "; }"
                                   "QTableCornerButton::section { background:%6; border:none; }")
                               .arg(colors::BG_HOVER(),         // %1 cell bg
                                    colors::TEXT_PRIMARY(),     // %2 cell text
@@ -719,10 +719,10 @@ void SpreadsheetWidget::on_formula_bar_return() {
 void SpreadsheetWidget::on_context_menu(const QPoint& pos) {
     QMenu menu(this);
     menu.setStyleSheet(QString("QMenu { background:%1; color:%2; border:1px solid %3;"
-                               " font-family:%4; font-size:11px; }"
-                               "QMenu::item { padding:6px 20px; }"
+                               " font-family:%4; font-size:" + fincept::ui::fs(11) + "; }"
+                               "QMenu::item { padding:" + fincept::ui::pxs(6) + " " + fincept::ui::pxs(20) + "; }"
                                "QMenu::item:selected { background:%5; }"
-                               "QMenu::separator { height:1px; background:%3; margin:4px 8px; }")
+                               "QMenu::separator { height:1px; background:%3; margin:" + fincept::ui::pxs(4) + " " + fincept::ui::pxs(8) + "; }")
                            .arg(colors::BORDER_MED(), colors::TEXT_PRIMARY(), colors::TEXT_DIM(), fonts::DATA_FAMILY,
                                 colors::TEXT_DIM()));
 

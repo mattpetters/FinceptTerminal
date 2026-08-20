@@ -3,6 +3,7 @@
 
 #include "core/logging/Logger.h"
 #include "services/economics/EconomicsService.h"
+#include "ui/theme/Theme.h"
 
 #include <QHBoxLayout>
 #include <QJsonArray>
@@ -50,18 +51,18 @@ void OecdPanel::build_controls(QHBoxLayout* thl) {
     dataset_combo_ = new QComboBox;
     for (const auto& p : kOecdDatasets)
         dataset_combo_->addItem(p.first, p.second);
-    dataset_combo_->setFixedHeight(26);
+    dataset_combo_->setFixedHeight(fincept::ui::scaled_px(26));
 
     country_combo_ = new QComboBox;
     for (const auto& p : kOecdCountries)
         country_combo_->addItem(p.first, p.second);
-    country_combo_->setFixedHeight(26);
+    country_combo_->setFixedHeight(fincept::ui::scaled_px(26));
 
     frequency_combo_ = new QComboBox;
     frequency_combo_->addItem(tr("Annual"), "A");
     frequency_combo_->addItem(tr("Quarterly"), "Q");
     frequency_combo_->addItem(tr("Monthly"), "M");
-    frequency_combo_->setFixedHeight(26);
+    frequency_combo_->setFixedHeight(fincept::ui::scaled_px(26));
 
     thl->addWidget(dataset_lbl_ = lbl(tr("DATASET")));
     thl->addWidget(dataset_combo_);

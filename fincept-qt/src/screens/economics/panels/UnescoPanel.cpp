@@ -18,6 +18,7 @@
 
 #include "core/logging/Logger.h"
 #include "services/economics/EconomicsService.h"
+#include "ui/theme/Theme.h"
 
 #include <QHBoxLayout>
 #include <QJsonArray>
@@ -81,7 +82,7 @@ UnescoPanel::UnescoPanel(QWidget* parent) : EconPanelBase(kUnescoSourceId, kUnes
 
     // Left: theme + indicator selector
     auto* left = new QWidget(this);
-    left->setFixedWidth(210);
+    left->setFixedWidth(fincept::ui::scaled_px(210));
     left->setStyleSheet(sidebar_style());
     auto* lvl = new QVBoxLayout(left);
     lvl->setContentsMargins(0, 0, 0, 0);
@@ -90,7 +91,7 @@ UnescoPanel::UnescoPanel(QWidget* parent) : EconPanelBase(kUnescoSourceId, kUnes
     // Theme header
     auto* theme_hdr = new QWidget(this);
     theme_hdr->setStyleSheet(section_hdr_style());
-    theme_hdr->setFixedHeight(32);
+    theme_hdr->setFixedHeight(fincept::ui::scaled_px(32));
     auto* thl = new QHBoxLayout(theme_hdr);
     thl->setContentsMargins(8, 0, 8, 0);
     theme_lbl_ = new QLabel(tr("THEME"));
@@ -99,7 +100,7 @@ UnescoPanel::UnescoPanel(QWidget* parent) : EconPanelBase(kUnescoSourceId, kUnes
     theme_combo_->addItem(tr("Education"), "education");
     theme_combo_->addItem(tr("Science & Tech"), "science");
     theme_combo_->addItem(tr("Culture"), "culture");
-    theme_combo_->setFixedHeight(22);
+    theme_combo_->setFixedHeight(fincept::ui::scaled_px(22));
     connect(theme_combo_, &QComboBox::currentIndexChanged, this, &UnescoPanel::on_theme_changed);
     thl->addWidget(theme_lbl_);
     thl->addWidget(theme_combo_, 1);
@@ -109,7 +110,7 @@ UnescoPanel::UnescoPanel(QWidget* parent) : EconPanelBase(kUnescoSourceId, kUnes
     indicator_search_ = new QLineEdit;
     indicator_search_->setPlaceholderText(tr("Filter indicators…"));
     indicator_search_->setStyleSheet(search_input_style());
-    indicator_search_->setFixedHeight(28);
+    indicator_search_->setFixedHeight(fincept::ui::scaled_px(28));
     connect(indicator_search_, &QLineEdit::textChanged, this, &UnescoPanel::on_indicator_filter);
     lvl->addWidget(indicator_search_);
 
@@ -158,18 +159,18 @@ void UnescoPanel::build_controls(QHBoxLayout* thl) {
     country_input_ = new QLineEdit;
     country_input_->setPlaceholderText(tr("Country (e.g. USA, GBR, IND)"));
     country_input_->setText("USA");
-    country_input_->setFixedHeight(26);
-    country_input_->setFixedWidth(140);
+    country_input_->setFixedHeight(fincept::ui::scaled_px(26));
+    country_input_->setFixedWidth(fincept::ui::scaled_px(140));
 
     start_input_ = new QLineEdit;
     start_input_->setPlaceholderText(tr("Start year"));
-    start_input_->setFixedHeight(26);
-    start_input_->setFixedWidth(70);
+    start_input_->setFixedHeight(fincept::ui::scaled_px(26));
+    start_input_->setFixedWidth(fincept::ui::scaled_px(70));
 
     end_input_ = new QLineEdit;
     end_input_->setPlaceholderText(tr("End year"));
-    end_input_->setFixedHeight(26);
-    end_input_->setFixedWidth(70);
+    end_input_->setFixedHeight(fincept::ui::scaled_px(26));
+    end_input_->setFixedWidth(fincept::ui::scaled_px(70));
 
     thl->addWidget(country_lbl_ = make_lbl(tr("COUNTRY")));
     thl->addWidget(country_input_);

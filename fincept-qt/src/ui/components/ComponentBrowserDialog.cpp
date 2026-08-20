@@ -59,7 +59,7 @@ void ComponentBrowserDialog::build_ui() {
 
     // Header bar — title + search.
     auto* header = new QWidget(this);
-    header->setFixedHeight(56);
+    header->setFixedHeight(fincept::ui::scaled_px(56));
     header->setStyleSheet(
         QString("background:%1;border-bottom:1px solid %2;").arg(colors::BG_RAISED()).arg(colors::BORDER_MED()));
     auto* hl = new QHBoxLayout(header);
@@ -68,7 +68,7 @@ void ComponentBrowserDialog::build_ui() {
 
     title_label_ = new QLabel(tr("COMPONENT BROWSER"), header);
     title_label_->setStyleSheet(
-        QString("color:%1;font-size:13px;font-weight:700;letter-spacing:2px;").arg(colors::AMBER()));
+        QString("color:%1;font-size:" + fincept::ui::fs(13) + ";font-weight:700;letter-spacing:2px;").arg(colors::AMBER()));
     hl->addWidget(title_label_);
 
     hl->addSpacing(24);
@@ -77,7 +77,7 @@ void ComponentBrowserDialog::build_ui() {
     search_->setPlaceholderText(tr("Search components…"));
     search_->setClearButtonEnabled(true);
     search_->setStyleSheet(QString("QLineEdit{background:%1;border:1px solid %2;border-radius:2px;"
-                                   "color:%3;padding:6px 10px;min-width:280px;}"
+                                   "color:%3;padding:" + fincept::ui::pxs(6) + " " + fincept::ui::pxs(10) + ";min-width:" + fincept::ui::pxs(280) + ";}"
                                    "QLineEdit:focus{border-color:%4;}")
                                .arg(colors::BG_SURFACE())
                                .arg(colors::BORDER_MED())
@@ -89,7 +89,7 @@ void ComponentBrowserDialog::build_ui() {
     hl->addStretch(1);
 
     count_label_ = new QLabel(header);
-    count_label_->setStyleSheet(QString("color:%1;font-size:11px;").arg(colors::TEXT_SECONDARY()));
+    count_label_->setStyleSheet(QString("color:%1;font-size:" + fincept::ui::fs(11) + ";").arg(colors::TEXT_SECONDARY()));
     hl->addWidget(count_label_);
 
     root->addWidget(header);
@@ -101,9 +101,9 @@ void ComponentBrowserDialog::build_ui() {
     sl->setSpacing(0);
 
     category_list_ = new QListWidget(split);
-    category_list_->setFixedWidth(180);
+    category_list_->setFixedWidth(fincept::ui::scaled_px(180));
     category_list_->setStyleSheet(QString("QListWidget{background:%1;border:none;border-right:1px solid %2;color:%3;}"
-                                          "QListWidget::item{padding:8px 14px;border:none;}"
+                                          "QListWidget::item{padding:" + fincept::ui::pxs(8) + " " + fincept::ui::pxs(14) + ";border:none;}"
                                           "QListWidget::item:selected{background:%4;color:%5;border-left:3px solid %5;}"
                                           "QListWidget::item:hover{background:%6;}")
                                       .arg(colors::BG_SURFACE())

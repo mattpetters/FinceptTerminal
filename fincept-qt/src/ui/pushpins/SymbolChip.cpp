@@ -13,6 +13,7 @@
 #include <QMenu>
 #include <QPainter>
 #include <QPainterPath>
+#include "ui/theme/Theme.h"
 
 namespace fincept::ui {
 
@@ -85,7 +86,7 @@ void SymbolChip::paintEvent(QPaintEvent*) {
     QPainterPath path;
     path.addRoundedRect(r, r.height() / 2.0, r.height() / 2.0);
     p.fillPath(path, QColor("#1f2937"));
-    p.setPen(QColor("#d97706"));
+    p.setPen(QColor(fincept::ui::colors::AMBER()));
     p.drawPath(path);
 
     p.setPen(QColor("#f3f4f6"));

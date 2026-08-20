@@ -25,8 +25,8 @@ using namespace fincept::ui;
 namespace {
 
 QString section_header_qss() {
-    return QString("background:%1; color:%2; font-size:9px; font-weight:bold; "
-                   "padding:4px 8px; border-bottom:1px solid %3;")
+    return QString("background:%1; color:%2; font-size:" + fincept::ui::fs(9) + "; font-weight:bold; "
+                   "padding:" + fincept::ui::pxs(4) + " " + fincept::ui::pxs(8) + "; border-bottom:1px solid %3;")
         .arg(colors::BG_SURFACE())
         .arg(colors::TEXT_SECONDARY())
         .arg(colors::BORDER_DIM());
@@ -34,11 +34,11 @@ QString section_header_qss() {
 
 QString table_qss() {
     return QString("QTableView { background:%1; color:%2; gridline-color:%3; "
-                   "border:none; font-size:10px; font-family:Consolas; "
+                   "border:none; font-size:" + fincept::ui::fs(10) + "; font-family:Consolas; "
                    "selection-background-color:%4; selection-color:%5; }"
-                   "QHeaderView::section { background:%6; color:%7; padding:3px 6px; "
+                   "QHeaderView::section { background:%6; color:%7; padding:3px " + fincept::ui::pxs(6) + "; "
                    "border:none; border-right:1px solid %3; border-bottom:1px solid %3; "
-                   "font-size:9px; font-weight:bold; }")
+                   "font-size:" + fincept::ui::fs(9) + "; font-weight:bold; }")
         .arg(colors::BG_BASE())
         .arg(colors::TEXT_PRIMARY())
         .arg(colors::BORDER_DIM())
@@ -49,8 +49,8 @@ QString table_qss() {
 }
 
 QString tab_qss() {
-    return QString("QTabBar::tab { background:%1; color:%2; padding:4px 12px; "
-                   "border:1px solid %3; border-bottom:none; font-size:9px; }"
+    return QString("QTabBar::tab { background:%1; color:%2; padding:" + fincept::ui::pxs(4) + " " + fincept::ui::pxs(12) + "; "
+                   "border:1px solid %3; border-bottom:none; font-size:" + fincept::ui::fs(9) + "; }"
                    "QTabBar::tab:selected { background:%4; color:%5; }")
         .arg(colors::BG_BASE())
         .arg(colors::TEXT_DIM())
@@ -61,7 +61,7 @@ QString tab_qss() {
 
 QString small_btn_qss() {
     return QString("QPushButton { background:%1; color:%2; border:1px solid %3; "
-                   "padding:3px 10px; font-size:9px; border-radius:2px; }"
+                   "padding:3px " + fincept::ui::pxs(10) + "; font-size:" + fincept::ui::fs(9) + "; border-radius:2px; }"
                    "QPushButton:hover { background:%3; color:%4; }")
         .arg(colors::BG_RAISED())
         .arg(colors::TEXT_SECONDARY())
@@ -77,7 +77,7 @@ SurfaceDataInspector::SurfaceDataInspector(QWidget* parent) : QWidget(parent) {
 
 void SurfaceDataInspector::setup_ui() {
     setStyleSheet(QString("background:%1; color:%2;").arg(colors::BG_BASE()).arg(colors::TEXT_PRIMARY()));
-    setMinimumHeight(190);
+    setMinimumHeight(fincept::ui::scaled_px(190));
 
     auto* outer = new QHBoxLayout(this);
     outer->setContentsMargins(0, 0, 0, 0);
@@ -95,7 +95,7 @@ void SurfaceDataInspector::setup_ui() {
     col1_header_row->setSpacing(0);
     col1_header_ = new QLabel(tr("RAW DATA"), col1);
     col1_header_->setStyleSheet(section_header_qss());
-    col1_header_->setMinimumHeight(22);
+    col1_header_->setMinimumHeight(fincept::ui::scaled_px(22));
     col1_header_row->addWidget(col1_header_, 1);
     export_btn_ = new QPushButton(tr("EXPORT CSV"), col1);
     export_btn_->setStyleSheet(small_btn_qss());
@@ -117,7 +117,7 @@ void SurfaceDataInspector::setup_ui() {
     table_view_->setEditTriggers(QAbstractItemView::NoEditTriggers);
     table_view_->setSortingEnabled(true);
     table_view_->verticalHeader()->setVisible(false);
-    table_view_->verticalHeader()->setDefaultSectionSize(18);
+    table_view_->verticalHeader()->setDefaultSectionSize(fincept::ui::scaled_px(18));
     col1_layout->addWidget(table_view_, 1);
 
     outer->addWidget(col1, 6);
@@ -132,7 +132,7 @@ void SurfaceDataInspector::setup_ui() {
 
     col2_header_ = new QLabel(tr("LINEAGE"), col2);
     col2_header_->setStyleSheet(section_header_qss());
-    col2_header_->setMinimumHeight(22);
+    col2_header_->setMinimumHeight(fincept::ui::scaled_px(22));
     col2_layout->addWidget(col2_header_);
 
     auto* lin_body = new QWidget(col2);
@@ -144,12 +144,12 @@ void SurfaceDataInspector::setup_ui() {
         auto* row = new QHBoxLayout();
         row->setSpacing(6);
         auto* k = new QLabel(key, lin_body);
-        k->setStyleSheet(QString("color:%1; font-size:9px; font-family:Consolas;").arg(colors::TEXT_DIM()));
-        k->setMinimumWidth(72);
+        k->setStyleSheet(QString("color:%1; font-size:" + fincept::ui::fs(9) + "; font-family:Consolas;").arg(colors::TEXT_DIM()));
+        k->setMinimumWidth(fincept::ui::scaled_px(72));
         key_out = k;
         row->addWidget(k);
         target = new QLabel("—", lin_body);
-        target->setStyleSheet(QString("color:%1; font-size:10px; font-family:Consolas;").arg(colors::TEXT_PRIMARY()));
+        target->setStyleSheet(QString("color:%1; font-size:" + fincept::ui::fs(10) + "; font-family:Consolas;").arg(colors::TEXT_PRIMARY()));
         target->setWordWrap(true);
         row->addWidget(target, 1);
         lin_l->addLayout(row);
@@ -176,7 +176,7 @@ void SurfaceDataInspector::setup_ui() {
 
     col3_header_ = new QLabel(tr("STATUS / ERRORS"), col3);
     col3_header_->setStyleSheet(section_header_qss());
-    col3_header_->setMinimumHeight(22);
+    col3_header_->setMinimumHeight(fincept::ui::scaled_px(22));
     col3_layout->addWidget(col3_header_);
 
     auto* status_body = new QWidget(col3);
@@ -187,17 +187,17 @@ void SurfaceDataInspector::setup_ui() {
     auto* dot_row = new QHBoxLayout();
     dot_row->setSpacing(6);
     status_dot_ = new QLabel("●", status_body);
-    status_dot_->setStyleSheet(QString("color:%1; font-size:14px;").arg(colors::TEXT_DIM()));
+    status_dot_->setStyleSheet(QString("color:%1; font-size:" + fincept::ui::fs(14) + ";").arg(colors::TEXT_DIM()));
     dot_row->addWidget(status_dot_);
     status_label_ = new QLabel(tr("Idle"), status_body);
     status_label_->setWordWrap(true);
-    status_label_->setStyleSheet(QString("color:%1; font-size:10px;").arg(colors::TEXT_PRIMARY()));
+    status_label_->setStyleSheet(QString("color:%1; font-size:" + fincept::ui::fs(10) + ";").arg(colors::TEXT_PRIMARY()));
     dot_row->addWidget(status_label_, 1);
     status_l->addLayout(dot_row);
 
     error_label_ = new QLabel("", status_body);
     error_label_->setWordWrap(true);
-    error_label_->setStyleSheet(QString("color:%1; font-size:9px; font-family:Consolas;").arg(colors::NEGATIVE()));
+    error_label_->setStyleSheet(QString("color:%1; font-size:" + fincept::ui::fs(9) + "; font-family:Consolas;").arg(colors::NEGATIVE()));
     status_l->addWidget(error_label_);
 
     view_raw_btn_ = new QPushButton(tr("VIEW RAW RESPONSE"), status_body);
@@ -278,7 +278,7 @@ void SurfaceDataInspector::set_lineage(const QString& dataset, const QString& sc
 void SurfaceDataInspector::set_status(const QString& message, bool ok) {
     QString stamp = QDateTime::currentDateTime().toString("hh:mm:ss");
     status_label_->setText(QString("[%1] %2").arg(stamp).arg(message));
-    status_dot_->setStyleSheet(QString("color:%1; font-size:14px;").arg(ok ? colors::POSITIVE() : colors::NEGATIVE()));
+    status_dot_->setStyleSheet(QString("color:%1; font-size:" + fincept::ui::fs(14) + ";").arg(ok ? colors::POSITIVE() : colors::NEGATIVE()));
     if (ok)
         error_label_->setText("");
 }
@@ -286,7 +286,7 @@ void SurfaceDataInspector::set_status(const QString& message, bool ok) {
 void SurfaceDataInspector::set_error(const QString& error) {
     error_label_->setText(error);
     if (!error.isEmpty()) {
-        status_dot_->setStyleSheet(QString("color:%1; font-size:14px;").arg(colors::NEGATIVE()));
+        status_dot_->setStyleSheet(QString("color:%1; font-size:" + fincept::ui::fs(14) + ";").arg(colors::NEGATIVE()));
     }
 }
 
@@ -301,7 +301,7 @@ void SurfaceDataInspector::on_view_raw_clicked() {
     auto* lay = new QVBoxLayout(&dlg);
     auto* edit = new QPlainTextEdit(&dlg);
     edit->setReadOnly(true);
-    edit->setStyleSheet(QString("background:%1; color:%2; font-family:Consolas; font-size:10px;")
+    edit->setStyleSheet(QString("background:%1; color:%2; font-family:Consolas; font-size:" + fincept::ui::fs(10) + ";")
                             .arg(colors::BG_BASE())
                             .arg(colors::TEXT_PRIMARY()));
     edit->setPlainText(raw_output_.isEmpty() ? tr("(no response captured yet)") : raw_output_);

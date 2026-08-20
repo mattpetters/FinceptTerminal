@@ -163,14 +163,14 @@ void AiChatBubble::build_bubble_button() {
     auto* lbl = new QLabel("⬡", bubble_btn_);
     lbl->setAlignment(Qt::AlignCenter);
     lbl->setGeometry(0, 0, BTN_SIZE, BTN_SIZE);
-    lbl->setStyleSheet(QString("color:%1;font-size:24px;background:transparent;").arg(col::TEXT_PRIMARY()));
+    lbl->setStyleSheet(QString("color:%1;font-size:" + fincept::ui::fs(24) + ";background:transparent;").arg(col::TEXT_PRIMARY()));
 
     unread_badge_ = new QLabel(bubble_btn_);
-    unread_badge_->setFixedSize(18, 18);
+    unread_badge_->setFixedSize(fincept::ui::scaled_px(18), fincept::ui::scaled_px(18));
     unread_badge_->setAlignment(Qt::AlignCenter);
     unread_badge_->move(BTN_SIZE - 16, -2);
     unread_badge_->setStyleSheet(QString("background:%1;color:white;border-radius:0px;"
-                                         "font-size:9px;font-weight:bold;")
+                                         "font-size:" + fincept::ui::fs(9) + ";font-weight:bold;")
                                      .arg(col::NEGATIVE()));
     unread_badge_->hide();
 
@@ -197,8 +197,8 @@ void AiChatBubble::build_chat_panel() {
     scroll_area_->setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
     scroll_area_->setFrameShape(QFrame::NoFrame);
     scroll_area_->setStyleSheet(QString("QScrollArea{background:%1;border:none;}"
-                                        "QScrollBar:vertical{background:transparent;width:5px;margin:2px;}"
-                                        "QScrollBar::handle:vertical{background:%2;border-radius:0px;min-height:24px;}"
+                                        "QScrollBar:vertical{background:transparent;width:" + fincept::ui::pxs(5) + ";margin:2px;}"
+                                        "QScrollBar::handle:vertical{background:%2;border-radius:0px;min-height:" + fincept::ui::pxs(24) + ";}"
                                         "QScrollBar::handle:vertical:hover{background:%3;}"
                                         "QScrollBar::add-line:vertical,QScrollBar::sub-line:vertical{height:0;}")
                                     .arg(col::BG_SURFACE(), col::BORDER_MED(), col::AMBER()));
@@ -271,25 +271,25 @@ QWidget* AiChatBubble::build_panel_header() {
 
     hdr_title_lbl_ = new QLabel(tr("Quick Chat"));
     hdr_title_lbl_->setStyleSheet(
-        QString("color:%1;font-size:13px;font-weight:700;background:transparent;").arg(col::TEXT_PRIMARY()));
+        QString("color:%1;font-size:" + fincept::ui::fs(13) + ";font-weight:700;background:transparent;").arg(col::TEXT_PRIMARY()));
     tl->addWidget(hdr_title_lbl_);
 
     hdr_subtitle_lbl_ = new QLabel(tr("Not saved · separate from AI Chat tab"));
     hdr_subtitle_lbl_->setStyleSheet(
-        QString("color:%1;font-size:10px;background:transparent;").arg(col::TEXT_TERTIARY()));
+        QString("color:%1;font-size:" + fincept::ui::fs(10) + ";background:transparent;").arg(col::TEXT_TERTIARY()));
     tl->addWidget(hdr_subtitle_lbl_);
 
     hl->addWidget(title_col, 1);
 
     // Voice mode toggle (continuous mic + speak)
     voice_mode_btn_ = new QPushButton(tr("Voice"));
-    voice_mode_btn_->setFixedHeight(26);
+    voice_mode_btn_->setFixedHeight(fincept::ui::scaled_px(26));
     voice_mode_btn_->setCheckable(true);
     voice_mode_btn_->setCursor(Qt::PointingHandCursor);
     voice_mode_btn_->setToolTip(tr("Toggle continuous voice conversation (auto-listen + auto-speak)"));
     voice_mode_btn_->setStyleSheet(
         QString("QPushButton{background:transparent;color:%1;border:1px solid %2;"
-                "font-size:11px;font-weight:600;border-radius:0px;padding:0 10px;}"
+                "font-size:" + fincept::ui::fs(11) + ";font-weight:600;border-radius:0px;padding:0 10px;}"
                 "QPushButton:checked{background:%3;color:%4;border-color:%3;}"
                 "QPushButton:hover:!checked{color:%5;border-color:%5;}")
             .arg(col::TEXT_SECONDARY(), col::BORDER_MED(), col::AMBER(), col::BG_BASE(), col::AMBER()));
@@ -298,11 +298,11 @@ QWidget* AiChatBubble::build_panel_header() {
 
     // Clear chat (does NOT touch ChatRepository — wipes in-memory only)
     new_btn_ = new QPushButton(tr("Clear"));
-    new_btn_->setFixedHeight(26);
+    new_btn_->setFixedHeight(fincept::ui::scaled_px(26));
     new_btn_->setCursor(Qt::PointingHandCursor);
     new_btn_->setToolTip(tr("Clear this chat (Ctrl+L)"));
     new_btn_->setStyleSheet(QString("QPushButton{background:transparent;color:%1;border:1px solid %2;"
-                                    "font-size:11px;font-weight:600;border-radius:0px;padding:0 10px;}"
+                                    "font-size:" + fincept::ui::fs(11) + ";font-weight:600;border-radius:0px;padding:0 10px;}"
                                     "QPushButton:hover{color:%3;border-color:%3;}")
                                 .arg(col::TEXT_SECONDARY(), col::BORDER_MED(), col::AMBER()));
     connect(new_btn_, &QPushButton::clicked, this, &AiChatBubble::on_clear_chat);
@@ -310,10 +310,10 @@ QWidget* AiChatBubble::build_panel_header() {
 
     // Close (Esc)
     close_btn_ = new QPushButton("X");
-    close_btn_->setFixedSize(26, 26);
+    close_btn_->setFixedSize(fincept::ui::scaled_px(26), fincept::ui::scaled_px(26));
     close_btn_->setCursor(Qt::PointingHandCursor);
     close_btn_->setToolTip(tr("Close (Esc)"));
-    close_btn_->setStyleSheet(QString("QPushButton{background:transparent;color:%1;border:none;font-size:14px;}"
+    close_btn_->setStyleSheet(QString("QPushButton{background:transparent;color:%1;border:none;font-size:" + fincept::ui::fs(14) + ";}"
                                       "QPushButton:hover{color:%2;}")
                                   .arg(col::TEXT_PRIMARY(), col::NEGATIVE()));
     connect(close_btn_, &QPushButton::clicked, this, &AiChatBubble::close_panel);
@@ -332,10 +332,10 @@ QWidget* AiChatBubble::build_input_row() {
     hl->setSpacing(6);
 
     input_box_ = new QPlainTextEdit;
-    input_box_->setFixedHeight(40);
+    input_box_->setFixedHeight(fincept::ui::scaled_px(40));
     input_box_->setPlaceholderText(tr("Ask anything…  (Enter to send, Shift+Enter for newline)"));
     input_box_->setStyleSheet(QString("QPlainTextEdit{background:%1;color:%2;border:1px solid %3;"
-                                      "border-radius:0px;padding:6px 10px;font-size:13px;}"
+                                      "border-radius:0px;padding:" + fincept::ui::pxs(6) + " " + fincept::ui::pxs(10) + ";font-size:" + fincept::ui::fs(13) + ";}"
                                       "QPlainTextEdit:focus{border-color:%4;}")
                                   .arg(col::BG_RAISED(), col::TEXT_PRIMARY(), col::BORDER_MED(), col::AMBER()));
     input_box_->installEventFilter(this);
@@ -345,13 +345,13 @@ QWidget* AiChatBubble::build_input_row() {
     hl->addWidget(input_box_, 1);
 
     mic_btn_ = new QPushButton("MIC");
-    mic_btn_->setFixedSize(38, 38);
+    mic_btn_->setFixedSize(fincept::ui::scaled_px(38), fincept::ui::scaled_px(38));
     mic_btn_->setCursor(Qt::PointingHandCursor);
     mic_btn_->setToolTip(tr("Push-to-talk: click to dictate one message"));
     // No setCheckable — listening state is rendered via property + opacity.
     mic_btn_->setStyleSheet(
         QString("QPushButton{background:transparent;color:%1;border:1px solid %2;"
-                "border-radius:0px;font-size:11px;font-weight:700;letter-spacing:0.5px;}"
+                "border-radius:0px;font-size:" + fincept::ui::fs(11) + ";font-weight:700;letter-spacing:0.5px;}"
                 "QPushButton:hover{border-color:%3;}"
                 "QPushButton[listening=\"true\"]{background:%4;border-color:%3;color:%5;}")
             .arg(col::TEXT_PRIMARY(), col::BORDER_MED(), col::AMBER(), col::AMBER_DIM(), col::BG_BASE()));
@@ -361,13 +361,13 @@ QWidget* AiChatBubble::build_input_row() {
     hl->addWidget(mic_btn_);
 
     send_btn_ = new QPushButton(tr("Send"));
-    send_btn_->setFixedSize(56, 38);
+    send_btn_->setFixedSize(fincept::ui::scaled_px(56), fincept::ui::scaled_px(38));
     send_btn_->setCursor(Qt::PointingHandCursor);
     send_btn_->setToolTip(tr("Send (Enter)"));
     send_btn_->setAccessibleName(tr("Send message"));
     send_btn_->setStyleSheet(
         QString("QPushButton{background:%1;color:%2;border:none;"
-                "border-radius:0px;font-size:12px;font-weight:700;}"
+                "border-radius:0px;font-size:" + fincept::ui::fs(12) + ";font-weight:700;}"
                 "QPushButton:hover:enabled{background:%3;}"
                 "QPushButton:disabled{background:%4;color:%5;}")
             .arg(col::AMBER(), col::BG_BASE(), col::AMBER_DIM(), col::BG_RAISED(), col::TEXT_TERTIARY()));
@@ -391,21 +391,21 @@ QWidget* AiChatBubble::build_status_strip() {
     hl->setSpacing(8);
 
     status_dot_ = new QLabel("●");
-    status_dot_->setStyleSheet(QString("color:%1;font-size:11px;background:transparent;").arg(col::TEXT_TERTIARY()));
+    status_dot_->setStyleSheet(QString("color:%1;font-size:" + fincept::ui::fs(11) + ";background:transparent;").arg(col::TEXT_TERTIARY()));
     hl->addWidget(status_dot_);
 
     status_lbl_ = new QLabel;
-    status_lbl_->setStyleSheet(QString("color:%1;font-size:11px;background:transparent;").arg(col::TEXT_TERTIARY()));
+    status_lbl_->setStyleSheet(QString("color:%1;font-size:" + fincept::ui::fs(11) + ";background:transparent;").arg(col::TEXT_TERTIARY()));
     status_lbl_->setWordWrap(false);
     status_lbl_->setTextInteractionFlags(Qt::TextSelectableByMouse);
     hl->addWidget(status_lbl_, 1);
 
     stop_speech_btn_ = new QPushButton(tr("Stop"));
-    stop_speech_btn_->setFixedHeight(20);
+    stop_speech_btn_->setFixedHeight(fincept::ui::scaled_px(20));
     stop_speech_btn_->setCursor(Qt::PointingHandCursor);
     stop_speech_btn_->setToolTip(tr("Stop speaking"));
     stop_speech_btn_->setStyleSheet(QString("QPushButton{background:%1;color:white;border:none;"
-                                            "font-size:10px;font-weight:700;border-radius:0px;padding:0 10px;}"
+                                            "font-size:" + fincept::ui::fs(10) + ";font-weight:700;border-radius:0px;padding:0 10px;}"
                                             "QPushButton:hover{background:%2;}")
                                         .arg(col::NEGATIVE(), col::WARNING()));
     stop_speech_btn_->hide();
@@ -426,20 +426,20 @@ void AiChatBubble::build_welcome_widget() {
 
     auto* glyph = new QLabel("⬡");
     glyph->setAlignment(Qt::AlignCenter);
-    glyph->setStyleSheet(QString("color:%1;font-size:36px;background:transparent;").arg(col::AMBER()));
+    glyph->setStyleSheet(QString("color:%1;font-size:" + fincept::ui::fs(36) + ";background:transparent;").arg(col::AMBER()));
     wvl->addWidget(glyph);
 
     welcome_heading_ = new QLabel(tr("How can I help?"));
     welcome_heading_->setAlignment(Qt::AlignCenter);
     welcome_heading_->setStyleSheet(
-        QString("color:%1;font-size:14px;font-weight:700;background:transparent;").arg(col::TEXT_PRIMARY()));
+        QString("color:%1;font-size:" + fincept::ui::fs(14) + ";font-weight:700;background:transparent;").arg(col::TEXT_PRIMARY()));
     wvl->addWidget(welcome_heading_);
 
     welcome_sub_ = new QLabel(tr("Ask a quick question. Nothing here is saved.\n"
                                  "For long-form chats use the AI Chat tab."));
     welcome_sub_->setAlignment(Qt::AlignCenter);
     welcome_sub_->setWordWrap(true);
-    welcome_sub_->setStyleSheet(QString("color:%1;font-size:11px;background:transparent;").arg(col::TEXT_TERTIARY()));
+    welcome_sub_->setStyleSheet(QString("color:%1;font-size:" + fincept::ui::fs(11) + ";background:transparent;").arg(col::TEXT_TERTIARY()));
     wvl->addWidget(welcome_sub_);
 
     wvl->addStretch();
@@ -861,9 +861,9 @@ void AiChatBubble::render_status() {
     }
 
     status_strip_->setVisible(true);
-    status_dot_->setStyleSheet(QString("color:%1;font-size:11px;background:transparent;").arg(color));
+    status_dot_->setStyleSheet(QString("color:%1;font-size:" + fincept::ui::fs(11) + ";background:transparent;").arg(color));
     status_lbl_->setText(text);
-    status_lbl_->setStyleSheet(QString("color:%1;font-size:11px;background:transparent;").arg(color));
+    status_lbl_->setStyleSheet(QString("color:%1;font-size:" + fincept::ui::fs(11) + ";background:transparent;").arg(color));
     status_lbl_->setToolTip(text);
     stop_speech_btn_->setVisible(show_stop);
 }

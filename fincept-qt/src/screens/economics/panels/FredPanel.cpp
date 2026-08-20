@@ -4,6 +4,7 @@
 #include "core/logging/Logger.h"
 #include "screens/economics/panels/EconomicsPresets.h"
 #include "services/economics/EconomicsService.h"
+#include "ui/theme/Theme.h"
 
 #include <QHBoxLayout>
 #include <QJsonArray>
@@ -37,8 +38,8 @@ void FredPanel::build_controls(QHBoxLayout* thl) {
     preset_combo_ = new QComboBox;
     for (const auto& p : fred_presets())
         preset_combo_->addItem(p.label, p.series_id);
-    preset_combo_->setFixedHeight(26);
-    preset_combo_->setMinimumWidth(200);
+    preset_combo_->setFixedHeight(fincept::ui::scaled_px(26));
+    preset_combo_->setMinimumWidth(fincept::ui::scaled_px(200));
     connect(preset_combo_, &QComboBox::currentIndexChanged, this, [this](int idx) {
         const QString code = preset_combo_->itemData(idx).toString();
         if (!code.isEmpty())
@@ -50,8 +51,8 @@ void FredPanel::build_controls(QHBoxLayout* thl) {
 
     series_input_ = new QLineEdit;
     series_input_->setPlaceholderText(tr("e.g. GDPC1"));
-    series_input_->setFixedHeight(26);
-    series_input_->setFixedWidth(100);
+    series_input_->setFixedHeight(fincept::ui::scaled_px(26));
+    series_input_->setFixedWidth(fincept::ui::scaled_px(100));
 
     thl->addWidget(preset_lbl_);
     thl->addWidget(preset_combo_);

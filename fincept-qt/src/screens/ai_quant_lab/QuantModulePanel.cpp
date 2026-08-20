@@ -72,7 +72,7 @@ QDoubleSpinBox* QuantModulePanel::make_double_spin(double min, double max, doubl
 QPushButton* QuantModulePanel::make_run_button(const QString& text, QWidget* parent) {
     auto* btn = new QPushButton(text, parent);
     btn->setCursor(Qt::PointingHandCursor);
-    btn->setFixedHeight(32);
+    btn->setFixedHeight(fincept::ui::scaled_px(32));
     // Tagged so the panel-wide Ctrl+Enter shortcut (build_ui) can find the run
     // button belonging to the currently visible tab, and so screen readers
     // announce something meaningful.
@@ -94,7 +94,7 @@ QWidget* QuantModulePanel::build_input_row(const QString& label, QWidget* input,
     hl->setContentsMargins(0, 2, 0, 2);
     hl->setSpacing(8);
     auto* lbl = new QLabel(row);
-    lbl->setFixedWidth(160);
+    lbl->setFixedWidth(fincept::ui::scaled_px(160));
     // Bind "($)" unit hints to the preferred currency; others stay plain.
     if (label.endsWith("($)")) {
         QString base = label;
@@ -256,7 +256,7 @@ void QuantModulePanel::build_ui() {
 
     // Module header — stored for refresh_theme()
     panel_header_ = new QWidget(this);
-    panel_header_->setFixedHeight(36);
+    panel_header_->setFixedHeight(fincept::ui::scaled_px(36));
     auto* hhl = new QHBoxLayout(panel_header_);
     hhl->setContentsMargins(16, 0, 16, 0);
     hhl->setSpacing(8);
@@ -266,7 +266,7 @@ void QuantModulePanel::build_ui() {
 
     auto* div = new QWidget(panel_header_);
     div->setObjectName("panelHeaderDiv");
-    div->setFixedSize(1, 14);
+    div->setFixedSize(1, fincept::ui::scaled_px(14));
     hhl->addWidget(div);
 
     QString cat_label = module_.category;
@@ -372,13 +372,13 @@ QWidget* QuantModulePanel::build_generic_panel() {
     desc->setWordWrap(true);
     desc->setStyleSheet(QString("color:%1; font-size:%2px; font-family:%3; line-height:1.5;")
                             .arg(ui::colors::TEXT_PRIMARY())
-                            .arg(ui::fonts::SMALL)
+                            .arg(ui::fonts::SMALL())
                             .arg(ui::fonts::DATA_FAMILY));
     vl->addWidget(desc);
 
     auto* script_lbl = new QLabel(tr("Python script: %1").arg(module_.script), w);
     script_lbl->setStyleSheet(QString("color:%1; font-family:%2;"
-                                      "padding:6px; background:%3; border:1px solid %4; border-radius:2px;")
+                                      "padding:" + fincept::ui::pxs(6) + "; background:%3; border:1px solid %4; border-radius:2px;")
                                   .arg(ui::colors::TEXT_TERTIARY())
                                   .arg(ui::fonts::DATA_FAMILY)
                                   .arg(ui::colors::BG_RAISED())
@@ -389,22 +389,22 @@ QWidget* QuantModulePanel::build_generic_panel() {
     auto* cmd = new QLineEdit(w);
     cmd->setPlaceholderText(tr("Command (e.g. analyze, train, list_models)"));
     cmd->setStyleSheet(QString("QLineEdit { background:%1; color:%2; border:1px solid %3;"
-                               "font-family:%4; font-size:%5px; padding:6px 8px; }")
+                               "font-family:%4; font-size:%5px; padding:" + fincept::ui::pxs(6) + " " + fincept::ui::pxs(8) + "; }")
                            .arg(ui::colors::BG_RAISED(), ui::colors::TEXT_PRIMARY(), ui::colors::BORDER_MED())
                            .arg(ui::fonts::DATA_FAMILY)
-                           .arg(ui::fonts::SMALL));
+                           .arg(ui::fonts::SMALL()));
     text_inputs_["gen_command"] = cmd;
     vl->addWidget(build_input_row(tr("Command"), cmd, w));
 
     // JSON params
     auto* params_edit = new QTextEdit(w);
     params_edit->setPlaceholderText(tr("JSON parameters (optional)\ne.g. {\"ticker\":\"AAPL\"}"));
-    params_edit->setMaximumHeight(100);
+    params_edit->setMaximumHeight(fincept::ui::scaled_px(100));
     params_edit->setStyleSheet(QString("QTextEdit { background:%1; color:%2; border:1px solid %3;"
-                                       "font-family:%4; font-size:%5px; padding:6px; }")
+                                       "font-family:%4; font-size:%5px; padding:" + fincept::ui::pxs(6) + "; }")
                                    .arg(ui::colors::BG_RAISED(), ui::colors::TEXT_PRIMARY(), ui::colors::BORDER_MED())
                                    .arg(ui::fonts::DATA_FAMILY)
-                                   .arg(ui::fonts::SMALL));
+                                   .arg(ui::fonts::SMALL()));
     vl->addWidget(params_edit);
 
     auto* run = make_run_button(tr("EXECUTE"), w);
@@ -474,11 +474,11 @@ void QuantModulePanel::display_error(const QString& msg) {
     // Selectable so the user can copy the traceback into a bug report.
     err->setTextInteractionFlags(Qt::TextSelectableByMouse | Qt::TextSelectableByKeyboard);
     err->setAccessibleName(tr("Error details"));
-    err->setStyleSheet(QString("color:%1; font-size:%2px; font-family:%3; padding:12px;"
+    err->setStyleSheet(QString("color:%1; font-size:%2px; font-family:%3; padding:" + fincept::ui::pxs(12) + ";"
                                "background:rgba(220,38,38,0.08); border:1px solid rgba(220,38,38,0.3);"
                                "border-radius:2px;")
                            .arg(ui::colors::NEGATIVE())
-                           .arg(ui::fonts::SMALL)
+                           .arg(ui::fonts::SMALL())
                            .arg(ui::fonts::DATA_FAMILY));
     results_layout_->addWidget(err);
     if (status_label_)
@@ -506,8 +506,8 @@ void QuantModulePanel::show_loading(const QString& message) {
     // Updates 5 frames/sec via a single QTimer parented to the box, so it's
     // garbage-collected automatically when the box is replaced by results.
     auto* spinner = new QLabel(box);
-    spinner->setFixedSize(20, 20);
-    spinner->setStyleSheet(QString("color:%1; font-size:18px; font-weight:700; "
+    spinner->setFixedSize(fincept::ui::scaled_px(20), fincept::ui::scaled_px(20));
+    spinner->setStyleSheet(QString("color:%1; font-size:" + fincept::ui::fs(18) + "; font-weight:700; "
                                    "font-family:'Courier New'; background:transparent;")
                                .arg(module_.color.name()));
     static const QStringList kFrames = {"|", "/", "-", "\\"};
@@ -527,14 +527,14 @@ void QuantModulePanel::show_loading(const QString& message) {
 
     auto* msg = new QLabel(message, box);
     msg->setWordWrap(true);
-    msg->setStyleSheet(QString("color:%1; font-size:11px; font-family:'Courier New'; background:transparent;")
+    msg->setStyleSheet(QString("color:%1; font-size:" + fincept::ui::fs(11) + "; font-family:'Courier New'; background:transparent;")
                            .arg(ui::colors::TEXT_PRIMARY()));
 
     auto* hint = new QLabel(tr("Running on the embedded Python runtime — "
                                "first invocation per session takes longer (cold start)."),
                             box);
     hint->setWordWrap(true);
-    hint->setStyleSheet(QString("color:%1; font-size:9px; background:transparent;").arg(ui::colors::TEXT_TERTIARY()));
+    hint->setStyleSheet(QString("color:%1; font-size:" + fincept::ui::fs(9) + "; background:transparent;").arg(ui::colors::TEXT_TERTIARY()));
 
     auto* text_col = new QVBoxLayout;
     text_col->setContentsMargins(0, 0, 0, 0);

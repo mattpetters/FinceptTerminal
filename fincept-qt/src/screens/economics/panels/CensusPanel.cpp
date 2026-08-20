@@ -8,6 +8,7 @@
 
 #include "core/logging/Logger.h"
 #include "services/economics/EconomicsService.h"
+#include "ui/theme/Theme.h"
 
 #include <QHBoxLayout>
 #include <QJsonArray>
@@ -84,8 +85,8 @@ void CensusPanel::build_controls(QHBoxLayout* thl) {
     dataset_combo_ = new QComboBox;
     for (const auto& d : kCensusDatasets)
         dataset_combo_->addItem(d.label, d.command);
-    dataset_combo_->setFixedHeight(26);
-    dataset_combo_->setMinimumWidth(220);
+    dataset_combo_->setFixedHeight(fincept::ui::scaled_px(26));
+    dataset_combo_->setMinimumWidth(fincept::ui::scaled_px(220));
     dataset_combo_->setToolTip(tr("ACS 5-year estimates, state level"));
 
     thl->addWidget(dataset_lbl_);

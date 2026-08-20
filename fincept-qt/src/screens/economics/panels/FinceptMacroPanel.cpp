@@ -10,16 +10,16 @@
 #include <QHBoxLayout>
 #include <QLabel>
 #include <QVBoxLayout>
+#include "ui/theme/Theme.h"
 
 namespace fincept::screens {
 namespace {
 
 static constexpr const char* kFinceptMacroSourceId = "fincept";
-static constexpr const char* kFinceptMacroColor = "#d97706"; // amber
 } // namespace
 
 FinceptMacroPanel::FinceptMacroPanel(QWidget* parent)
-    : EconPanelBase(kFinceptMacroSourceId, kFinceptMacroColor, parent) {
+    : EconPanelBase(kFinceptMacroSourceId, fincept::ui::colors::AMBER(), parent) {
     build_base_ui(this);
     // No service connection — Coming Soon panel
 }

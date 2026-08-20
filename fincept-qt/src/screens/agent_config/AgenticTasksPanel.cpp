@@ -58,7 +58,7 @@ void AgenticTasksPanel::build_ui() {
 
     filter_title_ = new QLabel(tr("FILTER:"));
     filter_title_->setStyleSheet(
-        QString("color:%1;font-size:10px;letter-spacing:1px;").arg(ui::colors::TEXT_TERTIARY()));
+        QString("color:%1;font-size:" + fincept::ui::fs(10) + ";letter-spacing:1px;").arg(ui::colors::TEXT_TERTIARY()));
     filter_bar->addWidget(filter_title_);
 
     filter_combo_ = new QComboBox;
@@ -69,14 +69,14 @@ void AgenticTasksPanel::build_ui() {
     filter_combo_->addItem(tr("Failed"), "failed");
     filter_combo_->addItem(tr("Cancelled"), "cancelled");
     filter_combo_->setStyleSheet(
-        QString("QComboBox { background:%1; color:%2; border:1px solid %3; padding:3px 8px; font-size:11px; }")
+        QString("QComboBox { background:%1; color:%2; border:1px solid %3; padding:3px " + fincept::ui::pxs(8) + "; font-size:" + fincept::ui::fs(11) + "; }")
             .arg(ui::colors::BG_SURFACE(), ui::colors::TEXT_PRIMARY(), ui::colors::BORDER_DIM()));
     filter_bar->addWidget(filter_combo_);
 
     refresh_btn_ = new QPushButton(tr("REFRESH"));
     refresh_btn_->setCursor(Qt::PointingHandCursor);
     refresh_btn_->setStyleSheet(
-        QString("QPushButton { background:%1; color:%2; border:1px solid %3; padding:4px 12px; font-size:10px; "
+        QString("QPushButton { background:%1; color:%2; border:1px solid %3; padding:" + fincept::ui::pxs(4) + " " + fincept::ui::pxs(12) + "; font-size:" + fincept::ui::fs(10) + "; "
                 "font-weight:600; letter-spacing:1px; }"
                 "QPushButton:hover { color:%4; border-color:%4; }")
             .arg(ui::colors::BG_SURFACE(), ui::colors::TEXT_SECONDARY(), ui::colors::BORDER_DIM(),
@@ -90,8 +90,8 @@ void AgenticTasksPanel::build_ui() {
     splitter->setHandleWidth(4);
 
     task_list_ = new QListWidget;
-    task_list_->setStyleSheet(QString("QListWidget { background:%1; color:%2; border:1px solid %3; font-size:11px; }"
-                                      "QListWidget::item { padding:6px 8px; border-bottom:1px solid %4; }"
+    task_list_->setStyleSheet(QString("QListWidget { background:%1; color:%2; border:1px solid %3; font-size:" + fincept::ui::fs(11) + "; }"
+                                      "QListWidget::item { padding:" + fincept::ui::pxs(6) + " " + fincept::ui::pxs(8) + "; border-bottom:1px solid %4; }"
                                       "QListWidget::item:selected { background:%5; color:%6; }")
                                   .arg(ui::colors::BG_SURFACE(), ui::colors::TEXT_PRIMARY(), ui::colors::BORDER_DIM(),
                                        ui::colors::BORDER_DIM(), ui::colors::BG_RAISED(), ui::colors::AMBER()));
@@ -105,37 +105,37 @@ void AgenticTasksPanel::build_ui() {
 
     detail_header_ = new QLabel(tr("Select a task to view details"));
     detail_header_->setWordWrap(true);
-    detail_header_->setStyleSheet(QString("color:%1;font-size:13px;font-weight:600;").arg(ui::colors::AMBER()));
+    detail_header_->setStyleSheet(QString("color:%1;font-size:" + fincept::ui::fs(13) + ";font-weight:600;").arg(ui::colors::AMBER()));
     dv->addWidget(detail_header_);
 
     detail_meta_ = new QLabel;
     detail_meta_->setStyleSheet(
-        QString("color:%1;font-size:10px;letter-spacing:0.5px;").arg(ui::colors::TEXT_TERTIARY()));
+        QString("color:%1;font-size:" + fincept::ui::fs(10) + ";letter-spacing:0.5px;").arg(ui::colors::TEXT_TERTIARY()));
     dv->addWidget(detail_meta_);
 
     plan_title_ = new QLabel(tr("PLAN"));
-    plan_title_->setStyleSheet(QString("color:%1;font-size:9px;font-weight:700;letter-spacing:1px;margin-top:6px;")
+    plan_title_->setStyleSheet(QString("color:%1;font-size:" + fincept::ui::fs(9) + ";font-weight:700;letter-spacing:1px;margin-top:6px;")
                                    .arg(ui::colors::TEXT_TERTIARY()));
     dv->addWidget(plan_title_);
 
     plan_view_ = new QPlainTextEdit;
     plan_view_->setReadOnly(true);
-    plan_view_->setMaximumHeight(180);
+    plan_view_->setMaximumHeight(fincept::ui::scaled_px(180));
     plan_view_->setStyleSheet(
         QString("QPlainTextEdit { background:%1; color:%2; border:1px solid %3; font-family:monospace; "
-                "font-size:11px; }")
+                "font-size:" + fincept::ui::fs(11) + "; }")
             .arg(ui::colors::BG_SURFACE(), ui::colors::TEXT_PRIMARY(), ui::colors::BORDER_DIM()));
     dv->addWidget(plan_view_);
 
     // Budget meter — 4 bars (tokens / cost / wall / steps) in a tight grid.
     budget_label_ = new QLabel(tr("BUDGET"));
-    budget_label_->setStyleSheet(QString("color:%1;font-size:9px;font-weight:700;letter-spacing:1px;margin-top:6px;")
+    budget_label_->setStyleSheet(QString("color:%1;font-size:" + fincept::ui::fs(9) + ";font-weight:700;letter-spacing:1px;margin-top:6px;")
                                      .arg(ui::colors::TEXT_TERTIARY()));
     dv->addWidget(budget_label_);
 
     auto make_bar = [](const QString& color) {
         auto* b = new QProgressBar;
-        b->setMaximumHeight(10);
+        b->setMaximumHeight(fincept::ui::scaled_px(10));
         b->setTextVisible(false);
         b->setStyleSheet(QString("QProgressBar { background:%1; border:1px solid %2; border-radius:2px; }"
                                  "QProgressBar::chunk { background:%3; }")
@@ -150,8 +150,8 @@ void AgenticTasksPanel::build_ui() {
     auto add_bar_row = [&](int row, const QString& label, QLabel*& label_out, QProgressBar*& bar,
                            const QString& color) {
         label_out = new QLabel(label);
-        label_out->setStyleSheet(QString("color:%1;font-size:9px;").arg(ui::colors::TEXT_TERTIARY()));
-        label_out->setFixedWidth(60);
+        label_out->setStyleSheet(QString("color:%1;font-size:" + fincept::ui::fs(9) + ";").arg(ui::colors::TEXT_TERTIARY()));
+        label_out->setFixedWidth(fincept::ui::scaled_px(60));
         bar = make_bar(color);
         budget_grid->addWidget(label_out, row, 0);
         budget_grid->addWidget(bar, row, 1);
@@ -173,22 +173,22 @@ void AgenticTasksPanel::build_ui() {
     qbl->setSpacing(6);
     question_title_ = new QLabel(tr("AGENT NEEDS INPUT"));
     question_title_->setStyleSheet(
-        QString("color:%1;font-size:9px;font-weight:700;letter-spacing:1px;").arg(ui::colors::AMBER()));
+        QString("color:%1;font-size:" + fincept::ui::fs(9) + ";font-weight:700;letter-spacing:1px;").arg(ui::colors::AMBER()));
     qbl->addWidget(question_title_);
     question_label_ = new QLabel;
     question_label_->setWordWrap(true);
-    question_label_->setStyleSheet(QString("color:%1;font-size:12px;").arg(ui::colors::TEXT_PRIMARY()));
+    question_label_->setStyleSheet(QString("color:%1;font-size:" + fincept::ui::fs(12) + ";").arg(ui::colors::TEXT_PRIMARY()));
     qbl->addWidget(question_label_);
     auto* reply_row = new QHBoxLayout;
     reply_edit_ = new QLineEdit;
     reply_edit_->setPlaceholderText(tr("Type your reply…"));
     reply_edit_->setStyleSheet(
-        QString("QLineEdit { background:%1; color:%2; border:1px solid %3; padding:4px 8px; font-size:11px; }")
+        QString("QLineEdit { background:%1; color:%2; border:1px solid %3; padding:" + fincept::ui::pxs(4) + " " + fincept::ui::pxs(8) + "; font-size:" + fincept::ui::fs(11) + "; }")
             .arg(ui::colors::BG_RAISED(), ui::colors::TEXT_PRIMARY(), ui::colors::BORDER_DIM()));
     reply_btn_ = new QPushButton(tr("REPLY"));
     reply_btn_->setCursor(Qt::PointingHandCursor);
-    reply_btn_->setStyleSheet(QString("QPushButton { background:%1; color:%2; border:1px solid %2; padding:4px 14px; "
-                                      "font-size:10px; font-weight:600; letter-spacing:1px; }"
+    reply_btn_->setStyleSheet(QString("QPushButton { background:%1; color:%2; border:1px solid %2; padding:" + fincept::ui::pxs(4) + " " + fincept::ui::pxs(14) + "; "
+                                      "font-size:" + fincept::ui::fs(10) + "; font-weight:600; letter-spacing:1px; }"
                                       "QPushButton:hover { background:%2; color:%1; }")
                                   .arg(ui::colors::BG_SURFACE(), ui::colors::AMBER()));
     reply_row->addWidget(reply_edit_, 1);
@@ -198,7 +198,7 @@ void AgenticTasksPanel::build_ui() {
     dv->addWidget(question_banner_);
 
     step_log_title_ = new QLabel(tr("STEP LOG"));
-    step_log_title_->setStyleSheet(QString("color:%1;font-size:9px;font-weight:700;letter-spacing:1px;margin-top:6px;")
+    step_log_title_->setStyleSheet(QString("color:%1;font-size:" + fincept::ui::fs(9) + ";font-weight:700;letter-spacing:1px;margin-top:6px;")
                                        .arg(ui::colors::TEXT_TERTIARY()));
     dv->addWidget(step_log_title_);
 
@@ -206,7 +206,7 @@ void AgenticTasksPanel::build_ui() {
     step_log_->setReadOnly(true);
     step_log_->setStyleSheet(
         QString("QPlainTextEdit { background:%1; color:%2; border:1px solid %3; font-family:monospace; "
-                "font-size:11px; }")
+                "font-size:" + fincept::ui::fs(11) + "; }")
             .arg(ui::colors::BG_SURFACE(), ui::colors::TEXT_PRIMARY(), ui::colors::BORDER_DIM()));
     dv->addWidget(step_log_, 1);
 
@@ -217,8 +217,8 @@ void AgenticTasksPanel::build_ui() {
         auto* b = new QPushButton(text);
         b->setEnabled(false);
         b->setCursor(Qt::PointingHandCursor);
-        b->setStyleSheet(QString("QPushButton { background:%1; color:%2; border:1px solid %2; padding:5px 14px; "
-                                 "font-size:10px; font-weight:600; letter-spacing:1px; }"
+        b->setStyleSheet(QString("QPushButton { background:%1; color:%2; border:1px solid %2; padding:" + fincept::ui::pxs(5) + " " + fincept::ui::pxs(14) + "; "
+                                 "font-size:" + fincept::ui::fs(10) + "; font-weight:600; letter-spacing:1px; }"
                                  "QPushButton:hover { background:%2; color:%1; }"
                                  "QPushButton:disabled { color:%3; border-color:%3; background:%1; }")
                              .arg(ui::colors::BG_SURFACE(), color, ui::colors::TEXT_TERTIARY()));
@@ -385,7 +385,7 @@ void AgenticTasksPanel::render_task_detail(const QJsonObject& task) {
     const QString status = task.value("status").toString();
     const QString query = task.value("query").toString();
     detail_header_->setText(query);
-    detail_header_->setStyleSheet(QString("color:%1;font-size:13px;font-weight:600;").arg(status_color_for(status)));
+    detail_header_->setStyleSheet(QString("color:%1;font-size:" + fincept::ui::fs(13) + ";font-weight:600;").arg(status_color_for(status)));
 
     int n_steps = task.value("steps").toArray().size();
     int current = task.value("current_step").toInt();
@@ -566,9 +566,9 @@ QTableWidget* make_table(QWidget* parent, const QStringList& headers) {
     t->horizontalHeader()->setStretchLastSection(true);
     t->setSelectionBehavior(QAbstractItemView::SelectRows);
     t->setEditTriggers(QAbstractItemView::NoEditTriggers);
-    t->setStyleSheet(QString("QTableWidget { background:%1; color:%2; border:1px solid %3; font-size:11px; }"
-                             "QHeaderView::section { background:%4; color:%5; padding:4px; border:none; "
-                             "border-right:1px solid %3; font-size:9px; font-weight:700; letter-spacing:1px; }")
+    t->setStyleSheet(QString("QTableWidget { background:%1; color:%2; border:1px solid %3; font-size:" + fincept::ui::fs(11) + "; }"
+                             "QHeaderView::section { background:%4; color:%5; padding:" + fincept::ui::pxs(4) + "; border:none; "
+                             "border-right:1px solid %3; font-size:" + fincept::ui::fs(9) + "; font-weight:700; letter-spacing:1px; }")
                          .arg(ui::colors::BG_SURFACE(), ui::colors::TEXT_PRIMARY(), ui::colors::BORDER_DIM(),
                               ui::colors::BG_RAISED(), ui::colors::TEXT_TERTIARY()));
     return t;
@@ -636,7 +636,7 @@ void fill_reflexion_table(QTableWidget* t, const QJsonArray& rows) {
 void AgenticTasksPanel::on_libraries_clicked() {
     QDialog dlg(this);
     dlg.setWindowTitle(tr("Agentic libraries"));
-    dlg.setMinimumSize(900, 500);
+    dlg.setMinimumSize(fincept::ui::scaled_px(900), fincept::ui::scaled_px(500));
 
     auto* tabs = new QTabWidget(&dlg);
 
@@ -734,7 +734,7 @@ void AgenticTasksPanel::on_schedule_clicked() {
     // inline so users don't need to read the README.
     QDialog dlg(this);
     dlg.setWindowTitle(tr("Schedule recurring task"));
-    dlg.setMinimumWidth(440);
+    dlg.setMinimumWidth(fincept::ui::scaled_px(440));
 
     auto* name_edit = new QLineEdit(&dlg);
     name_edit->setPlaceholderText(tr("e.g. morning portfolio scan"));
@@ -744,13 +744,13 @@ void AgenticTasksPanel::on_schedule_clicked() {
 
     auto* query_edit = new QPlainTextEdit(&dlg);
     query_edit->setPlainText(seed_query);
-    query_edit->setMinimumHeight(80);
+    query_edit->setMinimumHeight(fincept::ui::scaled_px(80));
 
     auto* help = new QLabel(tr("Forms: <i>every Nm</i>, <i>every Nh</i>, <i>every Nd</i>, "
                                "<i>hourly</i>, <i>daily HH:MM</i>, <i>weekday HH:MM</i> (UTC)"),
                             &dlg);
     help->setWordWrap(true);
-    help->setStyleSheet(QString("color:%1;font-size:10px;").arg(ui::colors::TEXT_TERTIARY()));
+    help->setStyleSheet(QString("color:%1;font-size:" + fincept::ui::fs(10) + ";").arg(ui::colors::TEXT_TERTIARY()));
 
     auto* form = new QFormLayout;
     form->addRow(tr("Name"), name_edit);

@@ -1,6 +1,7 @@
 #include "services/workflow/nodes/TriggerNodes.h"
 
 #include "services/workflow/NodeRegistry.h"
+#include "ui/theme/Theme.h"
 
 namespace fincept::workflow {
 
@@ -15,7 +16,7 @@ void register_trigger_nodes(NodeRegistry& registry) {
         .category = "Triggers",
         .description = "Trigger when price crosses a threshold",
         .icon_text = ">>",
-        .accent_color = "#d97706",
+        .accent_color = fincept::ui::colors::AMBER(),
         .version = 1,
         .inputs = {},
         .outputs = {{"output_main", "Main", PortDirection::Output, ConnectionType::Main}},
@@ -44,7 +45,7 @@ void register_trigger_nodes(NodeRegistry& registry) {
         .category = "Triggers",
         .description = "Trigger on news keyword match",
         .icon_text = ">>",
-        .accent_color = "#d97706",
+        .accent_color = fincept::ui::colors::AMBER(),
         .version = 1,
         .inputs = {},
         .outputs = {{"output_main", "Main", PortDirection::Output, ConnectionType::Main}},
@@ -69,7 +70,7 @@ void register_trigger_nodes(NodeRegistry& registry) {
         .category = "Triggers",
         .description = "Trigger from external webhook call",
         .icon_text = ">>",
-        .accent_color = "#d97706",
+        .accent_color = fincept::ui::colors::AMBER(),
         .version = 1,
         .inputs = {},
         .outputs = {{"output_main", "Main", PortDirection::Output, ConnectionType::Main}},
@@ -97,7 +98,7 @@ void register_trigger_nodes(NodeRegistry& registry) {
         .category = "Triggers",
         .description = "Scheduled trigger that only fires during market hours",
         .icon_text = ">>",
-        .accent_color = "#d97706",
+        .accent_color = fincept::ui::colors::AMBER(),
         .version = 1,
         .inputs = {},
         .outputs = {{"output_main", "Main", PortDirection::Output, ConnectionType::Main}},
@@ -124,7 +125,7 @@ void register_trigger_nodes(NodeRegistry& registry) {
         .category = "Triggers",
         .description = "Trigger when portfolio drifts from target allocation",
         .icon_text = ">>",
-        .accent_color = "#d97706",
+        .accent_color = fincept::ui::colors::AMBER(),
         .version = 1,
         .inputs = {},
         .outputs = {{"output_main", "Main", PortDirection::Output, ConnectionType::Main}},

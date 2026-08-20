@@ -6,12 +6,13 @@
 #include <QLineSeries>
 
 #include <cmath>
+#include "ui/theme/Theme.h"
 
 namespace fincept::ui {
 
 BollingerLayer::BollingerLayer(int period, double num_std, QObject* parent)
     : SeriesLayer(QStringLiteral("bb_%1_%2").arg(period).arg(num_std, 0, 'f', 1),
-                  QStringLiteral("BB (%1, %2)").arg(period).arg(num_std, 0, 'f', 1), QColor("#ca8a04"), 1, parent),
+                  QStringLiteral("BB (%1, %2)").arg(period).arg(num_std, 0, 'f', 1), QColor(fincept::ui::colors::WARNING()), 1, parent),
       period_(period),
       num_std_(num_std) {}
 
@@ -60,7 +61,7 @@ void BollingerLayer::detach(QGraphicsScene* scene, QChart* chart) {
 void BollingerLayer::attach_band(QLineSeries*& s, QChart* chart) {
     if (!s)
         s = new QLineSeries();
-    QPen pen(QColor("#ca8a04"));
+    QPen pen{QColor(fincept::ui::colors::WARNING())};
     pen.setWidth(1);
     pen.setStyle(Qt::DashLine);
     s->setPen(pen);

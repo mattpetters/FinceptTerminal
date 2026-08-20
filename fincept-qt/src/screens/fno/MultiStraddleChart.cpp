@@ -46,7 +46,7 @@ MultiStraddleChart::MultiStraddleChart(QWidget* parent) : QChartView(parent) {
     chart_->setTitle(tr("Synthetic Premium (intraday)"));
     chart_->setTitleBrush(QColor(colors::TEXT_SECONDARY()));
     QFont title_font = chart_->titleFont();
-    title_font.setPointSize(9);
+    title_font.setPointSize(fincept::ui::scaled_px(9));
     title_font.setBold(true);
     chart_->setTitleFont(title_font);
     chart_->legend()->setVisible(true);
@@ -78,7 +78,7 @@ MultiStraddleChart::MultiStraddleChart(QWidget* parent) : QChartView(parent) {
     tooltip_ = new QLabel(this);
     tooltip_->setWindowFlags(Qt::ToolTip);
     tooltip_->setStyleSheet(QString("QLabel { background:%1; color:%2; border:1px solid %3;"
-                                    " font-size:11px; font-weight:600; padding:4px 8px; }")
+                                    " font-size:" + fincept::ui::fs(11) + "; font-weight:600; padding:" + fincept::ui::pxs(4) + " " + fincept::ui::pxs(8) + "; }")
                                 .arg(colors::BG_RAISED(), colors::TEXT_PRIMARY(), colors::BORDER_MED()));
     tooltip_->hide();
 }

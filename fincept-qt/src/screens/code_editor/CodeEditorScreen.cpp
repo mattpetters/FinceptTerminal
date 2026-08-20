@@ -65,21 +65,21 @@ inline QString kStyle() {
 
                // View tabs (LIBRARY / EDITOR)
                "#nbViewBtn { background:transparent; color:%5; border:1px solid %8; "
-               "  font-weight:700; padding:4px 14px; }"
+               "  font-weight:700; padding:" + fincept::ui::pxs(4) + " " + fincept::ui::pxs(14) + "; }"
                "#nbViewBtn:hover { color:%4; border-color:%9; }"
                "#nbViewBtn[active=\"true\"] { background:%3; color:%1; border-color:%3; }"
 
                // Search
-               "#nbSearchInput { background:%1; color:%4; border:1px solid %8; padding:4px 8px; min-width:200px; }"
+               "#nbSearchInput { background:%1; color:%4; border:1px solid %8; padding:" + fincept::ui::pxs(4) + " " + fincept::ui::pxs(8) + "; min-width:" + fincept::ui::pxs(200) + "; }"
                "#nbSearchInput:focus { border-color:%9; }"
 
                // Buttons
-               "#nbPrimaryBtn { background:%3; color:%1; border:none; padding:5px 16px; font-weight:700; }"
+               "#nbPrimaryBtn { background:%3; color:%1; border:none; padding:" + fincept::ui::pxs(5) + " " + fincept::ui::pxs(16) + "; font-weight:700; }"
                "#nbPrimaryBtn:hover { background:%10; }"
-               "#nbSecondaryBtn { background:transparent; color:%5; border:none; padding:4px 10px; font-weight:600; "
+               "#nbSecondaryBtn { background:transparent; color:%5; border:none; padding:" + fincept::ui::pxs(4) + " " + fincept::ui::pxs(10) + "; font-weight:600; "
                "  letter-spacing:0.5px; }"
                "#nbSecondaryBtn:hover { color:%4; background:%12; }"
-               "#nbAccentBtn { background:transparent; color:%13; border:none; padding:4px 10px; font-weight:600; "
+               "#nbAccentBtn { background:transparent; color:%13; border:none; padding:" + fincept::ui::pxs(4) + " " + fincept::ui::pxs(10) + "; font-weight:600; "
                "  letter-spacing:0.5px; }"
                "#nbAccentBtn:hover { color:%4; background:%12; }"
 
@@ -88,7 +88,7 @@ inline QString kStyle() {
                "#nbStatusBar { background:%2; border-top:1px solid %8; }"
 
                // Library filter chips
-               "#nbChip { background:transparent; color:%5; border:1px solid %8; font-weight:700; padding:3px 10px; }"
+               "#nbChip { background:transparent; color:%5; border:1px solid %8; font-weight:700; padding:3px " + fincept::ui::pxs(10) + "; }"
                "#nbChip:hover { color:%4; border-color:%9; }"
                "#nbChip[active=\"true\"] { background:rgba(217,119,6,0.12); color:%3; border-color:%3; }"
                "#nbLibLabel { color:%5; background:transparent; }"
@@ -100,19 +100,19 @@ inline QString kStyle() {
                "#nbCardSummary { color:%5; background:transparent; }"
                "#nbCardMeta { color:%11; background:transparent; }"
                "#nbCatBadge { color:%13; font-weight:700; background:rgba(8,145,178,0.12); "
-               "  padding:1px 7px; border:1px solid rgba(8,145,178,0.35); }"
+               "  padding:1px " + fincept::ui::pxs(7) + "; border:1px solid rgba(8,145,178,0.35); }"
                "#nbDiffBeginner { color:%6; font-weight:700; background:rgba(22,163,74,0.12); "
-               "  padding:1px 7px; border:1px solid rgba(22,163,74,0.35); }"
+               "  padding:1px " + fincept::ui::pxs(7) + "; border:1px solid rgba(22,163,74,0.35); }"
                "#nbDiffIntermediate { color:%3; font-weight:700; background:rgba(217,119,6,0.12); "
-               "  padding:1px 7px; border:1px solid rgba(217,119,6,0.35); }"
+               "  padding:1px " + fincept::ui::pxs(7) + "; border:1px solid rgba(217,119,6,0.35); }"
                "#nbDiffHard { color:%14; font-weight:700; background:rgba(220,38,38,0.12); "
-               "  padding:1px 7px; border:1px solid rgba(220,38,38,0.35); }"
-               "#nbCardOpenBtn { background:%3; color:%1; border:none; padding:5px 18px; font-weight:700; }"
+               "  padding:1px " + fincept::ui::pxs(7) + "; border:1px solid rgba(220,38,38,0.35); }"
+               "#nbCardOpenBtn { background:%3; color:%1; border:none; padding:" + fincept::ui::pxs(5) + " " + fincept::ui::pxs(18) + "; font-weight:700; }"
                "#nbCardOpenBtn:hover { background:%10; }"
 
                // Scroll
-               "QScrollBar:vertical { background:%1; width:6px; }"
-               "QScrollBar::handle:vertical { background:%8; min-height:24px; }"
+               "QScrollBar:vertical { background:%1; width:" + fincept::ui::pxs(6) + "; }"
+               "QScrollBar::handle:vertical { background:%8; min-height:" + fincept::ui::pxs(24) + "; }"
                "QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical { height:0; }")
         .arg(colors::BG_BASE())        // %1
         .arg(colors::BG_RAISED())      // %2
@@ -199,7 +199,7 @@ void CodeEditorScreen::build_ui() {
 QWidget* CodeEditorScreen::build_header() {
     auto* bar = new QWidget(this);
     bar->setObjectName("nbHeader");
-    bar->setFixedHeight(44);
+    bar->setFixedHeight(fincept::ui::scaled_px(44));
 
     auto* hl = new QHBoxLayout(bar);
     hl->setContentsMargins(14, 0, 12, 0);
@@ -207,7 +207,7 @@ QWidget* CodeEditorScreen::build_header() {
 
     header_title_ = new QLabel(tr("FINCEPT NOTEBOOK"), bar);
     header_title_->setObjectName("nbHeaderTitle");
-    header_title_->setStyleSheet(QString("font-family:%1; font-size:%2px;").arg(fonts::DATA_FAMILY).arg(fonts::SMALL));
+    header_title_->setStyleSheet(QString("font-family:%1; font-size:%2px;").arg(fonts::DATA_FAMILY).arg(fonts::SMALL()));
     hl->addWidget(header_title_);
     hl->addSpacing(10);
 
@@ -258,8 +258,8 @@ QWidget* CodeEditorScreen::build_editor_page() {
                                  .arg(colors::BG_BASE(), colors::BORDER_DIM()));
 
     navigator_ = new CellNavigator(splitter_);
-    navigator_->setMinimumWidth(180);
-    navigator_->setMaximumWidth(300);
+    navigator_->setMinimumWidth(fincept::ui::scaled_px(180));
+    navigator_->setMaximumWidth(fincept::ui::scaled_px(300));
     connect(navigator_, &CellNavigator::cell_selected, this, &CodeEditorScreen::on_select_cell);
     connect(navigator_, &CellNavigator::rename_requested, this, &CodeEditorScreen::on_rename_cell);
     splitter_->addWidget(navigator_);
@@ -268,8 +268,8 @@ QWidget* CodeEditorScreen::build_editor_page() {
     scroll_area_->setWidgetResizable(true);
     scroll_area_->setStyleSheet(
         QString("QScrollArea { border:none; background:%1; }"
-                "QScrollBar:vertical { background:%2; width:6px; margin:0; }"
-                "QScrollBar::handle:vertical { background:%3; min-height:40px; }"
+                "QScrollBar:vertical { background:%2; width:" + fincept::ui::pxs(6) + "; margin:0; }"
+                "QScrollBar::handle:vertical { background:%3; min-height:" + fincept::ui::pxs(40) + "; }"
                 "QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical { height:0; }"
                 "QScrollBar::add-page:vertical, QScrollBar::sub-page:vertical { background:transparent; }")
             .arg(colors::BG_BASE(), colors::BG_SURFACE(), colors::BORDER_BRIGHT()));
@@ -315,7 +315,7 @@ void CodeEditorScreen::on_view_changed(int index) {
 QWidget* CodeEditorScreen::build_toolbar() {
     auto* bar = new QWidget(this);
     bar->setObjectName("nbToolbar");
-    bar->setFixedHeight(36);
+    bar->setFixedHeight(fincept::ui::scaled_px(36));
 
     auto* hl = new QHBoxLayout(bar);
     hl->setContentsMargins(10, 0, 10, 0);
@@ -323,7 +323,7 @@ QWidget* CodeEditorScreen::build_toolbar() {
 
     auto add_sep = [&]() {
         auto* sep = new QWidget(bar);
-        sep->setFixedSize(1, 18);
+        sep->setFixedSize(1, fincept::ui::scaled_px(18));
         sep->setStyleSheet(QString("background:%1;").arg(colors::BORDER_MED()));
         hl->addWidget(sep);
         hl->addSpacing(4);
@@ -333,7 +333,7 @@ QWidget* CodeEditorScreen::build_toolbar() {
         auto* btn = new QPushButton(text, bar);
         btn->setObjectName(obj);
         btn->setCursor(Qt::PointingHandCursor);
-        btn->setStyleSheet(QString("font-family:%1; font-size:%2px;").arg(fonts::DATA_FAMILY).arg(fonts::TINY));
+        btn->setStyleSheet(QString("font-family:%1; font-size:%2px;").arg(fonts::DATA_FAMILY).arg(fonts::TINY()));
         return btn;
     };
 
@@ -370,7 +370,7 @@ QWidget* CodeEditorScreen::build_toolbar() {
     add_sep();
 
     btn_run_all_ = make_btn(tr("▶  RUN ALL"), "nbPrimaryBtn");
-    btn_run_all_->setStyleSheet(QString("font-family:%1; font-size:%2px;").arg(fonts::DATA_FAMILY).arg(fonts::TINY));
+    btn_run_all_->setStyleSheet(QString("font-family:%1; font-size:%2px;").arg(fonts::DATA_FAMILY).arg(fonts::TINY()));
     btn_run_all_->setAccessibleName(tr("Run every code cell"));
     btn_run_all_->setToolTip(tr("Run every code cell (Ctrl+Shift+Enter). Cells execute as separate processes and "
                                 "do not share state with each other."));
@@ -387,13 +387,13 @@ QWidget* CodeEditorScreen::build_toolbar() {
     add_sep();
 
     kernel_label_ = new QLabel(tr("KERNEL: IDLE"), bar);
-    kernel_label_->setStyleSheet(QString("color:%1; font-family:%2; font-size:10px; font-weight:600;"
+    kernel_label_->setStyleSheet(QString("color:%1; font-family:%2; font-size:" + fincept::ui::fs(10) + "; font-weight:600;"
                                          " letter-spacing:0.5px; padding:0 8px;")
                                      .arg(colors::POSITIVE(), fonts::DATA_FAMILY));
     hl->addWidget(kernel_label_);
 
     py_label_ = new QLabel(tr("Python 3.11"), bar);
-    py_label_->setStyleSheet(QString("color:%1; font-family:%2; font-size:10px; padding-left:8px;")
+    py_label_->setStyleSheet(QString("color:%1; font-family:%2; font-size:" + fincept::ui::fs(10) + "; padding-left:8px;")
                                  .arg(colors::TEXT_TERTIARY(), fonts::DATA_FAMILY));
     hl->addWidget(py_label_);
 
@@ -403,14 +403,14 @@ QWidget* CodeEditorScreen::build_toolbar() {
 QWidget* CodeEditorScreen::build_status_bar() {
     auto* bar = new QWidget(this);
     bar->setObjectName("nbStatusBar");
-    bar->setFixedHeight(24);
+    bar->setFixedHeight(fincept::ui::scaled_px(24));
 
     auto* hl = new QHBoxLayout(bar);
     hl->setContentsMargins(10, 0, 10, 0);
 
     status_label_ = new QLabel(tr("READY"), bar);
     status_label_->setStyleSheet(
-        QString("color:%1; font-family:%2; font-size:10px; font-weight:600; letter-spacing:0.5px;")
+        QString("color:%1; font-family:%2; font-size:" + fincept::ui::fs(10) + "; font-weight:600; letter-spacing:0.5px;")
             .arg(colors::TEXT_SECONDARY(), fonts::DATA_FAMILY));
     hl->addWidget(status_label_);
     hl->addStretch();
@@ -419,7 +419,7 @@ QWidget* CodeEditorScreen::build_status_bar() {
         new QLabel(tr("Ctrl+Enter: RUN  |  Shift+Enter: RUN & NEXT  |  Tab: 4 SPACES  |  Ctrl+S: SAVE  |  "
                    "Ctrl+Shift+Enter: RUN ALL"),
                    bar);
-    shortcuts_label_->setStyleSheet(QString("color:%1; font-family:%2; font-size:10px; letter-spacing:0.3px;")
+    shortcuts_label_->setStyleSheet(QString("color:%1; font-family:%2; font-size:" + fincept::ui::fs(10) + "; letter-spacing:0.3px;")
                                         .arg(colors::TEXT_DIM(), fonts::DATA_FAMILY));
     hl->addWidget(shortcuts_label_);
 
@@ -1032,7 +1032,7 @@ void CodeEditorScreen::refresh_kernel_label() {
     if (!kernel_label_)
         return;
     kernel_label_->setText(kernel_busy_ ? tr("KERNEL: BUSY") : tr("KERNEL: IDLE"));
-    kernel_label_->setStyleSheet(QString("color:%1; font-family:%2; font-size:10px; font-weight:600;"
+    kernel_label_->setStyleSheet(QString("color:%1; font-family:%2; font-size:" + fincept::ui::fs(10) + "; font-weight:600;"
                                          " letter-spacing:0.5px; padding:0 8px;")
                                      .arg(kernel_busy_ ? colors::WARNING() : colors::POSITIVE(), fonts::DATA_FAMILY));
 }

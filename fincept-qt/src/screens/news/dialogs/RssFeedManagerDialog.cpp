@@ -12,6 +12,7 @@
 #include <QPointer>
 #include <QUrl>
 #include <QVBoxLayout>
+#include "ui/theme/Theme.h"
 
 namespace fincept::screens {
 
@@ -90,13 +91,13 @@ void RssFeedManagerDialog::build_ui() {
     table_->setAlternatingRowColors(true);
     table_->horizontalHeader()->setStretchLastSection(false);
     table_->horizontalHeader()->setSectionResizeMode(kColUrl, QHeaderView::Stretch);
-    table_->setColumnWidth(kColEnabled, 40);
-    table_->setColumnWidth(kColType, 50);
-    table_->setColumnWidth(kColSource, 120);
-    table_->setColumnWidth(kColName, 180);
-    table_->setColumnWidth(kColCategory, 110);
-    table_->setColumnWidth(kColRegion, 70);
-    table_->setColumnWidth(kColTier, 50);
+    table_->setColumnWidth(kColEnabled, fincept::ui::scaled_px(40));
+    table_->setColumnWidth(kColType, fincept::ui::scaled_px(50));
+    table_->setColumnWidth(kColSource, fincept::ui::scaled_px(120));
+    table_->setColumnWidth(kColName, fincept::ui::scaled_px(180));
+    table_->setColumnWidth(kColCategory, fincept::ui::scaled_px(110));
+    table_->setColumnWidth(kColRegion, fincept::ui::scaled_px(70));
+    table_->setColumnWidth(kColTier, fincept::ui::scaled_px(50));
     root->addWidget(table_, 1);
 
     auto* btn_row = new QHBoxLayout();

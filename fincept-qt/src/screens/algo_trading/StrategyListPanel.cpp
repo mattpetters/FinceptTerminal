@@ -37,10 +37,10 @@ QString row_button_qss() {
     using namespace fincept::ui;
     auto rule = [](const char* id, const QString& color, const QString& hover) {
         return QString("QPushButton#%1 { background: transparent; color: %2; border: 1px solid %2;"
-                       " font-size: %3px; font-weight: 700; font-family: %4; padding: 1px 8px; }"
+                       " font-size: %3px; font-weight: 700; font-family: %4; padding:1px " + fincept::ui::pxs(8) + "; }"
                        "QPushButton#%1:hover { background: %5; }")
             .arg(QLatin1String(id), color)
-            .arg(fonts::TINY)
+            .arg(fonts::TINY())
             .arg(fonts::DATA_FAMILY(), hover);
     };
     return rule("slRowEdit", colors::CYAN(), QStringLiteral("rgba(34,211,238,0.1)")) +
@@ -79,7 +79,7 @@ void StrategyListPanel::build_ui() {
 
     // ── Top bar ──────────────────────────────────────────────────────────────
     auto* top_bar = new QWidget(this);
-    top_bar->setFixedHeight(44);
+    top_bar->setFixedHeight(fincept::ui::scaled_px(44));
     top_bar->setStyleSheet(
         QString("background:%1; border-bottom:1px solid %2;").arg(colors::BG_RAISED(), colors::BORDER_DIM()));
     auto* top_hl = new QHBoxLayout(top_bar);
@@ -88,27 +88,27 @@ void StrategyListPanel::build_ui() {
 
     search_edit_ = new QLineEdit(top_bar);
     search_edit_->setPlaceholderText(tr("Search strategies..."));
-    search_edit_->setFixedHeight(28);
+    search_edit_->setFixedHeight(fincept::ui::scaled_px(28));
     search_edit_->setStyleSheet(QString("QLineEdit { background:%1; border:1px solid %2; color:%3;"
-                                        " padding:4px 8px; font-size:%4px; font-family:%5; }"
+                                        " padding:" + fincept::ui::pxs(4) + " " + fincept::ui::pxs(8) + "; font-size:%4px; font-family:%5; }"
                                         "QLineEdit:focus { border-color:%6; }")
                                     .arg(colors::BG_SURFACE(), colors::BORDER_DIM(), colors::TEXT_PRIMARY())
-                                    .arg(fonts::SMALL)
+                                    .arg(fonts::SMALL())
                                     .arg(fonts::DATA_FAMILY(), colors::BORDER_BRIGHT()));
     top_hl->addWidget(search_edit_, 2);
 
     // Category filter
     cat_combo_ = new QComboBox(top_bar);
-    cat_combo_->setFixedHeight(28);
-    cat_combo_->setFixedWidth(150);
+    cat_combo_->setFixedHeight(fincept::ui::scaled_px(28));
+    cat_combo_->setFixedWidth(fincept::ui::scaled_px(150));
     cat_combo_->addItem(tr("All Categories"));
     const QString combo_style = QString("QComboBox { background:%1; color:%2; border:1px solid %3;"
-                                        " padding:2px 6px; font-size:%4px; font-family:%5; }"
+                                        " padding:2px " + fincept::ui::pxs(6) + "; font-size:%4px; font-family:%5; }"
                                         "QComboBox::drop-down { border:none; }"
                                         "QComboBox QAbstractItemView { background:%1; color:%2; border:1px solid %3;"
                                         " selection-background-color:%6; font-family:%5; }")
                                     .arg(colors::BG_SURFACE(), colors::TEXT_PRIMARY(), colors::BORDER_DIM())
-                                    .arg(fonts::TINY)
+                                    .arg(fonts::TINY())
                                     .arg(fonts::DATA_FAMILY(), colors::BG_HOVER());
     cat_combo_->setStyleSheet(combo_style);
     top_hl->addWidget(cat_combo_);
@@ -118,13 +118,13 @@ void StrategyListPanel::build_ui() {
     sort_caption_->setStyleSheet(QString("color:%1; font-size:%2px; font-weight:700; font-family:%3;"
                                          " background:transparent; border:none;")
                                      .arg(colors::TEXT_TERTIARY())
-                                     .arg(fonts::TINY)
+                                     .arg(fonts::TINY())
                                      .arg(fonts::DATA_FAMILY()));
     top_hl->addWidget(sort_caption_);
 
     sort_combo_ = new QComboBox(top_bar);
-    sort_combo_->setFixedHeight(28);
-    sort_combo_->setFixedWidth(120);
+    sort_combo_->setFixedHeight(fincept::ui::scaled_px(28));
+    sort_combo_->setFixedWidth(fincept::ui::scaled_px(120));
     sort_combo_->addItems({tr("Name A→Z"), tr("Name Z→A"), tr("Category")});
     sort_combo_->setStyleSheet(combo_style);
     top_hl->addWidget(sort_combo_);
@@ -133,7 +133,7 @@ void StrategyListPanel::build_ui() {
     count_label_->setStyleSheet(QString("color:%1; font-size:%2px; font-weight:700; font-family:%3;"
                                         " background:transparent; border:none;")
                                     .arg(colors::TEXT_SECONDARY())
-                                    .arg(fonts::TINY)
+                                    .arg(fonts::TINY())
                                     .arg(fonts::DATA_FAMILY()));
     top_hl->addWidget(count_label_);
 
@@ -158,23 +158,23 @@ void StrategyListPanel::build_ui() {
     table_->horizontalHeader()->setSectionResizeMode(3, QHeaderView::Fixed);
     table_->horizontalHeader()->setSectionResizeMode(4, QHeaderView::Fixed);
     table_->horizontalHeader()->setSectionResizeMode(5, QHeaderView::Fixed);
-    table_->setColumnWidth(0, 40);
-    table_->setColumnWidth(2, 150);
-    table_->setColumnWidth(3, 100);
-    table_->setColumnWidth(4, 56);
-    table_->setColumnWidth(5, 76);
-    table_->setColumnWidth(6, 72);
-    table_->setColumnWidth(7, 66);
-    table_->verticalHeader()->setDefaultSectionSize(30);
+    table_->setColumnWidth(0, fincept::ui::scaled_px(40));
+    table_->setColumnWidth(2, fincept::ui::scaled_px(150));
+    table_->setColumnWidth(3, fincept::ui::scaled_px(100));
+    table_->setColumnWidth(4, fincept::ui::scaled_px(56));
+    table_->setColumnWidth(5, fincept::ui::scaled_px(76));
+    table_->setColumnWidth(6, fincept::ui::scaled_px(72));
+    table_->setColumnWidth(7, fincept::ui::scaled_px(66));
+    table_->verticalHeader()->setDefaultSectionSize(fincept::ui::scaled_px(30));
     table_->setStyleSheet(QString("QTableWidget { background:%1; alternate-background-color:%2;"
                                   " color:%3; border:none; font-size:%4px; font-family:%5; gridline-color:%6; }"
-                                  "QTableWidget::item { padding:2px 8px; border:none; }"
+                                  "QTableWidget::item { padding:2px " + fincept::ui::pxs(8) + "; border:none; }"
                                   "QTableWidget::item:selected { background:%7; color:%3; }"
                                   "QHeaderView::section { background:%8; color:%9; font-size:%4px;"
                                   " font-weight:700; font-family:%5; border:none;"
-                                  " border-bottom:1px solid %6; padding:4px 8px; }")
+                                  " border-bottom:1px solid %6; padding:" + fincept::ui::pxs(4) + " " + fincept::ui::pxs(8) + "; }")
                               .arg(colors::BG_BASE(), colors::BG_SURFACE(), colors::TEXT_PRIMARY())
-                              .arg(fonts::SMALL)
+                              .arg(fonts::SMALL())
                               .arg(fonts::DATA_FAMILY(), colors::BORDER_DIM(), colors::BG_HOVER(), colors::BG_RAISED(),
                                    colors::TEXT_TERTIARY()) +
                           row_button_qss());
@@ -182,7 +182,7 @@ void StrategyListPanel::build_ui() {
 
     // ── Pagination bar ───────────────────────────────────────────────────────
     auto* page_bar = new QWidget(this);
-    page_bar->setFixedHeight(36);
+    page_bar->setFixedHeight(fincept::ui::scaled_px(36));
     page_bar->setStyleSheet(
         QString("background:%1; border-top:1px solid %2;").arg(colors::BG_RAISED(), colors::BORDER_DIM()));
     auto* page_hl = new QHBoxLayout(page_bar);
@@ -190,15 +190,15 @@ void StrategyListPanel::build_ui() {
     page_hl->setSpacing(8);
 
     const QString btn_style = QString("QPushButton { background:%1; color:%2; border:1px solid %3;"
-                                      " font-size:%4px; font-family:%5; padding:2px 12px; }"
+                                      " font-size:%4px; font-family:%5; padding:2px " + fincept::ui::pxs(12) + "; }"
                                       "QPushButton:hover { border-color:%6; color:%6; }"
                                       "QPushButton:disabled { color:%3; border-color:%3; }")
                                   .arg(colors::BG_SURFACE(), colors::TEXT_PRIMARY(), colors::BORDER_DIM())
-                                  .arg(fonts::TINY)
+                                  .arg(fonts::TINY())
                                   .arg(fonts::DATA_FAMILY(), colors::CYAN());
 
     prev_btn_ = new QPushButton(tr("◀ PREV"), page_bar);
-    prev_btn_->setFixedHeight(24);
+    prev_btn_->setFixedHeight(fincept::ui::scaled_px(24));
     prev_btn_->setCursor(Qt::PointingHandCursor);
     prev_btn_->setStyleSheet(btn_style);
     page_hl->addWidget(prev_btn_);
@@ -207,13 +207,13 @@ void StrategyListPanel::build_ui() {
     page_label_->setStyleSheet(QString("color:%1; font-size:%2px; font-weight:700; font-family:%3;"
                                        " background:transparent; border:none;")
                                    .arg(colors::TEXT_SECONDARY())
-                                   .arg(fonts::TINY)
+                                   .arg(fonts::TINY())
                                    .arg(fonts::DATA_FAMILY()));
     page_label_->setAlignment(Qt::AlignCenter);
     page_hl->addWidget(page_label_, 1);
 
     next_btn_ = new QPushButton(tr("NEXT ▶"), page_bar);
-    next_btn_->setFixedHeight(24);
+    next_btn_->setFixedHeight(fincept::ui::scaled_px(24));
     next_btn_->setCursor(Qt::PointingHandCursor);
     next_btn_->setStyleSheet(btn_style);
     page_hl->addWidget(next_btn_);
@@ -278,7 +278,7 @@ void StrategyListPanel::render_page() {
             auto* btn = new QPushButton(text, table_);
             btn->setObjectName(QLatin1String(obj_name));
             btn->setCursor(Qt::PointingHandCursor);
-            btn->setFixedHeight(22);
+            btn->setFixedHeight(fincept::ui::scaled_px(22));
             btn->setAccessibleName(a11y);
             connect(btn, &QPushButton::clicked, this, handler);
             table_->setCellWidget(row, col, btn);

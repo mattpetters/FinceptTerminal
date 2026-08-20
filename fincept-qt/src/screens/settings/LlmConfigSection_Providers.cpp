@@ -66,7 +66,7 @@ QWidget* LlmConfigSection::build_providers_tab() {
 
 QWidget* LlmConfigSection::build_provider_list_panel() {
     auto* panel = new QWidget(this);
-    panel->setFixedWidth(220);
+    panel->setFixedWidth(fincept::ui::scaled_px(220));
     panel->setStyleSheet("background:" + QString(ui::colors::BG_BASE()) + ";border-right:1px solid " +
                          QString(ui::colors::BORDER_DIM()) + ";");
 
@@ -83,7 +83,7 @@ QWidget* LlmConfigSection::build_provider_list_panel() {
     provider_list_->setStyleSheet(
         "QListWidget{background:transparent;border:none;color:" + QString(ui::colors::TEXT_PRIMARY()) +
         ";}"
-        "QListWidget::item{padding:8px 6px;border-radius:3px;}"
+        "QListWidget::item{padding:" + fincept::ui::pxs(8) + " " + fincept::ui::pxs(6) + ";border-radius:3px;}"
         "QListWidget::item:selected{background:" +
         QString(ui::colors::BG_RAISED()) + ";color:" + QString(ui::colors::AMBER()) +
         ";}"
@@ -97,7 +97,7 @@ QWidget* LlmConfigSection::build_provider_list_panel() {
     add_btn_->setStyleSheet("QPushButton{background:" + QString(ui::colors::BG_RAISED()) + ";color:" +
                             QString(ui::colors::AMBER()) + ";border:1px solid " + QString(ui::colors::AMBER()) +
                             ";"
-                            "border-radius:3px;padding:5px 10px;font-weight:600;}"
+                            "border-radius:3px;padding:" + fincept::ui::pxs(5) + " " + fincept::ui::pxs(10) + ";font-weight:600;}"
                             "QPushButton:hover{background:" +
                             QString(ui::colors::BG_RAISED()) + ";}");
     connect(add_btn_, &QPushButton::clicked, this, [this]() {
@@ -151,7 +151,7 @@ QWidget* LlmConfigSection::build_provider_list_panel() {
         "QPushButton{background:" + QString(ui::colors::BG_RAISED()) + ";color:" + QString(ui::colors::NEGATIVE()) +
         ";border:1px solid " + QString(ui::colors::BG_RAISED()) +
         ";"
-        "border-radius:3px;padding:5px 10px;}"
+        "border-radius:3px;padding:" + fincept::ui::pxs(5) + " " + fincept::ui::pxs(10) + ";}"
         "QPushButton:hover{background:" +
         QString(ui::colors::BG_RAISED()) +
         ";}"
@@ -174,7 +174,7 @@ QWidget* LlmConfigSection::build_form_panel() {
                           ";border:none;}"
                           "QScrollBar:vertical{background:" +
                           QString(ui::colors::BG_RAISED()) +
-                          ";width:6px;}"
+                          ";width:" + fincept::ui::pxs(6) + ";}"
                           "QScrollBar::handle:vertical{background:" +
                           QString(ui::colors::BORDER_BRIGHT()) +
                           ";border-radius:3px;}"
@@ -205,10 +205,10 @@ QWidget* LlmConfigSection::build_form_panel() {
                           ";color:" + QString(ui::colors::TEXT_PRIMARY()) + ";border:1px solid " +
                           QString(ui::colors::BORDER_MED()) +
                           ";"
-                          "border-radius:3px;padding:6px;}"
+                          "border-radius:3px;padding:" + fincept::ui::pxs(6) + ";}"
                           "QLineEdit:focus{border:1px solid " +
                           QString(ui::colors::AMBER()) + ";}");
-        le->setMinimumWidth(320);
+        le->setMinimumWidth(fincept::ui::scaled_px(320));
     };
     auto lbl_style = [](QLabel* l) { l->setStyleSheet("color:" + QString(ui::colors::TEXT_SECONDARY()) + ";"); };
 
@@ -236,17 +236,17 @@ QWidget* LlmConfigSection::build_form_panel() {
     auto* model_row = new QHBoxLayout;
     model_combo_ = new QComboBox;
     model_combo_->setEditable(true);
-    model_combo_->setMinimumWidth(260);
+    model_combo_->setMinimumWidth(fincept::ui::scaled_px(260));
     model_combo_->lineEdit()->setPlaceholderText(tr("Select or type model..."));
     model_combo_->setStyleSheet("QComboBox{background:" + QString(ui::colors::BG_RAISED()) +
                                 ";color:" + QString(ui::colors::TEXT_PRIMARY()) + ";border:1px solid " +
                                 QString(ui::colors::BORDER_MED()) +
                                 ";"
-                                "border-radius:3px;padding:6px;}"
+                                "border-radius:3px;padding:" + fincept::ui::pxs(6) + ";}"
                                 "QComboBox:focus{border:1px solid " +
                                 QString(ui::colors::AMBER()) +
                                 ";}"
-                                "QComboBox::drop-down{border:none;width:20px;}"
+                                "QComboBox::drop-down{border:none;width:" + fincept::ui::pxs(20) + ";}"
                                 "QComboBox::down-arrow{image:none;border-left:4px solid transparent;"
                                 "border-right:4px solid transparent;border-top:5px solid " +
                                 QString(ui::colors::TEXT_SECONDARY()) +
@@ -262,8 +262,8 @@ QWidget* LlmConfigSection::build_form_panel() {
     model_row->addWidget(model_combo_, 1);
 
     fetch_btn_ = new QPushButton(tr("Fetch"));
-    fetch_btn_->setFixedHeight(30);
-    fetch_btn_->setFixedWidth(60);
+    fetch_btn_->setFixedHeight(fincept::ui::scaled_px(30));
+    fetch_btn_->setFixedWidth(fincept::ui::scaled_px(60));
     fetch_btn_->setStyleSheet(
         "QPushButton{background:" + QString(ui::colors::BG_RAISED()) + ";color:" + QString(ui::colors::AMBER()) +
         ";border:1px solid " + QString(ui::colors::BORDER_BRIGHT()) +
@@ -291,7 +291,7 @@ QWidget* LlmConfigSection::build_form_panel() {
     tools_check_->setChecked(true);
     tools_check_->setStyleSheet("QCheckBox{color:" + QString(ui::colors::TEXT_PRIMARY()) +
                                 ";spacing:8px;}"
-                                "QCheckBox::indicator{width:16px;height:16px;border:1px solid " +
+                                "QCheckBox::indicator{width:" + fincept::ui::pxs(16) + ";height:" + fincept::ui::pxs(16) + ";border:1px solid " +
                                 QString(ui::colors::BORDER_MED()) +
                                 ";border-radius:3px;background:" + QString(ui::colors::BG_RAISED()) +
                                 ";}"
@@ -306,7 +306,7 @@ QWidget* LlmConfigSection::build_form_panel() {
     // Buttons
     auto* btn_row = new QHBoxLayout;
     save_btn_ = new QPushButton(tr("Save & Set Active"));
-    save_btn_->setFixedHeight(34);
+    save_btn_->setFixedHeight(fincept::ui::scaled_px(34));
     save_btn_->setStyleSheet(
         "QPushButton{background:" + QString(ui::colors::AMBER()) + ";color:" + QString(ui::colors::BG_BASE()) +
         ";border:none;border-radius:4px;"
@@ -319,7 +319,7 @@ QWidget* LlmConfigSection::build_form_panel() {
     connect(save_btn_, &QPushButton::clicked, this, &LlmConfigSection::on_save_provider);
 
     test_btn_ = new QPushButton(tr("Test Connection"));
-    test_btn_->setFixedHeight(34);
+    test_btn_->setFixedHeight(fincept::ui::scaled_px(34));
     test_btn_->setStyleSheet("QPushButton{background:" + QString(ui::colors::BG_RAISED()) +
                              ";color:" + QString(ui::colors::TEXT_PRIMARY()) + ";border:1px solid " +
                              QString(ui::colors::BORDER_BRIGHT()) +
@@ -368,12 +368,12 @@ QWidget* LlmConfigSection::build_global_panel() {
     temp_spin_->setSingleStep(0.05);
     temp_spin_->setValue(0.7);
     temp_spin_->setDecimals(2);
-    temp_spin_->setFixedWidth(100);
+    temp_spin_->setFixedWidth(fincept::ui::scaled_px(100));
     temp_spin_->setStyleSheet("QDoubleSpinBox{background:" + QString(ui::colors::BG_RAISED()) +
                               ";color:" + QString(ui::colors::TEXT_PRIMARY()) + ";border:1px solid " +
                               QString(ui::colors::BORDER_MED()) +
                               ";"
-                              "border-radius:3px;padding:4px;}");
+                              "border-radius:3px;padding:" + fincept::ui::pxs(4) + ";}");
     temp_grp->addWidget(temp_lbl_);
     temp_grp->addWidget(temp_spin_);
     row->addLayout(temp_grp);
@@ -386,12 +386,12 @@ QWidget* LlmConfigSection::build_global_panel() {
     tokens_spin_->setRange(100, 32000);
     tokens_spin_->setSingleStep(100);
     tokens_spin_->setValue(4096);
-    tokens_spin_->setFixedWidth(100);
+    tokens_spin_->setFixedWidth(fincept::ui::scaled_px(100));
     tokens_spin_->setStyleSheet("QSpinBox{background:" + QString(ui::colors::BG_RAISED()) +
                                 ";color:" + QString(ui::colors::TEXT_PRIMARY()) + ";border:1px solid " +
                                 QString(ui::colors::BORDER_MED()) +
                                 ";"
-                                "border-radius:3px;padding:4px;}");
+                                "border-radius:3px;padding:" + fincept::ui::pxs(4) + ";}");
     tok_grp->addWidget(tokens_lbl_);
     tok_grp->addWidget(tokens_spin_);
     row->addLayout(tok_grp);
@@ -408,12 +408,12 @@ QWidget* LlmConfigSection::build_global_panel() {
     tool_rounds_spin_->setRange(1, 200);
     tool_rounds_spin_->setSingleStep(5);
     tool_rounds_spin_->setValue(40);
-    tool_rounds_spin_->setFixedWidth(100);
+    tool_rounds_spin_->setFixedWidth(fincept::ui::scaled_px(100));
     tool_rounds_spin_->setStyleSheet("QSpinBox{background:" + QString(ui::colors::BG_RAISED()) +
                                      ";color:" + QString(ui::colors::TEXT_PRIMARY()) + ";border:1px solid " +
                                      QString(ui::colors::BORDER_MED()) +
                                      ";"
-                                     "border-radius:3px;padding:4px;}");
+                                     "border-radius:3px;padding:" + fincept::ui::pxs(4) + ";}");
     rounds_grp->addWidget(tool_rounds_lbl_);
     rounds_grp->addWidget(tool_rounds_spin_);
     row->addLayout(rounds_grp);
@@ -424,12 +424,12 @@ QWidget* LlmConfigSection::build_global_panel() {
     system_prompt_lbl_->setStyleSheet("color:" + QString(ui::colors::TEXT_SECONDARY()) + ";");
     system_prompt_ = new QPlainTextEdit;
     system_prompt_->setPlaceholderText(tr("Optional system prompt for the LLM..."));
-    system_prompt_->setFixedHeight(60);
+    system_prompt_->setFixedHeight(fincept::ui::scaled_px(60));
     system_prompt_->setStyleSheet("QPlainTextEdit{background:" + QString(ui::colors::BG_RAISED()) +
                                   ";color:" + QString(ui::colors::TEXT_PRIMARY()) + ";border:1px solid " +
                                   QString(ui::colors::BORDER_MED()) +
                                   ";"
-                                  "border-radius:3px;padding:4px;}"
+                                  "border-radius:3px;padding:" + fincept::ui::pxs(4) + ";}"
                                   "QPlainTextEdit:focus{border:1px solid " +
                                   QString(ui::colors::AMBER()) + ";}");
     sp_grp->addWidget(system_prompt_lbl_);
@@ -439,8 +439,8 @@ QWidget* LlmConfigSection::build_global_panel() {
     vl->addLayout(row);
 
     save_global_btn_ = new QPushButton(tr("Save Global Settings"));
-    save_global_btn_->setFixedHeight(30);
-    save_global_btn_->setFixedWidth(180);
+    save_global_btn_->setFixedHeight(fincept::ui::scaled_px(30));
+    save_global_btn_->setFixedWidth(fincept::ui::scaled_px(180));
     save_global_btn_->setStyleSheet("QPushButton{background:" + QString(ui::colors::BG_RAISED()) + ";color:" +
                                     QString(ui::colors::AMBER()) + ";border:1px solid " + QString(ui::colors::AMBER()) +
                                     ";"

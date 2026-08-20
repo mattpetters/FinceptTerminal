@@ -42,6 +42,7 @@
 #include <QTimer>
 #include <QXmlStreamReader>
 #include <QtConcurrent/QtConcurrent>
+#include "ui/theme/Theme.h"
 
 using fincept::python::extract_json;
 using fincept::python::PythonResult;
@@ -2105,9 +2106,9 @@ static void wire_utility_bridges(NodeRegistry& registry) {
             // Title
             QFont title_font("Segoe UI", 18, QFont::Bold);
             if (tmpl == "financial")
-                title_font = QFont("Georgia", 20, QFont::Bold);
+                title_font = QFont("Georgia", fincept::ui::scaled_px(20), QFont::Bold);
             else if (tmpl == "research")
-                title_font = QFont("Palatino", 18, QFont::Bold);
+                title_font = QFont("Palatino", fincept::ui::scaled_px(18), QFont::Bold);
             painter.setFont(title_font);
             painter.drawText(margin, y + painter.fontMetrics().ascent(), title);
             y += painter.fontMetrics().height() + dpi / 4;

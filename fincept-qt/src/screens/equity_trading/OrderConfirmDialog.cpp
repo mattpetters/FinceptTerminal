@@ -71,7 +71,7 @@ OrderConfirmDialog::OrderConfirmDialog(QWidget* parent, const UnifiedOrder& orde
     : QDialog(parent), order_(order), account_id_(account_id) {
     setWindowTitle(tr("Confirm Order"));
     setModal(true);
-    setMinimumWidth(430);
+    setMinimumWidth(fincept::ui::scaled_px(430));
 
     const bool is_buy = order.side == OrderSide::Buy;
     const QString side = is_buy ? tr("BUY") : tr("SELL");
@@ -104,7 +104,7 @@ OrderConfirmDialog::OrderConfirmDialog(QWidget* parent, const UnifiedOrder& orde
                                     .arg(QString::number(order.quantity, 'f', 0))
                                     .arg(order.symbol)
                                     .arg(px_headline));
-    headline->setStyleSheet(QString("color:%1;font-size:15px;font-weight:700;").arg(side_color));
+    headline->setStyleSheet(QString("color:%1;font-size:" + fincept::ui::fs(15) + ";font-weight:700;").arg(side_color));
     root->addWidget(headline);
 
     auto* rule = new QFrame;
@@ -197,7 +197,7 @@ OrderConfirmDialog::OrderConfirmDialog(QWidget* parent, const UnifiedOrder& orde
     send_btn_->setCursor(Qt::PointingHandCursor);
     send_btn_->setAccessibleName(tr("Send order to broker"));
     send_btn_->setStyleSheet(QString("QPushButton{background:%1;color:#000;font-weight:700;"
-                                     "padding:6px 20px;border:none;}")
+                                     "padding:" + fincept::ui::pxs(6) + " " + fincept::ui::pxs(20) + ";border:none;}")
                                  .arg(side_color));
     // CANCEL is the default and holds focus: a stray Enter (the trader just
     // pressed Enter in the quantity box) must never fire a live order. The send

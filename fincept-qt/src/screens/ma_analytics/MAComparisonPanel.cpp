@@ -47,19 +47,19 @@ QWidget* MAModulePanel::build_comparison_panel() {
     cmp_hint->setWordWrap(true);
     cmp_hint->setStyleSheet(QString("color:%1; font-size:%2px; font-family:%3;")
                                 .arg(ui::colors::TEXT_SECONDARY())
-                                .arg(ui::fonts::SMALL)
+                                .arg(ui::fonts::SMALL())
                                 .arg(ui::fonts::DATA_FAMILY));
     cmp_vl->addWidget(cmp_hint);
 
     auto* cmp_text = new QTextEdit(cmp);
     cmp_text->setPlaceholderText("[{\"acquirer\":\"MSFT\",\"target\":\"ATVI\",\"deal_value\":68700,\"premium\":45.3,"
                                  "\"ev_revenue\":8.7,\"ev_ebitda\":23.1}]");
-    cmp_text->setMaximumHeight(120);
+    cmp_text->setMaximumHeight(fincept::ui::scaled_px(120));
     cmp_text->setStyleSheet(QString("QTextEdit { background:%1; color:%2; border:1px solid %3;"
-                                    "font-family:%4; font-size:%5px; padding:8px; }")
+                                    "font-family:%4; font-size:%5px; padding:" + fincept::ui::pxs(8) + "; }")
                                 .arg(ui::colors::BG_RAISED(), ui::colors::TEXT_PRIMARY(), ui::colors::BORDER_MED())
                                 .arg(ui::fonts::DATA_FAMILY)
-                                .arg(ui::fonts::SMALL));
+                                .arg(ui::fonts::SMALL()));
     cmp_vl->addWidget(cmp_text);
 
     auto* cmp_run = make_run_button(tr("COMPARE DEALS"), cmp);
@@ -83,16 +83,16 @@ QWidget* MAModulePanel::build_comparison_panel() {
     auto* rank_criteria = new QComboBox(rank);
     rank_criteria->addItems({"premium", "deal_value", "ev_revenue", "ev_ebitda", "synergies"});
     rank_criteria->setStyleSheet(QString("QComboBox { background:%1; color:%2; border:1px solid %3;"
-                                         "font-family:%4; font-size:%5px; padding:4px 6px; }")
+                                         "font-family:%4; font-size:%5px; padding:" + fincept::ui::pxs(4) + " " + fincept::ui::pxs(6) + "; }")
                                      .arg(ui::colors::BG_RAISED(), ui::colors::TEXT_PRIMARY(), ui::colors::BORDER_MED())
                                      .arg(ui::fonts::DATA_FAMILY)
-                                     .arg(ui::fonts::SMALL));
+                                     .arg(ui::fonts::SMALL()));
     combo_inputs_["rank_criteria"] = rank_criteria;
     rank_vl->addWidget(build_input_row(tr("Rank By"), rank_criteria, rank));
 
     auto* rank_text = new QTextEdit(rank);
     rank_text->setPlaceholderText(tr("Same JSON array format as Compare tab..."));
-    rank_text->setMaximumHeight(120);
+    rank_text->setMaximumHeight(fincept::ui::scaled_px(120));
     rank_text->setStyleSheet(cmp_text->styleSheet());
     rank_vl->addWidget(rank_text);
 
@@ -121,7 +121,7 @@ QWidget* MAModulePanel::build_comparison_panel() {
 
     auto* bench_text = new QTextEdit(bench);
     bench_text->setPlaceholderText(tr("Comparable deals JSON array..."));
-    bench_text->setMaximumHeight(120);
+    bench_text->setMaximumHeight(fincept::ui::scaled_px(120));
     bench_text->setStyleSheet(cmp_text->styleSheet());
     bench_vl->addWidget(bench_text);
 
@@ -146,7 +146,7 @@ QWidget* MAModulePanel::build_comparison_panel() {
 
     auto* pay_text = new QTextEdit(pay);
     pay_text->setPlaceholderText(tr("Deals JSON with cash_pct and stock_pct fields..."));
-    pay_text->setMaximumHeight(120);
+    pay_text->setMaximumHeight(fincept::ui::scaled_px(120));
     pay_text->setStyleSheet(cmp_text->styleSheet());
     pay_vl->addWidget(pay_text);
 
@@ -170,7 +170,7 @@ QWidget* MAModulePanel::build_comparison_panel() {
 
     auto* ind_text = new QTextEdit(ind);
     ind_text->setPlaceholderText(tr("Deals JSON with industry field..."));
-    ind_text->setMaximumHeight(120);
+    ind_text->setMaximumHeight(fincept::ui::scaled_px(120));
     ind_text->setStyleSheet(cmp_text->styleSheet());
     ind_vl->addWidget(ind_text);
 

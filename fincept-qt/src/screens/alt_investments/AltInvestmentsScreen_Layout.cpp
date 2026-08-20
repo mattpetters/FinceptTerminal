@@ -43,14 +43,14 @@ void AltInvestmentsScreen::setup_ui() {
     splitter->setHandleWidth(1);
 
     auto* left = create_left_panel();
-    left->setMinimumWidth(170);
-    left->setMaximumWidth(210);
+    left->setMinimumWidth(fincept::ui::scaled_px(170));
+    left->setMaximumWidth(fincept::ui::scaled_px(210));
 
     auto* center = create_center_panel();
 
     auto* right = create_right_panel();
-    right->setMinimumWidth(300);
-    right->setMaximumWidth(420);
+    right->setMinimumWidth(fincept::ui::scaled_px(300));
+    right->setMaximumWidth(fincept::ui::scaled_px(420));
 
     splitter->addWidget(left);
     splitter->addWidget(center);
@@ -69,7 +69,7 @@ void AltInvestmentsScreen::setup_ui() {
 QWidget* AltInvestmentsScreen::create_header() {
     auto* bar = new QWidget(this);
     bar->setObjectName("altHeader");
-    bar->setFixedHeight(46);
+    bar->setFixedHeight(fincept::ui::scaled_px(46));
     auto* hl = new QHBoxLayout(bar);
     hl->setContentsMargins(16, 0, 16, 0);
     hl->setSpacing(8);
@@ -129,7 +129,7 @@ QWidget* AltInvestmentsScreen::create_center_panel() {
     // ── Title bar ─────────────────────────────────────────────────────────────
     auto* title_bar = new QWidget(this);
     title_bar->setObjectName("altCenterTitleBar");
-    title_bar->setFixedHeight(54);
+    title_bar->setFixedHeight(fincept::ui::scaled_px(54));
     auto* tbl = new QHBoxLayout(title_bar);
     tbl->setContentsMargins(16, 0, 16, 0);
     tbl->setSpacing(12);
@@ -149,7 +149,7 @@ QWidget* AltInvestmentsScreen::create_center_panel() {
     combo_label_ = new QLabel(tr("ANALYZER"));
     combo_label_->setObjectName("altComboLabel");
     analyzer_combo_ = new QComboBox;
-    analyzer_combo_->setFixedWidth(210);
+    analyzer_combo_->setFixedWidth(fincept::ui::scaled_px(210));
     analyzer_combo_->setAccessibleName(tr("Analyzer"));
     connect(analyzer_combo_, QOverload<int>::of(&QComboBox::currentIndexChanged), this,
             &AltInvestmentsScreen::on_analyzer_changed);
@@ -167,7 +167,7 @@ QWidget* AltInvestmentsScreen::create_center_panel() {
 
     auto* fhdr = new QWidget(this);
     fhdr->setObjectName("altFormHeader");
-    fhdr->setFixedHeight(36);
+    fhdr->setFixedHeight(fincept::ui::scaled_px(36));
     auto* fhl = new QHBoxLayout(fhdr);
     fhl->setContentsMargins(12, 0, 12, 0);
     form_title_ = new QLabel(tr("INPUT PARAMETERS"));
@@ -175,7 +175,7 @@ QWidget* AltInvestmentsScreen::create_center_panel() {
     analyze_btn_ = new QPushButton(tr("ANALYZE"));
     analyze_btn_->setObjectName("altAnalyzeBtn");
     analyze_btn_->setCursor(Qt::PointingHandCursor);
-    analyze_btn_->setFixedHeight(26);
+    analyze_btn_->setFixedHeight(fincept::ui::scaled_px(26));
     analyze_btn_->setAccessibleName(tr("Run the selected analyzer"));
     connect(analyze_btn_, &QPushButton::clicked, this, &AltInvestmentsScreen::on_analyze);
     fhl->addWidget(form_title_);
@@ -213,7 +213,7 @@ QWidget* AltInvestmentsScreen::create_right_panel() {
 
     // Verdict summary
     auto* verdict_area = new QWidget(this);
-    verdict_area->setFixedHeight(108);
+    verdict_area->setFixedHeight(fincept::ui::scaled_px(108));
     auto* val = new QVBoxLayout(verdict_area);
     val->setContentsMargins(12, 10, 12, 8);
     val->setSpacing(5);
@@ -221,8 +221,8 @@ QWidget* AltInvestmentsScreen::create_right_panel() {
     verdict_badge_ = new QLabel(tr("AWAITING ANALYSIS"));
     verdict_badge_->setObjectName("altVerdictBadge");
     verdict_badge_->setAlignment(Qt::AlignCenter);
-    verdict_badge_->setStyleSheet(QString("color:%1; background:%2; font-size:13px; font-weight:700;"
-                                          " padding:4px 14px; letter-spacing:0.5px;")
+    verdict_badge_->setStyleSheet(QString("color:%1; background:%2; font-size:" + fincept::ui::fs(13) + "; font-weight:700;"
+                                          " padding:" + fincept::ui::pxs(4) + " " + fincept::ui::pxs(14) + "; letter-spacing:0.5px;")
                                       .arg(colors::TEXT_DIM(), colors::BG_RAISED()));
     val->addWidget(verdict_badge_);
 
@@ -263,7 +263,7 @@ QWidget* AltInvestmentsScreen::create_right_panel() {
 QWidget* AltInvestmentsScreen::create_status_bar() {
     auto* bar = new QWidget(this);
     bar->setObjectName("altStatusBar");
-    bar->setFixedHeight(26);
+    bar->setFixedHeight(fincept::ui::scaled_px(26));
     auto* hl = new QHBoxLayout(bar);
     hl->setContentsMargins(16, 0, 16, 0);
     hl->setSpacing(8);

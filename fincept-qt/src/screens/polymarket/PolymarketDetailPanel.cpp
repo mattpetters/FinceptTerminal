@@ -42,7 +42,7 @@ void PolymarketDetailPanel::build_ui() {
     // ── Tab bar ───────────────────────────────────────────────────────────
     auto* tab_bar = new QWidget(this);
     tab_bar->setObjectName("polyDetailTabBar");
-    tab_bar->setFixedHeight(34);
+    tab_bar->setFixedHeight(fincept::ui::scaled_px(34));
     tab_bar->setStyleSheet(QString("QWidget#polyDetailTabBar { background: %1; border-bottom: 1px solid %2; }")
                                .arg(colors::BG_RAISED(), colors::BORDER_DIM()));
 
@@ -98,8 +98,8 @@ QWidget* PolymarketDetailPanel::create_overview_page() {
     auto* scroll = new QScrollArea;
     scroll->setWidgetResizable(true);
     scroll->setStyleSheet(QString("QScrollArea { border: none; background: %1; }"
-                                  "QScrollBar:vertical { background: %2; width: 4px; border: none; }"
-                                  "QScrollBar::handle:vertical { background: %3; min-height: 20px; }"
+                                  "QScrollBar:vertical { background: %2; width:" + fincept::ui::pxs(4) + "; border: none; }"
+                                  "QScrollBar::handle:vertical { background: %3; min-height:" + fincept::ui::pxs(20) + "; }"
                                   "QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical { height: 0; }")
                               .arg(colors::BG_BASE(), colors::BG_SURFACE(), colors::BORDER_BRIGHT()));
 
@@ -111,14 +111,14 @@ QWidget* PolymarketDetailPanel::create_overview_page() {
 
     // ── Market question / title ───────────────────────────────────────────
     question_label_ = new QLabel(tr("Select a market to view details"));
-    question_label_->setStyleSheet(QString("color: %1; font-size: 13px; font-weight: 700; background: transparent; "
+    question_label_->setStyleSheet(QString("color: %1; font-size:" + fincept::ui::fs(13) + "; font-weight: 700; background: transparent; "
                                            "line-height: 1.4;")
                                        .arg(colors::TEXT_PRIMARY()));
     question_label_->setWordWrap(true);
     // Exchange-supplied text. QLabel's default Qt::AutoText renders anything
     // markup-shaped as rich text, so pin the untrusted fields to PlainText.
     question_label_->setTextFormat(Qt::PlainText);
-    question_label_->setMinimumHeight(36);
+    question_label_->setMinimumHeight(fincept::ui::scaled_px(36));
     vl->addWidget(question_label_);
 
     vl->addSpacing(10);
@@ -157,14 +157,14 @@ QWidget* PolymarketDetailPanel::create_overview_page() {
         bvl->setSpacing(3);
 
         auto* lbl_w = new QLabel(lbl, box);
-        lbl_w->setStyleSheet(QString("color: %1; font-size: 8px; font-weight: 700; letter-spacing: 0.8px; "
+        lbl_w->setStyleSheet(QString("color: %1; font-size:" + fincept::ui::fs(8) + "; font-weight: 700; letter-spacing: 0.8px; "
                                      "background: transparent;")
                                  .arg(colors::TEXT_SECONDARY()));
         // Cache the caption label so retranslateUi can re-apply its text.
         stat_caption_lbls_.append(lbl_w);
 
         val = new QLabel("—", box);
-        val->setStyleSheet(QString("color: %1; font-size: 12px; font-weight: 700; background: transparent;")
+        val->setStyleSheet(QString("color: %1; font-size:" + fincept::ui::fs(12) + "; font-weight: 700; background: transparent;")
                                .arg(colors::TEXT_PRIMARY()));
 
         bvl->addWidget(lbl_w);
@@ -198,7 +198,7 @@ QWidget* PolymarketDetailPanel::create_overview_page() {
     // ── Outcome probability bars ──────────────────────────────────────────
     outcomes_header_ = new QLabel(tr("OUTCOMES"));
     auto* outcomes_header = outcomes_header_;
-    outcomes_header->setStyleSheet(QString("color: %1; font-size: 8px; font-weight: 700; letter-spacing: 0.8px; "
+    outcomes_header->setStyleSheet(QString("color: %1; font-size:" + fincept::ui::fs(8) + "; font-weight: 700; letter-spacing: 0.8px; "
                                            "background: transparent;")
                                        .arg(colors::TEXT_SECONDARY()));
     vl->addWidget(outcomes_header);
@@ -215,7 +215,7 @@ QWidget* PolymarketDetailPanel::create_overview_page() {
 
     // ── Description ───────────────────────────────────────────────────────
     description_label_ = new QLabel;
-    description_label_->setStyleSheet(QString("color: %1; font-size: 10px; line-height: 1.5; background: transparent; "
+    description_label_->setStyleSheet(QString("color: %1; font-size:" + fincept::ui::fs(10) + "; line-height: 1.5; background: transparent; "
                                               "border-top: 1px solid %2; padding-top: 12px;")
                                           .arg(colors::TEXT_SECONDARY(), colors::BORDER_DIM()));
     description_label_->setWordWrap(true);
@@ -240,7 +240,7 @@ QWidget* PolymarketDetailPanel::create_trade_page() {
     no_acct_msg_lbl_ = new QLabel(tr("Connect an account\nto place orders"));
     auto* msg_lbl = no_acct_msg_lbl_;
     msg_lbl->setAlignment(Qt::AlignCenter);
-    msg_lbl->setStyleSheet(QString("color: %1; font-size: 11px; background: transparent;").arg(colors::TEXT_DIM()));
+    msg_lbl->setStyleSheet(QString("color: %1; font-size:" + fincept::ui::fs(11) + "; background: transparent;").arg(colors::TEXT_DIM()));
     nal->addWidget(msg_lbl);
     ticket_stack_->addWidget(no_acct); // index 0
 
@@ -263,12 +263,12 @@ QWidget* PolymarketDetailPanel::create_trade_page() {
     bal_col->setSpacing(2);
     bal_caption_lbl_ = new QLabel(tr("AVAILABLE"));
     auto* bal_lbl = bal_caption_lbl_;
-    bal_lbl->setStyleSheet(QString("color: %1; font-size: 8px; font-weight: 700; letter-spacing: 0.8px; "
+    bal_lbl->setStyleSheet(QString("color: %1; font-size:" + fincept::ui::fs(8) + "; font-weight: 700; letter-spacing: 0.8px; "
                                    "background: transparent;")
                                .arg(colors::TEXT_SECONDARY()));
     ticket_balance_lbl_ = new QLabel("—");
     ticket_balance_lbl_->setStyleSheet(
-        QString("color: %1; font-size: 12px; font-weight: 700; background: transparent;").arg(colors::TEXT_PRIMARY()));
+        QString("color: %1; font-size:" + fincept::ui::fs(12) + "; font-weight: 700; background: transparent;").arg(colors::TEXT_PRIMARY()));
     bal_col->addWidget(bal_lbl);
     bal_col->addWidget(ticket_balance_lbl_);
 
@@ -278,13 +278,13 @@ QWidget* PolymarketDetailPanel::create_trade_page() {
     pos_caption_lbl_ = new QLabel(tr("POSITION"));
     auto* pos_lbl = pos_caption_lbl_;
     pos_lbl->setAlignment(Qt::AlignRight);
-    pos_lbl->setStyleSheet(QString("color: %1; font-size: 8px; font-weight: 700; letter-spacing: 0.8px; "
+    pos_lbl->setStyleSheet(QString("color: %1; font-size:" + fincept::ui::fs(8) + "; font-weight: 700; letter-spacing: 0.8px; "
                                    "background: transparent;")
                                .arg(colors::TEXT_SECONDARY()));
     ticket_position_lbl_ = new QLabel("—");
     ticket_position_lbl_->setAlignment(Qt::AlignRight);
     ticket_position_lbl_->setStyleSheet(
-        QString("color: %1; font-size: 12px; font-weight: 700; background: transparent;").arg(colors::TEXT_PRIMARY()));
+        QString("color: %1; font-size:" + fincept::ui::fs(12) + "; font-weight: 700; background: transparent;").arg(colors::TEXT_PRIMARY()));
     pos_col->addWidget(pos_lbl);
     pos_col->addWidget(ticket_position_lbl_);
 
@@ -303,7 +303,7 @@ QWidget* PolymarketDetailPanel::create_trade_page() {
     ticket_buy_btn_ = new QPushButton(tr("BUY"));
     ticket_sell_btn_ = new QPushButton(tr("SELL"));
     for (auto* b : {ticket_buy_btn_, ticket_sell_btn_}) {
-        b->setFixedHeight(32);
+        b->setFixedHeight(fincept::ui::scaled_px(32));
         b->setCursor(Qt::PointingHandCursor);
         b->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Fixed);
     }
@@ -326,7 +326,7 @@ QWidget* PolymarketDetailPanel::create_trade_page() {
     // Outcome selector
     auto make_label = [&](const QString& text) -> QLabel* {
         auto* l = new QLabel(text);
-        l->setStyleSheet(QString("color: %1; font-size: 8px; font-weight: 700; letter-spacing: 0.8px; "
+        l->setStyleSheet(QString("color: %1; font-size:" + fincept::ui::fs(8) + "; font-weight: 700; letter-spacing: 0.8px; "
                                  "background: transparent;")
                              .arg(colors::TEXT_SECONDARY()));
         // Cache so retranslateUi can re-apply (these are fixed field captions).
@@ -336,7 +336,7 @@ QWidget* PolymarketDetailPanel::create_trade_page() {
     const QString input_ss =
         QString("QComboBox, QLineEdit {"
                 "  background: %1; color: %2; border: 1px solid %3;"
-                "  border-radius: 2px; padding: 4px 8px; font-size: 11px;"
+                "  border-radius: 2px; padding:" + fincept::ui::pxs(4) + " " + fincept::ui::pxs(8) + "; font-size:" + fincept::ui::fs(11) + ";"
                 "}"
                 "QComboBox::drop-down { border: none; }"
                 "QComboBox QAbstractItemView {"
@@ -398,7 +398,7 @@ QWidget* PolymarketDetailPanel::create_trade_page() {
     // committing real funds.
     ticket_cost_lbl_ = new QLabel(QStringLiteral("—"));
     ticket_cost_lbl_->setStyleSheet(
-        QString("color: %1; font-size: 10px; font-weight: 700; background: transparent;").arg(colors::TEXT_SECONDARY()));
+        QString("color: %1; font-size:" + fincept::ui::fs(10) + "; font-weight: 700; background: transparent;").arg(colors::TEXT_SECONDARY()));
     fl->addWidget(ticket_cost_lbl_);
     connect(ticket_price_edit_, &QLineEdit::textChanged, this, [this]() { refresh_ticket_cost(); });
     connect(ticket_size_edit_, &QLineEdit::textChanged, this, [this]() { refresh_ticket_cost(); });
@@ -415,7 +415,7 @@ QWidget* PolymarketDetailPanel::create_trade_page() {
 
     // Submit button
     ticket_submit_btn_ = new QPushButton(tr("PLACE ORDER"));
-    ticket_submit_btn_->setFixedHeight(34);
+    ticket_submit_btn_->setFixedHeight(fincept::ui::scaled_px(34));
     ticket_submit_btn_->setCursor(Qt::PointingHandCursor);
     ticket_submit_btn_->setAccessibleName(tr("Place order"));
     connect(ticket_submit_btn_, &QPushButton::clicked, this, &PolymarketDetailPanel::on_submit_clicked);
@@ -434,7 +434,7 @@ QWidget* PolymarketDetailPanel::create_trade_page() {
     ticket_status_lbl_->setAlignment(Qt::AlignCenter);
     ticket_status_lbl_->setWordWrap(true);
     ticket_status_lbl_->setStyleSheet(
-        QString("color: %1; font-size: 10px; background: transparent;").arg(colors::TEXT_DIM()));
+        QString("color: %1; font-size:" + fincept::ui::fs(10) + "; background: transparent;").arg(colors::TEXT_DIM()));
     fl->addWidget(ticket_status_lbl_);
 
     fl->addStretch(1);
@@ -450,19 +450,19 @@ void PolymarketDetailPanel::refresh_ticket_side_style() {
     const bool is_buy = (ticket_side_ == "BUY");
     const QString active_bg = is_buy ? colors::POSITIVE() : colors::NEGATIVE();
     const QString inactive_bg = colors::BG_RAISED();
-    const QString active_text = "#0A0A0A";
+    const QString active_text = fincept::ui::colors::BG_SURFACE();
     const QString inactive_text = colors::TEXT_DIM();
 
     ticket_buy_btn_->setStyleSheet(QString("QPushButton { background: %1; color: %2; border: none; "
-                                           "font-size: 11px; font-weight: 700; }"
+                                           "font-size:" + fincept::ui::fs(11) + "; font-weight: 700; }"
                                            "QPushButton:hover { opacity: 0.9; }")
                                        .arg(is_buy ? active_bg : inactive_bg, is_buy ? active_text : inactive_text));
     ticket_sell_btn_->setStyleSheet(QString("QPushButton { background: %1; color: %2; border: none; "
-                                            "font-size: 11px; font-weight: 700; }"
+                                            "font-size:" + fincept::ui::fs(11) + "; font-weight: 700; }"
                                             "QPushButton:hover { opacity: 0.9; }")
                                         .arg(!is_buy ? active_bg : inactive_bg, !is_buy ? active_text : inactive_text));
     ticket_submit_btn_->setStyleSheet(QString("QPushButton { background: %1; color: %2; border: none; "
-                                              "border-radius: 2px; font-size: 12px; font-weight: 700; }"
+                                              "border-radius: 2px; font-size:" + fincept::ui::fs(12) + "; font-weight: 700; }"
                                               "QPushButton:hover { background: %3; }"
                                               "QPushButton:disabled { background: %4; color: %5; }")
                                           .arg(active_bg, active_text, QColor(active_bg).lighter(115).name(),
@@ -510,7 +510,7 @@ void PolymarketDetailPanel::on_submit_clicked() {
 
     auto reject = [this](const QString& msg) {
         ticket_status_lbl_->setStyleSheet(
-            QString("color: %1; font-size: 10px; background: transparent;").arg(colors::NEGATIVE()));
+            QString("color: %1; font-size:" + fincept::ui::fs(10) + "; background: transparent;").arg(colors::NEGATIVE()));
         ticket_status_lbl_->setText(msg);
     };
 
@@ -588,7 +588,7 @@ void PolymarketDetailPanel::on_submit_clicked() {
         ok_btn->setText(tr("Place order"));
     if (confirm.exec() != QMessageBox::Ok) {
         ticket_status_lbl_->setStyleSheet(
-            QString("color: %1; font-size: 10px; background: transparent;").arg(colors::TEXT_DIM()));
+            QString("color: %1; font-size:" + fincept::ui::fs(10) + "; background: transparent;").arg(colors::TEXT_DIM()));
         ticket_status_lbl_->setText(tr("Cancelled — no order sent"));
         return;
     }
@@ -602,7 +602,7 @@ void PolymarketDetailPanel::on_submit_clicked() {
     req.size = size;
 
     ticket_status_lbl_->setStyleSheet(
-        QString("color: %1; font-size: 10px; background: transparent;").arg(colors::TEXT_DIM()));
+        QString("color: %1; font-size:" + fincept::ui::fs(10) + "; background: transparent;").arg(colors::TEXT_DIM()));
     ticket_status_lbl_->setText(tr("Submitting…"));
     submit_in_flight_ = true;
     ticket_submit_btn_->setEnabled(false);
@@ -663,14 +663,14 @@ void PolymarketDetailPanel::on_order_result(const OrderResult& result) {
     ticket_submit_btn_->setEnabled(true);
     if (result.ok) {
         ticket_status_lbl_->setStyleSheet(
-            QString("color: %1; font-size: 10px; background: transparent;").arg(colors::POSITIVE()));
+            QString("color: %1; font-size:" + fincept::ui::fs(10) + "; background: transparent;").arg(colors::POSITIVE()));
         ticket_status_lbl_->setText(tr("Order placed ✓  ID: %1").arg(result.order_id.left(12)));
         ticket_price_edit_->clear();
         ticket_size_edit_->clear();
         refresh_ticket_cost();
     } else {
         ticket_status_lbl_->setStyleSheet(
-            QString("color: %1; font-size: 10px; background: transparent;").arg(colors::NEGATIVE()));
+            QString("color: %1; font-size:" + fincept::ui::fs(10) + "; background: transparent;").arg(colors::NEGATIVE()));
         ticket_status_lbl_->setText(result.error_message.isEmpty() ? result.error_code : result.error_message);
     }
 }
@@ -690,16 +690,16 @@ QWidget* PolymarketDetailPanel::create_holders_page() {
     holders_table_->setEditTriggers(QAbstractItemView::NoEditTriggers);
     holders_table_->setSelectionBehavior(QAbstractItemView::SelectRows);
     holders_table_->setShowGrid(false);
-    holders_table_->setStyleSheet(QString("QTableWidget { background: %1; color: %2; border: none; font-size: 10px; }"
-                                          "QTableWidget::item { padding: 4px 8px; border-bottom: 1px solid %3; }"
+    holders_table_->setStyleSheet(QString("QTableWidget { background: %1; color: %2; border: none; font-size:" + fincept::ui::fs(10) + "; }"
+                                          "QTableWidget::item { padding:" + fincept::ui::pxs(4) + " " + fincept::ui::pxs(8) + "; border-bottom: 1px solid %3; }"
                                           "QTableWidget::item:selected { background: %4; color: %2; }"
                                           "QHeaderView::section {"
                                           "  background: %5; color: %6; border: none;"
                                           "  border-bottom: 1px solid %3;"
-                                          "  padding: 5px 8px; font-size: 8px; font-weight: 700; letter-spacing: 0.5px;"
+                                          "  padding:" + fincept::ui::pxs(5) + " " + fincept::ui::pxs(8) + "; font-size:" + fincept::ui::fs(8) + "; font-weight: 700; letter-spacing: 0.5px;"
                                           "}"
-                                          "QScrollBar:vertical { background: %1; width: 4px; border: none; }"
-                                          "QScrollBar::handle:vertical { background: %3; min-height: 20px; }"
+                                          "QScrollBar:vertical { background: %1; width:" + fincept::ui::pxs(4) + "; border: none; }"
+                                          "QScrollBar::handle:vertical { background: %3; min-height:" + fincept::ui::pxs(20) + "; }"
                                           "QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical { height: 0; }")
                                       .arg(colors::BG_BASE(), colors::TEXT_PRIMARY(), colors::BORDER_DIM(),
                                            colors::BG_HOVER(), colors::BG_RAISED(), colors::TEXT_SECONDARY()));
@@ -710,8 +710,8 @@ QWidget* PolymarketDetailPanel::create_comments_page() {
     auto* scroll = new QScrollArea;
     scroll->setWidgetResizable(true);
     scroll->setStyleSheet(QString("QScrollArea { border: none; background: %1; }"
-                                  "QScrollBar:vertical { background: %1; width: 4px; border: none; }"
-                                  "QScrollBar::handle:vertical { background: %2; min-height: 20px; }"
+                                  "QScrollBar:vertical { background: %1; width:" + fincept::ui::pxs(4) + "; border: none; }"
+                                  "QScrollBar::handle:vertical { background: %2; min-height:" + fincept::ui::pxs(20) + "; }"
                                   "QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical { height: 0; }")
                               .arg(colors::BG_BASE(), colors::BORDER_BRIGHT()));
     comments_container_ = new QWidget;
@@ -720,7 +720,7 @@ QWidget* PolymarketDetailPanel::create_comments_page() {
     vl->setContentsMargins(16, 16, 16, 16);
     vl->setSpacing(8);
     auto* empty = new QLabel(tr("No comments yet"));
-    empty->setStyleSheet(QString("color: %1; font-size: 12px; background: transparent;").arg(colors::TEXT_DIM()));
+    empty->setStyleSheet(QString("color: %1; font-size:" + fincept::ui::fs(12) + "; background: transparent;").arg(colors::TEXT_DIM()));
     empty->setAlignment(Qt::AlignCenter);
     vl->addWidget(empty);
     vl->addStretch(1);
@@ -732,8 +732,8 @@ QWidget* PolymarketDetailPanel::create_related_page() {
     auto* scroll = new QScrollArea;
     scroll->setWidgetResizable(true);
     scroll->setStyleSheet(QString("QScrollArea { border: none; background: %1; }"
-                                  "QScrollBar:vertical { background: %1; width: 4px; border: none; }"
-                                  "QScrollBar::handle:vertical { background: %2; min-height: 20px; }"
+                                  "QScrollBar:vertical { background: %1; width:" + fincept::ui::pxs(4) + "; border: none; }"
+                                  "QScrollBar::handle:vertical { background: %2; min-height:" + fincept::ui::pxs(20) + "; }"
                                   "QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical { height: 0; }")
                               .arg(colors::BG_BASE(), colors::BORDER_BRIGHT()));
     related_container_ = new QWidget;
@@ -742,7 +742,7 @@ QWidget* PolymarketDetailPanel::create_related_page() {
     vl->setContentsMargins(16, 16, 16, 16);
     vl->setSpacing(6);
     auto* empty = new QLabel(tr("No related markets"));
-    empty->setStyleSheet(QString("color: %1; font-size: 12px; background: transparent;").arg(colors::TEXT_DIM()));
+    empty->setStyleSheet(QString("color: %1; font-size:" + fincept::ui::fs(12) + "; background: transparent;").arg(colors::TEXT_DIM()));
     empty->setAlignment(Qt::AlignCenter);
     vl->addWidget(empty);
     vl->addStretch(1);
@@ -871,16 +871,16 @@ void PolymarketDetailPanel::set_market(const PredictionMarket& market) {
         tll->setSpacing(6);
 
         auto* name_lbl = new QLabel(outcome.name, top_line);
-        name_lbl->setStyleSheet(QString("color: %1; font-size: 10px; font-weight: 600; background: transparent;")
+        name_lbl->setStyleSheet(QString("color: %1; font-size:" + fincept::ui::fs(10) + "; font-weight: 600; background: transparent;")
                                     .arg(colors::TEXT_PRIMARY()));
 
         auto* pct_lbl = new QLabel(QString("%1%").arg(pct_int), top_line);
         pct_lbl->setStyleSheet(
-            QString("color: %1; font-size: 11px; font-weight: 700; background: transparent;").arg(bar_color.name()));
+            QString("color: %1; font-size:" + fincept::ui::fs(11) + "; font-weight: 700; background: transparent;").arg(bar_color.name()));
 
         // Full formatted price (right side)
         auto* price_lbl = new QLabel(presentation_.format_price(pct), top_line);
-        price_lbl->setStyleSheet(QString("color: %1; font-size: 10px; font-weight: 600; background: transparent;")
+        price_lbl->setStyleSheet(QString("color: %1; font-size:" + fincept::ui::fs(10) + "; font-weight: 600; background: transparent;")
                                      .arg(colors::TEXT_SECONDARY()));
 
         tll->addWidget(name_lbl);
@@ -892,7 +892,7 @@ void PolymarketDetailPanel::set_market(const PredictionMarket& market) {
 
         // Progress bar — a simple fixed-height widget
         auto* bar_track = new QWidget(row);
-        bar_track->setFixedHeight(6);
+        bar_track->setFixedHeight(fincept::ui::scaled_px(6));
         bar_track->setStyleSheet(QString("background: %1; border-radius: 0px;").arg(colors::BG_RAISED()));
         // Fill widget sits inside the track with proportional width — use
         // a layout that we stretch manually via resize.
@@ -992,7 +992,7 @@ void PolymarketDetailPanel::set_comments(const QVector<pmx::Comment>& comments) 
 
     if (comments.isEmpty()) {
         auto* empty = new QLabel(tr("No comments yet"));
-        empty->setStyleSheet(QString("color: %1; font-size: 12px; background: transparent;").arg(colors::TEXT_DIM()));
+        empty->setStyleSheet(QString("color: %1; font-size:" + fincept::ui::fs(12) + "; background: transparent;").arg(colors::TEXT_DIM()));
         empty->setAlignment(Qt::AlignCenter);
         vl->addWidget(empty);
     } else {
@@ -1010,18 +1010,18 @@ void PolymarketDetailPanel::set_comments(const QVector<pmx::Comment>& comments) 
             auto* author = new QLabel(c.author.isEmpty() ? c.author_address.left(12) + "…" : c.author);
             author->setTextFormat(Qt::PlainText);
             author->setStyleSheet(
-                QString("color: %1; font-size: 9px; font-weight: 700; background: transparent;").arg(colors::AMBER()));
+                QString("color: %1; font-size:" + fincept::ui::fs(9) + "; font-weight: 700; background: transparent;").arg(colors::AMBER()));
 
             auto* body = new QLabel(c.body.left(280));
             body->setTextFormat(Qt::PlainText);
-            body->setStyleSheet(QString("color: %1; font-size: 10px; background: transparent; line-height: 1.4;")
+            body->setStyleSheet(QString("color: %1; font-size:" + fincept::ui::fs(10) + "; background: transparent; line-height: 1.4;")
                                     .arg(colors::TEXT_PRIMARY()));
             body->setWordWrap(true);
 
             auto* meta =
                 new QLabel(QDateTime::fromSecsSinceEpoch(c.created_at, QTimeZone::UTC).toString("yyyy-MM-dd HH:mm") +
                            (c.likes > 0 ? tr("  · %1 likes").arg(c.likes) : QString()));
-            meta->setStyleSheet(QString("color: %1; font-size: 8px; background: transparent;").arg(colors::TEXT_DIM()));
+            meta->setStyleSheet(QString("color: %1; font-size:" + fincept::ui::fs(8) + "; background: transparent;").arg(colors::TEXT_DIM()));
 
             cvl->addWidget(author);
             cvl->addWidget(body);
@@ -1043,7 +1043,7 @@ void PolymarketDetailPanel::set_related_markets(const QVector<PredictionMarket>&
 
     if (markets.isEmpty()) {
         auto* empty = new QLabel(tr("No related markets"));
-        empty->setStyleSheet(QString("color: %1; font-size: 12px; background: transparent;").arg(colors::TEXT_DIM()));
+        empty->setStyleSheet(QString("color: %1; font-size:" + fincept::ui::fs(12) + "; background: transparent;").arg(colors::TEXT_DIM()));
         empty->setAlignment(Qt::AlignCenter);
         vl->addWidget(empty);
     } else {
@@ -1054,8 +1054,8 @@ void PolymarketDetailPanel::set_related_markets(const QVector<PredictionMarket>&
                                         "  color: %2;"
                                         "  border: 1px solid %3;"
                                         "  text-align: left;"
-                                        "  padding: 8px 12px;"
-                                        "  font-size: 10px;"
+                                        "  padding:" + fincept::ui::pxs(8) + " " + fincept::ui::pxs(12) + ";"
+                                        "  font-size:" + fincept::ui::fs(10) + ";"
                                         "  font-weight: 600;"
                                         "}"
                                         "QPushButton:hover { background: %4; color: %5; border-color: %6; }")
@@ -1107,7 +1107,7 @@ void PolymarketDetailPanel::set_polymarket_extras_enabled(bool enabled) {
             }
             auto* empty = new QLabel(msg);
             empty->setStyleSheet(
-                QString("color: %1; font-size: 12px; background: transparent;").arg(colors::TEXT_DIM()));
+                QString("color: %1; font-size:" + fincept::ui::fs(12) + "; background: transparent;").arg(colors::TEXT_DIM()));
             empty->setAlignment(Qt::AlignCenter);
             vl->addWidget(empty);
             vl->addStretch(1);
@@ -1188,16 +1188,16 @@ void PolymarketDetailPanel::apply_accent_to_tabs() {
     const QString accent_str = QStringLiteral("rgba(%1,%2,%3,1.0)").arg(a.red()).arg(a.green()).arg(a.blue());
     const QString accent_bg = QStringLiteral("rgba(%1,%2,%3,0.12)").arg(a.red()).arg(a.green()).arg(a.blue());
 
-    const QString css = QStringLiteral("QPushButton {"
+    const QString css = QString("QPushButton {"
                                        "  background: transparent;"
                                        "  color: %1;"
                                        "  border: none;"
                                        "  border-bottom: 2px solid transparent;"
-                                       "  font-size: 9px;"
+                                       "  font-size:" + fincept::ui::fs(9) + ";"
                                        "  font-weight: 700;"
                                        "  letter-spacing: 0.5px;"
                                        "  padding: 0 14px;"
-                                       "  min-height: 34px;"
+                                       "  min-height:" + fincept::ui::pxs(34) + ";"
                                        "}"
                                        "QPushButton:hover {"
                                        "  color: %2;"
@@ -1293,8 +1293,8 @@ void PolymarketDetailPanel::render_status_badge(const PredictionMarket& market) 
                                                       .arg(badge.bg.alphaF(), 0, 'f', 2)
                                                 : QStringLiteral("transparent");
 
-    status_label_->setStyleSheet(QString("color: %1; background: %2; font-size: 8px; font-weight: 700; "
-                                         "padding: 2px 8px; border: 1px solid %3; letter-spacing: 0.5px;")
+    status_label_->setStyleSheet(QString("color: %1; background: %2; font-size:" + fincept::ui::fs(8) + "; font-weight: 700; "
+                                         "padding:2px " + fincept::ui::pxs(8) + "; border: 1px solid %3; letter-spacing: 0.5px;")
                                      .arg(badge.fg.name(), bg_css, badge.fg.name()));
 }
 

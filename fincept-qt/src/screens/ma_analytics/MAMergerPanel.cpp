@@ -41,7 +41,7 @@ QWidget* MAModulePanel::build_merger_panel() {
     ad_vl->setSpacing(8);
 
     auto* sec_acq = new QLabel(tr("ACQUIRER"), ad);
-    sec_acq->setStyleSheet(QString("color:%1; font-size:9px; font-weight:700; font-family:%2;"
+    sec_acq->setStyleSheet(QString("color:%1; font-size:" + fincept::ui::fs(9) + "; font-weight:700; font-family:%2;"
                                    "letter-spacing:1px;")
                                .arg(module_.color.name())
                                .arg(ui::fonts::DATA_FAMILY));
@@ -228,7 +228,7 @@ QWidget* MAModulePanel::build_merger_panel() {
     contrib_hint->setWordWrap(true);
     contrib_hint->setStyleSheet(QString("color:%1; font-size:%2px; font-family:%3;")
                                     .arg(ui::colors::TEXT_SECONDARY())
-                                    .arg(ui::fonts::SMALL)
+                                    .arg(ui::fonts::SMALL())
                                     .arg(ui::fonts::DATA_FAMILY));
     contrib_vl->addWidget(contrib_hint);
 
@@ -399,10 +399,10 @@ QWidget* MAModulePanel::build_merger_panel() {
     auto* cvr_type = new QComboBox(cvr);
     cvr_type->addItems({"milestone", "revenue", "regulatory"});
     cvr_type->setStyleSheet(QString("QComboBox { background:%1; color:%2; border:1px solid %3;"
-                                    "font-family:%4; font-size:%5px; padding:4px 6px; }")
+                                    "font-family:%4; font-size:%5px; padding:" + fincept::ui::pxs(4) + " " + fincept::ui::pxs(6) + "; }")
                                 .arg(ui::colors::BG_RAISED(), ui::colors::TEXT_PRIMARY(), ui::colors::BORDER_MED())
                                 .arg(ui::fonts::DATA_FAMILY)
-                                .arg(ui::fonts::SMALL));
+                                .arg(ui::fonts::SMALL()));
     combo_inputs_["cvr_type"] = cvr_type;
     cvr_vl->addWidget(build_input_row(tr("CVR Type"), cvr_type, cvr));
 

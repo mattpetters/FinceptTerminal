@@ -35,6 +35,7 @@
 #include "python/OptionGreeksWorker.h"
 #include "python/PythonSetupManager.h"
 #include "python/PythonWorker.h"
+#include "trading/ExchangeDaemonPool.h"
 #include "screens/launchpad/LaunchpadScreen.h"
 #include "screens/recovery/CrashRecoveryDialog.h"
 #include "screens/setup/SetupScreen.h"
@@ -57,6 +58,9 @@
 #include "services/cloud/WorkflowCloudAdapter.h"
 #include "services/dbnomics/DBnomicsService.h"
 #include "services/economics/EconomicsService.h"
+#include "services/economics/CalendarSelftest.h"
+#include "services/economics/FredCalendarService.h"
+#include "services/economics/FinnhubEarningsService.h"
 #include "services/economics/MacroCalendarService.h"
 #include "services/feeds/FeedSelfTest.h"
 #include "services/forum/ForumService.h"
@@ -105,6 +109,7 @@
 #include "trading/replication/PortfolioReplicationSelftest.h"
 #include "ui/notifications/DesktopNotifier.h"
 #include "ui/tables/LiveTableSelftest.h"
+#include "ui/tables/ColumnScaleSelftest.h"
 #include "ui/theme/Theme.h"
 #include "ui/theme/ThemeManager.h"
 #include "ui/widgets/EnterprisePromo.h"
@@ -373,6 +378,15 @@ int main(int argc, char* argv[]) {
         fincept::python::PythonWorker::instance().stop();
         fincept::python::OptionGreeksWorker::instance().stop();
 
+        // ExchangeDaemonPool is the same shape as the two above — a singleton
+        // owning a QProcess plus a restart timer — and its stop() likewise had
+        // no call site, so it was still being torn down at static destruction.
+        // It is the more dangerous of the three in practice: when its daemon
+        // fails it retries on a ~10s loop, so there is almost always a pending
+        // callback to fire in that post-QApplication window. Same idempotent
+        // stop() contract, so calling it here is safe on any exit path.
+        fincept::trading::ExchangeDaemonPool::instance().stop();
+
         fincept::TerminalShell::instance().shutdown();
     });
 
@@ -404,7 +418,17 @@ int main(int argc, char* argv[]) {
     // perceived latency drops without changing functional behavior.
     fincept::services::NewsService::instance().ensure_registered_with_hub();
     fincept::services::EconomicsService::instance().ensure_registered_with_hub();
-    fincept::services::MacroCalendarService::instance().ensure_registered_with_hub();
+    // Exactly one calendar producer owns `econ:calendar:upcoming`. Both
+    // publish the same schema; FRED is free and is the default. Registering
+    // both would leave DataHub::rebuild_pattern_index() to pick between two
+    // equal-length prefixes, which it has no tiebreak for.
+    if (fincept::services::FredCalendarService::vendor_source_selected())
+        fincept::services::MacroCalendarService::instance().ensure_registered_with_hub();
+    else
+        fincept::services::FredCalendarService::instance().ensure_registered_with_hub();
+    // Separate topic, so it registers unconditionally — earnings are not an
+    // alternative macro source, they are a second question on the same table.
+    fincept::services::FinnhubEarningsService::instance().ensure_registered_with_hub();
     fincept::trading::DataStreamManager::instance().ensure_registered_with_hub();
     fincept::services::geo::GeopoliticsService::instance().ensure_registered_with_hub();
     fincept::services::maritime::MaritimeService::instance().ensure_registered_with_hub();
@@ -449,7 +473,7 @@ int main(int argc, char* argv[]) {
 
         // Non-quote topics used by the default template.
         topics.append(QStringLiteral("news:general"));
-        topics.append(QStringLiteral("econ:fincept:upcoming_events"));
+        topics.append(QString::fromLatin1(fincept::services::FredCalendarService::topic()));
 
         // De-duplicate (several add_quotes calls overlap on common symbols).
         topics.removeDuplicates();
@@ -912,14 +936,15 @@ int main(int argc, char* argv[]) {
         if (!headless_run)
             fincept::StorageManager::instance().start_retention_sweeper();
 
-        // Load persisted font settings and apply before any window is shown
-        // — eliminates flash/wrong-font-on-startup. Theme is always Obsidian.
+        // Load persisted appearance settings and apply before any window is
+        // shown — eliminates flash/wrong-theme-on-startup.
         {
             auto& repo = fincept::SettingsRepository::instance();
             auto& tm = fincept::ui::ThemeManager::instance();
             auto r_family = repo.get("appearance.font_family");
             auto r_size = repo.get("appearance.font_size");
             auto r_density = repo.get("appearance.density");
+            auto r_theme = repo.get("appearance.theme");
             QString family = r_family.is_ok() ? r_family.value() : "Consolas";
             QString size_s = r_size.is_ok() ? r_size.value() : "14px";
             int size_px = size_s.left(size_s.indexOf("px")).toInt();
@@ -934,9 +959,13 @@ int main(int argc, char* argv[]) {
             // qApp->setStyleSheet() (see its docs re: the Plasma 6 / Wayland
             // double-restyle crash, issue #247).
             QString density = r_density.is_ok() && !r_density.value().isEmpty() ? r_density.value() : "Default";
-            tm.apply_typography_and_density(family, size_px, density);
-            tm.apply_theme("Obsidian");
-            LOG_INFO("App", "Theme: Obsidian, font: " + family + " " + size_s + ", density: " + density);
+            // The theme rides along in the same call so startup still performs
+            // exactly one restyle, rather than the apply + apply_theme pair
+            // this block used to do.
+            QString theme = r_theme.is_ok() && !r_theme.value().isEmpty() ? r_theme.value() : "Obsidian";
+            tm.apply_typography_and_density(family, size_px, density, theme);
+            LOG_INFO("App", "Theme: " + tm.current_theme_name() + ", font: " + family + " " + size_s +
+                                ", density: " + density);
         }
 
         // Load persisted language and install the matching QTranslator before
@@ -1076,6 +1105,8 @@ int main(int argc, char* argv[]) {
         {"--selftest-feeds", &fincept::feeds::run_feed_selftest},
         {"--selftest-dock-layout", &fincept::layout::run_dock_layout_selftest},
         {"--selftest-live-table", &fincept::ui::run_live_table_selftest},
+        {"--selftest-column-scale", &fincept::ui::run_column_scale_selftest},
+        {"--selftest-calendar", &fincept::services::run_calendar_selftest},
         {"--selftest-fno-algo", &fincept::algo::fno::run_fno_algo_selftest},
         {"--selftest-universe-scan", &fincept::algo::run_universe_scan_selftest},
         {"--selftest-paper", &fincept::trading::run_paper_trading_selftest},

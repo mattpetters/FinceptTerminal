@@ -88,8 +88,8 @@ void AiChatScreen::refresh_theme() {
     if (scroll_area_)
         scroll_area_->setStyleSheet(
             QString("QScrollArea{background:%1;border:none;}"
-                    "QScrollBar:vertical{background:transparent;width:5px;margin:2px;}"
-                    "QScrollBar::handle:vertical{background:%2;border-radius:0px;min-height:30px;}"
+                    "QScrollBar:vertical{background:transparent;width:" + fincept::ui::pxs(5) + ";margin:2px;}"
+                    "QScrollBar::handle:vertical{background:%2;border-radius:0px;min-height:" + fincept::ui::pxs(30) + ";}"
                     "QScrollBar::handle:vertical:hover{background:%3;}"
                     "QScrollBar::add-line:vertical,QScrollBar::sub-line:vertical{height:0;}")
                 .arg(col::BG_BASE(), col::BORDER_MED(), col::BORDER_BRIGHT()));
@@ -97,10 +97,10 @@ void AiChatScreen::refresh_theme() {
     // Input box
     if (input_box_)
         input_box_->setStyleSheet(QString("QPlainTextEdit{background:%1;color:%2;border:1px solid %3;"
-                                          "border-radius:0px;padding:8px 14px;font-size:%4px;}"
+                                          "border-radius:0px;padding:" + fincept::ui::pxs(8) + " " + fincept::ui::pxs(14) + ";font-size:%4px;}"
                                           "QPlainTextEdit:focus{border-color:%5;}")
                                       .arg(col::BG_BASE(), col::TEXT_PRIMARY(), col::BORDER_MED())
-                                      .arg(fnt::BODY)
+                                      .arg(fnt::BODY())
                                       .arg(col::AMBER()));
 
     // Send button
@@ -110,22 +110,22 @@ void AiChatScreen::refresh_theme() {
                                          "QPushButton:hover:enabled{background:%4;}"
                                          "QPushButton:disabled{background:%5;color:%6;}")
                                      .arg(col::AMBER(), col::BG_BASE())
-                                     .arg(fnt::SMALL)
+                                     .arg(fnt::SMALL())
                                      .arg(col::ORANGE(), col::BG_RAISED(), col::TEXT_DIM()));
 
     // Attach button
     if (attach_btn_)
         attach_btn_->setStyleSheet(QString("QPushButton{background:transparent;color:%1;border:1px solid %2;"
-                                           "border-radius:0px;font-size:20px;font-weight:700;}"
+                                           "border-radius:0px;font-size:" + fincept::ui::fs(20) + ";font-weight:700;}"
                                            "QPushButton:hover{background:rgba(217,119,6,0.15);border-color:%3;}")
                                        .arg(col::TEXT_PRIMARY(), col::BORDER_MED(), col::AMBER()));
 
     // Header bar elements
     if (hdr_session_lbl_)
         hdr_session_lbl_->setStyleSheet(
-            QString("color:%1;font-size:%2px;font-weight:600;").arg(col::TEXT_PRIMARY()).arg(fnt::BODY));
+            QString("color:%1;font-size:%2px;font-weight:600;").arg(col::TEXT_PRIMARY()).arg(fnt::BODY()));
     if (hdr_tokens_lbl_)
-        hdr_tokens_lbl_->setStyleSheet(QString("color:%1;font-size:%2px;").arg(col::TEXT_DIM()).arg(fnt::TINY));
+        hdr_tokens_lbl_->setStyleSheet(QString("color:%1;font-size:%2px;").arg(col::TEXT_DIM()).arg(fnt::TINY()));
 
     // Update provider/model stats to pick up new colors
     update_stats();

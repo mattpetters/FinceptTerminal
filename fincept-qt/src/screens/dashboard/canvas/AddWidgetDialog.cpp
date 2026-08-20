@@ -63,7 +63,7 @@ QString AddWidgetDialog::icon_for_widget(const QString& type_id) {
 
 AddWidgetDialog::AddWidgetDialog(QWidget* parent) : QDialog(parent) {
     setWindowTitle(tr("Add Widget"));
-    setFixedSize(620, 520);
+    setFixedSize(fincept::ui::scaled_px(620), fincept::ui::scaled_px(520));
     setStyleSheet(QString("QDialog { background: %1; }").arg(ui::colors::BG_BASE()));
 
     auto* root = new QVBoxLayout(this);
@@ -74,22 +74,22 @@ AddWidgetDialog::AddWidgetDialog(QWidget* parent) : QDialog(parent) {
     auto* title_row = new QHBoxLayout;
     title_label_ = new QLabel(tr("ADD WIDGET"));
     title_label_->setStyleSheet(
-        QString("color: %1; font-size: 12px; font-weight: bold; letter-spacing: 1px;").arg(ui::colors::AMBER()));
+        QString("color: %1; font-size:" + fincept::ui::fs(12) + "; font-weight: bold; letter-spacing: 1px;").arg(ui::colors::AMBER()));
     title_row->addWidget(title_label_);
     title_row->addStretch();
 
     subtitle_label_ = new QLabel(tr("%1 AVAILABLE").arg(WidgetRegistry::instance().all().size()));
-    subtitle_label_->setStyleSheet(QString("color: %1; font-size: 10px;").arg(ui::colors::TEXT_TERTIARY()));
+    subtitle_label_->setStyleSheet(QString("color: %1; font-size:" + fincept::ui::fs(10) + ";").arg(ui::colors::TEXT_TERTIARY()));
     title_row->addWidget(subtitle_label_);
     root->addLayout(title_row);
 
     // ── Search ──
     search_bar_ = new QLineEdit;
     search_bar_->setPlaceholderText(tr("Search widgets..."));
-    search_bar_->setFixedHeight(30);
+    search_bar_->setFixedHeight(fincept::ui::scaled_px(30));
     search_bar_->setStyleSheet(
         QString("QLineEdit { background: %1; border: 1px solid %2; color: %3; "
-                "padding: 4px 10px; font-size: 11px; border-radius: 2px; }"
+                "padding:" + fincept::ui::pxs(4) + " " + fincept::ui::pxs(10) + "; font-size:" + fincept::ui::fs(11) + "; border-radius: 2px; }"
                 "QLineEdit:focus { border-color: %4; }")
             .arg(ui::colors::BG_SURFACE(), ui::colors::BORDER_MED(), ui::colors::TEXT_PRIMARY(), ui::colors::AMBER()));
     connect(search_bar_, &QLineEdit::textChanged, this, &AddWidgetDialog::filter_changed);
@@ -103,8 +103,8 @@ AddWidgetDialog::AddWidgetDialog(QWidget* parent) : QDialog(parent) {
     scroll->setWidgetResizable(true);
     scroll->setStyleSheet(
         QString("QScrollArea { border: none; background: transparent; }"
-                "QScrollBar:vertical { width: 5px; background: transparent; }"
-                "QScrollBar::handle:vertical { background: %1; border-radius: 2px; min-height: 20px; }"
+                "QScrollBar:vertical { width:" + fincept::ui::pxs(5) + "; background: transparent; }"
+                "QScrollBar::handle:vertical { background: %1; border-radius: 2px; min-height:" + fincept::ui::pxs(20) + "; }"
                 "QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical { height: 0; }"
                 "QScrollBar::add-page:vertical, QScrollBar::sub-page:vertical { background: transparent; }")
             .arg(ui::colors::BORDER_BRIGHT()));
@@ -123,22 +123,22 @@ AddWidgetDialog::AddWidgetDialog(QWidget* parent) : QDialog(parent) {
     bot->addStretch();
 
     cancel_btn_ = new QPushButton(tr("CANCEL"));
-    cancel_btn_->setFixedSize(90, 30);
+    cancel_btn_->setFixedSize(fincept::ui::scaled_px(90), fincept::ui::scaled_px(30));
     cancel_btn_->setCursor(Qt::PointingHandCursor);
     cancel_btn_->setStyleSheet(
         QString("QPushButton { background: %1; border: 1px solid %2; color: %3; "
-                "font-size: 10px; font-weight: bold; border-radius: 2px; }"
+                "font-size:" + fincept::ui::fs(10) + "; font-weight: bold; border-radius: 2px; }"
                 "QPushButton:hover { border-color: %4; color: %4; }")
             .arg(ui::colors::BG_SURFACE(), ui::colors::BORDER_MED(), ui::colors::TEXT_PRIMARY(), ui::colors::AMBER()));
     connect(cancel_btn_, &QPushButton::clicked, this, &QDialog::reject);
     bot->addWidget(cancel_btn_);
 
     add_btn_ = new QPushButton(tr("ADD WIDGET"));
-    add_btn_->setFixedSize(110, 30);
+    add_btn_->setFixedSize(fincept::ui::scaled_px(110), fincept::ui::scaled_px(30));
     add_btn_->setCursor(Qt::PointingHandCursor);
     add_btn_->setEnabled(false);
     add_btn_->setStyleSheet(QString("QPushButton { background: %1; color: %4; border: none; "
-                                    "font-size: 10px; font-weight: bold; border-radius: 2px; letter-spacing: 0.5px; }"
+                                    "font-size:" + fincept::ui::fs(10) + "; font-weight: bold; border-radius: 2px; letter-spacing: 0.5px; }"
                                     "QPushButton:hover { background: %5; }"
                                     "QPushButton:disabled { background: %2; color: %3; }")
                                 .arg(ui::colors::AMBER(), ui::colors::BG_RAISED(), ui::colors::TEXT_TERTIARY(),
@@ -200,12 +200,12 @@ void AddWidgetDialog::build_category_bar(QVBoxLayout* root) {
         const QString label = (cat == QLatin1String("All")) ? tr("All") : WidgetRegistry::category_tr(cat);
         auto* btn = new QPushButton(label.toUpper());
         btn->setCheckable(true);
-        btn->setFixedHeight(24);
+        btn->setFixedHeight(fincept::ui::scaled_px(24));
         btn->setCursor(Qt::PointingHandCursor);
 
         QString accent = (cat == QLatin1String("All")) ? ui::colors::AMBER() : accent_for_category(cat);
         btn->setStyleSheet(QString("QPushButton { background: %1; border: 1px solid %2; color: %3; "
-                                   "padding: 2px 12px; font-size: 10px; font-weight: bold; "
+                                   "padding:2px " + fincept::ui::pxs(12) + "; font-size:" + fincept::ui::fs(10) + "; font-weight: bold; "
                                    "letter-spacing: 0.5px; border-radius: 2px; }"
                                    "QPushButton:hover { border-color: %4; color: %4; }"
                                    "QPushButton:checked { background: %4; color: %5; border-color: %4; }")
@@ -382,7 +382,7 @@ void AddWidgetDialog::populate_cards(const QString& filter, const QString& categ
         card->setProperty("wtype", meta.type_id);
         card->setProperty("wcat", meta.category);
         card->setCursor(Qt::PointingHandCursor);
-        card->setFixedHeight(72);
+        card->setFixedHeight(fincept::ui::scaled_px(72));
         card->setStyleSheet(QString("QWidget#widgetCard { background: %1; border: 1px solid %2; border-radius: 3px; }"
                                     "QWidget#widgetCard:hover { background: %3; border-color: %4; }")
                                 .arg(ui::colors::BG_SURFACE(), ui::colors::BORDER_DIM(), ui::colors::BG_HOVER(),
@@ -394,7 +394,7 @@ void AddWidgetDialog::populate_cards(const QString& filter, const QString& categ
 
         // ── Left: icon + accent stripe ──
         auto* icon_frame = new QWidget(this);
-        icon_frame->setFixedSize(36, 36);
+        icon_frame->setFixedSize(fincept::ui::scaled_px(36), fincept::ui::scaled_px(36));
         icon_frame->setStyleSheet(
             QString("background: %1; border: 1px solid %2; border-radius: 3px;").arg(ui::colors::BG_BASE(), accent));
 
@@ -402,7 +402,7 @@ void AddWidgetDialog::populate_cards(const QString& filter, const QString& categ
         icon_lbl->setAlignment(Qt::AlignCenter);
         icon_lbl->setGeometry(0, 0, 36, 36);
         icon_lbl->setStyleSheet(
-            QString("color: %1; font-size: 14px; background: transparent; border: none;").arg(accent));
+            QString("color: %1; font-size:" + fincept::ui::fs(14) + "; background: transparent; border: none;").arg(accent));
 
         cl->addWidget(icon_frame);
 
@@ -413,12 +413,12 @@ void AddWidgetDialog::populate_cards(const QString& filter, const QString& categ
 
         auto* name_lbl = new QLabel(name_tr);
         name_lbl->setStyleSheet(
-            QString("color: %1; font-size: 11px; font-weight: bold; background: transparent; border: none;")
+            QString("color: %1; font-size:" + fincept::ui::fs(11) + "; font-weight: bold; background: transparent; border: none;")
                 .arg(ui::colors::TEXT_PRIMARY()));
 
         auto* desc_lbl = new QLabel(desc_tr);
         desc_lbl->setWordWrap(true);
-        desc_lbl->setStyleSheet(QString("color: %1; font-size: 9px; background: transparent; border: none;")
+        desc_lbl->setStyleSheet(QString("color: %1; font-size:" + fincept::ui::fs(9) + "; background: transparent; border: none;")
                                     .arg(ui::colors::TEXT_SECONDARY()));
 
         text_col->addWidget(name_lbl);
@@ -430,10 +430,10 @@ void AddWidgetDialog::populate_cards(const QString& filter, const QString& categ
         // ── Right: category badge ──
         auto* badge = new QLabel(cat_tr.toUpper());
         badge->setAlignment(Qt::AlignCenter);
-        badge->setFixedHeight(16);
-        badge->setStyleSheet(QString("color: %1; font-size: 8px; font-weight: bold; letter-spacing: 0.5px; "
+        badge->setFixedHeight(fincept::ui::scaled_px(16));
+        badge->setStyleSheet(QString("color: %1; font-size:" + fincept::ui::fs(8) + "; font-weight: bold; letter-spacing: 0.5px; "
                                      "background: %2; border: 1px solid %1; border-radius: 2px; "
-                                     "padding: 1px 6px;")
+                                     "padding:1px " + fincept::ui::pxs(6) + ";")
                                  .arg(accent, ui::colors::BG_BASE()));
 
         cl->addWidget(badge, 0, Qt::AlignTop);
@@ -477,7 +477,7 @@ void AddWidgetDialog::populate_cards(const QString& filter, const QString& categ
                                                   : tr("No widgets match \"%1\".").arg(filter));
         empty->setAlignment(Qt::AlignCenter);
         empty->setWordWrap(true);
-        empty->setStyleSheet(QString("color: %1; font-size: 11px; padding: 24px; background: transparent;")
+        empty->setStyleSheet(QString("color: %1; font-size:" + fincept::ui::fs(11) + "; padding:" + fincept::ui::pxs(24) + "; background: transparent;")
                                  .arg(ui::colors::TEXT_TERTIARY()));
         card_grid_->addWidget(empty, 0, 0, 1, 2);
         ++row;

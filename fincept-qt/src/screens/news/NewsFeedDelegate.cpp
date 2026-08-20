@@ -12,8 +12,8 @@ namespace fincept::screens {
 
 NewsFeedDelegate::NewsFeedDelegate(QObject* parent)
     : QStyledItemDelegate(parent),
-      data_font_(ui::fonts::DATA_FAMILY, ui::fonts::TINY),
-      bold_font_(ui::fonts::DATA_FAMILY, ui::fonts::TINY),
+      data_font_(ui::fonts::DATA_FAMILY, ui::fonts::TINY()),
+      bold_font_(ui::fonts::DATA_FAMILY, ui::fonts::TINY()),
       tiny_font_(ui::fonts::DATA_FAMILY, 10),
       data_fm_(data_font_),
       bold_fm_(bold_font_),

@@ -105,7 +105,7 @@ bool order_is_terminal(const QString& status) {
 // row rebuild only sets a dynamic property (CLAUDE.md P7).
 QString table_btn_styles() {
     namespace c = fincept::ui::colors;
-    return QString("QPushButton#eqTableBtn{border:1px solid %1;font-size:10px;padding:0 6px;border-radius:2px;}"
+    return QString("QPushButton#eqTableBtn{border:1px solid %1;font-size:" + fincept::ui::fs(10) + ";padding:0 6px;border-radius:2px;}"
                    "QPushButton#eqTableBtn[act=\"sell\"]{background:rgba(239,68,68,0.15);color:%2;}"
                    "QPushButton#eqTableBtn[act=\"sell\"]:hover{background:rgba(239,68,68,0.30);}"
                    "QPushButton#eqTableBtn[act=\"cover\"]{background:rgba(22,163,74,0.15);color:%3;}"
@@ -194,7 +194,7 @@ EquityBottomPanel::EquityBottomPanel(QWidget* parent) : QWidget(parent) {
     collapse_btn_->setText(QStringLiteral("▾")); // ▾ (click to collapse)
     collapse_btn_->setToolTip(tr("Collapse panel"));
     collapse_btn_->setStyleSheet(
-        "QToolButton{background:transparent;border:none;color:#808080;font-size:12px;padding:0 10px;}"
+        "QToolButton{background:transparent;border:none;color:#808080;font-size:" + fincept::ui::fs(12) + ";padding:0 10px;}"
         "QToolButton:hover{color:#e5e5e5;}");
     connect(collapse_btn_, &QToolButton::clicked, this, &EquityBottomPanel::toggle_collapsed);
     tabs_->setCornerWidget(collapse_btn_, Qt::TopRightCorner);
@@ -364,7 +364,7 @@ void EquityBottomPanel::setup_positions_tab() {
     // Net total P&L across the open (intraday) positions.
     positions_total_pnl_label_ = new QLabel(tr("Total P&L  --"));
     positions_total_pnl_label_->setStyleSheet(
-        QString("font-size:11px;font-weight:700;color:%1;").arg(fincept::ui::colors::TEXT_PRIMARY()));
+        QString("font-size:" + fincept::ui::fs(11) + ";font-weight:700;color:%1;").arg(fincept::ui::colors::TEXT_PRIMARY()));
     bar_layout->addWidget(positions_total_pnl_label_);
 
     // Small square-off button for a P&L group (winners / losers).
@@ -372,10 +372,10 @@ void EquityBottomPanel::setup_positions_tab() {
         auto* b = new QPushButton(QString::fromUtf8("✕"));
         b->setCursor(Qt::PointingHandCursor);
         b->setEnabled(false);
-        b->setFixedHeight(18);
+        b->setFixedHeight(fincept::ui::scaled_px(18));
         b->setToolTip(tip);
         b->setStyleSheet(QString("QPushButton{background:transparent;color:%1;border:1px solid %1;"
-                                 "padding:0 6px;font-size:10px;font-weight:700;border-radius:2px;}"
+                                 "padding:0 6px;font-size:" + fincept::ui::fs(10) + ";font-weight:700;border-radius:2px;}"
                                  "QPushButton:hover:enabled{background:%1;color:#000;}"
                                  "QPushButton:disabled{color:%2;border-color:%2;}")
                              .arg(color, fincept::ui::colors::TEXT_SECONDARY()));
@@ -385,7 +385,7 @@ void EquityBottomPanel::setup_positions_tab() {
     // Winners group: count + sum, with a square-off-profits button.
     positions_win_label_ = new QLabel(QString::fromUtf8("▲ 0"));
     positions_win_label_->setStyleSheet(
-        QString("font-size:11px;font-weight:600;color:%1;").arg(fincept::ui::colors::POSITIVE()));
+        QString("font-size:" + fincept::ui::fs(11) + ";font-weight:600;color:%1;").arg(fincept::ui::colors::POSITIVE()));
     bar_layout->addWidget(positions_win_label_);
     win_squareoff_btn_ = make_group_btn(fincept::ui::colors::POSITIVE(), tr("Square off all winning positions"));
     connect(win_squareoff_btn_, &QPushButton::clicked, this, [this]() {
@@ -402,7 +402,7 @@ void EquityBottomPanel::setup_positions_tab() {
     // Losers group: count + sum, with a cut-losses button.
     positions_loss_label_ = new QLabel(QString::fromUtf8("▼ 0"));
     positions_loss_label_->setStyleSheet(
-        QString("font-size:11px;font-weight:600;color:%1;").arg(fincept::ui::colors::NEGATIVE()));
+        QString("font-size:" + fincept::ui::fs(11) + ";font-weight:600;color:%1;").arg(fincept::ui::colors::NEGATIVE()));
     bar_layout->addWidget(positions_loss_label_);
     loss_squareoff_btn_ = make_group_btn(fincept::ui::colors::NEGATIVE(), tr("Square off all losing positions"));
     connect(loss_squareoff_btn_, &QPushButton::clicked, this, [this]() {
@@ -422,7 +422,7 @@ void EquityBottomPanel::setup_positions_tab() {
     close_all_btn_->setCursor(Qt::PointingHandCursor);
     close_all_btn_->setStyleSheet(
         QString("QPushButton{background:rgba(220,38,38,0.12);color:%1;border:1px solid %2;"
-                "padding:4px 14px;font-size:11px;font-weight:700;letter-spacing:0.5px;border-radius:2px;}"
+                "padding:" + fincept::ui::pxs(4) + " " + fincept::ui::pxs(14) + ";font-size:" + fincept::ui::fs(11) + ";font-weight:700;letter-spacing:0.5px;border-radius:2px;}"
                 "QPushButton:hover{background:rgba(220,38,38,0.25);}")
             .arg(fincept::ui::colors::NEGATIVE(), fincept::ui::colors::NEGATIVE_DIM()));
     connect(close_all_btn_, &QPushButton::clicked, this, [this]() {
@@ -448,7 +448,7 @@ void EquityBottomPanel::setup_positions_tab() {
     positions_table_->setEditTriggers(QAbstractItemView::NoEditTriggers);
     positions_table_->setShowGrid(false);
     positions_table_->horizontalHeader()->setStretchLastSection(true);
-    positions_table_->verticalHeader()->setDefaultSectionSize(22);
+    positions_table_->verticalHeader()->setDefaultSectionSize(fincept::ui::scaled_px(22));
 
     // Right-click a row → Buy (add) / Sell (reduce) for that symbol. Symbol +
     // product are read from the row items so it stays correct regardless of order.
@@ -525,11 +525,11 @@ void EquityBottomPanel::setup_holdings_tab() {
         cv->setSpacing(1);
         auto* cap = new QLabel(caption);
         cap->setStyleSheet(
-            QString("color:%1;font-size:10px;letter-spacing:0.5px;").arg(fincept::ui::colors::TEXT_SECONDARY()));
+            QString("color:%1;font-size:" + fincept::ui::fs(10) + ";letter-spacing:0.5px;").arg(fincept::ui::colors::TEXT_SECONDARY()));
         caption_out = cap;
         auto* val = new QLabel("--");
         val->setStyleSheet(
-            QString("color:%1;font-size:13px;font-weight:700;").arg(fincept::ui::colors::TEXT_PRIMARY()));
+            QString("color:%1;font-size:" + fincept::ui::fs(13) + ";font-weight:700;").arg(fincept::ui::colors::TEXT_PRIMARY()));
         cv->addWidget(cap);
         cv->addWidget(val);
         strip_layout->addWidget(cell);
@@ -547,8 +547,8 @@ void EquityBottomPanel::setup_holdings_tab() {
     holdings_import_btn_->setCursor(Qt::PointingHandCursor);
     holdings_import_btn_->setEnabled(false);
     holdings_import_btn_->setStyleSheet(
-        QString("QPushButton{background:%1;color:%2;border:1px solid %3;padding:4px 12px;"
-                "font-size:11px;font-weight:700;letter-spacing:0.5px;}"
+        QString("QPushButton{background:%1;color:%2;border:1px solid %3;padding:" + fincept::ui::pxs(4) + " " + fincept::ui::pxs(12) + ";"
+                "font-size:" + fincept::ui::fs(11) + ";font-weight:700;letter-spacing:0.5px;}"
                 "QPushButton:hover{background:%4;color:#000;}"
                 "QPushButton:disabled{color:%5;border-color:%3;}")
             .arg(fincept::ui::colors::PANEL(), fincept::ui::colors::ORANGE(), fincept::ui::colors::BORDER(),
@@ -572,7 +572,7 @@ void EquityBottomPanel::setup_holdings_tab() {
     holdings_square_off_btn_->setEnabled(false);
     holdings_square_off_btn_->setStyleSheet(
         QString("QPushButton{background:rgba(220,38,38,0.12);color:%1;border:1px solid %2;"
-                "padding:4px 14px;font-size:11px;font-weight:700;letter-spacing:0.5px;border-radius:2px;}"
+                "padding:" + fincept::ui::pxs(4) + " " + fincept::ui::pxs(14) + ";font-size:" + fincept::ui::fs(11) + ";font-weight:700;letter-spacing:0.5px;border-radius:2px;}"
                 "QPushButton:hover{background:rgba(220,38,38,0.25);}"
                 "QPushButton:disabled{color:%3;border-color:%2;}")
             .arg(fincept::ui::colors::NEGATIVE(), fincept::ui::colors::NEGATIVE_DIM(),
@@ -606,7 +606,7 @@ void EquityBottomPanel::setup_holdings_tab() {
     holdings_table_->setEditTriggers(QAbstractItemView::NoEditTriggers);
     holdings_table_->setShowGrid(false);
     holdings_table_->horizontalHeader()->setStretchLastSection(true);
-    holdings_table_->verticalHeader()->setDefaultSectionSize(22);
+    holdings_table_->verticalHeader()->setDefaultSectionSize(fincept::ui::scaled_px(22));
     holdings_table_->setAlternatingRowColors(true);
     holdings_table_->setSortingEnabled(true);
     // Smooth pixel-based scrolling (default is per-item, which feels janky).
@@ -662,7 +662,7 @@ void EquityBottomPanel::setup_orders_tab() {
     // Per-day order book: pick a date to view that IST day's orders (default today,
     // so each session starts empty instead of accumulating every past order).
     auto* date_lbl = new QLabel(tr("DATE"));
-    date_lbl->setStyleSheet(QString("color:%1;font-size:10px;font-weight:600;letter-spacing:0.5px;")
+    date_lbl->setStyleSheet(QString("color:%1;font-size:" + fincept::ui::fs(10) + ";font-weight:600;letter-spacing:0.5px;")
                                 .arg(fincept::ui::colors::TEXT_SECONDARY()));
     orders_date_edit_ = new QDateEdit(QDate::currentDate());
     orders_date_edit_->setObjectName("eqOrdersDate");
@@ -671,7 +671,7 @@ void EquityBottomPanel::setup_orders_tab() {
     orders_date_edit_->setMaximumDate(QDate::currentDate());
     orders_date_edit_->setStyleSheet(
         QString(
-            "QDateEdit{background:%1;color:%2;border:1px solid %3;padding:2px 6px;font-size:11px;border-radius:2px;}")
+            "QDateEdit{background:%1;color:%2;border:1px solid %3;padding:2px " + fincept::ui::pxs(6) + ";font-size:" + fincept::ui::fs(11) + ";border-radius:2px;}")
             .arg(fincept::ui::colors::BG_BASE(), fincept::ui::colors::TEXT_PRIMARY(), fincept::ui::colors::BORDER()));
     connect(orders_date_edit_, &QDateEdit::dateChanged, this, [this](const QDate& d) {
         if (!suppress_orders_date_signal_)
@@ -685,7 +685,7 @@ void EquityBottomPanel::setup_orders_tab() {
     cancel_all_btn_->setCursor(Qt::PointingHandCursor);
     cancel_all_btn_->setStyleSheet(
         QString("QPushButton{background:rgba(217,119,6,0.12);color:%1;border:1px solid %2;"
-                "padding:4px 14px;font-size:11px;font-weight:700;letter-spacing:0.5px;border-radius:2px;}"
+                "padding:" + fincept::ui::pxs(4) + " " + fincept::ui::pxs(14) + ";font-size:" + fincept::ui::fs(11) + ";font-weight:700;letter-spacing:0.5px;border-radius:2px;}"
                 "QPushButton:hover{background:rgba(217,119,6,0.25);}")
             .arg(fincept::ui::colors::AMBER(), fincept::ui::colors::AMBER_DIM()));
     connect(cancel_all_btn_, &QPushButton::clicked, this, [this]() {
@@ -711,7 +711,7 @@ void EquityBottomPanel::setup_orders_tab() {
     orders_table_->setEditTriggers(QAbstractItemView::NoEditTriggers);
     orders_table_->setShowGrid(false);
     orders_table_->horizontalHeader()->setStretchLastSection(true);
-    orders_table_->verticalHeader()->setDefaultSectionSize(22);
+    orders_table_->verticalHeader()->setDefaultSectionSize(fincept::ui::scaled_px(22));
     vlay->addWidget(orders_table_, 1);
 
     orders_tab_idx_ = tabs_->addTab(container, tr("ORDERS"));
@@ -730,10 +730,10 @@ static QFrame* make_metric_card(const QString& caption, QLabel*& cap_out, QLabel
     cv->setContentsMargins(12, 8, 12, 8);
     cv->setSpacing(3);
     auto* cap = new QLabel(caption);
-    cap->setStyleSheet(QString("color:%1;font-size:10px;letter-spacing:0.5px;font-weight:600;")
+    cap->setStyleSheet(QString("color:%1;font-size:" + fincept::ui::fs(10) + ";letter-spacing:0.5px;font-weight:600;")
                            .arg(fincept::ui::colors::TEXT_SECONDARY()));
     auto* val = new QLabel(QStringLiteral("--"));
-    val->setStyleSheet(QString("color:%1;font-size:15px;font-weight:700;").arg(fincept::ui::colors::TEXT_PRIMARY()));
+    val->setStyleSheet(QString("color:%1;font-size:" + fincept::ui::fs(15) + ";font-weight:700;").arg(fincept::ui::colors::TEXT_PRIMARY()));
     cv->addWidget(cap);
     cv->addWidget(val);
     cap_out = cap;
@@ -873,7 +873,7 @@ void EquityBottomPanel::update_positions_summary() {
     if (positions_total_pnl_label_) {
         positions_total_pnl_label_->setText(tr("Total P&L  %1").arg(fmt_money(total, currency_sym_, true)));
         positions_total_pnl_label_->setStyleSheet(
-            QString("font-size:11px;font-weight:700;color:%1;").arg(total > 0 ? pos : (total < 0 ? neg : pri)));
+            QString("font-size:" + fincept::ui::fs(11) + ";font-weight:700;color:%1;").arg(total > 0 ? pos : (total < 0 ? neg : pri)));
     }
     if (positions_win_label_)
         positions_win_label_->setText(
@@ -976,14 +976,14 @@ void EquityBottomPanel::set_funds_view(const EquityFundsView& v) {
         if (!fund_card_val_[idx])
             return;
         fund_card_val_[idx]->setText(text);
-        fund_card_val_[idx]->setStyleSheet(QString("color:%1;font-size:15px;font-weight:700;").arg(pri));
+        fund_card_val_[idx]->setStyleSheet(QString("color:%1;font-size:" + fincept::ui::fs(15) + ";font-weight:700;").arg(pri));
     };
     auto set_pnl = [&](int idx, double val) {
         if (!fund_card_val_[idx])
             return;
         fund_card_val_[idx]->setText(fmt_money(val, sym, true));
         fund_card_val_[idx]->setStyleSheet(
-            QString("color:%1;font-size:15px;font-weight:700;").arg(val >= 0 ? pos : neg));
+            QString("color:%1;font-size:" + fincept::ui::fs(15) + ";font-weight:700;").arg(val >= 0 ? pos : neg));
     };
 
     set_plain(FC_Available, fmt_money(v.available, sym));
@@ -1007,7 +1007,7 @@ void EquityBottomPanel::set_stats_view(const EquityStatsView& v) {
         if (!stat_card_val_[idx])
             return;
         stat_card_val_[idx]->setText(text);
-        stat_card_val_[idx]->setStyleSheet(QString("color:%1;font-size:15px;font-weight:700;").arg(color));
+        stat_card_val_[idx]->setStyleSheet(QString("color:%1;font-size:" + fincept::ui::fs(15) + ";font-weight:700;").arg(color));
     };
     auto pnl_color = [&](double x) { return x >= 0 ? pos : neg; };
 
@@ -1061,7 +1061,7 @@ QWidget* EquityBottomPanel::make_positions_action_cell(const QString& symbol, co
     // Direction is colour-coded (green = buy/cover, red = sell) so a wrong-way
     // click on an exit button is visually obvious before it is pressed.
     sell->setProperty("act", exit_is_buy ? "cover" : "sell");
-    sell->setFixedHeight(18);
+    sell->setFixedHeight(fincept::ui::scaled_px(18));
     sell->setCursor(Qt::PointingHandCursor);
     sell->setAccessibleName(exit_is_buy ? tr("Buy to cover %1").arg(symbol) : tr("Sell to exit %1").arg(symbol));
     sell->setToolTip(exit_is_buy
@@ -1082,7 +1082,7 @@ QWidget* EquityBottomPanel::make_positions_action_cell(const QString& symbol, co
         auto* cnc = new QPushButton(tr("→ CNC"));
         cnc->setObjectName("eqTableBtn");
         cnc->setProperty("act", "cnc");
-        cnc->setFixedHeight(18);
+        cnc->setFixedHeight(fincept::ui::scaled_px(18));
         cnc->setCursor(Qt::PointingHandCursor);
         cnc->setAccessibleName(tr("Convert %1 to delivery").arg(symbol));
         cnc->setToolTip(tr("Convert to CNC delivery (carry overnight, locks full cash)"));
@@ -1201,21 +1201,21 @@ void EquityBottomPanel::update_holding_quote(const QString& symbol, double ltp, 
         holdings_pnl_label_->setText(
             QString("%1%2").arg(total_pnl >= 0 ? "+" : "").arg(QString::number(total_pnl, 'f', 2)));
         holdings_pnl_label_->setStyleSheet(
-            QString("color:%1;font-size:13px;font-weight:700;")
+            QString("color:%1;font-size:" + fincept::ui::fs(13) + ";font-weight:700;")
                 .arg(total_pnl >= 0 ? fincept::ui::colors::POSITIVE() : fincept::ui::colors::NEGATIVE()));
     }
     if (holdings_day_pnl_label_) {
         holdings_day_pnl_label_->setText(
             QString("%1%2").arg(total_day_pnl >= 0 ? "+" : "").arg(QString::number(total_day_pnl, 'f', 2)));
         holdings_day_pnl_label_->setStyleSheet(
-            QString("color:%1;font-size:13px;font-weight:700;")
+            QString("color:%1;font-size:" + fincept::ui::fs(13) + ";font-weight:700;")
                 .arg(total_day_pnl >= 0 ? fincept::ui::colors::POSITIVE() : fincept::ui::colors::NEGATIVE()));
     }
     if (holdings_pnl_pct_label_) {
         holdings_pnl_pct_label_->setText(
             QString("%1%2%").arg(total_pct >= 0 ? "+" : "").arg(QString::number(total_pct, 'f', 2)));
         holdings_pnl_pct_label_->setStyleSheet(
-            QString("color:%1;font-size:13px;font-weight:700;")
+            QString("color:%1;font-size:" + fincept::ui::fs(13) + ";font-weight:700;")
                 .arg(total_pct >= 0 ? fincept::ui::colors::POSITIVE() : fincept::ui::colors::NEGATIVE()));
     }
 }
@@ -1387,7 +1387,7 @@ void EquityBottomPanel::set_holdings(const QVector<trading::BrokerHolding>& hold
             sell_btn = new QPushButton(tr("SELL"));
             sell_btn->setObjectName("eqTableBtn");
             sell_btn->setProperty("act", "sell");
-            sell_btn->setFixedHeight(18);
+            sell_btn->setFixedHeight(fincept::ui::scaled_px(18));
             sell_btn->setCursor(Qt::PointingHandCursor);
             connect(sell_btn, &QPushButton::clicked, this, [this, sell_btn]() {
                 const QString sym = sell_btn->property("fnSymbol").toString();
@@ -1419,21 +1419,21 @@ void EquityBottomPanel::set_holdings(const QVector<trading::BrokerHolding>& hold
         holdings_pnl_label_->setText(
             QString("%1%2").arg(total_pnl >= 0 ? "+" : "").arg(QString::number(total_pnl, 'f', 2)));
         holdings_pnl_label_->setStyleSheet(
-            QString("color:%1;font-size:13px;font-weight:700;")
+            QString("color:%1;font-size:" + fincept::ui::fs(13) + ";font-weight:700;")
                 .arg(total_pnl >= 0 ? fincept::ui::colors::POSITIVE() : fincept::ui::colors::NEGATIVE()));
     }
     if (holdings_day_pnl_label_) {
         holdings_day_pnl_label_->setText(
             QString("%1%2").arg(total_day_pnl >= 0 ? "+" : "").arg(QString::number(total_day_pnl, 'f', 2)));
         holdings_day_pnl_label_->setStyleSheet(
-            QString("color:%1;font-size:13px;font-weight:700;")
+            QString("color:%1;font-size:" + fincept::ui::fs(13) + ";font-weight:700;")
                 .arg(total_day_pnl >= 0 ? fincept::ui::colors::POSITIVE() : fincept::ui::colors::NEGATIVE()));
     }
     if (holdings_pnl_pct_label_) {
         holdings_pnl_pct_label_->setText(
             QString("%1%2%").arg(total_pct >= 0 ? "+" : "").arg(QString::number(total_pct, 'f', 2)));
         holdings_pnl_pct_label_->setStyleSheet(
-            QString("color:%1;font-size:13px;font-weight:700;")
+            QString("color:%1;font-size:" + fincept::ui::fs(13) + ";font-weight:700;")
                 .arg(total_pct >= 0 ? fincept::ui::colors::POSITIVE() : fincept::ui::colors::NEGATIVE()));
     }
 
@@ -1467,7 +1467,7 @@ void EquityBottomPanel::set_orders(const QVector<trading::BrokerOrderInfo>& orde
             auto* btn = new QPushButton(tr("EDIT"));
             btn->setObjectName("eqTableBtn");
             btn->setProperty("act", "edit");
-            btn->setFixedHeight(18);
+            btn->setFixedHeight(fincept::ui::scaled_px(18));
             btn->setAccessibleName(tr("Modify order %1").arg(o.order_id.left(12)));
             btn->setCursor(Qt::PointingHandCursor);
             const QString oid = o.order_id;
@@ -1477,13 +1477,13 @@ void EquityBottomPanel::set_orders(const QVector<trading::BrokerOrderInfo>& orde
                 // Show inline edit dialog
                 auto* dlg = new QDialog(this);
                 dlg->setWindowTitle(tr("Modify Order"));
-                dlg->setFixedWidth(280);
+                dlg->setFixedWidth(fincept::ui::scaled_px(280));
                 dlg->setStyleSheet(QString("QDialog { background: %1; color: %2; }"
-                                           "QLabel { color: %3; font-size: 11px; }"
+                                           "QLabel { color: %3; font-size:" + fincept::ui::fs(11) + "; }"
                                            "QLineEdit { background: %4; border: 1px solid %5; "
-                                           "  color: %2; padding: 5px; border-radius: 2px; }"
+                                           "  color: %2; padding:" + fincept::ui::pxs(5) + "; border-radius: 2px; }"
                                            "QLineEdit:focus { border-color: %6; }"
-                                           "QPushButton { padding: 6px 14px; font-weight: 700; border-radius: 2px; }")
+                                           "QPushButton { padding:" + fincept::ui::pxs(6) + " " + fincept::ui::pxs(14) + "; font-weight: 700; border-radius: 2px; }")
                                        .arg(fincept::ui::colors::BG_SURFACE())
                                        .arg(fincept::ui::colors::TEXT_PRIMARY())
                                        .arg(fincept::ui::colors::TEXT_SECONDARY())
@@ -1544,7 +1544,7 @@ void EquityBottomPanel::set_orders(const QVector<trading::BrokerOrderInfo>& orde
             auto* cancel_row_btn = new QPushButton(tr("CANCEL"));
             cancel_row_btn->setObjectName("eqTableBtn");
             cancel_row_btn->setProperty("act", "cancel");
-            cancel_row_btn->setFixedHeight(18);
+            cancel_row_btn->setFixedHeight(fincept::ui::scaled_px(18));
             cancel_row_btn->setAccessibleName(tr("Cancel order %1").arg(o.order_id.left(12)));
             cancel_row_btn->setCursor(Qt::PointingHandCursor);
             const QString cancel_oid = o.order_id;
@@ -1583,7 +1583,7 @@ void EquityBottomPanel::setup_auctions_tab() {
     auctions_table_->setEditTriggers(QAbstractItemView::NoEditTriggers);
     auctions_table_->setShowGrid(false);
     auctions_table_->horizontalHeader()->setStretchLastSection(true);
-    auctions_table_->verticalHeader()->setDefaultSectionSize(20);
+    auctions_table_->verticalHeader()->setDefaultSectionSize(fincept::ui::scaled_px(20));
     auctions_table_->setVerticalScrollMode(QAbstractItemView::ScrollPerPixel);
     auctions_tab_idx_ = tabs_->addTab(auctions_table_, tr("AUCTIONS"));
 }
@@ -1637,7 +1637,7 @@ void EquityBottomPanel::setup_time_sales_tab() {
     time_sales_table_->setEditTriggers(QAbstractItemView::NoEditTriggers);
     time_sales_table_->setShowGrid(false);
     time_sales_table_->horizontalHeader()->setStretchLastSection(true);
-    time_sales_table_->verticalHeader()->setDefaultSectionSize(20);
+    time_sales_table_->verticalHeader()->setDefaultSectionSize(fincept::ui::scaled_px(20));
     time_sales_table_->setVerticalScrollMode(QAbstractItemView::ScrollPerPixel);
     time_sales_table_->setHorizontalScrollMode(QAbstractItemView::ScrollPerPixel);
     time_sales_tab_idx_ = tabs_->addTab(time_sales_table_, tr("TIME & SALES"));
@@ -1698,7 +1698,7 @@ void EquityBottomPanel::setup_calendar_tab() {
     // Clock status banner
     auto* banner = new QWidget(this);
     banner->setObjectName("calClockBanner");
-    banner->setFixedHeight(28);
+    banner->setFixedHeight(fincept::ui::scaled_px(28));
     banner->setStyleSheet(QString("QWidget#calClockBanner { background: %1; border-bottom: 1px solid %2; }")
                               .arg(fincept::ui::colors::BG_BASE())
                               .arg(fincept::ui::colors::BORDER_DIM()));
@@ -1709,11 +1709,11 @@ void EquityBottomPanel::setup_calendar_tab() {
     clock_status_label_ = new QLabel(tr("● MARKET --"));
     clock_status_label_->setObjectName("calClockStatus");
     clock_status_label_->setStyleSheet(
-        QString("color: %1; font-size: 11px; font-weight: 700;").arg(fincept::ui::colors::TEXT_TERTIARY()));
+        QString("color: %1; font-size:" + fincept::ui::fs(11) + "; font-weight: 700;").arg(fincept::ui::colors::TEXT_TERTIARY()));
 
     clock_next_label_ = new QLabel("");
     clock_next_label_->setObjectName("calClockNext");
-    clock_next_label_->setStyleSheet(QString("color: %1; font-size: 10px;").arg(fincept::ui::colors::TEXT_TERTIARY()));
+    clock_next_label_->setStyleSheet(QString("color: %1; font-size:" + fincept::ui::fs(10) + ";").arg(fincept::ui::colors::TEXT_TERTIARY()));
 
     banner_lay->addWidget(clock_status_label_);
     banner_lay->addWidget(clock_next_label_);
@@ -1731,7 +1731,7 @@ void EquityBottomPanel::setup_calendar_tab() {
     calendar_table_->setEditTriggers(QAbstractItemView::NoEditTriggers);
     calendar_table_->setShowGrid(false);
     calendar_table_->horizontalHeader()->setStretchLastSection(true);
-    calendar_table_->verticalHeader()->setDefaultSectionSize(22);
+    calendar_table_->verticalHeader()->setDefaultSectionSize(fincept::ui::scaled_px(22));
     // Pixel-level smooth scrolling
     calendar_table_->setVerticalScrollMode(QAbstractItemView::ScrollPerPixel);
     calendar_table_->setHorizontalScrollMode(QAbstractItemView::ScrollPerPixel);
@@ -1778,11 +1778,11 @@ void EquityBottomPanel::set_clock(const trading::MarketClock& clock) {
     if (clock.is_open) {
         clock_status_label_->setText(tr("● MARKET OPEN"));
         clock_status_label_->setStyleSheet(
-            QString("color: %1; font-size: 11px; font-weight: 700;").arg(fincept::ui::colors::POSITIVE()));
+            QString("color: %1; font-size:" + fincept::ui::fs(11) + "; font-weight: 700;").arg(fincept::ui::colors::POSITIVE()));
     } else {
         clock_status_label_->setText(tr("● MARKET CLOSED"));
         clock_status_label_->setStyleSheet(
-            QString("color: %1; font-size: 11px; font-weight: 700;").arg(fincept::ui::colors::NEGATIVE()));
+            QString("color: %1; font-size:" + fincept::ui::fs(11) + "; font-weight: 700;").arg(fincept::ui::colors::NEGATIVE()));
     }
 
     // Parse ISO timestamps and show local-friendly next event
@@ -1797,7 +1797,7 @@ void EquityBottomPanel::set_clock(const trading::MarketClock& clock) {
                                                                 .toString("MMM d h:mm ap"));
         clock_next_label_->setText(next_event);
         clock_next_label_->setStyleSheet(
-            QString("color: %1; font-size: 10px;").arg(fincept::ui::colors::TEXT_SECONDARY()));
+            QString("color: %1; font-size:" + fincept::ui::fs(10) + ";").arg(fincept::ui::colors::TEXT_SECONDARY()));
     }
 }
 

@@ -72,7 +72,7 @@ void TreasuryPanel::build_ui() {
     // Head
     auto* head = new QWidget(this);
     head->setObjectName(QStringLiteral("treasuryHead"));
-    head->setFixedHeight(34);
+    head->setFixedHeight(fincept::ui::scaled_px(34));
     auto* hl = new QHBoxLayout(head);
     hl->setContentsMargins(12, 0, 12, 0);
     hl->setSpacing(8);
@@ -150,34 +150,34 @@ void TreasuryPanel::apply_theme() {
     using namespace ui::colors;
     const QString font = font_stack();
 
-    const QString ss = QStringLiteral("QWidget#treasuryPanel { background:%1; }"
+    const QString ss = QString("QWidget#treasuryPanel { background:%1; }"
                                       "QWidget#treasuryHead { background:%2; border-bottom:1px solid %3; }"
-                                      "QLabel#treasuryTitle { color:%4; font-family:%5; font-size:11px;"
+                                      "QLabel#treasuryTitle { color:%4; font-family:%5; font-size:" + fincept::ui::fs(11) + ";"
                                       "  font-weight:700; letter-spacing:1.4px; background:transparent; }"
                                       "QLabel#treasuryPill { color:%7; background:%8; border:1px solid %3;"
-                                      "  font-family:%5; font-size:9px; font-weight:700; letter-spacing:1.2px;"
-                                      "  padding:2px 8px; }"
+                                      "  font-family:%5; font-size:" + fincept::ui::fs(9) + "; font-weight:700; letter-spacing:1.2px;"
+                                      "  padding:2px " + fincept::ui::pxs(8) + "; }"
                                       "QLabel#treasuryPillDemo { color:%4; background:rgba(217,119,6,0.10);"
-                                      "  border:1px solid %11; font-family:%5; font-size:9px; font-weight:700;"
-                                      "  letter-spacing:1.2px; padding:2px 8px; }"
+                                      "  border:1px solid %11; font-family:%5; font-size:" + fincept::ui::fs(9) + "; font-weight:700;"
+                                      "  letter-spacing:1.2px; padding:2px " + fincept::ui::pxs(8) + "; }"
                                       "QWidget#treasuryBody { background:%1; }"
-                                      "QLabel#treasuryCaption { color:%6; font-family:%5; font-size:9px;"
+                                      "QLabel#treasuryCaption { color:%6; font-family:%5; font-size:" + fincept::ui::fs(9) + ";"
                                       "  font-weight:700; letter-spacing:1.2px; background:transparent; }"
-                                      "QLabel#treasuryValue { color:%7; font-family:%5; font-size:12px;"
+                                      "QLabel#treasuryValue { color:%7; font-family:%5; font-size:" + fincept::ui::fs(12) + ";"
                                       "  background:transparent; }"
-                                      "QLabel#treasuryValueAmber { color:%4; font-family:%5; font-size:13px;"
+                                      "QLabel#treasuryValueAmber { color:%4; font-family:%5; font-size:" + fincept::ui::fs(13) + ";"
                                       "  font-weight:700; background:transparent; }"
 
-                                      "QPushButton#treasuryMultisig { color:%4; font-family:%5; font-size:11px;"
+                                      "QPushButton#treasuryMultisig { color:%4; font-family:%5; font-size:" + fincept::ui::fs(11) + ";"
                                       "  text-decoration:underline; background:transparent; border:none;"
                                       "  padding:0; text-align:right; }"
                                       "QPushButton#treasuryMultisig:hover { color:%10; }"
 
                                       "QFrame#treasuryErrorStrip { background:rgba(220,38,38,0.10);"
                                       "  border:1px solid %9; }"
-                                      "QLabel#treasuryErrorIcon { color:%9; font-family:%5; font-size:13px;"
+                                      "QLabel#treasuryErrorIcon { color:%9; font-family:%5; font-size:" + fincept::ui::fs(13) + ";"
                                       "  font-weight:700; background:transparent; }"
-                                      "QLabel#treasuryErrorText { color:%9; font-family:%5; font-size:11px;"
+                                      "QLabel#treasuryErrorText { color:%9; font-family:%5; font-size:" + fincept::ui::fs(11) + ";"
                                       "  background:transparent; }")
                            .arg(BG_BASE(),                  // %1
                                 BG_SURFACE(),               // %2
@@ -193,7 +193,7 @@ void TreasuryPanel::apply_theme() {
                            // spare arg shifts every later colour by one and
                            // warns "Argument missing" for the overflow.
                            .arg(BORDER_BRIGHT(),            // %10
-                                QStringLiteral("#78350f")); // %11 darker amber
+                                fincept::ui::colors::AMBER_DIM()); // %11 darker amber
 
     setStyleSheet(ss);
 }

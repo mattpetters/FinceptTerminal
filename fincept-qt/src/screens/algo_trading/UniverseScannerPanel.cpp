@@ -28,16 +28,16 @@ QString uLabel() {
     return QString("color: %1; font-size: %2px; font-weight: 700; letter-spacing: 0.5px; %3"
                    " background: transparent; border: none;")
         .arg(fincept::ui::colors::TEXT_SECONDARY())
-        .arg(fincept::ui::fonts::TINY)
+        .arg(fincept::ui::fonts::TINY())
         .arg(uMono());
 }
 QString uCombo() {
-    return QString("QComboBox { background: %1; color: %2; border: 1px solid %3; padding: 4px 8px;"
+    return QString("QComboBox { background: %1; color: %2; border: 1px solid %3; padding:" + fincept::ui::pxs(4) + " " + fincept::ui::pxs(8) + ";"
                    " font-size: %4px; %5 }"
                    "QComboBox QAbstractItemView { background: %1; color: %2; border: 1px solid %3;"
                    " selection-background-color: %6; %5 }")
         .arg(fincept::ui::colors::BG_SURFACE(), fincept::ui::colors::TEXT_PRIMARY(), fincept::ui::colors::BORDER_DIM())
-        .arg(fincept::ui::fonts::SMALL)
+        .arg(fincept::ui::fonts::SMALL())
         .arg(uMono())
         .arg(fincept::ui::colors::BG_HOVER());
 }
@@ -85,7 +85,7 @@ void UniverseScannerPanel::build_ui() {
     vl->addWidget(strat_lbl);
     strategy_combo_ = new QComboBox(content);
     strategy_combo_->setStyleSheet(uCombo());
-    strategy_combo_->setFixedHeight(30);
+    strategy_combo_->setFixedHeight(fincept::ui::scaled_px(30));
     vl->addWidget(strategy_combo_);
 
     // Universe selector
@@ -94,7 +94,7 @@ void UniverseScannerPanel::build_ui() {
     vl->addWidget(uni_lbl);
     universe_combo_ = new QComboBox(content);
     universe_combo_->setStyleSheet(uCombo());
-    universe_combo_->setFixedHeight(30);
+    universe_combo_->setFixedHeight(fincept::ui::scaled_px(30));
     universe_combo_->addItem(tr("All NSE Equity"), "NSE_EQ");
     universe_combo_->addItem(tr("All BSE Equity"), "BSE_EQ");
     universe_combo_->addItem(tr("NIFTY 50"), "NIFTY50");
@@ -108,7 +108,7 @@ void UniverseScannerPanel::build_ui() {
     symbols_label_->setStyleSheet(uLabel());
     vl->addWidget(symbols_label_);
     symbols_input_ = new fincept::ui::algo::SymbolChipInput(content);
-    symbols_input_->setMinimumHeight(48);
+    symbols_input_->setMinimumHeight(fincept::ui::scaled_px(48));
     vl->addWidget(symbols_input_);
     symbols_label_->setVisible(false);
     symbols_input_->setVisible(false);
@@ -119,7 +119,7 @@ void UniverseScannerPanel::build_ui() {
     vl->addWidget(acct_lbl);
     account_combo_ = new QComboBox(content);
     account_combo_->setStyleSheet(uCombo());
-    account_combo_->setFixedHeight(30);
+    account_combo_->setFixedHeight(fincept::ui::scaled_px(30));
     for (const auto& acct : fincept::trading::AccountManager::instance().list_accounts())
         account_combo_->addItem(QString("%1 (%2)").arg(acct.display_name, acct.broker_id), acct.account_id);
     vl->addWidget(account_combo_);
@@ -133,14 +133,14 @@ void UniverseScannerPanel::build_ui() {
     sweep_spin_->setRange(200, 5000);
     sweep_spin_->setSingleStep(100);
     sweep_spin_->setValue(500);
-    sweep_spin_->setFixedHeight(30);
+    sweep_spin_->setFixedHeight(fincept::ui::scaled_px(30));
     sweep_spin_->setStyleSheet(uCombo());
     auto* cd_lbl = new QLabel(tr("COOLDOWN (min)"), content);
     cd_lbl->setStyleSheet(uLabel());
     cooldown_spin_ = new QSpinBox(content);
     cooldown_spin_->setRange(0, 240);
     cooldown_spin_->setValue(5);
-    cooldown_spin_->setFixedHeight(30);
+    cooldown_spin_->setFixedHeight(fincept::ui::scaled_px(30));
     cooldown_spin_->setStyleSheet(uCombo());
     knobs->addWidget(sweep_lbl);
     knobs->addWidget(sweep_spin_);
@@ -152,12 +152,12 @@ void UniverseScannerPanel::build_ui() {
     // Start/Stop
     start_btn_ = new QPushButton(tr("START SCAN"), content);
     start_btn_->setCursor(Qt::PointingHandCursor);
-    start_btn_->setFixedHeight(38);
+    start_btn_->setFixedHeight(fincept::ui::scaled_px(38));
     start_btn_->setStyleSheet(QString("QPushButton { background: rgba(167,139,250,0.12); color: #A78BFA;"
                                       " border: 1px solid #A78BFA; font-size: %1px; font-weight: 700; %2"
-                                      " padding: 6px 24px; } QPushButton:hover { background: #A78BFA;"
+                                      " padding:" + fincept::ui::pxs(6) + " " + fincept::ui::pxs(24) + "; } QPushButton:hover { background: #A78BFA;"
                                       " color: %3; }")
-                                  .arg(fincept::ui::fonts::DATA)
+                                  .arg(fincept::ui::fonts::DATA())
                                   .arg(uMono())
                                   .arg(fincept::ui::colors::BG_BASE()));
     connect(start_btn_, &QPushButton::clicked, this, &UniverseScannerPanel::on_start_stop);
@@ -167,7 +167,7 @@ void UniverseScannerPanel::build_ui() {
     status_label_->setWordWrap(true);
     status_label_->setStyleSheet(QString("color: %1; font-size: %2px; %3 background: transparent;")
                                      .arg(fincept::ui::colors::TEXT_TERTIARY())
-                                     .arg(fincept::ui::fonts::SMALL)
+                                     .arg(fincept::ui::fonts::SMALL())
                                      .arg(uMono()));
     vl->addWidget(status_label_);
 
@@ -175,7 +175,7 @@ void UniverseScannerPanel::build_ui() {
     auto* m_lbl = new QLabel(tr("LIVE MATCHES"), content);
     m_lbl->setStyleSheet(QString("color: %1; font-size: %2px; font-weight: 700; %3")
                              .arg(fincept::ui::colors::AMBER())
-                             .arg(fincept::ui::fonts::TINY)
+                             .arg(fincept::ui::fonts::TINY())
                              .arg(uMono()));
     vl->addWidget(m_lbl);
 
@@ -183,21 +183,21 @@ void UniverseScannerPanel::build_ui() {
     matches_table_->setHorizontalHeaderLabels(
         {tr("SYMBOL"), tr("SIGNAL"), tr("PRICE"), tr("MATCHED RULES"), tr("DEPLOY")});
     matches_table_->horizontalHeader()->setSectionResizeMode(3, QHeaderView::Stretch);
-    matches_table_->setColumnWidth(0, 110);
-    matches_table_->setColumnWidth(1, 90);
-    matches_table_->setColumnWidth(2, 90);
-    matches_table_->setColumnWidth(4, 90);
+    matches_table_->setColumnWidth(0, fincept::ui::scaled_px(110));
+    matches_table_->setColumnWidth(1, fincept::ui::scaled_px(90));
+    matches_table_->setColumnWidth(2, fincept::ui::scaled_px(90));
+    matches_table_->setColumnWidth(4, fincept::ui::scaled_px(90));
     matches_table_->setEditTriggers(QAbstractItemView::NoEditTriggers);
     matches_table_->setSelectionBehavior(QAbstractItemView::SelectRows);
     matches_table_->verticalHeader()->setVisible(false);
-    matches_table_->setMinimumHeight(200);
+    matches_table_->setMinimumHeight(fincept::ui::scaled_px(200));
     matches_table_->setStyleSheet(QString("QTableWidget { background: %1; border: 1px solid %2; gridline-color: %2;"
                                           " font-size: %3px; font-family: %4; color: %5; }"
                                           "QHeaderView::section { background: %6; color: %7; font-size: %3px;"
-                                          " font-weight: 700; font-family: %4; padding: 4px 8px; border: none;"
+                                          " font-weight: 700; font-family: %4; padding:" + fincept::ui::pxs(4) + " " + fincept::ui::pxs(8) + "; border: none;"
                                           " border-bottom: 1px solid %2; }")
                                       .arg(fincept::ui::colors::BG_BASE(), fincept::ui::colors::BORDER_DIM())
-                                      .arg(fincept::ui::fonts::SMALL)
+                                      .arg(fincept::ui::fonts::SMALL())
                                       .arg(fincept::ui::fonts::DATA_FAMILY)
                                       .arg(fincept::ui::colors::TEXT_PRIMARY())
                                       .arg(fincept::ui::colors::BG_RAISED())
@@ -205,10 +205,10 @@ void UniverseScannerPanel::build_ui() {
                                   // P7: per-row DEPLOY skin hoisted here so on_match()
                                   // doesn't reparse a stylesheet for every live match.
                                   QString("QPushButton#usRowDeploy { background: transparent; color: %1;"
-                                          " border: 1px solid %2; font-size: %3px; %4 padding: 2px 8px; }"
+                                          " border: 1px solid %2; font-size: %3px; %4 padding:2px " + fincept::ui::pxs(8) + "; }"
                                           "QPushButton#usRowDeploy:hover { color: %5; border-color: %5; }")
                                       .arg(fincept::ui::colors::TEXT_SECONDARY(), fincept::ui::colors::BORDER_DIM())
-                                      .arg(fincept::ui::fonts::TINY)
+                                      .arg(fincept::ui::fonts::TINY())
                                       .arg(uMono())
                                       .arg(fincept::ui::colors::POSITIVE()));
     vl->addWidget(matches_table_);
@@ -222,7 +222,7 @@ void UniverseScannerPanel::set_status(const QString& text, const QString& color)
     status_label_->setText(text);
     status_label_->setStyleSheet(QString("color: %1; font-size: %2px; %3 background: transparent;")
                                      .arg(color)
-                                     .arg(fincept::ui::fonts::SMALL)
+                                     .arg(fincept::ui::fonts::SMALL())
                                      .arg(uMono()));
 }
 

@@ -33,6 +33,7 @@
 
 #include <algorithm>
 #include <memory>
+#include "core/config/CreditGuard.h"
 
 namespace fincept::services {
 
@@ -465,6 +466,13 @@ std::optional<NewsAnalysis> NewsService::cached_analysis(const QString& url) {
 }
 
 void NewsService::analyze_article(const QString& url, AnalysisCallback cb) {
+    // Metered endpoint — 10 credits per call, the most expensive in the app.
+    if (!CreditGuard::allowed()) {
+        CreditGuard::log_skip("/news/analyze");
+        cb(false, {});
+        return;
+    }
+
     QJsonObject body;
     body["url"] = url;
 

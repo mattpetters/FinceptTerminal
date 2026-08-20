@@ -61,7 +61,7 @@ EquityWatchlist::EquityWatchlist(QWidget* parent) : QWidget(parent) {
     // Header — named-watchlist switcher (combo) + manage menu + symbol count
     auto* header = new QWidget(this);
     header->setObjectName("eqWatchlistHeader");
-    header->setFixedHeight(30);
+    header->setFixedHeight(fincept::ui::scaled_px(30));
     auto* h_layout = new QHBoxLayout(header);
     h_layout->setContentsMargins(6, 2, 6, 2);
     h_layout->setSpacing(4);
@@ -92,13 +92,13 @@ EquityWatchlist::EquityWatchlist(QWidget* parent) : QWidget(parent) {
     filter_edit_ = new QLineEdit;
     filter_edit_->setObjectName("eqWatchlistSearch");
     filter_edit_->setPlaceholderText(tr("Filter..."));
-    filter_edit_->setFixedHeight(26);
+    filter_edit_->setFixedHeight(fincept::ui::scaled_px(26));
     connect(filter_edit_, &QLineEdit::textChanged, this, &EquityWatchlist::on_filter_changed);
     layout->addWidget(filter_edit_);
 
     // Add-symbol row
     auto* add_row = new QWidget(this);
-    add_row->setFixedHeight(28);
+    add_row->setFixedHeight(fincept::ui::scaled_px(28));
     auto* add_layout = new QHBoxLayout(add_row);
     add_layout->setContentsMargins(4, 1, 4, 1);
     add_layout->setSpacing(3);
@@ -106,7 +106,7 @@ EquityWatchlist::EquityWatchlist(QWidget* parent) : QWidget(parent) {
     add_edit_ = new QLineEdit;
     add_edit_->setObjectName("eqWatchlistAddEdit");
     add_edit_->setPlaceholderText(tr("Add symbol..."));
-    add_edit_->setFixedHeight(22);
+    add_edit_->setFixedHeight(fincept::ui::scaled_px(22));
     connect(add_edit_, &QLineEdit::textChanged, this, &EquityWatchlist::on_add_text_changed);
     connect(add_edit_, &QLineEdit::returnPressed, this, &EquityWatchlist::on_add_symbol_entered);
 
@@ -134,11 +134,11 @@ EquityWatchlist::EquityWatchlist(QWidget* parent) : QWidget(parent) {
         popup->setObjectName("eqWatchlistCompleterPopup");
         popup->setStyleSheet(QString("QListView { background:%1; color:%2; border:1px solid %3; outline:none;"
                                      " font-family:%4; font-size:%5px; }"
-                                     "QListView::item { padding:4px 8px; border:none; }"
+                                     "QListView::item { padding:" + fincept::ui::pxs(4) + " " + fincept::ui::pxs(8) + "; border:none; }"
                                      "QListView::item:selected { background:%6; color:%2; }")
                                  .arg(fincept::ui::colors::BG_SURFACE(), fincept::ui::colors::TEXT_PRIMARY(),
                                       fincept::ui::colors::BORDER_MED(), fincept::ui::fonts::DATA_FAMILY())
-                                 .arg(fincept::ui::fonts::SMALL)
+                                 .arg(fincept::ui::fonts::SMALL())
                                  .arg(fincept::ui::colors::BG_HOVER()));
     }
 
@@ -182,7 +182,7 @@ EquityWatchlist::EquityWatchlist(QWidget* parent) : QWidget(parent) {
 
     add_btn_ = new QPushButton("+");
     add_btn_->setObjectName("eqWatchlistAddBtn");
-    add_btn_->setFixedSize(22, 22);
+    add_btn_->setFixedSize(fincept::ui::scaled_px(22), fincept::ui::scaled_px(22));
     add_btn_->setCursor(Qt::PointingHandCursor);
     connect(add_btn_, &QPushButton::clicked, this, &EquityWatchlist::on_add_symbol_entered);
 
@@ -200,12 +200,12 @@ EquityWatchlist::EquityWatchlist(QWidget* parent) : QWidget(parent) {
     table_->setStyleSheet(
         QString("QTableWidget { background:%1; color:%2; border:none; gridline-color:%3;"
                 " font-size:%4px; font-family:%5; }"
-                "QTableWidget::item { padding:1px 4px; border:none; }"
+                "QTableWidget::item { padding:1px " + fincept::ui::pxs(4) + "; border:none; }"
                 "QTableWidget::item:selected { background:%6; color:%2; }"
                 "QHeaderView::section { background:%7; color:%8; font-size:%4px; font-weight:700;"
-                " font-family:%5; border:none; border-bottom:1px solid %3; padding:2px 4px; }")
+                " font-family:%5; border:none; border-bottom:1px solid %3; padding:2px " + fincept::ui::pxs(4) + "; }")
             .arg(fincept::ui::colors::BG_BASE(), fincept::ui::colors::TEXT_PRIMARY(), fincept::ui::colors::BORDER_DIM())
-            .arg(fincept::ui::fonts::SMALL)
+            .arg(fincept::ui::fonts::SMALL())
             .arg(fincept::ui::fonts::DATA_FAMILY(), fincept::ui::colors::BG_HOVER(), fincept::ui::colors::BG_RAISED(),
                  fincept::ui::colors::TEXT_TERTIARY()));
     table_->setColumnCount(3);
@@ -228,8 +228,8 @@ EquityWatchlist::EquityWatchlist(QWidget* parent) : QWidget(parent) {
     // SYMBOL (the Stretch column) still absorbs all leftover width.
     table_->horizontalHeader()->setSectionResizeMode(1, QHeaderView::ResizeToContents);
     table_->horizontalHeader()->setSectionResizeMode(2, QHeaderView::ResizeToContents);
-    table_->horizontalHeader()->setMinimumSectionSize(40);
-    table_->verticalHeader()->setDefaultSectionSize(24);
+    table_->horizontalHeader()->setMinimumSectionSize(fincept::ui::scaled_px(40));
+    table_->verticalHeader()->setDefaultSectionSize(fincept::ui::scaled_px(24));
 
     connect(table_, &QTableWidget::cellClicked, this, &EquityWatchlist::on_cell_clicked);
     table_->setContextMenuPolicy(Qt::CustomContextMenu);

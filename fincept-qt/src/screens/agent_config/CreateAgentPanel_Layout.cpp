@@ -48,20 +48,20 @@ using namespace fincept::ui::colors;
 // ── Shared style helpers ─────────────────────────────────────────────────────
 
 static QString input_style() {
-    return QString("background:%1;color:%2;border:1px solid %3;padding:3px 6px;font-size:12px;")
+    return QString("background:%1;color:%2;border:1px solid %3;padding:3px " + fincept::ui::pxs(6) + ";font-size:" + fincept::ui::fs(12) + ";")
         .arg(BG_RAISED(), TEXT_PRIMARY(), BORDER_MED());
 }
 
 static QString combo_style() {
-    return QString("QComboBox{background:%1;color:%2;border:1px solid %3;padding:3px 6px;font-size:12px;}"
+    return QString("QComboBox{background:%1;color:%2;border:1px solid %3;padding:3px " + fincept::ui::pxs(6) + ";font-size:" + fincept::ui::fs(12) + ";}"
                    "QComboBox::drop-down{border:none;}"
                    "QComboBox QAbstractItemView{background:%1;color:%2;selection-background-color:%4;}")
         .arg(BG_RAISED(), TEXT_PRIMARY(), BORDER_MED(), AMBER_DIM());
 }
 
 static QString list_style() {
-    return QString("QListWidget{background:%1;border:1px solid %2;color:%3;font-size:11px;}"
-                   "QListWidget::item{padding:3px 6px;border-bottom:1px solid %2;}"
+    return QString("QListWidget{background:%1;border:1px solid %2;color:%3;font-size:" + fincept::ui::fs(11) + ";}"
+                   "QListWidget::item{padding:3px " + fincept::ui::pxs(6) + ";border-bottom:1px solid %2;}"
                    "QListWidget::item:selected{background:%4;color:%3;}"
                    "QListWidget::item:hover{background:%5;}")
         .arg(BG_BASE(), BORDER_DIM(), TEXT_PRIMARY(), AMBER_DIM(), BG_HOVER());
@@ -69,15 +69,15 @@ static QString list_style() {
 
 static QLabel* section_label(const QString& text) {
     auto* l = new QLabel(text);
-    l->setStyleSheet(QString("color:%1;font-size:10px;font-weight:700;letter-spacing:1px;"
-                             "padding:8px 0 3px 0;border-bottom:1px solid %2;margin-bottom:2px;")
+    l->setStyleSheet(QString("color:%1;font-size:" + fincept::ui::fs(10) + ";font-weight:700;letter-spacing:1px;"
+                             "padding:" + fincept::ui::pxs(8) + " 0 3px 0;border-bottom:1px solid %2;margin-bottom:2px;")
                          .arg(AMBER(), BORDER_DIM()));
     return l;
 }
 
 static QLabel* field_lbl(const QString& text) {
     auto* l = new QLabel(text);
-    l->setStyleSheet(QString("color:%1;font-size:10px;min-width:80px;").arg(TEXT_SECONDARY()));
+    l->setStyleSheet(QString("color:%1;font-size:" + fincept::ui::fs(10) + ";min-width:" + fincept::ui::pxs(80) + ";").arg(TEXT_SECONDARY()));
     return l;
 }
 
@@ -85,8 +85,8 @@ static QLabel* field_lbl(const QString& text) {
 
 QWidget* CreateAgentPanel::build_saved_panel() {
     auto* p = new QWidget(this);
-    p->setMinimumWidth(180);
-    p->setMaximumWidth(260);
+    p->setMinimumWidth(fincept::ui::scaled_px(180));
+    p->setMaximumWidth(fincept::ui::scaled_px(260));
     p->setStyleSheet(
         QString("background:%1;border-right:1px solid %2;").arg(ui::colors::BG_SURFACE(), ui::colors::BORDER_DIM()));
     auto* vl = new QVBoxLayout(p);
@@ -95,18 +95,18 @@ QWidget* CreateAgentPanel::build_saved_panel() {
 
     // Header bar
     auto* hdr = new QWidget(this);
-    hdr->setFixedHeight(34);
+    hdr->setFixedHeight(fincept::ui::scaled_px(34));
     hdr->setStyleSheet(
         QString("background:%1;border-bottom:1px solid %2;").arg(ui::colors::BG_RAISED(), ui::colors::BORDER_DIM()));
     auto* hl = new QHBoxLayout(hdr);
     hl->setContentsMargins(10, 0, 10, 0);
     saved_title_ = new QLabel(tr("SAVED AGENTS"));
     saved_title_->setStyleSheet(
-        QString("color:%1;font-size:10px;font-weight:700;letter-spacing:1px;").arg(ui::colors::AMBER()));
+        QString("color:%1;font-size:" + fincept::ui::fs(10) + ";font-weight:700;letter-spacing:1px;").arg(ui::colors::AMBER()));
     hl->addWidget(saved_title_);
     hl->addStretch();
     saved_count_ = new QLabel("0");
-    saved_count_->setStyleSheet(QString("color:%1;font-size:10px;background:%2;padding:1px 6px;")
+    saved_count_->setStyleSheet(QString("color:%1;font-size:" + fincept::ui::fs(10) + ";background:%2;padding:1px " + fincept::ui::pxs(6) + ";")
                                     .arg(ui::colors::CYAN(), ui::colors::BG_BASE()));
     hl->addWidget(saved_count_);
     vl->addWidget(hdr);
@@ -117,7 +117,7 @@ QWidget* CreateAgentPanel::build_saved_panel() {
 
     // Action bar
     auto* bar = new QWidget(this);
-    bar->setFixedHeight(36);
+    bar->setFixedHeight(fincept::ui::scaled_px(36));
     bar->setStyleSheet(
         QString("background:%1;border-top:1px solid %2;").arg(ui::colors::BG_RAISED(), ui::colors::BORDER_DIM()));
     auto* bl = new QHBoxLayout(bar);
@@ -128,7 +128,7 @@ QWidget* CreateAgentPanel::build_saved_panel() {
         auto* b = new QPushButton(text);
         b->setCursor(Qt::PointingHandCursor);
         b->setStyleSheet(QString("QPushButton{background:transparent;color:%1;border:1px solid %1;"
-                                 "padding:2px 8px;font-size:9px;font-weight:700;}"
+                                 "padding:2px " + fincept::ui::pxs(8) + ";font-size:" + fincept::ui::fs(9) + ";font-weight:700;}"
                                  "QPushButton:hover{background:%1;color:%2;}")
                              .arg(col, ui::colors::BG_BASE()));
         return b;
@@ -167,8 +167,8 @@ QWidget* CreateAgentPanel::build_form_panel() {
     scroll->setWidgetResizable(true);
     scroll->setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
     scroll->setStyleSheet(QString("QScrollArea{background:%1;border:none;}"
-                                  "QScrollBar:vertical{background:%1;width:5px;border:none;}"
-                                  "QScrollBar::handle:vertical{background:%2;min-height:20px;}"
+                                  "QScrollBar:vertical{background:%1;width:" + fincept::ui::pxs(5) + ";border:none;}"
+                                  "QScrollBar::handle:vertical{background:%2;min-height:" + fincept::ui::pxs(20) + ";}"
                                   "QScrollBar::add-line:vertical,QScrollBar::sub-line:vertical{height:0;}")
                               .arg(ui::colors::BG_BASE(), ui::colors::BORDER_BRIGHT()));
 
@@ -201,7 +201,7 @@ QWidget* CreateAgentPanel::build_form_panel() {
 
     desc_edit_ = new QPlainTextEdit;
     desc_edit_->setPlaceholderText(tr("Brief description of what this agent does..."));
-    desc_edit_->setFixedHeight(52);
+    desc_edit_->setFixedHeight(fincept::ui::scaled_px(52));
     desc_edit_->setStyleSheet(QString("QPlainTextEdit{%1}").arg(input_style()));
     vl->addWidget(desc_edit_);
 
@@ -216,7 +216,7 @@ QWidget* CreateAgentPanel::build_form_panel() {
 
     llm_resolved_lbl_ = new QLabel;
     llm_resolved_lbl_->setStyleSheet(
-        QString("color:%1;font-size:10px;padding:1px 0 4px 0;").arg(ui::colors::TEXT_TERTIARY()));
+        QString("color:%1;font-size:" + fincept::ui::fs(10) + ";padding:1px 0 4px 0;").arg(ui::colors::TEXT_TERTIARY()));
     vl->addWidget(llm_resolved_lbl_);
 
     // ── INSTRUCTIONS ─────────────────────────────────────────────────────────
@@ -225,7 +225,7 @@ QWidget* CreateAgentPanel::build_form_panel() {
 
     instructions_edit_ = new QPlainTextEdit;
     instructions_edit_->setPlaceholderText(tr("System prompt — role, goals, constraints, persona..."));
-    instructions_edit_->setMinimumHeight(110);
+    instructions_edit_->setMinimumHeight(fincept::ui::scaled_px(110));
     instructions_edit_->setStyleSheet(QString("QPlainTextEdit{%1}").arg(input_style()));
     vl->addWidget(instructions_edit_);
 
@@ -239,7 +239,7 @@ QWidget* CreateAgentPanel::build_form_panel() {
     vl->addWidget(tool_search_edit_);
 
     tools_list_ = new QListWidget;
-    tools_list_->setFixedHeight(100);
+    tools_list_->setFixedHeight(fincept::ui::scaled_px(100));
     tools_list_->setStyleSheet(list_style());
     vl->addWidget(tools_list_);
 
@@ -256,8 +256,8 @@ QWidget* CreateAgentPanel::build_form_panel() {
     terminal_tools_check_ = new QCheckBox(tr("Enable internal terminal tools (markets, portfolio, news, edgar...)"));
     terminal_tools_check_->setChecked(true);
     terminal_tools_check_->setStyleSheet(
-        QString("QCheckBox{color:%1;font-size:10px;spacing:5px;}"
-                "QCheckBox::indicator{width:8px;height:8px;}"
+        QString("QCheckBox{color:%1;font-size:" + fincept::ui::fs(10) + ";spacing:5px;}"
+                "QCheckBox::indicator{width:" + fincept::ui::pxs(8) + ";height:" + fincept::ui::pxs(8) + ";}"
                 "QCheckBox::indicator:unchecked{background:%2;border:1px solid %3;}"
                 "QCheckBox::indicator:checked{background:%4;border:1px solid %4;}")
             .arg(ui::colors::TEXT_SECONDARY(), ui::colors::BG_RAISED(), ui::colors::BORDER_DIM(), ui::colors::AMBER()));
@@ -271,16 +271,16 @@ QWidget* CreateAgentPanel::build_form_panel() {
     // Style helpers — defined locally so we can reuse them across the
     // sub-section without polluting the function scope.
     const QString neutral_check_style =
-        QString("QCheckBox{color:%1;font-size:10px;spacing:5px;}"
-                "QCheckBox::indicator{width:8px;height:8px;}"
+        QString("QCheckBox{color:%1;font-size:" + fincept::ui::fs(10) + ";spacing:5px;}"
+                "QCheckBox::indicator{width:" + fincept::ui::pxs(8) + ";height:" + fincept::ui::pxs(8) + ";}"
                 "QCheckBox::indicator:unchecked{background:%2;border:1px solid %3;}"
                 "QCheckBox::indicator:checked{background:%4;border:1px solid %4;}")
             .arg(ui::colors::TEXT_SECONDARY(), ui::colors::BG_RAISED(), ui::colors::BORDER_DIM(), ui::colors::AMBER());
 
     terminal_destructive_check_ = new QCheckBox(tr("Allow destructive tools (place_order, delete_*, set_*, file ops)"));
     terminal_destructive_check_->setStyleSheet(
-        QString("QCheckBox{color:%1;font-size:10px;spacing:5px;}"
-                "QCheckBox::indicator{width:8px;height:8px;}"
+        QString("QCheckBox{color:%1;font-size:" + fincept::ui::fs(10) + ";spacing:5px;}"
+                "QCheckBox::indicator{width:" + fincept::ui::pxs(8) + ";height:" + fincept::ui::pxs(8) + ";}"
                 "QCheckBox::indicator:unchecked{background:%2;border:1px solid %3;}"
                 "QCheckBox::indicator:checked{background:%4;border:1px solid %4;}")
             .arg(ui::colors::NEGATIVE(), ui::colors::BG_RAISED(), ui::colors::BORDER_DIM(), ui::colors::NEGATIVE()));
@@ -297,11 +297,11 @@ QWidget* CreateAgentPanel::build_form_panel() {
     sub_vl->addWidget(terminal_dry_run_check_);
 
     terminal_cat_lbl_ = new QLabel(tr("Category whitelist (none checked = all enabled categories except UI-only)"));
-    terminal_cat_lbl_->setStyleSheet(QString("color:%1;font-size:10px;").arg(ui::colors::TEXT_TERTIARY()));
+    terminal_cat_lbl_->setStyleSheet(QString("color:%1;font-size:" + fincept::ui::fs(10) + ";").arg(ui::colors::TEXT_TERTIARY()));
     sub_vl->addWidget(terminal_cat_lbl_);
 
     terminal_categories_list_ = new QListWidget;
-    terminal_categories_list_->setFixedHeight(110);
+    terminal_categories_list_->setFixedHeight(fincept::ui::scaled_px(110));
     terminal_categories_list_->setStyleSheet(list_style());
     // Categories sourced from src/mcp/tools/*.cpp registrations. Excludes
     // UI-only categories (navigation/system/settings) and recursive ones
@@ -355,10 +355,10 @@ QWidget* CreateAgentPanel::build_form_panel() {
     // Tag-style checkboxes in a flow grid (2 columns)
     auto make_tag = [](const QString& label) -> QCheckBox* {
         auto* cb = new QCheckBox(label);
-        cb->setStyleSheet(QString("QCheckBox{color:%1;font-size:10px;spacing:5px;padding:3px 6px;"
+        cb->setStyleSheet(QString("QCheckBox{color:%1;font-size:" + fincept::ui::fs(10) + ";spacing:5px;padding:3px " + fincept::ui::pxs(6) + ";"
                                   "border:1px solid %2;background:%3;}"
                                   "QCheckBox:checked{color:%4;border-color:%5;background:%6;}"
-                                  "QCheckBox::indicator{width:8px;height:8px;}"
+                                  "QCheckBox::indicator{width:" + fincept::ui::pxs(8) + ";height:" + fincept::ui::pxs(8) + ";}"
                                   "QCheckBox::indicator:unchecked{background:%3;border:1px solid %2;}"
                                   "QCheckBox::indicator:checked{background:%4;border:1px solid %4;}")
                               .arg(ui::colors::TEXT_SECONDARY(), ui::colors::BORDER_DIM(), ui::colors::BG_RAISED(),
@@ -412,7 +412,7 @@ QWidget* CreateAgentPanel::build_form_panel() {
         sl->addLayout(kr1);
         knowledge_urls_edit_ = new QPlainTextEdit;
         knowledge_urls_edit_->setPlaceholderText(tr("URLs (one per line)"));
-        knowledge_urls_edit_->setFixedHeight(52);
+        knowledge_urls_edit_->setFixedHeight(fincept::ui::scaled_px(52));
         knowledge_urls_edit_->setStyleSheet(QString("QPlainTextEdit{%1}").arg(input_style()));
         sl->addWidget(knowledge_urls_edit_);
         auto* kr2 = new QHBoxLayout;
@@ -442,7 +442,7 @@ QWidget* CreateAgentPanel::build_form_panel() {
         auto make_sub_chk = [](const QString& lbl) -> QCheckBox* {
             auto* c = new QCheckBox(lbl);
             c->setStyleSheet(
-                QString("QCheckBox{color:%1;font-size:10px;spacing:5px;}").arg(ui::colors::TEXT_PRIMARY()));
+                QString("QCheckBox{color:%1;font-size:" + fincept::ui::fs(10) + ";spacing:5px;}").arg(ui::colors::TEXT_PRIMARY()));
             return c;
         };
         guardrails_pii_check_ = make_sub_chk(tr("PII Detection"));
@@ -480,7 +480,7 @@ QWidget* CreateAgentPanel::build_form_panel() {
         auto make_sub_chk = [](const QString& lbl) -> QCheckBox* {
             auto* c = new QCheckBox(lbl);
             c->setStyleSheet(
-                QString("QCheckBox{color:%1;font-size:10px;spacing:5px;}").arg(ui::colors::TEXT_PRIMARY()));
+                QString("QCheckBox{color:%1;font-size:" + fincept::ui::fs(10) + ";spacing:5px;}").arg(ui::colors::TEXT_PRIMARY()));
             return c;
         };
         memory_user_memories_check_ = make_sub_chk(tr("User Memories"));
@@ -538,7 +538,7 @@ QWidget* CreateAgentPanel::build_form_panel() {
     vl->addWidget(mcp_servers_hdr_);
 
     mcp_servers_list_ = new QListWidget;
-    mcp_servers_list_->setFixedHeight(72);
+    mcp_servers_list_->setFixedHeight(fincept::ui::scaled_px(72));
     mcp_servers_list_->setSelectionMode(QAbstractItemView::MultiSelection);
     mcp_servers_list_->setStyleSheet(list_style());
     vl->addWidget(mcp_servers_list_);
@@ -550,8 +550,8 @@ QWidget* CreateAgentPanel::build_form_panel() {
 
     save_btn_ = new QPushButton(tr("SAVE AGENT"));
     save_btn_->setCursor(Qt::PointingHandCursor);
-    save_btn_->setStyleSheet(QString("QPushButton{background:%1;color:%2;border:none;padding:8px 20px;"
-                                     "font-size:11px;font-weight:700;letter-spacing:1px;}"
+    save_btn_->setStyleSheet(QString("QPushButton{background:%1;color:%2;border:none;padding:" + fincept::ui::pxs(8) + " " + fincept::ui::pxs(20) + ";"
+                                     "font-size:" + fincept::ui::fs(11) + ";font-weight:700;letter-spacing:1px;}"
                                      "QPushButton:hover{background:%3;}")
                                  .arg(ui::colors::AMBER(), ui::colors::BG_BASE(), ui::colors::ORANGE()));
     act->addWidget(save_btn_);
@@ -559,7 +559,7 @@ QWidget* CreateAgentPanel::build_form_panel() {
     clear_btn_ = new QPushButton(tr("CLEAR"));
     clear_btn_->setCursor(Qt::PointingHandCursor);
     clear_btn_->setStyleSheet(QString("QPushButton{background:transparent;color:%1;border:1px solid %2;"
-                                      "padding:8px 14px;font-size:10px;font-weight:600;}"
+                                      "padding:" + fincept::ui::pxs(8) + " " + fincept::ui::pxs(14) + ";font-size:" + fincept::ui::fs(10) + ";font-weight:600;}"
                                       "QPushButton:hover{background:%3;}")
                                   .arg(ui::colors::TEXT_SECONDARY(), ui::colors::BORDER_MED(), ui::colors::BG_HOVER()));
     connect(clear_btn_, &QPushButton::clicked, this, &CreateAgentPanel::clear_form);
@@ -569,7 +569,7 @@ QWidget* CreateAgentPanel::build_form_panel() {
     vl->addLayout(act);
 
     status_lbl_ = new QLabel;
-    status_lbl_->setStyleSheet(QString("color:%1;font-size:10px;padding:3px 0;").arg(ui::colors::TEXT_TERTIARY()));
+    status_lbl_->setStyleSheet(QString("color:%1;font-size:" + fincept::ui::fs(10) + ";padding:3px 0;").arg(ui::colors::TEXT_TERTIARY()));
     vl->addWidget(status_lbl_);
     vl->addStretch();
 
@@ -639,8 +639,8 @@ QWidget* CreateAgentPanel::build_form_panel() {
 
 QWidget* CreateAgentPanel::build_test_panel() {
     auto* p = new QWidget(this);
-    p->setMinimumWidth(260);
-    p->setMaximumWidth(420);
+    p->setMinimumWidth(fincept::ui::scaled_px(260));
+    p->setMaximumWidth(fincept::ui::scaled_px(420));
     p->setStyleSheet(
         QString("background:%1;border-left:1px solid %2;").arg(ui::colors::BG_SURFACE(), ui::colors::BORDER_DIM()));
     auto* vl = new QVBoxLayout(p);
@@ -649,14 +649,14 @@ QWidget* CreateAgentPanel::build_test_panel() {
 
     // Header
     auto* hdr = new QWidget(this);
-    hdr->setFixedHeight(34);
+    hdr->setFixedHeight(fincept::ui::scaled_px(34));
     hdr->setStyleSheet(
         QString("background:%1;border-bottom:1px solid %2;").arg(ui::colors::BG_RAISED(), ui::colors::BORDER_DIM()));
     auto* hl = new QHBoxLayout(hdr);
     hl->setContentsMargins(10, 0, 10, 0);
     test_panel_hdr_ = new QLabel(tr("LIVE TEST"));
     test_panel_hdr_->setStyleSheet(
-        QString("color:%1;font-size:10px;font-weight:700;letter-spacing:1px;").arg(ui::colors::CYAN()));
+        QString("color:%1;font-size:" + fincept::ui::fs(10) + ";font-weight:700;letter-spacing:1px;").arg(ui::colors::CYAN()));
     hl->addWidget(test_panel_hdr_);
     vl->addWidget(hdr);
 
@@ -668,22 +668,22 @@ QWidget* CreateAgentPanel::build_test_panel() {
 
     test_query_hdr_ = new QLabel(tr("QUERY"));
     test_query_hdr_->setStyleSheet(
-        QString("color:%1;font-size:10px;font-weight:700;letter-spacing:1px;").arg(ui::colors::TEXT_SECONDARY()));
+        QString("color:%1;font-size:" + fincept::ui::fs(10) + ";font-weight:700;letter-spacing:1px;").arg(ui::colors::TEXT_SECONDARY()));
     bl->addWidget(test_query_hdr_);
 
     test_query_edit_ = new QPlainTextEdit;
     test_query_edit_->setPlaceholderText(tr("Enter test query..."));
     test_query_edit_->setAccessibleName(tr("Test query"));
-    test_query_edit_->setFixedHeight(72);
+    test_query_edit_->setFixedHeight(fincept::ui::scaled_px(72));
     test_query_edit_->setStyleSheet(
-        QString("QPlainTextEdit{background:%1;color:%2;border:1px solid %3;padding:6px;font-size:12px;}")
+        QString("QPlainTextEdit{background:%1;color:%2;border:1px solid %3;padding:" + fincept::ui::pxs(6) + ";font-size:" + fincept::ui::fs(12) + ";}")
             .arg(ui::colors::BG_RAISED(), ui::colors::TEXT_PRIMARY(), ui::colors::BORDER_MED()));
     bl->addWidget(test_query_edit_);
 
     test_btn_ = new QPushButton(tr("RUN TEST"));
     test_btn_->setCursor(Qt::PointingHandCursor);
     test_btn_->setStyleSheet(QString("QPushButton{background:transparent;color:%1;border:1px solid %1;"
-                                     "padding:7px;font-size:10px;font-weight:700;letter-spacing:1px;}"
+                                     "padding:" + fincept::ui::pxs(7) + ";font-size:" + fincept::ui::fs(10) + ";font-weight:700;letter-spacing:1px;}"
                                      "QPushButton:hover{background:%1;color:%2;}"
                                      "QPushButton:disabled{color:%3;border-color:%3;}")
                                  .arg(ui::colors::CYAN(), ui::colors::BG_BASE(), ui::colors::TEXT_TERTIARY()));
@@ -692,21 +692,21 @@ QWidget* CreateAgentPanel::build_test_panel() {
     bl->addWidget(test_btn_);
 
     test_status_lbl_ = new QLabel;
-    test_status_lbl_->setStyleSheet(QString("color:%1;font-size:10px;padding:2px 0;").arg(ui::colors::TEXT_TERTIARY()));
+    test_status_lbl_->setStyleSheet(QString("color:%1;font-size:" + fincept::ui::fs(10) + ";padding:2px 0;").arg(ui::colors::TEXT_TERTIARY()));
     bl->addWidget(test_status_lbl_);
 
     test_output_hdr_ = new QLabel(tr("OUTPUT"));
     test_output_hdr_->setStyleSheet(
-        QString("color:%1;font-size:10px;font-weight:700;letter-spacing:1px;padding-top:4px;")
+        QString("color:%1;font-size:" + fincept::ui::fs(10) + ";font-weight:700;letter-spacing:1px;padding-top:4px;")
             .arg(ui::colors::TEXT_SECONDARY()));
     bl->addWidget(test_output_hdr_);
 
     test_result_ = new QTextEdit;
     test_result_->setReadOnly(true);
     test_result_->setStyleSheet(
-        QString("QTextEdit{background:%1;color:%2;border:1px solid %3;padding:8px;font-size:12px;}"
-                "QScrollBar:vertical{background:%1;width:5px;border:none;}"
-                "QScrollBar::handle:vertical{background:%4;min-height:20px;}"
+        QString("QTextEdit{background:%1;color:%2;border:1px solid %3;padding:" + fincept::ui::pxs(8) + ";font-size:" + fincept::ui::fs(12) + ";}"
+                "QScrollBar:vertical{background:%1;width:" + fincept::ui::pxs(5) + ";border:none;}"
+                "QScrollBar::handle:vertical{background:%4;min-height:" + fincept::ui::pxs(20) + ";}"
                 "QScrollBar::add-line:vertical,QScrollBar::sub-line:vertical{height:0;}")
             .arg(ui::colors::BG_BASE(), ui::colors::TEXT_PRIMARY(), ui::colors::BORDER_DIM(),
                  ui::colors::BORDER_BRIGHT()));

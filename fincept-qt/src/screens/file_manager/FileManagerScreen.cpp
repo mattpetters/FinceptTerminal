@@ -67,19 +67,19 @@ void FileManagerScreen::build_ui() {
 
     title_label_ = new QLabel(tr("FILE MANAGER"));
     title_label_->setStyleSheet(
-        QString("color:%1;font-size:14px;font-weight:700;letter-spacing:0.5px;background:transparent;%2")
+        QString("color:%1;font-size:" + fincept::ui::fs(14) + ";font-weight:700;letter-spacing:0.5px;background:transparent;%2")
             .arg(colors::AMBER(), MF));
     hhl->addWidget(title_label_);
 
     subtitle_label_ = new QLabel(tr("Manage files across the terminal"));
     subtitle_label_->setStyleSheet(
-        QString("color:%1;font-size:12px;background:transparent;%2").arg(colors::TEXT_TERTIARY(), MF));
+        QString("color:%1;font-size:" + fincept::ui::fs(12) + ";background:transparent;%2").arg(colors::TEXT_TERTIARY(), MF));
     hhl->addWidget(subtitle_label_);
     hhl->addStretch();
 
     stats_label_ = new QLabel(tr("%1 files | %2").arg(0).arg(format_size(0)));
     stats_label_->setStyleSheet(
-        QString("color:%1;font-size:11px;background:transparent;%2").arg(colors::TEXT_DIM(), MF));
+        QString("color:%1;font-size:" + fincept::ui::fs(11) + ";background:transparent;%2").arg(colors::TEXT_DIM(), MF));
     hhl->addWidget(stats_label_);
 
     refresh_btn_ = new QPushButton(tr("REFRESH"));
@@ -89,7 +89,7 @@ void FileManagerScreen::build_ui() {
     refresh_btn_->setAccessibleName(tr("Refresh the file list"));
     refresh_btn_->setStyleSheet(
         QString("QPushButton{background:transparent;color:%1;border:1px solid %2;"
-                "padding:4px 12px;font-size:11px;%3}"
+                "padding:" + fincept::ui::pxs(4) + " " + fincept::ui::pxs(12) + ";font-size:" + fincept::ui::fs(11) + ";%3}"
                 "QPushButton:hover{color:%4;background:%5;}")
             .arg(colors::TEXT_SECONDARY(), colors::BORDER_DIM(), MF, colors::TEXT_PRIMARY(), colors::BG_HOVER()));
     connect(refresh_btn_, &QPushButton::clicked, this, [this]() {
@@ -102,7 +102,7 @@ void FileManagerScreen::build_ui() {
     upload_btn_->setCursor(Qt::PointingHandCursor);
     upload_btn_->setAccessibleName(tr("Copy files into terminal storage"));
     upload_btn_->setStyleSheet(QString("QPushButton{background:rgba(217,119,6,0.1);color:%1;border:1px solid %3;"
-                                       "padding:4px 12px;font-size:11px;font-weight:700;%2}"
+                                       "padding:" + fincept::ui::pxs(4) + " " + fincept::ui::pxs(12) + ";font-size:" + fincept::ui::fs(11) + ";font-weight:700;%2}"
                                        "QPushButton:hover{background:%1;color:%4;}")
                                    .arg(colors::AMBER(), MF, colors::AMBER_DIM(), colors::BG_BASE()));
     connect(upload_btn_, &QPushButton::clicked, this, &FileManagerScreen::upload_files);
@@ -125,14 +125,14 @@ void FileManagerScreen::build_ui() {
 
     bulk_sel_label_ = new QLabel(tr("Selected files:"));
     bulk_sel_label_->setStyleSheet(
-        QString("color:%1;font-size:11px;background:transparent;%2").arg(colors::TEXT_SECONDARY(), MF));
+        QString("color:%1;font-size:" + fincept::ui::fs(11) + ";background:transparent;%2").arg(colors::TEXT_SECONDARY(), MF));
     bbl->addWidget(bulk_sel_label_);
 
     bulk_delete_btn_ = new QPushButton(tr("DELETE SELECTED"));
     bulk_delete_btn_->setCursor(Qt::PointingHandCursor);
     bulk_delete_btn_->setAccessibleName(tr("Delete the selected files"));
     bulk_delete_btn_->setStyleSheet(QString("QPushButton{background:transparent;color:%1;border:1px solid #7f1d1d;"
-                                            "padding:3px 12px;font-size:11px;font-weight:700;%2}"
+                                            "padding:3px " + fincept::ui::pxs(12) + ";font-size:" + fincept::ui::fs(11) + ";font-weight:700;%2}"
                                             "QPushButton:hover{background:%1;color:%3;}")
                                         .arg(colors::NEGATIVE(), MF, colors::TEXT_PRIMARY()));
     connect(bulk_delete_btn_, &QPushButton::clicked, this, &FileManagerScreen::delete_selected);
@@ -142,7 +142,7 @@ void FileManagerScreen::build_ui() {
     bulk_clear_btn_ = new QPushButton(tr("CLEAR SELECTION"));
     bulk_clear_btn_->setCursor(Qt::PointingHandCursor);
     bulk_clear_btn_->setStyleSheet(QString("QPushButton{background:transparent;color:%1;border:1px solid %2;"
-                                           "padding:3px 12px;font-size:11px;%3}"
+                                           "padding:3px " + fincept::ui::pxs(12) + ";font-size:" + fincept::ui::fs(11) + ";%3}"
                                            "QPushButton:hover{color:%4;}")
                                        .arg(colors::TEXT_DIM(), colors::BORDER_DIM(), MF, colors::TEXT_PRIMARY()));
     bulk_clear_btn_->setAccessibleName(tr("Clear the file selection"));
@@ -164,7 +164,7 @@ void FileManagerScreen::build_ui() {
     file_scroll_ = new QScrollArea;
     file_scroll_->setWidgetResizable(true);
     file_scroll_->setStyleSheet("QScrollArea{border:none;background:transparent;}"
-                                "QScrollBar:vertical{background:transparent;width:6px;}" +
+                                "QScrollBar:vertical{background:transparent;width:" + fincept::ui::pxs(6) + ";}" +
                                 QString("QScrollBar::handle:vertical{background:%1;}"
                                         "QScrollBar::add-line:vertical,QScrollBar::sub-line:vertical{height:0;}")
                                     .arg(colors::BORDER_MED()));
@@ -178,24 +178,24 @@ void FileManagerScreen::build_ui() {
         QString("QWidget#FMFileList{background:%1;}"
                 "QWidget#FMCard{background:%2;border:1px solid %3;border-radius:2px;}"
                 "QWidget#FMCardInfo{background:transparent;}"
-                "QLabel#FMGroupLabel{color:%4;font-size:10px;font-weight:700;letter-spacing:1px;"
-                "  background:transparent;padding:8px 0 2px 0;%9}"
-                "QLabel#FMFileName{color:%5;font-size:12px;font-weight:600;background:transparent;%9}"
-                "QLabel#FMFileMeta{color:%4;font-size:10px;background:transparent;%9}"
-                "QLabel#FMTypeBadge{font-size:10px;font-weight:700;background:transparent;%9}"
-                "QPushButton#FMCheck{background:transparent;color:%4;border:none;font-size:14px;}"
+                "QLabel#FMGroupLabel{color:%4;font-size:" + fincept::ui::fs(10) + ";font-weight:700;letter-spacing:1px;"
+                "  background:transparent;padding:" + fincept::ui::pxs(8) + " 0 2px 0;%9}"
+                "QLabel#FMFileName{color:%5;font-size:" + fincept::ui::fs(12) + ";font-weight:600;background:transparent;%9}"
+                "QLabel#FMFileMeta{color:%4;font-size:" + fincept::ui::fs(10) + ";background:transparent;%9}"
+                "QLabel#FMTypeBadge{font-size:" + fincept::ui::fs(10) + ";font-weight:700;background:transparent;%9}"
+                "QPushButton#FMCheck{background:transparent;color:%4;border:none;font-size:" + fincept::ui::fs(14) + ";}"
                 "QPushButton#FMCheck:checked{color:%6;}"
                 "QPushButton#FMPreview{background:transparent;color:%4;border:1px solid %3;"
-                "  font-size:10px;font-weight:700;padding:0 8px;%9}"
+                "  font-size:" + fincept::ui::fs(10) + ";font-weight:700;padding:0 8px;%9}"
                 "QPushButton#FMPreview:hover{color:%6;border-color:%6;}"
                 "QPushButton#FMOpenWith{background:transparent;color:%6;border:1px solid %3;"
-                "  font-size:10px;font-weight:700;padding:0 8px;%9}"
+                "  font-size:" + fincept::ui::fs(10) + ";font-weight:700;padding:0 8px;%9}"
                 "QPushButton#FMOpenWith:hover{background:rgba(217,119,6,0.15);}"
                 "QPushButton#FMSave{background:transparent;color:%7;border:1px solid %3;"
-                "  font-size:10px;font-weight:700;%9}"
+                "  font-size:" + fincept::ui::fs(10) + ";font-weight:700;%9}"
                 "QPushButton#FMSave:hover{color:#38bdf8;background:%8;}"
                 "QPushButton#FMDelete{background:transparent;color:%4;border:1px solid %3;"
-                "  font-size:10px;font-weight:700;%9}"
+                "  font-size:" + fincept::ui::fs(10) + ";font-weight:700;%9}"
                 "QPushButton#FMDelete:hover{color:%10;background:rgba(239,68,68,0.1);}")
             .arg(colors::BG_BASE(), colors::BG_SURFACE(), colors::BORDER_DIM(), colors::TEXT_DIM(),
                  colors::TEXT_PRIMARY(), colors::AMBER(), colors::CYAN(), colors::BG_RAISED(), QString(MF))
@@ -227,14 +227,14 @@ void FileManagerScreen::build_quota_bar(QVBoxLayout* root) {
 
     quota_label_ = new QLabel(tr("Storage: %1 / 500 MB").arg(format_size(0)));
     quota_label_->setStyleSheet(
-        QString("color:%1;font-size:11px;background:transparent;%2").arg(colors::TEXT_DIM(), MF));
+        QString("color:%1;font-size:" + fincept::ui::fs(11) + ";background:transparent;%2").arg(colors::TEXT_DIM(), MF));
     ql->addWidget(quota_label_);
 
     quota_bar_ = new QProgressBar;
     quota_bar_->setRange(0, 1000);
     quota_bar_->setValue(0);
     quota_bar_->setTextVisible(false);
-    quota_bar_->setFixedHeight(6);
+    quota_bar_->setFixedHeight(fincept::ui::scaled_px(6));
     quota_bar_->setStyleSheet(QString("QProgressBar{background:%1;border:none;border-radius:3px;}"
                                       "QProgressBar::chunk{background:%2;border-radius:3px;}")
                                   .arg(colors::BORDER_DIM(), colors::AMBER()));
@@ -264,7 +264,7 @@ void FileManagerScreen::build_filter_bar(QVBoxLayout* root) {
     search_input_->setAccessibleName(tr("Search files"));
     search_input_->setStyleSheet(
         QString("QLineEdit{background:%1;color:%2;border:1px solid %3;"
-                "padding:5px 10px;font-size:12px;%4}"
+                "padding:" + fincept::ui::pxs(5) + " " + fincept::ui::pxs(10) + ";font-size:" + fincept::ui::fs(12) + ";%4}"
                 "QLineEdit:focus{border-color:%5;}")
             .arg(colors::BG_SURFACE(), colors::TEXT_PRIMARY(), colors::BORDER_DIM(), MF, colors::AMBER()));
     connect(search_input_, &QLineEdit::textChanged, this, [this]() { render_files(); });
@@ -272,7 +272,7 @@ void FileManagerScreen::build_filter_bar(QVBoxLayout* root) {
 
     sort_label_ = new QLabel(tr("Sort:"));
     sort_label_->setStyleSheet(
-        QString("color:%1;font-size:11px;background:transparent;%2").arg(colors::TEXT_DIM(), MF));
+        QString("color:%1;font-size:" + fincept::ui::fs(11) + ";background:transparent;%2").arg(colors::TEXT_DIM(), MF));
     r1l->addWidget(sort_label_);
 
     // Sort combo — logic uses currentIndex(), so display text is set/refreshed
@@ -283,7 +283,7 @@ void FileManagerScreen::build_filter_bar(QVBoxLayout* root) {
     sort_combo_->setAccessibleName(tr("Sort order"));
     sort_combo_->setStyleSheet(
         QString("QComboBox{background:%1;color:%2;border:1px solid %3;"
-                "padding:4px 8px;font-size:11px;%4}"
+                "padding:" + fincept::ui::pxs(4) + " " + fincept::ui::pxs(8) + ";font-size:" + fincept::ui::fs(11) + ";%4}"
                 "QComboBox::drop-down{border:none;}"
                 "QComboBox QAbstractItemView{background:%1;color:%2;border:1px solid %3;"
                 "selection-background-color:%5;}")
@@ -303,7 +303,7 @@ void FileManagerScreen::build_filter_bar(QVBoxLayout* root) {
     chip_group_->setExclusive(true);
 
     QString chip_ss = QString("QPushButton{background:transparent;color:%1;border:1px solid %2;"
-                              "border-radius:10px;padding:2px 10px;font-size:10px;%3}"
+                              "border-radius:10px;padding:2px " + fincept::ui::pxs(10) + ";font-size:" + fincept::ui::fs(10) + ";%3}"
                               "QPushButton:checked{background:%4;color:#000;border-color:%4;}"
                               "QPushButton:hover:!checked{border-color:%4;}")
                           .arg(colors::TEXT_SECONDARY(), colors::BORDER_DIM(), MF, colors::AMBER());
@@ -359,15 +359,15 @@ QWidget* FileManagerScreen::build_preview_panel() {
 
     preview_header_label_ = new QLabel(tr("PREVIEW"));
     preview_header_label_->setStyleSheet(
-        QString("color:%1;font-size:11px;font-weight:700;letter-spacing:1px;background:transparent;%2")
+        QString("color:%1;font-size:" + fincept::ui::fs(11) + ";font-weight:700;letter-spacing:1px;background:transparent;%2")
             .arg(colors::AMBER(), MF));
     hhl->addWidget(preview_header_label_);
     hhl->addStretch();
 
     auto* close_btn = new QPushButton("✕");
-    close_btn->setFixedSize(20, 20);
+    close_btn->setFixedSize(fincept::ui::scaled_px(20), fincept::ui::scaled_px(20));
     close_btn->setCursor(Qt::PointingHandCursor);
-    close_btn->setStyleSheet(QString("QPushButton{background:transparent;color:%1;border:none;font-size:12px;}"
+    close_btn->setStyleSheet(QString("QPushButton{background:transparent;color:%1;border:none;font-size:" + fincept::ui::fs(12) + ";}"
                                      "QPushButton:hover{color:%2;}")
                                  .arg(colors::TEXT_DIM(), colors::NEGATIVE()));
     connect(close_btn, &QPushButton::clicked, this, &FileManagerScreen::clear_preview);
@@ -377,14 +377,14 @@ QWidget* FileManagerScreen::build_preview_panel() {
     // File meta
     preview_title_ = new QLabel;
     preview_title_->setWordWrap(true);
-    preview_title_->setStyleSheet(QString("color:%1;font-size:12px;font-weight:600;background:transparent;"
-                                          "padding:10px 12px 2px 12px;%2")
+    preview_title_->setStyleSheet(QString("color:%1;font-size:" + fincept::ui::fs(12) + ";font-weight:600;background:transparent;"
+                                          "padding:" + fincept::ui::pxs(10) + " " + fincept::ui::pxs(12) + " 2px " + fincept::ui::pxs(12) + ";%2")
                                       .arg(colors::TEXT_PRIMARY(), MF));
     vl->addWidget(preview_title_);
 
     preview_meta_ = new QLabel;
     preview_meta_->setWordWrap(true);
-    preview_meta_->setStyleSheet(QString("color:%1;font-size:10px;background:transparent;padding:0 12px 8px 12px;%2")
+    preview_meta_->setStyleSheet(QString("color:%1;font-size:" + fincept::ui::fs(10) + ";background:transparent;padding:0 12px 8px 12px;%2")
                                      .arg(colors::TEXT_DIM(), MF));
     vl->addWidget(preview_meta_);
 
@@ -397,7 +397,7 @@ QWidget* FileManagerScreen::build_preview_panel() {
     preview_text_ = new QTextEdit;
     preview_text_->setReadOnly(true);
     preview_text_->setStyleSheet(QString("QTextEdit{background:%1;color:%2;border:none;"
-                                         "padding:10px;font-size:11px;%3}")
+                                         "padding:" + fincept::ui::pxs(10) + ";font-size:" + fincept::ui::fs(11) + ";%3}")
                                      .arg(colors::BG_BASE(), colors::TEXT_PRIMARY(), MF));
     preview_text_->setVisible(false);
     vl->addWidget(preview_text_, 1);
@@ -405,9 +405,9 @@ QWidget* FileManagerScreen::build_preview_panel() {
     // Table preview (for CSV)
     preview_table_ = new QTableWidget;
     preview_table_->setStyleSheet(
-        QString("QTableWidget{background:%1;color:%2;border:none;gridline-color:%3;font-size:11px;%4}"
+        QString("QTableWidget{background:%1;color:%2;border:none;gridline-color:%3;font-size:" + fincept::ui::fs(11) + ";%4}"
                 "QHeaderView::section{background:%5;color:%6;border:none;"
-                "border-bottom:1px solid %3;padding:4px;font-size:10px;font-weight:700;%4}")
+                "border-bottom:1px solid %3;padding:" + fincept::ui::pxs(4) + ";font-size:" + fincept::ui::fs(10) + ";font-weight:700;%4}")
             .arg(colors::BG_BASE(), colors::TEXT_PRIMARY(), colors::BORDER_DIM(), MF, colors::BG_SURFACE(),
                  colors::TEXT_SECONDARY()));
     preview_table_->setEditTriggers(QAbstractItemView::NoEditTriggers);
@@ -422,7 +422,7 @@ QWidget* FileManagerScreen::build_preview_panel() {
     preview_empty_->setAlignment(Qt::AlignCenter);
     preview_empty_->setWordWrap(true);
     preview_empty_->setStyleSheet(
-        QString("color:%1;font-size:12px;background:transparent;padding:30px;%2").arg(colors::TEXT_DIM(), MF));
+        QString("color:%1;font-size:" + fincept::ui::fs(12) + ";background:transparent;padding:" + fincept::ui::pxs(30) + ";%2").arg(colors::TEXT_DIM(), MF));
     vl->addWidget(preview_empty_, 1);
 
     return preview_panel_;
@@ -780,13 +780,13 @@ void FileManagerScreen::render_files() {
             auto* hero_lbl = new QLabel("[ FM ]");
             hero_lbl->setAlignment(Qt::AlignCenter);
             hero_lbl->setStyleSheet(
-                QString("color:%1;font-size:36px;font-weight:700;background:transparent;%2").arg(colors::AMBER(), MF));
+                QString("color:%1;font-size:" + fincept::ui::fs(36) + ";font-weight:700;background:transparent;%2").arg(colors::AMBER(), MF));
             skl->addWidget(hero_lbl);
 
             auto* hero_sub = new QLabel(tr("Your terminal file index is empty."));
             hero_sub->setAlignment(Qt::AlignCenter);
             hero_sub->setStyleSheet(
-                QString("color:%1;font-size:14px;background:transparent;%2").arg(colors::TEXT_SECONDARY(), MF));
+                QString("color:%1;font-size:" + fincept::ui::fs(14) + ";background:transparent;%2").arg(colors::TEXT_SECONDARY(), MF));
             skl->addWidget(hero_sub);
 
             auto* hero_hint =
@@ -795,7 +795,7 @@ void FileManagerScreen::render_files() {
             hero_hint->setAlignment(Qt::AlignCenter);
             hero_hint->setWordWrap(true);
             hero_hint->setStyleSheet(
-                QString("color:%1;font-size:12px;background:transparent;%2").arg(colors::TEXT_DIM(), MF));
+                QString("color:%1;font-size:" + fincept::ui::fs(12) + ";background:transparent;%2").arg(colors::TEXT_DIM(), MF));
             skl->addWidget(hero_hint);
 
             auto* div = new QFrame;
@@ -804,7 +804,7 @@ void FileManagerScreen::render_files() {
             skl->addWidget(div);
 
             auto* sources_lbl = new QLabel(tr("FILES ARE COLLECTED FROM"));
-            sources_lbl->setStyleSheet(QString("color:%1;font-size:10px;font-weight:700;letter-spacing:1px;"
+            sources_lbl->setStyleSheet(QString("color:%1;font-size:" + fincept::ui::fs(10) + ";font-weight:700;letter-spacing:1px;"
                                                "background:transparent;%2")
                                            .arg(colors::TEXT_DIM(), MF));
             skl->addWidget(sources_lbl);
@@ -845,9 +845,9 @@ void FileManagerScreen::render_files() {
                 cl2->setContentsMargins(10, 8, 10, 8);
                 cl2->setSpacing(8);
                 auto* badge = new QLabel(s.icon);
-                badge->setFixedWidth(36);
+                badge->setFixedWidth(fincept::ui::scaled_px(36));
                 badge->setAlignment(Qt::AlignCenter);
-                badge->setStyleSheet(QString("color:%1;font-size:10px;font-weight:700;"
+                badge->setStyleSheet(QString("color:%1;font-size:" + fincept::ui::fs(10) + ";font-weight:700;"
                                              "background:rgba(217,119,6,0.08);border:1px solid %2;"
                                              "border-radius:2px;padding:2px 0;%3")
                                          .arg(colors::AMBER(), colors::AMBER_DIM(), MF));
@@ -858,12 +858,12 @@ void FileManagerScreen::render_files() {
                 tl->setContentsMargins(0, 0, 0, 0);
                 tl->setSpacing(1);
                 auto* nl = new QLabel(s.name);
-                nl->setStyleSheet(QString("color:%1;font-size:11px;font-weight:600;background:transparent;%2")
+                nl->setStyleSheet(QString("color:%1;font-size:" + fincept::ui::fs(11) + ";font-weight:600;background:transparent;%2")
                                       .arg(colors::TEXT_PRIMARY(), MF));
                 tl->addWidget(nl);
                 auto* dl = new QLabel(s.desc);
                 dl->setStyleSheet(
-                    QString("color:%1;font-size:10px;background:transparent;%2").arg(colors::TEXT_DIM(), MF));
+                    QString("color:%1;font-size:" + fincept::ui::fs(10) + ";background:transparent;%2").arg(colors::TEXT_DIM(), MF));
                 tl->addWidget(dl);
                 cl2->addWidget(txt, 1);
                 grid->addWidget(card, i / 3, i % 3);
@@ -876,7 +876,7 @@ void FileManagerScreen::render_files() {
             skl->addWidget(div2);
 
             auto* tips_lbl = new QLabel(tr("TIPS"));
-            tips_lbl->setStyleSheet(QString("color:%1;font-size:10px;font-weight:700;letter-spacing:1px;"
+            tips_lbl->setStyleSheet(QString("color:%1;font-size:" + fincept::ui::fs(10) + ";font-weight:700;letter-spacing:1px;"
                                             "background:transparent;%2")
                                         .arg(colors::TEXT_DIM(), MF));
             skl->addWidget(tips_lbl);
@@ -891,7 +891,7 @@ void FileManagerScreen::render_files() {
                 auto* tl2 = new QLabel(QString("•  ") + tip);
                 tl2->setWordWrap(true);
                 tl2->setStyleSheet(
-                    QString("color:%1;font-size:11px;background:transparent;%2").arg(colors::TEXT_TERTIARY(), MF));
+                    QString("color:%1;font-size:" + fincept::ui::fs(11) + ";background:transparent;%2").arg(colors::TEXT_TERTIARY(), MF));
                 skl->addWidget(tl2);
             }
             skl->addStretch();
@@ -899,7 +899,7 @@ void FileManagerScreen::render_files() {
         } else {
             auto* empty = new QLabel(tr("No files match your search or filter."));
             empty->setAlignment(Qt::AlignCenter);
-            empty->setStyleSheet(QString("color:%1;font-size:13px;padding:40px;%2").arg(colors::TEXT_DIM(), MF));
+            empty->setStyleSheet(QString("color:%1;font-size:" + fincept::ui::fs(13) + ";padding:" + fincept::ui::pxs(40) + ";%2").arg(colors::TEXT_DIM(), MF));
             file_layout_->addWidget(empty);
         }
         file_layout_->addStretch();
@@ -938,7 +938,7 @@ void FileManagerScreen::render_files() {
         chk->setObjectName("FMCheck");
         chk->setCheckable(true);
         chk->setChecked(checked_ids_.contains(fid));
-        chk->setFixedSize(22, 22);
+        chk->setFixedSize(fincept::ui::scaled_px(22), fincept::ui::scaled_px(22));
         chk->setAccessibleName(tr("Select %1").arg(display_name));
         connect(chk, &QPushButton::toggled, this, [this, chk, fid](bool checked) {
             chk->setText(checked ? "☑" : "☐");
@@ -957,7 +957,7 @@ void FileManagerScreen::render_files() {
         QString type = file["type"].toString();
         auto* type_dot = new QLabel("[" + type.section('/', 1, 1).left(4).toUpper() + "]");
         type_dot->setObjectName("FMTypeBadge");
-        type_dot->setFixedWidth(46);
+        type_dot->setFixedWidth(fincept::ui::scaled_px(46));
         QPalette badge_pal = type_dot->palette();
         badge_pal.setColor(QPalette::WindowText, QColor(file_type_color(type)));
         type_dot->setPalette(badge_pal);
@@ -993,7 +993,7 @@ void FileManagerScreen::render_files() {
         auto* preview_btn = new QPushButton(tr("PREVIEW"));
         preview_btn->setObjectName("FMPreview");
         preview_btn->setCursor(Qt::PointingHandCursor);
-        preview_btn->setFixedHeight(26);
+        preview_btn->setFixedHeight(fincept::ui::scaled_px(26));
         preview_btn->setAccessibleName(tr("Preview %1").arg(display_name));
         connect(preview_btn, &QPushButton::clicked, this, [this, fid]() { show_preview(fid); });
         hl->addWidget(info, 1);
@@ -1005,7 +1005,7 @@ void FileManagerScreen::render_files() {
             auto* open_btn = new QPushButton(open_with_label(type));
             open_btn->setObjectName("FMOpenWith");
             open_btn->setCursor(Qt::PointingHandCursor);
-            open_btn->setFixedHeight(26);
+            open_btn->setFixedHeight(fincept::ui::scaled_px(26));
             open_btn->setAccessibleName(tr("Open %1 in the matching screen").arg(display_name));
             connect(open_btn, &QPushButton::clicked, this, [this, fid]() { open_with(fid); });
             hl->addWidget(open_btn);
@@ -1015,7 +1015,7 @@ void FileManagerScreen::render_files() {
         auto* dl_btn = new QPushButton(tr("SAVE"));
         dl_btn->setObjectName("FMSave");
         dl_btn->setCursor(Qt::PointingHandCursor);
-        dl_btn->setFixedSize(54, 26);
+        dl_btn->setFixedSize(fincept::ui::scaled_px(54), fincept::ui::scaled_px(26));
         dl_btn->setAccessibleName(tr("Save a copy of %1").arg(display_name));
         connect(dl_btn, &QPushButton::clicked, this, [this, fid]() { download_file(fid); });
         hl->addWidget(dl_btn);
@@ -1024,7 +1024,7 @@ void FileManagerScreen::render_files() {
         auto* del_btn = new QPushButton(tr("DEL"));
         del_btn->setObjectName("FMDelete");
         del_btn->setCursor(Qt::PointingHandCursor);
-        del_btn->setFixedSize(44, 26);
+        del_btn->setFixedSize(fincept::ui::scaled_px(44), fincept::ui::scaled_px(26));
         del_btn->setAccessibleName(tr("Delete %1").arg(display_name));
         connect(del_btn, &QPushButton::clicked, this, [this, fid]() { delete_file(fid); });
         hl->addWidget(del_btn);

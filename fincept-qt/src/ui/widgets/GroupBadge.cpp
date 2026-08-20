@@ -12,6 +12,7 @@
 #include <QPainter>
 #include <QPainterPath>
 #include <QPointer>
+#include "ui/theme/Theme.h"
 
 namespace fincept::ui {
 
@@ -130,7 +131,7 @@ void GroupBadge::paintEvent(QPaintEvent*) {
     p.fillPath(path, fill);
 
     // Letter
-    p.setPen(QColor("#ffffff"));
+    p.setPen(QColor(fincept::ui::colors::TEXT_ON_ACCENT()));
     QFont f = p.font();
     // The app font is defined in PIXELS (ThemeManager::current_font uses
     // setPixelSize), so pointSizeF() returns -1 here. Subtracting from -1 yields

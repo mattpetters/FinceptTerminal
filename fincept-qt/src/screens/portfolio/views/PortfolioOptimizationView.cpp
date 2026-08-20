@@ -41,10 +41,10 @@ static void style_table(QTableWidget* t) {
     t->setShowGrid(false);
     t->verticalHeader()->setVisible(false);
     t->horizontalHeader()->setStretchLastSection(true);
-    t->setStyleSheet(QString("QTableWidget { background:%1; color:%2; border:none; font-size:11px; }"
-                             "QTableWidget::item { padding:4px 8px; border-bottom:1px solid %3; }"
+    t->setStyleSheet(QString("QTableWidget { background:%1; color:%2; border:none; font-size:" + fincept::ui::fs(11) + "; }"
+                             "QTableWidget::item { padding:" + fincept::ui::pxs(4) + " " + fincept::ui::pxs(8) + "; border-bottom:1px solid %3; }"
                              "QHeaderView::section { background:%4; color:%5; border:none;"
-                             "  border-bottom:2px solid %6; padding:4px 8px; font-size:9px;"
+                             "  border-bottom:2px solid %6; padding:" + fincept::ui::pxs(4) + " " + fincept::ui::pxs(8) + "; font-size:" + fincept::ui::fs(9) + ";"
                              "  font-weight:700; letter-spacing:0.5px; }")
                          .arg(ui::colors::BG_BASE(), ui::colors::TEXT_PRIMARY(), ui::colors::BORDER_DIM(),
                               ui::colors::BG_SURFACE(), ui::colors::TEXT_SECONDARY(), ui::colors::AMBER()));
@@ -61,7 +61,7 @@ static QLabel* make_placeholder(const QString& text) {
     auto* lbl = new QLabel(text);
     lbl->setAlignment(Qt::AlignCenter);
     lbl->setWordWrap(true);
-    lbl->setStyleSheet(QString("color:%1; font-size:11px; padding:40px;").arg(ui::colors::TEXT_TERTIARY()));
+    lbl->setStyleSheet(QString("color:%1; font-size:" + fincept::ui::fs(11) + "; padding:" + fincept::ui::pxs(40) + ";").arg(ui::colors::TEXT_TERTIARY()));
     return lbl;
 }
 
@@ -83,8 +83,8 @@ void PortfolioOptimizationView::build_ui() {
     tabs_->tabBar()->setUsesScrollButtons(false);
     tabs_->setDocumentMode(true);
     tabs_->setStyleSheet(QString("QTabWidget::pane { border:0; background:%1; }"
-                                 "QTabBar::tab { background:%2; color:%3; padding:6px 14px; border:0;"
-                                 "  border-bottom:2px solid transparent; font-size:9px; font-weight:700;"
+                                 "QTabBar::tab { background:%2; color:%3; padding:" + fincept::ui::pxs(6) + " " + fincept::ui::pxs(14) + "; border:0;"
+                                 "  border-bottom:2px solid transparent; font-size:" + fincept::ui::fs(9) + "; font-weight:700;"
                                  "  letter-spacing:0.5px; }"
                                  "QTabBar::tab:selected { color:%4; border-bottom:2px solid %4; }"
                                  "QTabBar::tab:hover { color:%5; }")
@@ -117,13 +117,13 @@ QWidget* PortfolioOptimizationView::build_optimize_tab() {
     auto add_combo = [&](const QString& label, QLabel*& label_slot, const QStringList& items) -> QComboBox* {
         label_slot = new QLabel(label);
         label_slot->setStyleSheet(
-            QString("color:%1; font-size:9px; font-weight:700;").arg(ui::colors::TEXT_TERTIARY()));
+            QString("color:%1; font-size:" + fincept::ui::fs(9) + "; font-weight:700;").arg(ui::colors::TEXT_TERTIARY()));
         config->addWidget(label_slot);
         auto* cb = new QComboBox;
         cb->addItems(items);
-        cb->setFixedHeight(24);
+        cb->setFixedHeight(fincept::ui::scaled_px(24));
         cb->setStyleSheet(QString("QComboBox { background:%1; color:%2; border:1px solid %3;"
-                                  "  padding:0 8px; font-size:10px; }"
+                                  "  padding:0 8px; font-size:" + fincept::ui::fs(10) + "; }"
                                   "QComboBox::drop-down { border:none; }"
                                   "QComboBox QAbstractItemView { background:%1; color:%2; }")
                               .arg(ui::colors::BG_RAISED(), ui::colors::TEXT_PRIMARY(), ui::colors::BORDER_DIM()));
@@ -144,10 +144,10 @@ QWidget* PortfolioOptimizationView::build_optimize_tab() {
     config->addStretch();
 
     run_btn_ = new QPushButton(tr("\u25B6 RUN OPTIMIZATION"));
-    run_btn_->setFixedHeight(26);
+    run_btn_->setFixedHeight(fincept::ui::scaled_px(26));
     run_btn_->setCursor(Qt::PointingHandCursor);
     run_btn_->setStyleSheet(QString("QPushButton { background:%1; color:%5; border:none;"
-                                    "  padding:0 16px; font-size:10px; font-weight:700; }"
+                                    "  padding:0 16px; font-size:" + fincept::ui::fs(10) + "; font-weight:700; }"
                                     "QPushButton:hover { background:%2; }"
                                     "QPushButton:disabled { background:%3; color:%4; }")
                                 .arg(ui::colors::AMBER(), ui::colors::WARNING(), ui::colors::BG_RAISED(),
@@ -158,7 +158,7 @@ QWidget* PortfolioOptimizationView::build_optimize_tab() {
     layout->addLayout(config);
 
     status_label_ = new QLabel;
-    status_label_->setStyleSheet(QString("color:%1; font-size:10px;").arg(ui::colors::TEXT_TERTIARY()));
+    status_label_->setStyleSheet(QString("color:%1; font-size:" + fincept::ui::fs(10) + ";").arg(ui::colors::TEXT_TERTIARY()));
     layout->addWidget(status_label_);
 
     result_table_ = new QTableWidget;
@@ -178,7 +178,7 @@ QWidget* PortfolioOptimizationView::build_frontier_tab() {
 
     frontier_title_ = new QLabel(tr("EFFICIENT FRONTIER"));
     frontier_title_->setStyleSheet(
-        QString("color:%1; font-size:11px; font-weight:700; letter-spacing:1px;").arg(ui::colors::AMBER()));
+        QString("color:%1; font-size:" + fincept::ui::fs(11) + "; font-weight:700; letter-spacing:1px;").arg(ui::colors::AMBER()));
     layout->addWidget(frontier_title_);
 
     frontier_stack_ = new QStackedWidget;
@@ -220,7 +220,7 @@ QWidget* PortfolioOptimizationView::build_allocation_tab() {
 
     alloc_chart_ = new QChartView(chart);
     alloc_chart_->setRenderHint(QPainter::Antialiasing);
-    alloc_chart_->setFixedSize(220, 220);
+    alloc_chart_->setFixedSize(fincept::ui::scaled_px(220), fincept::ui::scaled_px(220));
     alloc_chart_->setStyleSheet("border:none; background:transparent;");
     layout->addWidget(alloc_chart_);
 
@@ -241,7 +241,7 @@ QWidget* PortfolioOptimizationView::build_strategies_tab() {
 
     strategies_title_ = new QLabel(tr("STRATEGY COMPARISON  (populated after optimization)"));
     strategies_title_->setStyleSheet(
-        QString("color:%1; font-size:11px; font-weight:700; letter-spacing:1px;").arg(ui::colors::AMBER()));
+        QString("color:%1; font-size:" + fincept::ui::fs(11) + "; font-weight:700; letter-spacing:1px;").arg(ui::colors::AMBER()));
     layout->addWidget(strategies_title_);
 
     strategies_stack_ = new QStackedWidget;
@@ -268,7 +268,7 @@ QWidget* PortfolioOptimizationView::build_compare_tab() {
 
     compare_title_ = new QLabel(tr("WEIGHT COMPARISON  (all methods, per symbol)"));
     compare_title_->setStyleSheet(
-        QString("color:%1; font-size:11px; font-weight:700; letter-spacing:1px;").arg(ui::colors::AMBER()));
+        QString("color:%1; font-size:" + fincept::ui::fs(11) + "; font-weight:700; letter-spacing:1px;").arg(ui::colors::AMBER()));
     layout->addWidget(compare_title_);
 
     compare_stack_ = new QStackedWidget;
@@ -298,7 +298,7 @@ QWidget* PortfolioOptimizationView::build_backtest_tab() {
 
     backtest_title_ = new QLabel(tr("BACKTEST PORTFOLIO"));
     backtest_title_->setStyleSheet(
-        QString("color:%1; font-size:12px; font-weight:700; letter-spacing:1px;").arg(ui::colors::AMBER()));
+        QString("color:%1; font-size:" + fincept::ui::fs(12) + "; font-weight:700; letter-spacing:1px;").arg(ui::colors::AMBER()));
     backtest_title_->setAlignment(Qt::AlignCenter);
     bl->addWidget(backtest_title_);
 
@@ -307,11 +307,11 @@ QWidget* PortfolioOptimizationView::build_backtest_tab() {
     backtest_body_->setAlignment(Qt::AlignCenter);
     backtest_body_->setWordWrap(true);
     backtest_body_->setStyleSheet(
-        QString("color:%1; font-size:11px; padding:8px 20px;").arg(ui::colors::TEXT_TERTIARY()));
+        QString("color:%1; font-size:" + fincept::ui::fs(11) + "; padding:" + fincept::ui::pxs(8) + " " + fincept::ui::pxs(20) + ";").arg(ui::colors::TEXT_TERTIARY()));
     bl->addWidget(backtest_body_);
 
-    auto btn_style = QString("QPushButton { background:%1; color:%2; border:1px solid %3; padding:8px 20px;"
-                             "font-size:11px; font-weight:700; font-family:%4; letter-spacing:0.5px; }"
+    auto btn_style = QString("QPushButton { background:%1; color:%2; border:1px solid %3; padding:" + fincept::ui::pxs(8) + " " + fincept::ui::pxs(20) + ";"
+                             "font-size:" + fincept::ui::fs(11) + "; font-weight:700; font-family:%4; letter-spacing:0.5px; }"
                              "QPushButton:hover { background:%5; color:%6; }"
                              "QPushButton:disabled { background:%7; color:%8; border-color:%7; }")
                          .arg(ui::colors::BG_RAISED(), ui::colors::AMBER(), ui::colors::AMBER_DIM())
@@ -324,7 +324,7 @@ QWidget* PortfolioOptimizationView::build_backtest_tab() {
             return;
         backtest_status_label_->setText("RUNNING...");
         backtest_status_label_->setStyleSheet(
-            QString("color:%1; font-size:11px; font-weight:700; padding:4px;").arg(ui::colors::WARNING()));
+            QString("color:%1; font-size:" + fincept::ui::fs(11) + "; font-weight:700; padding:" + fincept::ui::pxs(4) + ";").arg(ui::colors::WARNING()));
         backtest_metrics_table_->setRowCount(0);
         backtest_stack_->setCurrentIndex(1);
 
@@ -415,7 +415,7 @@ QWidget* PortfolioOptimizationView::build_backtest_tab() {
     backtest_status_label_ = new QLabel(tr("READY"), results_page);
     backtest_status_label_->setAlignment(Qt::AlignCenter);
     backtest_status_label_->setStyleSheet(
-        QString("color:%1; font-size:12px; font-weight:700; letter-spacing:1px;").arg(ui::colors::AMBER()));
+        QString("color:%1; font-size:" + fincept::ui::fs(12) + "; font-weight:700; letter-spacing:1px;").arg(ui::colors::AMBER()));
     rl->addWidget(backtest_status_label_);
 
     backtest_metrics_table_ = new QTableWidget(0, 2, results_page);
@@ -427,13 +427,13 @@ QWidget* PortfolioOptimizationView::build_backtest_tab() {
     backtest_metrics_table_->setStyleSheet(
         QString(
             "QTableWidget { background:%1; color:%2; gridline-color:%3; font-family:%4; font-size:%5px; border:none; }"
-            "QTableWidget::item { padding:3px 8px; }"
-            "QHeaderView::section { background:%6; color:%7; font-weight:700; padding:4px 8px;"
+            "QTableWidget::item { padding:3px " + fincept::ui::pxs(8) + "; }"
+            "QHeaderView::section { background:%6; color:%7; font-weight:700; padding:" + fincept::ui::pxs(4) + " " + fincept::ui::pxs(8) + ";"
             "  border:1px solid %3; font-family:%4; font-size:%5px; }"
             "QTableWidget::item:alternate { background:%8; }")
             .arg(ui::colors::BG_SURFACE(), ui::colors::TEXT_PRIMARY(), ui::colors::BORDER_DIM())
             .arg(ui::fonts::DATA_FAMILY)
-            .arg(ui::fonts::SMALL)
+            .arg(ui::fonts::SMALL())
             .arg(ui::colors::BG_RAISED(), ui::colors::TEXT_SECONDARY(), ui::colors::ROW_ALT()));
     rl->addWidget(backtest_metrics_table_, 1);
 
@@ -455,7 +455,7 @@ QWidget* PortfolioOptimizationView::build_backtest_tab() {
                 return;
             backtest_status_label_->setText("BUY & HOLD BACKTEST RESULTS");
             backtest_status_label_->setStyleSheet(
-                QString("color:%1; font-size:12px; font-weight:700; letter-spacing:1px;").arg(ui::colors::POSITIVE()));
+                QString("color:%1; font-size:" + fincept::ui::fs(12) + "; font-weight:700; letter-spacing:1px;").arg(ui::colors::POSITIVE()));
 
             auto perf = data.value("performance").toObject();
             QStringList keys = {"totalReturn", "annualizedReturn", "sharpeRatio", "sortinoRatio", "maxDrawdown",
@@ -490,7 +490,7 @@ QWidget* PortfolioOptimizationView::build_backtest_tab() {
                     return;
                 backtest_status_label_->setText("ERROR: " + message);
                 backtest_status_label_->setStyleSheet(
-                    QString("color:%1; font-size:11px; font-weight:700; padding:4px;").arg(ui::colors::NEGATIVE()));
+                    QString("color:%1; font-size:" + fincept::ui::fs(11) + "; font-weight:700; padding:" + fincept::ui::pxs(4) + ";").arg(ui::colors::NEGATIVE()));
             });
 
     outer->addWidget(backtest_stack_);
@@ -504,7 +504,7 @@ QWidget* PortfolioOptimizationView::build_risk_tab() {
 
     risk_title_ = new QLabel(tr("RISK DECOMPOSITION"));
     risk_title_->setStyleSheet(
-        QString("color:%1; font-size:12px; font-weight:700; letter-spacing:1px;").arg(ui::colors::AMBER()));
+        QString("color:%1; font-size:" + fincept::ui::fs(12) + "; font-weight:700; letter-spacing:1px;").arg(ui::colors::AMBER()));
     layout->addWidget(risk_title_);
 
     risk_stack_ = new QStackedWidget;
@@ -531,7 +531,7 @@ QWidget* PortfolioOptimizationView::build_stress_tab() {
 
     stress_title_ = new QLabel(tr("STRESS SCENARIOS"));
     stress_title_->setStyleSheet(
-        QString("color:%1; font-size:12px; font-weight:700; letter-spacing:1px;").arg(ui::colors::AMBER()));
+        QString("color:%1; font-size:" + fincept::ui::fs(12) + "; font-weight:700; letter-spacing:1px;").arg(ui::colors::AMBER()));
     layout->addWidget(stress_title_);
 
     stress_stack_ = new QStackedWidget;
@@ -556,13 +556,13 @@ QWidget* PortfolioOptimizationView::build_black_litterman_tab() {
 
     bl_title_ = new QLabel(tr("BLACK-LITTERMAN MODEL"));
     bl_title_->setStyleSheet(
-        QString("color:%1; font-size:12px; font-weight:700; letter-spacing:1px;").arg(ui::colors::AMBER()));
+        QString("color:%1; font-size:" + fincept::ui::fs(12) + "; font-weight:700; letter-spacing:1px;").arg(ui::colors::AMBER()));
     layout->addWidget(bl_title_);
 
     bl_body_ = new QLabel(tr("Market-implied equilibrium returns (π = δ·Σ·w_market) shown below. "
                              "Select 'B-L Model' as the METHOD on the OPTIMIZE tab to also compute B-L weights."));
     bl_body_->setWordWrap(true);
-    bl_body_->setStyleSheet(QString("color:%1; font-size:10px;").arg(ui::colors::TEXT_TERTIARY()));
+    bl_body_->setStyleSheet(QString("color:%1; font-size:" + fincept::ui::fs(10) + ";").arg(ui::colors::TEXT_TERTIARY()));
     layout->addWidget(bl_body_);
 
     bl_stack_ = new QStackedWidget;
@@ -697,7 +697,7 @@ void PortfolioOptimizationView::run_optimization() {
     running_ = true;
     run_btn_->setEnabled(false);
     status_label_->setText(tr("Running optimization…"));
-    status_label_->setStyleSheet(QString("color:%1; font-size:10px;").arg(ui::colors::AMBER()));
+    status_label_->setStyleSheet(QString("color:%1; font-size:" + fincept::ui::fs(10) + ";").arg(ui::colors::AMBER()));
 
     QJsonArray symbols_arr;
     QJsonArray weights_arr;
@@ -741,14 +741,14 @@ void PortfolioOptimizationView::run_optimization() {
                                                      .arg(vol * 100.0, 0, 'f', 1)
                                                      .arg(sharpe, 0, 'f', 2));
                     self->status_label_->setStyleSheet(
-                        QString("color:%1; font-size:10px;").arg(ui::colors::POSITIVE()));
+                        QString("color:%1; font-size:" + fincept::ui::fs(10) + ";").arg(ui::colors::POSITIVE()));
                     self->result_table_->setRowCount(static_cast<int>(self->summary_.holdings.size()));
                     for (int r = 0; r < static_cast<int>(self->summary_.holdings.size()); ++r) {
                         const auto& h = self->summary_.holdings[r];
                         const double cw = h.weight;
                         const double ow = opt_weights.value(h.symbol).toDouble(cw / 100.0) * 100.0;
                         const double ch = ow - cw;
-                        self->result_table_->setRowHeight(r, 28);
+                        self->result_table_->setRowHeight(r, fincept::ui::scaled_px(28));
                         auto set = [&](int col, const QString& text, const char* color = nullptr) {
                             auto* item = new QTableWidgetItem(text);
                             item->setTextAlignment(col == 0 ? (Qt::AlignLeft | Qt::AlignVCenter)
@@ -797,7 +797,7 @@ void PortfolioOptimizationView::run_optimization() {
                 if (!r.success) {
                     self->status_label_->setText(tr("Optimization: %1").arg(r.error));
                     self->status_label_->setStyleSheet(
-                        QString("color:%1; font-size:10px;").arg(ui::colors::NEGATIVE()));
+                        QString("color:%1; font-size:" + fincept::ui::fs(10) + ";").arg(ui::colors::NEGATIVE()));
                     return;
                 }
 
@@ -813,7 +813,7 @@ void PortfolioOptimizationView::run_optimization() {
                                                  .arg(ret * 100.0, 0, 'f', 1)
                                                  .arg(vol * 100.0, 0, 'f', 1)
                                                  .arg(sharpe, 0, 'f', 2));
-                self->status_label_->setStyleSheet(QString("color:%1; font-size:10px;").arg(ui::colors::POSITIVE()));
+                self->status_label_->setStyleSheet(QString("color:%1; font-size:" + fincept::ui::fs(10) + ";").arg(ui::colors::POSITIVE()));
 
                 // ── OPTIMIZE results table ────────────────────────────────
                 self->result_table_->setRowCount(static_cast<int>(self->summary_.holdings.size()));
@@ -823,7 +823,7 @@ void PortfolioOptimizationView::run_optimization() {
                     const double ow = opt_weights.value(h.symbol).toDouble(cw / 100.0) * 100.0;
                     const double ch = ow - cw;
 
-                    self->result_table_->setRowHeight(row, 28);
+                    self->result_table_->setRowHeight(row, fincept::ui::scaled_px(28));
 
                     auto set = [&](int col, const QString& text, const char* color = nullptr) {
                         auto* item = new QTableWidgetItem(text);
@@ -877,8 +877,8 @@ void PortfolioOptimizationView::update_allocation() {
     series->setHoleSize(0.5);
 
     static const QColor kPalette[] = {
-        QColor("#0891b2"), QColor("#16a34a"), QColor("#d97706"), QColor("#9333ea"),
-        QColor("#ca8a04"), QColor("#f43f5e"), QColor("#84cc16"), QColor("#60a5fa"),
+        QColor(fincept::ui::colors::CYAN()), QColor(fincept::ui::colors::POSITIVE()), QColor(fincept::ui::colors::AMBER()), QColor("#9333ea"),
+        QColor(fincept::ui::colors::WARNING()), QColor("#f43f5e"), QColor("#84cc16"), QColor("#60a5fa"),
     };
 
     auto sorted = summary_.holdings;
@@ -897,7 +897,7 @@ void PortfolioOptimizationView::update_allocation() {
 
     for (int r = 0; r < static_cast<int>(sorted.size()); ++r) {
         const auto& h = sorted[r];
-        alloc_table_->setRowHeight(r, 28);
+        alloc_table_->setRowHeight(r, fincept::ui::scaled_px(28));
         const double diff = h.weight - eq_w;
 
         auto set = [&](int col, const QString& text, const char* color = nullptr) {
@@ -1025,7 +1025,7 @@ void PortfolioOptimizationView::update_strategies(const QJsonObject& comparison)
 
     for (int r = 0; r < n; ++r) {
         const auto& row = kRows[r];
-        strategies_table_->setRowHeight(r, 30);
+        strategies_table_->setRowHeight(r, fincept::ui::scaled_px(30));
 
         const auto obj = comparison.value(row.key).toObject();
         const double ret = obj["return"].toDouble() * 100.0;
@@ -1077,7 +1077,7 @@ void PortfolioOptimizationView::update_compare(const QJsonObject& comparison) {
 
     for (int r = 0; r < static_cast<int>(summary_.holdings.size()); ++r) {
         const QString& sym = summary_.holdings[r].symbol;
-        compare_table_->setRowHeight(r, 28);
+        compare_table_->setRowHeight(r, fincept::ui::scaled_px(28));
 
         auto* sym_item = new QTableWidgetItem(sym);
         sym_item->setTextAlignment(Qt::AlignLeft | Qt::AlignVCenter);
@@ -1125,7 +1125,7 @@ void PortfolioOptimizationView::update_risk(const QJsonObject& root) {
     risk_table_->setRowCount(rows.size());
     for (int r = 0; r < rows.size(); ++r) {
         const auto& row = rows[r];
-        risk_table_->setRowHeight(r, 28);
+        risk_table_->setRowHeight(r, fincept::ui::scaled_px(28));
         auto set = [&](int col, const QString& text, const char* color = nullptr) {
             auto* item = new QTableWidgetItem(text);
             item->setTextAlignment(col == 0 ? (Qt::AlignLeft | Qt::AlignVCenter) : (Qt::AlignRight | Qt::AlignVCenter));
@@ -1199,7 +1199,7 @@ void PortfolioOptimizationView::update_stress() {
                                   sc.commodity_shock * commodity_wt + sc.equity_shock * 1.5 * crypto_wt;
         const double loss = total_mv * impact_pct / 100.0;
 
-        stress_table_->setRowHeight(i, 28);
+        stress_table_->setRowHeight(i, fincept::ui::scaled_px(28));
         auto set = [&](int col, const QString& text, const char* color = nullptr) {
             auto* item = new QTableWidgetItem(text);
             item->setTextAlignment(col <= 1 ? (Qt::AlignLeft | Qt::AlignVCenter) : (Qt::AlignRight | Qt::AlignVCenter));
@@ -1232,7 +1232,7 @@ void PortfolioOptimizationView::update_black_litterman(const QJsonObject& root) 
     bl_table_->setRowCount(static_cast<int>(summary_.holdings.size()));
     for (int r = 0; r < static_cast<int>(summary_.holdings.size()); ++r) {
         const auto& h = summary_.holdings[r];
-        bl_table_->setRowHeight(r, 28);
+        bl_table_->setRowHeight(r, fincept::ui::scaled_px(28));
         auto set = [&](int col, const QString& text, const char* color = nullptr) {
             auto* item = new QTableWidgetItem(text);
             item->setTextAlignment(col == 0 ? (Qt::AlignLeft | Qt::AlignVCenter) : (Qt::AlignRight | Qt::AlignVCenter));

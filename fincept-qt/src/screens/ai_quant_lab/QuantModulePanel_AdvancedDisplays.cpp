@@ -136,7 +136,7 @@ void QuantModulePanel::display_hft_result(const QString& command, const QJsonObj
                 sz->setTextAlignment(Qt::AlignRight | Qt::AlignVCenter);
                 table->setItem(i, 3, sz);
             }
-            table->setRowHeight(i, 22);
+            table->setRowHeight(i, fincept::ui::scaled_px(22));
         }
         results_layout_->addWidget(table);
     };
@@ -245,7 +245,7 @@ void QuantModulePanel::display_hft_result(const QString& command, const QJsonObj
                 add(0, f.value("price").toDouble(), 4);
                 add(1, f.value("quantity").toDouble(), 4);
                 add(2, f.value("cost").toDouble(), 4);
-                table->setRowHeight(i, 22);
+                table->setRowHeight(i, fincept::ui::scaled_px(22));
             }
             results_layout_->addWidget(table);
         }
@@ -313,8 +313,8 @@ void QuantModulePanel::display_rolling_retraining_result(const QString& command,
                                        .arg(payload.value("test_start").toString())
                                        .arg(payload.value("test_end").toString()));
             lbl->setWordWrap(true);
-            lbl->setStyleSheet(QString("color:%1; font-family:'Courier New'; font-size:10px;"
-                                       "padding:4px 10px; background:%2; border-left:3px solid %3;")
+            lbl->setStyleSheet(QString("color:%1; font-family:'Courier New'; font-size:" + fincept::ui::fs(10) + ";"
+                                       "padding:" + fincept::ui::pxs(4) + " " + fincept::ui::pxs(10) + "; background:%2; border-left:3px solid %3;")
                                    .arg(ui::colors::TEXT_SECONDARY(), ui::colors::BG_SURFACE(), module_.color.name()));
             results_layout_->addWidget(lbl);
             status_label_->setText(
@@ -323,8 +323,8 @@ void QuantModulePanel::display_rolling_retraining_result(const QString& command,
         }
         if (event == "ensemble") {
             auto* lbl = new QLabel(tr("Combining: %1").arg(payload.value("message").toString()));
-            lbl->setStyleSheet(QString("color:%1; font-family:'Courier New'; font-size:10px;"
-                                       "padding:4px 10px; background:%2; border-left:3px solid %3;")
+            lbl->setStyleSheet(QString("color:%1; font-family:'Courier New'; font-size:" + fincept::ui::fs(10) + ";"
+                                       "padding:" + fincept::ui::pxs(4) + " " + fincept::ui::pxs(10) + "; background:%2; border-left:3px solid %3;")
                                    .arg(ui::colors::TEXT_PRIMARY(), ui::colors::BG_SURFACE(), ui::colors::INFO()));
             results_layout_->addWidget(lbl);
             status_label_->setText(tr("Ensembling rolling results…"));
@@ -394,7 +394,7 @@ void QuantModulePanel::display_rolling_retraining_result(const QString& command,
                     st->setForeground(QColor(ui::colors::WARNING()));
                 table->setItem(r, 4, st);
                 table->setItem(r, 5, new QTableWidgetItem(sch.value("next_run").toString()));
-                table->setRowHeight(r, 26);
+                table->setRowHeight(r, fincept::ui::scaled_px(26));
             }
             results_layout_->addWidget(table);
         }
@@ -448,7 +448,7 @@ void QuantModulePanel::display_rolling_retraining_result(const QString& command,
                 table->setItem(i, 1, new QTableWidgetItem(w.value("train_end").toString()));
                 table->setItem(i, 2, new QTableWidgetItem(w.value("test_start").toString()));
                 table->setItem(i, 3, new QTableWidgetItem(w.value("test_end").toString()));
-                table->setRowHeight(i, 24);
+                table->setRowHeight(i, fincept::ui::scaled_px(24));
             }
             results_layout_->addWidget(table);
         }
@@ -516,7 +516,7 @@ void QuantModulePanel::display_data_processors_result(const QString& command, co
                 const QString name = procs[i].toString();
                 table->setItem(i, 0, new QTableWidgetItem(name.toUpper()));
                 table->setItem(i, 1, new QTableWidgetItem(descs.value(name).toString()));
-                table->setRowHeight(i, 26);
+                table->setRowHeight(i, fincept::ui::scaled_px(26));
             }
             results_layout_->addWidget(table);
         }
@@ -541,8 +541,8 @@ void QuantModulePanel::display_data_processors_result(const QString& command, co
         if (!plist.isEmpty()) {
             auto* lbl = new QLabel(tr("Pipeline order: %1").arg(plist.join("  →  ")));
             lbl->setWordWrap(true);
-            lbl->setStyleSheet(QString("color:%1; font-family:'Courier New'; font-size:11px;"
-                                       "padding:8px 10px; background:%2; border-left:3px solid %3;")
+            lbl->setStyleSheet(QString("color:%1; font-family:'Courier New'; font-size:" + fincept::ui::fs(11) + ";"
+                                       "padding:" + fincept::ui::pxs(8) + " " + fincept::ui::pxs(10) + "; background:%2; border-left:3px solid %3;")
                                    .arg(ui::colors::TEXT_PRIMARY(), ui::colors::BG_SURFACE(), accent));
             results_layout_->addWidget(lbl);
         }

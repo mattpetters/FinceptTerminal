@@ -62,7 +62,7 @@ void BacktestingScreen::update_provider_buttons() {
         // P7: setStyleSheet always reparses + repolishes, even for an identical
         // string. This runs for every provider on every provider change, so skip
         // the 4 buttons whose skin didn't actually change.
-        const QString ss = pill_qss("QPushButton", fg, bg, border, ui::fonts::TINY, ui::fonts::DATA_FAMILY, weight) +
+        const QString ss = pill_qss("QPushButton", fg, bg, border, ui::fonts::TINY(), ui::fonts::DATA_FAMILY, weight) +
                            QString("QPushButton:hover { background:rgba(%1,0.15); }").arg(rgb);
         if (provider_buttons_[i]->styleSheet() != ss)
             provider_buttons_[i]->setStyleSheet(ss);
@@ -133,14 +133,14 @@ void BacktestingScreen::update_command_buttons() {
         // P7: only 2 of the 11 command pills change skin per command switch —
         // skip the identical 9 rather than reparsing every stylesheet each time.
         const QString cmd_ss =
-            QString("QPushButton { text-align:left; padding:6px 10px; border:none;"
+            QString("QPushButton { text-align:left; padding:" + fincept::ui::pxs(6) + " " + fincept::ui::pxs(10) + "; border:none;"
                     "border-left:1px solid %1; color:%2;"
                     "font-size:%3px; font-family:%4; font-weight:%5; background:%6; }"
                     "QPushButton:hover { background:rgba(%7,0.1); color:%8; }"
                     "QPushButton:disabled { color:%9; border-left-color:transparent; }")
                 .arg(active ? cmd.color.name() : "transparent")
                 .arg(active ? cmd.color.name() : ui::colors::TEXT_SECONDARY())
-                .arg(ui::fonts::SMALL)
+                .arg(ui::fonts::SMALL())
                 .arg(ui::fonts::DATA_FAMILY)
                 .arg(active ? "700" : "400")
                 .arg(active ? QString("rgba(%1,%2,%3,0.08)")

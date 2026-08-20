@@ -15,7 +15,7 @@ namespace fincept::screens::docs_internal {
 
 inline QString SCROLL_SS() {
     return QString("QScrollArea { border: none; background: transparent; }"
-                   "QScrollBar:vertical { width: 5px; background: transparent; }"
+                   "QScrollBar:vertical { width:" + fincept::ui::pxs(5) + "; background: transparent; }"
                    "QScrollBar::handle:vertical { background: %1; }"
                    "QScrollBar::handle:vertical:hover { background: %2; }"
                    "QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical { height: 0; }")

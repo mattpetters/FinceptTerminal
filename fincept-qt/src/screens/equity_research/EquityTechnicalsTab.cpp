@@ -253,7 +253,7 @@ void EquityTechnicalsTab::build_ui() {
 
     // === RATING PANEL ===
     auto* rating_panel = new QFrame;
-    rating_panel->setFixedWidth(260);
+    rating_panel->setFixedWidth(fincept::ui::scaled_px(260));
     rating_panel->setStyleSheet(QString("QFrame{background:%1;border:1px solid %2;border-radius:2px;}")
                                     .arg(ui::colors::BG_SURFACE(), ui::colors::BORDER_DIM()));
     auto* rp_vl = new QVBoxLayout(rating_panel);
@@ -262,7 +262,7 @@ void EquityTechnicalsTab::build_ui() {
 
     rating_title_ = new QLabel(tr("TECHNICAL RATING"));
     rating_title_->setStyleSheet(
-        QString("color:%1;font-size:12px;font-weight:700;letter-spacing:1px;background:transparent;border:0;")
+        QString("color:%1;font-size:" + fincept::ui::fs(12) + ";font-weight:700;letter-spacing:1px;background:transparent;border:0;")
             .arg(ui::colors::AMBER()));
     rp_vl->addWidget(rating_title_);
 
@@ -275,7 +275,7 @@ void EquityTechnicalsTab::build_ui() {
     rating_label_ = new QLabel("\xe2\x80\x94");
     rating_label_->setAlignment(Qt::AlignCenter);
     rating_label_->setStyleSheet(
-        QString("color:%1;font-size:22px;font-weight:700;letter-spacing:2px;background:transparent;border:0;")
+        QString("color:%1;font-size:" + fincept::ui::fs(22) + ";font-weight:700;letter-spacing:2px;background:transparent;border:0;")
             .arg(GRAY));
     rp_vl->addWidget(rating_label_);
 
@@ -283,7 +283,7 @@ void EquityTechnicalsTab::build_ui() {
     gauge_bar_ = new QProgressBar;
     gauge_bar_->setRange(0, 100);
     gauge_bar_->setValue(50);
-    gauge_bar_->setFixedHeight(6);
+    gauge_bar_->setFixedHeight(fincept::ui::scaled_px(6));
     gauge_bar_->setTextVisible(false);
     gauge_bar_->setStyleSheet(QString("QProgressBar{background:%1;border:1px solid %2;border-radius:0;}"
                                       "QProgressBar::chunk{background:%3;}")
@@ -304,11 +304,11 @@ void EquityTechnicalsTab::build_ui() {
         out = new QLabel("0");
         out->setAlignment(Qt::AlignCenter);
         out->setStyleSheet(
-            QString("color:%1;font-size:16px;font-weight:700;background:transparent;border:0;").arg(color));
+            QString("color:%1;font-size:" + fincept::ui::fs(16) + ";font-weight:700;background:transparent;border:0;").arg(color));
         caption_out = new QLabel(label);
         caption_out->setAlignment(Qt::AlignCenter);
         caption_out->setStyleSheet(
-            QString("color:%1;font-size:8px;font-weight:600;letter-spacing:0.5px;background:transparent;border:0;")
+            QString("color:%1;font-size:" + fincept::ui::fs(8) + ";font-weight:600;letter-spacing:0.5px;background:transparent;border:0;")
                 .arg(ui::colors::TEXT_TERTIARY()));
         cvl->addWidget(out);
         cvl->addWidget(caption_out);
@@ -324,7 +324,7 @@ void EquityTechnicalsTab::build_ui() {
 
     total_label_ = new QLabel(tr("0 INDICATORS"));
     total_label_->setAlignment(Qt::AlignCenter);
-    total_label_->setStyleSheet(QString("color:%1;font-size:10px;letter-spacing:1px;background:transparent;border:0;")
+    total_label_->setStyleSheet(QString("color:%1;font-size:" + fincept::ui::fs(10) + ";letter-spacing:1px;background:transparent;border:0;")
                                     .arg(ui::colors::TEXT_TERTIARY()));
     rp_vl->addWidget(total_label_);
     rp_vl->addStretch();
@@ -341,7 +341,7 @@ void EquityTechnicalsTab::build_ui() {
 
     key_title_ = new QLabel(tr("KEY INDICATORS"));
     key_title_->setStyleSheet(
-        QString("color:%1;font-size:12px;font-weight:700;letter-spacing:1px;background:transparent;border:0;")
+        QString("color:%1;font-size:" + fincept::ui::fs(12) + ";font-weight:700;letter-spacing:1px;background:transparent;border:0;")
             .arg(CYAN));
     kp_vl->addWidget(key_title_);
 
@@ -416,7 +416,7 @@ void EquityTechnicalsTab::populate(const services::equity::TechnicalsData& paylo
 
     rating_label_->setText(rec_text);
     rating_label_->setStyleSheet(
-        QString("color:%1;font-size:22px;font-weight:700;letter-spacing:2px;background:transparent;border:0;")
+        QString("color:%1;font-size:" + fincept::ui::fs(22) + ";font-weight:700;letter-spacing:2px;background:transparent;border:0;")
             .arg(rec_color));
 
     int bulls = sb + b;
@@ -459,7 +459,7 @@ void EquityTechnicalsTab::populate(const services::equity::TechnicalsData& paylo
         // Name
         auto* nm = new QLabel(ti.name.toUpper());
         nm->setStyleSheet(
-            QString("color:%1;font-size:10px;font-weight:600;letter-spacing:0.5px;background:transparent;border:0;")
+            QString("color:%1;font-size:" + fincept::ui::fs(10) + ";font-weight:600;letter-spacing:0.5px;background:transparent;border:0;")
                 .arg(ui::colors::TEXT_SECONDARY()));
         cl->addWidget(nm);
 
@@ -467,11 +467,11 @@ void EquityTechnicalsTab::populate(const services::equity::TechnicalsData& paylo
         auto* vr = new QHBoxLayout;
         vr->setSpacing(8);
         auto* val = new QLabel(QString::number(ti.value, 'f', 2));
-        val->setStyleSheet(QString("color:%1;font-size:16px;font-weight:700;font-family:'Consolas',monospace;"
+        val->setStyleSheet(QString("color:%1;font-size:" + fincept::ui::fs(16) + ";font-weight:700;font-family:'Consolas',monospace;"
                                    "background:transparent;border:0;")
                                .arg(ui::colors::TEXT_PRIMARY()));
         auto* sig = new QLabel(signal_text(ti.signal));
-        sig->setStyleSheet(QString("color:%1;font-size:10px;font-weight:700;background:transparent;border:0;").arg(sc));
+        sig->setStyleSheet(QString("color:%1;font-size:" + fincept::ui::fs(10) + ";font-weight:700;background:transparent;border:0;").arg(sc));
         sig->setAlignment(Qt::AlignRight | Qt::AlignBottom);
         vr->addWidget(val);
         vr->addStretch();
@@ -488,7 +488,7 @@ void EquityTechnicalsTab::populate(const services::equity::TechnicalsData& paylo
             auto* desc = new QLabel(interp);
             desc->setWordWrap(true);
             desc->setStyleSheet(
-                QString("color:%1;font-size:10px;background:transparent;border:0;").arg(ui::colors::TEXT_TERTIARY()));
+                QString("color:%1;font-size:" + fincept::ui::fs(10) + ";background:transparent;border:0;").arg(ui::colors::TEXT_TERTIARY()));
             cl->addWidget(desc);
         }
 
@@ -548,13 +548,13 @@ void EquityTechnicalsTab::populate(const services::equity::TechnicalsData& paylo
 
         auto* htitle = new QLabel(cat.title);
         htitle->setStyleSheet(
-            QString("color:%1;font-size:12px;font-weight:700;letter-spacing:1px;background:transparent;border:0;")
+            QString("color:%1;font-size:" + fincept::ui::fs(12) + ";font-weight:700;letter-spacing:1px;background:transparent;border:0;")
                 .arg(cat.color));
         hl->addWidget(htitle);
 
         auto* cnt = new QLabel(tr("%1 indicators").arg(cat.inds->size()));
         cnt->setStyleSheet(
-            QString("color:%1;font-size:10px;background:transparent;border:0;").arg(ui::colors::TEXT_TERTIARY()));
+            QString("color:%1;font-size:" + fincept::ui::fs(10) + ";background:transparent;border:0;").arg(ui::colors::TEXT_TERTIARY()));
         hl->addWidget(cnt);
         hl->addStretch();
 
@@ -563,7 +563,7 @@ void EquityTechnicalsTab::populate(const services::equity::TechnicalsData& paylo
                 return;
             auto* badge = new QLabel(QString("%1 %2").arg(count).arg(label));
             badge->setStyleSheet(
-                QString("color:%1;font-size:10px;font-weight:700;padding:2px 6px;background:transparent;border:0;")
+                QString("color:%1;font-size:" + fincept::ui::fs(10) + ";font-weight:700;padding:2px " + fincept::ui::pxs(6) + ";background:transparent;border:0;")
                     .arg(color));
             hl->addWidget(badge);
         };
@@ -585,7 +585,7 @@ void EquityTechnicalsTab::populate(const services::equity::TechnicalsData& paylo
             auto* l = new QLabel(text);
             l->setAlignment(align | Qt::AlignVCenter);
             l->setStyleSheet(
-                QString("color:%1;font-size:10px;font-weight:600;letter-spacing:0.5px;background:transparent;border:0;")
+                QString("color:%1;font-size:" + fincept::ui::fs(10) + ";font-weight:600;letter-spacing:0.5px;background:transparent;border:0;")
                     .arg(ui::colors::TEXT_TERTIARY()));
             thl->addWidget(l, stretch);
         };
@@ -610,7 +610,7 @@ void EquityTechnicalsTab::populate(const services::equity::TechnicalsData& paylo
 
             // Name
             auto* name_lbl = new QLabel(ti.name);
-            name_lbl->setStyleSheet(QString("color:%1;font-size:12px;font-weight:600;background:transparent;border:0;")
+            name_lbl->setStyleSheet(QString("color:%1;font-size:" + fincept::ui::fs(12) + ";font-weight:600;background:transparent;border:0;")
                                         .arg(ui::colors::TEXT_PRIMARY()));
             rl->addWidget(name_lbl, 2);
 
@@ -618,7 +618,7 @@ void EquityTechnicalsTab::populate(const services::equity::TechnicalsData& paylo
             auto* val_lbl = new QLabel(QString::number(ti.value, 'f', 4));
             val_lbl->setAlignment(Qt::AlignRight | Qt::AlignVCenter);
             val_lbl->setStyleSheet(
-                QString("color:%1;font-size:12px;font-family:'Consolas',monospace;background:transparent;border:0;")
+                QString("color:%1;font-size:" + fincept::ui::fs(12) + ";font-family:'Consolas',monospace;background:transparent;border:0;")
                     .arg(ui::colors::TEXT_SECONDARY()));
             rl->addWidget(val_lbl, 1);
 
@@ -630,9 +630,9 @@ void EquityTechnicalsTab::populate(const services::equity::TechnicalsData& paylo
             sig_hl->setAlignment(Qt::AlignCenter);
             auto* sig_lbl = new QLabel(signal_text(ti.signal));
             sig_lbl->setAlignment(Qt::AlignCenter);
-            sig_lbl->setFixedWidth(90);
-            sig_lbl->setStyleSheet(QString("color:%1;font-size:10px;font-weight:700;background:%2;"
-                                           "border-radius:2px;padding:2px 6px;border:0;")
+            sig_lbl->setFixedWidth(fincept::ui::scaled_px(90));
+            sig_lbl->setStyleSheet(QString("color:%1;font-size:" + fincept::ui::fs(10) + ";font-weight:700;background:%2;"
+                                           "border-radius:2px;padding:2px " + fincept::ui::pxs(6) + ";border:0;")
                                        .arg(sc, ui::colors::BG_RAISED()));
             sig_hl->addWidget(sig_lbl);
             rl->addWidget(sig_w, 1);
@@ -666,7 +666,7 @@ void EquityTechnicalsTab::populate(const services::equity::TechnicalsData& paylo
             auto* interp_lbl = new QLabel(interp.isEmpty() ? "\xe2\x80\x94" : interp);
             interp_lbl->setWordWrap(true);
             interp_lbl->setStyleSheet(
-                QString("color:%1;font-size:11px;background:transparent;border:0;").arg(ui::colors::TEXT_TERTIARY()));
+                QString("color:%1;font-size:" + fincept::ui::fs(11) + ";background:transparent;border:0;").arg(ui::colors::TEXT_TERTIARY()));
             rl->addWidget(interp_lbl, 3);
 
             svl->addWidget(row);

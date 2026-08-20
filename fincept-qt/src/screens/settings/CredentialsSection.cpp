@@ -74,7 +74,7 @@ void CredentialsSection::build_ui() {
     auto* scroll = new QScrollArea;
     scroll->setWidgetResizable(true);
     scroll->setStyleSheet(QString("QScrollArea{border:none;background:transparent;}"
-                                  "QScrollBar:vertical{width:6px;background:transparent;}"
+                                  "QScrollBar:vertical{width:" + fincept::ui::pxs(6) + ";background:transparent;}"
                                   "QScrollBar::handle:vertical{background:%1;border-radius:3px;}"
                                   "QScrollBar::add-line:vertical,QScrollBar::sub-line:vertical{height:0;}")
                               .arg(ui::colors::BORDER_MED()));
@@ -106,7 +106,7 @@ void CredentialsSection::build_ui() {
                                 "QWidget#credHdr{background:%3;border-bottom:1px solid %2;}"
                                 "QLabel#credName{color:%4;font-weight:600;background:transparent;}"
                                 "QWidget#credBody{background:transparent;}"
-                                "QLineEdit#credField{background:%3;color:%4;border:1px solid %5;padding:6px;}"
+                                "QLineEdit#credField{background:%3;color:%4;border:1px solid %5;padding:" + fincept::ui::pxs(6) + ";}"
                                 "QLineEdit#credField:focus{border:1px solid %6;}"
                                 "QPushButton#credSave{background:%6;color:%7;border:none;font-weight:700;"
                                 "padding:0 16px;}"
@@ -127,7 +127,7 @@ void CredentialsSection::build_ui() {
 
         auto* hdr = new QWidget(this);
         hdr->setObjectName(QStringLiteral("credHdr"));
-        hdr->setFixedHeight(34);
+        hdr->setFixedHeight(fincept::ui::scaled_px(34));
         auto* hhl = new QHBoxLayout(hdr);
         hhl->setContentsMargins(12, 0, 12, 0);
         auto* name_lbl = new QLabel(name);
@@ -163,8 +163,8 @@ void CredentialsSection::build_ui() {
 
         auto* save_btn = new QPushButton(tr("Save"));
         save_btn->setObjectName(QStringLiteral("credSave"));
-        save_btn->setFixedHeight(30);
-        save_btn->setFixedWidth(70);
+        save_btn->setFixedHeight(fincept::ui::scaled_px(30));
+        save_btn->setFixedWidth(fincept::ui::scaled_px(70));
         save_btn->setAccessibleName(tr("Save %1 API key").arg(name));
         bhl->addWidget(save_btn);
         cred_save_btns_[key] = save_btn;

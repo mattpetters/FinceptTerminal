@@ -1,6 +1,9 @@
 #include "ui/tables/DataTable.h"
 
 #include "ui/theme/Theme.h"
+#include <QEvent>
+#include <QTimer>
+#include <QFontMetrics>
 
 #include <QHeaderView>
 
@@ -8,7 +11,7 @@ namespace fincept::ui {
 
 namespace {
 /// Uniform row height, applied once on the vertical header in the constructor
-/// rather than per row. Kept in sync with the `height: 26px` item rule in the
+/// rather than per row. Kept in sync with the `height:" + fincept::ui::pxs(26) + "` item rule in the
 /// stylesheet below.
 constexpr int kRowHeightPx = 26;
 } // namespace
@@ -35,7 +38,7 @@ DataTable::DataTable(QWidget* parent) : QTableWidget(parent) {
     // use setText() — e.g. "$10" sorts before "$2", "100K" before "2M".
     setStyleSheet(QString("QTableWidget { background: %1; alternate-background-color: %2; "
                           "gridline-color: %3; border: none; }"
-                          "QTableWidget::item { padding: 4px 8px; height: 26px; }"
+                          "QTableWidget::item { padding:" + fincept::ui::pxs(4) + " " + fincept::ui::pxs(8) + "; height:" + fincept::ui::pxs(26) + "; }"
                           "QTableWidget::item:selected { background: #111111; }")
                       .arg(colors::DARK(), colors::ROW_ALT(), colors::BORDER()));
 }
@@ -71,6 +74,10 @@ void DataTable::set_data(const QVector<QStringList>& rows) {
 
     setSortingEnabled(was_sorting);
     setUpdatesEnabled(had_updates);
+
+    // Widths are configured before any data exists, so the content-aware pass
+    // has to run again once there are rows to measure.
+    fit_columns_to_font();
 }
 
 /// Appends a single row. Kept incremental for callers that genuinely add one
@@ -83,6 +90,16 @@ void DataTable::add_row(const QStringList& row) {
         item->setForeground(QColor(colors::WHITE()));
         setItem(r, c, item);
     }
+    // Coalesced to one pass per event-loop turn: measuring every column on
+    // every append would put back the O(n^2) view work set_data() removed.
+    if (!refit_queued_) {
+        refit_queued_ = true;
+        QTimer::singleShot(0, this, [this]() {
+            refit_queued_ = false;
+            fit_columns_to_font();
+        });
+    }
+
     // Row height is a per-table constant, not a per-row property — it is set
     // once on the vertical header in the constructor. Calling setRowHeight()
     // here forced a geometry recalculation for every appended row.
@@ -93,9 +110,37 @@ void DataTable::clear_data() {
 }
 
 void DataTable::set_column_widths(const QVector<int>& widths) {
-    for (int i = 0; i < widths.size() && i < columnCount(); ++i) {
-        setColumnWidth(i, widths[i]);
+    design_widths_ = widths;
+    fit_columns_to_font();
+}
+
+void DataTable::fit_columns_to_font() {
+    if (design_widths_.isEmpty())
+        return;
+
+    // Ask Qt, do not model it. Two hand-rolled attempts measured with
+    // QFontMetrics(font()) and then fontMetrics(); both under-reported and
+    // declared columns wide enough while the render plainly elided. The item
+    // delegate paints with the stylesheet's font, so only its own sizeHint is
+    // guaranteed to agree with what appears on screen.
+    resizeColumnsToContents();
+
+    // Then enforce the design width as a floor, scaled to the base font, so
+    // columns never collapse tighter than the layout was drawn for.
+    for (int c = 0; c < columnCount(); ++c) {
+        const int content = columnWidth(c);
+        const int floor_w =
+            (c < design_widths_.size()) ? fincept::ui::scaled_px(design_widths_.at(c)) : 0;
+        setColumnWidth(c, qMax(content, floor_w));
     }
+}
+
+void DataTable::changeEvent(QEvent* e) {
+    QTableWidget::changeEvent(e);
+    // The app font changes globally when the user picks a new size in
+    // Settings; without this the columns keep their previous widths.
+    if (e->type() == QEvent::FontChange)
+        fit_columns_to_font();
 }
 
 void DataTable::set_cell_color(int row, int col, const QString& color) {

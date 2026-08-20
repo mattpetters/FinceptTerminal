@@ -35,12 +35,12 @@ namespace fnt = fincept::ui::fonts;
 static QString bubble_style(const QString& role) {
     if (role == "user")
         return "background:rgba(120,53,15,0.45);border:1px solid rgba(217,119,6,0.28);"
-               "border-radius:6px;padding:10px 14px;";
+               "border-radius:6px;padding:" + fincept::ui::pxs(10) + " " + fincept::ui::pxs(14) + ";";
     if (role == "system")
         return QString("background:%1;border:1px solid %2;"
-                       "border-radius:6px;padding:10px 14px;")
+                       "border-radius:6px;padding:" + fincept::ui::pxs(10) + " " + fincept::ui::pxs(14) + ";")
             .arg(col::BG_SURFACE(), col::BORDER_DIM());
-    return QString("background:%1;border:1px solid %2;border-radius:6px;padding:10px 14px;")
+    return QString("background:%1;border:1px solid %2;border-radius:6px;padding:" + fincept::ui::pxs(10) + " " + fincept::ui::pxs(14) + ";")
         .arg(col::BG_RAISED(), col::BORDER_MED());
 }
 
@@ -112,7 +112,7 @@ void AgentChatPanel::build_ui() {
 
     // ── Header ────────────────────────────────────────────────────────────────
     auto* header = new QWidget(this);
-    header->setFixedHeight(52);
+    header->setFixedHeight(fincept::ui::scaled_px(52));
     header->setStyleSheet(
         QString("background:%1;border-bottom:1px solid %2;").arg(col::BG_RAISED(), col::BORDER_DIM()));
     auto* hl = new QHBoxLayout(header);
@@ -121,7 +121,7 @@ void AgentChatPanel::build_ui() {
 
     header_title_ = new QLabel(tr("AGENT CHAT"));
     header_title_->setStyleSheet(
-        QString("color:%1;font-size:13px;font-weight:700;letter-spacing:1.5px;").arg(col::AMBER()));
+        QString("color:%1;font-size:" + fincept::ui::fs(13) + ";font-weight:700;letter-spacing:1.5px;").arg(col::AMBER()));
     hl->addWidget(header_title_);
 
     // Thin divider
@@ -134,13 +134,13 @@ void AgentChatPanel::build_ui() {
     // Agent selector
     agent_caption_ = new QLabel(tr("AGENT:"));
     agent_caption_->setStyleSheet(
-        QString("color:%1;font-size:9px;font-weight:600;letter-spacing:0.5px;").arg(col::TEXT_TERTIARY()));
+        QString("color:%1;font-size:" + fincept::ui::fs(9) + ";font-weight:600;letter-spacing:0.5px;").arg(col::TEXT_TERTIARY()));
     hl->addWidget(agent_caption_);
 
     agent_selector_ = new QComboBox;
     agent_selector_->addItem(tr("Default (global LLM)"), QString{});
-    agent_selector_->setMinimumWidth(200);
-    agent_selector_->setMaximumWidth(420);
+    agent_selector_->setMinimumWidth(fincept::ui::scaled_px(200));
+    agent_selector_->setMaximumWidth(fincept::ui::scaled_px(420));
     agent_selector_->setSizeAdjustPolicy(QComboBox::AdjustToContents);
     agent_selector_->setSizePolicy(QSizePolicy::Preferred, QSizePolicy::Fixed);
     agent_selector_->setCursor(Qt::PointingHandCursor);
@@ -162,23 +162,23 @@ void AgentChatPanel::build_ui() {
             QString("QAbstractItemView{"
                     "background:%1;color:%2;border:1px solid %3;"
                     "selection-background-color:%4;"
-                    "font-size:11px;padding:2px;outline:none;}"
-                    "QAbstractItemView::item{padding:4px 10px;min-height:22px;}")
+                    "font-size:" + fincept::ui::fs(11) + ";padding:2px;outline:none;}"
+                    "QAbstractItemView::item{padding:" + fincept::ui::pxs(4) + " " + fincept::ui::pxs(10) + ";min-height:" + fincept::ui::pxs(22) + ";}")
                 .arg(col::BG_RAISED(), col::TEXT_PRIMARY(), col::AMBER(), col::AMBER_DIM()));
         agent_selector_->setCompleter(completer);
     }
 
     agent_selector_->setStyleSheet(
-        QString("QComboBox{background:%1;color:%2;border:1px solid %3;padding:3px 10px;"
-                "font-size:10px;border-radius:3px;}"
-                "QComboBox::drop-down{border:none;width:18px;}"
+        QString("QComboBox{background:%1;color:%2;border:1px solid %3;padding:3px " + fincept::ui::pxs(10) + ";"
+                "font-size:" + fincept::ui::fs(10) + ";border-radius:3px;}"
+                "QComboBox::drop-down{border:none;width:" + fincept::ui::pxs(18) + ";}"
                 "QComboBox:hover{border-color:%4;}"
                 "QComboBox QAbstractItemView{background:%1;color:%2;"
                 "selection-background-color:%5;border:1px solid %3;"
-                "font-size:11px;padding:2px;outline:none;}"
-                "QComboBox QAbstractItemView::item{padding:4px 10px;min-height:22px;}"
+                "font-size:" + fincept::ui::fs(11) + ";padding:2px;outline:none;}"
+                "QComboBox QAbstractItemView::item{padding:" + fincept::ui::pxs(4) + " " + fincept::ui::pxs(10) + ";min-height:" + fincept::ui::pxs(22) + ";}"
                 "QComboBox QLineEdit{background:%1;color:%2;border:none;"
-                "selection-background-color:%5;font-size:10px;padding:0 4px;}")
+                "selection-background-color:%5;font-size:" + fincept::ui::fs(10) + ";padding:0 4px;}")
             .arg(col::BG_BASE(), col::TEXT_PRIMARY(), col::BORDER_MED(), col::AMBER(), col::AMBER_DIM()));
 
     // When user picks an item from popup, clear search text and show the selected name
@@ -194,17 +194,17 @@ void AgentChatPanel::build_ui() {
 
     // Active model pill
     hdr_model_lbl_ = new QLabel(tr("No model"));
-    hdr_model_lbl_->setStyleSheet(QString("color:%1;font-size:9px;background:%2;border:1px solid %3;"
-                                          "border-radius:3px;padding:2px 8px;")
+    hdr_model_lbl_->setStyleSheet(QString("color:%1;font-size:" + fincept::ui::fs(9) + ";background:%2;border:1px solid %3;"
+                                          "border-radius:3px;padding:2px " + fincept::ui::pxs(8) + ";")
                                       .arg(col::TEXT_SECONDARY(), col::BG_BASE(), col::BORDER_MED()));
     hdr_model_lbl_->setToolTip(tr("Active LLM — configure in Settings > LLM Configuration"));
     hl->addWidget(hdr_model_lbl_);
 
     // Status chip
     hdr_status_lbl_ = new QLabel(tr("Ready"));
-    hdr_status_lbl_->setFixedWidth(72);
+    hdr_status_lbl_->setFixedWidth(fincept::ui::scaled_px(72));
     hdr_status_lbl_->setAlignment(Qt::AlignRight | Qt::AlignVCenter);
-    hdr_status_lbl_->setStyleSheet(QString("color:%1;font-size:9px;font-weight:700;").arg(col::POSITIVE()));
+    hdr_status_lbl_->setStyleSheet(QString("color:%1;font-size:" + fincept::ui::fs(9) + ";font-weight:700;").arg(col::POSITIVE()));
     hl->addWidget(hdr_status_lbl_);
 
     auto* div2 = new QFrame;
@@ -217,11 +217,11 @@ void AgentChatPanel::build_ui() {
     route_toggle_ = new QPushButton(tr("AUTO-ROUTE"));
     route_toggle_->setCheckable(true);
     route_toggle_->setCursor(Qt::PointingHandCursor);
-    route_toggle_->setFixedHeight(28);
+    route_toggle_->setFixedHeight(fincept::ui::scaled_px(28));
     route_toggle_->setToolTip(tr("When ON, the system picks the best agent for each query."));
     route_toggle_->setStyleSheet(
         QString("QPushButton{background:transparent;color:%1;border:1px solid %2;"
-                "padding:3px 10px;font-size:9px;font-weight:600;border-radius:3px;}"
+                "padding:3px " + fincept::ui::pxs(10) + ";font-size:" + fincept::ui::fs(9) + ";font-weight:600;border-radius:3px;}"
                 "QPushButton:checked{color:%3;border-color:%3;background:rgba(34,197,94,0.08);}"
                 "QPushButton:hover{background:%4;}")
             .arg(col::TEXT_SECONDARY(), col::BORDER_MED(), col::POSITIVE(), col::BG_HOVER()));
@@ -233,12 +233,12 @@ void AgentChatPanel::build_ui() {
     run_as_task_toggle_ = new QPushButton(tr("RUN AS TASK"));
     run_as_task_toggle_->setCheckable(true);
     run_as_task_toggle_->setCursor(Qt::PointingHandCursor);
-    run_as_task_toggle_->setFixedHeight(28);
+    run_as_task_toggle_->setFixedHeight(fincept::ui::scaled_px(28));
     run_as_task_toggle_->setToolTip(
         tr("When ON, this query runs as a durable background task with per-step progress."));
     run_as_task_toggle_->setStyleSheet(
         QString("QPushButton{background:transparent;color:%1;border:1px solid %2;"
-                "padding:3px 10px;font-size:9px;font-weight:600;border-radius:3px;}"
+                "padding:3px " + fincept::ui::pxs(10) + ";font-size:" + fincept::ui::fs(9) + ";font-weight:600;border-radius:3px;}"
                 "QPushButton:checked{color:%3;border-color:%3;background:rgba(245,158,11,0.08);}"
                 "QPushButton:hover{background:%4;}")
             .arg(col::TEXT_SECONDARY(), col::BORDER_MED(), col::AMBER(), col::BG_HOVER()));
@@ -248,10 +248,10 @@ void AgentChatPanel::build_ui() {
     // Clear button
     clear_btn_ = new QPushButton(tr("CLEAR"));
     clear_btn_->setCursor(Qt::PointingHandCursor);
-    clear_btn_->setFixedHeight(28);
+    clear_btn_->setFixedHeight(fincept::ui::scaled_px(28));
     clear_btn_->setStyleSheet(
         QString("QPushButton{background:transparent;color:%1;border:1px solid %2;"
-                "padding:3px 10px;font-size:9px;font-weight:600;border-radius:3px;}"
+                "padding:3px " + fincept::ui::pxs(10) + ";font-size:" + fincept::ui::fs(9) + ";font-weight:600;border-radius:3px;}"
                 "QPushButton:hover{background:%3;color:%4;border-color:%4;}")
             .arg(col::TEXT_TERTIARY(), col::BORDER_DIM(), col::BG_HOVER(), col::TEXT_SECONDARY()));
     hl->addWidget(clear_btn_);
@@ -259,7 +259,7 @@ void AgentChatPanel::build_ui() {
 
     // ── Portfolio context bar ─────────────────────────────────────────────────
     auto* pbar = new QWidget(this);
-    pbar->setFixedHeight(38);
+    pbar->setFixedHeight(fincept::ui::scaled_px(38));
     pbar->setStyleSheet(QString("background:%1;border-bottom:1px solid %2;").arg(col::BG_SURFACE(), col::BORDER_DIM()));
     auto* pl = new QHBoxLayout(pbar);
     pl->setContentsMargins(14, 0, 14, 0);
@@ -267,14 +267,14 @@ void AgentChatPanel::build_ui() {
 
     portfolio_caption_ = new QLabel(tr("PORTFOLIO:"));
     portfolio_caption_->setStyleSheet(
-        QString("color:%1;font-size:9px;font-weight:600;letter-spacing:0.5px;").arg(col::TEXT_TERTIARY()));
+        QString("color:%1;font-size:" + fincept::ui::fs(9) + ";font-weight:600;letter-spacing:0.5px;").arg(col::TEXT_TERTIARY()));
     pl->addWidget(portfolio_caption_);
 
     portfolio_combo_ = new QComboBox;
     portfolio_combo_->addItem(tr("None"));
-    portfolio_combo_->setFixedWidth(160);
-    portfolio_combo_->setStyleSheet(QString("QComboBox{background:%1;color:%2;border:1px solid %3;padding:2px 8px;"
-                                            "font-size:10px;border-radius:3px;}"
+    portfolio_combo_->setFixedWidth(fincept::ui::scaled_px(160));
+    portfolio_combo_->setStyleSheet(QString("QComboBox{background:%1;color:%2;border:1px solid %3;padding:2px " + fincept::ui::pxs(8) + ";"
+                                            "font-size:" + fincept::ui::fs(10) + ";border-radius:3px;}"
                                             "QComboBox::drop-down{border:none;}"
                                             "QComboBox QAbstractItemView{background:%1;color:%2;"
                                             "selection-background-color:%4;border:1px solid %3;}")
@@ -284,9 +284,9 @@ void AgentChatPanel::build_ui() {
     auto qbtn = [&](const QString& label, const QString& clr) -> QPushButton* {
         auto* b = new QPushButton(label);
         b->setCursor(Qt::PointingHandCursor);
-        b->setFixedHeight(24);
+        b->setFixedHeight(fincept::ui::scaled_px(24));
         b->setStyleSheet(QString("QPushButton{background:transparent;color:%1;border:1px solid %2;"
-                                 "font-size:9px;font-weight:600;padding:2px 8px;border-radius:3px;}"
+                                 "font-size:" + fincept::ui::fs(9) + ";font-weight:600;padding:2px " + fincept::ui::pxs(8) + ";border-radius:3px;}"
                                  "QPushButton:hover{background:rgba(255,255,255,0.05);border-color:%1;}")
                              .arg(clr, col::BORDER_DIM()));
         return b;
@@ -305,8 +305,8 @@ void AgentChatPanel::build_ui() {
     scroll_area_->setWidgetResizable(true);
     scroll_area_->setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
     scroll_area_->setStyleSheet(QString("QScrollArea{background:%1;border:none;}"
-                                        "QScrollBar:vertical{background:%1;width:5px;border:none;}"
-                                        "QScrollBar::handle:vertical{background:%2;border-radius:2px;min-height:20px;}"
+                                        "QScrollBar:vertical{background:%1;width:" + fincept::ui::pxs(5) + ";border:none;}"
+                                        "QScrollBar::handle:vertical{background:%2;border-radius:2px;min-height:" + fincept::ui::pxs(20) + ";}"
                                         "QScrollBar::add-line:vertical,QScrollBar::sub-line:vertical{height:0;}")
                                     .arg(col::BG_BASE(), col::BORDER_MED()));
 
@@ -329,7 +329,7 @@ void AgentChatPanel::build_ui() {
     welcome_title_ = new QLabel(tr("How can I help you?"));
     welcome_title_->setAlignment(Qt::AlignCenter);
     welcome_title_->setStyleSheet(
-        QString("color:%1;font-size:22px;font-weight:700;background:transparent;").arg(col::TEXT_PRIMARY()));
+        QString("color:%1;font-size:" + fincept::ui::fs(22) + ";font-weight:700;background:transparent;").arg(col::TEXT_PRIMARY()));
     wvl->addWidget(welcome_title_);
 
     welcome_subtitle_ = new QLabel(tr("Ask about markets, portfolios, or any financial topic.\n"
@@ -337,7 +337,7 @@ void AgentChatPanel::build_ui() {
     welcome_subtitle_->setAlignment(Qt::AlignCenter);
     welcome_subtitle_->setWordWrap(true);
     welcome_subtitle_->setStyleSheet(
-        QString("color:%1;font-size:12px;background:transparent;").arg(col::TEXT_SECONDARY()));
+        QString("color:%1;font-size:" + fincept::ui::fs(12) + ";background:transparent;").arg(col::TEXT_SECONDARY()));
     wvl->addWidget(welcome_subtitle_);
 
     // Suggestion chips
@@ -359,7 +359,7 @@ void AgentChatPanel::build_ui() {
         auto* btn = new QPushButton(tr(c.label));
         btn->setCursor(Qt::PointingHandCursor);
         btn->setStyleSheet(QString("QPushButton{background:%1;color:%2;border:1px solid %3;"
-                                   "padding:6px 14px;font-size:10px;font-weight:600;border-radius:4px;}"
+                                   "padding:" + fincept::ui::pxs(6) + " " + fincept::ui::pxs(14) + ";font-size:" + fincept::ui::fs(10) + ";font-weight:600;border-radius:4px;}"
                                    "QPushButton:hover{background:%4;}")
                                .arg(col::BG_RAISED(), c.color, col::BORDER_MED(), col::BG_HOVER()));
         const QString q = tr(c.query);
@@ -377,13 +377,13 @@ void AgentChatPanel::build_ui() {
 
     // Typing indicator
     typing_indicator_ = new QWidget(this);
-    typing_indicator_->setFixedHeight(28);
+    typing_indicator_->setFixedHeight(fincept::ui::scaled_px(28));
     typing_indicator_->setStyleSheet("background:transparent;");
     auto* til = new QHBoxLayout(typing_indicator_);
     til->setContentsMargins(4, 0, 0, 0);
     typing_dots_lbl_ = new QLabel(tr("Agent is thinking"));
     typing_dots_lbl_->setStyleSheet(
-        QString("color:%1;font-size:11px;font-style:italic;background:transparent;").arg(col::TEXT_DIM()));
+        QString("color:%1;font-size:" + fincept::ui::fs(11) + ";font-style:italic;background:transparent;").arg(col::TEXT_DIM()));
     til->addWidget(typing_dots_lbl_);
     til->addStretch();
     typing_indicator_->hide();
@@ -400,13 +400,13 @@ void AgentChatPanel::build_ui() {
 
     input_edit_ = new QTextEdit;
     input_edit_->setPlaceholderText(tr("Message agent... (Shift+Enter for new line, Enter to send)"));
-    input_edit_->setFixedHeight(44);
+    input_edit_->setFixedHeight(fincept::ui::scaled_px(44));
     input_edit_->setVerticalScrollBarPolicy(Qt::ScrollBarAsNeeded);
     input_edit_->setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
     input_edit_->setWordWrapMode(QTextOption::WrapAtWordBoundaryOrAnywhere);
     input_edit_->setFrameShape(QFrame::NoFrame);
     input_edit_->setStyleSheet(QString("QTextEdit{background:%1;color:%2;border:1px solid %3;"
-                                       "padding:8px 12px;font-size:13px;border-radius:4px;}"
+                                       "padding:" + fincept::ui::pxs(8) + " " + fincept::ui::pxs(12) + ";font-size:" + fincept::ui::fs(13) + ";border-radius:4px;}"
                                        "QTextEdit:focus{border-color:%4;}")
                                    .arg(col::BG_BASE(), col::TEXT_PRIMARY(), col::BORDER_MED(), col::AMBER()));
     input_edit_->installEventFilter(this);
@@ -421,12 +421,12 @@ void AgentChatPanel::build_ui() {
     il->addWidget(input_edit_, 1);
 
     send_btn_ = new QPushButton(tr("Send"));
-    send_btn_->setFixedSize(76, 44);
+    send_btn_->setFixedSize(fincept::ui::scaled_px(76), fincept::ui::scaled_px(44));
     send_btn_->setCursor(Qt::PointingHandCursor);
     send_btn_->setAccessibleName(tr("Send message to agent"));
     send_btn_->setStyleSheet(
         QString("QPushButton{background:%1;color:%2;border:none;border-radius:6px;"
-                "font-size:12px;font-weight:700;}"
+                "font-size:" + fincept::ui::fs(12) + ";font-weight:700;}"
                 "QPushButton:hover:enabled{background:%3;}"
                 "QPushButton:disabled{background:%4;color:%5;}")
             .arg(col::AMBER(), col::BG_BASE(), col::ORANGE(), col::BG_RAISED(), col::TEXT_TERTIARY()));
@@ -447,9 +447,9 @@ void AgentChatPanel::build_ui() {
 
     // ── Status bar ────────────────────────────────────────────────────────────
     status_label_ = new QLabel;
-    status_label_->setFixedHeight(18);
+    status_label_->setFixedHeight(fincept::ui::scaled_px(18));
     status_label_->setStyleSheet(
-        QString("background:%1;color:%2;font-size:9px;padding:0 14px;").arg(col::BG_SURFACE(), col::TEXT_TERTIARY()));
+        QString("background:%1;color:%2;font-size:" + fincept::ui::fs(9) + ";padding:0 14px;").arg(col::BG_SURFACE(), col::TEXT_TERTIARY()));
     root->addWidget(status_label_);
 }
 
@@ -593,11 +593,11 @@ void AgentChatPanel::setup_connections() {
         if (r.success) {
             status_label_->setText(tr("Response received (%1ms)").arg(r.execution_time_ms));
             hdr_status_lbl_->setText(tr("Ready"));
-            hdr_status_lbl_->setStyleSheet(QString("color:%1;font-size:9px;font-weight:700;").arg(col::POSITIVE()));
+            hdr_status_lbl_->setStyleSheet(QString("color:%1;font-size:" + fincept::ui::fs(9) + ";font-weight:700;").arg(col::POSITIVE()));
         } else {
             status_label_->setText(tr("Agent execution failed"));
             hdr_status_lbl_->setText(tr("Error"));
-            hdr_status_lbl_->setStyleSheet(QString("color:%1;font-size:9px;font-weight:700;").arg(col::NEGATIVE()));
+            hdr_status_lbl_->setStyleSheet(QString("color:%1;font-size:" + fincept::ui::fs(9) + ";font-weight:700;").arg(col::NEGATIVE()));
         }
         scroll_to_bottom();
     });
@@ -621,7 +621,7 @@ void AgentChatPanel::setup_connections() {
         streaming_text_.clear();
         status_label_->setText(tr("Agent execution failed"));
         hdr_status_lbl_->setText(tr("Error"));
-        hdr_status_lbl_->setStyleSheet(QString("color:%1;font-size:9px;font-weight:700;").arg(col::NEGATIVE()));
+        hdr_status_lbl_->setStyleSheet(QString("color:%1;font-size:" + fincept::ui::fs(9) + ";font-weight:700;").arg(col::NEGATIVE()));
     });
 
     // Routing result
@@ -680,18 +680,18 @@ void AgentChatPanel::update_llm_status() {
     if (llm.is_configured()) {
         const QString label = QString("%1 / %2").arg(llm.active_provider(), llm.active_model());
         hdr_model_lbl_->setText(label);
-        hdr_model_lbl_->setStyleSheet(QString("color:%1;font-size:9px;background:%2;border:1px solid %3;"
-                                              "border-radius:3px;padding:2px 8px;")
+        hdr_model_lbl_->setStyleSheet(QString("color:%1;font-size:" + fincept::ui::fs(9) + ";background:%2;border:1px solid %3;"
+                                              "border-radius:3px;padding:2px " + fincept::ui::pxs(8) + ";")
                                           .arg(col::TEXT_SECONDARY(), col::BG_BASE(), col::BORDER_MED()));
         hdr_status_lbl_->setText(tr("Ready"));
-        hdr_status_lbl_->setStyleSheet(QString("color:%1;font-size:9px;font-weight:700;").arg(col::POSITIVE()));
+        hdr_status_lbl_->setStyleSheet(QString("color:%1;font-size:" + fincept::ui::fs(9) + ";font-weight:700;").arg(col::POSITIVE()));
     } else {
         hdr_model_lbl_->setText(tr("No LLM configured"));
-        hdr_model_lbl_->setStyleSheet(QString("color:%1;font-size:9px;background:%2;border:1px solid %3;"
-                                              "border-radius:3px;padding:2px 8px;")
+        hdr_model_lbl_->setStyleSheet(QString("color:%1;font-size:" + fincept::ui::fs(9) + ";background:%2;border:1px solid %3;"
+                                              "border-radius:3px;padding:2px " + fincept::ui::pxs(8) + ";")
                                           .arg(col::NEGATIVE(), col::BG_BASE(), col::NEGATIVE()));
         hdr_status_lbl_->setText(tr("Unconfigured"));
-        hdr_status_lbl_->setStyleSheet(QString("color:%1;font-size:9px;font-weight:700;").arg(col::NEGATIVE()));
+        hdr_status_lbl_->setStyleSheet(QString("color:%1;font-size:" + fincept::ui::fs(9) + ";font-weight:700;").arg(col::NEGATIVE()));
         status_label_->setText(tr("No LLM provider configured — go to Settings > LLM Configuration"));
     }
 }
@@ -716,7 +716,7 @@ void AgentChatPanel::send_message() {
     // Show the raw user text in the bubble (without the injected context blob)
     add_user_bubble(text);
     input_edit_->clear();
-    input_edit_->setFixedHeight(44);
+    input_edit_->setFixedHeight(fincept::ui::scaled_px(44));
 
     // Build enriched query: prepend portfolio context if one is selected
     const QString pf_ctx = build_portfolio_context();
@@ -860,7 +860,7 @@ void AgentChatPanel::add_user_bubble(const QString& text) {
     auto* role_lbl = new QLabel(role_label(role));
     role_lbl->setAlignment(Qt::AlignRight);
     role_lbl->setStyleSheet(
-        QString("color:%1;font-size:9px;font-weight:600;background:transparent;").arg(role_color(role)));
+        QString("color:%1;font-size:" + fincept::ui::fs(9) + ";font-weight:600;background:transparent;").arg(role_color(role)));
     cvl->addWidget(role_lbl);
 
     auto* bubble = new QFrame;
@@ -871,13 +871,13 @@ void AgentChatPanel::add_user_bubble(const QString& text) {
     body->setWordWrap(true);
     body->setTextInteractionFlags(Qt::TextSelectableByMouse);
     body->setTextFormat(Qt::PlainText);
-    body->setStyleSheet(QString("color:%1;font-size:12px;background:transparent;").arg(body_color(role)));
+    body->setStyleSheet(QString("color:%1;font-size:" + fincept::ui::fs(12) + ";background:transparent;").arg(body_color(role)));
     bvl->addWidget(body);
     cvl->addWidget(bubble);
 
     auto* ts_lbl = new QLabel(ts);
     ts_lbl->setAlignment(Qt::AlignRight);
-    ts_lbl->setStyleSheet(QString("color:%1;font-size:9px;background:transparent;").arg(col::TEXT_DIM()));
+    ts_lbl->setStyleSheet(QString("color:%1;font-size:" + fincept::ui::fs(9) + ";background:transparent;").arg(col::TEXT_DIM()));
     cvl->addWidget(ts_lbl);
 
     rl->addWidget(col_w);
@@ -906,7 +906,7 @@ void AgentChatPanel::add_assistant_bubble(const QString& text, const QString& ag
     auto* hdr_row = new QHBoxLayout;
     auto* role_lbl = new QLabel(agent_name.isEmpty() ? tr("Agent") : agent_name);
     role_lbl->setStyleSheet(
-        QString("color:%1;font-size:9px;font-weight:600;background:transparent;").arg(role_color(role)));
+        QString("color:%1;font-size:" + fincept::ui::fs(9) + ";font-weight:600;background:transparent;").arg(role_color(role)));
     hdr_row->addWidget(role_lbl);
     hdr_row->addStretch();
     cvl->addLayout(hdr_row);
@@ -927,7 +927,7 @@ void AgentChatPanel::add_assistant_bubble(const QString& text, const QString& ag
     body->setWordWrapMode(QTextOption::WrapAtWordBoundaryOrAnywhere);
     body->document()->setDocumentMargin(4);
     body->setStyleSheet(
-        QString("QTextEdit{background:transparent;color:%1;border:none;font-size:12px;}").arg(body_color(role)));
+        QString("QTextEdit{background:transparent;color:%1;border:none;font-size:" + fincept::ui::fs(12) + ";}").arg(body_color(role)));
     body->setHtml(ui::MarkdownRenderer::render(text));
     // Size to content using same fixed-width approach as streaming bubble
     body->document()->setTextWidth(600);
@@ -940,7 +940,7 @@ void AgentChatPanel::add_assistant_bubble(const QString& text, const QString& ag
 
     auto* ts_lbl = new QLabel(ts);
     ts_lbl->setAlignment(Qt::AlignLeft);
-    ts_lbl->setStyleSheet(QString("color:%1;font-size:9px;background:transparent;").arg(col::TEXT_DIM()));
+    ts_lbl->setStyleSheet(QString("color:%1;font-size:" + fincept::ui::fs(9) + ";background:transparent;").arg(col::TEXT_DIM()));
     cvl->addWidget(ts_lbl);
 
     rl->addWidget(col_w);
@@ -966,7 +966,7 @@ void AgentChatPanel::add_system_bubble(const QString& text) {
     auto* body = new QLabel(text);
     body->setWordWrap(true);
     body->setTextInteractionFlags(Qt::TextSelectableByMouse);
-    body->setStyleSheet(QString("color:%1;font-size:11px;background:transparent;").arg(body_color(role)));
+    body->setStyleSheet(QString("color:%1;font-size:" + fincept::ui::fs(11) + ";background:transparent;").arg(body_color(role)));
     bvl->addWidget(body);
 
     rl->addWidget(bubble);
@@ -991,7 +991,7 @@ QTextEdit* AgentChatPanel::add_streaming_bubble(const QString& agent_name) {
     cvl->setSpacing(4);
 
     auto* role_lbl = new QLabel(agent_name.isEmpty() ? tr("Agent") : agent_name);
-    role_lbl->setStyleSheet(QString("color:%1;font-size:9px;font-weight:600;background:transparent;").arg(col::CYAN()));
+    role_lbl->setStyleSheet(QString("color:%1;font-size:" + fincept::ui::fs(9) + ";font-weight:600;background:transparent;").arg(col::CYAN()));
     cvl->addWidget(role_lbl);
 
     auto* bubble = new QFrame;
@@ -1006,12 +1006,12 @@ QTextEdit* AgentChatPanel::add_streaming_bubble(const QString& agent_name) {
     body->setFrameShape(QFrame::NoFrame);
     body->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Preferred);
     body->document()->setDocumentMargin(4);
-    body->setMinimumHeight(28);
+    body->setMinimumHeight(fincept::ui::scaled_px(28));
     body->setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
     body->setVerticalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
     body->setWordWrapMode(QTextOption::WrapAtWordBoundaryOrAnywhere);
     body->setStyleSheet(
-        QString("QTextEdit{background:transparent;color:%1;border:none;font-size:12px;}").arg(col::TEXT_PRIMARY()));
+        QString("QTextEdit{background:transparent;color:%1;border:none;font-size:" + fincept::ui::fs(12) + ";}").arg(col::TEXT_PRIMARY()));
     // Reliable auto-grow: recompute at a fixed known width (600px matches col_w maxWidth 680
     // minus bubble padding). No dependency on viewport()->width() which can be 0 pre-layout.
     auto recompute_height = [body]() {
@@ -1044,7 +1044,7 @@ void AgentChatPanel::set_executing(bool on) {
     send_btn_->setText(on ? tr("...") : tr("Send"));
     if (on) {
         hdr_status_lbl_->setText(tr("Streaming"));
-        hdr_status_lbl_->setStyleSheet(QString("color:%1;font-size:9px;font-weight:700;").arg(col::AMBER()));
+        hdr_status_lbl_->setStyleSheet(QString("color:%1;font-size:" + fincept::ui::fs(9) + ";font-weight:700;").arg(col::AMBER()));
         status_label_->setText(tr("Processing..."));
     }
     if (!on) {
@@ -1106,7 +1106,7 @@ void AgentChatPanel::clear_chat() {
 
     show_welcome(true);
     hdr_status_lbl_->setText(tr("Ready"));
-    hdr_status_lbl_->setStyleSheet(QString("color:%1;font-size:9px;font-weight:700;").arg(col::POSITIVE()));
+    hdr_status_lbl_->setStyleSheet(QString("color:%1;font-size:" + fincept::ui::fs(9) + ";font-weight:700;").arg(col::POSITIVE()));
     status_label_->clear();
     update_llm_status();
 }

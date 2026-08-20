@@ -1,4 +1,5 @@
 #include "screens/news/NewsCommandBar.h"
+#include "ui/theme/Theme.h"
 
 #include <QScrollArea>
 #include <QStyle>
@@ -37,7 +38,7 @@ NewsCommandBar::NewsCommandBar(QWidget* parent) : QWidget(parent) {
 
     summary_close_btn_ = new QPushButton("x", summary_row_);
     summary_close_btn_->setObjectName("newsDetailCloseBtn");
-    summary_close_btn_->setFixedSize(18, 18);
+    summary_close_btn_->setFixedSize(fincept::ui::scaled_px(18), fincept::ui::scaled_px(18));
     summary_close_btn_->setCursor(Qt::PointingHandCursor);
     summary_close_btn_->setToolTip(tr("Dismiss the AI brief"));
     summary_close_btn_->setAccessibleName(tr("Dismiss AI brief"));
@@ -107,7 +108,7 @@ void NewsCommandBar::build_command_row(QVBoxLayout* root) {
     // Wrap the command row in a scroll area to prevent overflow
     auto* scroll = new QScrollArea(this);
     scroll->setObjectName("newsCommandRowScroll");
-    scroll->setFixedHeight(32);
+    scroll->setFixedHeight(fincept::ui::scaled_px(32));
     scroll->setWidgetResizable(true);
     scroll->setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
     scroll->setVerticalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
@@ -115,7 +116,7 @@ void NewsCommandBar::build_command_row(QVBoxLayout* root) {
 
     auto* row = new QWidget(scroll);
     row->setObjectName("newsCommandRow");
-    row->setFixedHeight(32);
+    row->setFixedHeight(fincept::ui::scaled_px(32));
 
     auto* hl = new QHBoxLayout(row);
     hl->setContentsMargins(6, 0, 6, 0);
@@ -124,7 +125,7 @@ void NewsCommandBar::build_command_row(QVBoxLayout* root) {
     // Drawer toggle button
     drawer_btn_ = new QPushButton(tr("INTEL"), row);
     drawer_btn_->setObjectName("newsDrawerBtn");
-    drawer_btn_->setFixedHeight(20);
+    drawer_btn_->setFixedHeight(fincept::ui::scaled_px(20));
     drawer_btn_->setCursor(Qt::PointingHandCursor);
     drawer_btn_->setCheckable(true);
     drawer_btn_->setToolTip(tr("Toggle intelligence drawer"));
@@ -137,8 +138,8 @@ void NewsCommandBar::build_command_row(QVBoxLayout* root) {
     search_input_ = new QLineEdit(row);
     search_input_->setObjectName("newsCommandBarSearch");
     search_input_->setPlaceholderText(tr("Search..."));
-    search_input_->setFixedWidth(120);
-    search_input_->setFixedHeight(20);
+    search_input_->setFixedWidth(fincept::ui::scaled_px(120));
+    search_input_->setFixedHeight(fincept::ui::scaled_px(20));
     search_input_->setAccessibleName(tr("Search headlines"));
     search_input_->setClearButtonEnabled(true);
     hl->addWidget(search_input_);
@@ -248,8 +249,8 @@ void NewsCommandBar::build_command_row(QVBoxLayout* root) {
     // Language filter
     lang_filter_combo_ = new QComboBox(row);
     lang_filter_combo_->setObjectName("newsCommandBarCombo");
-    lang_filter_combo_->setFixedHeight(18);
-    lang_filter_combo_->setFixedWidth(44);
+    lang_filter_combo_->setFixedHeight(fincept::ui::scaled_px(18));
+    lang_filter_combo_->setFixedWidth(fincept::ui::scaled_px(44));
     lang_filter_combo_->addItems({"ALL", "EN", "FR", "DE", "ES", "AR", "ZH", "JA", "HI", "RU"});
     hl->addWidget(lang_filter_combo_);
     connect(lang_filter_combo_, &QComboBox::currentTextChanged, this, &NewsCommandBar::language_filter_changed);
@@ -257,8 +258,8 @@ void NewsCommandBar::build_command_row(QVBoxLayout* root) {
     // Variant selector
     variant_combo_ = new QComboBox(row);
     variant_combo_->setObjectName("newsCommandBarCombo");
-    variant_combo_->setFixedHeight(18);
-    variant_combo_->setFixedWidth(60);
+    variant_combo_->setFixedHeight(fincept::ui::scaled_px(18));
+    variant_combo_->setFixedWidth(fincept::ui::scaled_px(60));
     variant_combo_->addItems({"FULL", "FINANCE", "CRYPTO", "MACRO"});
     hl->addWidget(variant_combo_);
     connect(variant_combo_, &QComboBox::currentTextChanged, this, &NewsCommandBar::variant_changed);
@@ -266,7 +267,7 @@ void NewsCommandBar::build_command_row(QVBoxLayout* root) {
     // RTL toggle
     rtl_btn_ = new QPushButton(tr("RTL"), row);
     rtl_btn_->setObjectName("newsCommandBarPill");
-    rtl_btn_->setFixedHeight(18);
+    rtl_btn_->setFixedHeight(fincept::ui::scaled_px(18));
     rtl_btn_->setCursor(Qt::PointingHandCursor);
     rtl_btn_->setCheckable(true);
     hl->addWidget(rtl_btn_);
@@ -278,7 +279,7 @@ void NewsCommandBar::build_command_row(QVBoxLayout* root) {
     // Summarize button
     summarize_btn_ = new QPushButton(tr("AI"), row);
     summarize_btn_->setObjectName("newsDetailAnalyzeBtn");
-    summarize_btn_->setFixedHeight(20);
+    summarize_btn_->setFixedHeight(fincept::ui::scaled_px(20));
     summarize_btn_->setToolTip(tr("AI Brief — summarize headlines"));
     hl->addWidget(summarize_btn_);
     connect(summarize_btn_, &QPushButton::clicked, this, &NewsCommandBar::summarize_clicked);
@@ -287,8 +288,8 @@ void NewsCommandBar::build_command_row(QVBoxLayout* root) {
     // 0 = manual (auto-refresh paused); other values are minutes.
     refresh_combo_ = new QComboBox(row);
     refresh_combo_->setObjectName("newsCommandBarCombo");
-    refresh_combo_->setFixedHeight(18);
-    refresh_combo_->setFixedWidth(70);
+    refresh_combo_->setFixedHeight(fincept::ui::scaled_px(18));
+    refresh_combo_->setFixedWidth(fincept::ui::scaled_px(70));
     refresh_combo_->setToolTip(tr("Auto-refresh interval"));
     refresh_combo_->addItem(tr("MANUAL"), 0);
     refresh_combo_->addItem(tr("1 MIN"), 1);
@@ -303,7 +304,7 @@ void NewsCommandBar::build_command_row(QVBoxLayout* root) {
     // Sources button — opens the RSS feed manager dialog
     sources_btn_ = new QPushButton(tr("SRC"), row);
     sources_btn_->setObjectName("newsCommandBarSources");
-    sources_btn_->setFixedHeight(20);
+    sources_btn_->setFixedHeight(fincept::ui::scaled_px(20));
     sources_btn_->setCursor(Qt::PointingHandCursor);
     sources_btn_->setToolTip(tr("Manage RSS feed sources"));
     hl->addWidget(sources_btn_);
@@ -312,7 +313,7 @@ void NewsCommandBar::build_command_row(QVBoxLayout* root) {
     // Refresh button
     refresh_btn_ = new QPushButton(tr("REFRESH"), row);
     refresh_btn_->setObjectName("newsCommandBarRefresh");
-    refresh_btn_->setFixedHeight(20);
+    refresh_btn_->setFixedHeight(fincept::ui::scaled_px(20));
     refresh_btn_->setAccessibleName(tr("Refresh news feed"));
     hl->addWidget(refresh_btn_);
     connect(refresh_btn_, &QPushButton::clicked, this, &NewsCommandBar::refresh_clicked);
@@ -347,7 +348,7 @@ void NewsCommandBar::build_command_row(QVBoxLayout* root) {
 void NewsCommandBar::build_intel_row(QVBoxLayout* root) {
     auto* row = new QWidget(this);
     row->setObjectName("newsIntelStrip");
-    row->setFixedHeight(26);
+    row->setFixedHeight(fincept::ui::scaled_px(26));
 
     auto* hl = new QHBoxLayout(row);
     hl->setContentsMargins(6, 0, 6, 0);
@@ -392,7 +393,7 @@ void NewsCommandBar::build_intel_row(QVBoxLayout* root) {
     sent_layout->addWidget(sentiment_caption_);
 
     auto* bar_frame = new QWidget(sent_container);
-    bar_frame->setFixedSize(50, 6);
+    bar_frame->setFixedSize(fincept::ui::scaled_px(50), fincept::ui::scaled_px(6));
     auto* bar_layout = new QHBoxLayout(bar_frame);
     bar_layout->setContentsMargins(0, 0, 0, 0);
     bar_layout->setSpacing(1);
@@ -438,11 +439,11 @@ void NewsCommandBar::build_intel_row(QVBoxLayout* root) {
     // NewsService WebSocket state and toggles connect/disconnect on click.
     live_badge_ = new QPushButton(tr("OFFLINE"), row);
     live_badge_->setObjectName("newsLiveBadge");
-    live_badge_->setFixedHeight(20);
+    live_badge_->setFixedHeight(fincept::ui::scaled_px(20));
     live_badge_->setCursor(Qt::PointingHandCursor);
     live_badge_->setToolTip(tr("Live feed status — click to toggle WebSocket connection"));
     live_badge_->setStyleSheet("color:#94a3b8; background:transparent; border:1px solid #94a3b8;"
-                               " padding:0 6px; font-weight:700; font-size:10px;");
+                               " padding:0 6px; font-weight:700; font-size:" + fincept::ui::fs(10) + ";");
     hl->addWidget(live_badge_);
     connect(live_badge_, &QPushButton::clicked, this, &NewsCommandBar::live_toggle_clicked);
 
@@ -452,7 +453,7 @@ void NewsCommandBar::build_intel_row(QVBoxLayout* root) {
 QPushButton* NewsCommandBar::make_pill(const QString& text, const QString& value, QHBoxLayout* layout) {
     auto* btn = new QPushButton(text, this);
     btn->setObjectName("newsCommandBarPill");
-    btn->setFixedHeight(18);
+    btn->setFixedHeight(fincept::ui::scaled_px(18));
     btn->setCursor(Qt::PointingHandCursor);
     // Carry the logical value (e.g. "RELEVANCE" for the "REL" pill) as a
     // property so update_pill_group can match on intent rather than the
@@ -616,11 +617,11 @@ void NewsCommandBar::set_live_state(bool connected) {
     if (connected) {
         live_badge_->setText(tr("● LIVE"));
         live_badge_->setStyleSheet("color:#16a34a; background:transparent; border:1px solid #16a34a;"
-                                   " padding:0 6px; font-weight:700; font-size:10px;");
+                                   " padding:0 6px; font-weight:700; font-size:" + fincept::ui::fs(10) + ";");
     } else {
         live_badge_->setText(tr("OFFLINE"));
         live_badge_->setStyleSheet("color:#94a3b8; background:transparent; border:1px solid #94a3b8;"
-                                   " padding:0 6px; font-weight:700; font-size:10px;");
+                                   " padding:0 6px; font-weight:700; font-size:" + fincept::ui::fs(10) + ";");
     }
 }
 

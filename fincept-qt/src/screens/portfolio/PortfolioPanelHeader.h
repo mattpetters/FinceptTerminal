@@ -30,7 +30,7 @@ inline PanelHeaderResult make_panel_header(const QString& title_text, QWidget* p
     PanelHeaderResult r;
 
     r.header = new QWidget(parent);
-    r.header->setFixedHeight(30);
+    r.header->setFixedHeight(fincept::ui::scaled_px(30));
     r.header->setObjectName("pfPanelHeader");
     r.header->setStyleSheet(QString("#pfPanelHeader { background:%1; border-bottom:1px solid %2; }")
                                 .arg(ui::colors::BG_SURFACE(), ui::colors::BORDER_DIM()));
@@ -47,7 +47,7 @@ inline PanelHeaderResult make_panel_header(const QString& title_text, QWidget* p
 
     // Title — 11px / 700 / 1.2px tracking.
     r.title_label = new QLabel(title_text, r.header);
-    r.title_label->setStyleSheet(QString("color:%1; font-size:11px; font-weight:700;"
+    r.title_label->setStyleSheet(QString("color:%1; font-size:" + fincept::ui::fs(11) + "; font-weight:700;"
                                          "  letter-spacing:1.2px; background:transparent;")
                                      .arg(ui::colors::TEXT_PRIMARY()));
     hl->addWidget(r.title_label);

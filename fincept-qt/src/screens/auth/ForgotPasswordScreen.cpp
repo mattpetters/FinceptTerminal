@@ -24,7 +24,7 @@ static QString input_style() {
     return QString("QLineEdit {"
                    "  background: %1; color: %2;"
                    "  border: 1px solid %3;"
-                   "  padding: 6px 10px; font-size: 15px;"
+                   "  padding:" + fincept::ui::pxs(6) + " " + fincept::ui::pxs(10) + "; font-size:" + fincept::ui::fs(15) + ";"
                    "  font-family: 'Consolas','Courier New',monospace;"
                    "  selection-background-color: %4; selection-color: %5;"
                    "}"
@@ -38,7 +38,7 @@ static QString btn_primary() {
     return QString("QPushButton {"
                    "  background: rgba(217,119,6,0.1); color: %1;"
                    "  border: 1px solid %2;"
-                   "  padding: 0 16px; font-size: 14px; font-weight: 700;"
+                   "  padding: 0 16px; font-size:" + fincept::ui::fs(14) + "; font-weight: 700;"
                    "  font-family: 'Consolas','Courier New',monospace;"
                    "}"
                    "QPushButton:hover { background: %1; color: %3; }"
@@ -50,7 +50,7 @@ static QString btn_primary() {
 static QString link_style() {
     return QString("QPushButton {"
                    "  color: %1; background: transparent; border: none;"
-                   "  font-size: 13px; font-weight: 400;"
+                   "  font-size:" + fincept::ui::fs(13) + "; font-weight: 400;"
                    "  font-family: 'Consolas','Courier New',monospace;"
                    "}"
                    "QPushButton:hover { color: %2; }")
@@ -58,14 +58,14 @@ static QString link_style() {
 }
 
 static QString label_style() {
-    return QString("color: %1; font-size: 13px; font-weight: 700;"
+    return QString("color: %1; font-size:" + fincept::ui::fs(13) + "; font-weight: 700;"
                    "background: transparent; letter-spacing: 0.5px;"
                    "font-family: 'Consolas','Courier New',monospace;")
         .arg(ui::colors::TEXT_SECONDARY());
 }
 
 static QString muted_style() {
-    return QString("color: %1; font-size: 13px; background: transparent;"
+    return QString("color: %1; font-size:" + fincept::ui::fs(13) + "; background: transparent;"
                    "font-family: 'Consolas','Courier New',monospace;")
         .arg(ui::colors::TEXT_TERTIARY());
 }
@@ -95,8 +95,8 @@ ForgotPasswordScreen::ForgotPasswordScreen(QWidget* parent) : QWidget(parent) {
     root->addLayout(overlay, 1);
 
     pages_ = new QStackedWidget;
-    pages_->setMinimumWidth(480);
-    pages_->setMaximumWidth(620);
+    pages_->setMinimumWidth(fincept::ui::scaled_px(480));
+    pages_->setMaximumWidth(fincept::ui::scaled_px(620));
     pages_->setStyleSheet("background: transparent;");
 
     build_email_page();
@@ -196,22 +196,22 @@ void ForgotPasswordScreen::build_email_page() {
 
     // Header
     auto* header = new QWidget(this);
-    header->setFixedHeight(38);
+    header->setFixedHeight(fincept::ui::scaled_px(38));
     header->setStyleSheet(QString("background: %1; border: none;").arg(ui::colors::BG_RAISED()));
     auto* hl = new QHBoxLayout(header);
     hl->setContentsMargins(14, 0, 14, 0);
 
     auto* back = new QPushButton(QStringLiteral("<"));
-    back->setFixedSize(24, 24);
+    back->setFixedSize(fincept::ui::scaled_px(24), fincept::ui::scaled_px(24));
     back->setStyleSheet(QString("QPushButton { color: %1; background: transparent; border: none;"
-                                "  font-size: 16px; font-family: 'Consolas','Courier New',monospace; }"
+                                "  font-size:" + fincept::ui::fs(16) + "; font-family: 'Consolas','Courier New',monospace; }"
                                 "QPushButton:hover { color: %2; }")
                             .arg(ui::colors::TEXT_SECONDARY(), ui::colors::TEXT_PRIMARY()));
     connect(back, &QPushButton::clicked, this, &ForgotPasswordScreen::navigate_login);
     hl->addWidget(back);
 
     email_title_ = new QLabel;
-    email_title_->setStyleSheet(QString("color: %1; font-size: 14px; font-weight: 700;"
+    email_title_->setStyleSheet(QString("color: %1; font-size:" + fincept::ui::fs(14) + "; font-weight: 700;"
                                         "background: transparent; letter-spacing: 1px;"
                                         "font-family: 'Consolas','Courier New',monospace;")
                                     .arg(ui::colors::AMBER()));
@@ -231,22 +231,22 @@ void ForgotPasswordScreen::build_email_page() {
     vl->addWidget(email_lbl_);
 
     email_input_ = new QLineEdit;
-    email_input_->setFixedHeight(34);
+    email_input_->setFixedHeight(fincept::ui::scaled_px(34));
     email_input_->setStyleSheet(input_style());
     vl->addWidget(email_input_);
 
     error_label_ = new QLabel;
     error_label_->setWordWrap(true);
-    error_label_->setStyleSheet(QString("color: %1; font-size: 13px;"
+    error_label_->setStyleSheet(QString("color: %1; font-size:" + fincept::ui::fs(13) + ";"
                                         "background: rgba(220,38,38,0.08);"
-                                        "border: 1px solid #7f1d1d; padding: 6px 8px;"
+                                        "border: 1px solid #7f1d1d; padding:" + fincept::ui::pxs(6) + " " + fincept::ui::pxs(8) + ";"
                                         "font-family: 'Consolas','Courier New',monospace;")
                                     .arg(ui::colors::NEGATIVE()));
     error_label_->hide();
     vl->addWidget(error_label_);
 
     send_btn_ = new QPushButton;
-    send_btn_->setFixedHeight(32);
+    send_btn_->setFixedHeight(fincept::ui::scaled_px(32));
     send_btn_->setStyleSheet(btn_primary());
     connect(send_btn_, &QPushButton::clicked, this, &ForgotPasswordScreen::on_send_code);
     connect(email_input_, &QLineEdit::returnPressed, this, &ForgotPasswordScreen::on_send_code);
@@ -283,13 +283,13 @@ void ForgotPasswordScreen::build_otp_sent_page() {
     vl->setSpacing(10);
 
     auto* header = new QWidget(this);
-    header->setFixedHeight(38);
+    header->setFixedHeight(fincept::ui::scaled_px(38));
     header->setStyleSheet(QString("background: %1; border: none;").arg(ui::colors::BG_RAISED()));
     auto* hl = new QHBoxLayout(header);
     hl->setContentsMargins(14, 0, 14, 0);
 
     sent_title_ = new QLabel;
-    sent_title_->setStyleSheet(QString("color: %1; font-size: 14px; font-weight: 700;"
+    sent_title_->setStyleSheet(QString("color: %1; font-size:" + fincept::ui::fs(14) + "; font-weight: 700;"
                                        "background: transparent; letter-spacing: 1px;"
                                        "font-family: 'Consolas','Courier New',monospace;")
                                    .arg(ui::colors::AMBER()));
@@ -305,7 +305,7 @@ void ForgotPasswordScreen::build_otp_sent_page() {
     vl->addWidget(make_separator());
 
     sent_continue_btn_ = new QPushButton;
-    sent_continue_btn_->setFixedHeight(32);
+    sent_continue_btn_->setFixedHeight(fincept::ui::scaled_px(32));
     sent_continue_btn_->setStyleSheet(btn_primary());
     connect(sent_continue_btn_, &QPushButton::clicked, this, [this]() { pages_->setCurrentIndex(2); });
     vl->addWidget(sent_continue_btn_);
@@ -320,7 +320,7 @@ void ForgotPasswordScreen::build_otp_sent_page() {
     sent_status_ = new QLabel;
     sent_status_->setWordWrap(true);
     sent_status_->setAlignment(Qt::AlignCenter);
-    sent_status_->setStyleSheet(QString("color: %1; font-size: 12px; background: transparent;"
+    sent_status_->setStyleSheet(QString("color: %1; font-size:" + fincept::ui::fs(12) + "; background: transparent;"
                                         "font-family: 'Consolas','Courier New',monospace;")
                                     .arg(ui::colors::POSITIVE()));
     vl->addWidget(sent_status_);
@@ -345,13 +345,13 @@ void ForgotPasswordScreen::build_reset_page() {
     vl->setSpacing(10);
 
     auto* header = new QWidget(this);
-    header->setFixedHeight(38);
+    header->setFixedHeight(fincept::ui::scaled_px(38));
     header->setStyleSheet(QString("background: %1; border: none;").arg(ui::colors::BG_RAISED()));
     auto* hl = new QHBoxLayout(header);
     hl->setContentsMargins(14, 0, 14, 0);
 
     reset_title_ = new QLabel;
-    reset_title_->setStyleSheet(QString("color: %1; font-size: 14px; font-weight: 700;"
+    reset_title_->setStyleSheet(QString("color: %1; font-size:" + fincept::ui::fs(14) + "; font-weight: 700;"
                                         "background: transparent; letter-spacing: 1px;"
                                         "font-family: 'Consolas','Courier New',monospace;")
                                     .arg(ui::colors::AMBER()));
@@ -366,7 +366,7 @@ void ForgotPasswordScreen::build_reset_page() {
         label_out->setStyleSheet(label_style());
         vl->addWidget(label_out);
         auto* input = new QLineEdit;
-        input->setFixedHeight(34);
+        input->setFixedHeight(fincept::ui::scaled_px(34));
         input->setStyleSheet(input_style());
         if (is_password)
             input->setEchoMode(QLineEdit::Password);
@@ -380,9 +380,9 @@ void ForgotPasswordScreen::build_reset_page() {
 
     reset_error_ = new QLabel;
     reset_error_->setWordWrap(true);
-    reset_error_->setStyleSheet(QString("color: %1; font-size: 13px;"
+    reset_error_->setStyleSheet(QString("color: %1; font-size:" + fincept::ui::fs(13) + ";"
                                         "background: rgba(220,38,38,0.08);"
-                                        "border: 1px solid #7f1d1d; padding: 6px 8px;"
+                                        "border: 1px solid #7f1d1d; padding:" + fincept::ui::pxs(6) + " " + fincept::ui::pxs(8) + ";"
                                         "font-family: 'Consolas','Courier New',monospace;")
                                     .arg(ui::colors::NEGATIVE()));
     reset_error_->hide();
@@ -397,7 +397,7 @@ void ForgotPasswordScreen::build_reset_page() {
     });
 
     reset_btn_ = new QPushButton;
-    reset_btn_->setFixedHeight(32);
+    reset_btn_->setFixedHeight(fincept::ui::scaled_px(32));
     reset_btn_->setStyleSheet(btn_primary());
     connect(reset_btn_, &QPushButton::clicked, this, &ForgotPasswordScreen::on_reset_password);
     vl->addWidget(reset_btn_);
@@ -437,13 +437,13 @@ void ForgotPasswordScreen::build_success_page() {
     vl->setAlignment(Qt::AlignCenter);
 
     auto* header = new QWidget(this);
-    header->setFixedHeight(38);
+    header->setFixedHeight(fincept::ui::scaled_px(38));
     header->setStyleSheet(QString("background: %1; border: none;").arg(ui::colors::BG_RAISED()));
     auto* hl = new QHBoxLayout(header);
     hl->setContentsMargins(14, 0, 14, 0);
 
     success_title_ = new QLabel;
-    success_title_->setStyleSheet(QString("color: %1; font-size: 14px; font-weight: 700;"
+    success_title_->setStyleSheet(QString("color: %1; font-size:" + fincept::ui::fs(14) + "; font-weight: 700;"
                                           "background: transparent; letter-spacing: 1px;"
                                           "font-family: 'Consolas','Courier New',monospace;")
                                       .arg(ui::colors::POSITIVE()));
@@ -451,7 +451,7 @@ void ForgotPasswordScreen::build_success_page() {
     hl->addStretch();
 
     success_status_ = new QLabel;
-    success_status_->setStyleSheet(QString("color: %1; font-size: 12px; font-weight: 700;"
+    success_status_->setStyleSheet(QString("color: %1; font-size:" + fincept::ui::fs(12) + "; font-weight: 700;"
                                            "background: transparent; letter-spacing: 0.5px;"
                                            "font-family: 'Consolas','Courier New',monospace;")
                                        .arg(ui::colors::POSITIVE()));
@@ -467,7 +467,7 @@ void ForgotPasswordScreen::build_success_page() {
     vl->addWidget(make_separator());
 
     success_continue_btn_ = new QPushButton;
-    success_continue_btn_->setFixedHeight(32);
+    success_continue_btn_->setFixedHeight(fincept::ui::scaled_px(32));
     success_continue_btn_->setStyleSheet(btn_primary());
     connect(success_continue_btn_, &QPushButton::clicked, this, [this]() {
         pages_->setCurrentIndex(0);

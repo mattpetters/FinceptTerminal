@@ -18,7 +18,6 @@
 namespace fincept::screens {
 namespace {
 static constexpr const char* kGovDataFranceScript = "french_gov_api.py";
-static constexpr const char* kGovDataFranceColor = "#2563EB";
 } // namespace
 
 using namespace fincept::ui;
@@ -26,13 +25,13 @@ using namespace fincept::ui;
 // ── Constructor ───────────────────────────────────────────────────────────────
 
 GovDataFrancePanel::GovDataFrancePanel(QWidget* parent) : QWidget(parent) {
-    setStyleSheet(make_gov_panel_style(kGovDataFranceColor));
+    setStyleSheet(make_gov_panel_style(fincept::ui::colors::INFO()));
     build_ui();
     retranslateUi();
     connect(&services::GovDataService::instance(), &services::GovDataService::result_ready, this,
             &GovDataFrancePanel::on_result);
     connect(&ui::ThemeManager::instance(), &ui::ThemeManager::theme_changed, this,
-            [this]() { setStyleSheet(make_gov_panel_style(kGovDataFranceColor)); });
+            [this]() { setStyleSheet(make_gov_panel_style(fincept::ui::colors::INFO())); });
 }
 
 void GovDataFrancePanel::changeEvent(QEvent* event) {
@@ -54,7 +53,7 @@ void GovDataFrancePanel::build_ui() {
     // Breadcrumb bar
     breadcrumb_ = new QWidget(this);
     breadcrumb_->setObjectName("govBreadcrumb");
-    breadcrumb_->setFixedHeight(24);
+    breadcrumb_->setFixedHeight(fincept::ui::scaled_px(24));
     auto* bcl = new QHBoxLayout(breadcrumb_);
     bcl->setContentsMargins(14, 0, 14, 0);
     bcl->setSpacing(4);
@@ -77,9 +76,9 @@ void GovDataFrancePanel::build_ui() {
     services_table_->horizontalHeader()->setSectionResizeMode(1, QHeaderView::Fixed);
     services_table_->horizontalHeader()->setSectionResizeMode(2, QHeaderView::Fixed);
     services_table_->horizontalHeader()->setSectionResizeMode(3, QHeaderView::Fixed);
-    services_table_->setColumnWidth(1, 80);
-    services_table_->setColumnWidth(2, 90);
-    services_table_->setColumnWidth(3, 100);
+    services_table_->setColumnWidth(1, fincept::ui::scaled_px(80));
+    services_table_->setColumnWidth(2, fincept::ui::scaled_px(90));
+    services_table_->setColumnWidth(3, fincept::ui::scaled_px(100));
     configure_table(services_table_);
     content_stack_->addWidget(services_table_); // index 0
 
@@ -91,10 +90,10 @@ void GovDataFrancePanel::build_ui() {
     datasets_table_->horizontalHeader()->setSectionResizeMode(2, QHeaderView::Fixed);
     datasets_table_->horizontalHeader()->setSectionResizeMode(3, QHeaderView::Fixed);
     datasets_table_->horizontalHeader()->setSectionResizeMode(4, QHeaderView::Fixed);
-    datasets_table_->setColumnWidth(1, 150);
-    datasets_table_->setColumnWidth(2, 130);
-    datasets_table_->setColumnWidth(3, 55);
-    datasets_table_->setColumnWidth(4, 100);
+    datasets_table_->setColumnWidth(1, fincept::ui::scaled_px(150));
+    datasets_table_->setColumnWidth(2, fincept::ui::scaled_px(130));
+    datasets_table_->setColumnWidth(3, fincept::ui::scaled_px(55));
+    datasets_table_->setColumnWidth(4, fincept::ui::scaled_px(100));
     configure_table(datasets_table_);
     connect(datasets_table_, &QTableWidget::cellDoubleClicked, this,
             &GovDataFrancePanel::on_dataset_row_double_clicked);
@@ -109,11 +108,11 @@ void GovDataFrancePanel::build_ui() {
     geo_table_->horizontalHeader()->setSectionResizeMode(3, QHeaderView::Fixed);
     geo_table_->horizontalHeader()->setSectionResizeMode(4, QHeaderView::Fixed);
     geo_table_->horizontalHeader()->setSectionResizeMode(5, QHeaderView::Fixed);
-    geo_table_->setColumnWidth(1, 70);
-    geo_table_->setColumnWidth(2, 110);
-    geo_table_->setColumnWidth(3, 55);
-    geo_table_->setColumnWidth(4, 65);
-    geo_table_->setColumnWidth(5, 95);
+    geo_table_->setColumnWidth(1, fincept::ui::scaled_px(70));
+    geo_table_->setColumnWidth(2, fincept::ui::scaled_px(110));
+    geo_table_->setColumnWidth(3, fincept::ui::scaled_px(55));
+    geo_table_->setColumnWidth(4, fincept::ui::scaled_px(65));
+    geo_table_->setColumnWidth(5, fincept::ui::scaled_px(95));
     configure_table(geo_table_);
     content_stack_->addWidget(geo_table_); // index 2
 
@@ -122,7 +121,7 @@ void GovDataFrancePanel::build_ui() {
     resources_table_->setColumnCount(2);
     resources_table_->horizontalHeader()->setSectionResizeMode(0, QHeaderView::Stretch);
     resources_table_->horizontalHeader()->setSectionResizeMode(1, QHeaderView::Fixed);
-    resources_table_->setColumnWidth(1, 120);
+    resources_table_->setColumnWidth(1, fincept::ui::scaled_px(120));
     configure_table(resources_table_);
     content_stack_->addWidget(resources_table_); // index 3
 
@@ -144,7 +143,7 @@ void GovDataFrancePanel::build_ui() {
 QWidget* GovDataFrancePanel::build_toolbar() {
     auto* bar = new QWidget(this);
     bar->setObjectName("govPanelToolbar");
-    bar->setFixedHeight(36);
+    bar->setFixedHeight(fincept::ui::scaled_px(36));
 
     auto* hl = new QHBoxLayout(bar);
     hl->setContentsMargins(10, 0, 10, 0);
@@ -186,8 +185,8 @@ QWidget* GovDataFrancePanel::build_toolbar() {
     // Search input — placeholder set in retranslateUi/on_tab_changed.
     search_input_ = new QLineEdit;
     search_input_->setObjectName("govSearch");
-    search_input_->setFixedWidth(210);
-    search_input_->setFixedHeight(26);
+    search_input_->setFixedWidth(fincept::ui::scaled_px(210));
+    search_input_->setFixedHeight(fincept::ui::scaled_px(26));
     connect(search_input_, &QLineEdit::returnPressed, this, &GovDataFrancePanel::on_fetch);
     hl->addWidget(search_input_);
 
@@ -425,7 +424,7 @@ void GovDataFrancePanel::populate_services(const QJsonArray& json) {
             name = obj["name"].toString();
 
         auto* name_item = new QTableWidgetItem(name);
-        name_item->setForeground(QColor(kGovDataFranceColor));
+        name_item->setForeground(QColor(fincept::ui::colors::INFO()));
         // Full description as tooltip (may be in French)
         QString desc = obj["description"].toString();
         if (!desc.isEmpty())
@@ -489,7 +488,7 @@ void GovDataFrancePanel::populate_datasets(const QJsonArray& json) {
         int num_res = obj["num_resources"].toInt(0);
         auto* res_item = new QTableWidgetItem(QString::number(num_res));
         res_item->setTextAlignment(Qt::AlignCenter);
-        res_item->setForeground(QColor(kGovDataFranceColor));
+        res_item->setForeground(QColor(fincept::ui::colors::INFO()));
         datasets_table_->setItem(i, 3, res_item);
 
         QString modified = obj["metadata_modified"].toString();
@@ -509,7 +508,7 @@ void GovDataFrancePanel::populate_geo(const QJsonArray& json) {
         const auto obj = json[i].toObject();
 
         auto* name_item = new QTableWidgetItem(obj["name"].toString());
-        name_item->setForeground(QColor(kGovDataFranceColor));
+        name_item->setForeground(QColor(fincept::ui::colors::INFO()));
         geo_table_->setItem(i, 0, name_item);
 
         geo_table_->setItem(i, 1, new QTableWidgetItem(obj["code"].toString()));
@@ -544,7 +543,7 @@ void GovDataFrancePanel::populate_resources(const QJsonArray& json) {
 
         // Schema rows: name = column name, format = type
         auto* col_item = new QTableWidgetItem(obj["name"].toString());
-        col_item->setForeground(QColor(kGovDataFranceColor));
+        col_item->setForeground(QColor(fincept::ui::colors::INFO()));
         resources_table_->setItem(i, 0, col_item);
 
         QString type = obj["format"].toString();
@@ -560,14 +559,14 @@ void GovDataFrancePanel::populate_resources(const QJsonArray& json) {
 // ── Status helpers ────────────────────────────────────────────────────────────
 
 void GovDataFrancePanel::show_loading(const QString& message) {
-    status_label_->setStyleSheet(QString("color:%1; font-size:13px; background:transparent;").arg(kGovDataFranceColor));
+    status_label_->setStyleSheet(QString("color:%1; font-size:" + fincept::ui::fs(13) + "; background:transparent;").arg(fincept::ui::colors::INFO()));
     status_label_->setText(message);
     content_stack_->setCurrentIndex(Status);
 }
 
 void GovDataFrancePanel::show_error(const QString& message) {
     status_label_->setStyleSheet(
-        QString("color:%1; font-size:12px; background:transparent;").arg(ui::colors::NEGATIVE()));
+        QString("color:%1; font-size:" + fincept::ui::fs(12) + "; background:transparent;").arg(ui::colors::NEGATIVE()));
     status_label_->setText(tr("Error: %1").arg(message));
     content_stack_->setCurrentIndex(Status);
     LOG_ERROR("GovFrance", message);
@@ -575,8 +574,8 @@ void GovDataFrancePanel::show_error(const QString& message) {
 
 void GovDataFrancePanel::show_status(const QString& message, bool is_error) {
     status_label_->setStyleSheet(
-        is_error ? QString("color:%1; font-size:12px; background:transparent;").arg(ui::colors::NEGATIVE())
-                 : QString("color:%1; font-size:12px; background:transparent;").arg(ui::colors::TEXT_SECONDARY()));
+        is_error ? QString("color:%1; font-size:" + fincept::ui::fs(12) + "; background:transparent;").arg(ui::colors::NEGATIVE())
+                 : QString("color:%1; font-size:" + fincept::ui::fs(12) + "; background:transparent;").arg(ui::colors::TEXT_SECONDARY()));
     status_label_->setText(message);
     content_stack_->setCurrentIndex(Status);
 }

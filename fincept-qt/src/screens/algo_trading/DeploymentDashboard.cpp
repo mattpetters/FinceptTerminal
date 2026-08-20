@@ -32,7 +32,7 @@ inline QString kSectionLabel() {
     return QString("color: %1; font-size: %2px; font-weight: 700; letter-spacing: 0.5px; %3"
                    " background: transparent; border: none;")
         .arg(fincept::ui::colors::AMBER())
-        .arg(fincept::ui::fonts::TINY)
+        .arg(fincept::ui::fonts::TINY())
         .arg(kMonoFont());
 }
 
@@ -110,7 +110,7 @@ static QWidget* build_stat_card(const QString& label, const QString& value, cons
     auto* card = new QWidget(parent);
     card->setStyleSheet(QString("background: %1; border: 1px solid %2;")
                             .arg(fincept::ui::colors::BG_SURFACE(), fincept::ui::colors::BORDER_DIM()));
-    card->setMinimumHeight(64);
+    card->setMinimumHeight(fincept::ui::scaled_px(64));
 
     auto* vl = new QVBoxLayout(card);
     vl->setContentsMargins(12, 8, 12, 8);
@@ -120,7 +120,7 @@ static QWidget* build_stat_card(const QString& label, const QString& value, cons
     lbl->setStyleSheet(QString("color: %1; font-size: %2px; font-weight: 700; letter-spacing: 0.5px; %3"
                                " background: transparent; border: none;")
                            .arg(fincept::ui::colors::TEXT_TERTIARY())
-                           .arg(fincept::ui::fonts::TINY)
+                           .arg(fincept::ui::fonts::TINY())
                            .arg(kMonoFont()));
     vl->addWidget(lbl);
 
@@ -128,7 +128,7 @@ static QWidget* build_stat_card(const QString& label, const QString& value, cons
     val_lbl->setStyleSheet(QString("color: %1; font-size: %2px; font-weight: 700; %3"
                                    " background: transparent; border: none;")
                                .arg(color)
-                               .arg(fincept::ui::fonts::TITLE)
+                               .arg(fincept::ui::fonts::TITLE())
                                .arg(kMonoFont()));
     vl->addWidget(val_lbl);
 
@@ -157,7 +157,7 @@ QWidget* DeploymentDashboard::build_deployment_card(const AlgoDeployment& d, QWi
     name_lbl->setStyleSheet(QString("color: %1; font-size: %2px; font-weight: 700; %3"
                                     " background: transparent; border: none;")
                                 .arg(fincept::ui::colors::AMBER())
-                                .arg(fincept::ui::fonts::DATA)
+                                .arg(fincept::ui::fonts::DATA())
                                 .arg(kMonoFont()));
     top->addWidget(name_lbl);
 
@@ -165,16 +165,16 @@ QWidget* DeploymentDashboard::build_deployment_card(const AlgoDeployment& d, QWi
     sym_lbl->setStyleSheet(QString("color: %1; font-size: %2px; font-weight: 700; %3"
                                    " background: transparent; border: none;")
                                .arg(fincept::ui::colors::TEXT_PRIMARY())
-                               .arg(fincept::ui::fonts::DATA)
+                               .arg(fincept::ui::fonts::DATA())
                                .arg(kMonoFont()));
     top->addWidget(sym_lbl);
 
     auto* tf_lbl = new QLabel(d.timeframe.toUpper(), card);
     tf_lbl->setStyleSheet(QString("color: %1; font-size: %2px; %3"
-                                  " padding: 2px 6px; background: rgba(8,145,178,0.08);"
+                                  " padding:2px " + fincept::ui::pxs(6) + "; background: rgba(8,145,178,0.08);"
                                   " border: 1px solid rgba(8,145,178,0.25);")
                               .arg(fincept::ui::colors::CYAN())
-                              .arg(fincept::ui::fonts::TINY)
+                              .arg(fincept::ui::fonts::TINY())
                               .arg(kMonoFont()));
     top->addWidget(tf_lbl);
 
@@ -182,10 +182,10 @@ QWidget* DeploymentDashboard::build_deployment_card(const AlgoDeployment& d, QWi
     bool is_paper = (d.mode == "paper");
     auto* mode_badge = new QLabel(d.mode.toUpper(), card);
     mode_badge->setStyleSheet(QString("color: %1; font-size: %2px; font-weight: 700; %3"
-                                      " padding: 2px 6px; background: rgba(%4,0.08);"
+                                      " padding:2px " + fincept::ui::pxs(6) + "; background: rgba(%4,0.08);"
                                       " border: 1px solid rgba(%4,0.25);")
                                   .arg(is_paper ? fincept::ui::colors::POSITIVE() : fincept::ui::colors::AMBER())
-                                  .arg(fincept::ui::fonts::TINY)
+                                  .arg(fincept::ui::fonts::TINY())
                                   .arg(kMonoFont())
                                   .arg(is_paper ? "22,163,74" : "217,119,6"));
     top->addWidget(mode_badge);
@@ -201,10 +201,10 @@ QWidget* DeploymentDashboard::build_deployment_card(const AlgoDeployment& d, QWi
                        card);
         const QString clr = connected ? fincept::ui::colors::POSITIVE() : fincept::ui::colors::NEGATIVE();
         broker_badge->setStyleSheet(QString("color: %1; font-size: %2px; font-weight: 700; %3"
-                                            " padding: 2px 6px; background: transparent;"
+                                            " padding:2px " + fincept::ui::pxs(6) + "; background: transparent;"
                                             " border: 1px solid %1;")
                                         .arg(clr)
-                                        .arg(fincept::ui::fonts::TINY)
+                                        .arg(fincept::ui::fonts::TINY())
                                         .arg(kMonoFont()));
         broker_badge->setToolTip(connected
                                      ? tr("Broker connected — sourcing live quotes")
@@ -216,10 +216,10 @@ QWidget* DeploymentDashboard::build_deployment_card(const AlgoDeployment& d, QWi
     bool is_sell = (d.entry_side == "SELL");
     auto* side_badge = new QLabel(d.entry_side.isEmpty() ? "BUY" : d.entry_side, card);
     side_badge->setStyleSheet(QString("color: %1; font-size: %2px; font-weight: 700; %3"
-                                      " padding: 2px 6px; background: rgba(%4,0.08);"
+                                      " padding:2px " + fincept::ui::pxs(6) + "; background: rgba(%4,0.08);"
                                       " border: 1px solid rgba(%4,0.25);")
                                   .arg(is_sell ? fincept::ui::colors::NEGATIVE() : fincept::ui::colors::POSITIVE())
-                                  .arg(fincept::ui::fonts::TINY)
+                                  .arg(fincept::ui::fonts::TINY())
                                   .arg(kMonoFont())
                                   .arg(is_sell ? "220,38,38" : "22,163,74"));
     top->addWidget(side_badge);
@@ -233,10 +233,10 @@ QWidget* DeploymentDashboard::build_deployment_card(const AlgoDeployment& d, QWi
         status_dot = "● ";
     auto* status_badge = new QLabel(status_dot + d.status.toUpper(), card);
     status_badge->setStyleSheet(QString("color: %1; font-size: %2px; font-weight: 700; %3"
-                                        " padding: 2px 8px; background: rgba(%4,%5,%6,0.08);"
+                                        " padding:2px " + fincept::ui::pxs(8) + "; background: rgba(%4,%5,%6,0.08);"
                                         " border: 1px solid rgba(%4,%5,%6,0.25);")
                                     .arg(status_clr.name())
-                                    .arg(fincept::ui::fonts::TINY)
+                                    .arg(fincept::ui::fonts::TINY())
                                     .arg(kMonoFont())
                                     .arg(status_clr.red())
                                     .arg(status_clr.green())
@@ -254,7 +254,7 @@ QWidget* DeploymentDashboard::build_deployment_card(const AlgoDeployment& d, QWi
     h.updated = new QLabel(tr("waiting for data…"), card);
     h.updated->setStyleSheet(QString("color: %1; font-size: %2px; %3 background: transparent; border: none;")
                                  .arg(fincept::ui::colors::TEXT_TERTIARY())
-                                 .arg(fincept::ui::fonts::TINY)
+                                 .arg(fincept::ui::fonts::TINY())
                                  .arg(kMonoFont()));
     vl->addWidget(h.updated);
 
@@ -271,7 +271,7 @@ QWidget* DeploymentDashboard::build_deployment_card(const AlgoDeployment& d, QWi
         auto* lbl = new QLabel(label, w);
         lbl->setStyleSheet(QString("color: %1; font-size: %2px; %3 background: transparent; border: none;")
                                .arg(fincept::ui::colors::TEXT_TERTIARY())
-                               .arg(fincept::ui::fonts::TINY)
+                               .arg(fincept::ui::fonts::TINY())
                                .arg(kMonoFont()));
         auto* val = new QLabel(value, w);
         val->setStyleSheet(QString("color: %1; font-size: %2px; font-weight: 700; %3"
@@ -291,17 +291,17 @@ QWidget* DeploymentDashboard::build_deployment_card(const AlgoDeployment& d, QWi
 
     add_metric(tr("LTP"),
                d.current_price > 0 ? QString("%1%2").arg(cs).arg(d.current_price, 0, 'f', 2) : QStringLiteral("—"),
-               fincept::ui::colors::CYAN, fincept::ui::fonts::TITLE, &h.ltp);
+               fincept::ui::colors::CYAN, fincept::ui::fonts::TITLE(), &h.ltp);
     add_metric(tr("P&L"), QString("%1%2%3").arg(total_pnl >= 0 ? "+" : "-", cs).arg(std::abs(total_pnl), 0, 'f', 2),
                total_pnl >= 0 ? fincept::ui::colors::POSITIVE : fincept::ui::colors::NEGATIVE,
-               fincept::ui::fonts::TITLE, &h.pnl);
+               fincept::ui::fonts::TITLE(), &h.pnl);
     add_metric(tr("WIN RATE"), QString("%1%").arg(d.win_rate, 0, 'f', 1), fincept::ui::colors::TEXT_PRIMARY,
-               fincept::ui::fonts::SMALL, nullptr);
-    add_metric(tr("POSITION"), tr("FLAT"), fincept::ui::colors::TEXT_TERTIARY, fincept::ui::fonts::SMALL, &h.position);
+               fincept::ui::fonts::SMALL(), nullptr);
+    add_metric(tr("POSITION"), tr("FLAT"), fincept::ui::colors::TEXT_TERTIARY, fincept::ui::fonts::SMALL(), &h.position);
     add_metric(tr("TRADES"), QString::number(d.total_trades), fincept::ui::colors::TEXT_PRIMARY,
-               fincept::ui::fonts::SMALL, &h.trades);
+               fincept::ui::fonts::SMALL(), &h.trades);
     add_metric(tr("MAX DD"), QString("-%1%").arg(std::abs(d.max_drawdown), 0, 'f', 2), fincept::ui::colors::NEGATIVE,
-               fincept::ui::fonts::SMALL, nullptr);
+               fincept::ui::fonts::SMALL(), nullptr);
 
     metrics->addStretch();
     vl->addLayout(metrics);
@@ -321,7 +321,7 @@ QWidget* DeploymentDashboard::build_deployment_card(const AlgoDeployment& d, QWi
     h.activity->setWordWrap(true);
     h.activity->setStyleSheet(QString("color: %1; font-size: %2px; %3 background: transparent; border: none;")
                                   .arg(fincept::ui::colors::TEXT_TERTIARY())
-                                  .arg(fincept::ui::fonts::TINY)
+                                  .arg(fincept::ui::fonts::TINY())
                                   .arg(kMonoFont()));
     vl->addWidget(h.activity);
 
@@ -329,7 +329,7 @@ QWidget* DeploymentDashboard::build_deployment_card(const AlgoDeployment& d, QWi
 
     // ── Win rate progress bar ────────────────────────────────────────────────
     auto* win_bar = new QProgressBar(card);
-    win_bar->setFixedHeight(4);
+    win_bar->setFixedHeight(fincept::ui::scaled_px(4));
     win_bar->setRange(0, 100);
     win_bar->setValue(static_cast<int>(d.win_rate));
     win_bar->setTextVisible(false);
@@ -343,9 +343,9 @@ QWidget* DeploymentDashboard::build_deployment_card(const AlgoDeployment& d, QWi
         auto* err = new QLabel(d.error_message, card);
         err->setWordWrap(true);
         err->setStyleSheet(QString("color: %1; font-size: %2px; %3 background: rgba(220,38,38,0.05);"
-                                   " border: none; padding: 4px;")
+                                   " border: none; padding:" + fincept::ui::pxs(4) + ";")
                                .arg(fincept::ui::colors::NEGATIVE())
-                               .arg(fincept::ui::fonts::TINY)
+                               .arg(fincept::ui::fonts::TINY())
                                .arg(kMonoFont()));
         vl->addWidget(err);
     }
@@ -357,14 +357,14 @@ QWidget* DeploymentDashboard::build_deployment_card(const AlgoDeployment& d, QWi
     if (d.status == "running" || d.status == "starting") {
         auto* stop_btn = new QPushButton(tr("STOP"), card);
         stop_btn->setCursor(Qt::PointingHandCursor);
-        stop_btn->setFixedHeight(26);
+        stop_btn->setFixedHeight(fincept::ui::scaled_px(26));
         stop_btn->setAccessibleName(tr("Stop deployment %1 on %2").arg(d.strategy_name, d.symbol));
         stop_btn->setStyleSheet(QString("QPushButton { background: transparent; color: %1; border: 1px solid %1;"
-                                        " font-size: %2px; font-weight: 700; %3 padding: 2px 16px; }"
+                                        " font-size: %2px; font-weight: 700; %3 padding:2px " + fincept::ui::pxs(16) + "; }"
                                         "QPushButton:hover { background: rgba(220,38,38,0.1); }"
                                         "QPushButton:disabled { color: %4; border-color: %4; }")
                                     .arg(fincept::ui::colors::NEGATIVE())
-                                    .arg(fincept::ui::fonts::TINY)
+                                    .arg(fincept::ui::fonts::TINY())
                                     .arg(kMonoFont())
                                     .arg(fincept::ui::colors::TEXT_DIM()));
         // A live strategy that is stopped mid-position leaves that position
@@ -398,13 +398,13 @@ QWidget* DeploymentDashboard::build_deployment_card(const AlgoDeployment& d, QWi
     } else {
         auto* remove_btn = new QPushButton(tr("REMOVE"), card);
         remove_btn->setCursor(Qt::PointingHandCursor);
-        remove_btn->setFixedHeight(26);
+        remove_btn->setFixedHeight(fincept::ui::scaled_px(26));
         remove_btn->setAccessibleName(tr("Remove deployment %1 on %2").arg(d.strategy_name, d.symbol));
         remove_btn->setStyleSheet(QString("QPushButton { background: transparent; color: %1; border: 1px solid %1;"
-                                          " font-size: %2px; font-weight: 700; %3 padding: 2px 16px; }"
+                                          " font-size: %2px; font-weight: 700; %3 padding:2px " + fincept::ui::pxs(16) + "; }"
                                           "QPushButton:hover { background: rgba(120,120,120,0.1); }")
                                       .arg(fincept::ui::colors::TEXT_TERTIARY())
-                                      .arg(fincept::ui::fonts::TINY)
+                                      .arg(fincept::ui::fonts::TINY())
                                       .arg(kMonoFont()));
         connect(remove_btn, &QPushButton::clicked, card, [dep_id = d.id]() {
             algo_ns::AlgoEngine::instance().remove_deployment(dep_id);
@@ -476,7 +476,7 @@ void DeploymentDashboard::update_summary(const QVector<AlgoDeployment>& deployme
                                           " background: transparent; border: none;")
                                       .arg(shown >= 0 ? fincept::ui::colors::POSITIVE()
                                                       : fincept::ui::colors::NEGATIVE())
-                                      .arg(fincept::ui::fonts::TITLE)
+                                      .arg(fincept::ui::fonts::TITLE())
                                       .arg(kMonoFont()));
     }
 
@@ -499,7 +499,7 @@ void DeploymentDashboard::build_ui() {
     scroll->setWidgetResizable(true);
     scroll->setFrameShape(QFrame::NoFrame);
     scroll->setStyleSheet(QString("QScrollArea { background: %1; border: none; }"
-                                  "QScrollBar:vertical { background: %1; width: 6px; }"
+                                  "QScrollBar:vertical { background: %1; width:" + fincept::ui::pxs(6) + "; }"
                                   "QScrollBar::handle:vertical { background: %2; }"
                                   "QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical { height: 0; }")
                               .arg(fincept::ui::colors::BG_BASE(), fincept::ui::colors::BORDER_MED()));
@@ -527,7 +527,7 @@ void DeploymentDashboard::build_ui() {
 
     // ── Equity curve placeholder ─────────────────────────────────────────────
     equity_placeholder_ = new QFrame(content);
-    equity_placeholder_->setFixedHeight(140);
+    equity_placeholder_->setFixedHeight(fincept::ui::scaled_px(140));
     equity_placeholder_->setFrameShape(QFrame::NoFrame);
     equity_placeholder_->setStyleSheet(QString("QFrame { background: %1; border: 1px solid %2; }")
                                            .arg(fincept::ui::colors::BG_SURFACE(), fincept::ui::colors::BORDER_DIM()));
@@ -549,7 +549,7 @@ void DeploymentDashboard::build_ui() {
         eq_hint_->setAlignment(Qt::AlignCenter);
         eq_hint_->setStyleSheet(QString("color: %1; font-size: %2px; %3 background: transparent; border: none;")
                                     .arg(fincept::ui::colors::TEXT_TERTIARY())
-                                    .arg(fincept::ui::fonts::SMALL)
+                                    .arg(fincept::ui::fonts::SMALL())
                                     .arg(kMonoFont()));
         eq_vl->addWidget(eq_hint_);
         eq_vl->addStretch();
@@ -562,13 +562,13 @@ void DeploymentDashboard::build_ui() {
 
     refresh_btn_ = new QPushButton(tr("REFRESH"), content);
     refresh_btn_->setCursor(Qt::PointingHandCursor);
-    refresh_btn_->setFixedHeight(30);
+    refresh_btn_->setFixedHeight(fincept::ui::scaled_px(30));
     refresh_btn_->setStyleSheet(QString("QPushButton { background: %1; color: %2; border: 1px solid %3;"
-                                        " font-size: %4px; font-weight: 700; %5 padding: 4px 16px; }"
+                                        " font-size: %4px; font-weight: 700; %5 padding:" + fincept::ui::pxs(4) + " " + fincept::ui::pxs(16) + "; }"
                                         "QPushButton:hover { background: %6; color: %7; }")
                                     .arg(fincept::ui::colors::BG_RAISED(), fincept::ui::colors::TEXT_SECONDARY(),
                                          fincept::ui::colors::BORDER_DIM())
-                                    .arg(fincept::ui::fonts::TINY)
+                                    .arg(fincept::ui::fonts::TINY())
                                     .arg(kMonoFont())
                                     .arg(fincept::ui::colors::BG_HOVER(), fincept::ui::colors::TEXT_PRIMARY()));
     refresh_btn_->setAccessibleName(tr("Refresh deployment list"));
@@ -579,13 +579,13 @@ void DeploymentDashboard::build_ui() {
 
     stop_all_btn_ = new QPushButton(tr("STOP ALL"), content);
     stop_all_btn_->setCursor(Qt::PointingHandCursor);
-    stop_all_btn_->setFixedHeight(30);
+    stop_all_btn_->setFixedHeight(fincept::ui::scaled_px(30));
     stop_all_btn_->setStyleSheet(
         QString("QPushButton { background: rgba(220,38,38,0.1); color: %1; border: 1px solid %1;"
-                " font-size: %2px; font-weight: 700; %3 padding: 4px 16px; }"
+                " font-size: %2px; font-weight: 700; %3 padding:" + fincept::ui::pxs(4) + " " + fincept::ui::pxs(16) + "; }"
                 "QPushButton:hover { background: %1; color: %4; }")
             .arg(fincept::ui::colors::NEGATIVE())
-            .arg(fincept::ui::fonts::TINY)
+            .arg(fincept::ui::fonts::TINY())
             .arg(kMonoFont())
             .arg(fincept::ui::colors::TEXT_PRIMARY()));
     stop_all_btn_->setAccessibleName(tr("Stop all running deployments"));
@@ -636,7 +636,7 @@ void DeploymentDashboard::build_ui() {
     status_label_ = new QLabel(tr("No deployments loaded."), content);
     status_label_->setStyleSheet(QString("color: %1; font-size: %2px; %3 background: transparent; border: none;")
                                      .arg(fincept::ui::colors::TEXT_TERTIARY())
-                                     .arg(fincept::ui::fonts::SMALL)
+                                     .arg(fincept::ui::fonts::SMALL())
                                      .arg(kMonoFont()));
     vl->addWidget(status_label_);
 
@@ -670,7 +670,7 @@ void DeploymentDashboard::on_deployments_loaded(QVector<AlgoDeployment> deployme
         status_label_->setText(tr("%1 deployment(s)").arg(deployments.size()));
         status_label_->setStyleSheet(QString("color: %1; font-size: %2px; %3 background: transparent; border: none;")
                                          .arg(fincept::ui::colors::TEXT_SECONDARY())
-                                         .arg(fincept::ui::fonts::SMALL)
+                                         .arg(fincept::ui::fonts::SMALL())
                                          .arg(kMonoFont()));
     }
 
@@ -723,7 +723,7 @@ void DeploymentDashboard::on_live_update(const QString& deployment_id, const fin
         h.pnl->setStyleSheet(QString("color: %1; font-size: %2px; font-weight: 700; %3"
                                      " background: transparent; border: none;")
                                  .arg(total >= 0 ? fincept::ui::colors::POSITIVE() : fincept::ui::colors::NEGATIVE())
-                                 .arg(fincept::ui::fonts::TITLE)
+                                 .arg(fincept::ui::fonts::TITLE())
                                  .arg(kMonoFont()));
     }
 
@@ -778,7 +778,7 @@ void DeploymentDashboard::on_live_update(const QString& deployment_id, const fin
                 QString("%1  %2   now %3%4%5").arg(tick, c.label).arg(c.computed, 0, 'f', 2).arg(hint, suffix);
             const QString ss = QString("color: %1; font-size: %2px; %3 background: transparent; border: none;")
                                    .arg(clr)
-                                   .arg(fincept::ui::fonts::TINY)
+                                   .arg(fincept::ui::fonts::TINY())
                                    .arg(kMonoFont());
             QLabel* row = same_count ? qobject_cast<QLabel*>(h.conditions->itemAt(i)->widget()) : nullptr;
             if (row) {
@@ -841,7 +841,7 @@ void DeploymentDashboard::refresh_ages() {
         h.updated->setText(text);
         const QString ss = QString("color: %1; font-size: %2px; %3 background: transparent; border: none;")
                                .arg(color)
-                               .arg(fincept::ui::fonts::TINY)
+                               .arg(fincept::ui::fonts::TINY())
                                .arg(kMonoFont());
         if (h.updated->styleSheet() != ss)
             h.updated->setStyleSheet(ss); // P7: only reparse when the state actually changed
@@ -853,7 +853,7 @@ void DeploymentDashboard::on_error(const QString& context, const QString& msg) {
         status_label_->setText(tr("Error [%1]: %2").arg(context, msg));
         status_label_->setStyleSheet(QString("color: %1; font-size: %2px; %3 background: transparent; border: none;")
                                          .arg(fincept::ui::colors::NEGATIVE())
-                                         .arg(fincept::ui::fonts::SMALL)
+                                         .arg(fincept::ui::fonts::SMALL())
                                          .arg(kMonoFont()));
     }
 }

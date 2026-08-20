@@ -25,7 +25,7 @@ QFrame* sentiment_make_panel(const QString& title, QVBoxLayout** body_out, QLabe
 
     auto* label = new QLabel(title);
     label->setStyleSheet(
-        QString("color:%1; font-size:11px; font-weight:700; letter-spacing:1px; background:transparent; border:0;")
+        QString("color:%1; font-size:" + fincept::ui::fs(11) + "; font-weight:700; letter-spacing:1px; background:transparent; border:0;")
             .arg(ui::colors::AMBER()));
     layout->addWidget(label);
     if (title_out)
@@ -88,18 +88,18 @@ void EquitySentimentTab::build_ui() {
 
     title_lbl_ = new QLabel(tr("MARKET SENTIMENT"));
     title_lbl_->setStyleSheet(
-        QString("color:%1; font-size:11px; font-weight:700; letter-spacing:2px; background:transparent; border:0;")
+        QString("color:%1; font-size:" + fincept::ui::fs(11) + "; font-weight:700; letter-spacing:2px; background:transparent; border:0;")
             .arg(ui::colors::AMBER()));
     header_layout->addWidget(title_lbl_);
 
     caption_label_ = new QLabel;
     caption_label_->setStyleSheet(
-        QString("color:%1; font-size:10px; background:transparent; border:0;").arg(ui::colors::TEXT_TERTIARY()));
+        QString("color:%1; font-size:" + fincept::ui::fs(10) + "; background:transparent; border:0;").arg(ui::colors::TEXT_TERTIARY()));
     header_layout->addWidget(caption_label_);
 
     company_label_ = new QLabel;
     company_label_->setStyleSheet(
-        QString("color:%1; font-size:10px; background:transparent; border:0;").arg("#22d3ee"));
+        QString("color:%1; font-size:" + fincept::ui::fs(10) + "; background:transparent; border:0;").arg("#22d3ee"));
     header_layout->addWidget(company_label_);
 
     header_layout->addStretch();
@@ -107,7 +107,7 @@ void EquitySentimentTab::build_ui() {
     refresh_btn_ = new QPushButton(tr("REFRESH"));
     refresh_btn_->setStyleSheet(
         QString("QPushButton { background:transparent; color:%1; border:1px solid %2; border-radius:3px; "
-                "padding:4px 12px; font-size:10px; font-weight:700; }"
+                "padding:" + fincept::ui::pxs(4) + " " + fincept::ui::pxs(12) + "; font-size:" + fincept::ui::fs(10) + "; font-weight:700; }"
                 "QPushButton:hover { border-color:%3; color:%3; }")
             .arg(ui::colors::TEXT_SECONDARY(), ui::colors::BORDER_DIM(), ui::colors::AMBER()));
     connect(refresh_btn_, &QPushButton::clicked, this, [this]() {
@@ -122,7 +122,7 @@ void EquitySentimentTab::build_ui() {
     status_label_->setAlignment(Qt::AlignCenter);
     status_label_->setWordWrap(true);
     status_label_->setStyleSheet(
-        QString("color:%1; font-size:12px; padding:20px; background:transparent;").arg(ui::colors::TEXT_SECONDARY()));
+        QString("color:%1; font-size:" + fincept::ui::fs(12) + "; padding:" + fincept::ui::pxs(20) + "; background:transparent;").arg(ui::colors::TEXT_SECONDARY()));
     root->addWidget(status_label_);
 
     // ── Scrollable content ────────────────────────────────────────────────────
@@ -145,13 +145,13 @@ void EquitySentimentTab::build_ui() {
     badge_row->setSpacing(16);
 
     net_label_ = new QLabel(QStringLiteral("—"));
-    net_label_->setStyleSheet(QString("color:%1; font-size:26px; font-weight:800; background:transparent; border:0;")
+    net_label_->setStyleSheet(QString("color:%1; font-size:" + fincept::ui::fs(26) + "; font-weight:800; background:transparent; border:0;")
                                   .arg(ui::colors::TEXT_PRIMARY()));
     badge_row->addWidget(net_label_);
 
     net_score_label_ = new QLabel;
     net_score_label_->setStyleSheet(
-        QString("color:%1; font-size:22px; font-weight:700; background:transparent; border:0;")
+        QString("color:%1; font-size:" + fincept::ui::fs(22) + "; font-weight:700; background:transparent; border:0;")
             .arg(ui::colors::TEXT_SECONDARY()));
     badge_row->addWidget(net_score_label_);
 
@@ -160,13 +160,13 @@ void EquitySentimentTab::build_ui() {
     net_conf_label_ = new QLabel;
     net_conf_label_->setAlignment(Qt::AlignRight | Qt::AlignVCenter);
     net_conf_label_->setStyleSheet(
-        QString("color:%1; font-size:11px; background:transparent; border:0;").arg(ui::colors::TEXT_TERTIARY()));
+        QString("color:%1; font-size:" + fincept::ui::fs(11) + "; background:transparent; border:0;").arg(ui::colors::TEXT_TERTIARY()));
     badge_row->addWidget(net_conf_label_);
     summary_body->addLayout(badge_row);
 
     // Distribution bar (bull / neutral / bear proportions).
     auto* dist_bar = new QFrame;
-    dist_bar->setFixedHeight(10);
+    dist_bar->setFixedHeight(fincept::ui::scaled_px(10));
     dist_bar->setStyleSheet("background:transparent; border:0;");
     dist_layout_ = new QHBoxLayout(dist_bar);
     dist_layout_->setContentsMargins(0, 0, 0, 0);
@@ -175,7 +175,7 @@ void EquitySentimentTab::build_ui() {
 
     dist_counts_label_ = new QLabel;
     dist_counts_label_->setStyleSheet(
-        QString("color:%1; font-size:10px; background:transparent; border:0;").arg(ui::colors::TEXT_TERTIARY()));
+        QString("color:%1; font-size:" + fincept::ui::fs(10) + "; background:transparent; border:0;").arg(ui::colors::TEXT_TERTIARY()));
     summary_body->addWidget(dist_counts_label_);
 
     content_layout->addWidget(summary_panel);
@@ -220,7 +220,7 @@ void EquitySentimentTab::clear_layout(QLayout* layout) {
 void EquitySentimentTab::populate(const services::equity::EquitySentimentSnapshot& snapshot) {
     // ── Net badge ──────────────────────────────────────────────────────────────
     net_label_->setText(snapshot.label);
-    net_label_->setStyleSheet(QString("color:%1; font-size:26px; font-weight:800; background:transparent; border:0;")
+    net_label_->setStyleSheet(QString("color:%1; font-size:" + fincept::ui::fs(26) + "; font-weight:800; background:transparent; border:0;")
                                   .arg(sentiment_label_color(snapshot.label)));
     net_score_label_->setText(sentiment_fmt_score(snapshot.overall_score));
     net_conf_label_->setText(tr("Confidence %1%").arg(QString::number(snapshot.confidence * 100.0, 'f', 0)));
@@ -232,7 +232,7 @@ void EquitySentimentTab::populate(const services::equity::EquitySentimentSnapsho
         if (count <= 0)
             return;
         auto* seg = new QFrame;
-        seg->setFixedHeight(10);
+        seg->setFixedHeight(fincept::ui::scaled_px(10));
         seg->setStyleSheet(QString("background:%1; border:0; border-radius:2px;").arg(color));
         dist_layout_->addWidget(seg, count);
     };
@@ -242,7 +242,7 @@ void EquitySentimentTab::populate(const services::equity::EquitySentimentSnapsho
         add_segment(snapshot.bearish, ui::colors::NEGATIVE());
     } else {
         auto* seg = new QFrame;
-        seg->setFixedHeight(10);
+        seg->setFixedHeight(fincept::ui::scaled_px(10));
         seg->setStyleSheet(QString("background:%1; border:0; border-radius:2px;").arg(ui::colors::BORDER_DIM()));
         dist_layout_->addWidget(seg, 1);
     }
@@ -261,24 +261,24 @@ void EquitySentimentTab::populate(const services::equity::EquitySentimentSnapsho
         row_layout->setSpacing(8);
 
         auto* name = new QLabel(src.label);
-        name->setStyleSheet(QString("color:%1; font-size:11px; font-weight:600; background:transparent; border:0;")
+        name->setStyleSheet(QString("color:%1; font-size:" + fincept::ui::fs(11) + "; font-weight:600; background:transparent; border:0;")
                                 .arg(ui::colors::TEXT_PRIMARY()));
         row_layout->addWidget(name);
         row_layout->addStretch();
 
         if (src.available) {
             auto* score = new QLabel(sentiment_fmt_score(src.score));
-            score->setStyleSheet(QString("color:%1; font-size:11px; font-weight:700; background:transparent; border:0;")
+            score->setStyleSheet(QString("color:%1; font-size:" + fincept::ui::fs(11) + "; font-weight:700; background:transparent; border:0;")
                                      .arg(src.score >= 0.0 ? ui::colors::POSITIVE() : ui::colors::NEGATIVE()));
             row_layout->addWidget(score);
 
             auto* weight = new QLabel(tr("wt %1%").arg(QString::number(src.weight * 100.0, 'f', 0)));
-            weight->setStyleSheet(QString("color:%1; font-size:10px; background:transparent; border:0;")
+            weight->setStyleSheet(QString("color:%1; font-size:" + fincept::ui::fs(10) + "; background:transparent; border:0;")
                                       .arg(ui::colors::TEXT_TERTIARY()));
             row_layout->addWidget(weight);
         } else {
             auto* na = new QLabel(tr("n/a"));
-            na->setStyleSheet(QString("color:%1; font-size:10px; background:transparent; border:0;")
+            na->setStyleSheet(QString("color:%1; font-size:" + fincept::ui::fs(10) + "; background:transparent; border:0;")
                                   .arg(ui::colors::TEXT_TERTIARY()));
             row_layout->addWidget(na);
         }
@@ -290,7 +290,7 @@ void EquitySentimentTab::populate(const services::equity::EquitySentimentSnapsho
     if (snapshot.articles.isEmpty()) {
         auto* empty = new QLabel(tr("No headlines available for this symbol."));
         empty->setStyleSheet(
-            QString("color:%1; font-size:11px; background:transparent; border:0;").arg(ui::colors::TEXT_TERTIARY()));
+            QString("color:%1; font-size:" + fincept::ui::fs(11) + "; background:transparent; border:0;").arg(ui::colors::TEXT_TERTIARY()));
         articles_layout_->addWidget(empty);
     }
     for (const auto& article : snapshot.articles) {
@@ -304,8 +304,8 @@ void EquitySentimentTab::populate(const services::equity::EquitySentimentSnapsho
         const QString chip_color = sentiment_label_color(article.label);
         auto* chip = new QLabel(article.label.left(4));
         chip->setAlignment(Qt::AlignCenter);
-        chip->setFixedWidth(46);
-        chip->setStyleSheet(QString("color:%1; font-size:9px; font-weight:700; letter-spacing:1px; "
+        chip->setFixedWidth(fincept::ui::scaled_px(46));
+        chip->setStyleSheet(QString("color:%1; font-size:" + fincept::ui::fs(9) + "; font-weight:700; letter-spacing:1px; "
                                     "border:1px solid %1; border-radius:3px; padding:2px 0; background:transparent;")
                                 .arg(chip_color));
         row_layout->addWidget(chip, 0, Qt::AlignTop);
@@ -317,7 +317,7 @@ void EquitySentimentTab::populate(const services::equity::EquitySentimentSnapsho
         auto* headline = new QLabel(article.title);
         headline->setWordWrap(true);
         headline->setStyleSheet(
-            QString("color:%1; font-size:11px; background:transparent; border:0;").arg(ui::colors::TEXT_PRIMARY()));
+            QString("color:%1; font-size:" + fincept::ui::fs(11) + "; background:transparent; border:0;").arg(ui::colors::TEXT_PRIMARY()));
         text_col->addWidget(headline);
 
         QString meta = article.publisher;
@@ -327,7 +327,7 @@ void EquitySentimentTab::populate(const services::equity::EquitySentimentSnapsho
         if (!meta.isEmpty()) {
             auto* meta_lbl = new QLabel(meta);
             meta_lbl->setStyleSheet(
-                QString("color:%1; font-size:9px; background:transparent; border:0;").arg(ui::colors::TEXT_TERTIARY()));
+                QString("color:%1; font-size:" + fincept::ui::fs(9) + "; background:transparent; border:0;").arg(ui::colors::TEXT_TERTIARY()));
             text_col->addWidget(meta_lbl);
         }
         row_layout->addLayout(text_col, 1);

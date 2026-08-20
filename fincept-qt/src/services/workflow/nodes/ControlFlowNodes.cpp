@@ -5,6 +5,7 @@
 
 #include <QJsonArray>
 #include <QTimer>
+#include "ui/theme/Theme.h"
 
 namespace fincept::workflow {
 
@@ -16,7 +17,7 @@ void register_control_flow_nodes(NodeRegistry& registry) {
         .category = "Control Flow",
         .description = "Route data to one of multiple outputs based on a value",
         .icon_text = "<>",
-        .accent_color = "#808080",
+        .accent_color = fincept::ui::colors::TEXT_SECONDARY(),
         .version = 1,
         .inputs = {{"input_0", "Data In", PortDirection::Input, ConnectionType::Main}},
         .outputs =
@@ -71,7 +72,7 @@ void register_control_flow_nodes(NodeRegistry& registry) {
         .category = "Control Flow",
         .description = "Emit array items on the Item port (capped by Max Iterations); Done signals completion",
         .icon_text = "<>",
-        .accent_color = "#808080",
+        .accent_color = fincept::ui::colors::TEXT_SECONDARY(),
         .version = 1,
         .inputs = {{"input_0", "Array In", PortDirection::Input, ConnectionType::Main}},
         .outputs =
@@ -123,7 +124,7 @@ void register_control_flow_nodes(NodeRegistry& registry) {
         .category = "Control Flow",
         .description = "Split data flow into parallel branches",
         .icon_text = "<>",
-        .accent_color = "#808080",
+        .accent_color = fincept::ui::colors::TEXT_SECONDARY(),
         .version = 1,
         .inputs = {{"input_0", "Data In", PortDirection::Input, ConnectionType::Main}},
         .outputs =
@@ -147,7 +148,7 @@ void register_control_flow_nodes(NodeRegistry& registry) {
         .category = "Control Flow",
         .description = "Merge multiple branches into one",
         .icon_text = "<>",
-        .accent_color = "#808080",
+        .accent_color = fincept::ui::colors::TEXT_SECONDARY(),
         .version = 1,
         .inputs =
             {
@@ -179,7 +180,7 @@ void register_control_flow_nodes(NodeRegistry& registry) {
         .category = "Control Flow",
         .description = "Wait for a specified duration",
         .icon_text = "<>",
-        .accent_color = "#808080",
+        .accent_color = fincept::ui::colors::TEXT_SECONDARY(),
         .version = 1,
         .inputs = {{"input_0", "Data In", PortDirection::Input, ConnectionType::Main}},
         .outputs = {{"output_main", "Main", PortDirection::Output, ConnectionType::Main}},
@@ -203,7 +204,7 @@ void register_control_flow_nodes(NodeRegistry& registry) {
         .category = "Control Flow",
         .description = "Catch errors from upstream nodes",
         .icon_text = "<>",
-        .accent_color = "#808080",
+        .accent_color = fincept::ui::colors::TEXT_SECONDARY(),
         .version = 1,
         .inputs = {{"input_0", "Data In", PortDirection::Input, ConnectionType::Main}},
         .outputs =

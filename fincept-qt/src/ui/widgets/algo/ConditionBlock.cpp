@@ -2,6 +2,7 @@
 #include "ui/widgets/algo/ConditionBlock.h"
 
 #include "services/algo_trading/AlgoTradingTypes.h"
+#include "ui/theme/Theme.h"
 
 #include <QHBoxLayout>
 #include <QVBoxLayout>
@@ -52,7 +53,7 @@ void ConditionBlock::build_ui() {
 
     remove_btn_ = new QPushButton(QStringLiteral("✕"), this);
     remove_btn_->setObjectName(QStringLiteral("condBlockRemove"));
-    remove_btn_->setFixedSize(24, 24);
+    remove_btn_->setFixedSize(fincept::ui::scaled_px(24), fincept::ui::scaled_px(24));
     remove_btn_->setToolTip(tr("Remove condition"));
     // Icon/close button: never take keyboard focus. Otherwise clicking it focuses
     // the button, and when this block is deleted Qt hands focus to the next widget —
@@ -69,7 +70,7 @@ void ConditionBlock::build_ui() {
 
     operator_combo_ = new QComboBox(this);
     operator_combo_->setObjectName(QStringLiteral("condBlockOperator"));
-    operator_combo_->setMinimumWidth(120);
+    operator_combo_->setMinimumWidth(fincept::ui::scaled_px(120));
     populate_operators();
     line2->addWidget(operator_combo_);
 

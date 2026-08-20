@@ -27,7 +27,7 @@ QWidget* make_v_separator(QWidget* parent) {
 } // namespace
 
 PortfolioStatsRibbon::PortfolioStatsRibbon(QWidget* parent) : QWidget(parent) {
-    setFixedHeight(72);
+    setFixedHeight(fincept::ui::scaled_px(72));
     setObjectName("portfolioStatsRibbon");
     setStyleSheet(QString("#portfolioStatsRibbon { background:%1; border-bottom:1px solid %2; }")
                       .arg(ui::colors::BG_SURFACE(), ui::colors::BORDER_DIM()));
@@ -62,7 +62,7 @@ QWidget* PortfolioStatsRibbon::build_hero(HeroCell& c, const QString& label_text
 
     c.label = new QLabel(label_text);
     c.label->setStyleSheet(
-        QString("color:%1; font-size:11px; font-weight:700; letter-spacing:1.2px; background:transparent;")
+        QString("color:%1; font-size:" + fincept::ui::fs(11) + "; font-weight:700; letter-spacing:1.2px; background:transparent;")
             .arg(ui::colors::TEXT_TERTIARY()));
     v->addWidget(c.label);
 
@@ -75,7 +75,7 @@ QWidget* PortfolioStatsRibbon::build_hero(HeroCell& c, const QString& label_text
 
     c.sub = new QLabel;
     c.sub->setStyleSheet(
-        QString("color:%1; font-size:11px; font-weight:600; background:transparent;").arg(ui::colors::TEXT_TERTIARY()));
+        QString("color:%1; font-size:" + fincept::ui::fs(11) + "; font-weight:600; background:transparent;").arg(ui::colors::TEXT_TERTIARY()));
     v->addWidget(c.sub);
 
     return c.container;
@@ -104,7 +104,7 @@ QWidget* PortfolioStatsRibbon::build_risk_grid() {
 
     risk_header_ = new QLabel(tr("RISK & POSITIONING"));
     risk_header_->setStyleSheet(
-        QString("color:%1; font-size:11px; font-weight:700; letter-spacing:1.2px; background:transparent;")
+        QString("color:%1; font-size:" + fincept::ui::fs(11) + "; font-weight:700; letter-spacing:1.2px; background:transparent;")
             .arg(ui::colors::TEXT_TERTIARY()));
     outer->addWidget(risk_header_);
 
@@ -165,14 +165,14 @@ PortfolioStatsRibbon::GridChip PortfolioStatsRibbon::add_grid_chip(QGridLayout* 
     h->setSpacing(8);
 
     c.label = new QLabel(label_text);
-    c.label->setStyleSheet(QString("color:%1; font-size:10px; font-weight:700; letter-spacing:0.5px;"
+    c.label->setStyleSheet(QString("color:%1; font-size:" + fincept::ui::fs(10) + "; font-weight:700; letter-spacing:0.5px;"
                                    "  background:transparent;")
                                .arg(ui::colors::TEXT_TERTIARY()));
     h->addWidget(c.label);
 
     c.value = new QLabel("--");
     c.value->setAlignment(Qt::AlignRight | Qt::AlignVCenter);
-    c.value->setStyleSheet(QString("color:%1; font-size:13px; font-weight:700;"
+    c.value->setStyleSheet(QString("color:%1; font-size:" + fincept::ui::fs(13) + "; font-weight:700;"
                                    "  background:transparent;")
                                .arg(ui::colors::TEXT_PRIMARY()));
     h->addWidget(c.value, 1);
@@ -206,7 +206,7 @@ void PortfolioStatsRibbon::set_summary(const portfolio::PortfolioSummary& s) {
                                .arg(QString::number(s.total_unrealized_pnl_percent, 'f', 2))
                                .arg(s.gainers)
                                .arg(s.losers));
-    pnl_cell_.sub->setStyleSheet(QString("color:%1; font-size:11px; font-weight:600; background:transparent;")
+    pnl_cell_.sub->setStyleSheet(QString("color:%1; font-size:" + fincept::ui::fs(11) + "; font-weight:600; background:transparent;")
                                      .arg(color_tok(s.total_unrealized_pnl)));
 
     // ── Cell 3: TODAY ────────────────────────────────────────────────────────
@@ -215,7 +215,7 @@ void PortfolioStatsRibbon::set_summary(const portfolio::PortfolioSummary& s) {
     day_cell_.sub->setText(QString("%1%2%")
                                .arg(s.total_day_change_percent >= 0 ? "+" : "")
                                .arg(QString::number(s.total_day_change_percent, 'f', 2)));
-    day_cell_.sub->setStyleSheet(QString("color:%1; font-size:11px; font-weight:600; background:transparent;")
+    day_cell_.sub->setStyleSheet(QString("color:%1; font-size:" + fincept::ui::fs(11) + "; font-weight:600; background:transparent;")
                                      .arg(color_tok(s.total_day_change)));
 
     // CONC chip uses summary as a fallback while ComputedMetrics is loading;
@@ -251,7 +251,7 @@ void PortfolioStatsRibbon::set_metrics(const portfolio::ComputedMetrics& m) {
     // MDD always negative — semantic NEGATIVE color.
     mdd_.value->setText(fmt_pct_opt(m.max_drawdown));
     mdd_.value->setStyleSheet(
-        QString("color:%1; font-size:13px; font-weight:700; background:transparent;").arg(ui::colors::NEGATIVE()));
+        QString("color:%1; font-size:" + fincept::ui::fs(13) + "; font-weight:700; background:transparent;").arg(ui::colors::NEGATIVE()));
 
     // RISK score: threshold-driven semantic color.
     if (m.risk_score.has_value()) {
@@ -259,10 +259,10 @@ void PortfolioStatsRibbon::set_metrics(const portfolio::ComputedMetrics& m) {
         const char* rs_color = rs < 30 ? ui::colors::POSITIVE : rs < 60 ? ui::colors::WARNING : ui::colors::NEGATIVE;
         risk_.value->setText(QString::number(rs, 'f', 0));
         risk_.value->setStyleSheet(
-            QString("color:%1; font-size:13px; font-weight:700; background:transparent;").arg(rs_color));
+            QString("color:%1; font-size:" + fincept::ui::fs(13) + "; font-weight:700; background:transparent;").arg(rs_color));
     } else {
         risk_.value->setText("--");
-        risk_.value->setStyleSheet(QString("color:%1; font-size:13px; font-weight:700; background:transparent;")
+        risk_.value->setStyleSheet(QString("color:%1; font-size:" + fincept::ui::fs(13) + "; font-weight:700; background:transparent;")
                                        .arg(ui::colors::TEXT_PRIMARY()));
     }
 }

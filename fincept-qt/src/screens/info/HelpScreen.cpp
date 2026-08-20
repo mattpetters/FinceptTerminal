@@ -40,8 +40,8 @@ static QWidget* make_faq(const QString& question, const QString& answer, const Q
     q_btn->setCursor(Qt::PointingHandCursor);
     q_btn->setAccessibleName(question);
     q_btn->setStyleSheet(QString("QPushButton { color: %1; background: %2; border: 1px solid %3;"
-                                 " padding: 11px 14px; text-align: left;"
-                                 " font-size: 12px; font-weight: 600; %4 }"
+                                 " padding:" + fincept::ui::pxs(11) + " " + fincept::ui::pxs(14) + "; text-align: left;"
+                                 " font-size:" + fincept::ui::fs(12) + "; font-weight: 600; %4 }"
                                  "QPushButton:hover { background: %5; border-color: %6; color: %7; }")
                              .arg(colors::TEXT_PRIMARY(), colors::BG_SURFACE(), colors::BORDER_DIM(), MF,
                                   colors::BG_RAISED(), colors::AMBER(), colors::AMBER()));
@@ -49,10 +49,10 @@ static QWidget* make_faq(const QString& question, const QString& answer, const Q
     auto* a_lbl = new QLabel(answer);
     a_lbl->setWordWrap(true);
     a_lbl->setStyleSheet(
-        QString("color: %1; font-size: 12px; background: %2;"
+        QString("color: %1; font-size:" + fincept::ui::fs(12) + "; background: %2;"
                 " border: 1px solid %3; border-top: none;"
                 " border-left: 3px solid %4;"
-                " padding: 12px 16px 12px 18px; %5")
+                " padding:" + fincept::ui::pxs(12) + " " + fincept::ui::pxs(16) + " " + fincept::ui::pxs(12) + " " + fincept::ui::pxs(18) + "; %5")
             .arg(colors::TEXT_SECONDARY(), colors::BG_SURFACE(), colors::BORDER_DIM(), colors::AMBER(), MF));
     a_lbl->setVisible(false);
 
@@ -64,8 +64,8 @@ static QWidget* make_faq(const QString& question, const QString& answer, const Q
         q_btn->setStyleSheet(
             QString("QPushButton { color: %1; background: %2; border: 1px solid %3;"
                     " border-left: 3px solid %3;"
-                    " padding: 11px 14px; text-align: left;"
-                    " font-size: 12px; font-weight: 600; font-family:'Consolas','Courier New',monospace; }"
+                    " padding:" + fincept::ui::pxs(11) + " " + fincept::ui::pxs(14) + "; text-align: left;"
+                    " font-size:" + fincept::ui::fs(12) + "; font-weight: 600; font-family:'Consolas','Courier New',monospace; }"
                     "QPushButton:hover { background: %4; }")
                 .arg(show ? colors::AMBER() : colors::TEXT_PRIMARY(), show ? colors::BG_RAISED() : colors::BG_SURFACE(),
                      show ? colors::AMBER() : colors::BORDER_DIM(), colors::BG_RAISED()));
@@ -86,7 +86,7 @@ static QWidget* section_header(const QString& title, const QString& subtitle = {
     vl->setSpacing(3);
 
     auto* t = new QLabel(title);
-    t->setStyleSheet(QString("color: %1; font-size: 11px; font-weight: bold; letter-spacing: 1px;"
+    t->setStyleSheet(QString("color: %1; font-size:" + fincept::ui::fs(11) + "; font-weight: bold; letter-spacing: 1px;"
                              " background: transparent; %2")
                          .arg(colors::AMBER(), MF));
     vl->addWidget(t);
@@ -94,7 +94,7 @@ static QWidget* section_header(const QString& title, const QString& subtitle = {
     if (!subtitle.isEmpty()) {
         auto* s = new QLabel(subtitle);
         s->setStyleSheet(
-            QString("color: %1; font-size: 11px; background: transparent; %2").arg(colors::TEXT_TERTIARY(), MF));
+            QString("color: %1; font-size:" + fincept::ui::fs(11) + "; background: transparent; %2").arg(colors::TEXT_TERTIARY(), MF));
         vl->addWidget(s);
     }
     return w;
@@ -155,14 +155,14 @@ QWidget* HelpScreen::build_page() {
         text_vl->setSpacing(5);
 
         auto* title = new QLabel(tr("HELP CENTER"));
-        title->setStyleSheet(QString("color: %1; font-size: 22px; font-weight: 700; letter-spacing: 2px;"
+        title->setStyleSheet(QString("color: %1; font-size:" + fincept::ui::fs(22) + "; font-weight: 700; letter-spacing: 2px;"
                                      " background: transparent; %2")
                                  .arg(colors::AMBER(), MF));
         text_vl->addWidget(title);
 
         auto* sub = new QLabel(tr("Find answers, get support, and connect with the Fincept community."));
         sub->setStyleSheet(
-            QString("color: %1; font-size: 12px; background: transparent; %2").arg(colors::TEXT_SECONDARY(), MF));
+            QString("color: %1; font-size:" + fincept::ui::fs(12) + "; background: transparent; %2").arg(colors::TEXT_SECONDARY(), MF));
         text_vl->addWidget(sub);
 
         hl->addLayout(text_vl, 1);
@@ -175,7 +175,7 @@ QWidget* HelpScreen::build_page() {
                             const QString& url = {}) -> QWidget* {
             if (url.isEmpty()) {
                 auto* chip = new QLabel(icon.isEmpty() ? text : QString("%1  %2").arg(icon, text));
-                chip->setStyleSheet(QString("color: %1; font-size: 11px; background: transparent;"
+                chip->setStyleSheet(QString("color: %1; font-size:" + fincept::ui::fs(11) + "; background: transparent;"
                                             " font-family:'Consolas','Courier New',monospace;")
                                         .arg(color));
                 return chip;
@@ -183,7 +183,7 @@ QWidget* HelpScreen::build_page() {
             auto* chip = new QPushButton(icon.isEmpty() ? text : QString("%1  %2").arg(icon, text));
             chip->setFlat(true);
             chip->setCursor(Qt::PointingHandCursor);
-            chip->setStyleSheet(QString("QPushButton { color: %1; font-size: 11px; background: transparent;"
+            chip->setStyleSheet(QString("QPushButton { color: %1; font-size:" + fincept::ui::fs(11) + "; background: transparent;"
                                         " border: none; text-align: left; padding: 0;"
                                         " font-family:'Consolas','Courier New',monospace; }"
                                         "QPushButton:hover { color: %2; }")
@@ -236,7 +236,7 @@ QWidget* HelpScreen::build_page() {
         for (const auto& a : actions) {
             auto* btn = new QPushButton;
             btn->setCursor(Qt::PointingHandCursor);
-            btn->setFixedHeight(60);
+            btn->setFixedHeight(fincept::ui::scaled_px(60));
             btn->setStyleSheet(QString("QPushButton { background: %1; color: %2; border: 1px solid %3;"
                                        " text-align: left; padding: 0; }"
                                        "QPushButton:hover { background: %4; border-color: %5; }")
@@ -251,11 +251,11 @@ QWidget* HelpScreen::build_page() {
             top->setSpacing(7);
             if (a.icon[0]) {
                 auto* icon_lbl = new QLabel(QString::fromUtf8(a.icon));
-                icon_lbl->setStyleSheet("background: transparent; font-size: 14px;");
+                icon_lbl->setStyleSheet("background: transparent; font-size:" + fincept::ui::fs(14) + ";");
                 top->addWidget(icon_lbl);
             }
             auto* name_lbl = new QLabel(a.label);
-            name_lbl->setStyleSheet(QString("background: transparent; color: %1; font-size: 12px;"
+            name_lbl->setStyleSheet(QString("background: transparent; color: %1; font-size:" + fincept::ui::fs(12) + ";"
                                             " font-weight: bold; %2")
                                         .arg(colors::TEXT_PRIMARY(), MF));
             top->addWidget(name_lbl);
@@ -264,7 +264,7 @@ QWidget* HelpScreen::build_page() {
 
             auto* desc_lbl = new QLabel(a.desc);
             desc_lbl->setStyleSheet(
-                QString("background: transparent; color: %1; font-size: 10px; %2").arg(colors::TEXT_TERTIARY(), MF));
+                QString("background: transparent; color: %1; font-size:" + fincept::ui::fs(10) + "; %2").arg(colors::TEXT_TERTIARY(), MF));
             bl->addWidget(desc_lbl);
 
             if (col == 3) {
@@ -396,9 +396,9 @@ QWidget* HelpScreen::build_page() {
             rl->setSpacing(14);
 
             auto* num = new QLabel(s.num);
-            num->setFixedSize(26, 26);
+            num->setFixedSize(fincept::ui::scaled_px(26), fincept::ui::scaled_px(26));
             num->setAlignment(Qt::AlignCenter);
-            num->setStyleSheet(QString("background: %1; color: %2; font-size: 12px; font-weight: bold;"
+            num->setStyleSheet(QString("background: %1; color: %2; font-size:" + fincept::ui::fs(12) + "; font-weight: bold;"
                                        " border-radius: 13px; %3")
                                    .arg(colors::AMBER(), colors::BG_BASE(), MF));
             rl->addWidget(num);
@@ -406,12 +406,12 @@ QWidget* HelpScreen::build_page() {
             auto* txt_vl = new QVBoxLayout;
             txt_vl->setSpacing(2);
             auto* ttl = new QLabel(s.title);
-            ttl->setStyleSheet(QString("color: %1; font-size: 12px; font-weight: bold;"
+            ttl->setStyleSheet(QString("color: %1; font-size:" + fincept::ui::fs(12) + "; font-weight: bold;"
                                        " background: transparent; %2")
                                    .arg(colors::TEXT_PRIMARY(), MF));
             auto* det = new QLabel(s.detail);
             det->setStyleSheet(
-                QString("color: %1; font-size: 11px; background: transparent; %2").arg(colors::TEXT_SECONDARY(), MF));
+                QString("color: %1; font-size:" + fincept::ui::fs(11) + "; background: transparent; %2").arg(colors::TEXT_SECONDARY(), MF));
             det->setWordWrap(true);
             txt_vl->addWidget(ttl);
             txt_vl->addWidget(det);
@@ -457,20 +457,20 @@ QWidget* HelpScreen::build_page() {
 
             if (c.icon[0]) {
                 auto* ico = new QLabel(QString::fromUtf8(c.icon));
-                ico->setStyleSheet("background: transparent; font-size: 18px;");
+                ico->setStyleSheet("background: transparent; font-size:" + fincept::ui::fs(18) + ";");
                 cl->addWidget(ico);
             }
 
             auto* tvl = new QVBoxLayout;
             tvl->setSpacing(2);
             auto* lbl = new QLabel(c.label);
-            lbl->setStyleSheet(QString("color: %1; font-size: 10px; font-weight: bold; background: transparent; %2")
+            lbl->setStyleSheet(QString("color: %1; font-size:" + fincept::ui::fs(10) + "; font-weight: bold; background: transparent; %2")
                                    .arg(colors::TEXT_TERTIARY(), MF));
 
             auto* val = new QPushButton(c.value);
             val->setFlat(true);
             val->setCursor(Qt::PointingHandCursor);
-            val->setStyleSheet(QString("QPushButton { color: %1; font-size: 11px; background: transparent;"
+            val->setStyleSheet(QString("QPushButton { color: %1; font-size:" + fincept::ui::fs(11) + "; background: transparent;"
                                        " border: none; text-align: left; padding: 0; %2 }"
                                        "QPushButton:hover { color: %3; text-decoration: underline; }")
                                    .arg(colors::CYAN(), MF, colors::AMBER()));

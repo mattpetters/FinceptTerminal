@@ -22,9 +22,10 @@ class ThemeManager : public QObject {
   public:
     static ThemeManager& instance();
 
-    /// Apply theme (always Obsidian — single theme mode).
+    /// Apply a theme by name — one of available_themes().
     /// Builds global QSS from tokens and calls qApp->setStyleSheet().
     /// Emits theme_changed(tokens) so custom painters can update.
+    /// An unrecognised name falls back to Obsidian.
     void apply_theme(const QString& name);
 
     /// Change the application font family and base size.
@@ -41,7 +42,11 @@ class ThemeManager : public QObject {
     /// on KDE Plasma 6 + Qt6 + Wayland where back-to-back global restyles
     /// during a QComboBox event chain can crash the process. See GitHub issue
     /// #247 for the original repro.
-    void apply_typography_and_density(const QString& family, int size_px, const QString& density);
+    /// `theme` is optional — pass a name from available_themes() to change the
+    /// palette in the same single rebuild, or leave it empty to keep the
+    /// current one.
+    void apply_typography_and_density(const QString& family, int size_px, const QString& density,
+                                      const QString& theme = QString());
 
     /// Read access to the currently active token set.
     /// Custom painters call: QColor(ThemeManager::instance().tokens().accent)
@@ -49,7 +54,10 @@ class ThemeManager : public QObject {
 
     QString current_theme_name() const;
     QFont current_font() const;
+    /// Active base font size in px, as chosen in Settings → Appearance.
+    int font_size_px() const { return font_size_px_; }
     static QStringList available_densities(); // single source of truth for density names
+    static QStringList available_themes();    // single source of truth for theme names
 
     /// Returns QSS that must be applied directly to the CDockManager widget
     /// to override ADS's internally loaded default.css / focus_highlighting.css.
@@ -65,6 +73,9 @@ class ThemeManager : public QObject {
 
     void rebuild_and_apply();
     QString build_global_qss() const;
+
+    /// Resolve a theme name to its token set. Unknown names yield Obsidian.
+    static const ThemeTokens& tokens_for(const QString& name);
 
     /// Build a platform-aware monospace fallback chain by prepending the
     /// user's preferred family (if any) to a cross-platform default list.

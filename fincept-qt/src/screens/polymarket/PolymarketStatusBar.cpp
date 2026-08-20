@@ -9,7 +9,7 @@ namespace fincept::screens::polymarket {
 using namespace fincept::ui;
 
 PolymarketStatusBar::PolymarketStatusBar(QWidget* parent) : QWidget(parent) {
-    setFixedHeight(22);
+    setFixedHeight(fincept::ui::scaled_px(22));
     setStyleSheet(QString("background: %1; border-top: 1px solid %2;").arg(colors::BG_RAISED(), colors::BORDER_DIM()));
 
     auto* hl = new QHBoxLayout(this);
@@ -18,14 +18,14 @@ PolymarketStatusBar::PolymarketStatusBar(QWidget* parent) : QWidget(parent) {
 
     // Brand
     brand_label_ = new QLabel("POLYMARKET");
-    brand_label_->setStyleSheet(QString("color: %1; font-size: 8px; font-weight: 700; letter-spacing: 1.5px; "
+    brand_label_->setStyleSheet(QString("color: %1; font-size:" + fincept::ui::fs(8) + "; font-weight: 700; letter-spacing: 1.5px; "
                                         "background: transparent;")
                                     .arg(accent_.name()));
     hl->addWidget(brand_label_);
 
     // Divider
     auto* d1 = new QWidget;
-    d1->setFixedSize(1, 12);
+    d1->setFixedSize(1, fincept::ui::scaled_px(12));
     d1->setStyleSheet(QString("background: %1;").arg(colors::BORDER_DIM()));
     hl->addWidget(d1);
 
@@ -33,13 +33,13 @@ PolymarketStatusBar::PolymarketStatusBar(QWidget* parent) : QWidget(parent) {
     exchange_status_ = new QLabel;
     exchange_status_->setVisible(false);
     exchange_status_->setStyleSheet(
-        QString("color: %1; font-size: 8px; font-weight: 700; background: transparent;").arg(colors::POSITIVE()));
+        QString("color: %1; font-size:" + fincept::ui::fs(8) + "; font-weight: 700; background: transparent;").arg(colors::POSITIVE()));
     hl->addWidget(exchange_status_);
 
     // Next session
     next_session_ = new QLabel;
     next_session_->setStyleSheet(
-        QString("color: %1; font-size: 8px; background: transparent;").arg(colors::TEXT_DIM()));
+        QString("color: %1; font-size:" + fincept::ui::fs(8) + "; background: transparent;").arg(colors::TEXT_DIM()));
     next_session_->setVisible(false);
     hl->addWidget(next_session_);
 
@@ -48,36 +48,36 @@ PolymarketStatusBar::PolymarketStatusBar(QWidget* parent) : QWidget(parent) {
     // View
     view_label_ = new QLabel("MARKETS");
     view_label_->setStyleSheet(
-        QString("color: %1; font-size: 8px; font-weight: 600; background: transparent;").arg(colors::TEXT_DIM()));
+        QString("color: %1; font-size:" + fincept::ui::fs(8) + "; font-weight: 600; background: transparent;").arg(colors::TEXT_DIM()));
     hl->addWidget(view_label_);
 
     // Count
     count_label_ = new QLabel;
-    count_label_->setStyleSheet(QString("color: %1; font-size: 8px; background: transparent;").arg(colors::TEXT_DIM()));
+    count_label_->setStyleSheet(QString("color: %1; font-size:" + fincept::ui::fs(8) + "; background: transparent;").arg(colors::TEXT_DIM()));
     hl->addWidget(count_label_);
 
     // Divider
     auto* d2 = new QWidget;
-    d2->setFixedSize(1, 12);
+    d2->setFixedSize(1, fincept::ui::scaled_px(12));
     d2->setStyleSheet(QString("background: %1;").arg(colors::BORDER_DIM()));
     hl->addWidget(d2);
 
     // Selected market (truncated)
     selected_label_ = new QLabel;
-    selected_label_->setStyleSheet(QString("color: %1; font-size: 8px; background: transparent; "
-                                           "max-width: 360px;")
+    selected_label_->setStyleSheet(QString("color: %1; font-size:" + fincept::ui::fs(8) + "; background: transparent; "
+                                           "max-width:" + fincept::ui::pxs(360) + ";")
                                        .arg(accent_.name()));
     hl->addWidget(selected_label_);
 
     // Divider
     auto* d3 = new QWidget;
-    d3->setFixedSize(1, 12);
+    d3->setFixedSize(1, fincept::ui::scaled_px(12));
     d3->setStyleSheet(QString("background: %1;").arg(colors::BORDER_DIM()));
     hl->addWidget(d3);
 
     // WS
     ws_label_ = new QLabel;
-    ws_label_->setStyleSheet(QString("color: %1; font-size: 8px; background: transparent;").arg(colors::TEXT_DIM()));
+    ws_label_->setStyleSheet(QString("color: %1; font-size:" + fincept::ui::fs(8) + "; background: transparent;").arg(colors::TEXT_DIM()));
     hl->addWidget(ws_label_);
     set_ws_status(false);
 }
@@ -102,21 +102,21 @@ void PolymarketStatusBar::set_ws_status(bool connected) {
     if (connected) {
         ws_label_->setText(tr("● LIVE"));
         ws_label_->setStyleSheet(
-            QString("color: %1; font-size: 8px; font-weight: 700; background: transparent;").arg(colors::POSITIVE()));
+            QString("color: %1; font-size:" + fincept::ui::fs(8) + "; font-weight: 700; background: transparent;").arg(colors::POSITIVE()));
     } else {
         ws_label_->setText(tr("○ OFF"));
         ws_label_->setStyleSheet(
-            QString("color: %1; font-size: 8px; background: transparent;").arg(colors::TEXT_DIM()));
+            QString("color: %1; font-size:" + fincept::ui::fs(8) + "; background: transparent;").arg(colors::TEXT_DIM()));
     }
 }
 
 void PolymarketStatusBar::set_brand(const QString& name, const QColor& accent) {
     accent_ = accent;
     brand_label_->setText(name.toUpper());
-    brand_label_->setStyleSheet(QString("color: %1; font-size: 8px; font-weight: 700; letter-spacing: 1.5px; "
+    brand_label_->setStyleSheet(QString("color: %1; font-size:" + fincept::ui::fs(8) + "; font-weight: 700; letter-spacing: 1.5px; "
                                         "background: transparent;")
                                     .arg(accent_.name()));
-    selected_label_->setStyleSheet(QString("color: %1; font-size: 8px; background: transparent;").arg(accent_.name()));
+    selected_label_->setStyleSheet(QString("color: %1; font-size:" + fincept::ui::fs(8) + "; background: transparent;").arg(accent_.name()));
 }
 
 void PolymarketStatusBar::set_exchange_status(const QString& status) {
@@ -132,7 +132,7 @@ void PolymarketStatusBar::set_exchange_status(const QString& status) {
         color = colors::NEGATIVE();
 
     exchange_status_->setText(upper);
-    exchange_status_->setStyleSheet(QString("color: %1; font-size: 8px; font-weight: 700; background: transparent;"
+    exchange_status_->setStyleSheet(QString("color: %1; font-size:" + fincept::ui::fs(8) + "; font-weight: 700; background: transparent;"
                                             "padding: 0 4px; border: 1px solid %1;")
                                         .arg(color));
     exchange_status_->setVisible(true);

@@ -166,22 +166,22 @@ void PortfolioSummaryWidget::apply_styles() {
     summary_card_->setStyleSheet(QString("background: %1; border-radius: 2px;").arg(ui::colors::BG_RAISED()));
     for (auto* lbl : metric_labels_)
         lbl->setStyleSheet(
-            QString("color: %1; font-size: 9px; background: transparent;").arg(ui::colors::TEXT_TERTIARY()));
+            QString("color: %1; font-size:" + fincept::ui::fs(9) + "; background: transparent;").arg(ui::colors::TEXT_TERTIARY()));
     for (auto* val : metric_values_)
-        val->setStyleSheet(QString("color: %1; font-size: 13px; font-weight: bold; background: transparent;")
+        val->setStyleSheet(QString("color: %1; font-size:" + fincept::ui::fs(13) + "; font-weight: bold; background: transparent;")
                                .arg(ui::colors::TEXT_PRIMARY()));
     header_row_->setStyleSheet(QString("background: %1;").arg(ui::colors::BG_RAISED()));
     for (auto* lbl : header_labels_)
-        lbl->setStyleSheet(QString("color: %1; font-size: 9px; font-weight: bold; background: transparent;")
+        lbl->setStyleSheet(QString("color: %1; font-size:" + fincept::ui::fs(9) + "; font-weight: bold; background: transparent;")
                                .arg(ui::colors::TEXT_TERTIARY()));
     if (portfolio_name_lbl_)
         portfolio_name_lbl_->setStyleSheet(
-            QString("color: %1; font-size: 10px; font-weight: 600; background: transparent; padding: 0 2px;")
+            QString("color: %1; font-size:" + fincept::ui::fs(10) + "; font-weight: 600; background: transparent; padding: 0 2px;")
                 .arg(ui::colors::TEXT_SECONDARY()));
     scroll_area_->setStyleSheet(
         QString("QScrollArea { border: none; background: transparent; }"
-                "QScrollBar:vertical { width: 4px; background: transparent; }"
-                "QScrollBar::handle:vertical { background: %1; border-radius: 2px; min-height: 20px; }"
+                "QScrollBar:vertical { width:" + fincept::ui::pxs(4) + "; background: transparent; }"
+                "QScrollBar::handle:vertical { background: %1; border-radius: 2px; min-height:" + fincept::ui::pxs(20) + "; }"
                 "QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical { height: 0; }")
             .arg(ui::colors::BORDER_MED()));
 
@@ -191,13 +191,13 @@ void PortfolioSummaryWidget::apply_styles() {
         list_widget_->setStyleSheet(QString("#psList{background:transparent;}"
                                             "#psList QWidget#psRow{background:transparent;}"
                                             "#psList QWidget#psRowAlt{background:%1;}"
-                                            "#psList QLabel{font-size:10px;background:transparent;}"
+                                            "#psList QLabel{font-size:" + fincept::ui::fs(10) + ";background:transparent;}"
                                             "#psList QLabel#psSym{color:%2;}"
                                             "#psList QLabel#psShares{color:%3;}"
                                             "#psList QLabel#psNum{color:%2;}"
                                             "#psList QLabel#psPnlPos{color:%4;}"
                                             "#psList QLabel#psPnlNeg{color:%5;}"
-                                            "#psList QLabel#psEmpty{color:%6;font-size:11px;padding:20px;}")
+                                            "#psList QLabel#psEmpty{color:%6;font-size:" + fincept::ui::fs(11) + ";padding:" + fincept::ui::pxs(20) + ";}")
                                         .arg(ui::colors::BG_RAISED(), ui::colors::TEXT_PRIMARY(),
                                              ui::colors::TEXT_SECONDARY(), ui::colors::POSITIVE(),
                                              ui::colors::NEGATIVE(), ui::colors::TEXT_TERTIARY()));
@@ -299,7 +299,7 @@ void PortfolioSummaryWidget::render_empty(const QString& message) {
 
     // Reset the colour overrides applied during a populated render so the
     // zeroed-out P&L labels don't get stuck red/green from the prior state.
-    const QString default_value_css = QString("color: %1; font-size: 13px; font-weight: bold; background: transparent;")
+    const QString default_value_css = QString("color: %1; font-size:" + fincept::ui::fs(13) + "; font-weight: bold; background: transparent;")
                                           .arg(ui::colors::TEXT_PRIMARY());
     day_pnl_lbl_->setStyleSheet(default_value_css);
     total_pnl_lbl_->setStyleSheet(default_value_css);
@@ -428,11 +428,11 @@ void PortfolioSummaryWidget::render(const QVector<Holding>& holdings, const QVec
                                      : QStringLiteral("-") + sym + QString::number(-total_pnl, 'f', 0);
 
     day_pnl_lbl_->setText(day_str);
-    day_pnl_lbl_->setStyleSheet(QString("color: %1; font-size: 13px; font-weight: bold; background: transparent;")
+    day_pnl_lbl_->setStyleSheet(QString("color: %1; font-size:" + fincept::ui::fs(13) + "; font-weight: bold; background: transparent;")
                                     .arg(day_pnl >= 0 ? ui::colors::POSITIVE() : ui::colors::NEGATIVE()));
 
     total_pnl_lbl_->setText(tot_str);
-    total_pnl_lbl_->setStyleSheet(QString("color: %1; font-size: 13px; font-weight: bold; background: transparent;")
+    total_pnl_lbl_->setStyleSheet(QString("color: %1; font-size:" + fincept::ui::fs(13) + "; font-weight: bold; background: transparent;")
                                       .arg(total_pnl >= 0 ? ui::colors::POSITIVE() : ui::colors::NEGATIVE()));
 }
 

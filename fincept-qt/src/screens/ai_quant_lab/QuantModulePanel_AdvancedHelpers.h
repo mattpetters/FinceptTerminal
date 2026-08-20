@@ -112,7 +112,7 @@ inline QTableWidget* build_weights_table(const QJsonObject& weights, QWidget* pa
         else if (w < -0.001)
             wi->setForeground(QColor(fincept::ui::colors::NEGATIVE()));
         table->setItem(r, 1, wi);
-        table->setRowHeight(r, 24);
+        table->setRowHeight(r, fincept::ui::scaled_px(24));
     }
     return table;
 }

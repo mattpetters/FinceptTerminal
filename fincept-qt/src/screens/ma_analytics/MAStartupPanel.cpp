@@ -69,10 +69,10 @@ QWidget* MAModulePanel::build_startup_panel() {
     auto* sc_stage = new QComboBox(sc);
     sc_stage->addItems({"seed", "early", "growth"});
     sc_stage->setStyleSheet(QString("QComboBox { background:%1; color:%2; border:1px solid %3;"
-                                    "font-family:%4; font-size:%5px; padding:4px 6px; }")
+                                    "font-family:%4; font-size:%5px; padding:" + fincept::ui::pxs(4) + " " + fincept::ui::pxs(6) + "; }")
                                 .arg(ui::colors::BG_RAISED(), ui::colors::TEXT_PRIMARY(), ui::colors::BORDER_MED())
                                 .arg(ui::fonts::DATA_FAMILY)
-                                .arg(ui::fonts::SMALL));
+                                .arg(ui::fonts::SMALL()));
     combo_inputs_["sc_stage"] = sc_stage;
     scvl->addWidget(build_input_row(tr("Stage"), sc_stage, sc));
 
@@ -147,7 +147,7 @@ QWidget* MAModulePanel::build_startup_panel() {
     double defaults_val[] = {100e6, 40e6, 10e6};
     for (int i = 0; i < 3; ++i) {
         auto* lbl = new QLabel(scenarios[i], fc);
-        lbl->setStyleSheet(QString("color:%1; font-size:9px; font-weight:700; font-family:%2;"
+        lbl->setStyleSheet(QString("color:%1; font-size:" + fincept::ui::fs(9) + "; font-weight:700; font-family:%2;"
                                    "letter-spacing:1px;")
                                .arg(module_.color.name())
                                .arg(ui::fonts::DATA_FAMILY));
@@ -225,7 +225,7 @@ QWidget* MAModulePanel::build_startup_panel() {
     comp_hint->setWordWrap(true);
     comp_hint->setStyleSheet(QString("color:%1; font-size:%2px; font-family:%3;")
                                  .arg(ui::colors::TEXT_SECONDARY())
-                                 .arg(ui::fonts::SMALL)
+                                 .arg(ui::fonts::SMALL())
                                  .arg(ui::fonts::DATA_FAMILY));
     comp_vl->addWidget(comp_hint);
 

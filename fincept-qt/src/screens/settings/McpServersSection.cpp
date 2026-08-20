@@ -72,7 +72,7 @@ void McpServersSection::build_ui() {
 
     // Title bar
     auto* title_bar = new QWidget(this);
-    title_bar->setFixedHeight(44);
+    title_bar->setFixedHeight(fincept::ui::scaled_px(44));
     title_bar->setStyleSheet("background:" + QString(ui::colors::BG_SURFACE()) + ";border-bottom:1px solid " +
                              QString(ui::colors::BORDER_DIM()) + ";");
     auto* tbl = new QHBoxLayout(title_bar);
@@ -92,7 +92,7 @@ void McpServersSection::build_ui() {
 
     // Tab buttons
     auto* tab_bar = new QWidget(this);
-    tab_bar->setFixedHeight(36);
+    tab_bar->setFixedHeight(fincept::ui::scaled_px(36));
     tab_bar->setStyleSheet("background:" + QString(ui::colors::BG_BASE()) + ";border-bottom:1px solid " +
                            QString(ui::colors::BORDER_DIM()) + ";");
     auto* tbbl = new QHBoxLayout(tab_bar);
@@ -102,7 +102,7 @@ void McpServersSection::build_ui() {
     auto make_tab = [&](const QString& text, int idx) {
         auto* btn = new QPushButton(text);
         btn->setCheckable(true);
-        btn->setFixedHeight(28);
+        btn->setFixedHeight(fincept::ui::scaled_px(28));
         btn->setStyleSheet("QPushButton{background:transparent;color:" + QString(ui::colors::TEXT_SECONDARY()) +
                            ";border:none;"
                            "border-bottom:2px solid transparent;padding:0 12px;}"
@@ -146,7 +146,7 @@ QWidget* McpServersSection::build_servers_tab() {
 
     // Left: server list
     auto* left = new QWidget(this);
-    left->setFixedWidth(240);
+    left->setFixedWidth(fincept::ui::scaled_px(240));
     left->setStyleSheet("background:" + QString(ui::colors::BG_BASE()) + ";border-right:1px solid " +
                         QString(ui::colors::BORDER_DIM()) + ";");
     auto* lvl = new QVBoxLayout(left);
@@ -162,7 +162,7 @@ QWidget* McpServersSection::build_servers_tab() {
     server_list_->setStyleSheet(
         "QListWidget{background:transparent;border:none;color:" + QString(ui::colors::TEXT_PRIMARY()) +
         ";}"
-        "QListWidget::item{padding:10px 8px;border-radius:3px;border-bottom:1px solid " +
+        "QListWidget::item{padding:" + fincept::ui::pxs(10) + " " + fincept::ui::pxs(8) + ";border-radius:3px;border-bottom:1px solid " +
         QString(ui::colors::BG_RAISED()) +
         ";}"
         "QListWidget::item:selected{background:" +
@@ -179,7 +179,7 @@ QWidget* McpServersSection::build_servers_tab() {
     add_btn_->setStyleSheet("QPushButton{background:" + QString(ui::colors::BG_RAISED()) + ";color:" +
                             QString(ui::colors::AMBER()) + ";border:1px solid " + QString(ui::colors::AMBER()) +
                             ";"
-                            "border-radius:3px;padding:5px 10px;font-weight:600;}"
+                            "border-radius:3px;padding:" + fincept::ui::pxs(5) + " " + fincept::ui::pxs(10) + ";font-weight:600;}"
                             "QPushButton:hover{background:" +
                             QString(ui::colors::BG_RAISED()) + ";}");
     connect(add_btn_, &QPushButton::clicked, this, &McpServersSection::on_add_server);
@@ -190,7 +190,7 @@ QWidget* McpServersSection::build_servers_tab() {
         "QPushButton{background:" + QString(ui::colors::BG_RAISED()) + ";color:" + QString(ui::colors::NEGATIVE()) +
         ";border:1px solid " + QString(ui::colors::BG_RAISED()) +
         ";"
-        "border-radius:3px;padding:5px 10px;}"
+        "border-radius:3px;padding:" + fincept::ui::pxs(5) + " " + fincept::ui::pxs(10) + ";}"
         "QPushButton:hover{background:" +
         QString(ui::colors::BG_RAISED()) +
         ";}"
@@ -212,7 +212,7 @@ QWidget* McpServersSection::build_servers_tab() {
                          ";border:none;}"
                          "QScrollBar:vertical{background:" +
                          QString(ui::colors::BG_RAISED()) +
-                         ";width:6px;}"
+                         ";width:" + fincept::ui::pxs(6) + ";}"
                          "QScrollBar::handle:vertical{background:" +
                          QString(ui::colors::BORDER_BRIGHT()) +
                          ";border-radius:3px;}"
@@ -233,7 +233,7 @@ QWidget* McpServersSection::build_servers_tab() {
     auto* server_btns = new QHBoxLayout;
     start_btn_ = new QPushButton(tr("▶  Start"));
     start_btn_->setEnabled(false);
-    start_btn_->setFixedHeight(32);
+    start_btn_->setFixedHeight(fincept::ui::scaled_px(32));
     start_btn_->setStyleSheet(
         "QPushButton{background:" + QString(ui::colors::BG_RAISED()) + ";color:" + QString(ui::colors::POSITIVE()) +
         ";border:1px solid " + QString(ui::colors::POSITIVE()) +
@@ -249,7 +249,7 @@ QWidget* McpServersSection::build_servers_tab() {
 
     stop_btn_ = new QPushButton(tr("■  Stop"));
     stop_btn_->setEnabled(false);
-    stop_btn_->setFixedHeight(32);
+    stop_btn_->setFixedHeight(fincept::ui::scaled_px(32));
     // Was red text on a red background — the label was invisible in the enabled
     // state. Now the Obsidian danger-button spec: tinted surface, red label,
     // solid red on hover.
@@ -318,7 +318,7 @@ QWidget* McpServersSection::build_tools_tab() {
                                 "gridline-color:" +
                                 QString(ui::colors::BG_RAISED()) +
                                 ";}"
-                                "QTableWidget::item{padding:6px;}"
+                                "QTableWidget::item{padding:" + fincept::ui::pxs(6) + ";}"
                                 "QTableWidget::item:selected{background:" +
                                 QString(ui::colors::BG_RAISED()) + ";color:" + QString(ui::colors::AMBER()) +
                                 ";}"
@@ -327,7 +327,7 @@ QWidget* McpServersSection::build_tools_tab() {
                                 ";border:none;"
                                 "border-bottom:1px solid " +
                                 QString(ui::colors::BORDER_DIM()) +
-                                ";padding:6px;font-weight:600;}"
+                                ";padding:" + fincept::ui::pxs(6) + ";font-weight:600;}"
                                 "QTableWidget{alternate-background-color:" +
                                 QString(ui::colors::BG_BASE()) + ";}");
     vl->addWidget(tools_table_, 1);
@@ -342,7 +342,7 @@ QWidget* McpServersSection::build_tools_tab() {
 void McpServersSection::on_add_server() {
     auto* dlg = new QDialog(this);
     dlg->setWindowTitle(tr("Add MCP Server"));
-    dlg->setMinimumWidth(480);
+    dlg->setMinimumWidth(fincept::ui::scaled_px(480));
     dlg->setStyleSheet("background:" + QString(ui::colors::BG_SURFACE()) +
                        ";color:" + QString(ui::colors::TEXT_PRIMARY()) + ";");
 
@@ -364,7 +364,7 @@ void McpServersSection::on_add_server() {
                          ";color:" + QString(ui::colors::TEXT_PRIMARY()) + ";border:1px solid " +
                          QString(ui::colors::BORDER_MED()) +
                          ";"
-                         "border-radius:3px;padding:6px;}"
+                         "border-radius:3px;padding:" + fincept::ui::pxs(6) + ";}"
                          "QLineEdit:focus{border:1px solid " +
                          QString(ui::colors::AMBER()) + ";}");
         return e;
@@ -405,7 +405,7 @@ void McpServersSection::on_add_server() {
                         ";color:" + QString(ui::colors::TEXT_PRIMARY()) + ";border:1px solid " +
                         QString(ui::colors::BORDER_BRIGHT()) +
                         ";"
-                        "border-radius:3px;padding:6px 16px;}"
+                        "border-radius:3px;padding:" + fincept::ui::pxs(6) + " " + fincept::ui::pxs(16) + ";}"
                         "QPushButton:hover{background:" +
                         QString(ui::colors::BG_HOVER()) +
                         ";}"

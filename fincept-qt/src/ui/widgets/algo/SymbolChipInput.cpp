@@ -100,12 +100,12 @@ SymbolChipInput::SymbolChipInput(QWidget* parent) : QFrame(parent) {
     edit_ = new QLineEdit(this);
     edit_->setFrame(false);
     edit_->setPlaceholderText(tr("type a ticker…"));
-    edit_->setMinimumWidth(120);
+    edit_->setMinimumWidth(fincept::ui::scaled_px(120));
     edit_->setStyleSheet(
         QString("QLineEdit { background:transparent; border:none; color:%1; font-family:%2; font-size:%3px; }")
             .arg(fincept::ui::colors::TEXT_PRIMARY())
             .arg(QString(fincept::ui::fonts::DATA_FAMILY))
-            .arg(fincept::ui::fonts::SMALL));
+            .arg(fincept::ui::fonts::SMALL()));
     edit_->installEventFilter(this);
     flow_->addWidget(edit_);
 
@@ -126,15 +126,15 @@ SymbolChipInput::SymbolChipInput(QWidget* parent) : QFrame(parent) {
         popup->setStyleSheet(
             QString("QListView { background:%1; color:%2; border:1px solid %3; outline:none;"
                     " font-family:%4; font-size:%5px; padding:3px; }"
-                    "QListView::item { padding:5px 10px; border:none; border-radius:2px; }"
+                    "QListView::item { padding:" + fincept::ui::pxs(5) + " " + fincept::ui::pxs(10) + "; border:none; border-radius:2px; }"
                     "QListView::item:hover { background:%6; }"
                     "QListView::item:selected { background:%6; color:%7; }"
-                    "QScrollBar:vertical { background:%1; width:8px; margin:0; }"
-                    "QScrollBar::handle:vertical { background:%3; border-radius:4px; min-height:20px; }"
+                    "QScrollBar:vertical { background:%1; width:" + fincept::ui::pxs(8) + "; margin:0; }"
+                    "QScrollBar::handle:vertical { background:%3; border-radius:4px; min-height:" + fincept::ui::pxs(20) + "; }"
                     "QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical { height:0; }")
                 .arg(fincept::ui::colors::BG_SURFACE(), fincept::ui::colors::TEXT_PRIMARY(),
                      fincept::ui::colors::BORDER_MED(), fincept::ui::fonts::DATA_FAMILY())
-                .arg(fincept::ui::fonts::SMALL)
+                .arg(fincept::ui::fonts::SMALL())
                 .arg(fincept::ui::colors::BG_HOVER(), fincept::ui::colors::AMBER()));
         connect(popup, &QAbstractItemView::clicked, this,
                 [this](const QModelIndex& idx) { commit_label(idx.data().toString()); });
@@ -273,14 +273,14 @@ void SymbolChipInput::add_chip(const QString& symbol) {
         QString("color:%1; font-family:%2; font-size:%3px; font-weight:700; border:none; background:transparent;")
             .arg(fincept::ui::colors::TEXT_PRIMARY())
             .arg(QString(fincept::ui::fonts::DATA_FAMILY))
-            .arg(fincept::ui::fonts::SMALL));
+            .arg(fincept::ui::fonts::SMALL()));
     auto* x = new QPushButton("✕", chip);
     x->setCursor(Qt::PointingHandCursor);
-    x->setFixedSize(16, 16);
+    x->setFixedSize(fincept::ui::scaled_px(16), fincept::ui::scaled_px(16));
     x->setStyleSheet(QString("QPushButton { color:%1; border:none; background:transparent; font-size:%2px; }"
                              "QPushButton:hover { color:%3; }")
                          .arg(fincept::ui::colors::TEXT_TERTIARY())
-                         .arg(fincept::ui::fonts::TINY)
+                         .arg(fincept::ui::fonts::TINY())
                          .arg(fincept::ui::colors::NEGATIVE()));
     connect(x, &QPushButton::clicked, this, [this, symbol]() { remove_chip(symbol); });
     hl->addWidget(lbl);

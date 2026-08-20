@@ -162,7 +162,7 @@ void CreateAgentPanel::load_agent_into_form(const AgentConfig& cfg) {
     terminal_max_tools_spin_->setValue(tf["max_tools"].toInt(0));
 
     status_lbl_->setText(tr("Loaded: %1").arg(cfg.name));
-    status_lbl_->setStyleSheet(QString("color:%1;font-size:10px;padding:3px 0;").arg(ui::colors::CYAN()));
+    status_lbl_->setStyleSheet(QString("color:%1;font-size:" + fincept::ui::fs(10) + ";padding:3px 0;").arg(ui::colors::CYAN()));
 }
 
 void CreateAgentPanel::clear_form() {
@@ -201,7 +201,7 @@ void CreateAgentPanel::clear_form() {
     test_result_->clear();
     test_status_lbl_->clear();
     status_lbl_->setText(tr("Form cleared"));
-    status_lbl_->setStyleSheet(QString("color:%1;font-size:10px;padding:3px 0;").arg(ui::colors::TEXT_TERTIARY()));
+    status_lbl_->setStyleSheet(QString("color:%1;font-size:" + fincept::ui::fs(10) + ";padding:3px 0;").arg(ui::colors::TEXT_TERTIARY()));
 }
 
 QJsonObject CreateAgentPanel::build_config_json() const {
@@ -329,7 +329,7 @@ void CreateAgentPanel::save_agent() {
     const QString name = name_edit_->text().trimmed();
     if (name.isEmpty()) {
         status_lbl_->setText(tr("Agent name is required"));
-        status_lbl_->setStyleSheet(QString("color:%1;font-size:10px;padding:3px 0;").arg(ui::colors::NEGATIVE()));
+        status_lbl_->setStyleSheet(QString("color:%1;font-size:" + fincept::ui::fs(10) + ";padding:3px 0;").arg(ui::colors::NEGATIVE()));
         return;
     }
     AgentConfig db;
@@ -371,7 +371,7 @@ void CreateAgentPanel::test_agent() {
     test_btn_->setText(tr("RUNNING..."));
     test_result_->clear();
     test_status_lbl_->setText(tr("Running..."));
-    test_status_lbl_->setStyleSheet(QString("color:%1;font-size:10px;padding:2px 0;").arg(ui::colors::AMBER()));
+    test_status_lbl_->setStyleSheet(QString("color:%1;font-size:" + fincept::ui::fs(10) + ";padding:2px 0;").arg(ui::colors::AMBER()));
     pending_request_id_ = services::AgentService::instance().run_agent_streaming(query, build_config_json());
 }
 
@@ -390,13 +390,13 @@ void CreateAgentPanel::export_json() {
     // was written — a silent data-loss report.
     if (!file.open(QIODevice::WriteOnly)) {
         status_lbl_->setText(tr("Export failed: cannot write %1").arg(path));
-        status_lbl_->setStyleSheet(QString("color:%1;font-size:10px;padding:3px 0;").arg(ui::colors::NEGATIVE()));
+        status_lbl_->setStyleSheet(QString("color:%1;font-size:" + fincept::ui::fs(10) + ";padding:3px 0;").arg(ui::colors::NEGATIVE()));
         return;
     }
     file.write(QJsonDocument(out).toJson(QJsonDocument::Indented));
     file.close();
     status_lbl_->setText(tr("Exported: %1").arg(path));
-    status_lbl_->setStyleSheet(QString("color:%1;font-size:10px;padding:3px 0;").arg(ui::colors::POSITIVE()));
+    status_lbl_->setStyleSheet(QString("color:%1;font-size:" + fincept::ui::fs(10) + ";padding:3px 0;").arg(ui::colors::POSITIVE()));
 }
 
 void CreateAgentPanel::import_json() {
@@ -406,7 +406,7 @@ void CreateAgentPanel::import_json() {
     QFile file(path);
     if (!file.open(QIODevice::ReadOnly)) {
         status_lbl_->setText(tr("Import failed: cannot read %1").arg(path));
-        status_lbl_->setStyleSheet(QString("color:%1;font-size:10px;padding:3px 0;").arg(ui::colors::NEGATIVE()));
+        status_lbl_->setStyleSheet(QString("color:%1;font-size:" + fincept::ui::fs(10) + ";padding:3px 0;").arg(ui::colors::NEGATIVE()));
         return;
     }
     // A malformed file used to load as an empty object, silently wiping the form.
@@ -417,7 +417,7 @@ void CreateAgentPanel::import_json() {
         status_lbl_->setText(tr("Import failed: %1")
                                  .arg(perr.error == QJsonParseError::NoError ? tr("top level must be a JSON object")
                                                                              : perr.errorString()));
-        status_lbl_->setStyleSheet(QString("color:%1;font-size:10px;padding:3px 0;").arg(ui::colors::NEGATIVE()));
+        status_lbl_->setStyleSheet(QString("color:%1;font-size:" + fincept::ui::fs(10) + ";padding:3px 0;").arg(ui::colors::NEGATIVE()));
         return;
     }
     const QJsonObject obj = doc.object();
@@ -429,7 +429,7 @@ void CreateAgentPanel::import_json() {
     cfg.config_json = QString::fromUtf8(QJsonDocument(obj["config"].toObject()).toJson(QJsonDocument::Compact));
     load_agent_into_form(cfg);
     status_lbl_->setText(tr("Imported from file"));
-    status_lbl_->setStyleSheet(QString("color:%1;font-size:10px;padding:3px 0;").arg(ui::colors::CYAN()));
+    status_lbl_->setStyleSheet(QString("color:%1;font-size:" + fincept::ui::fs(10) + ";padding:3px 0;").arg(ui::colors::CYAN()));
 }
 
 // ── Draft persistence (called by parent AgentConfigScreen::save_state) ───────

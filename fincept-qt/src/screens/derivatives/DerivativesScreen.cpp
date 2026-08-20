@@ -24,65 +24,65 @@ using namespace fincept::ui;
 // ── Stylesheet constants (applied once at screen level) ─────────────────────
 
 static const QString kScreenStyle =
-    QStringLiteral("#derivScreen { background: %1; }"
+    QString("#derivScreen { background: %1; }"
                    "#derivHeader { background: %2; border-bottom: 2px solid %3; }"
-                   "#derivHeaderTitle { color: %4; font-size: 12px; font-weight: 700; background: transparent; }"
-                   "#derivHeaderSub { color: %5; font-size: 9px; letter-spacing: 0.5px; background: transparent; }"
-                   "#derivHeaderBadge { color: %6; font-size: 8px; font-weight: 700; background: rgba(22,163,74,0.2); "
-                   "  padding: 2px 6px; }"
+                   "#derivHeaderTitle { color: %4; font-size:" + fincept::ui::fs(12) + "; font-weight: 700; background: transparent; }"
+                   "#derivHeaderSub { color: %5; font-size:" + fincept::ui::fs(9) + "; letter-spacing: 0.5px; background: transparent; }"
+                   "#derivHeaderBadge { color: %6; font-size:" + fincept::ui::fs(8) + "; font-weight: 700; background: rgba(22,163,74,0.2); "
+                   "  padding:2px " + fincept::ui::pxs(6) + "; }"
                    "#derivInstrBar { background: %1; }"
-                   "#derivInstrBtn { background: transparent; color: %5; border: none; font-size: 9px; "
-                   "  font-weight: 700; letter-spacing: 0.5px; padding: 6px 12px; }"
+                   "#derivInstrBtn { background: transparent; color: %5; border: none; font-size:" + fincept::ui::fs(9) + "; "
+                   "  font-weight: 700; letter-spacing: 0.5px; padding:" + fincept::ui::pxs(6) + " " + fincept::ui::pxs(12) + "; }"
                    "#derivInstrBtn:hover { color: %4; background: %7; }"
                    "#derivInstrBtn[active=\"true\"] { background: %3; color: %1; }"
                    "#derivPanel { background: %8; border: 1px solid %9; }"
                    "#derivPanelHeader { background: %2; border-bottom: 1px solid %9; }"
-                   "#derivPanelTitle { color: %4; font-size: 11px; font-weight: 700; background: transparent; }"
-                   "#derivPanelIcon { color: %3; font-size: 14px; background: transparent; }"
-                   "#derivLabel { color: %5; font-size: 9px; font-weight: 700; letter-spacing: 0.5px; "
+                   "#derivPanelTitle { color: %4; font-size:" + fincept::ui::fs(11) + "; font-weight: 700; background: transparent; }"
+                   "#derivPanelIcon { color: %3; font-size:" + fincept::ui::fs(14) + "; background: transparent; }"
+                   "#derivLabel { color: %5; font-size:" + fincept::ui::fs(9) + "; font-weight: 700; letter-spacing: 0.5px; "
                    "  background: transparent; }"
-                   "#derivInput { background: %1; color: %4; border: 1px solid %9; padding: 4px 8px; "
-                   "  font-size: 12px; }"
+                   "#derivInput { background: %1; color: %4; border: 1px solid %9; padding:" + fincept::ui::pxs(4) + " " + fincept::ui::pxs(8) + "; "
+                   "  font-size:" + fincept::ui::fs(12) + "; }"
                    "#derivInput:focus { border-color: %10; }"
-                   "QDoubleSpinBox { background: %1; color: %4; border: 1px solid %9; padding: 4px 8px; "
-                   "  font-size: 12px; }"
+                   "QDoubleSpinBox { background: %1; color: %4; border: 1px solid %9; padding:" + fincept::ui::pxs(4) + " " + fincept::ui::pxs(8) + "; "
+                   "  font-size:" + fincept::ui::fs(12) + "; }"
                    "QDoubleSpinBox:focus { border-color: %10; }"
                    "QDoubleSpinBox::up-button, QDoubleSpinBox::down-button { width: 0; }"
-                   "QDateEdit { background: %1; color: %4; border: 1px solid %9; padding: 4px 8px; "
-                   "  font-size: 12px; }"
+                   "QDateEdit { background: %1; color: %4; border: 1px solid %9; padding:" + fincept::ui::pxs(4) + " " + fincept::ui::pxs(8) + "; "
+                   "  font-size:" + fincept::ui::fs(12) + "; }"
                    "QDateEdit:focus { border-color: %10; }"
-                   "QDateEdit::drop-down { border: none; width: 20px; }"
-                   "QComboBox { background: %1; color: %4; border: 1px solid %9; padding: 4px 8px; "
-                   "  font-size: 12px; }"
+                   "QDateEdit::drop-down { border: none; width:" + fincept::ui::pxs(20) + "; }"
+                   "QComboBox { background: %1; color: %4; border: 1px solid %9; padding:" + fincept::ui::pxs(4) + " " + fincept::ui::pxs(8) + "; "
+                   "  font-size:" + fincept::ui::fs(12) + "; }"
                    "QComboBox:focus { border-color: %10; }"
-                   "QComboBox::drop-down { border: none; width: 20px; }"
+                   "QComboBox::drop-down { border: none; width:" + fincept::ui::pxs(20) + "; }"
                    "QComboBox QAbstractItemView { background: %2; color: %4; border: 1px solid %9; "
                    "  selection-background-color: %3; }"
-                   "#derivCalcBtn { background: %3; color: %1; border: none; padding: 6px 16px; "
-                   "  font-size: 9px; font-weight: 700; }"
+                   "#derivCalcBtn { background: %3; color: %1; border: none; padding:" + fincept::ui::pxs(6) + " " + fincept::ui::pxs(16) + "; "
+                   "  font-size:" + fincept::ui::fs(9) + "; font-weight: 700; }"
                    "#derivCalcBtn:hover { background: #FF8800; }"
                    "#derivCalcBtn:disabled { background: %11; color: %12; }"
-                   "#derivCalcBtnAlt { background: %13; color: %1; border: none; padding: 6px 16px; "
-                   "  font-size: 9px; font-weight: 700; }"
+                   "#derivCalcBtnAlt { background: %13; color: %1; border: none; padding:" + fincept::ui::pxs(6) + " " + fincept::ui::pxs(16) + "; "
+                   "  font-size:" + fincept::ui::fs(9) + "; font-weight: 700; }"
                    "#derivCalcBtnAlt:hover { background: #00F5FF; }"
                    "#derivCalcBtnAlt:disabled { background: %11; color: %12; }"
                    "#derivResultsPanel { background: %8; border: 1px solid %9; }"
                    "#derivResultsHeader { background: %2; border-bottom: 1px solid %9; }"
-                   "#derivResultsTitle { color: %4; font-size: 11px; font-weight: 700; background: transparent; }"
-                   "#derivResultLabel { color: %5; font-size: 9px; font-weight: 700; letter-spacing: 0.5px; "
+                   "#derivResultsTitle { color: %4; font-size:" + fincept::ui::fs(11) + "; font-weight: 700; background: transparent; }"
+                   "#derivResultLabel { color: %5; font-size:" + fincept::ui::fs(9) + "; font-weight: 700; letter-spacing: 0.5px; "
                    "  background: transparent; }"
-                   "#derivResultValue { color: %13; font-size: 13px; font-weight: 700; background: transparent; }"
-                   "#derivResultBigValue { color: %3; font-size: 16px; font-weight: 700; background: transparent; }"
-                   "#derivResultCard { background: %2; padding: 8px; }"
+                   "#derivResultValue { color: %13; font-size:" + fincept::ui::fs(13) + "; font-weight: 700; background: transparent; }"
+                   "#derivResultBigValue { color: %3; font-size:" + fincept::ui::fs(16) + "; font-weight: 700; background: transparent; }"
+                   "#derivResultCard { background: %2; padding:" + fincept::ui::pxs(8) + "; }"
                    "#derivErrorPanel { background: rgba(220,38,38,0.1); border: 1px solid %14; }"
-                   "#derivErrorText { color: %14; font-size: 10px; background: transparent; }"
-                   "#derivErrorLabel { color: %14; font-size: 9px; font-weight: 700; background: transparent; }"
+                   "#derivErrorText { color: %14; font-size:" + fincept::ui::fs(10) + "; background: transparent; }"
+                   "#derivErrorLabel { color: %14; font-size:" + fincept::ui::fs(9) + "; font-weight: 700; background: transparent; }"
                    "#derivStatusBar { background: %2; border-top: 1px solid %9; }"
-                   "#derivStatusText { color: %5; font-size: 9px; background: transparent; }"
-                   "#derivStatusEngine { color: %13; font-size: 9px; background: transparent; }"
+                   "#derivStatusText { color: %5; font-size:" + fincept::ui::fs(9) + "; background: transparent; }"
+                   "#derivStatusEngine { color: %13; font-size:" + fincept::ui::fs(9) + "; background: transparent; }"
                    "QScrollArea { background: %1; border: none; }"
-                   "QScrollBar:vertical { background: %1; width: 6px; }"
-                   "QScrollBar::handle:vertical { background: %9; min-height: 20px; }"
+                   "QScrollBar:vertical { background: %1; width:" + fincept::ui::pxs(6) + "; }"
+                   "QScrollBar::handle:vertical { background: %9; min-height:" + fincept::ui::pxs(20) + "; }"
                    "QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical { height: 0; }")
         .arg(colors::BG_BASE())        // %1
         .arg(colors::BG_RAISED())      // %2
@@ -157,13 +157,13 @@ void DerivativesScreen::setup_ui() {
 QWidget* DerivativesScreen::create_header_bar() {
     auto* bar = new QWidget(this);
     bar->setObjectName("derivHeader");
-    bar->setFixedHeight(42);
+    bar->setFixedHeight(fincept::ui::scaled_px(42));
 
     auto* hl = new QHBoxLayout(bar);
     hl->setContentsMargins(16, 0, 16, 0);
 
     auto* icon = new QLabel(QString::fromUtf8("\xF0\x9F\x93\x90")); // calculator emoji
-    icon->setStyleSheet(QString("color:%1;font-size:18px;background:transparent;").arg(colors::AMBER()));
+    icon->setStyleSheet(QString("color:%1;font-size:" + fincept::ui::fs(18) + ";background:transparent;").arg(colors::AMBER()));
 
     auto* title_col = new QVBoxLayout;
     title_col->setSpacing(0);
@@ -189,7 +189,7 @@ QWidget* DerivativesScreen::create_header_bar() {
 QWidget* DerivativesScreen::create_instrument_bar() {
     auto* bar = new QWidget(this);
     bar->setObjectName("derivInstrBar");
-    bar->setFixedHeight(34);
+    bar->setFixedHeight(fincept::ui::scaled_px(34));
 
     auto* hl = new QHBoxLayout(bar);
     hl->setContentsMargins(16, 0, 16, 0);
@@ -228,7 +228,7 @@ QWidget* DerivativesScreen::create_bonds_panel() {
     // Header
     auto* ph = new QWidget(this);
     ph->setObjectName("derivPanelHeader");
-    ph->setFixedHeight(34);
+    ph->setFixedHeight(fincept::ui::scaled_px(34));
     auto* phl = new QHBoxLayout(ph);
     phl->setContentsMargins(12, 0, 12, 0);
     auto* phi = new QLabel;
@@ -279,7 +279,7 @@ QWidget* DerivativesScreen::create_bonds_panel() {
 
     auto* yh = new QWidget(this);
     yh->setObjectName("derivPanelHeader");
-    yh->setFixedHeight(34);
+    yh->setFixedHeight(fincept::ui::scaled_px(34));
     auto* yhl = new QHBoxLayout(yh);
     yhl->setContentsMargins(12, 0, 12, 0);
     auto* yhi = new QLabel("%");
@@ -335,7 +335,7 @@ QWidget* DerivativesScreen::create_equity_options_panel() {
 
     auto* bh = new QWidget(this);
     bh->setObjectName("derivPanelHeader");
-    bh->setFixedHeight(34);
+    bh->setFixedHeight(fincept::ui::scaled_px(34));
     auto* bhl = new QHBoxLayout(bh);
     bhl->setContentsMargins(12, 0, 12, 0);
     auto* bhi = new QLabel(QString::fromUtf8("\xE2\x86\x97")); // arrow
@@ -385,7 +385,7 @@ QWidget* DerivativesScreen::create_equity_options_panel() {
 
     auto* ivh = new QWidget(this);
     ivh->setObjectName("derivPanelHeader");
-    ivh->setFixedHeight(34);
+    ivh->setFixedHeight(fincept::ui::scaled_px(34));
     auto* ivhl = new QHBoxLayout(ivh);
     ivhl->setContentsMargins(12, 0, 12, 0);
     auto* ivhi = new QLabel(QString::fromUtf8("\xE2\x9A\xA1")); // lightning
@@ -435,7 +435,7 @@ QWidget* DerivativesScreen::create_equity_options_panel() {
 QWidget* DerivativesScreen::create_fx_options_panel() {
     auto* panel = new QWidget(this);
     panel->setObjectName("derivPanel");
-    panel->setMaximumWidth(700);
+    panel->setMaximumWidth(fincept::ui::scaled_px(700));
 
     auto* vl = new QVBoxLayout(panel);
     vl->setContentsMargins(0, 0, 0, 0);
@@ -444,7 +444,7 @@ QWidget* DerivativesScreen::create_fx_options_panel() {
     // Header
     auto* hdr = new QWidget(this);
     hdr->setObjectName("derivPanelHeader");
-    hdr->setFixedHeight(34);
+    hdr->setFixedHeight(fincept::ui::scaled_px(34));
     auto* hl = new QHBoxLayout(hdr);
     hl->setContentsMargins(12, 0, 12, 0);
     auto* icon = new QLabel(QString::fromUtf8("\xF0\x9F\x92\xB1")); // currency emoji
@@ -491,7 +491,7 @@ QWidget* DerivativesScreen::create_fx_options_panel() {
 QWidget* DerivativesScreen::create_swaps_panel() {
     auto* panel = new QWidget(this);
     panel->setObjectName("derivPanel");
-    panel->setMaximumWidth(700);
+    panel->setMaximumWidth(fincept::ui::scaled_px(700));
 
     auto* vl = new QVBoxLayout(panel);
     vl->setContentsMargins(0, 0, 0, 0);
@@ -499,7 +499,7 @@ QWidget* DerivativesScreen::create_swaps_panel() {
 
     auto* hdr = new QWidget(this);
     hdr->setObjectName("derivPanelHeader");
-    hdr->setFixedHeight(34);
+    hdr->setFixedHeight(fincept::ui::scaled_px(34));
     auto* hl = new QHBoxLayout(hdr);
     hl->setContentsMargins(12, 0, 12, 0);
     auto* icon = new QLabel(QString::fromUtf8("\xF0\x9F\x94\x84")); // arrows emoji
@@ -543,7 +543,7 @@ QWidget* DerivativesScreen::create_swaps_panel() {
 QWidget* DerivativesScreen::create_credit_panel() {
     auto* panel = new QWidget(this);
     panel->setObjectName("derivPanel");
-    panel->setMaximumWidth(700);
+    panel->setMaximumWidth(fincept::ui::scaled_px(700));
 
     auto* vl = new QVBoxLayout(panel);
     vl->setContentsMargins(0, 0, 0, 0);
@@ -551,7 +551,7 @@ QWidget* DerivativesScreen::create_credit_panel() {
 
     auto* hdr = new QWidget(this);
     hdr->setObjectName("derivPanelHeader");
-    hdr->setFixedHeight(34);
+    hdr->setFixedHeight(fincept::ui::scaled_px(34));
     auto* hl = new QHBoxLayout(hdr);
     hl->setContentsMargins(12, 0, 12, 0);
     auto* icon = new QLabel(QString::fromUtf8("\xF0\x9F\x8E\xAF")); // target emoji
@@ -592,7 +592,7 @@ QWidget* DerivativesScreen::create_credit_panel() {
 QWidget* DerivativesScreen::create_status_bar() {
     auto* bar = new QWidget(this);
     bar->setObjectName("derivStatusBar");
-    bar->setFixedHeight(26);
+    bar->setFixedHeight(fincept::ui::scaled_px(26));
 
     auto* hl = new QHBoxLayout(bar);
     hl->setContentsMargins(16, 0, 16, 0);
@@ -625,7 +625,7 @@ QWidget* DerivativesScreen::create_results_panel() {
     // Header
     auto* hdr = new QWidget(this);
     hdr->setObjectName("derivResultsHeader");
-    hdr->setFixedHeight(34);
+    hdr->setFixedHeight(fincept::ui::scaled_px(34));
     auto* hl = new QHBoxLayout(hdr);
     hl->setContentsMargins(12, 0, 12, 0);
     results_title_ = new QLabel(tr("RESULTS"));
@@ -703,7 +703,7 @@ QPushButton* DerivativesScreen::create_calc_button(const QString& text) {
     auto* btn = new QPushButton(text);
     btn->setObjectName("derivCalcBtn");
     btn->setCursor(Qt::PointingHandCursor);
-    btn->setFixedHeight(32);
+    btn->setFixedHeight(fincept::ui::scaled_px(32));
     return btn;
 }
 

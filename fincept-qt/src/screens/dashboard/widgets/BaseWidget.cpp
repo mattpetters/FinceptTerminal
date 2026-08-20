@@ -29,7 +29,7 @@ BaseWidget::BaseWidget(const QString& title, QWidget* parent, const QString& acc
 
     // ── Title bar ──
     title_bar_ = new QWidget(this);
-    title_bar_->setFixedHeight(26);
+    title_bar_->setFixedHeight(fincept::ui::scaled_px(26));
     title_bar_->setStyleSheet(
         QString("background: %1; border-bottom: 1px solid %2;").arg(ui::colors::BG_RAISED(), ui::colors::BORDER_DIM()));
 
@@ -39,12 +39,12 @@ BaseWidget::BaseWidget(const QString& title, QWidget* parent, const QString& acc
 
     // Accent bar
     accent_bar_ = new QLabel;
-    accent_bar_->setFixedSize(2, 10);
+    accent_bar_->setFixedSize(2, fincept::ui::scaled_px(10));
     accent_bar_->setStyleSheet(QString("background: %1; border-radius: 1px;").arg(accent_color_));
     hl->addWidget(accent_bar_);
 
     title_label_ = new QLabel(title);
-    title_label_->setStyleSheet(QString("color: %1; font-size: 9px; font-weight: bold; letter-spacing: 0.5px; "
+    title_label_->setStyleSheet(QString("color: %1; font-size:" + fincept::ui::fs(9) + "; font-weight: bold; letter-spacing: 0.5px; "
                                         "background: transparent; text-transform: uppercase;")
                                     .arg(accent_color_));
     hl->addWidget(title_label_);
@@ -52,7 +52,7 @@ BaseWidget::BaseWidget(const QString& title, QWidget* parent, const QString& acc
     // Loading indicator
     loading_label_ = new QLabel("...");
     loading_label_->setStyleSheet(
-        QString("color: %1; font-size: 9px; background: transparent;").arg(ui::colors::AMBER()));
+        QString("color: %1; font-size:" + fincept::ui::fs(9) + "; background: transparent;").arg(ui::colors::AMBER()));
     loading_label_->setVisible(false);
     hl->addWidget(loading_label_);
 
@@ -60,7 +60,7 @@ BaseWidget::BaseWidget(const QString& title, QWidget* parent, const QString& acc
 
     // Config (gear) button — hidden by default until subclass calls set_configurable(true)
     config_btn_ = new QPushButton;
-    config_btn_->setFixedSize(20, 20);
+    config_btn_->setFixedSize(fincept::ui::scaled_px(20), fincept::ui::scaled_px(20));
     config_btn_->setText("");
     config_btn_->setIcon(style()->standardIcon(QStyle::SP_FileDialogDetailedView));
     config_btn_->setIconSize(QSize(12, 12));
@@ -79,7 +79,7 @@ BaseWidget::BaseWidget(const QString& title, QWidget* parent, const QString& acc
 
     // Refresh button
     refresh_btn_ = new QPushButton;
-    refresh_btn_->setFixedSize(20, 20);
+    refresh_btn_->setFixedSize(fincept::ui::scaled_px(20), fincept::ui::scaled_px(20));
     refresh_btn_->setText("");
     refresh_btn_->setIcon(style()->standardIcon(QStyle::SP_BrowserReload));
     refresh_btn_->setIconSize(QSize(12, 12));
@@ -98,7 +98,7 @@ BaseWidget::BaseWidget(const QString& title, QWidget* parent, const QString& acc
     // Close button
     auto* close_btn = new QPushButton;
     close_btn_ = close_btn;
-    close_btn->setFixedSize(20, 20);
+    close_btn->setFixedSize(fincept::ui::scaled_px(20), fincept::ui::scaled_px(20));
     close_btn->setText("");
     close_btn->setIcon(style()->standardIcon(QStyle::SP_TitleBarCloseButton));
     close_btn->setIconSize(QSize(11, 11));
@@ -164,14 +164,14 @@ void BaseWidget::refresh_base_theme() {
         title_bar_->setStyleSheet(QString("background:%1;border-bottom:1px solid %2;")
                                       .arg(ui::colors::BG_RAISED(), ui::colors::BORDER_DIM()));
     if (title_label_)
-        title_label_->setStyleSheet(QString("color:%1;font-size:9px;font-weight:bold;letter-spacing:0.5px;"
+        title_label_->setStyleSheet(QString("color:%1;font-size:" + fincept::ui::fs(9) + ";font-weight:bold;letter-spacing:0.5px;"
                                             "background:transparent;text-transform:uppercase;")
                                         .arg(accent_color_));
     if (accent_bar_)
         accent_bar_->setStyleSheet(QString("background:%1;border-radius:1px;").arg(accent_color_));
     if (loading_label_)
         loading_label_->setStyleSheet(
-            QString("color:%1;font-size:9px;background:transparent;").arg(ui::colors::AMBER()));
+            QString("color:%1;font-size:" + fincept::ui::fs(9) + ";background:transparent;").arg(ui::colors::AMBER()));
     if (refresh_btn_)
         refresh_btn_->setStyleSheet(
             QString("QPushButton{color:%1;background:%2;border:1px solid %3;border-radius:2px;padding:0;}"
@@ -234,7 +234,7 @@ void BaseWidget::set_error(const QString& error) {
     err_label->setAlignment(Qt::AlignCenter);
     err_label->setWordWrap(true);
     err_label->setStyleSheet(
-        QString("color: %1; font-size: 9px; padding: 16px; background: transparent;").arg(ui::colors::NEGATIVE()));
+        QString("color: %1; font-size:" + fincept::ui::fs(9) + "; padding:" + fincept::ui::pxs(16) + "; background: transparent;").arg(ui::colors::NEGATIVE()));
     content_layout_->addWidget(err_label);
 }
 

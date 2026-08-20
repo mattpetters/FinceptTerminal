@@ -24,10 +24,10 @@ static const char* FONT = "'Consolas','Courier New',monospace";
 
 static QString combo_ss() {
     return QString("QComboBox { background: %1; color: %2; border: 1px solid %3;"
-                   "  padding: 2px 8px; font-size: 11px; font-family: 'Consolas','Courier New',monospace;"
-                   "  min-width: 100px; }"
+                   "  padding:2px " + fincept::ui::pxs(8) + "; font-size:" + fincept::ui::fs(11) + "; font-family: 'Consolas','Courier New',monospace;"
+                   "  min-width:" + fincept::ui::pxs(100) + "; }"
                    "QComboBox:hover { border-color: %4; }"
-                   "QComboBox::drop-down { border: none; width: 16px; }"
+                   "QComboBox::drop-down { border: none; width:" + fincept::ui::pxs(16) + "; }"
                    "QComboBox::down-arrow { image: none; border-left: 4px solid transparent;"
                    "  border-right: 4px solid transparent; border-top: 5px solid %5; }"
                    "QComboBox QAbstractItemView { background: %6; color: %2;"
@@ -39,13 +39,13 @@ static QString combo_ss() {
 
 static QString table_ss() {
     return QString("QTableWidget { background: %1; color: %2; border: none;"
-                   "  gridline-color: %3; font-size: 13px; font-family: 'Consolas','Courier New',monospace; }"
-                   "QTableWidget::item { padding: 3px 10px; border-bottom: 1px solid %3; }"
+                   "  gridline-color: %3; font-size:" + fincept::ui::fs(13) + "; font-family: 'Consolas','Courier New',monospace; }"
+                   "QTableWidget::item { padding:3px " + fincept::ui::pxs(10) + "; border-bottom: 1px solid %3; }"
                    "QTableWidget::item:selected { background: %4; color: %2; }"
-                   "QHeaderView::section { background: %5; color: %6; font-size: 12px;"
+                   "QHeaderView::section { background: %5; color: %6; font-size:" + fincept::ui::fs(12) + ";"
                    "  font-weight: bold; border: none; border-bottom: 1px solid %7;"
-                   "  padding: 6px 10px; font-family: 'Consolas','Courier New',monospace; }"
-                   "QScrollBar:vertical { width: 5px; background: transparent; }"
+                   "  padding:" + fincept::ui::pxs(6) + " " + fincept::ui::pxs(10) + "; font-family: 'Consolas','Courier New',monospace; }"
+                   "QScrollBar:vertical { width:" + fincept::ui::pxs(5) + "; background: transparent; }"
                    "QScrollBar::handle:vertical { background: %8; }"
                    "QScrollBar::handle:vertical:hover { background: %9; }"
                    "QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical { height: 0; }")
@@ -275,7 +275,7 @@ class TradeFlowChordWidget : public QWidget {
             int b_comp = static_cast<int>(6 * t);
             p.fillRect(bx + i, by, 1, 8, QColor(r_comp, g_comp, b_comp));
         }
-        p.setFont(QFont(FONT, 7));
+        p.setFont(QFont(FONT, fincept::ui::scaled_px(7)));
         p.setPen(QColor(ui::colors::TEXT_SECONDARY()));
         double lo = max_val * 0.1;
         double mid = max_val * 0.5;
@@ -294,7 +294,7 @@ QWidget* TradeVizScreen::build_tab_bar() {
     auto* bar = new QWidget(this);
     bar->setStyleSheet(QString("background: %1; border-bottom: 1px solid %2;")
                            .arg(ui::colors::BG_BASE(), ui::colors::BORDER_BRIGHT()));
-    bar->setFixedHeight(28);
+    bar->setFixedHeight(fincept::ui::scaled_px(28));
     auto* hl = new QHBoxLayout(bar);
     hl->setContentsMargins(0, 0, 0, 0);
     hl->setSpacing(0);
@@ -316,19 +316,19 @@ QWidget* TradeVizScreen::build_tab_bar() {
 
     for (const auto& t : tabs) {
         auto* btn = new QWidget(this);
-        btn->setFixedHeight(28);
+        btn->setFixedHeight(fincept::ui::scaled_px(28));
         auto* bl = new QHBoxLayout(btn);
         bl->setContentsMargins(14, 0, 14, 0);
         bl->setSpacing(4);
 
         auto* num = new QLabel(t.num);
-        num->setStyleSheet(QString("color: %1; font-size: 11px; background: transparent;"
+        num->setStyleSheet(QString("color: %1; font-size:" + fincept::ui::fs(11) + "; background: transparent;"
                                    " font-family: 'Consolas','Courier New',monospace;")
                                .arg(ui::colors::TEXT_SECONDARY()));
         bl->addWidget(num);
 
         auto* lbl = new QLabel(tr(t.label));
-        lbl->setStyleSheet(QString("color: %1; font-size: 13px; font-weight: bold; background: transparent;"
+        lbl->setStyleSheet(QString("color: %1; font-size:" + fincept::ui::fs(13) + "; font-weight: bold; background: transparent;"
                                    " font-family: 'Consolas','Courier New',monospace;")
                                .arg(ui::colors::TEXT_PRIMARY()));
         bl->addWidget(lbl);
@@ -341,7 +341,7 @@ QWidget* TradeVizScreen::build_tab_bar() {
 
     // Right side: "Trade Flow" title
     flow_title_ = new QLabel(tr("Trade Flow"));
-    flow_title_->setStyleSheet(QString("color: %1; font-size: 16px; font-weight: bold; background: transparent;"
+    flow_title_->setStyleSheet(QString("color: %1; font-size:" + fincept::ui::fs(16) + "; font-weight: bold; background: transparent;"
                                        " padding-right: 14px; font-family: 'Consolas','Courier New',monospace;")
                                    .arg(ui::colors::AMBER()));
     hl->addWidget(flow_title_);
@@ -357,7 +357,7 @@ QWidget* TradeVizScreen::build_filter_bar() {
     auto* bar = new QWidget(this);
     bar->setStyleSheet(
         QString("background: %1; border-bottom: 1px solid %2;").arg(ui::colors::BG_RAISED(), ui::colors::BORDER_DIM()));
-    bar->setFixedHeight(32);
+    bar->setFixedHeight(fincept::ui::scaled_px(32));
     auto* hl = new QHBoxLayout(bar);
     hl->setContentsMargins(10, 0, 10, 0);
     hl->setSpacing(10);
@@ -373,7 +373,7 @@ QWidget* TradeVizScreen::build_filter_bar() {
 
     // Browse button
     browse_label_ = new QLabel(tr("20) Browse"));
-    browse_label_->setStyleSheet(QString("color: %1; font-size: 12px; font-weight: bold; background: transparent;"
+    browse_label_->setStyleSheet(QString("color: %1; font-size:" + fincept::ui::fs(12) + "; font-weight: bold; background: transparent;"
                                          " font-family: 'Consolas','Courier New',monospace;")
                                      .arg(ui::colors::TEXT_PRIMARY()));
     hl->addWidget(browse_label_);
@@ -382,7 +382,7 @@ QWidget* TradeVizScreen::build_filter_bar() {
 
     // Order by
     order_caption_ = new QLabel(tr("Order by"));
-    order_caption_->setStyleSheet(QString("color: %1; font-size: 11px; font-weight: bold; background: transparent;"
+    order_caption_->setStyleSheet(QString("color: %1; font-size:" + fincept::ui::fs(11) + "; font-weight: bold; background: transparent;"
                                           " font-family: 'Consolas','Courier New',monospace;")
                                       .arg(ui::colors::TEXT_SECONDARY()));
     hl->addWidget(order_caption_);
@@ -396,7 +396,7 @@ QWidget* TradeVizScreen::build_filter_bar() {
 
     // Periodicity
     period_caption_ = new QLabel(tr("Periodicity"));
-    period_caption_->setStyleSheet(QString("color: %1; font-size: 11px; font-weight: bold; background: transparent;"
+    period_caption_->setStyleSheet(QString("color: %1; font-size:" + fincept::ui::fs(11) + "; font-weight: bold; background: transparent;"
                                            " font-family: 'Consolas','Courier New',monospace;")
                                        .arg(ui::colors::TEXT_SECONDARY()));
     hl->addWidget(period_caption_);
@@ -410,21 +410,21 @@ QWidget* TradeVizScreen::build_filter_bar() {
 
     // Year navigation
     auto* prev_btn = new QLabel("<<");
-    prev_btn->setStyleSheet(QString("color: %1; font-size: 12px; font-weight: bold; background: transparent;"
+    prev_btn->setStyleSheet(QString("color: %1; font-size:" + fincept::ui::fs(12) + "; font-weight: bold; background: transparent;"
                                     " font-family: 'Consolas','Courier New',monospace;")
                                 .arg(ui::colors::TEXT_SECONDARY()));
     hl->addWidget(prev_btn);
 
     year_combo_ = new QComboBox;
     year_combo_->setStyleSheet(combo_ss());
-    year_combo_->setFixedWidth(80);
+    year_combo_->setFixedWidth(fincept::ui::scaled_px(80));
     for (int y = 2024; y >= 2010; --y) {
         year_combo_->addItem(QString::number(y));
     }
     hl->addWidget(year_combo_);
 
     auto* next_btn = new QLabel(">>");
-    next_btn->setStyleSheet(QString("color: %1; font-size: 12px; font-weight: bold; background: transparent;"
+    next_btn->setStyleSheet(QString("color: %1; font-size:" + fincept::ui::fs(12) + "; font-weight: bold; background: transparent;"
                                     " font-family: 'Consolas','Courier New',monospace;")
                                 .arg(ui::colors::TEXT_SECONDARY()));
     hl->addWidget(next_btn);
@@ -433,7 +433,7 @@ QWidget* TradeVizScreen::build_filter_bar() {
 
     // Clock
     clock_label_ = new QLabel(QDateTime::currentDateTime().toString("HH:mm:ss"));
-    clock_label_->setStyleSheet(QString("color: %1; font-size: 11px; background: transparent;"
+    clock_label_->setStyleSheet(QString("color: %1; font-size:" + fincept::ui::fs(11) + "; background: transparent;"
                                         " font-family: 'Consolas','Courier New',monospace;")
                                     .arg(ui::colors::TEXT_TERTIARY()));
     hl->addWidget(clock_label_);
@@ -475,10 +475,10 @@ QWidget* TradeVizScreen::build_partner_table() {
 
     auto* hdr = partner_table_->horizontalHeader();
     hdr->setSectionResizeMode(0, QHeaderView::Fixed);
-    hdr->resizeSection(0, 35);
+    hdr->resizeSection(0, fincept::ui::scaled_px(35));
     hdr->setSectionResizeMode(1, QHeaderView::Stretch);
     hdr->setSectionResizeMode(2, QHeaderView::ResizeToContents);
-    partner_table_->verticalHeader()->setDefaultSectionSize(28);
+    partner_table_->verticalHeader()->setDefaultSectionSize(fincept::ui::scaled_px(28));
 
     vl->addWidget(partner_table_, 1);
     return panel;
@@ -492,17 +492,17 @@ void TradeVizScreen::populate_partner_table() {
         auto* rank = new QTableWidgetItem(QString("%1)").arg(i + 1));
         rank->setForeground(QColor(ui::colors::TEXT_SECONDARY()));
         rank->setTextAlignment(Qt::AlignRight | Qt::AlignVCenter);
-        rank->setFont(QFont(FONT, 12));
+        rank->setFont(QFont(FONT, fincept::ui::scaled_px(12)));
         partner_table_->setItem(i, 0, rank);
 
         auto* name = new QTableWidgetItem(g_partners[i].name);
         name->setForeground(QColor(ui::colors::POSITIVE()));
-        name->setFont(QFont(FONT, 13, QFont::Bold));
+        name->setFont(QFont(FONT, fincept::ui::scaled_px(13), QFont::Bold));
         partner_table_->setItem(i, 1, name);
 
         auto* val = new QTableWidgetItem(QString::number(total, 'f', 2));
         val->setForeground(QColor(ui::colors::TEXT_PRIMARY()));
-        val->setFont(QFont(FONT, 13, QFont::Bold));
+        val->setFont(QFont(FONT, fincept::ui::scaled_px(13), QFont::Bold));
         val->setTextAlignment(Qt::AlignRight | Qt::AlignVCenter);
         partner_table_->setItem(i, 2, val);
     }

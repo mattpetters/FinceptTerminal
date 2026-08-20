@@ -7,6 +7,7 @@
 
 #include "core/logging/Logger.h"
 #include "services/economics/EconomicsService.h"
+#include "ui/theme/Theme.h"
 
 #include <QHBoxLayout>
 #include <QJsonArray>
@@ -56,21 +57,21 @@ void OwIdPanel::build_controls(QHBoxLayout* thl) {
     series_combo_ = new QComboBox;
     for (const auto& s : kOwIdSeries)
         series_combo_->addItem(s.label, s.command);
-    series_combo_->setFixedHeight(26);
-    series_combo_->setMinimumWidth(180);
+    series_combo_->setFixedHeight(fincept::ui::scaled_px(26));
+    series_combo_->setMinimumWidth(fincept::ui::scaled_px(180));
 
     country_edit_ = new QLineEdit("United States");
-    country_edit_->setFixedHeight(26);
-    country_edit_->setFixedWidth(130);
+    country_edit_->setFixedHeight(fincept::ui::scaled_px(26));
+    country_edit_->setFixedWidth(fincept::ui::scaled_px(130));
     country_edit_->setPlaceholderText(tr("Country…"));
 
     start_edit_ = new QLineEdit("2000");
-    start_edit_->setFixedHeight(26);
-    start_edit_->setFixedWidth(52);
+    start_edit_->setFixedHeight(fincept::ui::scaled_px(26));
+    start_edit_->setFixedWidth(fincept::ui::scaled_px(52));
 
     end_edit_ = new QLineEdit("2023");
-    end_edit_->setFixedHeight(26);
-    end_edit_->setFixedWidth(52);
+    end_edit_->setFixedHeight(fincept::ui::scaled_px(26));
+    end_edit_->setFixedWidth(fincept::ui::scaled_px(52));
 
     // Update default country when series changes
     connect(series_combo_, QOverload<int>::of(&QComboBox::currentIndexChanged), this, [this](int idx) {

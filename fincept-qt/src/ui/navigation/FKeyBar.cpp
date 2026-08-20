@@ -8,7 +8,7 @@
 namespace fincept::ui {
 
 TabBar::TabBar(QWidget* parent) : QWidget(parent) {
-    setFixedHeight(32);
+    setFixedHeight(fincept::ui::scaled_px(32));
     auto* scroll_area = new QScrollArea(this);
     scroll_area->setWidgetResizable(true);
     scroll_area->setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
@@ -59,7 +59,7 @@ void TabBar::retranslateUi() {
 
 void TabBar::add_tab(const TabDef& def) {
     auto* btn = new QPushButton(def.source_label);
-    btn->setFixedHeight(32);
+    btn->setFixedHeight(fincept::ui::scaled_px(32));
     btn->setSizePolicy(QSizePolicy::Minimum, QSizePolicy::Fixed);
     btn->setCursor(Qt::PointingHandCursor);
     btn->setProperty("tab_id", def.id);

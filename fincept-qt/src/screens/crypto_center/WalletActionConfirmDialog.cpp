@@ -61,7 +61,7 @@ void WalletActionConfirmDialog::build_ui() {
     // Header bar — flat block colour, mirrors cryptoCenterPanelHead.
     auto* header = new QWidget(this);
     header->setObjectName(QStringLiteral("walletActionDialogHeader"));
-    header->setFixedHeight(36);
+    header->setFixedHeight(fincept::ui::scaled_px(36));
     auto* hl = new QHBoxLayout(header);
     hl->setContentsMargins(14, 0, 14, 0);
     hl->setSpacing(0);
@@ -143,20 +143,20 @@ void WalletActionConfirmDialog::build_ui() {
     // Footer with buttons
     auto* footer = new QWidget(this);
     footer->setObjectName(QStringLiteral("walletActionDialogFooter"));
-    footer->setFixedHeight(50);
+    footer->setFixedHeight(fincept::ui::scaled_px(50));
     auto* fl = new QHBoxLayout(footer);
     fl->setContentsMargins(14, 8, 14, 8);
     fl->setSpacing(8);
 
     cancel_button_ = new QPushButton(tr("CANCEL"), footer);
     cancel_button_->setObjectName(QStringLiteral("walletActionDialogCancel"));
-    cancel_button_->setFixedHeight(30);
+    cancel_button_->setFixedHeight(fincept::ui::scaled_px(30));
     cancel_button_->setCursor(Qt::PointingHandCursor);
 
     primary_button_ = new QPushButton(summary_.primary_button_text, footer);
     primary_button_->setObjectName(summary_.primary_is_safe ? QStringLiteral("walletActionDialogPrimary")
                                                             : QStringLiteral("walletActionDialogPrimaryDanger"));
-    primary_button_->setFixedHeight(30);
+    primary_button_->setFixedHeight(fincept::ui::scaled_px(30));
     primary_button_->setCursor(Qt::PointingHandCursor);
     primary_button_->setEnabled(false); // armed by timer
 
@@ -180,20 +180,20 @@ void WalletActionConfirmDialog::apply_theme() {
 
     const QString font = fontStack();
 
-    const QString ss = QStringLiteral(
+    const QString ss = QString(
                            // Root
                            "QDialog#walletActionConfirmDialog { background:%1; }"
 
                            // Header
                            "QWidget#walletActionDialogHeader { background:%2; border-bottom:1px solid %3; }"
-                           "QLabel#walletActionDialogTitle { color:%4; font-family:%5; font-size:12px;"
+                           "QLabel#walletActionDialogTitle { color:%4; font-family:%5; font-size:" + fincept::ui::fs(12) + ";"
                            "  font-weight:700; letter-spacing:1.4px; background:transparent; }"
-                           "QLabel#walletActionDialogHeadStatus { color:%6; font-family:%5; font-size:10px;"
+                           "QLabel#walletActionDialogHeadStatus { color:%6; font-family:%5; font-size:" + fincept::ui::fs(10) + ";"
                            "  font-weight:700; letter-spacing:1.2px; background:transparent; }"
 
                            // Body
                            "QWidget#walletActionDialogBody { background:%1; }"
-                           "QLabel#walletActionDialogLede { color:%7; font-family:%5; font-size:12px;"
+                           "QLabel#walletActionDialogLede { color:%7; font-family:%5; font-size:" + fincept::ui::fs(12) + ";"
                            "  background:transparent; }"
 
                            // Row block
@@ -201,17 +201,17 @@ void WalletActionConfirmDialog::apply_theme() {
                            "QWidget#walletActionDialogRow { background:transparent;"
                            "  border-bottom:1px solid %3; }"
                            "QWidget#walletActionDialogRow[isLast=\"true\"] { border-bottom:none; }"
-                           "QLabel#walletActionDialogRowLabel { color:%6; font-family:%5; font-size:10px;"
+                           "QLabel#walletActionDialogRowLabel { color:%6; font-family:%5; font-size:" + fincept::ui::fs(10) + ";"
                            "  font-weight:700; letter-spacing:1.2px; background:transparent; }"
-                           "QLabel#walletActionDialogRowValue { color:%9; font-family:%5; font-size:12px;"
+                           "QLabel#walletActionDialogRowValue { color:%9; font-family:%5; font-size:" + fincept::ui::fs(12) + ";"
                            "  background:transparent; }"
-                           "QLabel#walletActionDialogRowValueMono { color:%9; font-family:%5; font-size:12px;"
+                           "QLabel#walletActionDialogRowValueMono { color:%9; font-family:%5; font-size:" + fincept::ui::fs(12) + ";"
                            "  background:transparent; }"
 
                            // Warnings
                            "QFrame#walletActionDialogWarnBlock { background:rgba(220,38,38,0.10);"
                            "  border:1px solid %10; }"
-                           "QLabel#walletActionDialogWarnText { color:%10; font-family:%5; font-size:11px;"
+                           "QLabel#walletActionDialogWarnText { color:%10; font-family:%5; font-size:" + fincept::ui::fs(11) + ";"
                            "  background:transparent; }"
 
                            // Footer
@@ -219,13 +219,13 @@ void WalletActionConfirmDialog::apply_theme() {
 
                            // Cancel button
                            "QPushButton#walletActionDialogCancel { background:%8; color:%7; border:1px solid %3;"
-                           "  font-family:%5; font-size:11px; font-weight:700; letter-spacing:1px; padding:0 14px; }"
+                           "  font-family:%5; font-size:" + fincept::ui::fs(11) + "; font-weight:700; letter-spacing:1px; padding:0 14px; }"
                            "QPushButton#walletActionDialogCancel:hover { background:%11; color:%9;"
                            "  border-color:%12; }"
 
                            // Primary (safe — amber)
                            "QPushButton#walletActionDialogPrimary { background:rgba(217,119,6,0.10); color:%4;"
-                           "  border:1px solid %13; font-family:%5; font-size:11px; font-weight:700;"
+                           "  border:1px solid %13; font-family:%5; font-size:" + fincept::ui::fs(11) + "; font-weight:700;"
                            "  letter-spacing:1.2px; padding:0 16px; }"
                            "QPushButton#walletActionDialogPrimary:hover { background:%4; color:%1; }"
                            "QPushButton#walletActionDialogPrimary:disabled { background:%8; color:%6;"
@@ -233,7 +233,7 @@ void WalletActionConfirmDialog::apply_theme() {
 
                            // Primary (danger — red)
                            "QPushButton#walletActionDialogPrimaryDanger { background:rgba(220,38,38,0.10); color:%10;"
-                           "  border:1px solid %14; font-family:%5; font-size:11px; font-weight:700;"
+                           "  border:1px solid %14; font-family:%5; font-size:" + fincept::ui::fs(11) + "; font-weight:700;"
                            "  letter-spacing:1.2px; padding:0 16px; }"
                            "QPushButton#walletActionDialogPrimaryDanger:hover { background:%10; color:%9; }"
                            "QPushButton#walletActionDialogPrimaryDanger:disabled { background:%8; color:%6;"
@@ -250,8 +250,8 @@ void WalletActionConfirmDialog::apply_theme() {
                            .arg(NEGATIVE(),                 // %10
                                 BG_HOVER(),                 // %11
                                 BORDER_BRIGHT(),            // %12
-                                QStringLiteral("#78350f"),  // %13 darker amber border
-                                QStringLiteral("#7f1d1d")); // %14 darker red border
+                                fincept::ui::colors::AMBER_DIM(),  // %13 darker amber border
+                                fincept::ui::colors::NEGATIVE_DIM()); // %14 darker red border
 
     setStyleSheet(ss);
 }

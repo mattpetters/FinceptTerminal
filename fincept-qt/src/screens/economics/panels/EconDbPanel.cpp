@@ -9,6 +9,7 @@
 
 #include "core/logging/Logger.h"
 #include "services/economics/EconomicsService.h"
+#include "ui/theme/Theme.h"
 
 #include <QHBoxLayout>
 #include <QJsonArray>
@@ -85,14 +86,14 @@ void EconDbPanel::build_controls(QHBoxLayout* thl) {
     indicator_combo_ = new QComboBox;
     for (const auto& p : kEconDbIndicators)
         indicator_combo_->addItem(p.first, p.second);
-    indicator_combo_->setFixedHeight(26);
-    indicator_combo_->setMinimumWidth(180);
+    indicator_combo_->setFixedHeight(fincept::ui::scaled_px(26));
+    indicator_combo_->setMinimumWidth(fincept::ui::scaled_px(180));
 
     country_combo_ = new QComboBox;
     for (const auto& c : kEconDbCountries)
         country_combo_->addItem(c.first, c.second);
-    country_combo_->setFixedHeight(26);
-    country_combo_->setMinimumWidth(130);
+    country_combo_->setFixedHeight(fincept::ui::scaled_px(26));
+    country_combo_->setMinimumWidth(fincept::ui::scaled_px(130));
 
     thl->addWidget(indicator_lbl_ = lbl(tr("INDICATOR")));
     thl->addWidget(indicator_combo_);

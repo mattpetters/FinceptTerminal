@@ -18,19 +18,19 @@ constexpr const char* kScreenIdMime = "application/x-fincept-screen-id";
 
 QString category_color(const QString& category) {
     if (category == "Core")
-        return "#d97706"; // amber
+        return fincept::ui::colors::AMBER(); // amber
     if (category == "Trading")
-        return "#16a34a"; // green
+        return fincept::ui::colors::POSITIVE(); // green
     if (category == "Research")
-        return "#0891b2"; // cyan
+        return fincept::ui::colors::CYAN(); // cyan
     if (category == "QuantLib")
         return "#7c3aed"; // purple
     if (category == "AI")
         return "#c026d3"; // magenta
     if (category == "Economics")
-        return "#2563eb"; // blue
+        return fincept::ui::colors::INFO(); // blue
     if (category == "Geopolitics")
-        return "#dc2626"; // red
+        return fincept::ui::colors::NEGATIVE(); // red
     if (category == "Tools")
         return "#64748b"; // slate
     if (category == "Community")
@@ -61,7 +61,7 @@ QString popularity_stars(int count) {
 } // namespace
 
 ComponentCard::ComponentCard(ComponentMeta meta, QWidget* parent) : QFrame(parent), meta_(std::move(meta)) {
-    setFixedSize(260, 120);
+    setFixedSize(fincept::ui::scaled_px(260), fincept::ui::scaled_px(120));
     setCursor(Qt::PointingHandCursor);
     setObjectName("componentCard");
     setAttribute(Qt::WA_Hover, true);
@@ -75,7 +75,7 @@ void ComponentCard::build_ui() {
     root->setSpacing(0);
 
     auto* strip = new QWidget(this);
-    strip->setFixedHeight(6);
+    strip->setFixedHeight(fincept::ui::scaled_px(6));
     strip->setStyleSheet(QString("background:%1;").arg(category_color(meta_.category)));
     root->addWidget(strip);
 
@@ -89,25 +89,25 @@ void ComponentCard::build_ui() {
     cat_row->setSpacing(0);
     auto* cat = new QLabel(meta_.category.toUpper(), body);
     cat->setStyleSheet(
-        QString("color:%1;font-size:10px;letter-spacing:1.5px;font-weight:700;").arg(category_color(meta_.category)));
+        QString("color:%1;font-size:" + fincept::ui::fs(10) + ";letter-spacing:1.5px;font-weight:700;").arg(category_color(meta_.category)));
     cat_row->addWidget(cat);
     cat_row->addStretch(1);
     auto* stars = new QLabel(popularity_stars(meta_.popularity), body);
-    stars->setStyleSheet(QString("color:%1;font-size:12px;").arg(colors::AMBER()));
+    stars->setStyleSheet(QString("color:%1;font-size:" + fincept::ui::fs(12) + ";").arg(colors::AMBER()));
     stars->setToolTip(QString("Use count: %1").arg(meta_.popularity));
     cat_row->addWidget(stars);
     bl->addLayout(cat_row);
 
     auto* title = new QLabel(meta_.title, body);
-    title->setStyleSheet(QString("color:%1;font-size:14px;font-weight:700;").arg(colors::TEXT_PRIMARY()));
+    title->setStyleSheet(QString("color:%1;font-size:" + fincept::ui::fs(14) + ";font-weight:700;").arg(colors::TEXT_PRIMARY()));
     bl->addWidget(title);
 
     auto* desc = new QLabel(body);
     desc->setWordWrap(true);
-    desc->setStyleSheet(QString("color:%1;font-size:11px;").arg(colors::TEXT_SECONDARY()));
+    desc->setStyleSheet(QString("color:%1;font-size:" + fincept::ui::fs(11) + ";").arg(colors::TEXT_SECONDARY()));
     const QString text = meta_.description.isEmpty() ? QStringLiteral(" ") : meta_.description;
     desc->setText(text);
-    desc->setMaximumHeight(36);
+    desc->setMaximumHeight(fincept::ui::scaled_px(36));
     bl->addWidget(desc);
     bl->addStretch(1);
 

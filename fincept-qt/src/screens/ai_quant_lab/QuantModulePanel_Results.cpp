@@ -94,7 +94,7 @@ void QuantModulePanel::display_result(const QJsonObject& payload) {
     // Raw JSON
     auto* raw = new QTextEdit;
     raw->setReadOnly(true);
-    raw->setMaximumHeight(200);
+    raw->setMaximumHeight(fincept::ui::scaled_px(200));
     raw->setPlainText(QJsonDocument(payload).toJson(QJsonDocument::Indented));
     raw->setStyleSheet(output_ss());
     results_layout_->addWidget(raw);
@@ -102,12 +102,12 @@ void QuantModulePanel::display_result(const QJsonObject& payload) {
     // Export button — saves raw JSON to File Manager
     auto* export_btn = new QPushButton(tr("EXPORT RESULTS"));
     export_btn->setCursor(Qt::PointingHandCursor);
-    export_btn->setFixedHeight(28);
+    export_btn->setFixedHeight(fincept::ui::scaled_px(28));
     export_btn->setStyleSheet(QString("QPushButton { background:transparent; color:%1; border:1px solid %2; "
                                       "font-size:%3px; font-family:%4; padding:0 12px; }"
                                       "QPushButton:hover { color:%1; background:rgba(255,255,255,0.05); }")
                                   .arg(module_.color.name(), ui::colors::BORDER_DIM())
-                                  .arg(ui::fonts::SMALL)
+                                  .arg(ui::fonts::SMALL())
                                   .arg(ui::fonts::DATA_FAMILY));
     QString json_str = QJsonDocument(payload).toJson(QJsonDocument::Indented);
     connect(export_btn, &QPushButton::clicked, this, [this, json_str]() {
@@ -495,7 +495,7 @@ void QuantModulePanel::on_result(const QString& module_id, const QString& comman
             if (!color.isEmpty())
                 lbl->setStyleSheet(
                     QString(
-                        "color:%1; font-size:13px; font-weight:700; font-family:'Courier New'; background:transparent;")
+                        "color:%1; font-size:" + fincept::ui::fs(13) + "; font-weight:700; font-family:'Courier New'; background:transparent;")
                         .arg(color));
         };
 
@@ -522,7 +522,7 @@ void QuantModulePanel::on_result(const QString& module_id, const QString& comman
                 tbl->setItem(i, 0, pi);
                 tbl->setItem(i, 1, si);
                 tbl->setItem(i, 2, ci);
-                tbl->setRowHeight(i, 22);
+                tbl->setRowHeight(i, fincept::ui::scaled_px(22));
             }
         };
 
@@ -647,7 +647,7 @@ void QuantModulePanel::on_result(const QString& module_id, const QString& comman
                     tbl->setItem(i, 0, new QTableWidgetItem(QString::number(f["price"].toDouble(), 'f', 4)));
                     tbl->setItem(i, 1, new QTableWidgetItem(QString::number(f["quantity"].toDouble(), 'g', 6)));
                     tbl->setItem(i, 2, new QTableWidgetItem(QString::number(f["cost"].toDouble(), 'f', 4)));
-                    tbl->setRowHeight(i, 20);
+                    tbl->setRowHeight(i, fincept::ui::scaled_px(20));
                 }
             }
             status_label_->setText(tr("Avg fill: %1  |  Slippage: %2 bps  |  %3")
@@ -812,7 +812,7 @@ void QuantModulePanel::on_result(const QString& module_id, const QString& comman
                         tr("No schedules configured yet.\nUse the Create Schedule tab to add one."), cards_w);
                     empty->setAlignment(Qt::AlignCenter);
                     empty->setStyleSheet(
-                        QString("color:%1; font-size:12px; padding:24px;").arg(ui::colors::TEXT_SECONDARY()));
+                        QString("color:%1; font-size:" + fincept::ui::fs(12) + "; padding:" + fincept::ui::pxs(24) + ";").arg(ui::colors::TEXT_SECONDARY()));
                     cards_vl->insertWidget(0, empty);
                 } else {
                     int i = 0;
@@ -838,7 +838,7 @@ void QuantModulePanel::on_result(const QString& module_id, const QString& comman
                         thl->setContentsMargins(0, 0, 0, 0);
 
                         auto* id_lbl = new QLabel(mid, top);
-                        id_lbl->setStyleSheet(QString("color:%1;font-weight:700;font-size:13px;"
+                        id_lbl->setStyleSheet(QString("color:%1;font-weight:700;font-size:" + fincept::ui::fs(13) + ";"
                                                       "background:transparent;border:none;")
                                                   .arg(ui::colors::TEXT_PRIMARY()));
                         thl->addWidget(id_lbl);
@@ -850,7 +850,7 @@ void QuantModulePanel::on_result(const QString& module_id, const QString& comman
                                                                             : "#f59e0b";
                         auto* badge = new QLabel(status.toUpper(), top);
                         badge->setStyleSheet(QString("color:%1;background:transparent;border:none;"
-                                                     "font-size:10px;font-weight:700;")
+                                                     "font-size:" + fincept::ui::fs(10) + ";font-weight:700;")
                                                  .arg(badge_color));
                         thl->addWidget(badge);
                         cvl->addWidget(top);
@@ -865,7 +865,7 @@ void QuantModulePanel::on_result(const QString& module_id, const QString& comman
                         auto* detail = new QLabel(
                             tr("Freq: %1  |  Window: %2 days  |  Next: %3  |  Last: %4").arg(freq, window, next, last),
                             card);
-                        detail->setStyleSheet(QString("color:%1;font-size:11px;"
+                        detail->setStyleSheet(QString("color:%1;font-size:" + fincept::ui::fs(11) + ";"
                                                       "background:transparent;border:none;")
                                                   .arg(ui::colors::TEXT_SECONDARY()));
                         cvl->addWidget(detail);
@@ -880,7 +880,7 @@ void QuantModulePanel::on_result(const QString& module_id, const QString& comman
                         auto* run_btn = new QPushButton(tr("Run Now"), acts);
                         run_btn->setStyleSheet(
                             QString("QPushButton{background:%1;color:%2;border:1px solid %1;"
-                                    "border-radius:3px;font-size:10px;font-weight:700;padding:3px 10px;}"
+                                    "border-radius:3px;font-size:" + fincept::ui::fs(10) + ";font-weight:700;padding:3px " + fincept::ui::pxs(10) + ";}"
                                     "QPushButton:hover{background:%3;}")
                                 .arg(module_.color.name(), "#000000", module_.color.lighter(115).name()));
                         connect(run_btn, &QPushButton::clicked, this, [this, mid]() {
@@ -900,7 +900,7 @@ void QuantModulePanel::on_result(const QString& module_id, const QString& comman
                         auto* del_btn = new QPushButton(tr("Delete"), acts);
                         del_btn->setStyleSheet(
                             QString("QPushButton{background:transparent;color:#ef4444;border:1px solid #ef4444;"
-                                    "border-radius:3px;font-size:10px;font-weight:700;padding:3px 10px;}"
+                                    "border-radius:3px;font-size:" + fincept::ui::fs(10) + ";font-weight:700;padding:3px " + fincept::ui::pxs(10) + ";}"
                                     "QPushButton:hover{background:#7f1d1d;}"));
                         connect(del_btn, &QPushButton::clicked, this, [this, mid]() {
                             status_label_->setText(tr("Deleting %1...").arg(mid));
@@ -949,7 +949,7 @@ void QuantModulePanel::on_result(const QString& module_id, const QString& comman
                                        .arg(payload["step"].toInt())
                                        .arg(payload["horizon"].toInt()),
                                    this);
-            hdr->setStyleSheet(QString("color:%1;font-weight:700;font-size:13px;").arg(ui::colors::TEXT_PRIMARY()));
+            hdr->setStyleSheet(QString("color:%1;font-weight:700;font-size:" + fincept::ui::fs(13) + ";").arg(ui::colors::TEXT_PRIMARY()));
             results_layout_->addWidget(hdr);
 
             // Table of windows. Sized from the returned array, not from
@@ -980,7 +980,7 @@ void QuantModulePanel::on_result(const QString& module_id, const QString& comman
                                                          obj["test_end"].toString().left(10))));
                 ++row;
             }
-            tbl->setMaximumHeight(220);
+            tbl->setMaximumHeight(fincept::ui::scaled_px(220));
             results_layout_->addWidget(tbl);
             status_label_->setText(tr("Preview: %1 windows").arg(total));
             return;

@@ -69,7 +69,7 @@ void SettingsTab::build_ui() {
 
         auto* head = new QWidget(panel);
         head->setObjectName(QStringLiteral("settingsTabPanelHead"));
-        head->setFixedHeight(34);
+        head->setFixedHeight(fincept::ui::scaled_px(34));
         auto* head_l = new QHBoxLayout(head);
         head_l->setContentsMargins(12, 0, 12, 0);
         head_l->setSpacing(0);
@@ -109,12 +109,12 @@ void SettingsTab::build_ui() {
         mode_poll_button_ = new QPushButton(tr("POLL"), panel);
         mode_poll_button_->setObjectName(QStringLiteral("settingsTabToggle"));
         mode_poll_button_->setCheckable(true);
-        mode_poll_button_->setFixedHeight(28);
+        mode_poll_button_->setFixedHeight(fincept::ui::scaled_px(28));
         mode_poll_button_->setCursor(Qt::PointingHandCursor);
         mode_stream_button_ = new QPushButton(tr("STREAM"), panel);
         mode_stream_button_->setObjectName(QStringLiteral("settingsTabToggle"));
         mode_stream_button_->setCheckable(true);
-        mode_stream_button_->setFixedHeight(28);
+        mode_stream_button_->setFixedHeight(fincept::ui::scaled_px(28));
         mode_stream_button_->setCursor(Qt::PointingHandCursor);
         mode_group_ = new QButtonGroup(this);
         mode_group_->setExclusive(true);
@@ -156,20 +156,20 @@ void SettingsTab::build_ui() {
         helius_input_->setObjectName(QStringLiteral("settingsTabInput"));
         helius_input_->setPlaceholderText(tr("paste API key…"));
         helius_input_->setEchoMode(QLineEdit::Password);
-        helius_input_->setFixedHeight(28);
+        helius_input_->setFixedHeight(fincept::ui::scaled_px(28));
         helius_input_->setAccessibleName(tr("Helius API key"));
         row->addWidget(helius_input_, 1);
 
         helius_save_button_ = new QPushButton(tr("SAVE"), panel);
         helius_save_button_->setObjectName(QStringLiteral("settingsTabButton"));
-        helius_save_button_->setFixedHeight(28);
+        helius_save_button_->setFixedHeight(fincept::ui::scaled_px(28));
         helius_save_button_->setCursor(Qt::PointingHandCursor);
         helius_save_button_->setAccessibleName(tr("Save Helius API key"));
         row->addWidget(helius_save_button_);
 
         helius_clear_button_ = new QPushButton(tr("CLEAR"), panel);
         helius_clear_button_->setObjectName(QStringLiteral("settingsTabDangerButton"));
-        helius_clear_button_->setFixedHeight(28);
+        helius_clear_button_->setFixedHeight(fincept::ui::scaled_px(28));
         helius_clear_button_->setCursor(Qt::PointingHandCursor);
         helius_clear_button_->setAccessibleName(tr("Remove stored Helius API key"));
         row->addWidget(helius_clear_button_);
@@ -212,11 +212,11 @@ void SettingsTab::build_ui() {
         slippage_slider_->setTickInterval(kMinSlippageBps);
         slippage_slider_->setTickPosition(QSlider::TicksBelow);
         slippage_slider_->setValue(kDefaultSlippageBps);
-        slippage_slider_->setFixedHeight(28);
+        slippage_slider_->setFixedHeight(fincept::ui::scaled_px(28));
         slippage_slider_->setAccessibleName(tr("Default swap slippage tolerance"));
         slippage_value_ = new QLabel(format_bps(kDefaultSlippageBps), panel);
         slippage_value_->setObjectName(QStringLiteral("settingsTabSliderValue"));
-        slippage_value_->setFixedWidth(64);
+        slippage_value_->setFixedWidth(fincept::ui::scaled_px(64));
         row->addWidget(slippage_slider_, 1);
         row->addWidget(slippage_value_);
         body->addLayout(row);
@@ -256,33 +256,33 @@ void SettingsTab::apply_theme() {
     const QString font = settings_font_stack();
 
     const QString ss =
-        QStringLiteral("QWidget#settingsTab { background:%1; }"
+        QString("QWidget#settingsTab { background:%1; }"
                        "QFrame#settingsTabPanel { background:%2; border:1px solid %3; }"
                        "QWidget#settingsTabPanelHead { background:%4; border-bottom:1px solid %3; }"
-                       "QLabel#settingsTabPanelTitle { color:%5; font-family:%6; font-size:11px;"
+                       "QLabel#settingsTabPanelTitle { color:%5; font-family:%6; font-size:" + fincept::ui::fs(11) + ";"
                        "  font-weight:700; letter-spacing:1.2px; background:transparent; }"
-                       "QLabel#settingsTabPanelStatus { color:%7; font-family:%6; font-size:10px;"
+                       "QLabel#settingsTabPanelStatus { color:%7; font-family:%6; font-size:" + fincept::ui::fs(10) + ";"
                        "  font-weight:700; letter-spacing:1.2px; background:transparent; }"
-                       "QLabel#settingsTabHint { color:%8; font-family:%6; font-size:11px;"
+                       "QLabel#settingsTabHint { color:%8; font-family:%6; font-size:" + fincept::ui::fs(11) + ";"
                        "  background:transparent; }"
 
                        // Inputs
                        "QLineEdit#settingsTabInput { background:%4; color:%9; border:1px solid %3;"
-                       "  font-family:%6; font-size:12px; padding:0 8px; }"
+                       "  font-family:%6; font-size:" + fincept::ui::fs(12) + "; padding:0 8px; }"
                        "QLineEdit#settingsTabInput:focus { border-color:%5; }"
 
                        // Buttons
                        "QPushButton#settingsTabButton { background:%4; color:%8; border:1px solid %3;"
-                       "  font-family:%6; font-size:11px; font-weight:700; letter-spacing:1px; padding:0 14px; }"
+                       "  font-family:%6; font-size:" + fincept::ui::fs(11) + "; font-weight:700; letter-spacing:1px; padding:0 14px; }"
                        "QPushButton#settingsTabButton:hover { background:%10; color:%9; border-color:%11; }"
                        "QPushButton#settingsTabDangerButton { background:rgba(220,38,38,0.10); color:%12;"
-                       "  border:1px solid %13; font-family:%6; font-size:11px; font-weight:700;"
+                       "  border:1px solid %13; font-family:%6; font-size:" + fincept::ui::fs(11) + "; font-weight:700;"
                        "  letter-spacing:1px; padding:0 14px; }"
                        "QPushButton#settingsTabDangerButton:hover { background:%12; color:%9; }"
 
                        // Toggle
                        "QPushButton#settingsTabToggle { background:transparent; color:%7; border:1px solid %3;"
-                       "  font-family:%6; font-size:10px; font-weight:700; letter-spacing:1.2px;"
+                       "  font-family:%6; font-size:" + fincept::ui::fs(10) + "; font-weight:700; letter-spacing:1.2px;"
                        "  padding:0 14px; }"
                        "QPushButton#settingsTabToggle:hover { color:%9; border-color:%11; }"
                        "QPushButton#settingsTabToggle:checked { background:rgba(217,119,6,0.12);"
@@ -290,17 +290,17 @@ void SettingsTab::apply_theme() {
 
                        // Slider
                        "QSlider#settingsTabSlider::groove:horizontal { background:%4; border:1px solid %3;"
-                       "  height:6px; border-radius:0; }"
+                       "  height:" + fincept::ui::pxs(6) + "; border-radius:0; }"
                        "QSlider#settingsTabSlider::handle:horizontal { background:%5; border:1px solid %5;"
-                       "  width:14px; margin:-6px 0; }"
+                       "  width:" + fincept::ui::pxs(14) + "; margin:-6px 0; }"
                        "QSlider#settingsTabSlider::sub-page:horizontal { background:rgba(217,119,6,0.30); }"
-                       "QLabel#settingsTabSliderValue { color:%5; font-family:%6; font-size:14px;"
+                       "QLabel#settingsTabSliderValue { color:%5; font-family:%6; font-size:" + fincept::ui::fs(14) + ";"
                        "  font-weight:700; background:transparent; }"
 
                        // Checkbox (asset filter)
-                       "QCheckBox#settingsTabCheckbox { color:%9; font-family:%6; font-size:12px;"
+                       "QCheckBox#settingsTabCheckbox { color:%9; font-family:%6; font-size:" + fincept::ui::fs(12) + ";"
                        "  background:transparent; spacing:8px; }"
-                       "QCheckBox#settingsTabCheckbox::indicator { width:14px; height:14px;"
+                       "QCheckBox#settingsTabCheckbox::indicator { width:" + fincept::ui::pxs(14) + "; height:" + fincept::ui::pxs(14) + ";"
                        "  border:1px solid %3; background:%4; }"
                        "QCheckBox#settingsTabCheckbox::indicator:checked { background:%5;"
                        "  border-color:%5; }")
@@ -316,7 +316,7 @@ void SettingsTab::apply_theme() {
             .arg(BG_HOVER(),                 // %10
                  BORDER_BRIGHT(),            // %11
                  NEGATIVE(),                 // %12
-                 QStringLiteral("#7f1d1d")); // %13
+                 fincept::ui::colors::NEGATIVE_DIM()); // %13
 
     setStyleSheet(ss);
 }

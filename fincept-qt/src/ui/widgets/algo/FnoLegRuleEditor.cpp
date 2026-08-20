@@ -1,5 +1,6 @@
 // src/ui/widgets/algo/FnoLegRuleEditor.cpp
 #include "ui/widgets/algo/FnoLegRuleEditor.h"
+#include "ui/theme/Theme.h"
 
 #include <QComboBox>
 #include <QDoubleSpinBox>
@@ -98,7 +99,7 @@ QPushButton#deleteLegBtn:hover {
 
 FnoLegRuleEditor::FnoLegRuleEditor(QWidget* parent) : QWidget(parent) {
     setObjectName(QStringLiteral("fnoLegRuleEditor"));
-    setStyleSheet(QString::fromLatin1(kStyle));
+    setStyleSheet(fincept::ui::scale_qss_font_sizes(QString::fromLatin1(kStyle)));
 
     auto* layout = new QVBoxLayout(this);
     layout->setContentsMargins(0, 0, 0, 0);
@@ -109,13 +110,13 @@ FnoLegRuleEditor::FnoLegRuleEditor(QWidget* parent) : QWidget(parent) {
     table_->setObjectName(QStringLiteral("fnoLegTable"));
     table_->setHorizontalHeaderLabels({tr("B/S"), tr("Type"), tr("Strike"), tr("Value"), tr("Lots"), tr("")});
     table_->horizontalHeader()->setStretchLastSection(false);
-    table_->horizontalHeader()->setDefaultSectionSize(90);
-    table_->setColumnWidth(kColSide, 70);
-    table_->setColumnWidth(kColType, 60);
-    table_->setColumnWidth(kColStrike, 100);
-    table_->setColumnWidth(kColValue, 90);
-    table_->setColumnWidth(kColLots, 70);
-    table_->setColumnWidth(kColDelete, 32);
+    table_->horizontalHeader()->setDefaultSectionSize(fincept::ui::scaled_px(90));
+    table_->setColumnWidth(kColSide, fincept::ui::scaled_px(70));
+    table_->setColumnWidth(kColType, fincept::ui::scaled_px(60));
+    table_->setColumnWidth(kColStrike, fincept::ui::scaled_px(100));
+    table_->setColumnWidth(kColValue, fincept::ui::scaled_px(90));
+    table_->setColumnWidth(kColLots, fincept::ui::scaled_px(70));
+    table_->setColumnWidth(kColDelete, fincept::ui::scaled_px(32));
     table_->verticalHeader()->setVisible(false);
     table_->setSelectionBehavior(QAbstractItemView::SelectRows);
     table_->setEditTriggers(QAbstractItemView::NoEditTriggers);
@@ -128,7 +129,7 @@ FnoLegRuleEditor::FnoLegRuleEditor(QWidget* parent) : QWidget(parent) {
     btn_row->setContentsMargins(0, 2, 0, 0);
     auto* add_btn = new QPushButton(tr("Add Leg"), this);
     add_btn->setObjectName(QStringLiteral("addLegBtn"));
-    add_btn->setFixedHeight(26);
+    add_btn->setFixedHeight(fincept::ui::scaled_px(26));
     btn_row->addWidget(add_btn);
     btn_row->addStretch();
     layout->addLayout(btn_row);
@@ -148,7 +149,7 @@ FnoLegRuleEditor::FnoLegRuleEditor(QWidget* parent) : QWidget(parent) {
 void FnoLegRuleEditor::add_row(const fincept::algo::fno::AlgoFnoLeg& leg) {
     const int row = table_->rowCount();
     table_->insertRow(row);
-    table_->setRowHeight(row, 28);
+    table_->setRowHeight(row, fincept::ui::scaled_px(28));
 
     // B/S combo
     auto* side_cb = new QComboBox(this);
@@ -186,7 +187,7 @@ void FnoLegRuleEditor::add_row(const fincept::algo::fno::AlgoFnoLeg& leg) {
     // Delete button
     auto* del_btn = new QPushButton(QStringLiteral("✕"), this);
     del_btn->setObjectName(QStringLiteral("deleteLegBtn"));
-    del_btn->setFixedSize(26, 22);
+    del_btn->setFixedSize(fincept::ui::scaled_px(26), fincept::ui::scaled_px(22));
     table_->setCellWidget(row, kColDelete, del_btn);
 
     // Connect change signals — use this->table_ capture to scan for current row

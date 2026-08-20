@@ -10,6 +10,7 @@
 
 #include "core/logging/Logger.h"
 #include "services/economics/EconomicsService.h"
+#include "ui/theme/Theme.h"
 
 #include <QHBoxLayout>
 #include <QJsonArray>
@@ -69,25 +70,25 @@ void BisPanel::build_controls(QHBoxLayout* thl) {
     dataset_combo_ = new QComboBox;
     for (const auto& d : kBisDatasets)
         dataset_combo_->addItem(d.label);
-    dataset_combo_->setFixedHeight(26);
-    dataset_combo_->setMinimumWidth(230);
+    dataset_combo_->setFixedHeight(fincept::ui::scaled_px(26));
+    dataset_combo_->setMinimumWidth(fincept::ui::scaled_px(230));
     connect(dataset_combo_, &QComboBox::currentIndexChanged, this, &BisPanel::on_dataset_changed);
 
     country_input_ = new QLineEdit;
     country_input_->setPlaceholderText(tr("Country code"));
     country_input_->setText("US");
-    country_input_->setFixedHeight(26);
-    country_input_->setFixedWidth(70);
+    country_input_->setFixedHeight(fincept::ui::scaled_px(26));
+    country_input_->setFixedWidth(fincept::ui::scaled_px(70));
 
     start_input_ = new QLineEdit;
     start_input_->setPlaceholderText(tr("Start year"));
-    start_input_->setFixedHeight(26);
-    start_input_->setFixedWidth(70);
+    start_input_->setFixedHeight(fincept::ui::scaled_px(26));
+    start_input_->setFixedWidth(fincept::ui::scaled_px(70));
 
     end_input_ = new QLineEdit;
     end_input_->setPlaceholderText(tr("End year"));
-    end_input_->setFixedHeight(26);
-    end_input_->setFixedWidth(70);
+    end_input_->setFixedHeight(fincept::ui::scaled_px(26));
+    end_input_->setFixedWidth(fincept::ui::scaled_px(70));
 
     thl->addWidget(dataset_lbl_ = make_lbl(tr("DATASET")));
     thl->addWidget(dataset_combo_);

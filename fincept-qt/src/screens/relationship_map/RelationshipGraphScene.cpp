@@ -360,15 +360,15 @@ void RelationshipGraphScene::build_graph(const RelationshipData& data, const Fil
                                          LayoutMode /*layout*/) {
     clear_graph();
 
-    const QColor cAmber("#d97706");
-    const QColor cPeer("#2563eb");
-    const QColor cInst("#16a34a");
+    const QColor cAmber(fincept::ui::colors::AMBER());
+    const QColor cPeer(fincept::ui::colors::INFO());
+    const QColor cInst(fincept::ui::colors::POSITIVE());
     const QColor cMF("#059669");
-    const QColor cIns("#0891b2");
+    const QColor cIns(fincept::ui::colors::CYAN());
     const QColor cOff("#0e7490");
     const QColor cAnal("#7c3aed");
     const QColor cEvt("#b45309");
-    const QColor cSC("#ca8a04");
+    const QColor cSC(fincept::ui::colors::WARNING());
     const QColor cMet("#6b7280");
 
     // ── Center node ──────────────────────────────────────────────────────────
@@ -414,7 +414,7 @@ void RelationshipGraphScene::build_graph(const RelationshipData& data, const Fil
         for (const auto& p : data.peers) {
             if (lv.size() >= 12)
                 break;
-            QColor acc = (p.week52_change >= 0) ? cPeer : QColor("#dc2626");
+            QColor acc = (p.week52_change >= 0) ? cPeer : QColor(fincept::ui::colors::NEGATIVE());
             lv.append({p.ticker, QString("$%1").arg(p.current_price, 0, 'f', 2), acc});
         }
         push_right(tr("Peers (%1/%2)").arg(lv.size()).arg(data.peers.size()), cPeer, std::move(lv));
@@ -451,12 +451,12 @@ void RelationshipGraphScene::build_graph(const RelationshipData& data, const Fil
             QString rec = data.company.recommendation.toUpper();
             bool bull = rec.contains("BUY") || rec.contains("OUTPERFORM");
             lv.append({rec, tr("PT $%1").arg(data.company.target_mean, 0, 'f', 0),
-                       bull ? QColor("#16a34a") : QColor("#dc2626")});
+                       bull ? QColor(fincept::ui::colors::POSITIVE()) : QColor(fincept::ui::colors::NEGATIVE())});
         }
         for (const auto& ud : data.upgrades_downgrades) {
             if (lv.size() >= 8)
                 break;
-            QColor acc = (ud.action == "up") ? QColor("#16a34a") : (ud.action == "down") ? QColor("#dc2626") : cAnal;
+            QColor acc = (ud.action == "up") ? QColor(fincept::ui::colors::POSITIVE()) : (ud.action == "down") ? QColor(fincept::ui::colors::NEGATIVE()) : cAnal;
             lv.append({ud.firm.left(14), ud.to_grade.left(12), acc});
         }
         push_right(tr("Analysts (%1)").arg(data.company.analyst_count), cAnal, std::move(lv));
@@ -481,7 +481,7 @@ void RelationshipGraphScene::build_graph(const RelationshipData& data, const Fil
                 break;
             bool buy = ins.last_transaction.toLower() == "buy";
             QString sub = ins.last_transaction.isEmpty() ? ins.title.left(12) : ins.last_transaction.toUpper();
-            lv.append({ins.name.left(14), sub, buy ? QColor("#16a34a") : cIns});
+            lv.append({ins.name.left(14), sub, buy ? QColor(fincept::ui::colors::POSITIVE()) : cIns});
         }
         push_left(tr("Insiders (%1/%2)").arg(lv.size()).arg(data.insider_holders.size()), cIns, std::move(lv));
     }
@@ -509,11 +509,11 @@ void RelationshipGraphScene::build_graph(const RelationshipData& data, const Fil
                        tr("%1%  %2d cvr")
                            .arg(data.short_interest.short_pct_float * 100, 0, 'f', 1)
                            .arg(data.short_interest.short_ratio, 0, 'f', 1),
-                       data.short_interest.short_pct_float > 0.05 ? QColor("#dc2626") : cMet});
+                       data.short_interest.short_pct_float > 0.05 ? QColor(fincept::ui::colors::NEGATIVE()) : cMet});
         if (data.governance.overall_risk > 0)
             lv.append({tr("Governance"),
                        tr("Risk %1/10  Audit %2").arg(data.governance.overall_risk).arg(data.governance.audit_risk),
-                       data.governance.overall_risk > 6 ? QColor("#dc2626") : cMet});
+                       data.governance.overall_risk > 6 ? QColor(fincept::ui::colors::NEGATIVE()) : cMet});
         push_left(tr("Metrics"), cMet, std::move(lv));
     }
 
@@ -630,11 +630,11 @@ RelationshipGraphView::RelationshipGraphView(QGraphicsScene* scene, QWidget* par
     setHorizontalScrollBarPolicy(Qt::ScrollBarAsNeeded);
     setVerticalScrollBarPolicy(Qt::ScrollBarAsNeeded);
     horizontalScrollBar()->setStyleSheet(
-        "QScrollBar:horizontal { height: 6px; background: #0a0a0a; }"
-        "QScrollBar::handle:horizontal { background: #2a2a2a; min-width: 40px; }"
+        "QScrollBar:horizontal { height:" + fincept::ui::pxs(6) + "; background: #0a0a0a; }"
+        "QScrollBar::handle:horizontal { background: #2a2a2a; min-width:" + fincept::ui::pxs(40) + "; }"
         "QScrollBar::add-line:horizontal, QScrollBar::sub-line:horizontal { width: 0; }");
-    verticalScrollBar()->setStyleSheet("QScrollBar:vertical { width: 6px; background: #0a0a0a; }"
-                                       "QScrollBar::handle:vertical { background: #2a2a2a; min-height: 40px; }"
+    verticalScrollBar()->setStyleSheet("QScrollBar:vertical { width:" + fincept::ui::pxs(6) + "; background: #0a0a0a; }"
+                                       "QScrollBar::handle:vertical { background: #2a2a2a; min-height:" + fincept::ui::pxs(40) + "; }"
                                        "QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical { height: 0; }");
 }
 

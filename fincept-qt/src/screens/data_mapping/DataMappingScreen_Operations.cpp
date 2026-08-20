@@ -42,12 +42,12 @@ void DataMappingScreen::on_test_api() {
             sample_data_ = result.value();
             api_test_status_->setText(tr("SUCCESS — Sample data received"));
             api_test_status_->setStyleSheet(
-                QString("color: %1; font-size: 9px; background: transparent;").arg(colors::POSITIVE()));
+                QString("color: %1; font-size:" + fincept::ui::fs(9) + "; background: transparent;").arg(colors::POSITIVE()));
             LOG_INFO("DataMapping", "API test success");
         } else {
             api_test_status_->setText(tr("FAILED — %1").arg(QString::fromStdString(result.error())));
             api_test_status_->setStyleSheet(
-                QString("color: %1; font-size: 9px; background: transparent;").arg(colors::NEGATIVE()));
+                QString("color: %1; font-size:" + fincept::ui::fs(9) + "; background: transparent;").arg(colors::NEGATIVE()));
             LOG_ERROR("DataMapping", "API test failed: " + QString::fromStdString(result.error()));
         }
     };
@@ -124,13 +124,13 @@ void DataMappingScreen::on_test_mapping() {
     if (success) {
         test_status_->setText(tr("TEST PASSED"));
         test_status_->setStyleSheet(
-            QString("color: %1; font-size: 9px; background: transparent;").arg(colors::POSITIVE()));
+            QString("color: %1; font-size:" + fincept::ui::fs(9) + "; background: transparent;").arg(colors::POSITIVE()));
         save_btn_->setEnabled(true);
         right_test_info_->setText(tr("Test: PASSED"));
     } else {
         test_status_->setText(tr("TEST FAILED — No field mappings configured"));
         test_status_->setStyleSheet(
-            QString("color: %1; font-size: 9px; background: transparent;").arg(colors::NEGATIVE()));
+            QString("color: %1; font-size:" + fincept::ui::fs(9) + "; background: transparent;").arg(colors::NEGATIVE()));
         save_btn_->setEnabled(false);
         right_test_info_->setText(tr("Test: FAILED"));
     }

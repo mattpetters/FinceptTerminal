@@ -53,7 +53,7 @@ QWidget* LlmConfigSection::build_profiles_tab() {
 
 QWidget* LlmConfigSection::build_profile_list_panel() {
     auto* panel = new QWidget(this);
-    panel->setFixedWidth(240);
+    panel->setFixedWidth(fincept::ui::scaled_px(240));
     panel->setStyleSheet("background:" + QString(ui::colors::BG_BASE()) + ";border-right:1px solid " +
                          QString(ui::colors::BORDER_DIM()) + ";");
 
@@ -75,7 +75,7 @@ QWidget* LlmConfigSection::build_profile_list_panel() {
     profile_list_->setStyleSheet(
         "QListWidget{background:transparent;border:none;color:" + QString(ui::colors::TEXT_PRIMARY()) +
         ";}"
-        "QListWidget::item{padding:8px 6px;border-radius:3px;}"
+        "QListWidget::item{padding:" + fincept::ui::pxs(8) + " " + fincept::ui::pxs(6) + ";border-radius:3px;}"
         "QListWidget::item:selected{background:" +
         QString(ui::colors::BG_RAISED()) + ";color:" + QString(ui::colors::AMBER()) +
         ";}"
@@ -89,7 +89,7 @@ QWidget* LlmConfigSection::build_profile_list_panel() {
     profile_add_btn_->setStyleSheet("QPushButton{background:" + QString(ui::colors::BG_RAISED()) + ";color:" +
                                     QString(ui::colors::AMBER()) + ";border:1px solid " + QString(ui::colors::AMBER()) +
                                     ";"
-                                    "border-radius:3px;padding:5px 10px;font-weight:600;}"
+                                    "border-radius:3px;padding:" + fincept::ui::pxs(5) + " " + fincept::ui::pxs(10) + ";font-weight:600;}"
                                     "QPushButton:hover{background:" +
                                     QString(ui::colors::BG_RAISED()) + ";}");
     connect(profile_add_btn_, &QPushButton::clicked, this, [this]() {
@@ -103,7 +103,7 @@ QWidget* LlmConfigSection::build_profile_list_panel() {
     profile_delete_btn_->setStyleSheet("QPushButton{background:transparent;color:" + QString(ui::colors::NEGATIVE()) +
                                        ";border:1px solid " + QString(ui::colors::NEGATIVE()) +
                                        ";"
-                                       "border-radius:3px;padding:5px 10px;}"
+                                       "border-radius:3px;padding:" + fincept::ui::pxs(5) + " " + fincept::ui::pxs(10) + ";}"
                                        "QPushButton:hover{background:" +
                                        QString(ui::colors::BG_RAISED()) +
                                        ";}"
@@ -122,7 +122,7 @@ QWidget* LlmConfigSection::build_profile_form_panel() {
     scroll->setWidgetResizable(true);
     scroll->setStyleSheet("QScrollArea{border:none;background:" + QString(ui::colors::BG_BASE()) +
                           ";}"
-                          "QScrollBar:vertical{width:6px;background:" +
+                          "QScrollBar:vertical{width:" + fincept::ui::pxs(6) + ";background:" +
                           QString(ui::colors::BG_SURFACE()) +
                           ";}"
                           "QScrollBar::handle:vertical{background:" +
@@ -142,7 +142,7 @@ QWidget* LlmConfigSection::build_profile_form_panel() {
     static auto field_style = []() {
         return QString("background:" + QString(ui::colors::BG_RAISED()) +
                        ";color:" + QString(ui::colors::TEXT_PRIMARY()) + ";border:1px solid " +
-                       QString(ui::colors::BORDER_MED()) + ";padding:6px 10px;");
+                       QString(ui::colors::BORDER_MED()) + ";padding:" + fincept::ui::pxs(6) + " " + fincept::ui::pxs(10) + ";");
     };
 
     profile_name_field_lbl_ = lbl(tr("PROFILE NAME"));
@@ -214,7 +214,7 @@ QWidget* LlmConfigSection::build_profile_form_panel() {
     vl->addWidget(profile_prompt_field_lbl_);
     profile_prompt_edit_ = new QPlainTextEdit;
     profile_prompt_edit_->setPlaceholderText(tr("Leave blank to use global system prompt"));
-    profile_prompt_edit_->setMaximumHeight(80);
+    profile_prompt_edit_->setMaximumHeight(fincept::ui::scaled_px(80));
     profile_prompt_edit_->setStyleSheet(QString("QPlainTextEdit{%1}").arg(field_style()));
     vl->addWidget(profile_prompt_edit_);
 
@@ -222,7 +222,7 @@ QWidget* LlmConfigSection::build_profile_form_panel() {
     profile_save_btn_ = new QPushButton(tr("SAVE PROFILE"));
     profile_save_btn_->setStyleSheet("QPushButton{background:" + QString(ui::colors::AMBER()) +
                                      ";color:" + QString(ui::colors::BG_BASE()) +
-                                     ";border:none;padding:8px 20px;"
+                                     ";border:none;padding:" + fincept::ui::pxs(8) + " " + fincept::ui::pxs(20) + ";"
                                      "font-weight:700;letter-spacing:1px;}"
                                      "QPushButton:hover{background:" +
                                      QString(ui::colors::AMBER_DIM()) + ";}");
@@ -234,7 +234,7 @@ QWidget* LlmConfigSection::build_profile_form_panel() {
     profile_default_btn_->setStyleSheet("QPushButton{background:transparent;color:" + QString(ui::colors::AMBER()) +
                                         ";border:1px solid " + QString(ui::colors::AMBER()) +
                                         ";"
-                                        "padding:8px 20px;font-weight:600;}"
+                                        "padding:" + fincept::ui::pxs(8) + " " + fincept::ui::pxs(20) + ";font-weight:600;}"
                                         "QPushButton:hover{background:" +
                                         QString(ui::colors::BG_RAISED()) +
                                         ";}"

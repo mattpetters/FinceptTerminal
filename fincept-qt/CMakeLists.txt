@@ -835,6 +835,7 @@ set(CORE_SOURCES
     src/core/actions/ActionRegistry.cpp
     src/core/actions/builtin_actions.cpp
     src/core/config/AppConfig.cpp
+    src/core/config/CreditGuard.cpp
     src/core/config/AppPaths.cpp
     src/core/config/ProfileManager.cpp
     src/core/logging/Logger.cpp
@@ -1349,6 +1350,9 @@ set(SERVICE_SOURCES
     src/services/quantlib/QuantLibClient.cpp
     src/services/economics/EconomicsService.cpp
     src/services/economics/MacroCalendarService.cpp
+    src/services/economics/FredCalendarService.cpp
+    src/services/economics/FinnhubEarningsService.cpp
+    src/services/economics/CalendarSelftest.cpp
     # AgentService is split across multiple files; see AgentService.cpp header.
     src/services/agents/AgentService.cpp
     src/services/agents/AgentService_Discovery.cpp
@@ -1492,6 +1496,7 @@ set(UI_SOURCES
     # only TU that includes them, so it is their compile check — a header with
     # no includer is never compiled and can rot unnoticed.
     src/ui/tables/LiveTableSelftest.cpp
+    src/ui/tables/ColumnScaleSelftest.cpp
     src/ui/charts/ChartFactory.cpp
     src/ui/charts/ChartIndicators.cpp
     src/ui/charts/OverlayLayer.cpp

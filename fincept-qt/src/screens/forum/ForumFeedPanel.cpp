@@ -40,7 +40,7 @@ static QString rel_time(const QString& iso) {
 }
 
 static QString det_color(const QString& s) {
-    static const char* pal[] = {"#d97706", "#06b6d4", "#10b981", "#8b5cf6", "#f97316",
+    static const char* pal[] = {fincept::ui::colors::AMBER(), "#06b6d4", "#10b981", "#8b5cf6", "#f97316",
                                 "#3b82f6", "#ec4899", "#14b8a6", "#84cc16", "#ef4444"};
     return pal[qHash(s) % 10];
 }
@@ -74,8 +74,8 @@ void ForumFeedPanel::build_ui() {
     scroll_->setWidgetResizable(true);
     scroll_->setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
     scroll_->setStyleSheet(QString("QScrollArea{border:none;background:%1;}"
-                                   "QScrollBar:vertical{width:6px;background:transparent;margin:0;}"
-                                   "QScrollBar::handle:vertical{background:%2;min-height:40px;"
+                                   "QScrollBar:vertical{width:" + fincept::ui::pxs(6) + ";background:transparent;margin:0;}"
+                                   "QScrollBar::handle:vertical{background:%2;min-height:" + fincept::ui::pxs(40) + ";"
                                    "border-radius:3px;}"
                                    "QScrollBar::add-line:vertical,QScrollBar::sub-line:vertical"
                                    "{height:0;}")
@@ -118,7 +118,7 @@ void ForumFeedPanel::build_toolbar() {
 
     // ── Top row: header + stats + new post ────────────────────────────────────
     auto* top_row = new QWidget(this);
-    top_row->setFixedHeight(48);
+    top_row->setFixedHeight(fincept::ui::scaled_px(48));
     top_row->setStyleSheet("background:transparent;");
     auto* top_hl = new QHBoxLayout(top_row);
     top_hl->setContentsMargins(20, 0, 16, 0);
@@ -127,24 +127,24 @@ void ForumFeedPanel::build_toolbar() {
     // Channel icon + name
     auto* hash = new QLabel("#");
     hash->setStyleSheet(
-        QString("color:%1;font-size:22px;font-weight:700;background:transparent;%2").arg(ui::colors::AMBER(), M(22)));
+        QString("color:%1;font-size:" + fincept::ui::fs(22) + ";font-weight:700;background:transparent;%2").arg(ui::colors::AMBER(), M(22)));
 
     header_lbl_ = new QLabel(tr("DISCUSSIONS"));
-    header_lbl_->setStyleSheet(QString("color:%1;font-size:15px;font-weight:700;letter-spacing:1px;"
+    header_lbl_->setStyleSheet(QString("color:%1;font-size:" + fincept::ui::fs(15) + ";font-weight:700;letter-spacing:1px;"
                                        "background:transparent;%2")
                                    .arg(ui::colors::TEXT_PRIMARY(), M(15)));
 
     header_count_lbl_ = new QLabel;
     header_count_lbl_->setStyleSheet(
-        QString("color:%1;font-size:11px;background:transparent;%2").arg(ui::colors::TEXT_TERTIARY(), M(11)));
+        QString("color:%1;font-size:" + fincept::ui::fs(11) + ";background:transparent;%2").arg(ui::colors::TEXT_TERTIARY(), M(11)));
 
     // New post button
     new_post_btn_ = new QPushButton(tr("+ NEW POST"));
-    new_post_btn_->setFixedHeight(30);
+    new_post_btn_->setFixedHeight(fincept::ui::scaled_px(30));
     new_post_btn_->setCursor(Qt::PointingHandCursor);
     new_post_btn_->setStyleSheet(QString("QPushButton{background:rgba(217,119,6,0.1);color:%1;"
                                          "border:1px solid rgba(217,119,6,0.25);padding:0 16px;"
-                                         "font-size:11px;font-weight:700;letter-spacing:0.5px;%2}"
+                                         "font-size:" + fincept::ui::fs(11) + ";font-weight:700;letter-spacing:0.5px;%2}"
                                          "QPushButton:hover{background:rgba(217,119,6,0.2);color:%3;"
                                          "border-color:rgba(217,119,6,0.5);}")
                                      .arg(ui::colors::TEXT_SECONDARY(), M(11), ui::colors::AMBER()));
@@ -159,7 +159,7 @@ void ForumFeedPanel::build_toolbar() {
 
     // ── Bottom row: scrollable category chips ─────────────────────────────────
     auto* chips_scroll = new QScrollArea;
-    chips_scroll->setFixedHeight(36);
+    chips_scroll->setFixedHeight(fincept::ui::scaled_px(36));
     chips_scroll->setVerticalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
     chips_scroll->setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
     chips_scroll->setStyleSheet(QString("QScrollArea{border:none;background:transparent;"
@@ -168,7 +168,7 @@ void ForumFeedPanel::build_toolbar() {
     chips_scroll->setWidgetResizable(false);
 
     chips_container_ = new QWidget(this);
-    chips_container_->setFixedHeight(36);
+    chips_container_->setFixedHeight(fincept::ui::scaled_px(36));
     chips_container_->setStyleSheet("background:transparent;");
     chips_layout_ = new QHBoxLayout(chips_container_);
     chips_layout_->setContentsMargins(16, 0, 16, 0);
@@ -264,16 +264,16 @@ void ForumFeedPanel::rebuild_category_chips() {
         QString cc = cat.color.isEmpty() ? ui::colors::AMBER() : cat.color;
 
         auto* chip = new QPushButton(cat.name.toUpper());
-        chip->setFixedHeight(24);
+        chip->setFixedHeight(fincept::ui::scaled_px(24));
         chip->setCursor(Qt::PointingHandCursor);
         chip->setStyleSheet(active ? QString("QPushButton{background:%1;color:%2;"
                                              "border:none;padding:0 14px;"
-                                             "font-size:10px;font-weight:700;letter-spacing:0.5px;"
+                                             "font-size:" + fincept::ui::fs(10) + ";font-weight:700;letter-spacing:0.5px;"
                                              "border-radius:12px;%3}")
                                          .arg(cc, ui::colors::BG_BASE(), M(10))
                                    : QString("QPushButton{background:transparent;color:%1;"
                                              "border:1px solid %2;padding:0 14px;"
-                                             "font-size:10px;letter-spacing:0.3px;"
+                                             "font-size:" + fincept::ui::fs(10) + ";letter-spacing:0.3px;"
                                              "border-radius:12px;%3}"
                                              "QPushButton:hover{color:%4;border-color:%5;"
                                              "background:rgba(255,255,255,0.02);}")
@@ -304,7 +304,7 @@ void ForumFeedPanel::rebuild_posts() {
 
     if (page_.posts.isEmpty()) {
         auto* empty = new QWidget(this);
-        empty->setMinimumHeight(200);
+        empty->setMinimumHeight(fincept::ui::scaled_px(200));
         empty->setStyleSheet("background:transparent;");
         auto* evl = new QVBoxLayout(empty);
         evl->setAlignment(Qt::AlignCenter);
@@ -312,18 +312,18 @@ void ForumFeedPanel::rebuild_posts() {
 
         auto* icon = new QLabel("◇");
         icon->setAlignment(Qt::AlignCenter);
-        icon->setStyleSheet(QString("color:%1;font-size:32px;background:transparent;").arg(ui::colors::BORDER_DIM()));
+        icon->setStyleSheet(QString("color:%1;font-size:" + fincept::ui::fs(32) + ";background:transparent;").arg(ui::colors::BORDER_DIM()));
 
         auto* msg = new QLabel(tr("NO DISCUSSIONS YET"));
         msg->setAlignment(Qt::AlignCenter);
-        msg->setStyleSheet(QString("color:%1;font-size:14px;font-weight:700;letter-spacing:1.5px;"
+        msg->setStyleSheet(QString("color:%1;font-size:" + fincept::ui::fs(14) + ";font-weight:700;letter-spacing:1.5px;"
                                    "background:transparent;%2")
                                .arg(ui::colors::TEXT_TERTIARY(), M(14)));
 
         auto* sub = new QLabel(tr("Be the first to start a conversation"));
         sub->setAlignment(Qt::AlignCenter);
         sub->setStyleSheet(
-            QString("color:%1;font-size:11px;background:transparent;%2").arg(ui::colors::TEXT_DIM(), M(11)));
+            QString("color:%1;font-size:" + fincept::ui::fs(11) + ";background:transparent;%2").arg(ui::colors::TEXT_DIM(), M(11)));
 
         evl->addWidget(icon);
         evl->addWidget(msg);
@@ -371,10 +371,10 @@ void ForumFeedPanel::rebuild_posts() {
 
         // Circular avatar
         auto* av = new QLabel(p.author_display_name.left(2).toUpper());
-        av->setFixedSize(28, 28);
+        av->setFixedSize(fincept::ui::scaled_px(28), fincept::ui::scaled_px(28));
         av->setAlignment(Qt::AlignCenter);
         QString avc = det_color(p.author_display_name);
-        av->setStyleSheet(QString("color:%1;font-size:10px;font-weight:700;background:%2;"
+        av->setStyleSheet(QString("color:%1;font-size:" + fincept::ui::fs(10) + ";font-weight:700;background:%2;"
                                   "border-radius:14px;%3")
                               .arg(ui::colors::BG_BASE(), avc, M(10)));
 
@@ -384,24 +384,24 @@ void ForumFeedPanel::rebuild_posts() {
         author_col->setContentsMargins(0, 0, 0, 0);
 
         auto* au = new QLabel(p.author_display_name);
-        au->setStyleSheet(QString("color:%1;font-size:12px;font-weight:600;"
+        au->setStyleSheet(QString("color:%1;font-size:" + fincept::ui::fs(12) + ";font-weight:600;"
                                   "background:transparent;%2")
                               .arg(ui::colors::TEXT_PRIMARY(), M(12)));
 
         auto* tm = new QLabel(rel_time(p.created_at));
         tm->setStyleSheet(
-            QString("color:%1;font-size:10px;background:transparent;%2").arg(ui::colors::TEXT_DIM(), M(10)));
+            QString("color:%1;font-size:" + fincept::ui::fs(10) + ";background:transparent;%2").arg(ui::colors::TEXT_DIM(), M(10)));
 
         author_col->addWidget(au);
         author_col->addWidget(tm);
 
         // Category chip (pill style)
         auto* chip = new QLabel(p.category_name.toUpper());
-        chip->setStyleSheet(QString("color:%1;font-size:9px;font-weight:700;background:transparent;"
-                                    "border:1px solid %1;padding:2px 8px;letter-spacing:0.5px;"
+        chip->setStyleSheet(QString("color:%1;font-size:" + fincept::ui::fs(9) + ";font-weight:700;background:transparent;"
+                                    "border:1px solid %1;padding:2px " + fincept::ui::pxs(8) + ";letter-spacing:0.5px;"
                                     "border-radius:10px;%2")
                                 .arg(cc, M(9)));
-        chip->setFixedHeight(18);
+        chip->setFixedHeight(fincept::ui::scaled_px(18));
 
         r1h->addWidget(av);
         r1h->addLayout(author_col, 1);
@@ -411,10 +411,10 @@ void ForumFeedPanel::rebuild_posts() {
         // ── Row 2: title ──────────────────────────────────────────────────────
         auto* title = new QLabel(p.title);
         title->setWordWrap(true);
-        title->setStyleSheet(active ? QString("color:%1;font-size:15px;font-weight:700;"
+        title->setStyleSheet(active ? QString("color:%1;font-size:" + fincept::ui::fs(15) + ";font-weight:700;"
                                               "background:transparent;line-height:1.3;%2")
                                           .arg(ui::colors::TEXT_PRIMARY(), M(15))
-                                    : QString("color:%1;font-size:15px;font-weight:600;"
+                                    : QString("color:%1;font-size:" + fincept::ui::fs(15) + ";font-weight:600;"
                                               "background:transparent;line-height:1.3;%2")
                                           .arg(ui::colors::TEXT_PRIMARY(), M(15)));
         cl->addWidget(title);
@@ -426,8 +426,8 @@ void ForumFeedPanel::rebuild_posts() {
                 preview += "...";
             auto* body = new QLabel(preview);
             body->setWordWrap(true);
-            body->setMaximumHeight(40);
-            body->setStyleSheet(QString("color:%1;font-size:12px;background:transparent;"
+            body->setMaximumHeight(fincept::ui::scaled_px(40));
+            body->setStyleSheet(QString("color:%1;font-size:" + fincept::ui::fs(12) + ";background:transparent;"
                                         "line-height:1.5;%2")
                                     .arg(ui::colors::TEXT_SECONDARY(), M(12)));
             cl->addWidget(body);
@@ -442,18 +442,18 @@ void ForumFeedPanel::rebuild_posts() {
 
         // Upvote button (clickable, not just a label)
         auto* up_btn = new QPushButton(QString("▲ %1").arg(fmt_n(p.likes)));
-        up_btn->setFixedHeight(22);
+        up_btn->setFixedHeight(fincept::ui::scaled_px(22));
         up_btn->setCursor(Qt::PointingHandCursor);
         QString like_col = voted_up || p.likes > 0 ? ui::colors::AMBER() : ui::colors::TEXT_DIM();
         up_btn->setStyleSheet(voted_up ? QString("QPushButton{background:rgba(217,119,6,0.12);"
                                                  "color:%1;border:1px solid rgba(217,119,6,0.3);"
-                                                 "font-size:10px;font-weight:700;padding:0 8px;"
+                                                 "font-size:" + fincept::ui::fs(10) + ";font-weight:700;padding:0 8px;"
                                                  "border-radius:11px;%2}"
                                                  "QPushButton:hover{background:rgba(217,119,6,0.2);}")
                                              .arg(ui::colors::AMBER(), M(10))
                                        : QString("QPushButton{background:transparent;"
                                                  "color:%1;border:1px solid transparent;"
-                                                 "font-size:10px;padding:0 8px;"
+                                                 "font-size:" + fincept::ui::fs(10) + ";padding:0 8px;"
                                                  "border-radius:11px;%2}"
                                                  "QPushButton:hover{color:%3;"
                                                  "background:rgba(217,119,6,0.06);"
@@ -465,7 +465,7 @@ void ForumFeedPanel::rebuild_posts() {
 
         auto mk_eng = [&](const QString& icon, const QString& val, const QString& col) {
             auto* lbl = new QLabel(icon + " " + val);
-            lbl->setStyleSheet(QString("color:%1;font-size:10px;background:transparent;%2").arg(col, M(10)));
+            lbl->setStyleSheet(QString("color:%1;font-size:" + fincept::ui::fs(10) + ";background:transparent;%2").arg(col, M(10)));
             return lbl;
         };
 
@@ -479,23 +479,23 @@ void ForumFeedPanel::rebuild_posts() {
         // Badges
         if (voted_up) {
             auto* voted = new QLabel(tr("✓ VOTED"));
-            voted->setStyleSheet(QString("color:%1;font-size:9px;font-weight:700;"
-                                         "background:rgba(217,119,6,0.08);padding:2px 6px;"
+            voted->setStyleSheet(QString("color:%1;font-size:" + fincept::ui::fs(9) + ";font-weight:700;"
+                                         "background:rgba(217,119,6,0.08);padding:2px " + fincept::ui::pxs(6) + ";"
                                          "border-radius:8px;%2")
                                      .arg(ui::colors::AMBER(), M(9)));
             eng_hl->addWidget(voted);
         }
         if (p.reply_count > 5) {
             auto* hot = new QLabel(tr("● HOT"));
-            hot->setStyleSheet(QString("color:%1;font-size:9px;font-weight:700;"
-                                       "background:rgba(220,38,38,0.08);padding:2px 6px;"
+            hot->setStyleSheet(QString("color:%1;font-size:" + fincept::ui::fs(9) + ";font-weight:700;"
+                                       "background:rgba(220,38,38,0.08);padding:2px " + fincept::ui::pxs(6) + ";"
                                        "border-radius:8px;%2")
                                    .arg(ui::colors::NEGATIVE(), M(9)));
             eng_hl->addWidget(hot);
         } else if (p.reply_count > 2) {
             auto* active_badge = new QLabel(tr("● ACTIVE"));
-            active_badge->setStyleSheet(QString("color:%1;font-size:9px;font-weight:700;"
-                                                "background:rgba(16,185,129,0.08);padding:2px 6px;"
+            active_badge->setStyleSheet(QString("color:%1;font-size:" + fincept::ui::fs(9) + ";font-weight:700;"
+                                                "background:rgba(16,185,129,0.08);padding:2px " + fincept::ui::pxs(6) + ";"
                                                 "border-radius:8px;%2")
                                             .arg(ui::colors::POSITIVE(), M(9)));
             eng_hl->addWidget(active_badge);
@@ -526,11 +526,11 @@ void ForumFeedPanel::rebuild_posts() {
     // label promised appending and reported a bogus N (total minus one page).
     if (page_.page < page_.pages) {
         auto* more = new QPushButton(tr("Next page  (%1 of %2)").arg(page_.page + 1).arg(page_.pages));
-        more->setFixedHeight(36);
+        more->setFixedHeight(fincept::ui::scaled_px(36));
         more->setCursor(Qt::PointingHandCursor);
         more->setStyleSheet(QString("QPushButton{background:%1;color:%2;"
-                                    "border:1px solid %3;font-size:12px;font-weight:600;"
-                                    "margin:8px 16px;border-radius:4px;%4}"
+                                    "border:1px solid %3;font-size:" + fincept::ui::fs(12) + ";font-weight:600;"
+                                    "margin:" + fincept::ui::pxs(8) + " " + fincept::ui::pxs(16) + ";border-radius:4px;%4}"
                                     "QPushButton:hover{color:%5;border-color:%6;"
                                     "background:rgba(217,119,6,0.05);}")
                                 .arg(ui::colors::BG_SURFACE(), ui::colors::TEXT_TERTIARY(), ui::colors::BORDER_DIM(),
@@ -571,7 +571,7 @@ void ForumFeedPanel::show_skeleton() {
         r1h->setContentsMargins(0, 0, 0, 0);
         r1h->setSpacing(10);
         auto* av_skel = new QWidget(this);
-        av_skel->setFixedSize(28, 28);
+        av_skel->setFixedSize(fincept::ui::scaled_px(28), fincept::ui::scaled_px(28));
         av_skel->setStyleSheet(QString("background:%1;border-radius:14px;").arg(ui::colors::BORDER_DIM()));
         auto* name_skel = new QWidget(this);
         name_skel->setFixedSize(100 + i * 15, 10);
@@ -583,7 +583,7 @@ void ForumFeedPanel::show_skeleton() {
 
         // Title bar
         auto* title_skel = new QWidget(this);
-        title_skel->setFixedHeight(12);
+        title_skel->setFixedHeight(fincept::ui::scaled_px(12));
         title_skel->setMaximumWidth(300 + i * 30);
         title_skel->setStyleSheet(QString("background:qlineargradient(x1:0,y1:0,x2:1,y2:0,"
                                           "stop:0 %1,stop:%2 %3,stop:1 %1);border-radius:6px;")
@@ -594,7 +594,7 @@ void ForumFeedPanel::show_skeleton() {
 
         // Body bar
         auto* body_skel = new QWidget(this);
-        body_skel->setFixedHeight(8);
+        body_skel->setFixedHeight(fincept::ui::scaled_px(8));
         body_skel->setMaximumWidth(200 + i * 20);
         body_skel->setStyleSheet(QString("background:%1;border-radius:4px;").arg(ui::colors::BORDER_DIM()));
         cvl->addWidget(body_skel);

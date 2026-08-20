@@ -49,7 +49,9 @@ SettingsScreen::SettingsScreen(QWidget* parent) : QWidget(parent) {
 
     // Left nav panel
     nav_ = new QWidget(this);
-    nav_->setFixedWidth(200);
+    // Sidebar must grow with the font or long entries like "Storage Cache"
+    // truncate at larger base sizes.
+    nav_->setFixedWidth(fincept::ui::scaled_px(200));
     auto* nvl = new QVBoxLayout(nav_);
     nvl->setContentsMargins(8, 16, 8, 8);
     nvl->setSpacing(2);
@@ -60,7 +62,8 @@ SettingsScreen::SettingsScreen(QWidget* parent) : QWidget(parent) {
     nvl->addSpacing(6);
 
     nav_filter_ = new QLineEdit;
-    nav_filter_->setFixedHeight(26);
+    // No fixed height — a QLineEdit sizes itself to its font, and pinning
+    // 26px clipped the placeholder once the base font grew.
     nav_filter_->setClearButtonEnabled(true);
     nav_filter_->setStyleSheet(input_ss());
     nav_filter_->setAccessibleName(tr("Search settings"));
@@ -96,7 +99,7 @@ SettingsScreen::SettingsScreen(QWidget* parent) : QWidget(parent) {
 
     auto make_btn = [&](const QString& source_key, int idx, const QString& keywords = {}) {
         auto* btn = new QPushButton;
-        btn->setFixedHeight(32);
+        btn->setFixedHeight(fincept::ui::scaled_px(32));
         btn->setCheckable(true);
         btn->setStyleSheet(nav_btn_ss());
         btn->setProperty("settingsSectionIndex", idx);
@@ -116,8 +119,8 @@ SettingsScreen::SettingsScreen(QWidget* parent) : QWidget(parent) {
 
     auto add_scope_header = [&](const QString& key) {
         auto* h = new QLabel;
-        h->setStyleSheet(QString("color:%1;font-size:10px;font-weight:700;"
-                                 "letter-spacing:1.2px;padding:8px 6px 4px 6px;")
+        h->setStyleSheet(QString("color:%1;font-size:" + fincept::ui::fs(10) + ";font-weight:700;"
+                                 "letter-spacing:1.2px;padding:" + fincept::ui::pxs(8) + " " + fincept::ui::pxs(6) + " " + fincept::ui::pxs(4) + " " + fincept::ui::pxs(6) + ";")
                              .arg(ui::colors::TEXT_DIM()));
         nvl->addWidget(h);
         scope_headers_.append(h);
@@ -283,8 +286,8 @@ void SettingsScreen::refresh_theme() {
         for (auto* lbl : scope_headers_) {
             if (!lbl)
                 continue;
-            lbl->setStyleSheet(QString("color:%1;font-size:10px;font-weight:700;"
-                                       "letter-spacing:1.2px;padding:8px 6px 4px 6px;")
+            lbl->setStyleSheet(QString("color:%1;font-size:" + fincept::ui::fs(10) + ";font-weight:700;"
+                                       "letter-spacing:1.2px;padding:" + fincept::ui::pxs(8) + " " + fincept::ui::pxs(6) + " " + fincept::ui::pxs(4) + " " + fincept::ui::pxs(6) + ";")
                                    .arg(ui::colors::TEXT_DIM()));
         }
     }

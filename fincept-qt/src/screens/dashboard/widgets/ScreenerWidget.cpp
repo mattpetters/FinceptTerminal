@@ -89,30 +89,30 @@ ScreenerWidget::ScreenerWidget(QWidget* parent) : BaseWidget(tr("STOCK SCREENER"
 
 void ScreenerWidget::apply_styles() {
     filter_bar_->setStyleSheet(QString("background: %1;").arg(ui::colors::BG_RAISED()));
-    filter_lbl_->setStyleSheet(QString("color: %1; font-size: 9px; font-weight: bold; background: transparent;")
+    filter_lbl_->setStyleSheet(QString("color: %1; font-size:" + fincept::ui::fs(9) + "; font-weight: bold; background: transparent;")
                                    .arg(ui::colors::TEXT_TERTIARY()));
     filter_combo_->setStyleSheet(
-        QString("QComboBox { background: %1; color: %2; border: 1px solid %3; font-size: 10px; padding: 2px 6px; }"
+        QString("QComboBox { background: %1; color: %2; border: 1px solid %3; font-size:" + fincept::ui::fs(10) + "; padding:2px " + fincept::ui::pxs(6) + "; }"
                 "QComboBox::drop-down { border: none; }"
                 "QComboBox QAbstractItemView { background: %1; color: %2; border: 1px solid %3; }")
             .arg(ui::colors::BG_BASE())
             .arg(ui::colors::TEXT_PRIMARY())
             .arg(ui::colors::BORDER_MED()));
     count_lbl_->setStyleSheet(
-        QString("color: %1; font-size: 9px; background: transparent;").arg(ui::colors::TEXT_TERTIARY()));
+        QString("color: %1; font-size:" + fincept::ui::fs(9) + "; background: transparent;").arg(ui::colors::TEXT_TERTIARY()));
 
     header_->setStyleSheet(QString("background: %1; border-bottom: 1px solid %2;")
                                .arg(ui::colors::BG_RAISED())
                                .arg(ui::colors::BORDER_DIM()));
     for (auto* lbl : header_labels_) {
-        lbl->setStyleSheet(QString("color: %1; font-size: 9px; font-weight: bold; background: transparent;")
+        lbl->setStyleSheet(QString("color: %1; font-size:" + fincept::ui::fs(9) + "; font-weight: bold; background: transparent;")
                                .arg(ui::colors::TEXT_TERTIARY()));
     }
 
     scroll_->setStyleSheet(
         "QScrollArea { border: none; background: transparent; }"
-        "QScrollBar:vertical { width: 4px; background: transparent; }" +
-        QString("QScrollBar::handle:vertical { background: %1; border-radius: 2px; min-height: 20px; }")
+        "QScrollBar:vertical { width:" + fincept::ui::pxs(4) + "; background: transparent; }" +
+        QString("QScrollBar::handle:vertical { background: %1; border-radius: 2px; min-height:" + fincept::ui::pxs(20) + "; }")
             .arg(ui::colors::BORDER_MED()) +
         "QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical { height: 0; }");
 
@@ -126,14 +126,14 @@ void ScreenerWidget::apply_styles() {
             QString("#screenerList{background:transparent;}"
                     "#screenerList QWidget#scRow{background:transparent;}"
                     "#screenerList QWidget#scRowAlt{background:%1;}"
-                    "#screenerList QLabel{font-size:10px;background:transparent;}"
+                    "#screenerList QLabel{font-size:" + fincept::ui::fs(10) + ";background:transparent;}"
                     "#screenerList QLabel#scSym{color:%2;font-weight:bold;}"
                     "#screenerList QLabel#scPrice{color:%3;}"
                     "#screenerList QLabel#scChgPos{color:%4;font-weight:bold;}"
                     "#screenerList QLabel#scChgNeg{color:%5;font-weight:bold;}"
                     "#screenerList QLabel#scChgFlat{color:%3;font-weight:bold;}"
                     "#screenerList QLabel#scVol{color:%6;}"
-                    "#screenerList QLabel#scEmpty{color:%7;font-size:11px;padding:20px;}")
+                    "#screenerList QLabel#scEmpty{color:%7;font-size:" + fincept::ui::fs(11) + ";padding:" + fincept::ui::pxs(20) + ";}")
                 .arg(ui::colors::BG_RAISED(), ui::colors::INFO(), ui::colors::TEXT_PRIMARY(), ui::colors::POSITIVE(),
                      ui::colors::NEGATIVE(), ui::colors::TEXT_SECONDARY(), ui::colors::TEXT_TERTIARY()));
     }

@@ -25,7 +25,7 @@ NotifPanel::NotifPanel(QWidget* parent) : QFrame(parent, Qt::Popup | Qt::Framele
 
     // ── Header ────────────────────────────────────────────────────────────────
     auto* header = new QWidget;
-    header->setFixedHeight(36);
+    header->setFixedHeight(fincept::ui::scaled_px(36));
     header->setStyleSheet(
         QString("background: %1; border-bottom: 1px solid %2;").arg(ui::colors::BG_RAISED(), ui::colors::BORDER_MED()));
 
@@ -34,14 +34,14 @@ NotifPanel::NotifPanel(QWidget* parent) : QFrame(parent, Qt::Popup | Qt::Framele
 
     title_lbl_ = new QLabel(tr("NOTIFICATIONS"));
     title_lbl_->setStyleSheet(
-        QString("color: %1; font-size: 11px; font-weight: bold; background: transparent;").arg(ui::colors::AMBER()));
+        QString("color: %1; font-size:" + fincept::ui::fs(11) + "; font-weight: bold; background: transparent;").arg(ui::colors::AMBER()));
     hl->addWidget(title_lbl_);
     hl->addStretch();
 
     mark_all_btn_ = new QPushButton(tr("Mark all read"));
     mark_all_btn_->setFlat(true);
     mark_all_btn_->setStyleSheet(
-        QString("QPushButton { color: %1; background: transparent; border: none; font-size: 11px; }"
+        QString("QPushButton { color: %1; background: transparent; border: none; font-size:" + fincept::ui::fs(11) + "; }"
                 "QPushButton:hover { color: %2; }")
             .arg(ui::colors::TEXT_SECONDARY(), ui::colors::AMBER()));
     connect(mark_all_btn_, &QPushButton::clicked, this, [this]() {
@@ -56,7 +56,7 @@ NotifPanel::NotifPanel(QWidget* parent) : QFrame(parent, Qt::Popup | Qt::Framele
     scroll_->setWidgetResizable(true);
     scroll_->setFrameShape(QFrame::NoFrame);
     scroll_->setStyleSheet(QString("QScrollArea { background: transparent; border: none; }"
-                                   "QScrollBar:vertical { background: %1; width: 4px; }"
+                                   "QScrollBar:vertical { background: %1; width:" + fincept::ui::pxs(4) + "; }"
                                    "QScrollBar::handle:vertical { background: %2; }")
                                .arg(ui::colors::BG_SURFACE(), ui::colors::BORDER_MED()));
 
@@ -89,7 +89,7 @@ void NotifPanel::refresh() {
     if (hist.isEmpty()) {
         auto* empty = new QLabel(tr("No notifications"));
         empty->setAlignment(Qt::AlignCenter);
-        empty->setStyleSheet(QString("color: %1; font-size: 12px; background: transparent; padding: 24px;")
+        empty->setStyleSheet(QString("color: %1; font-size:" + fincept::ui::fs(12) + "; background: transparent; padding:" + fincept::ui::pxs(24) + ";")
                                  .arg(ui::colors::TEXT_TERTIARY()));
         list_layout_->insertWidget(0, empty);
         return;
@@ -114,7 +114,7 @@ void NotifPanel::refresh() {
         }();
 
         auto* row = new QWidget;
-        row->setFixedHeight(52);
+        row->setFixedHeight(fincept::ui::scaled_px(52));
         row->setStyleSheet(QString("QWidget { background: %1; border-bottom: 1px solid %2; }"
                                    "QWidget:hover { background: %3; }")
                                .arg(rec.read ? ui::colors::BG_SURFACE() : ui::colors::BG_RAISED(),
@@ -125,8 +125,8 @@ void NotifPanel::refresh() {
         rl->setSpacing(8);
 
         auto* dot = new QLabel("●");
-        dot->setFixedWidth(10);
-        dot->setStyleSheet(QString("color: %1; font-size: 9px; background: transparent;").arg(dot_color));
+        dot->setFixedWidth(fincept::ui::scaled_px(10));
+        dot->setStyleSheet(QString("color: %1; font-size:" + fincept::ui::fs(9) + "; background: transparent;").arg(dot_color));
         rl->addWidget(dot, 0, Qt::AlignTop);
 
         auto* text_col = new QWidget;
@@ -136,19 +136,19 @@ void NotifPanel::refresh() {
         tvl->setSpacing(1);
 
         auto* title_lbl = new QLabel(rec.request.title.left(45));
-        title_lbl->setStyleSheet(QString("color: %1; font-size: 12px; font-weight: %2; background: transparent;")
+        title_lbl->setStyleSheet(QString("color: %1; font-size:" + fincept::ui::fs(12) + "; font-weight: %2; background: transparent;")
                                      .arg(ui::colors::TEXT_PRIMARY(), rec.read ? "normal" : "bold"));
         tvl->addWidget(title_lbl);
 
         auto* msg_lbl = new QLabel(rec.request.message.left(60));
         msg_lbl->setStyleSheet(
-            QString("color: %1; font-size: 11px; background: transparent;").arg(ui::colors::TEXT_SECONDARY()));
+            QString("color: %1; font-size:" + fincept::ui::fs(11) + "; background: transparent;").arg(ui::colors::TEXT_SECONDARY()));
         tvl->addWidget(msg_lbl);
         rl->addWidget(text_col, 1);
 
         auto* time_lbl = new QLabel(rec.received_at.toString("hh:mm:ss"));
         time_lbl->setStyleSheet(
-            QString("color: %1; font-size: 10px; background: transparent;").arg(ui::colors::TEXT_TERTIARY()));
+            QString("color: %1; font-size:" + fincept::ui::fs(10) + "; background: transparent;").arg(ui::colors::TEXT_TERTIARY()));
         time_lbl->setAlignment(Qt::AlignTop | Qt::AlignRight);
         rl->addWidget(time_lbl);
 

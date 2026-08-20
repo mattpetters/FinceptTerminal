@@ -6,6 +6,7 @@
 
 #include <QDateTime>
 #include <QHBoxLayout>
+#include "ui/theme/Theme.h"
 
 namespace fincept::ui {
 
@@ -26,7 +27,7 @@ DebugOverlay::DebugOverlay(QWidget* parent) : QFrame(parent) {
     hl->setSpacing(0);
 
     label_ = new QLabel(this);
-    label_->setStyleSheet("color: #9ca3af; font-family: 'Consolas', monospace; font-size: 10px;");
+    label_->setStyleSheet("color: #9ca3af; font-family: 'Consolas', monospace; font-size:" + fincept::ui::fs(10) + ";");
     label_->setTextFormat(Qt::PlainText);
     hl->addWidget(label_);
 

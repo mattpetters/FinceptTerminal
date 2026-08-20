@@ -91,7 +91,7 @@ void ActivityTab::build_ui() {
         b->setObjectName(QStringLiteral("activityTabChip"));
         b->setCheckable(true);
         b->setChecked(checked);
-        b->setFixedHeight(24);
+        b->setFixedHeight(fincept::ui::scaled_px(24));
         b->setCursor(Qt::PointingHandCursor);
         return b;
     };
@@ -154,10 +154,10 @@ void ActivityTab::apply_theme() {
     const QString font = font_stack();
 
     const QString ss =
-        QStringLiteral("QWidget#activityTab { background:%1; }"
+        QString("QWidget#activityTab { background:%1; }"
 
                        "QPushButton#activityTabChip { background:transparent; color:%2; border:1px solid %3;"
-                       "  font-family:%4; font-size:10px; font-weight:700; letter-spacing:1.2px;"
+                       "  font-family:%4; font-size:" + fincept::ui::fs(10) + "; font-weight:700; letter-spacing:1.2px;"
                        "  padding:0 12px; }"
                        "QPushButton#activityTabChip:hover { color:%5; border-color:%6; }"
                        "QPushButton#activityTabChip:checked { background:rgba(217,119,6,0.12); color:%7;"
@@ -165,13 +165,13 @@ void ActivityTab::apply_theme() {
 
                        "QTableWidget#activityTabTable { background:%1; color:%5; gridline-color:%3;"
                        "  border:1px solid %3; selection-background-color:%8; selection-color:%5;"
-                       "  font-family:%4; font-size:11px; }"
-                       "QTableWidget#activityTabTable::item { padding:6px 10px; border-bottom:1px solid %3; }"
-                       "QHeaderView::section { background:%9; color:%2; padding:6px 10px;"
+                       "  font-family:%4; font-size:" + fincept::ui::fs(11) + "; }"
+                       "QTableWidget#activityTabTable::item { padding:" + fincept::ui::pxs(6) + " " + fincept::ui::pxs(10) + "; border-bottom:1px solid %3; }"
+                       "QHeaderView::section { background:%9; color:%2; padding:" + fincept::ui::pxs(6) + " " + fincept::ui::pxs(10) + ";"
                        "  border:none; border-bottom:1px solid %3; font-family:%4;"
-                       "  font-size:9px; font-weight:700; letter-spacing:1.4px; }"
+                       "  font-size:" + fincept::ui::fs(9) + "; font-weight:700; letter-spacing:1.4px; }"
 
-                       "QLabel#activityTabFooter { color:%2; font-family:%4; font-size:10px;"
+                       "QLabel#activityTabFooter { color:%2; font-family:%4; font-size:" + fincept::ui::fs(10) + ";"
                        "  background:transparent; }")
             .arg(BG_BASE(),       // %1
                  TEXT_TERTIARY(), // %2

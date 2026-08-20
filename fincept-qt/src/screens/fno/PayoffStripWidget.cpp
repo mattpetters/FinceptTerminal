@@ -16,7 +16,7 @@ namespace fincept::screens::fno {
 using namespace fincept::ui;
 
 PayoffStripWidget::PayoffStripWidget(QWidget* parent) : QWidget(parent) {
-    setFixedHeight(80);
+    setFixedHeight(fincept::ui::scaled_px(80));
     setObjectName("fnoPayoffStrip");
     setAccessibleName(tr("Payoff at expiry"));
     setAccessibleDescription(tr("Profit and loss across underlying prices. Solid line is P/L at expiry; "
@@ -185,7 +185,7 @@ void PayoffStripWidget::rebuild_pixmap() {
         p.setPen(QPen(QColor(colors::AMBER()), 1));
         p.drawLine(QPointF(sx, 0), QPointF(sx, h));
         QFont f = p.font();
-        f.setPixelSize(9);
+        f.setPixelSize(fincept::ui::scaled_px(9));
         p.setFont(f);
         p.drawText(QPointF(sx + 2, 10), QString::number(spot_, 'f', 0));
     }
@@ -193,7 +193,7 @@ void PayoffStripWidget::rebuild_pixmap() {
     // Breakeven markers (dotted) — show at most 4
     QPen be_pen(QColor(colors::TEXT_SECONDARY()), 1, Qt::DotLine);
     QFont small_font = p.font();
-    small_font.setPixelSize(9);
+    small_font.setPixelSize(fincept::ui::scaled_px(9));
     p.setFont(small_font);
     int be_drawn = 0;
     for (double be : breakevens_) {

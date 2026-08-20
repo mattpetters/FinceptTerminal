@@ -93,7 +93,7 @@ void EquityTradingScreen::on_import_holdings_requested(const QVector<trading::Br
 
     QDialog dlg(this);
     dlg.setWindowTitle(tr("Import holdings into portfolio"));
-    dlg.setMinimumSize(780, 560);
+    dlg.setMinimumSize(fincept::ui::scaled_px(780), fincept::ui::scaled_px(560));
 
     auto* v = new QVBoxLayout(&dlg);
     v->setContentsMargins(16, 16, 16, 16);

@@ -31,17 +31,17 @@ namespace {
 using namespace fincept::ui;
 
 inline QString kStyle() {
-    return QStringLiteral("#qlScreen { background: %1; }"
+    return QString("#qlScreen { background: %1; }"
 
                           "#qlHeader { background: %2; border-bottom: 2px solid %3; }"
                           "#qlHeaderTitle { color: %4; font-weight: 700; background: transparent; }"
                           "#qlHeaderSub { color: %5; letter-spacing: 0.5px; background: transparent; }"
                           "#qlHeaderBadge { color: %6; font-weight: 700; "
-                          "  background: rgba(22,163,74,0.2); padding: 2px 6px; }"
+                          "  background: rgba(22,163,74,0.2); padding:2px " + fincept::ui::pxs(6) + "; }"
 
                           "#qlSidebar { background: %7; border-right: 1px solid %8; }"
                           "QTreeWidget { background: %1; color: %5; border: none; }"
-                          "QTreeWidget::item { padding: 4px 8px; border-bottom: 1px solid %8; }"
+                          "QTreeWidget::item { padding:" + fincept::ui::pxs(4) + " " + fincept::ui::pxs(8) + "; border-bottom: 1px solid %8; }"
                           "QTreeWidget::item:hover { color: %4; background: %12; }"
                           "QTreeWidget::item:selected { color: %3; background: rgba(217,119,6,0.1); "
                           "  border-left: 2px solid %3; }"
@@ -56,15 +56,15 @@ inline QString kStyle() {
                           "  letter-spacing: 0.5px; background: transparent; }"
 
                           "QLineEdit { background: %1; color: %4; border: 1px solid %8; "
-                          "  padding: 4px 8px; }"
+                          "  padding:" + fincept::ui::pxs(4) + " " + fincept::ui::pxs(8) + "; }"
                           "QLineEdit:focus { border-color: %9; }"
                           "QComboBox { background: %1; color: %4; border: 1px solid %8; "
-                          "  padding: 4px 8px; }"
-                          "QComboBox::drop-down { border: none; width: 16px; }"
+                          "  padding:" + fincept::ui::pxs(4) + " " + fincept::ui::pxs(8) + "; }"
+                          "QComboBox::drop-down { border: none; width:" + fincept::ui::pxs(16) + "; }"
                           "QComboBox QAbstractItemView { background: %2; color: %4; border: 1px solid %8; "
                           "  selection-background-color: %3; }"
 
-                          "#qlExecBtn { background: %3; color: %1; border: none; padding: 6px 20px; "
+                          "#qlExecBtn { background: %3; color: %1; border: none; padding:" + fincept::ui::pxs(6) + " " + fincept::ui::pxs(20) + "; "
                           "  font-weight: 700; }"
                           "#qlExecBtn:hover { background: %10; }"
                           "#qlExecBtn:disabled { background: %10; color: %11; }"
@@ -74,18 +74,18 @@ inline QString kStyle() {
                           "QTextEdit { background: %1; color: %13; border: none; }"
                           "QTableWidget { background: %1; color: %4; border: none; gridline-color: %8; "
                           "  }"
-                          "QTableWidget::item { padding: 2px 6px; border-bottom: 1px solid %8; }"
+                          "QTableWidget::item { padding:2px " + fincept::ui::pxs(6) + "; border-bottom: 1px solid %8; }"
                           "QHeaderView::section { background: %2; color: %5; border: none; "
                           "  border-bottom: 1px solid %8; border-right: 1px solid %8; "
-                          "  padding: 4px 6px; font-weight: 700; }"
+                          "  padding:" + fincept::ui::pxs(4) + " " + fincept::ui::pxs(6) + "; font-weight: 700; }"
 
                           "#qlStatusBar { background: %2; border-top: 1px solid %8; }"
                           "#qlStatusText { color: %5; background: transparent; }"
                           "#qlStatusHighlight { color: %13; background: transparent; }"
 
                           "QSplitter::handle { background: %8; }"
-                          "QScrollBar:vertical { background: %1; width: 6px; }"
-                          "QScrollBar::handle:vertical { background: %8; min-height: 20px; }"
+                          "QScrollBar:vertical { background: %1; width:" + fincept::ui::pxs(6) + "; }"
+                          "QScrollBar::handle:vertical { background: %8; min-height:" + fincept::ui::pxs(20) + "; }"
                           "QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical { height: 0; }")
         .arg(colors::BG_BASE())        // %1
         .arg(colors::BG_RAISED())      // %2
@@ -227,8 +227,8 @@ void QuantLibScreen::setup_ui() {
     splitter->setHandleWidth(1);
 
     auto* sidebar = create_sidebar();
-    sidebar->setMinimumWidth(200);
-    sidebar->setMaximumWidth(260);
+    sidebar->setMinimumWidth(fincept::ui::scaled_px(200));
+    sidebar->setMaximumWidth(fincept::ui::scaled_px(260));
 
     auto* center = create_center_panel();
     auto* right = create_right_panel();
@@ -264,7 +264,7 @@ void QuantLibScreen::setup_ui() {
 QWidget* QuantLibScreen::create_header() {
     auto* bar = new QWidget(this);
     bar->setObjectName("qlHeader");
-    bar->setFixedHeight(42);
+    bar->setFixedHeight(fincept::ui::scaled_px(42));
 
     auto* hl = new QHBoxLayout(bar);
     hl->setContentsMargins(16, 0, 16, 0);
@@ -300,7 +300,7 @@ QWidget* QuantLibScreen::create_sidebar() {
     sidebar_title_ = new QLabel(tr("MODULES"));
     sidebar_title_->setStyleSheet(QString("color: %1; font-weight: 700; "
                                           "letter-spacing: 0.5px; background: transparent; "
-                                          "padding: 8px 12px; border-bottom: 1px solid %2;")
+                                          "padding:" + fincept::ui::pxs(8) + " " + fincept::ui::pxs(12) + "; border-bottom: 1px solid %2;")
                                       .arg(colors::TEXT_SECONDARY(), colors::BORDER_DIM()));
     vl->addWidget(sidebar_title_);
 
@@ -372,7 +372,7 @@ QWidget* QuantLibScreen::create_center_panel() {
 
     auto* ephdr = new QWidget(this);
     ephdr->setObjectName("qlPanelHeader");
-    ephdr->setFixedHeight(34);
+    ephdr->setFixedHeight(fincept::ui::scaled_px(34));
     auto* ephl = new QHBoxLayout(ephdr);
     ephl->setContentsMargins(12, 0, 12, 0);
     endpoint_panel_title_ = new QLabel(tr("ENDPOINT"));
@@ -397,7 +397,7 @@ QWidget* QuantLibScreen::create_center_panel() {
     param_input1_ = new QLineEdit;
     param_input1_->setPlaceholderText(
         "{\"spot\": 100, \"strike\": 105, \"r\": 0.05, \"sigma\": 0.2, \"T\": 1.0, \"option_type\": \"call\"}");
-    param_input1_->setMinimumHeight(28);
+    param_input1_->setMinimumHeight(fincept::ui::scaled_px(28));
     ebl->addWidget(param_input1_);
 
     // Quick-fill helpers
@@ -410,7 +410,7 @@ QWidget* QuantLibScreen::create_center_panel() {
         btn->setCursor(Qt::PointingHandCursor);
         btn->setStyleSheet(
             QString("QPushButton { background: %1; color: %2; border: 1px solid %3; "
-                    "padding: 2px 8px; font-weight: 700; } "
+                    "padding:2px " + fincept::ui::pxs(8) + "; font-weight: 700; } "
                     "QPushButton:hover { color: %4; }")
                 .arg(colors::BG_SURFACE(), colors::TEXT_SECONDARY(), colors::BORDER_DIM(), colors::TEXT_PRIMARY()));
         connect(btn, &QPushButton::clicked, param_input1_, [this, json_text]() { param_input1_->setText(json_text); });
@@ -432,7 +432,7 @@ QWidget* QuantLibScreen::create_center_panel() {
     exec_btn_ = new QPushButton(tr("EXECUTE COMPUTATION"));
     exec_btn_->setObjectName("qlExecBtn");
     exec_btn_->setCursor(Qt::PointingHandCursor);
-    exec_btn_->setFixedHeight(34);
+    exec_btn_->setFixedHeight(fincept::ui::scaled_px(34));
     exec_btn_->setToolTip(tr("Send the request body to the selected endpoint (Ctrl+Enter)"));
     connect(exec_btn_, &QPushButton::clicked, this, &QuantLibScreen::on_execute);
     ebl->addWidget(exec_btn_);
@@ -469,7 +469,7 @@ QWidget* QuantLibScreen::create_right_panel() {
 
     // Toolbar
     auto* toolbar = new QWidget(this);
-    toolbar->setFixedHeight(32);
+    toolbar->setFixedHeight(fincept::ui::scaled_px(32));
     auto* tbl = new QHBoxLayout(toolbar);
     tbl->setContentsMargins(12, 0, 12, 0);
     results_title_ = new QLabel(tr("RESULTS"));
@@ -503,7 +503,7 @@ QWidget* QuantLibScreen::create_right_panel() {
 QWidget* QuantLibScreen::create_status_bar() {
     auto* bar = new QWidget(this);
     bar->setObjectName("qlStatusBar");
-    bar->setFixedHeight(26);
+    bar->setFixedHeight(fincept::ui::scaled_px(26));
 
     auto* hl = new QHBoxLayout(bar);
     hl->setContentsMargins(16, 0, 16, 0);

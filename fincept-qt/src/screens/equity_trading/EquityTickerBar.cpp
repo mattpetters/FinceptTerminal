@@ -75,7 +75,7 @@ void EquityTickerBar::update_quote(double ltp, double change, double change_pct,
 
     if (positive != last_positive_) {
         change_label_->setStyleSheet(
-            QString("color: %1; font-size: 12px; font-weight: 700; background: transparent; border: none;")
+            QString("color: %1; font-size:" + fincept::ui::fs(12) + "; font-weight: 700; background: transparent; border: none;")
                 .arg(positive ? fincept::ui::colors::POSITIVE() : fincept::ui::colors::NEGATIVE()));
         last_positive_ = positive;
     }

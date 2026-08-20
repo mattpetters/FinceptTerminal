@@ -65,7 +65,7 @@ void MaritimeScreen::build_ui() {
 // ── Top Bar ──────────────────────────────────────────────────────────────────
 QWidget* MaritimeScreen::build_top_bar() {
     auto* bar = new QWidget(this);
-    bar->setFixedHeight(46);
+    bar->setFixedHeight(fincept::ui::scaled_px(46));
 
     auto* hl = new QHBoxLayout(bar);
     hl->setContentsMargins(14, 0, 14, 0);
@@ -73,7 +73,7 @@ QWidget* MaritimeScreen::build_top_bar() {
 
     // Leading amber accent bar.
     auto* accent = new QLabel(bar);
-    accent->setFixedSize(4, 18);
+    accent->setFixedSize(fincept::ui::scaled_px(4), fincept::ui::scaled_px(18));
     accent->setStyleSheet(QString("background:%1; border-radius:2px;").arg(C(ui::colors::AMBER)));
     hl->addWidget(accent);
 
@@ -91,7 +91,7 @@ QWidget* MaritimeScreen::build_top_bar() {
 // ── Left Panel ───────────────────────────────────────────────────────────────
 QWidget* MaritimeScreen::build_left_panel() {
     auto* panel = new QWidget(this);
-    panel->setFixedWidth(260);
+    panel->setFixedWidth(fincept::ui::scaled_px(260));
 
     auto* vl = new QVBoxLayout(panel);
     vl->setContentsMargins(12, 12, 12, 12);
@@ -183,11 +183,11 @@ QWidget* MaritimeScreen::build_left_panel() {
         bvl->setContentsMargins(10, 8, 10, 8);
         bvl->setSpacing(3);
         auto* lbl = new QLabel(label, box);
-        lbl->setStyleSheet(QString("color:%1; font-size:10px; font-weight:700; font-family:%2; letter-spacing:0.5px;")
+        lbl->setStyleSheet(QString("color:%1; font-size:" + fincept::ui::fs(10) + "; font-weight:700; font-family:%2; letter-spacing:0.5px;")
                                .arg(ui::colors::TEXT_SECONDARY())
                                .arg(ui::fonts::DATA_FAMILY));
         auto* val = new QLabel(value, box);
-        val->setStyleSheet(QString("color:%1; font-size:18px; font-weight:700; font-family:%2;")
+        val->setStyleSheet(QString("color:%1; font-size:" + fincept::ui::fs(18) + "; font-weight:700; font-family:%2;")
                                .arg(C(val_color))
                                .arg(ui::fonts::DATA_FAMILY));
         val->setObjectName(obj_key);
@@ -259,7 +259,7 @@ QWidget* MaritimeScreen::build_center_panel() {
     // exists (below) so its current basemap drives the initial selection.
     auto* header = new QWidget(panel);
     header->setObjectName("mtMapToolbar");
-    header->setFixedHeight(36);
+    header->setFixedHeight(fincept::ui::scaled_px(36));
     // Flat, even background matching the panels (no lighter "raised" strip) with
     // a single hairline rule separating it from the map. WA_StyledBackground
     // guarantees the whole rect fills uniformly.
@@ -271,7 +271,7 @@ QWidget* MaritimeScreen::build_center_panel() {
     hhl->setSpacing(8);
 
     auto* accent = new QLabel(header);
-    accent->setFixedSize(3, 14);
+    accent->setFixedSize(3, fincept::ui::scaled_px(14));
     accent->setStyleSheet(QString("background:%1; border-radius:1px;").arg(C(ui::colors::AMBER)));
     hhl->addWidget(accent);
 
@@ -279,7 +279,7 @@ QWidget* MaritimeScreen::build_center_panel() {
     center_title_->setStyleSheet(
         QString("color:%1; font-size:%2px; font-weight:700; font-family:%3; letter-spacing:1px;")
             .arg(ui::colors::AMBER())
-            .arg(ui::fonts::TINY)
+            .arg(ui::fonts::TINY())
             .arg(ui::fonts::DATA_FAMILY));
     hhl->addWidget(center_title_);
     hhl->addStretch();
@@ -311,7 +311,7 @@ QWidget* MaritimeScreen::build_center_panel() {
 
     map_type_combo_ = new QComboBox(header);
     map_type_combo_->setCursor(Qt::PointingHandCursor);
-    map_type_combo_->setFixedWidth(132);
+    map_type_combo_->setFixedWidth(fincept::ui::scaled_px(132));
     map_type_combo_->setStyleSheet(combo_ss());
     hhl->addWidget(map_type_combo_);
 
@@ -322,7 +322,7 @@ QWidget* MaritimeScreen::build_center_panel() {
     splitter->setStyleSheet(QString("QSplitter::handle { background:%1; }").arg(ui::colors::BORDER_DIM()));
 
     map_widget_ = new fincept::ui::WorldMapWidget(splitter);
-    map_widget_->setMinimumHeight(280);
+    map_widget_->setMinimumHeight(fincept::ui::scaled_px(280));
     splitter->addWidget(map_widget_);
     // Overlay sits on top of the map and follows its size; it consumes mouse
     // events while visible so the user can't pan a half-loaded map.
@@ -397,7 +397,7 @@ QWidget* MaritimeScreen::build_center_panel() {
     vessels_table_->setStyleSheet(table_ss());
     splitter->addWidget(vessels_table_);
 
-    vessels_table_->setMinimumHeight(180);
+    vessels_table_->setMinimumHeight(fincept::ui::scaled_px(180));
     splitter->setStretchFactor(0, 5);
     splitter->setStretchFactor(1, 5);
     splitter->setSizes({380, 360});
@@ -409,7 +409,7 @@ QWidget* MaritimeScreen::build_center_panel() {
 // ── Right Panel ───────────────────────────────────────────────────────────────
 QWidget* MaritimeScreen::build_right_panel() {
     auto* panel = new QWidget(this);
-    panel->setFixedWidth(280);
+    panel->setFixedWidth(fincept::ui::scaled_px(280));
 
     auto* scroll = new QScrollArea(panel);
     scroll->setWidgetResizable(true);
@@ -465,7 +465,7 @@ QWidget* MaritimeScreen::build_right_panel() {
     srvl->setSpacing(4);
 
     sr_name_ = new QLabel(search_result_card_);
-    sr_name_->setStyleSheet(QString("color:%1; font-size:13px; font-weight:700; font-family:%2;")
+    sr_name_->setStyleSheet(QString("color:%1; font-size:" + fincept::ui::fs(13) + "; font-weight:700; font-family:%2;")
                                 .arg(ui::colors::AMBER())
                                 .arg(ui::fonts::DATA_FAMILY));
     srvl->addWidget(sr_name_);
@@ -488,7 +488,7 @@ QWidget* MaritimeScreen::build_right_panel() {
 
     search_result_label_ = new QLabel(content);
     search_result_label_->setStyleSheet(
-        QString("color:%1; font-size:9px; font-family:%2;").arg(ui::colors::NEGATIVE()).arg(ui::fonts::DATA_FAMILY));
+        QString("color:%1; font-size:" + fincept::ui::fs(9) + "; font-family:%2;").arg(ui::colors::NEGATIVE()).arg(ui::fonts::DATA_FAMILY));
     search_result_label_->setVisible(false);
     vl->addWidget(search_result_label_);
 
@@ -533,7 +533,7 @@ QWidget* MaritimeScreen::build_right_panel() {
                                      "selection-background-color:%6; selection-color:%7;")
                                  .arg(C(ui::colors::BG_RAISED), C(ui::colors::TEXT_PRIMARY), C(ui::colors::BORDER_MED),
                                       F(ui::fonts::DATA_FAMILY))
-                                 .arg(ui::fonts::SMALL)
+                                 .arg(ui::fonts::SMALL())
                                  .arg(C(ui::colors::BG_HOVER), C(ui::colors::AMBER)));
     }
     // Picking a suggestion loads vessels for that place's bbox.
@@ -567,7 +567,7 @@ QWidget* MaritimeScreen::build_right_panel() {
     vl->addWidget(place_btn_);
 
     place_status_ = new QLabel(content);
-    place_status_->setStyleSheet(QString("color:%1; font-size:9px; font-family:%2;")
+    place_status_->setStyleSheet(QString("color:%1; font-size:" + fincept::ui::fs(9) + "; font-family:%2;")
                                      .arg(ui::colors::TEXT_TERTIARY())
                                      .arg(ui::fonts::DATA_FAMILY));
     vl->addWidget(place_status_);
@@ -580,7 +580,7 @@ QWidget* MaritimeScreen::build_right_panel() {
     place_table_->setSelectionMode(QAbstractItemView::SingleSelection);
     place_table_->verticalHeader()->setVisible(false);
     place_table_->horizontalHeader()->setStretchLastSection(true);
-    place_table_->setMinimumHeight(120);
+    place_table_->setMinimumHeight(fincept::ui::scaled_px(120));
     place_table_->setStyleSheet(table_ss());
     place_table_->setAccessibleName(tr("Place search results"));
     place_table_->setAccessibleDescription(tr("Click or press Enter on a place to load vessels in its bounding box."));
@@ -692,7 +692,7 @@ QWidget* MaritimeScreen::build_right_panel() {
                                      "selection-background-color:%6; selection-color:%7;")
                                  .arg(C(ui::colors::BG_RAISED), C(ui::colors::TEXT_PRIMARY), C(ui::colors::BORDER_MED),
                                       F(ui::fonts::DATA_FAMILY))
-                                 .arg(ui::fonts::SMALL)
+                                 .arg(ui::fonts::SMALL())
                                  .arg(C(ui::colors::BG_HOVER), C(ui::colors::AMBER)));
     }
     // Picking a port suggestion plots it on the map (amber pin) and flies there.
@@ -756,7 +756,7 @@ QWidget* MaritimeScreen::build_right_panel() {
     vl->addWidget(ports_in_view_btn_);
 
     ports_status_ = new QLabel(content);
-    ports_status_->setStyleSheet(QString("color:%1; font-size:9px; font-family:%2;")
+    ports_status_->setStyleSheet(QString("color:%1; font-size:" + fincept::ui::fs(9) + "; font-family:%2;")
                                      .arg(ui::colors::TEXT_TERTIARY())
                                      .arg(ui::fonts::DATA_FAMILY));
     vl->addWidget(ports_status_);
@@ -769,7 +769,7 @@ QWidget* MaritimeScreen::build_right_panel() {
     ports_table_->setSelectionMode(QAbstractItemView::SingleSelection);
     ports_table_->verticalHeader()->setVisible(false);
     ports_table_->horizontalHeader()->setStretchLastSection(true);
-    ports_table_->setMinimumHeight(160);
+    ports_table_->setMinimumHeight(fincept::ui::scaled_px(160));
     ports_table_->setStyleSheet(table_ss());
     ports_table_->setAccessibleName(tr("Port search results"));
     ports_table_->setAccessibleDescription(tr("Click or press Enter on a port to plot it on the map."));
@@ -806,13 +806,13 @@ QWidget* MaritimeScreen::build_right_panel() {
     rdvl->setSpacing(4);
 
     rd_title_ = new QLabel(tr("SELECTED ROUTE"), route_detail_);
-    rd_title_->setStyleSheet(QString("color:%1; font-size:9px; font-weight:700; font-family:%2; letter-spacing:1px;")
+    rd_title_->setStyleSheet(QString("color:%1; font-size:" + fincept::ui::fs(9) + "; font-weight:700; font-family:%2; letter-spacing:1px;")
                                  .arg(ui::colors::AMBER())
                                  .arg(ui::fonts::DATA_FAMILY));
     rdvl->addWidget(rd_title_);
 
     rd_name_ = new QLabel(route_detail_);
-    rd_name_->setStyleSheet(QString("color:%1; font-size:13px; font-weight:700; font-family:%2;")
+    rd_name_->setStyleSheet(QString("color:%1; font-size:" + fincept::ui::fs(13) + "; font-weight:700; font-family:%2;")
                                 .arg(ui::colors::AMBER())
                                 .arg(ui::fonts::DATA_FAMILY));
     rdvl->addWidget(rd_name_);
@@ -832,8 +832,8 @@ QWidget* MaritimeScreen::build_right_panel() {
     not_found_label_ = new QLabel(content);
     not_found_label_->setVisible(false);
     not_found_label_->setWordWrap(true);
-    not_found_label_->setStyleSheet(QString("color:%1; font-size:11px; font-family:%2;"
-                                            "padding:6px; border:1px solid %3; background:%4; border-radius:2px;")
+    not_found_label_->setStyleSheet(QString("color:%1; font-size:" + fincept::ui::fs(11) + "; font-family:%2;"
+                                            "padding:" + fincept::ui::pxs(6) + "; border:1px solid %3; background:%4; border-radius:2px;")
                                         .arg(ui::colors::AMBER())
                                         .arg(ui::fonts::DATA_FAMILY)
                                         .arg(ui::colors::BORDER_MED())
@@ -848,8 +848,8 @@ QWidget* MaritimeScreen::build_right_panel() {
     classified_footer_ = new QLabel(tr("CLASSIFIED — AUTHORIZED PERSONNEL ONLY"), content);
     classified_footer_->setWordWrap(true);
     classified_footer_->setAlignment(Qt::AlignCenter);
-    classified_footer_->setStyleSheet(QString("color:%1; font-size:10px; font-family:%2; font-weight:700;"
-                                              "padding:8px; border:1px solid %3; background:%4; border-radius:2px;")
+    classified_footer_->setStyleSheet(QString("color:%1; font-size:" + fincept::ui::fs(10) + "; font-family:%2; font-weight:700;"
+                                              "padding:" + fincept::ui::pxs(8) + "; border:1px solid %3; background:%4; border-radius:2px;")
                                           .arg(ui::colors::TEXT_TERTIARY())
                                           .arg(ui::fonts::DATA_FAMILY)
                                           .arg(ui::colors::BORDER_MED())
@@ -868,16 +868,16 @@ QWidget* MaritimeScreen::build_right_panel() {
 // ── Status Bar ───────────────────────────────────────────────────────────────
 QWidget* MaritimeScreen::build_status_bar() {
     auto* bar = new QWidget(this);
-    bar->setFixedHeight(26);
+    bar->setFixedHeight(fincept::ui::scaled_px(26));
 
     auto* hl = new QHBoxLayout(bar);
     hl->setContentsMargins(12, 0, 12, 0);
     hl->setSpacing(16);
 
-    auto s = QString("color:%1; font-size:10px; font-family:%2;")
+    auto s = QString("color:%1; font-size:" + fincept::ui::fs(10) + "; font-family:%2;")
                  .arg(ui::colors::TEXT_TERTIARY())
                  .arg(ui::fonts::DATA_FAMILY);
-    auto sv = QString("color:%1; font-size:10px; font-weight:700; font-family:%2;")
+    auto sv = QString("color:%1; font-size:" + fincept::ui::fs(10) + "; font-weight:700; font-family:%2;")
                   .arg(ui::colors::TEXT_PRIMARY())
                   .arg(ui::fonts::DATA_FAMILY);
 

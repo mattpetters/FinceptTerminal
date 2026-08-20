@@ -7,6 +7,7 @@
 
 #include "core/logging/Logger.h"
 #include "services/economics/EconomicsService.h"
+#include "ui/theme/Theme.h"
 
 #include <QHBoxLayout>
 #include <QJsonArray>
@@ -57,15 +58,15 @@ void IlostatPanel::build_controls(QHBoxLayout* thl) {
     series_combo_ = new QComboBox;
     for (const auto& s : kIlostatSeries)
         series_combo_->addItem(s.label, s.command);
-    series_combo_->setFixedHeight(26);
-    series_combo_->setMinimumWidth(220);
+    series_combo_->setFixedHeight(fincept::ui::scaled_px(26));
+    series_combo_->setMinimumWidth(fincept::ui::scaled_px(220));
 
     for (int i = 0; i < kIlostatSeries.size(); ++i)
         series_combo_->setItemData(i, kIlostatSeries[i].description, Qt::ToolTipRole);
 
     country_edit_ = new QLineEdit("USA");
-    country_edit_->setFixedHeight(26);
-    country_edit_->setFixedWidth(120);
+    country_edit_->setFixedHeight(fincept::ui::scaled_px(26));
+    country_edit_->setFixedWidth(fincept::ui::scaled_px(120));
     // ILOSTAT SDMX uses ISO-3166 alpha-3 (USA/GBR/DEU) — the field was
     // mislabelled "ISO-2" while every example it gave was alpha-3.
     country_edit_->setPlaceholderText(tr("ISO-3 code…"));
@@ -75,12 +76,12 @@ void IlostatPanel::build_controls(QHBoxLayout* thl) {
     country_edit_->setAccessibleName(tr("ILOSTAT country code"));
 
     start_edit_ = new QLineEdit("2010");
-    start_edit_->setFixedHeight(26);
-    start_edit_->setFixedWidth(52);
+    start_edit_->setFixedHeight(fincept::ui::scaled_px(26));
+    start_edit_->setFixedWidth(fincept::ui::scaled_px(52));
 
     end_edit_ = new QLineEdit("2023");
-    end_edit_->setFixedHeight(26);
-    end_edit_->setFixedWidth(52);
+    end_edit_->setFixedHeight(fincept::ui::scaled_px(26));
+    end_edit_->setFixedWidth(fincept::ui::scaled_px(52));
 
     thl->addWidget(series_lbl_ = mk_lbl(tr("SERIES")));
     thl->addWidget(series_combo_);

@@ -47,17 +47,17 @@ static QStringList method_descriptions() {
 // ── Helpers ───────────────────────────────────────────────────────────────────
 
 static QString table_style() {
-    return QString("QTableWidget { background:%1; color:%2; border:none; font-size:11px; }"
-                   "QTableWidget::item { padding:4px 8px; border-bottom:1px solid %3; }"
+    return QString("QTableWidget { background:%1; color:%2; border:none; font-size:" + fincept::ui::fs(11) + "; }"
+                   "QTableWidget::item { padding:" + fincept::ui::pxs(4) + " " + fincept::ui::pxs(8) + "; border-bottom:1px solid %3; }"
                    "QTableWidget::item:selected { background:%4; color:%5; }"
                    "QHeaderView::section { background:%6; color:%7; border:none;"
-                   "  border-bottom:2px solid %8; padding:4px 8px; font-size:9px; font-weight:700; }")
+                   "  border-bottom:2px solid %8; padding:" + fincept::ui::pxs(4) + " " + fincept::ui::pxs(8) + "; font-size:" + fincept::ui::fs(9) + "; font-weight:700; }")
         .arg(ui::colors::BG_BASE(), ui::colors::TEXT_PRIMARY(), ui::colors::BORDER_DIM(), ui::colors::AMBER_DIM(),
              ui::colors::AMBER(), ui::colors::BG_SURFACE(), ui::colors::TEXT_SECONDARY(), ui::colors::AMBER());
 }
 
 static QString input_style() {
-    return QString("QLineEdit { background:%1; color:%2; border:1px solid %3; padding:0 8px; font-size:10px; }"
+    return QString("QLineEdit { background:%1; color:%2; border:1px solid %3; padding:0 8px; font-size:" + fincept::ui::fs(10) + "; }"
                    "QLineEdit:focus { border-color:%4; }")
         .arg(ui::colors::BG_RAISED(), ui::colors::TEXT_PRIMARY(), ui::colors::BORDER_DIM(), ui::colors::AMBER());
 }
@@ -81,8 +81,8 @@ void CustomIndexView::build_ui() {
     tabs_->tabBar()->setUsesScrollButtons(false);
     tabs_->setDocumentMode(true);
     tabs_->setStyleSheet(QString("QTabWidget::pane { border:0; background:%1; }"
-                                 "QTabBar::tab { background:%2; color:%3; padding:6px 14px; border:0;"
-                                 "  border-bottom:2px solid transparent; font-size:9px; font-weight:700;"
+                                 "QTabBar::tab { background:%2; color:%3; padding:" + fincept::ui::pxs(6) + " " + fincept::ui::pxs(14) + "; border:0;"
+                                 "  border-bottom:2px solid transparent; font-size:" + fincept::ui::fs(9) + "; font-weight:700;"
                                  "  letter-spacing:0.5px; }"
                                  "QTabBar::tab:selected { color:%4; border-bottom:2px solid %4; }"
                                  "QTabBar::tab:hover { color:%5; }")
@@ -104,7 +104,7 @@ QWidget* CustomIndexView::build_create_panel() {
 
     create_title_ = new QLabel(tr("CREATE CUSTOM INDEX"));
     create_title_->setStyleSheet(
-        QString("color:%1; font-size:12px; font-weight:700; letter-spacing:1px;").arg(ui::colors::AMBER()));
+        QString("color:%1; font-size:" + fincept::ui::fs(12) + "; font-weight:700; letter-spacing:1px;").arg(ui::colors::AMBER()));
     layout->addWidget(create_title_);
 
     // Config row
@@ -113,14 +113,14 @@ QWidget* CustomIndexView::build_create_panel() {
 
     auto add_field = [&](const QString& label, QLabel*& slot, QWidget* widget) {
         slot = new QLabel(label);
-        slot->setStyleSheet(QString("color:%1; font-size:9px; font-weight:700;").arg(ui::colors::TEXT_TERTIARY()));
+        slot->setStyleSheet(QString("color:%1; font-size:" + fincept::ui::fs(9) + "; font-weight:700;").arg(ui::colors::TEXT_TERTIARY()));
         config->addWidget(slot);
         config->addWidget(widget);
     };
 
     name_edit_ = new QLineEdit;
     name_edit_->setPlaceholderText(tr("My Custom Index"));
-    name_edit_->setFixedSize(160, 24);
+    name_edit_->setFixedSize(fincept::ui::scaled_px(160), fincept::ui::scaled_px(24));
     name_edit_->setStyleSheet(input_style());
     add_field(tr("NAME:"), name_field_label_, name_edit_);
 
@@ -128,26 +128,26 @@ QWidget* CustomIndexView::build_create_panel() {
     // Add localized method names; itemData() holds the English key for storage.
     for (const QString& m : kMethods)
         method_cb_->addItem(tr(m.toUtf8().constData()), m);
-    method_cb_->setFixedHeight(24);
+    method_cb_->setFixedHeight(fincept::ui::scaled_px(24));
     method_cb_->setStyleSheet(
-        QString("QComboBox { background:%1; color:%2; border:1px solid %3; padding:0 8px; font-size:10px; }"
+        QString("QComboBox { background:%1; color:%2; border:1px solid %3; padding:0 8px; font-size:" + fincept::ui::fs(10) + "; }"
                 "QComboBox::drop-down { border:none; }"
                 "QComboBox QAbstractItemView { background:%1; color:%2; }")
             .arg(ui::colors::BG_RAISED(), ui::colors::TEXT_PRIMARY(), ui::colors::BORDER_DIM()));
     add_field(tr("METHOD:"), method_field_label_, method_cb_);
 
     base_edit_ = new QLineEdit("1000");
-    base_edit_->setFixedSize(80, 24);
+    base_edit_->setFixedSize(fincept::ui::scaled_px(80), fincept::ui::scaled_px(24));
     base_edit_->setStyleSheet(input_style());
     add_field(tr("BASE:"), base_field_label_, base_edit_);
 
     config->addStretch();
 
     create_btn_ = new QPushButton(tr("CREATE INDEX"));
-    create_btn_->setFixedHeight(26);
+    create_btn_->setFixedHeight(fincept::ui::scaled_px(26));
     create_btn_->setCursor(Qt::PointingHandCursor);
     create_btn_->setStyleSheet(QString("QPushButton { background:%1; color:%3; border:none;"
-                                       "  padding:0 16px; font-size:10px; font-weight:700; }"
+                                       "  padding:0 16px; font-size:" + fincept::ui::fs(10) + "; font-weight:700; }"
                                        "QPushButton:hover { background:%2; }")
                                    .arg(ui::colors::AMBER(), ui::colors::WARNING(), ui::colors::BG_BASE()));
     connect(create_btn_, &QPushButton::clicked, this, &CustomIndexView::create_index);
@@ -158,7 +158,7 @@ QWidget* CustomIndexView::build_create_panel() {
     // Method description
     const auto descs = method_descriptions();
     method_desc_ = new QLabel(descs.value(0));
-    method_desc_->setStyleSheet(QString("color:%1; font-size:9px;").arg(ui::colors::TEXT_TERTIARY()));
+    method_desc_->setStyleSheet(QString("color:%1; font-size:" + fincept::ui::fs(9) + ";").arg(ui::colors::TEXT_TERTIARY()));
     connect(method_cb_, QOverload<int>::of(&QComboBox::currentIndexChanged), this, [this](int idx) {
         const auto d = method_descriptions();
         if (idx >= 0 && idx < d.size())
@@ -168,14 +168,14 @@ QWidget* CustomIndexView::build_create_panel() {
 
     // Status label
     create_status_ = new QLabel;
-    create_status_->setStyleSheet(QString("color:%1; font-size:9px;").arg(ui::colors::POSITIVE()));
+    create_status_->setStyleSheet(QString("color:%1; font-size:" + fincept::ui::fs(9) + ";").arg(ui::colors::POSITIVE()));
     create_status_->hide();
     layout->addWidget(create_status_);
 
     // Constituents table header
     const_title_ = new QLabel(tr("CONSTITUENTS (from portfolio holdings)"));
     const_title_->setStyleSheet(
-        QString("color:%1; font-size:10px; font-weight:700; letter-spacing:0.5px;").arg(ui::colors::TEXT_SECONDARY()));
+        QString("color:%1; font-size:" + fincept::ui::fs(10) + "; font-weight:700; letter-spacing:0.5px;").arg(ui::colors::TEXT_SECONDARY()));
     layout->addWidget(const_title_);
 
     const_table_ = new QTableWidget;
@@ -202,15 +202,15 @@ QWidget* CustomIndexView::build_index_list_panel() {
     auto* header_row = new QHBoxLayout;
     indices_title_ = new QLabel(tr("MY CUSTOM INDICES"));
     indices_title_->setStyleSheet(
-        QString("color:%1; font-size:12px; font-weight:700; letter-spacing:1px;").arg(ui::colors::AMBER()));
+        QString("color:%1; font-size:" + fincept::ui::fs(12) + "; font-weight:700; letter-spacing:1px;").arg(ui::colors::AMBER()));
     header_row->addWidget(indices_title_);
     header_row->addStretch();
 
     delete_btn_ = new QPushButton(tr("DELETE SELECTED"));
-    delete_btn_->setFixedHeight(26);
+    delete_btn_->setFixedHeight(fincept::ui::scaled_px(26));
     delete_btn_->setCursor(Qt::PointingHandCursor);
     delete_btn_->setStyleSheet(QString("QPushButton { background:%1; color:%2; border:none;"
-                                       "  padding:0 14px; font-size:9px; font-weight:700; }"
+                                       "  padding:0 14px; font-size:" + fincept::ui::fs(9) + "; font-weight:700; }"
                                        "QPushButton:hover { background:%1; }")
                                    .arg(ui::colors::NEGATIVE(), ui::colors::TEXT_PRIMARY()));
     connect(delete_btn_, &QPushButton::clicked, this, &CustomIndexView::delete_selected_index);
@@ -243,7 +243,7 @@ QWidget* CustomIndexView::build_index_list_panel() {
     list_empty_msg_ =
         new QLabel(tr("No custom indices created yet.\nGo to CREATE INDEX tab to build one from your portfolio."));
     list_empty_msg_->setAlignment(Qt::AlignCenter);
-    list_empty_msg_->setStyleSheet(QString("color:%1; font-size:11px; padding:40px;").arg(ui::colors::TEXT_TERTIARY()));
+    list_empty_msg_->setStyleSheet(QString("color:%1; font-size:" + fincept::ui::fs(11) + "; padding:" + fincept::ui::pxs(40) + ";").arg(ui::colors::TEXT_TERTIARY()));
     layout->addWidget(list_empty_msg_);
 
     return w;
@@ -257,7 +257,7 @@ QWidget* CustomIndexView::build_performance_panel() {
 
     perf_title_ = new QLabel(tr("INDEX PERFORMANCE"));
     perf_title_->setStyleSheet(
-        QString("color:%1; font-size:12px; font-weight:700; letter-spacing:1px;").arg(ui::colors::AMBER()));
+        QString("color:%1; font-size:" + fincept::ui::fs(12) + "; font-weight:700; letter-spacing:1px;").arg(ui::colors::AMBER()));
     layout->addWidget(perf_title_);
 
     perf_stack_ = new QStackedWidget;
@@ -266,7 +266,7 @@ QWidget* CustomIndexView::build_performance_panel() {
     perf_placeholder_ = new QLabel(tr("Select an index from MY INDICES to see its performance."));
     perf_placeholder_->setAlignment(Qt::AlignCenter);
     perf_placeholder_->setStyleSheet(
-        QString("color:%1; font-size:11px; padding:40px;").arg(ui::colors::TEXT_TERTIARY()));
+        QString("color:%1; font-size:" + fincept::ui::fs(11) + "; padding:" + fincept::ui::pxs(40) + ";").arg(ui::colors::TEXT_TERTIARY()));
     perf_stack_->addWidget(perf_placeholder_);
 
     // Page 1 — chart
@@ -318,7 +318,7 @@ void CustomIndexView::update_constituents() {
 
     for (int r = 0; r < static_cast<int>(summary_.holdings.size()); ++r) {
         const auto& h = summary_.holdings[r];
-        const_table_->setRowHeight(r, 28);
+        const_table_->setRowHeight(r, fincept::ui::scaled_px(28));
 
         // Check box (text-based, ticked by default for newly-seen symbols)
         auto* check = new QTableWidgetItem("\u2611");
@@ -353,7 +353,7 @@ void CustomIndexView::create_index() {
     const double base = base_edit_->text().toDouble();
     if (base <= 0.0) {
         create_status_->setText(tr("Base value must be positive."));
-        create_status_->setStyleSheet(QString("color:%1; font-size:9px;").arg(ui::colors::NEGATIVE()));
+        create_status_->setStyleSheet(QString("color:%1; font-size:" + fincept::ui::fs(9) + ";").arg(ui::colors::NEGATIVE()));
         create_status_->show();
         return;
     }
@@ -384,7 +384,7 @@ void CustomIndexView::create_index() {
 
     if (constituents.isEmpty()) {
         create_status_->setText(tr("Select at least one constituent."));
-        create_status_->setStyleSheet(QString("color:%1; font-size:9px;").arg(ui::colors::NEGATIVE()));
+        create_status_->setStyleSheet(QString("color:%1; font-size:" + fincept::ui::fs(9) + ";").arg(ui::colors::NEGATIVE()));
         create_status_->show();
         return;
     }
@@ -402,7 +402,7 @@ void CustomIndexView::create_index() {
         const QString msg = QString::fromStdString(result.error());
         LOG_ERROR("CustomIndex", "Failed to create index: " + msg);
         create_status_->setText(tr("Error: %1").arg(msg));
-        create_status_->setStyleSheet(QString("color:%1; font-size:9px;").arg(ui::colors::NEGATIVE()));
+        create_status_->setStyleSheet(QString("color:%1; font-size:" + fincept::ui::fs(9) + ";").arg(ui::colors::NEGATIVE()));
         create_status_->show();
         return;
     }
@@ -417,7 +417,7 @@ void CustomIndexView::create_index() {
     CustomIndexRepository::instance().save_value(index_id, today, current_val);
 
     create_status_->setText(tr("Index '%1' created successfully.").arg(name));
-    create_status_->setStyleSheet(QString("color:%1; font-size:9px;").arg(ui::colors::POSITIVE()));
+    create_status_->setStyleSheet(QString("color:%1; font-size:" + fincept::ui::fs(9) + ";").arg(ui::colors::POSITIVE()));
     create_status_->show();
     name_edit_->clear();
 
@@ -449,7 +449,7 @@ void CustomIndexView::load_indices() {
         const double change_pct = base > 0.0 ? ((current_val - base) / base * 100.0) : 0.0;
         const bool positive = change_pct >= 0.0;
 
-        index_list_table_->setRowHeight(r, 30);
+        index_list_table_->setRowHeight(r, fincept::ui::scaled_px(30));
 
         auto set_item = [&](int col, const QString& text, const char* color = nullptr) {
             auto* item = new QTableWidgetItem(text);

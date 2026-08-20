@@ -193,7 +193,7 @@ void ForumScreen::build_ui() {
             // leaked one QDialog per profile view for the screen's lifetime.
             auto* dlg = new QDialog(self);
             dlg->setWindowTitle(tr("USER PROFILE"));
-            dlg->setFixedSize(380, 340);
+            dlg->setFixedSize(fincept::ui::scaled_px(380), fincept::ui::scaled_px(340));
             dlg->setStyleSheet(QString("QDialog{background:%1;border:1px solid %2;}"
                                        "QLabel{background:transparent;"
                                        "font-family:'Consolas','Courier New',monospace;}")
@@ -204,7 +204,7 @@ void ForumScreen::build_ui() {
 
             // Profile header with gradient accent
             auto* hdr = new QWidget(self);
-            hdr->setFixedHeight(4);
+            hdr->setFixedHeight(fincept::ui::scaled_px(4));
             QString avc = profile.avatar_color.isEmpty() ? ui::colors::AMBER() : profile.avatar_color;
             hdr->setStyleSheet(QString("background:qlineargradient(x1:0,y1:0,x2:1,y2:0,"
                                        "stop:0 %1,stop:0.5 %2,stop:1 transparent);")
@@ -219,18 +219,18 @@ void ForumScreen::build_ui() {
             th->setSpacing(14);
 
             auto* av = new QLabel(profile.display_name.left(2).toUpper());
-            av->setFixedSize(48, 48);
+            av->setFixedSize(fincept::ui::scaled_px(48), fincept::ui::scaled_px(48));
             av->setAlignment(Qt::AlignCenter);
-            av->setStyleSheet(QString("color:%1;font-size:16px;font-weight:700;"
+            av->setStyleSheet(QString("color:%1;font-size:" + fincept::ui::fs(16) + ";font-weight:700;"
                                       "background:%2;border-radius:24px;%3")
                                   .arg(ui::colors::BG_BASE(), avc, M(16)));
 
             auto* info = new QVBoxLayout;
             info->setSpacing(2);
             auto* nm = new QLabel(profile.display_name.toUpper());
-            nm->setStyleSheet(QString("color:%1;font-size:16px;font-weight:700;%2").arg(avc, M(16)));
+            nm->setStyleSheet(QString("color:%1;font-size:" + fincept::ui::fs(16) + ";font-weight:700;%2").arg(avc, M(16)));
             auto* un = new QLabel("@" + profile.username);
-            un->setStyleSheet(QString("color:%1;font-size:11px;%2").arg(ui::colors::TEXT_SECONDARY(), M(11)));
+            un->setStyleSheet(QString("color:%1;font-size:" + fincept::ui::fs(11) + ";%2").arg(ui::colors::TEXT_SECONDARY(), M(11)));
             info->addWidget(nm);
             info->addWidget(un);
             th->addWidget(av);
@@ -241,7 +241,7 @@ void ForumScreen::build_ui() {
                 auto* bio = new QLabel(profile.bio);
                 bio->setWordWrap(true);
                 bio->setStyleSheet(
-                    QString("color:%1;font-size:12px;font-style:italic;%2").arg(ui::colors::TEXT_TERTIARY(), M(12)));
+                    QString("color:%1;font-size:" + fincept::ui::fs(12) + ";font-style:italic;%2").arg(ui::colors::TEXT_TERTIARY(), M(12)));
                 vl->addWidget(bio);
             }
 
@@ -266,11 +266,11 @@ void ForumScreen::build_ui() {
                 cv->setAlignment(Qt::AlignCenter);
                 auto* v = new QLabel(val);
                 v->setAlignment(Qt::AlignCenter);
-                v->setStyleSheet(QString("color:%1;font-size:18px;font-weight:700;%2").arg(col, M(18)));
+                v->setStyleSheet(QString("color:%1;font-size:" + fincept::ui::fs(18) + ";font-weight:700;%2").arg(col, M(18)));
                 auto* l = new QLabel(lbl);
                 l->setAlignment(Qt::AlignCenter);
                 l->setStyleSheet(
-                    QString("color:%1;font-size:9px;letter-spacing:1px;%2").arg(ui::colors::TEXT_TERTIARY(), M(9)));
+                    QString("color:%1;font-size:" + fincept::ui::fs(9) + ";letter-spacing:1px;%2").arg(ui::colors::TEXT_TERTIARY(), M(9)));
                 cv->addWidget(v);
                 cv->addWidget(l);
                 return cell;
@@ -284,12 +284,12 @@ void ForumScreen::build_ui() {
 
             if (profile.is_own_profile) {
                 auto* edit_btn = new QPushButton(tr("EDIT MY PROFILE"));
-                edit_btn->setFixedHeight(32);
+                edit_btn->setFixedHeight(fincept::ui::scaled_px(32));
                 edit_btn->setCursor(Qt::PointingHandCursor);
                 edit_btn->setStyleSheet(
                     QString("QPushButton{background:rgba(217,119,6,0.08);"
                             "color:%1;border:1px solid %2;"
-                            "font-size:11px;font-weight:700;%3}"
+                            "font-size:" + fincept::ui::fs(11) + ";font-weight:700;%3}"
                             "QPushButton:hover{color:%4;"
                             "border-color:rgba(217,119,6,0.5);"
                             "background:rgba(217,119,6,0.15);}")
@@ -488,13 +488,13 @@ void ForumScreen::on_new_post_requested() {
 void ForumScreen::show_new_post_dialog(int category_id) {
     auto* dlg = new QDialog(this);
     dlg->setWindowTitle(tr("NEW POST"));
-    dlg->setMinimumSize(560, 400);
+    dlg->setMinimumSize(fincept::ui::scaled_px(560), fincept::ui::scaled_px(400));
     dlg->setStyleSheet(QString("QDialog{background:%1;border:1px solid %2;}"
-                               "QLabel{color:%3;font-size:11px;background:transparent;"
+                               "QLabel{color:%3;font-size:" + fincept::ui::fs(11) + ";background:transparent;"
                                "font-family:'Consolas','Courier New',monospace;}"
                                "QLineEdit,QTextEdit{background:%4;color:%5;"
-                               "border:1px solid %2;font-size:13px;"
-                               "font-family:'Consolas','Courier New',monospace;padding:8px 12px;}"
+                               "border:1px solid %2;font-size:" + fincept::ui::fs(13) + ";"
+                               "font-family:'Consolas','Courier New',monospace;padding:" + fincept::ui::pxs(8) + " " + fincept::ui::pxs(12) + ";}"
                                "QLineEdit:focus,QTextEdit:focus{border-color:%6;}")
                            .arg(ui::colors::BG_SURFACE(), ui::colors::BORDER_DIM(), ui::colors::TEXT_SECONDARY(),
                                 ui::colors::BG_BASE(), ui::colors::TEXT_PRIMARY(), ui::colors::BORDER_BRIGHT()));
@@ -511,25 +511,25 @@ void ForumScreen::show_new_post_dialog(int category_id) {
     vl->addWidget(accent);
 
     auto* hdr = new QLabel(tr("CREATE NEW POST"));
-    hdr->setStyleSheet(QString("color:%1;font-size:15px;font-weight:700;letter-spacing:1.5px;%2")
+    hdr->setStyleSheet(QString("color:%1;font-size:" + fincept::ui::fs(15) + ";font-weight:700;letter-spacing:1.5px;%2")
                            .arg(ui::colors::TEXT_PRIMARY(), M(15)));
     vl->addWidget(hdr);
 
     auto* sub = new QLabel(tr("Share your insights with the community"));
-    sub->setStyleSheet(QString("color:%1;font-size:11px;%2").arg(ui::colors::TEXT_TERTIARY(), M(11)));
+    sub->setStyleSheet(QString("color:%1;font-size:" + fincept::ui::fs(11) + ";%2").arg(ui::colors::TEXT_TERTIARY(), M(11)));
     vl->addWidget(sub);
 
     vl->addSpacing(4);
 
     auto* title_lbl = new QLabel(tr("TITLE"));
-    title_lbl->setStyleSheet(QString("color:%1;font-size:10px;font-weight:700;letter-spacing:1px;%2")
+    title_lbl->setStyleSheet(QString("color:%1;font-size:" + fincept::ui::fs(10) + ";font-weight:700;letter-spacing:1px;%2")
                                  .arg(ui::colors::TEXT_TERTIARY(), M(10)));
     auto* title_edit = new QLineEdit;
     title_edit->setPlaceholderText(tr("Give your post a descriptive title..."));
-    title_edit->setFixedHeight(36);
+    title_edit->setFixedHeight(fincept::ui::scaled_px(36));
 
     auto* content_lbl = new QLabel(tr("CONTENT"));
-    content_lbl->setStyleSheet(QString("color:%1;font-size:10px;font-weight:700;letter-spacing:1px;%2")
+    content_lbl->setStyleSheet(QString("color:%1;font-size:" + fincept::ui::fs(10) + ";font-weight:700;letter-spacing:1px;%2")
                                    .arg(ui::colors::TEXT_TERTIARY(), M(10)));
     auto* body_edit = new QTextEdit;
     body_edit->setPlaceholderText(tr("Write your thoughts..."));
@@ -546,10 +546,10 @@ void ForumScreen::show_new_post_dialog(int category_id) {
     btn_hl->setSpacing(10);
 
     auto* cancel = new QPushButton(tr("CANCEL"));
-    cancel->setFixedHeight(32);
+    cancel->setFixedHeight(fincept::ui::scaled_px(32));
     cancel->setCursor(Qt::PointingHandCursor);
     cancel->setStyleSheet(QString("QPushButton{background:transparent;color:%1;"
-                                  "border:1px solid %2;font-size:11px;font-weight:700;"
+                                  "border:1px solid %2;font-size:" + fincept::ui::fs(11) + ";font-weight:700;"
                                   "padding:0 20px;%3}"
                                   "QPushButton:hover{color:%4;border-color:%5;}")
                               .arg(ui::colors::TEXT_TERTIARY(), ui::colors::BORDER_DIM(), M(11),
@@ -557,10 +557,10 @@ void ForumScreen::show_new_post_dialog(int category_id) {
     connect(cancel, &QPushButton::clicked, dlg, &QDialog::reject);
 
     auto* submit = new QPushButton(tr("PUBLISH POST"));
-    submit->setFixedHeight(32);
+    submit->setFixedHeight(fincept::ui::scaled_px(32));
     submit->setCursor(Qt::PointingHandCursor);
     submit->setStyleSheet(QString("QPushButton{background:rgba(217,119,6,0.12);color:%1;"
-                                  "border:1px solid rgba(217,119,6,0.3);font-size:11px;"
+                                  "border:1px solid rgba(217,119,6,0.3);font-size:" + fincept::ui::fs(11) + ";"
                                   "font-weight:700;padding:0 20px;%2}"
                                   "QPushButton:hover{color:%3;"
                                   "border-color:rgba(217,119,6,0.6);"
@@ -630,13 +630,13 @@ void ForumScreen::show_new_post_dialog(int category_id) {
 void ForumScreen::show_edit_profile_dialog(const services::ForumProfile& profile) {
     auto* dlg = new QDialog(this);
     dlg->setWindowTitle(tr("EDIT PROFILE"));
-    dlg->setMinimumSize(440, 320);
+    dlg->setMinimumSize(fincept::ui::scaled_px(440), fincept::ui::scaled_px(320));
     dlg->setStyleSheet(QString("QDialog{background:%1;border:1px solid %2;}"
-                               "QLabel{color:%3;font-size:11px;background:transparent;"
+                               "QLabel{color:%3;font-size:" + fincept::ui::fs(11) + ";background:transparent;"
                                "font-family:'Consolas','Courier New',monospace;}"
                                "QLineEdit{background:%4;color:%5;border:1px solid %2;"
-                               "font-size:12px;font-family:'Consolas','Courier New',monospace;"
-                               "padding:6px 12px;}"
+                               "font-size:" + fincept::ui::fs(12) + ";font-family:'Consolas','Courier New',monospace;"
+                               "padding:" + fincept::ui::pxs(6) + " " + fincept::ui::pxs(12) + ";}"
                                "QLineEdit:focus{border-color:%6;}")
                            .arg(ui::colors::BG_SURFACE(), ui::colors::BORDER_DIM(), ui::colors::TEXT_SECONDARY(),
                                 ui::colors::BG_BASE(), ui::colors::TEXT_PRIMARY(), ui::colors::BORDER_BRIGHT()));
@@ -653,18 +653,18 @@ void ForumScreen::show_edit_profile_dialog(const services::ForumProfile& profile
     vl->addWidget(accent);
 
     auto* hdr = new QLabel(tr("EDIT PROFILE"));
-    hdr->setStyleSheet(QString("color:%1;font-size:15px;font-weight:700;letter-spacing:1.5px;%2")
+    hdr->setStyleSheet(QString("color:%1;font-size:" + fincept::ui::fs(15) + ";font-weight:700;letter-spacing:1.5px;%2")
                            .arg(ui::colors::TEXT_PRIMARY(), M(15)));
     vl->addWidget(hdr);
     vl->addSpacing(4);
 
     auto mk = [&](const QString& lbl, const QString& val) -> QLineEdit* {
         auto* l = new QLabel(lbl);
-        l->setStyleSheet(QString("color:%1;font-size:10px;font-weight:700;letter-spacing:1px;%2")
+        l->setStyleSheet(QString("color:%1;font-size:" + fincept::ui::fs(10) + ";font-weight:700;letter-spacing:1px;%2")
                              .arg(ui::colors::TEXT_TERTIARY(), M(10)));
         vl->addWidget(l);
         auto* e = new QLineEdit(val);
-        e->setFixedHeight(30);
+        e->setFixedHeight(fincept::ui::scaled_px(30));
         vl->addWidget(e);
         return e;
     };
@@ -680,20 +680,20 @@ void ForumScreen::show_edit_profile_dialog(const services::ForumProfile& profile
     bh->setSpacing(10);
 
     auto* cc = new QPushButton(tr("CANCEL"));
-    cc->setFixedHeight(32);
+    cc->setFixedHeight(fincept::ui::scaled_px(32));
     cc->setStyleSheet(
         QString("QPushButton{background:transparent;color:%1;"
-                "border:1px solid %2;font-size:11px;font-weight:700;"
+                "border:1px solid %2;font-size:" + fincept::ui::fs(11) + ";font-weight:700;"
                 "padding:0 20px;%3}"
                 "QPushButton:hover{color:%4;}")
             .arg(ui::colors::TEXT_TERTIARY(), ui::colors::BORDER_DIM(), M(11), ui::colors::TEXT_SECONDARY()));
     connect(cc, &QPushButton::clicked, dlg, &QDialog::reject);
 
     auto* sc = new QPushButton(tr("SAVE CHANGES"));
-    sc->setFixedHeight(32);
+    sc->setFixedHeight(fincept::ui::scaled_px(32));
     sc->setCursor(Qt::PointingHandCursor);
     sc->setStyleSheet(QString("QPushButton{background:rgba(217,119,6,0.12);color:%1;"
-                              "border:1px solid rgba(217,119,6,0.3);font-size:11px;"
+                              "border:1px solid rgba(217,119,6,0.3);font-size:" + fincept::ui::fs(11) + ";"
                               "font-weight:700;padding:0 20px;%2}"
                               "QPushButton:hover{color:%3;"
                               "border-color:rgba(217,119,6,0.6);"

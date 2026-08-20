@@ -40,7 +40,7 @@ IntradayOIChart::IntradayOIChart(QWidget* parent) : QChartView(parent) {
     chart_->setTitle(tr("Intraday OI"));
     chart_->setTitleBrush(QColor(colors::TEXT_SECONDARY()));
     QFont title_font = chart_->titleFont();
-    title_font.setPointSize(9);
+    title_font.setPointSize(fincept::ui::scaled_px(9));
     title_font.setBold(true);
     chart_->setTitleFont(title_font);
     chart_->legend()->setVisible(true);

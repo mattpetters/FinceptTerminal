@@ -128,8 +128,8 @@ void DBnomicsScreen::build_ui() {
 
     // Left sidebar
     selection_panel_ = new DBnomicsSelectionPanel(content_widget);
-    selection_panel_->setMinimumWidth(220);
-    selection_panel_->setMaximumWidth(340);
+    selection_panel_->setMinimumWidth(fincept::ui::scaled_px(220));
+    selection_panel_->setMaximumWidth(fincept::ui::scaled_px(340));
     content_hl->addWidget(selection_panel_);
 
     // Right panel
@@ -140,7 +140,7 @@ void DBnomicsScreen::build_ui() {
 
     // View toggle bar (36px)
     auto* toggle_bar = new QWidget(right_widget);
-    toggle_bar->setFixedHeight(36);
+    toggle_bar->setFixedHeight(fincept::ui::scaled_px(36));
     toggle_bar->setStyleSheet(QString("background:%1; border-bottom:1px solid %2;")
                                   .arg(ui::colors::BG_RAISED())
                                   .arg(ui::colors::BORDER_MED()));
@@ -150,7 +150,7 @@ void DBnomicsScreen::build_ui() {
     toggle_hl->setSpacing(4);
 
     auto btn_style_checked = QString("QPushButton { background:rgba(217,119,6,0.15); color:%1; border:1px solid %2;"
-                                     " font-family:%3; font-size:12px; font-weight:700; padding:0 12px; height:26px; }"
+                                     " font-family:%3; font-size:" + fincept::ui::fs(12) + "; font-weight:700; padding:0 12px; height:" + fincept::ui::pxs(26) + "; }"
                                      "QPushButton:hover { background:rgba(217,119,6,0.25); }")
                                  .arg(ui::colors::AMBER())
                                  .arg(ui::colors::AMBER_DIM())
@@ -158,7 +158,7 @@ void DBnomicsScreen::build_ui() {
 
     auto btn_style_unchecked =
         QString("QPushButton { background:transparent; color:%1; border:1px solid %2;"
-                " font-family:%3; font-size:12px; font-weight:700; padding:0 12px; height:26px; }"
+                " font-family:%3; font-size:" + fincept::ui::fs(12) + "; font-weight:700; padding:0 12px; height:" + fincept::ui::pxs(26) + "; }"
                 "QPushButton:hover { background:%4; }")
             .arg(ui::colors::TEXT_SECONDARY())
             .arg(ui::colors::BORDER_DIM())
@@ -198,16 +198,16 @@ void DBnomicsScreen::build_ui() {
     toggle_hl->addStretch();
 
     chart_type_label_ = new QLabel(tr("CHART:"), toggle_bar);
-    chart_type_label_->setStyleSheet(QString("color:%1; font-family:%2; font-size:11px; font-weight:600;")
+    chart_type_label_->setStyleSheet(QString("color:%1; font-family:%2; font-size:" + fincept::ui::fs(11) + "; font-weight:600;")
                                          .arg(ui::colors::TEXT_TERTIARY())
                                          .arg(ui::fonts::DATA_FAMILY));
 
     chart_type_combo_ = new QComboBox(toggle_bar);
     chart_type_combo_->addItems({tr("LINE"), tr("AREA"), tr("BAR"), tr("SCATTER")});
-    chart_type_combo_->setFixedHeight(26);
+    chart_type_combo_->setFixedHeight(fincept::ui::scaled_px(26));
     chart_type_combo_->setStyleSheet(
         QString("QComboBox { background:%1; color:%2; border:1px solid %3;"
-                " font-family:%4; font-size:11px; padding:0 6px; }"
+                " font-family:%4; font-size:" + fincept::ui::fs(11) + "; padding:0 6px; }"
                 "QComboBox::drop-down { border:none; }"
                 "QComboBox QAbstractItemView { background:%1; color:%2; border:1px solid %3; }")
             .arg(ui::colors::BG_HOVER())
@@ -236,15 +236,15 @@ void DBnomicsScreen::build_ui() {
     single_splitter->setHandleWidth(5);
     single_splitter->setChildrenCollapsible(false);
     single_splitter->setStyleSheet(QString("QSplitter::handle:vertical {"
-                                           "  background: %1; height: 5px;"
+                                           "  background: %1; height:" + fincept::ui::pxs(5) + ";"
                                            "  border-top: 1px solid %2; border-bottom: 1px solid %2; }"
                                            "QSplitter::handle:vertical:hover { background: %3; }")
                                        .arg(ui::colors::BORDER_DIM(), ui::colors::BORDER_MED(), ui::colors::AMBER()));
 
     chart_widget_ = new DBnomicsChartWidget(single_splitter);
     data_table_ = new DBnomicsDataTable(single_splitter);
-    chart_widget_->setMinimumHeight(120);
-    data_table_->setMinimumHeight(150);
+    chart_widget_->setMinimumHeight(fincept::ui::scaled_px(120));
+    data_table_->setMinimumHeight(fincept::ui::scaled_px(150));
 
     single_splitter->addWidget(chart_widget_);
     single_splitter->addWidget(data_table_);
@@ -266,7 +266,7 @@ void DBnomicsScreen::build_ui() {
     compare_scroll->setWidgetResizable(true);
     compare_scroll->setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
     compare_scroll->setStyleSheet(QString("QScrollArea { border: none; background: %1; }"
-                                          "QScrollBar:vertical { background: %1; width: 6px; }"
+                                          "QScrollBar:vertical { background: %1; width:" + fincept::ui::pxs(6) + "; }"
                                           "QScrollBar::handle:vertical { background: %2; }"
                                           "QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical { height: 0; }")
                                       .arg(ui::colors::BG_BASE())
@@ -284,7 +284,7 @@ void DBnomicsScreen::build_ui() {
     comparison_placeholder_->setObjectName("dbnComparisonPlaceholder");
     comparison_placeholder_->setAlignment(Qt::AlignCenter);
     comparison_placeholder_->setWordWrap(true);
-    comparison_placeholder_->setStyleSheet(QString("color:%1; font-family:%2; font-size:13px;")
+    comparison_placeholder_->setStyleSheet(QString("color:%1; font-family:%2; font-size:" + fincept::ui::fs(13) + ";")
                                                .arg(ui::colors::TEXT_TERTIARY())
                                                .arg(ui::fonts::DATA_FAMILY));
     comparison_layout_->addWidget(comparison_placeholder_);
@@ -302,7 +302,7 @@ void DBnomicsScreen::build_ui() {
 
     // ── Status bar (28px) ─────────────────────────────────────────────────────
     auto* status_bar = new QWidget(this);
-    status_bar->setFixedHeight(28);
+    status_bar->setFixedHeight(fincept::ui::scaled_px(28));
     status_bar->setStyleSheet(
         QString("background:%1; border-top:1px solid %2;").arg(ui::colors::BG_RAISED()).arg(ui::colors::BORDER_DIM()));
 
@@ -311,12 +311,12 @@ void DBnomicsScreen::build_ui() {
     status_hl->setSpacing(0);
 
     status_label_ = new QLabel(tr("Ready"), status_bar);
-    status_label_->setStyleSheet(QString("color:%1; font-family:%2; font-size:11px;")
+    status_label_->setStyleSheet(QString("color:%1; font-family:%2; font-size:" + fincept::ui::fs(11) + ";")
                                      .arg(ui::colors::TEXT_SECONDARY())
                                      .arg(ui::fonts::DATA_FAMILY));
 
     stats_label_ = new QLabel("", status_bar);
-    stats_label_->setStyleSheet(QString("color:%1; font-family:%2; font-size:11px;")
+    stats_label_->setStyleSheet(QString("color:%1; font-family:%2; font-size:" + fincept::ui::fs(11) + ";")
                                     .arg(ui::colors::TEXT_TERTIARY())
                                     .arg(ui::fonts::DATA_FAMILY));
     stats_label_->setAlignment(Qt::AlignRight | Qt::AlignVCenter);
@@ -326,7 +326,7 @@ void DBnomicsScreen::build_ui() {
     attribution_label_ = new QLabel(tr("Source: DBnomics (db.nomics.world) — aggregated public data, "
                                        "terms per originating provider"),
                                     status_bar);
-    attribution_label_->setStyleSheet(QString("color:%1; font-family:%2; font-size:10px;")
+    attribution_label_->setStyleSheet(QString("color:%1; font-family:%2; font-size:" + fincept::ui::fs(10) + ";")
                                           .arg(ui::colors::TEXT_DIM())
                                           .arg(ui::fonts::DATA_FAMILY));
 
@@ -344,7 +344,7 @@ void DBnomicsScreen::build_ui() {
 // ─────────────────────────────────────────────────────────────────────────────
 QWidget* DBnomicsScreen::build_toolbar() {
     auto* toolbar = new QWidget(this);
-    toolbar->setFixedHeight(44);
+    toolbar->setFixedHeight(fincept::ui::scaled_px(44));
     toolbar->setStyleSheet(QString("background:%1; border-bottom:1px solid %2;")
                                .arg(ui::colors::BG_RAISED())
                                .arg(ui::colors::BORDER_MED()));
@@ -354,7 +354,7 @@ QWidget* DBnomicsScreen::build_toolbar() {
     hl->setSpacing(8);
 
     toolbar_title_ = new QLabel(tr("DBNOMICS TERMINAL"), toolbar);
-    toolbar_title_->setStyleSheet(QString("color:%1; font-family:%2; font-size:14px; font-weight:700;")
+    toolbar_title_->setStyleSheet(QString("color:%1; font-family:%2; font-size:" + fincept::ui::fs(14) + "; font-weight:700;")
                                       .arg(ui::colors::AMBER())
                                       .arg(ui::fonts::DATA_FAMILY));
 
@@ -362,8 +362,8 @@ QWidget* DBnomicsScreen::build_toolbar() {
     hl->addStretch();
 
     const QString btn_style = QString("QPushButton { background:rgba(217,119,6,0.1); color:%1;"
-                                      " border:1px solid %2; font-family:%3; font-size:12px; font-weight:600;"
-                                      " padding:0 10px; height:28px; }"
+                                      " border:1px solid %2; font-family:%3; font-size:" + fincept::ui::fs(12) + "; font-weight:600;"
+                                      " padding:0 10px; height:" + fincept::ui::pxs(28) + "; }"
                                       "QPushButton:hover { background:rgba(217,119,6,0.2); }"
                                       "QPushButton:pressed { background:rgba(217,119,6,0.3); }")
                                   .arg(ui::colors::AMBER())
@@ -890,7 +890,7 @@ void DBnomicsScreen::rebuild_comparison_view() {
         comparison_placeholder_->setObjectName("dbnComparisonPlaceholder");
         comparison_placeholder_->setAlignment(Qt::AlignCenter);
         comparison_placeholder_->setWordWrap(true);
-        comparison_placeholder_->setStyleSheet(QString("color:%1; font-family:%2; font-size:13px;")
+        comparison_placeholder_->setStyleSheet(QString("color:%1; font-family:%2; font-size:" + fincept::ui::fs(13) + ";")
                                                    .arg(ui::colors::TEXT_TERTIARY())
                                                    .arg(ui::fonts::DATA_FAMILY));
         comparison_layout_->addWidget(comparison_placeholder_);
@@ -918,8 +918,8 @@ void DBnomicsScreen::rebuild_comparison_view() {
 
         // ── Card ─────────────────────────────────────────────────────────────
         auto* card = new QWidget(grid_widget);
-        card->setMinimumHeight(260);
-        card->setMinimumWidth(320); // ensure Y-axis labels always have room
+        card->setMinimumHeight(fincept::ui::scaled_px(260));
+        card->setMinimumWidth(fincept::ui::scaled_px(320)); // ensure Y-axis labels always have room
         card->setObjectName("slotCard");
         card->setStyleSheet(QString("QWidget#slotCard { background:%1; border:1px solid %2; }")
                                 .arg(ui::colors::BG_SURFACE(), ui::colors::BORDER_DIM()));
@@ -930,7 +930,7 @@ void DBnomicsScreen::rebuild_comparison_view() {
 
         // ── Card header (32px) ────────────────────────────────────────────────
         auto* header = new QWidget(card);
-        header->setFixedHeight(32);
+        header->setFixedHeight(fincept::ui::scaled_px(32));
         header->setObjectName("cardHeader");
         header->setStyleSheet(QString("QWidget#cardHeader { background:%1; border-bottom:1px solid %2; }")
                                   .arg(ui::colors::BG_RAISED(), ui::colors::BORDER_DIM()));
@@ -941,7 +941,7 @@ void DBnomicsScreen::rebuild_comparison_view() {
 
         auto* slot_label = new QLabel(tr("SLOT %1").arg(i + 1), header);
         slot_label->setObjectName("dbnCardSlotLabel");
-        slot_label->setStyleSheet(QString("color:%1; font-family:%2; font-size:12px; font-weight:700;"
+        slot_label->setStyleSheet(QString("color:%1; font-family:%2; font-size:" + fincept::ui::fs(12) + "; font-weight:700;"
                                           " background:transparent; border:none;")
                                       .arg(ui::colors::AMBER())
                                       .arg(ui::fonts::DATA_FAMILY));
@@ -949,7 +949,7 @@ void DBnomicsScreen::rebuild_comparison_view() {
 
         auto* count_label = new QLabel(tr("(%1 series)").arg(slot.series.size()), header);
         count_label->setObjectName("dbnCardCountLabel");
-        count_label->setStyleSheet(QString("color:%1; font-family:%2; font-size:10px;"
+        count_label->setStyleSheet(QString("color:%1; font-family:%2; font-size:" + fincept::ui::fs(10) + ";"
                                            " background:transparent; border:none;")
                                        .arg(ui::colors::TEXT_TERTIARY())
                                        .arg(ui::fonts::DATA_FAMILY));
@@ -959,10 +959,10 @@ void DBnomicsScreen::rebuild_comparison_view() {
         auto* chart_combo = new QComboBox(header);
         chart_combo->addItems({tr("LINE"), tr("AREA"), tr("BAR"), tr("SCATTER")});
         chart_combo->setCurrentIndex(static_cast<int>(slot.chart_type));
-        chart_combo->setFixedHeight(22);
+        chart_combo->setFixedHeight(fincept::ui::scaled_px(22));
         chart_combo->setStyleSheet(
             QString("QComboBox { background:%1; color:%2; border:1px solid %3;"
-                    " font-family:%4; font-size:10px; padding:0 4px; }"
+                    " font-family:%4; font-size:" + fincept::ui::fs(10) + "; padding:0 4px; }"
                     "QComboBox::drop-down { border:none; }"
                     "QComboBox QAbstractItemView { background:%1; color:%2; border:1px solid %3; }")
                 .arg(ui::colors::BG_HOVER())
@@ -976,15 +976,15 @@ void DBnomicsScreen::rebuild_comparison_view() {
         auto* card_splitter = new QSplitter(Qt::Vertical, card);
         card_splitter->setHandleWidth(4);
         card_splitter->setChildrenCollapsible(false);
-        card_splitter->setStyleSheet(QString("QSplitter::handle:vertical { background:%1; height:4px; }"
+        card_splitter->setStyleSheet(QString("QSplitter::handle:vertical { background:%1; height:" + fincept::ui::pxs(4) + "; }"
                                              "QSplitter::handle:vertical:hover { background:%2; }")
                                          .arg(ui::colors::BORDER_DIM(), ui::colors::AMBER()));
 
         auto* chart = new DBnomicsChartWidget(card_splitter);
         chart->set_compact(true); // tighter margins + no legend for grid slots
         auto* table = new DBnomicsDataTable(card_splitter);
-        chart->setMinimumHeight(80);
-        table->setMinimumHeight(80);
+        chart->setMinimumHeight(fincept::ui::scaled_px(80));
+        table->setMinimumHeight(fincept::ui::scaled_px(80));
 
         if (!slot.series.isEmpty()) {
             chart->set_data(slot.series, slot.chart_type);

@@ -94,7 +94,7 @@ void CellWidget::build_ui() {
 
     // ── Gutter ──
     gutter_ = new QWidget(cell_row);
-    gutter_->setFixedWidth(56);
+    gutter_->setFixedWidth(fincept::ui::scaled_px(56));
     gutter_->setStyleSheet(QString("background:%1;").arg(colors::BG_RAISED()));
     auto* gutter_layout = new QVBoxLayout(gutter_);
     gutter_layout->setContentsMargins(0, 4, 6, 2);
@@ -106,12 +106,12 @@ void CellWidget::build_ui() {
     gutter_number_->setStyleSheet(
         QString("color:%1; font-family:%2; font-size:%3px; font-weight:700; background:transparent;")
             .arg(colors::TEXT_TERTIARY(), fonts::DATA_FAMILY)
-            .arg(fonts::TINY));
+            .arg(fonts::TINY()));
     gutter_layout->addWidget(gutter_number_);
 
     gutter_type_ = new QLabel("PY", gutter_);
     gutter_type_->setAlignment(Qt::AlignRight);
-    gutter_type_->setStyleSheet(QString("color:%1; font-family:%2; font-size:10px; font-weight:600;"
+    gutter_type_->setStyleSheet(QString("color:%1; font-family:%2; font-size:" + fincept::ui::fs(10) + "; font-weight:600;"
                                         " letter-spacing:0.5px; background:transparent;")
                                     .arg(colors::TEXT_DIM(), fonts::DATA_FAMILY));
     gutter_layout->addWidget(gutter_type_);
@@ -127,7 +127,7 @@ void CellWidget::build_ui() {
 
     // Toolbar — always occupies 24px to prevent layout shift; buttons hide/show
     toolbar_ = new QWidget(editor_container_);
-    toolbar_->setFixedHeight(24);
+    toolbar_->setFixedHeight(fincept::ui::scaled_px(24));
     toolbar_->setStyleSheet(QString("background:%1;").arg(colors::BG_RAISED()));
     auto* tb_layout = new QHBoxLayout(toolbar_);
     tb_layout->setContentsMargins(8, 0, 8, 0);
@@ -135,7 +135,7 @@ void CellWidget::build_ui() {
 
     auto make_tool_btn = [&](const QString& text, const QString& fg_color) -> QPushButton* {
         auto* btn = new QPushButton(text, toolbar_);
-        btn->setFixedHeight(20);
+        btn->setFixedHeight(fincept::ui::scaled_px(20));
         btn->setCursor(Qt::PointingHandCursor);
         btn->setAccessibleName(text); // two-letter labels are opaque to a screen reader alone
         btn->setVisible(false);       // hidden until hover
@@ -144,7 +144,7 @@ void CellWidget::build_ui() {
                                    " letter-spacing:0.5px; }"
                                    "QPushButton:hover { background:%4; color:%5; }")
                                .arg(fg_color, fonts::DATA_FAMILY)
-                               .arg(fonts::TINY)
+                               .arg(fonts::TINY())
                                .arg(colors::BG_HOVER(), colors::TEXT_PRIMARY()));
         return btn;
     };
@@ -188,16 +188,16 @@ void CellWidget::build_ui() {
     editor_->setLineWrapMode(QTextEdit::NoWrap);
     editor_->setStyleSheet(QString("QTextEdit { background:%1; color:%2; border:none;"
                                    " font-family:%3, 'Menlo', 'SF Mono', 'Courier New', monospace;"
-                                   " font-size:%4px; padding:8px 12px;"
+                                   " font-size:%4px; padding:" + fincept::ui::pxs(8) + " " + fincept::ui::pxs(12) + ";"
                                    " selection-background-color:%5; }"
-                                   "QScrollBar:vertical { background:%1; width:5px; }"
-                                   "QScrollBar::handle:vertical { background:%6; min-height:20px; }"
+                                   "QScrollBar:vertical { background:%1; width:" + fincept::ui::pxs(5) + "; }"
+                                   "QScrollBar::handle:vertical { background:%6; min-height:" + fincept::ui::pxs(20) + "; }"
                                    "QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical { height:0; }"
-                                   "QScrollBar:horizontal { background:%1; height:5px; }"
-                                   "QScrollBar::handle:horizontal { background:%6; min-width:20px; }"
+                                   "QScrollBar:horizontal { background:%1; height:" + fincept::ui::pxs(5) + "; }"
+                                   "QScrollBar::handle:horizontal { background:%6; min-width:" + fincept::ui::pxs(20) + "; }"
                                    "QScrollBar::add-line:horizontal, QScrollBar::sub-line:horizontal { width:0; }")
                                .arg(colors::BG_SURFACE(), colors::TEXT_PRIMARY(), fonts::DATA_FAMILY)
-                               .arg(fonts::DATA)
+                               .arg(fonts::DATA())
                                .arg(colors::AMBER_DIM(), colors::BORDER_BRIGHT()));
     editor_->document()->setDocumentMargin(2);
     editor_->setAccessibleName(tr("Notebook cell source"));
@@ -220,12 +220,12 @@ void CellWidget::build_ui() {
     md_preview_->setReadOnly(true);
     md_preview_->setVisible(false);
     md_preview_->setStyleSheet(QString("QTextBrowser { background:%1; color:%2; border:none;"
-                                       " font-family:%3; font-size:%4px; padding:10px 12px; }"
-                                       "QScrollBar:vertical { background:%1; width:5px; }"
-                                       "QScrollBar::handle:vertical { background:%5; min-height:20px; }"
+                                       " font-family:%3; font-size:%4px; padding:" + fincept::ui::pxs(10) + " " + fincept::ui::pxs(12) + "; }"
+                                       "QScrollBar:vertical { background:%1; width:" + fincept::ui::pxs(5) + "; }"
+                                       "QScrollBar::handle:vertical { background:%5; min-height:" + fincept::ui::pxs(20) + "; }"
                                        "QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical { height:0; }")
                                    .arg(colors::BG_SURFACE(), colors::TEXT_PRIMARY(), fonts::DATA_FAMILY)
-                                   .arg(fonts::DATA)
+                                   .arg(fonts::DATA())
                                    .arg(colors::BORDER_BRIGHT()));
 
     // Click on the rendered preview to drop back into the source editor.
@@ -247,7 +247,7 @@ void CellWidget::build_ui() {
     output_row_layout->setSpacing(0);
 
     auto* output_gutter = new QWidget(output_row);
-    output_gutter->setFixedWidth(56);
+    output_gutter->setFixedWidth(fincept::ui::scaled_px(56));
     output_row_layout->addWidget(output_gutter);
 
     output_area_ = new QWidget(output_row);
@@ -257,11 +257,11 @@ void CellWidget::build_ui() {
 
     // Output header with collapse toggle
     output_toggle_ = new QPushButton(tr("OUTPUT"), output_area_);
-    output_toggle_->setFixedHeight(22);
+    output_toggle_->setFixedHeight(fincept::ui::scaled_px(22));
     output_toggle_->setCursor(Qt::PointingHandCursor);
     output_toggle_->setStyleSheet(
         QString("QPushButton { background:%1; color:%2; border:none; border-left:3px solid %3;"
-                " font-family:%4; font-size:10px; font-weight:700; letter-spacing:0.5px;"
+                " font-family:%4; font-size:" + fincept::ui::fs(10) + "; font-weight:700; letter-spacing:0.5px;"
                 " padding:0 10px; text-align:left; }"
                 "QPushButton:hover { background:%5; }")
             .arg(colors::BG_RAISED(), colors::POSITIVE(), colors::BORDER_DIM(), fonts::DATA_FAMILY,
@@ -290,7 +290,7 @@ void CellWidget::build_ui() {
 
     // ── Insert-below: always-visible dim "+" centered between cells ──
     insert_hint_ = new QWidget(this);
-    insert_hint_->setFixedHeight(20);
+    insert_hint_->setFixedHeight(fincept::ui::scaled_px(20));
     auto* insert_layout = new QHBoxLayout(insert_hint_);
     insert_layout->setContentsMargins(56, 0, 0, 0);
     insert_layout->setSpacing(0);
@@ -301,10 +301,10 @@ void CellWidget::build_ui() {
     insert_layout->addWidget(insert_line, 1);
 
     auto* insert_btn = new QPushButton("+", insert_hint_);
-    insert_btn->setFixedSize(32, 18);
+    insert_btn->setFixedSize(fincept::ui::scaled_px(32), fincept::ui::scaled_px(18));
     insert_btn->setCursor(Qt::PointingHandCursor);
     insert_btn->setObjectName("insertBtn");
-    insert_btn->setStyleSheet(QString("QPushButton { color:%1; font-family:%2; font-size:12px; font-weight:700;"
+    insert_btn->setStyleSheet(QString("QPushButton { color:%1; font-family:%2; font-size:" + fincept::ui::fs(12) + "; font-weight:700;"
                                       " background:%3; border:1px solid %4; }"
                                       "QPushButton:hover { background:%5; color:%6; border-color:%5; }")
                                   .arg(colors::TEXT_DIM(), fonts::DATA_FAMILY, colors::BG_SURFACE(),
@@ -469,11 +469,11 @@ void CellWidget::set_outputs(const QVector<CellOutput>& outputs, int exec_count)
             output_view->setStyleSheet(
                 QString("QTextEdit { background:transparent; color:%1; border:none;"
                         " font-family:%2, 'Menlo', 'SF Mono', monospace; font-size:%3px; padding:2px 0; }"
-                        "QScrollBar:vertical { background:transparent; width:4px; }"
+                        "QScrollBar:vertical { background:transparent; width:" + fincept::ui::pxs(4) + "; }"
                         "QScrollBar::handle:vertical { background:%4; }"
                         "QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical { height:0; }")
                     .arg(fg, fonts::DATA_FAMILY)
-                    .arg(fonts::DATA)
+                    .arg(fonts::DATA())
                     .arg(colors::BORDER_BRIGHT()));
 
             // Size to content, max 300px then scroll
@@ -496,7 +496,7 @@ void CellWidget::set_outputs(const QVector<CellOutput>& outputs, int exec_count)
             err_header->setWordWrap(true);
             err_header->setStyleSheet(QString("color:%1; font-family:%2; font-size:%3px; font-weight:700;")
                                           .arg(colors::NEGATIVE(), fonts::DATA_FAMILY)
-                                          .arg(fonts::DATA));
+                                          .arg(fonts::DATA()));
             err_layout->addWidget(err_header);
 
             if (!out.traceback.isEmpty()) {
@@ -508,11 +508,11 @@ void CellWidget::set_outputs(const QVector<CellOutput>& outputs, int exec_count)
                 tb_view->setStyleSheet(
                     QString("QTextEdit { background:transparent; color:%1; border:none;"
                             " font-family:%2, 'Menlo', 'SF Mono', monospace; font-size:%3px; }"
-                            "QScrollBar:vertical { background:transparent; width:4px; }"
+                            "QScrollBar:vertical { background:transparent; width:" + fincept::ui::pxs(4) + "; }"
                             "QScrollBar::handle:vertical { background:%4; }"
                             "QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical { height:0; }")
                         .arg(colors::TEXT_SECONDARY(), fonts::DATA_FAMILY)
-                        .arg(fonts::TINY)
+                        .arg(fonts::TINY())
                         .arg(colors::BORDER_BRIGHT()));
 
                 int tb_lines = out.traceback.join("\n").count('\n') + 1;
@@ -543,7 +543,7 @@ void CellWidget::set_selected(bool selected) {
     gutter_number_->setStyleSheet(
         QString("color:%1; font-family:%2; font-size:%3px; font-weight:700; background:transparent;")
             .arg(num_color, fonts::DATA_FAMILY)
-            .arg(fonts::TINY));
+            .arg(fonts::TINY()));
 
     // For markdown: if selecting, switch to edit mode; if deselecting, render
     if (cell_type_ == "markdown") {
@@ -572,29 +572,29 @@ void CellWidget::update_gutter() {
         gutter_number_->setText("[*]");
         gutter_number_->setStyleSheet(QString("color:%1; font-family:%2; font-size:%3px; font-weight:700;")
                                           .arg(colors::WARNING(), fonts::DATA_FAMILY)
-                                          .arg(fonts::TINY));
+                                          .arg(fonts::TINY()));
     } else if (execution_count_ > 0) {
         gutter_number_->setText(QString("[%1]").arg(execution_count_));
         gutter_number_->setStyleSheet(QString("color:%1; font-family:%2; font-size:%3px; font-weight:700;")
                                           .arg(selected_ ? colors::AMBER() : colors::POSITIVE(), fonts::DATA_FAMILY)
-                                          .arg(fonts::TINY));
+                                          .arg(fonts::TINY()));
     } else {
         gutter_number_->setText(QString("[%1]").arg(index_ + 1));
         gutter_number_->setStyleSheet(
             QString("color:%1; font-family:%2; font-size:%3px; font-weight:700;")
                 .arg(selected_ ? colors::AMBER() : colors::TEXT_TERTIARY(), fonts::DATA_FAMILY)
-                .arg(fonts::TINY));
+                .arg(fonts::TINY()));
     }
 
     if (cell_type_ == "markdown") {
         gutter_type_->setText("MD");
         gutter_type_->setStyleSheet(
-            QString("color:%1; font-family:%2; font-size:10px; font-weight:600; letter-spacing:0.5px;")
+            QString("color:%1; font-family:%2; font-size:" + fincept::ui::fs(10) + "; font-weight:600; letter-spacing:0.5px;")
                 .arg(colors::INFO(), fonts::DATA_FAMILY));
     } else {
         gutter_type_->setText("PY");
         gutter_type_->setStyleSheet(
-            QString("color:%1; font-family:%2; font-size:10px; font-weight:600; letter-spacing:0.5px;")
+            QString("color:%1; font-family:%2; font-size:" + fincept::ui::fs(10) + "; font-weight:600; letter-spacing:0.5px;")
                 .arg(colors::TEXT_DIM(), fonts::DATA_FAMILY));
     }
 }
@@ -605,8 +605,8 @@ void CellWidget::render_markdown() {
         md_preview_->setHtml(
             QString("<p style='color:%1; font-style:italic;'>%2</p>")
                 .arg(colors::TEXT_TERTIARY(), tr("Empty markdown cell — click to edit").toHtmlEscaped()));
-        md_preview_->setMinimumHeight(48);
-        md_preview_->setMaximumHeight(48);
+        md_preview_->setMinimumHeight(fincept::ui::scaled_px(48));
+        md_preview_->setMaximumHeight(fincept::ui::scaled_px(48));
         return;
     }
 
@@ -616,24 +616,24 @@ void CellWidget::render_markdown() {
     html +=
         QString("<style>"
                 "body { color:%1; font-family:%2; font-size:%3px; }"
-                "h1 { color:%4; font-size:20px; font-weight:700; margin:8px 0 4px; border-bottom:1px solid %5; "
+                "h1 { color:%4; font-size:" + fincept::ui::fs(20) + "; font-weight:700; margin:" + fincept::ui::pxs(8) + " 0 4px; border-bottom:1px solid %5; "
                 "padding-bottom:4px; }"
-                "h2 { color:%4; font-size:17px; font-weight:700; margin:8px 0 4px; }"
-                "h3 { color:%4; font-size:15px; font-weight:700; margin:6px 0 3px; }"
-                "h4 { color:%6; font-size:14px; font-weight:600; margin:4px 0 2px; }"
-                "code { background:%7; color:%4; padding:2px 4px; font-family:%2; }"
-                "pre { background:%7; color:%1; padding:8px; font-family:%2; font-size:13px;"
-                "      border-left:2px solid %5; margin:6px 0; }"
+                "h2 { color:%4; font-size:" + fincept::ui::fs(17) + "; font-weight:700; margin:" + fincept::ui::pxs(8) + " 0 4px; }"
+                "h3 { color:%4; font-size:" + fincept::ui::fs(15) + "; font-weight:700; margin:" + fincept::ui::pxs(6) + " 0 3px; }"
+                "h4 { color:%6; font-size:" + fincept::ui::fs(14) + "; font-weight:600; margin:" + fincept::ui::pxs(4) + " 0 2px; }"
+                "code { background:%7; color:%4; padding:2px " + fincept::ui::pxs(4) + "; font-family:%2; }"
+                "pre { background:%7; color:%1; padding:" + fincept::ui::pxs(8) + "; font-family:%2; font-size:" + fincept::ui::fs(13) + ";"
+                "      border-left:2px solid %5; margin:" + fincept::ui::pxs(6) + " 0; }"
                 "a { color:%8; }"
                 "strong { color:%1; font-weight:700; }"
                 "em { color:%6; font-style:italic; }"
-                "ul, ol { margin:4px 0; padding-left:20px; }"
+                "ul, ol { margin:" + fincept::ui::pxs(4) + " 0; padding-left:20px; }"
                 "li { margin:2px 0; }"
-                "hr { border:none; border-top:1px solid %5; margin:8px 0; }"
-                "blockquote { border-left:3px solid %4; padding-left:10px; color:%6; margin:6px 0; }"
+                "hr { border:none; border-top:1px solid %5; margin:" + fincept::ui::pxs(8) + " 0; }"
+                "blockquote { border-left:3px solid %4; padding-left:10px; color:%6; margin:" + fincept::ui::pxs(6) + " 0; }"
                 "</style>")
             .arg(colors::TEXT_PRIMARY(), fonts::DATA_FAMILY)
-            .arg(fonts::DATA)
+            .arg(fonts::DATA())
             .arg(colors::AMBER(), colors::BORDER_MED(), colors::TEXT_SECONDARY(), colors::BG_RAISED(), colors::CYAN());
 
     bool in_code_block = false;

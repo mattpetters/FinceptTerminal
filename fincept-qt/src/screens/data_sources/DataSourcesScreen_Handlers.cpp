@@ -196,7 +196,7 @@ void DataSourcesScreen::on_connection_test(const QString& conn_id) {
     if (detail_last_status_value_) {
         detail_last_status_value_->setText(tr("TESTING"));
         detail_last_status_value_->setStyleSheet(
-            QString("color:%1;font-size:11px;font-weight:700;background:transparent;").arg(col::WARNING()));
+            QString("color:%1;font-size:" + fincept::ui::fs(11) + ";font-weight:700;background:transparent;").arg(col::WARNING()));
     }
 
     QPointer<DataSourcesScreen> self = this;
@@ -417,9 +417,9 @@ void DataSourcesScreen::on_bulk_delete_selected() {
     confirm.setDefaultButton(QMessageBox::Cancel);
     confirm.setStyleSheet(
         QString("QMessageBox { background:%1; color:%2; font-family:'Consolas','Courier New',monospace; }"
-                "QLabel { color:%2; font-size:13px; background:transparent; }"
+                "QLabel { color:%2; font-size:" + fincept::ui::fs(13) + "; background:transparent; }"
                 "QPushButton { background:%3; color:%2; border:1px solid %4;"
-                " padding:6px 18px; font-size:12px; font-weight:700; }"
+                " padding:" + fincept::ui::pxs(6) + " " + fincept::ui::pxs(18) + "; font-size:" + fincept::ui::fs(12) + "; font-weight:700; }"
                 "QPushButton:hover { background:%4; }")
             .arg(col::BG_SURFACE(), col::TEXT_PRIMARY(), col::BG_RAISED(), col::BORDER_DIM()));
     if (confirm.exec() != QMessageBox::Yes)

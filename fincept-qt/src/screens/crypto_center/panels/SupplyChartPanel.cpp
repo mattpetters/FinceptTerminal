@@ -67,7 +67,7 @@ void SupplyChartPanel::build_ui() {
     // Head
     auto* head = new QWidget(this);
     head->setObjectName(QStringLiteral("supplyChartHead"));
-    head->setFixedHeight(34);
+    head->setFixedHeight(fincept::ui::scaled_px(34));
     auto* hl = new QHBoxLayout(head);
     hl->setContentsMargins(12, 0, 12, 0);
     hl->setSpacing(8);
@@ -142,7 +142,7 @@ void SupplyChartPanel::build_ui() {
     // No QPainter::Antialiasing render hint per P9 — large fills here are
     // expensive and the line series are 12 segments, so the staircase is
     // imperceptible.
-    chart_view_->setMinimumHeight(220);
+    chart_view_->setMinimumHeight(fincept::ui::scaled_px(220));
     bl->addWidget(chart_view_, 1);
 
     // Error strip
@@ -168,25 +168,25 @@ void SupplyChartPanel::apply_theme() {
     using namespace ui::colors;
     const QString font = font_stack();
 
-    const QString ss = QStringLiteral("QWidget#supplyChartPanel { background:%1; }"
+    const QString ss = QString("QWidget#supplyChartPanel { background:%1; }"
                                       "QWidget#supplyChartHead { background:%2; border-bottom:1px solid %3; }"
-                                      "QLabel#supplyChartTitle { color:%4; font-family:%5; font-size:11px;"
+                                      "QLabel#supplyChartTitle { color:%4; font-family:%5; font-size:" + fincept::ui::fs(11) + ";"
                                       "  font-weight:700; letter-spacing:1.4px; background:transparent; }"
-                                      "QLabel#supplyChartLegend { color:%6; font-family:%5; font-size:10px;"
+                                      "QLabel#supplyChartLegend { color:%6; font-family:%5; font-size:" + fincept::ui::fs(10) + ";"
                                       "  font-weight:600; letter-spacing:0.8px; background:transparent; }"
                                       "QLabel#supplyChartPill { color:%7; background:%8; border:1px solid %3;"
-                                      "  font-family:%5; font-size:9px; font-weight:700; letter-spacing:1.2px;"
-                                      "  padding:2px 8px; }"
+                                      "  font-family:%5; font-size:" + fincept::ui::fs(9) + "; font-weight:700; letter-spacing:1.2px;"
+                                      "  padding:2px " + fincept::ui::pxs(8) + "; }"
                                       "QLabel#supplyChartPillDemo { color:%4; background:rgba(217,119,6,0.10);"
-                                      "  border:1px solid %10; font-family:%5; font-size:9px; font-weight:700;"
-                                      "  letter-spacing:1.2px; padding:2px 8px; }"
+                                      "  border:1px solid %10; font-family:%5; font-size:" + fincept::ui::fs(9) + "; font-weight:700;"
+                                      "  letter-spacing:1.2px; padding:2px " + fincept::ui::pxs(8) + "; }"
                                       "QWidget#supplyChartBody { background:%1; }"
 
                                       "QFrame#supplyChartErrorStrip { background:rgba(220,38,38,0.10);"
                                       "  border:1px solid %9; }"
-                                      "QLabel#supplyChartErrorIcon { color:%9; font-family:%5; font-size:13px;"
+                                      "QLabel#supplyChartErrorIcon { color:%9; font-family:%5; font-size:" + fincept::ui::fs(13) + ";"
                                       "  font-weight:700; background:transparent; }"
-                                      "QLabel#supplyChartErrorText { color:%9; font-family:%5; font-size:11px;"
+                                      "QLabel#supplyChartErrorText { color:%9; font-family:%5; font-size:" + fincept::ui::fs(11) + ";"
                                       "  background:transparent; }")
                            .arg(BG_BASE(),                  // %1
                                 BG_SURFACE(),               // %2
@@ -201,7 +201,7 @@ void SupplyChartPanel::apply_theme() {
                            // QString::arg fills the LOWEST marker present, so a
                            // spare arg shifts every later colour by one and
                            // warns "Argument missing" for the overflow.
-                           .arg(QStringLiteral("#78350f")); // %10 darker amber
+                           .arg(fincept::ui::colors::AMBER_DIM()); // %10 darker amber
 
     setStyleSheet(ss);
 }

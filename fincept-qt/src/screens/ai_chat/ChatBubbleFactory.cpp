@@ -22,7 +22,7 @@ namespace fincept::ai_chat {
 namespace col = fincept::ui::colors;
 namespace fnt = fincept::ui::fonts;
 
-// Horizontal CSS padding baked into bubble_style(): "padding:10px 14px".
+// Horizontal CSS padding baked into bubble_style(): "padding:" + fincept::ui::pxs(10) + " " + fincept::ui::pxs(14) + "".
 static constexpr int kBubblePadX = 14;
 
 static int bubble_inner_width(bool is_user, const ChatBubbleFactory::Options& opts) {
@@ -32,11 +32,11 @@ static int bubble_inner_width(bool is_user, const ChatBubbleFactory::Options& op
 static QString bubble_style(const QString& role) {
     if (role == "user")
         return "background:rgba(120,53,15,0.45);border:1px solid rgba(217,119,6,0.28);"
-               "border-radius:0px;padding:10px 14px;";
+               "border-radius:0px;padding:" + fincept::ui::pxs(10) + " " + fincept::ui::pxs(14) + ";";
     if (role == "system")
         return "background:rgba(50,12,12,0.85);border:1px solid rgba(220,38,38,0.22);"
-               "border-radius:0px;padding:10px 14px;";
-    return QString("background:%1;border:1px solid %2;border-radius:0px;padding:10px 14px;")
+               "border-radius:0px;padding:" + fincept::ui::pxs(10) + " " + fincept::ui::pxs(14) + ";";
+    return QString("background:%1;border:1px solid %2;border-radius:0px;padding:" + fincept::ui::pxs(10) + " " + fincept::ui::pxs(14) + ";")
         .arg(col::BG_SURFACE(), col::BORDER_DIM());
 }
 
@@ -73,13 +73,13 @@ static QString format_timestamp(const QString& timestamp) {
 
 static QPushButton* make_copy_button(const QString& initial_text) {
     auto* btn = new QPushButton(QObject::tr("Copy"));
-    btn->setFixedHeight(20);
+    btn->setFixedHeight(fincept::ui::scaled_px(20));
     btn->setCursor(Qt::PointingHandCursor);
     btn->setStyleSheet(QString("QPushButton{background:transparent;color:%1;border:1px solid %2;"
                                "border-radius:0px;padding:0 8px;font-size:%3px;}"
                                "QPushButton:hover{background:%2;color:%4;}")
                            .arg(col::TEXT_DIM(), col::BORDER_MED())
-                           .arg(fnt::TINY)
+                           .arg(fnt::TINY())
                            .arg(col::TEXT_PRIMARY()));
     QObject::connect(btn, &QPushButton::clicked, btn, [btn, initial_text]() {
         // initial_text is captured for the static-content variant; the streaming
@@ -125,7 +125,7 @@ static Scaffold build_scaffold(const ChatBubbleFactory::Options& opts) {
     role_lbl->setAlignment(is_user ? Qt::AlignRight : Qt::AlignLeft);
     role_lbl->setStyleSheet(QString("color:%1;font-size:%2px;font-weight:600;background:transparent;")
                                 .arg(role_color(opts.role))
-                                .arg(fnt::TINY));
+                                .arg(fnt::TINY()));
     cvl->addWidget(role_lbl);
 
     auto* frame = new QFrame;
@@ -156,7 +156,7 @@ ChatBubbleFactory::Bubble ChatBubbleFactory::build(const Options& opts) {
     body->setAlignment(Qt::AlignLeft | Qt::AlignTop);
     body->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Preferred);
     body->setStyleSheet(
-        QString("QLabel{background:transparent;color:%1;font-size:%2px;}").arg(body_color(opts.role)).arg(fnt::BODY));
+        QString("QLabel{background:transparent;color:%1;font-size:%2px;}").arg(body_color(opts.role)).arg(fnt::BODY()));
     qobject_cast<QVBoxLayout*>(s.frame->layout())->addWidget(body);
 
     Bubble out;
@@ -179,7 +179,7 @@ ChatBubbleFactory::Bubble ChatBubbleFactory::build(const Options& opts) {
     if (!opts.timestamp_iso.isEmpty()) {
         time_lbl = new QLabel(format_timestamp(opts.timestamp_iso));
         time_lbl->setStyleSheet(
-            QString("color:%1;font-size:%2px;background:transparent;").arg(col::TEXT_DIM()).arg(fnt::TINY));
+            QString("color:%1;font-size:%2px;background:transparent;").arg(col::TEXT_DIM()).arg(fnt::TINY()));
         fhl->addWidget(time_lbl);
     }
 
@@ -220,7 +220,7 @@ ChatBubbleFactory::Bubble ChatBubbleFactory::build_streaming(const Options& opts
     body->setAlignment(Qt::AlignLeft | Qt::AlignTop);
     body->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Preferred);
     body->setStyleSheet(
-        QString("QLabel{background:transparent;color:%1;font-size:%2px;}").arg(body_color(opts.role)).arg(fnt::BODY));
+        QString("QLabel{background:transparent;color:%1;font-size:%2px;}").arg(body_color(opts.role)).arg(fnt::BODY()));
     qobject_cast<QVBoxLayout*>(s.frame->layout())->addWidget(body);
 
     Bubble out;

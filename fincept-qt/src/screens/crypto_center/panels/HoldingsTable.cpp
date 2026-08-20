@@ -110,7 +110,7 @@ void HoldingsTable::build_ui() {
 
     auto* footer_row = new QWidget(this);
     footer_row->setObjectName(QStringLiteral("holdingsTableFooter"));
-    footer_row->setFixedHeight(30);
+    footer_row->setFixedHeight(fincept::ui::scaled_px(30));
     auto* fl = new QHBoxLayout(footer_row);
     fl->setContentsMargins(12, 0, 12, 0);
     fl->setSpacing(8);
@@ -118,7 +118,7 @@ void HoldingsTable::build_ui() {
     footer_->setObjectName(QStringLiteral("holdingsTableFooterText"));
     show_all_button_ = new QPushButton(show_unverified_ ? tr("Hide unverified") : tr("Show all"), footer_row);
     show_all_button_->setObjectName(QStringLiteral("holdingsTableShowAll"));
-    show_all_button_->setFixedHeight(22);
+    show_all_button_->setFixedHeight(fincept::ui::scaled_px(22));
     show_all_button_->setCursor(Qt::PointingHandCursor);
     fl->addWidget(footer_);
     fl->addStretch(1);
@@ -140,19 +140,19 @@ void HoldingsTable::apply_theme() {
     using namespace ui::colors;
     const QString font = font_stack();
     const QString ss =
-        QStringLiteral("QWidget#holdingsTable { background:%1; }"
+        QString("QWidget#holdingsTable { background:%1; }"
                        "QTableWidget#holdingsTableView { background:%1; color:%2; gridline-color:%3;"
                        "  border:none; selection-background-color:%4; selection-color:%2;"
-                       "  font-family:%5; font-size:11px; }"
-                       "QTableWidget#holdingsTableView::item { padding:6px 10px; border-bottom:1px solid %3; }"
-                       "QHeaderView::section { background:%6; color:%7; padding:6px 10px;"
+                       "  font-family:%5; font-size:" + fincept::ui::fs(11) + "; }"
+                       "QTableWidget#holdingsTableView::item { padding:" + fincept::ui::pxs(6) + " " + fincept::ui::pxs(10) + "; border-bottom:1px solid %3; }"
+                       "QHeaderView::section { background:%6; color:%7; padding:" + fincept::ui::pxs(6) + " " + fincept::ui::pxs(10) + ";"
                        "  border:none; border-bottom:1px solid %3; font-family:%5;"
-                       "  font-size:9px; font-weight:700; letter-spacing:1.4px; }"
+                       "  font-size:" + fincept::ui::fs(9) + "; font-weight:700; letter-spacing:1.4px; }"
                        "QWidget#holdingsTableFooter { background:%6; border-top:1px solid %3; }"
-                       "QLabel#holdingsTableFooterText { color:%7; font-family:%5; font-size:10px;"
+                       "QLabel#holdingsTableFooterText { color:%7; font-family:%5; font-size:" + fincept::ui::fs(10) + ";"
                        "  background:transparent; }"
                        "QPushButton#holdingsTableShowAll { background:transparent; color:%8;"
-                       "  border:1px solid %3; font-family:%5; font-size:10px; font-weight:700;"
+                       "  border:1px solid %3; font-family:%5; font-size:" + fincept::ui::fs(10) + "; font-weight:700;"
                        "  letter-spacing:1.2px; padding:0 10px; }"
                        "QPushButton#holdingsTableShowAll:hover { color:%2; border-color:%9; }")
             .arg(BG_BASE(),        // %1

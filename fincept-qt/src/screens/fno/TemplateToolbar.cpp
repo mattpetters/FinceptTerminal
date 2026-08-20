@@ -17,7 +17,7 @@ using namespace fincept::ui;
 
 TemplateToolbar::TemplateToolbar(QWidget* parent) : QWidget(parent) {
     setObjectName("fnoTemplateToolbar");
-    setFixedHeight(28);
+    setFixedHeight(fincept::ui::scaled_px(28));
 
     auto* lay = new QHBoxLayout(this);
     lay->setContentsMargins(8, 0, 8, 0);
@@ -29,7 +29,7 @@ TemplateToolbar::TemplateToolbar(QWidget* parent) : QWidget(parent) {
 
     template_combo_ = new QComboBox(this);
     template_combo_->setObjectName("fnoToolbarCombo");
-    template_combo_->setMinimumWidth(200);
+    template_combo_->setMinimumWidth(fincept::ui::scaled_px(200));
 
     StrategyCategory prev_cat = StrategyCategory(-1);
     for (const auto& tpl : catalog()) {
@@ -50,7 +50,7 @@ TemplateToolbar::TemplateToolbar(QWidget* parent) : QWidget(parent) {
     width_spin_->setObjectName("fnoToolbarSpin");
     width_spin_->setRange(1, 10);
     width_spin_->setValue(1);
-    width_spin_->setFixedWidth(50);
+    width_spin_->setFixedWidth(fincept::ui::scaled_px(50));
     lay->addWidget(width_spin_);
 
     shift_label_ = new QLabel(tr("S:"), this);
@@ -60,7 +60,7 @@ TemplateToolbar::TemplateToolbar(QWidget* parent) : QWidget(parent) {
     shift_spin_->setObjectName("fnoToolbarSpin");
     shift_spin_->setRange(-20, 20);
     shift_spin_->setValue(0);
-    shift_spin_->setFixedWidth(50);
+    shift_spin_->setFixedWidth(fincept::ui::scaled_px(50));
     lay->addWidget(shift_spin_);
 
     lots_label_ = new QLabel(tr("L:"), this);
@@ -70,7 +70,7 @@ TemplateToolbar::TemplateToolbar(QWidget* parent) : QWidget(parent) {
     lots_spin_->setObjectName("fnoToolbarSpin");
     lots_spin_->setRange(1, 100);
     lots_spin_->setValue(1);
-    lots_spin_->setFixedWidth(50);
+    lots_spin_->setFixedWidth(fincept::ui::scaled_px(50));
     lay->addWidget(lots_spin_);
 
     lay->addStretch(1);
@@ -88,16 +88,16 @@ TemplateToolbar::TemplateToolbar(QWidget* parent) : QWidget(parent) {
     lay->addWidget(use_btn_);
 
     setStyleSheet(QString("#fnoTemplateToolbar { background:%1; border-bottom:1px solid %2; }"
-                          "#fnoToolbarLabel { color:%3; font-size:9px; font-weight:700; "
+                          "#fnoToolbarLabel { color:%3; font-size:" + fincept::ui::fs(9) + "; font-weight:700; "
                           "  letter-spacing:0.6px; background:transparent; }"
                           "#fnoToolbarCombo { background:%4; color:%5; border:1px solid %2; "
-                          "  padding:1px 4px; font-size:11px; min-width:200px; }"
+                          "  padding:1px " + fincept::ui::pxs(4) + "; font-size:" + fincept::ui::fs(11) + "; min-width:" + fincept::ui::pxs(200) + "; }"
                           "#fnoToolbarCombo QAbstractItemView { background:%4; color:%5; "
                           "  border:1px solid %2; selection-background-color:%6; }"
                           "#fnoToolbarSpin { background:%4; color:%5; border:1px solid %2; "
-                          "  padding:1px 4px; font-size:11px; }"
+                          "  padding:1px " + fincept::ui::pxs(4) + "; font-size:" + fincept::ui::fs(11) + "; }"
                           "#fnoToolbarAccentBtn { background:%1; color:%7; border:1px solid %2; "
-                          "  padding:2px 10px; font-size:10px; font-weight:700; }"
+                          "  padding:2px " + fincept::ui::pxs(10) + "; font-size:" + fincept::ui::fs(10) + "; font-weight:700; }"
                           "#fnoToolbarAccentBtn:hover { background:%6; color:%5; }")
                       .arg(colors::BG_RAISED(),      // %1
                            colors::BORDER_DIM(),     // %2

@@ -3,6 +3,7 @@
 #include "core/config/ProfileManager.h"
 
 #include <QSettings>
+#include "ui/theme/Theme.h"
 
 namespace fincept {
 
@@ -65,17 +66,17 @@ QColor SymbolGroupRegistry::default_color(SymbolGroup g) {
     // four new defaults. All chosen for readability against dark backgrounds.
     switch (g) {
         case SymbolGroup::A:
-            return QColor("#d97706"); // amber
+            return QColor(fincept::ui::colors::AMBER()); // amber
         case SymbolGroup::B:
-            return QColor("#0891b2"); // cyan
+            return QColor(fincept::ui::colors::CYAN()); // cyan
         case SymbolGroup::C:
             return QColor("#c026d3"); // magenta
         case SymbolGroup::D:
-            return QColor("#16a34a"); // green
+            return QColor(fincept::ui::colors::POSITIVE()); // green
         case SymbolGroup::E:
             return QColor("#7c3aed"); // purple
         case SymbolGroup::F:
-            return QColor("#dc2626"); // red
+            return QColor(fincept::ui::colors::NEGATIVE()); // red
         case SymbolGroup::G:
             return QColor("#eab308"); // yellow
         case SymbolGroup::H:

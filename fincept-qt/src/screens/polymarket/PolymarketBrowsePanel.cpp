@@ -23,7 +23,7 @@ PolymarketBrowsePanel::PolymarketBrowsePanel(QWidget* parent) : QWidget(parent) 
 
     // ── Header bar ───────────────────────────────────────────────────────
     auto* header_bar = new QWidget(this);
-    header_bar->setFixedHeight(30);
+    header_bar->setFixedHeight(fincept::ui::scaled_px(30));
     header_bar->setStyleSheet(
         QString("background: %1; border-bottom: 1px solid %2;").arg(colors::BG_RAISED(), colors::BORDER_DIM()));
     auto* hbl = new QHBoxLayout(header_bar);
@@ -31,7 +31,7 @@ PolymarketBrowsePanel::PolymarketBrowsePanel(QWidget* parent) : QWidget(parent) 
     hbl->setSpacing(6);
 
     header_ = new QLabel(tr("MARKETS"));
-    header_->setStyleSheet(QString("color: %1; font-size: 9px; font-weight: 700; letter-spacing: 0.8px; "
+    header_->setStyleSheet(QString("color: %1; font-size:" + fincept::ui::fs(9) + "; font-weight: 700; letter-spacing: 0.8px; "
                                    "background: transparent;")
                                .arg(colors::TEXT_SECONDARY()));
     hbl->addWidget(header_);
@@ -53,12 +53,12 @@ PolymarketBrowsePanel::PolymarketBrowsePanel(QWidget* parent) : QWidget(parent) 
                                       "QListView::item { border: none; }"
                                       "QScrollBar:vertical {"
                                       "  background: %2;"
-                                      "  width: 4px;"
+                                      "  width:" + fincept::ui::pxs(4) + ";"
                                       "  border: none;"
                                       "}"
                                       "QScrollBar::handle:vertical {"
                                       "  background: %3;"
-                                      "  min-height: 20px;"
+                                      "  min-height:" + fincept::ui::pxs(20) + ";"
                                       "}"
                                       "QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical { height: 0; }")
                                   .arg(colors::BG_BASE(), colors::BG_SURFACE(), colors::BORDER_BRIGHT()));
@@ -71,7 +71,7 @@ PolymarketBrowsePanel::PolymarketBrowsePanel(QWidget* parent) : QWidget(parent) 
 
     // ── Pagination bar ────────────────────────────────────────────────────
     auto* page_bar = new QWidget(this);
-    page_bar->setFixedHeight(32);
+    page_bar->setFixedHeight(fincept::ui::scaled_px(32));
     page_bar->setStyleSheet(
         QString("background: %1; border-top: 1px solid %2;").arg(colors::BG_RAISED(), colors::BORDER_DIM()));
 
@@ -83,8 +83,8 @@ PolymarketBrowsePanel::PolymarketBrowsePanel(QWidget* parent) : QWidget(parent) 
                                         "  background: transparent;"
                                         "  color: %1;"
                                         "  border: 1px solid %2;"
-                                        "  padding: 3px 12px;"
-                                        "  font-size: 9px;"
+                                        "  padding:3px " + fincept::ui::pxs(12) + ";"
+                                        "  font-size:" + fincept::ui::fs(9) + ";"
                                         "  font-weight: 700;"
                                         "}"
                                         "QPushButton:hover { color: %3; border-color: %4; }"
@@ -94,7 +94,7 @@ PolymarketBrowsePanel::PolymarketBrowsePanel(QWidget* parent) : QWidget(parent) 
 
     prev_btn_ = new QPushButton("◀");
     prev_btn_->setStyleSheet(nav_btn_css);
-    prev_btn_->setFixedSize(30, 22);
+    prev_btn_->setFixedSize(fincept::ui::scaled_px(30), fincept::ui::scaled_px(22));
     prev_btn_->setCursor(Qt::PointingHandCursor);
     prev_btn_->setToolTip(tr("Previous page"));
     prev_btn_->setAccessibleName(tr("Previous page"));
@@ -102,12 +102,12 @@ PolymarketBrowsePanel::PolymarketBrowsePanel(QWidget* parent) : QWidget(parent) 
 
     page_label_ = new QLabel("1 / 1");
     page_label_->setStyleSheet(
-        QString("color: %1; font-size: 9px; background: transparent; min-width: 40px;").arg(colors::TEXT_SECONDARY()));
+        QString("color: %1; font-size:" + fincept::ui::fs(9) + "; background: transparent; min-width:" + fincept::ui::pxs(40) + ";").arg(colors::TEXT_SECONDARY()));
     page_label_->setAlignment(Qt::AlignCenter);
 
     next_btn_ = new QPushButton("▶");
     next_btn_->setStyleSheet(nav_btn_css);
-    next_btn_->setFixedSize(30, 22);
+    next_btn_->setFixedSize(fincept::ui::scaled_px(30), fincept::ui::scaled_px(22));
     next_btn_->setCursor(Qt::PointingHandCursor);
     next_btn_->setToolTip(tr("Next page"));
     next_btn_->setAccessibleName(tr("Next page"));

@@ -85,6 +85,44 @@ inline constexpr ColorToken ROW_ALT{&ThemeTokens::row_alt};
 
 } // namespace colors
 
+/// Scale a design-time font size against the user's chosen base size.
+///
+/// Qt Style Sheets accept only `pt` and `px` for font-size — `em` is
+/// explicitly unsupported — so a stylesheet written as `font-size: 9px`
+/// stays 9px forever no matter what the user picks in Settings. Widgets
+/// that hardcoded a size were therefore microscopic at a 20px base while
+/// widgets that set no size at all inherited the app font correctly.
+///
+/// `design_px` is the value as authored against the 14px reference base,
+/// so relative hierarchy is preserved: a 9px caption stays proportionally
+/// smaller than 22px display text, both just grow together. Returns the
+/// complete QSS value including the unit, e.g. `"13px"`.
+///
+/// Floored at 7px so nothing becomes unreadable at the smallest settings.
+QString scaled_font_size(int design_px);
+
+/// Shorthand for scaled_font_size — kept terse because it appears inline
+/// in stylesheet string concatenations throughout the widgets.
+inline QString fs(int design_px) { return scaled_font_size(design_px); }
+
+/// Rescale every `font-size: Npx` inside an existing stylesheet string.
+///
+/// For QSS held in raw string literals (R"(...)"), where splicing a runtime
+/// value into the literal is not possible. Wrap the whole sheet instead:
+///   setStyleSheet(scale_qss_font_sizes(R"( ... )"));
+/// Sizes are interpreted against the same 14px reference as fs().
+QString scale_qss_font_sizes(const QString& qss);
+
+/// Scale a design-time *dimension* (width, height, padding) the same way.
+/// Use for chrome that must grow with the text it wraps. Do not use for
+/// hairlines or icon boxes, which should stay at their literal pixel size.
+/// Prefer deleting a fixed size outright when the widget can size itself.
+int scaled_px(int design_px);
+
+/// scaled_px as a QSS length, e.g. "24px". For splicing box metrics into
+/// stylesheet literals the way fs() does for font sizes.
+inline QString pxs(int design_px) { return QString::number(scaled_px(design_px)) + QStringLiteral("px"); }
+
 /// Fonts — read from active theme tokens.
 namespace fonts {
 
@@ -97,20 +135,31 @@ struct FontFamilyToken {
 inline constexpr FontFamilyToken DATA_FAMILY{};
 inline constexpr FontFamilyToken UI_FAMILY{};
 
-constexpr int TITLE = 20;
-constexpr int HEADER = 16;
-constexpr int BODY = 16;
-constexpr int DATA = 14;
-constexpr int SMALL = 13;
-constexpr int TINY = 12;
 
 /// Runtime font size relative to the user-configured base size.
-/// offset=0 → base (e.g. 14px), offset=-2 → 12px, offset=+2 → 16px.
-/// Minimum clamped to 7px.
+/// offset=0 → base, offset=-2 → base-2, offset=+2 → base+2. Min 7px.
+///
+/// Reads ThemeManager::font_size_px() — the size the user actually chose in
+/// Settings → Appearance. It previously read tokens().font_size_base, which is
+/// a fixed 14 baked into every ThemeTokens struct, so every caller of this
+/// helper (and of the size constants below) rendered at 14px no matter what
+/// the Font Size setting said. That is why whole screens stayed microscopic
+/// while the widgets that set no size at all scaled correctly.
 inline int font_px(int offset = 0) {
-    int v = ThemeManager::instance().tokens().font_size_base + offset;
+    int v = ThemeManager::instance().font_size_px() + offset;
     return v < 7 ? 7 : v;
 }
+
+/// Named steps on the type scale, expressed as offsets from the user's base
+/// size rather than fixed pixel counts. They were constexpr ints (20/16/16/
+/// 14/13/12) measured against a 14px base, which pinned roughly 350 call
+/// sites to that base regardless of the Font Size setting.
+inline int TITLE() { return font_px(+6); }
+inline int HEADER() { return font_px(+2); }
+inline int BODY() { return font_px(+2); }
+inline int DATA() { return font_px(0); }
+inline int SMALL() { return font_px(-1); }
+inline int TINY() { return font_px(-2); }
 
 } // namespace fonts
 

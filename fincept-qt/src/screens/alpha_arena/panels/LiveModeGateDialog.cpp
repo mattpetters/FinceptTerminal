@@ -3,6 +3,7 @@
 #include "core/logging/Logger.h"
 #include "services/alpha_arena/ArenaStore.h"
 #include "storage/secure/SecureStorage.h"
+#include "ui/theme/Theme.h"
 
 #include <QDateTime>
 #include <QHBoxLayout>
@@ -24,7 +25,7 @@ LiveModeGateDialog::LiveModeGateDialog(const QString& competition_id, QWidget* p
     : QDialog(parent), competition_id_(competition_id) {
     setWindowTitle(tr("Alpha Arena — Live Mode"));
     setModal(true);
-    setMinimumWidth(560);
+    setMinimumWidth(fincept::ui::scaled_px(560));
 
     auto* root = new QVBoxLayout(this);
     root->setContentsMargins(20, 20, 20, 20);
@@ -70,7 +71,7 @@ LiveModeGateDialog::LiveModeGateDialog(const QString& competition_id, QWidget* p
     cancel_btn_ = new QPushButton(tr("Cancel"));
     confirm_btn_ = new QPushButton(tr("ENABLE LIVE MODE"));
     confirm_btn_->setEnabled(false);
-    confirm_btn_->setStyleSheet("background:#C72020;color:#fff;font-weight:700;padding:6px 14px;");
+    confirm_btn_->setStyleSheet("background:#C72020;color:#fff;font-weight:700;padding:" + fincept::ui::pxs(6) + " " + fincept::ui::pxs(14) + ";");
     btn_row->addWidget(cancel_btn_);
     btn_row->addWidget(confirm_btn_);
     root->addLayout(btn_row);

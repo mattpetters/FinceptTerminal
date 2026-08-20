@@ -63,11 +63,11 @@ QWidget* QuantModulePanel::build_statsmodels_panel() {
                                  bool walk = false) -> QPushButton* {
         auto* btn = new QPushButton(tr("LOAD SAMPLE"), parent);
         btn->setCursor(Qt::PointingHandCursor);
-        btn->setFixedHeight(22);
+        btn->setFixedHeight(fincept::ui::scaled_px(22));
         btn->setToolTip(tip);
         btn->setStyleSheet(
             QString("QPushButton { color:%1; background:transparent; border:1px solid %2;"
-                    "padding:0 8px; font-size:9px; font-weight:700; letter-spacing:0.5px; border-radius:2px; }"
+                    "padding:0 8px; font-size:" + fincept::ui::fs(9) + "; font-weight:700; letter-spacing:0.5px; border-radius:2px; }"
                     "QPushButton:hover { color:%3; border-color:%3; background:rgba(255,255,255,0.04); }")
                 .arg(ui::colors::TEXT_TERTIARY(), ui::colors::BORDER_DIM(), module_.color.name()));
         QPointer<QLineEdit> guard(edit);
@@ -341,7 +341,7 @@ QWidget* QuantModulePanel::build_statsmodels_panel() {
     auto* gc_hint = new QLabel(
         tr("H₀: x does NOT Granger-cause y. p < 0.05 ⇒ x carries predictive information about y at that lag."), gc);
     gc_hint->setWordWrap(true);
-    gc_hint->setStyleSheet(QString("color:%1; font-size:10px;").arg(ui::colors::TEXT_TERTIARY()));
+    gc_hint->setStyleSheet(QString("color:%1; font-size:" + fincept::ui::fs(10) + ";").arg(ui::colors::TEXT_TERTIARY()));
     gcl->addWidget(gc_hint);
 
     auto* gc_run = make_run_button(tr("TEST GRANGER CAUSALITY"), gc);
@@ -466,8 +466,8 @@ void QuantModulePanel::display_statsmodels_result(const QString& command, const 
             names << v.toString();
         auto* lbl = new QLabel(tr("Operations: %1").arg(names.join(", ")));
         lbl->setWordWrap(true);
-        lbl->setStyleSheet(QString("color:%1; font-size:10px; font-family:'Courier New';"
-                                   "padding:8px 10px; background:%2; border:1px solid %3;")
+        lbl->setStyleSheet(QString("color:%1; font-size:" + fincept::ui::fs(10) + "; font-family:'Courier New';"
+                                   "padding:" + fincept::ui::pxs(8) + " " + fincept::ui::pxs(10) + "; background:%2; border:1px solid %3;")
                                .arg(ui::colors::TEXT_SECONDARY(), ui::colors::BG_SURFACE(), ui::colors::BORDER_DIM()));
         results_layout_->addWidget(lbl);
         status_label_->setText(tr("Statsmodels backend ready"));
@@ -487,8 +487,8 @@ void QuantModulePanel::display_statsmodels_result(const QString& command, const 
                                    .arg(d.value("n_observations").toInt())
                                    .arg(d.value("n_features").toInt())
                                    .arg(d.value("has_constant").toBool() ? tr("  +  CONSTANT") : QString()));
-        hdr->setStyleSheet(QString("color:%1; font-size:11px; font-family:'Courier New'; font-weight:700;"
-                                   "padding:8px 10px; background:%2; border:1px solid %3;")
+        hdr->setStyleSheet(QString("color:%1; font-size:" + fincept::ui::fs(11) + "; font-family:'Courier New'; font-weight:700;"
+                                   "padding:" + fincept::ui::pxs(8) + " " + fincept::ui::pxs(10) + "; background:%2; border:1px solid %3;")
                                .arg(ui::colors::TEXT_PRIMARY(), ui::colors::BG_SURFACE(), ui::colors::BORDER_DIM()));
         results_layout_->addWidget(hdr);
 
@@ -555,7 +555,7 @@ void QuantModulePanel::display_statsmodels_result(const QString& command, const 
                         c.value("significant_5pct").toBool() ? ui::colors::POSITIVE() : ui::colors::TEXT_TERTIARY());
                 add_num(5, c.value("ci_lower").toDouble(), 4);
                 add_num(6, c.value("ci_upper").toDouble(), 4);
-                table->setRowHeight(i, 24);
+                table->setRowHeight(i, fincept::ui::scaled_px(24));
             }
             results_layout_->addWidget(table);
         }
@@ -590,8 +590,8 @@ void QuantModulePanel::display_statsmodels_result(const QString& command, const 
                                    .arg(q)
                                    .arg(horizon)
                                    .arg(d.value("n_observations").toInt()));
-        hdr->setStyleSheet(QString("color:%1; font-size:11px; font-family:'Courier New'; font-weight:700;"
-                                   "padding:8px 10px; background:%2; border:1px solid %3;")
+        hdr->setStyleSheet(QString("color:%1; font-size:" + fincept::ui::fs(11) + "; font-family:'Courier New'; font-weight:700;"
+                                   "padding:" + fincept::ui::pxs(8) + " " + fincept::ui::pxs(10) + "; background:%2; border:1px solid %3;")
                                .arg(ui::colors::TEXT_PRIMARY(), ui::colors::BG_SURFACE(), ui::colors::BORDER_DIM()));
         results_layout_->addWidget(hdr);
 
@@ -650,7 +650,7 @@ void QuantModulePanel::display_statsmodels_result(const QString& command, const 
                 up->setForeground(QColor(ui::colors::POSITIVE()));
                 up->setTextAlignment(Qt::AlignRight | Qt::AlignVCenter);
                 table->setItem(i, 3, up);
-                table->setRowHeight(i, 22);
+                table->setRowHeight(i, fincept::ui::scaled_px(22));
             }
             results_layout_->addWidget(table);
         }
@@ -672,8 +672,8 @@ void QuantModulePanel::display_statsmodels_result(const QString& command, const 
 
         auto* hdr = new QLabel(tr("VERDICT:  %1   |   DIFFERENCING d = %2").arg(verdict).arg(d_ord));
         const bool stationary = verdict.contains("STATIONARY") && !verdict.contains("NON-");
-        hdr->setStyleSheet(QString("color:%1; font-size:11px; font-family:'Courier New'; font-weight:700;"
-                                   "padding:8px 10px; background:%2; border-left:3px solid %3;")
+        hdr->setStyleSheet(QString("color:%1; font-size:" + fincept::ui::fs(11) + "; font-family:'Courier New'; font-weight:700;"
+                                   "padding:" + fincept::ui::pxs(8) + " " + fincept::ui::pxs(10) + "; background:%2; border-left:3px solid %3;")
                                .arg(ui::colors::TEXT_PRIMARY(), ui::colors::BG_SURFACE(),
                                     stationary ? ui::colors::POSITIVE() : ui::colors::NEGATIVE()));
         results_layout_->addWidget(hdr);
@@ -683,7 +683,7 @@ void QuantModulePanel::display_statsmodels_result(const QString& command, const 
 
         // ADF row
         auto* adf_lbl = new QLabel(tr("ADF (H₀: unit root → non-stationary)"));
-        adf_lbl->setStyleSheet(QString("color:%1; font-size:10px; font-weight:700; padding:4px 0 0 2px;")
+        adf_lbl->setStyleSheet(QString("color:%1; font-size:" + fincept::ui::fs(10) + "; font-weight:700; padding:" + fincept::ui::pxs(4) + " 0 0 2px;")
                                    .arg(ui::colors::TEXT_TERTIARY()));
         results_layout_->addWidget(adf_lbl);
         QList<QWidget*> adf_row = {
@@ -706,7 +706,7 @@ void QuantModulePanel::display_statsmodels_result(const QString& command, const 
 
         // KPSS row
         auto* kpss_lbl = new QLabel(tr("KPSS (H₀: stationary)"));
-        kpss_lbl->setStyleSheet(QString("color:%1; font-size:10px; font-weight:700; padding:4px 0 0 2px;")
+        kpss_lbl->setStyleSheet(QString("color:%1; font-size:" + fincept::ui::fs(10) + "; font-weight:700; padding:" + fincept::ui::pxs(4) + " 0 0 2px;")
                                     .arg(ui::colors::TEXT_TERTIARY()));
         results_layout_->addWidget(kpss_lbl);
         QList<QWidget*> kp_row = {
@@ -742,8 +742,8 @@ void QuantModulePanel::display_statsmodels_result(const QString& command, const 
                                    .arg(band, 0, 'f', 4)
                                    .arg(p_sug)
                                    .arg(q_sug));
-        hdr->setStyleSheet(QString("color:%1; font-size:11px; font-family:'Courier New'; font-weight:700;"
-                                   "padding:8px 10px; background:%2; border-left:3px solid %3;")
+        hdr->setStyleSheet(QString("color:%1; font-size:" + fincept::ui::fs(11) + "; font-family:'Courier New'; font-weight:700;"
+                                   "padding:" + fincept::ui::pxs(8) + " " + fincept::ui::pxs(10) + "; background:%2; border-left:3px solid %3;")
                                .arg(ui::colors::TEXT_PRIMARY(), ui::colors::BG_SURFACE(), accent));
         results_layout_->addWidget(hdr);
 
@@ -781,7 +781,7 @@ void QuantModulePanel::display_statsmodels_result(const QString& command, const 
                     QColor(o.value("pacf_significant").toBool() ? ui::colors::POSITIVE() : ui::colors::TEXT_PRIMARY()));
                 table->setItem(i, 3, p);
                 table->setItem(i, 4, new QTableWidgetItem(o.value("pacf_significant").toBool() ? "✓" : "—"));
-                table->setRowHeight(i, 22);
+                table->setRowHeight(i, fincept::ui::scaled_px(22));
             }
             results_layout_->addWidget(table);
         }
@@ -798,8 +798,8 @@ void QuantModulePanel::display_statsmodels_result(const QString& command, const 
                                    .arg(d.value("max_lag").toInt())
                                    .arg(d.value("interpretation").toString()));
         hdr->setWordWrap(true);
-        hdr->setStyleSheet(QString("color:%1; font-size:11px; font-family:'Courier New'; font-weight:700;"
-                                   "padding:8px 10px; background:%2; border-left:3px solid %3;")
+        hdr->setStyleSheet(QString("color:%1; font-size:" + fincept::ui::fs(11) + "; font-family:'Courier New'; font-weight:700;"
+                                   "padding:" + fincept::ui::pxs(8) + " " + fincept::ui::pxs(10) + "; background:%2; border-left:3px solid %3;")
                                .arg(ui::colors::TEXT_PRIMARY(), ui::colors::BG_SURFACE(),
                                     any_causal ? ui::colors::POSITIVE() : ui::colors::TEXT_TERTIARY()));
         results_layout_->addWidget(hdr);
@@ -852,7 +852,7 @@ void QuantModulePanel::display_statsmodels_result(const QString& command, const 
                 yn->setForeground(QColor(causal ? ui::colors::POSITIVE() : ui::colors::TEXT_TERTIARY()));
                 yn->setTextAlignment(Qt::AlignCenter);
                 table->setItem(i, 5, yn);
-                table->setRowHeight(i, 24);
+                table->setRowHeight(i, fincept::ui::scaled_px(24));
             }
             results_layout_->addWidget(table);
         }
@@ -902,7 +902,7 @@ void QuantModulePanel::display_statsmodels_result(const QString& command, const 
 
         // Normality
         auto* nh = new QLabel(tr("NORMALITY  (H₀: data is normally distributed; p > 0.05 ⇒ cannot reject normal)"));
-        nh->setStyleSheet(QString("color:%1; font-size:10px; font-weight:700; padding:4px 0 0 2px;")
+        nh->setStyleSheet(QString("color:%1; font-size:" + fincept::ui::fs(10) + "; font-weight:700; padding:" + fincept::ui::pxs(4) + " 0 0 2px;")
                               .arg(ui::colors::TEXT_TERTIARY()));
         results_layout_->addWidget(nh);
 

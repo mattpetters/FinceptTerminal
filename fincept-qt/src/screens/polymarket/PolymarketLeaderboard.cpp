@@ -27,13 +27,13 @@ PolymarketLeaderboard::PolymarketLeaderboard(QWidget* parent) : QWidget(parent) 
     vl->setSpacing(0);
 
     auto* header_bar = new QWidget;
-    header_bar->setFixedHeight(30);
+    header_bar->setFixedHeight(fincept::ui::scaled_px(30));
     header_bar->setStyleSheet(
         QString("background: %1; border-bottom: 1px solid %2;").arg(colors::BG_RAISED(), colors::BORDER_DIM()));
     auto* hbl = new QHBoxLayout(header_bar);
     hbl->setContentsMargins(12, 0, 8, 0);
     header_ = new QLabel(tr("LEADERBOARD"));
-    header_->setStyleSheet(QString("color: %1; font-size: 9px; font-weight: 700; letter-spacing: 0.8px; "
+    header_->setStyleSheet(QString("color: %1; font-size:" + fincept::ui::fs(9) + "; font-weight: 700; letter-spacing: 0.8px; "
                                    "background: transparent;")
                                .arg(colors::TEXT_SECONDARY()));
     hbl->addWidget(header_);
@@ -49,14 +49,14 @@ PolymarketLeaderboard::PolymarketLeaderboard(QWidget* parent) : QWidget(parent) 
     table_->setEditTriggers(QAbstractItemView::NoEditTriggers);
     table_->setSelectionBehavior(QAbstractItemView::SelectRows);
     table_->setShowGrid(false);
-    table_->setStyleSheet(QString("QTableWidget { background: %1; color: %2; border: none; font-size: 10px; }"
-                                  "QTableWidget::item { padding: 3px 8px; border-bottom: 1px solid %3; }"
+    table_->setStyleSheet(QString("QTableWidget { background: %1; color: %2; border: none; font-size:" + fincept::ui::fs(10) + "; }"
+                                  "QTableWidget::item { padding:3px " + fincept::ui::pxs(8) + "; border-bottom: 1px solid %3; }"
                                   "QTableWidget::item:selected { background: %4; color: %2; }"
                                   "QHeaderView::section { background: %5; color: %6; border: none;"
-                                  "  border-bottom: 1px solid %3; padding: 5px 8px;"
-                                  "  font-size: 8px; font-weight: 700; letter-spacing: 0.5px; }"
-                                  "QScrollBar:vertical { background: %1; width: 4px; border: none; }"
-                                  "QScrollBar::handle:vertical { background: %3; min-height: 20px; }"
+                                  "  border-bottom: 1px solid %3; padding:" + fincept::ui::pxs(5) + " " + fincept::ui::pxs(8) + ";"
+                                  "  font-size:" + fincept::ui::fs(8) + "; font-weight: 700; letter-spacing: 0.5px; }"
+                                  "QScrollBar:vertical { background: %1; width:" + fincept::ui::pxs(4) + "; border: none; }"
+                                  "QScrollBar::handle:vertical { background: %3; min-height:" + fincept::ui::pxs(20) + "; }"
                                   "QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical { height: 0; }")
                               .arg(colors::BG_BASE(), colors::TEXT_PRIMARY(), colors::BORDER_DIM(), colors::BG_HOVER(),
                                    colors::BG_RAISED(), colors::TEXT_SECONDARY()));

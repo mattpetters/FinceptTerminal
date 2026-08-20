@@ -67,23 +67,23 @@ OrderConfirmDialog::OrderConfirmDialog(const Strategy& strategy, const OptionCha
     setModal(true);
     resize(680, 520);
     setStyleSheet(QString("QDialog { background:%1; }"
-                          "#confirmTitle { color:%2; font-size:13px; font-weight:700; background:transparent; }"
-                          "#confirmSub { color:%3; font-size:10px; background:transparent; }"
-                          "#confirmKey { color:%3; font-size:9px; font-weight:700; letter-spacing:0.4px; "
+                          "#confirmTitle { color:%2; font-size:" + fincept::ui::fs(13) + "; font-weight:700; background:transparent; }"
+                          "#confirmSub { color:%3; font-size:" + fincept::ui::fs(10) + "; background:transparent; }"
+                          "#confirmKey { color:%3; font-size:" + fincept::ui::fs(9) + "; font-weight:700; letter-spacing:0.4px; "
                           "               background:transparent; }"
-                          "#confirmValue { color:%2; font-size:13px; font-weight:700; background:transparent; }"
-                          "#confirmValuePos { color:%4; font-size:13px; font-weight:700; background:transparent; }"
-                          "#confirmValueNeg { color:%5; font-size:13px; font-weight:700; background:transparent; }"
-                          "QPushButton#confirmPlace { background:%4; color:%1; border:none; padding:7px 18px; "
-                          "                          font-size:11px; font-weight:700; letter-spacing:0.4px; }"
+                          "#confirmValue { color:%2; font-size:" + fincept::ui::fs(13) + "; font-weight:700; background:transparent; }"
+                          "#confirmValuePos { color:%4; font-size:" + fincept::ui::fs(13) + "; font-weight:700; background:transparent; }"
+                          "#confirmValueNeg { color:%5; font-size:" + fincept::ui::fs(13) + "; font-weight:700; background:transparent; }"
+                          "QPushButton#confirmPlace { background:%4; color:%1; border:none; padding:" + fincept::ui::pxs(7) + " " + fincept::ui::pxs(18) + "; "
+                          "                          font-size:" + fincept::ui::fs(11) + "; font-weight:700; letter-spacing:0.4px; }"
                           "QPushButton#confirmPlace:hover { background:%2; }"
                           "QPushButton#confirmCancel { background:%6; color:%2; border:1px solid %7; "
-                          "                            padding:7px 14px; font-size:11px; font-weight:700; }"
+                          "                            padding:" + fincept::ui::pxs(7) + " " + fincept::ui::pxs(14) + "; font-size:" + fincept::ui::fs(11) + "; font-weight:700; }"
                           "QPushButton#confirmCancel:hover { background:%8; }"
                           "QTableWidget { background:%1; color:%2; border:1px solid %7; gridline-color:%7; }"
                           "QHeaderView::section { background:%6; color:%3; border:none; "
-                          "                       border-bottom:1px solid %7; padding:5px 8px; "
-                          "                       font-size:9px; font-weight:700; letter-spacing:0.4px; }")
+                          "                       border-bottom:1px solid %7; padding:" + fincept::ui::pxs(5) + " " + fincept::ui::pxs(8) + "; "
+                          "                       font-size:" + fincept::ui::fs(9) + "; font-weight:700; letter-spacing:0.4px; }")
                       .arg(colors::BG_BASE(),        // %1
                            colors::TEXT_PRIMARY(),   // %2
                            colors::TEXT_SECONDARY(), // %3
@@ -128,7 +128,7 @@ void OrderConfirmDialog::setup_ui(double premium, double max_profit, double max_
     legs_table_->setAccessibleName(tr("Order legs"));
     legs_table_->horizontalHeader()->setSectionResizeMode(QHeaderView::Stretch);
     legs_table_->horizontalHeader()->setSectionResizeMode(0, QHeaderView::ResizeToContents);
-    legs_table_->verticalHeader()->setDefaultSectionSize(24);
+    legs_table_->verticalHeader()->setDefaultSectionSize(fincept::ui::scaled_px(24));
     root->addWidget(legs_table_, 1);
 
     legs_note_ = new QLabel(this);

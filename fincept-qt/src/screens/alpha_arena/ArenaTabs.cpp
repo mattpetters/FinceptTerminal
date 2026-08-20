@@ -2,6 +2,7 @@
 
 #include "services/alpha_arena/ArenaEngine.h"
 #include "services/alpha_arena/ArenaStore.h"
+#include "ui/theme/Theme.h"
 
 #include <QColor>
 #include <QDateTime>
@@ -29,15 +30,15 @@ QTableWidget* make_table(const QStringList& headers) {
     t->setHorizontalHeaderLabels(headers);
     t->horizontalHeader()->setStretchLastSection(true);
     t->verticalHeader()->setVisible(false);
-    t->verticalHeader()->setDefaultSectionSize(20);
+    t->verticalHeader()->setDefaultSectionSize(fincept::ui::scaled_px(20));
     t->setEditTriggers(QAbstractItemView::NoEditTriggers);
     t->setSelectionMode(QAbstractItemView::NoSelection);
     t->setShowGrid(false);
-    t->setStyleSheet("QTableWidget{background:#0D0D0D;border:none;font-size:11px;"
+    t->setStyleSheet("QTableWidget{background:#0D0D0D;border:none;font-size:" + fincept::ui::fs(11) + ";"
                      " font-family:'Consolas','Courier New',monospace;}"
                      "QTableWidget::item{padding:0 4px;border-bottom:1px solid #1C1C1C;}"
                      "QHeaderView::section{background:#141414;color:#777;border:none;"
-                     " border-bottom:1px solid #2A2A2A;padding:1px 4px;font-size:10px;font-weight:700;}");
+                     " border-bottom:1px solid #2A2A2A;padding:1px " + fincept::ui::pxs(4) + ";font-size:" + fincept::ui::fs(10) + ";font-weight:700;}");
     return t;
 }
 
@@ -51,8 +52,8 @@ void fill_row(QTableWidget* t, int r, const QStringList& cells, const QColor& fg
 
 QLabel* micro_header(const QString& text) {
     auto* l = new QLabel(text);
-    l->setFixedHeight(18);
-    l->setStyleSheet("background:#141414;color:#777;font-size:10px;font-weight:700;"
+    l->setFixedHeight(fincept::ui::scaled_px(18));
+    l->setStyleSheet("background:#141414;color:#777;font-size:" + fincept::ui::fs(10) + ";font-weight:700;"
                      "padding:0 6px;border-bottom:1px solid #2A2A2A;");
     return l;
 }
@@ -82,7 +83,7 @@ ArenaPanelGrid::ArenaPanelGrid(QWidget* parent) : QWidget(parent) {
     bh->setContentsMargins(8, 3, 8, 3);
     bh->setSpacing(8);
     auto* tag = new QLabel(tr("⚠ APPROVALS"));
-    tag->setStyleSheet("color:#FFB0B0;font-size:10px;font-weight:800;");
+    tag->setStyleSheet("color:#FFB0B0;font-size:" + fincept::ui::fs(10) + ";font-weight:800;");
     bh->addWidget(tag);
     hitl_row_ = new QHBoxLayout;
     hitl_row_->setSpacing(8);
@@ -93,13 +94,13 @@ ArenaPanelGrid::ArenaPanelGrid(QWidget* parent) : QWidget(parent) {
 
     chat_ = new QTextBrowser;
     chat_->setOpenExternalLinks(false);
-    chat_->setStyleSheet("QTextBrowser{background:#0D0D0D;color:#DDD;border:none;font-size:11px;}");
+    chat_->setStyleSheet("QTextBrowser{background:#0D0D0D;color:#DDD;border:none;font-size:" + fincept::ui::fs(11) + ";}");
     positions_ = make_table({tr("Agent"), tr("Coin"), tr("Side"), tr("Qty"), tr("Entry"), tr("Lev"), tr("uPnL $")});
     trades_ = make_table({tr("Time"), tr("Agent"), tr("Coin"), tr("Action"), tr("Side"), tr("Qty"), tr("Price"),
                           tr("Notional"), tr("Fee"), tr("rPnL"), tr("Status"), tr("Reason")});
     risk_ = make_table({tr("Agent"), tr("Status"), tr("Fails"), tr("Halt reason")});
     audit_ = new QListWidget;
-    audit_->setStyleSheet("QListWidget{background:#0D0D0D;color:#999;border:none;font-size:10px;"
+    audit_->setStyleSheet("QListWidget{background:#0D0D0D;color:#999;border:none;font-size:" + fincept::ui::fs(10) + ";"
                           " font-family:'Consolas','Courier New',monospace;}");
 
     chat_hdr_ = micro_header(tr("MODEL CHAT"));
@@ -201,7 +202,7 @@ void ArenaPanelGrid::refresh_chat() {
             body = QStringLiteral("<span style='color:#E0245E'>[%1] %2</span><br>")
                        .arg(d.status, d.parse_error.toHtmlEscaped());
         }
-        html += QStringLiteral("<div style='margin:6px 0'>"
+        html += QString("<div style='margin:" + fincept::ui::pxs(6) + " 0'>"
                                "<span style='color:%1'>●</span> <b style='color:#EEE'>%2</b>"
                                " <span style='color:#777'>round %3 · %4 · %5ms · %6 tok</span><br>%7</div>")
                     .arg(m.second, m.first.toHtmlEscaped())
@@ -308,14 +309,14 @@ void ArenaPanelGrid::add_hitl(const QString& approval_id, const QString& agent_l
     h->setSpacing(6);
     auto* label = new QLabel(QStringLiteral("%1: %2").arg(agent_label, summary));
     label->setTextFormat(Qt::PlainText); // summary may carry model-derived text
-    label->setStyleSheet("color:#FFD;font-size:11px;");
+    label->setStyleSheet("color:#FFD;font-size:" + fincept::ui::fs(11) + ";");
     h->addWidget(label, 1);
     auto* approve = new QPushButton(tr("✓ APPROVE"));
-    approve->setStyleSheet("background:#0A4A18;color:#9F9;font-size:10px;font-weight:700;"
-                           "border:none;padding:2px 8px;");
+    approve->setStyleSheet("background:#0A4A18;color:#9F9;font-size:" + fincept::ui::fs(10) + ";font-weight:700;"
+                           "border:none;padding:2px " + fincept::ui::pxs(8) + ";");
     auto* reject = new QPushButton(tr("✖ REJECT"));
-    reject->setStyleSheet("background:#4A0A0A;color:#F99;font-size:10px;font-weight:700;"
-                          "border:none;padding:2px 8px;");
+    reject->setStyleSheet("background:#4A0A0A;color:#F99;font-size:" + fincept::ui::fs(10) + ";font-weight:700;"
+                          "border:none;padding:2px " + fincept::ui::pxs(8) + ";");
     for (auto* b : {approve, reject})
         b->setCursor(Qt::PointingHandCursor);
     h->addWidget(approve);

@@ -3,6 +3,7 @@
 #include "core/logging/Logger.h"
 #include "services/prediction/PredictionCredentialStore.h"
 #include "services/prediction/kalshi/KalshiCredentials.h"
+#include "ui/theme/Theme.h"
 
 #include <QCheckBox>
 #include <QComboBox>
@@ -48,7 +49,7 @@ void PredictionAccountDialog::set_test_result(const QString& exchange_id, bool o
     QLabel* target = (exchange_id == QStringLiteral("kalshi")) ? ks_status_ : pm_status_;
     if (!target)
         return;
-    const QString color = ok ? QStringLiteral("#16a34a") : QStringLiteral("#dc2626");
+    const QString color = ok ? fincept::ui::colors::POSITIVE() : fincept::ui::colors::NEGATIVE();
     const QString head = ok ? tr("Connection OK") : tr("Connection failed");
     target->setText(QStringLiteral("<span style='color:%1'>%2%3</span>")
                         .arg(color, head, message.isEmpty() ? QString() : QStringLiteral(" — ") + message.toHtmlEscaped()));
@@ -238,8 +239,8 @@ void PredictionAccountDialog::build_kalshi_tab() {
     ks_private_key_pem_ = new QTextEdit(page);
     ks_private_key_pem_->setPlaceholderText(
         tr("-----BEGIN RSA PRIVATE KEY-----\n…paste PEM contents here…\n-----END RSA PRIVATE KEY-----"));
-    ks_private_key_pem_->setFont(QFont("Courier New", 9));
-    ks_private_key_pem_->setFixedHeight(160);
+    ks_private_key_pem_->setFont(QFont("Courier New", fincept::ui::scaled_px(9)));
+    ks_private_key_pem_->setFixedHeight(fincept::ui::scaled_px(160));
     form->addRow(tr("Private Key (PEM):"), ks_private_key_pem_);
 
     ks_load_pem_btn_ = new QPushButton(tr("Load from file…"), page);

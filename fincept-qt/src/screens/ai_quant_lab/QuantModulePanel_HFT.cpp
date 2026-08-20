@@ -79,18 +79,18 @@ QWidget* QuantModulePanel::build_hft_panel() {
 
     auto* exch_lbl = new QLabel(tr("EXCHANGE"), top_bar);
     exch_lbl->setStyleSheet(
-        QString("color:%1; font-size:9px; font-weight:700; letter-spacing:0.5px;").arg(ui::colors::TEXT_TERTIARY()));
+        QString("color:%1; font-size:" + fincept::ui::fs(9) + "; font-weight:700; letter-spacing:0.5px;").arg(ui::colors::TEXT_TERTIARY()));
     auto* hft_exchange = new QComboBox(top_bar);
     hft_exchange->addItems({"binance", "kraken", "coinbase", "bybit", "okx", "hyperliquid"});
     hft_exchange->setStyleSheet(combo_ss());
-    hft_exchange->setFixedWidth(110);
+    hft_exchange->setFixedWidth(fincept::ui::scaled_px(110));
     combo_inputs_["hft_exchange"] = hft_exchange;
 
     auto* sym_lbl = new QLabel(tr("SYMBOL"), top_bar);
     sym_lbl->setStyleSheet(exch_lbl->styleSheet());
     auto* hft_symbol = new QLineEdit(top_bar);
     hft_symbol->setText("BTC/USDT");
-    hft_symbol->setFixedWidth(100);
+    hft_symbol->setFixedWidth(fincept::ui::scaled_px(100));
     hft_symbol->setStyleSheet(input_ss());
     hft_symbol->setToolTip(tr("e.g. BTC/USDT, ETH/USDT"));
     text_inputs_["hft_symbol"] = hft_symbol;
@@ -100,7 +100,7 @@ QWidget* QuantModulePanel::build_hft_panel() {
     auto* hft_depth = new QComboBox(top_bar);
     hft_depth->addItems({"10", "20", "50", "100"});
     hft_depth->setCurrentIndex(1);
-    hft_depth->setFixedWidth(60);
+    hft_depth->setFixedWidth(fincept::ui::scaled_px(60));
     hft_depth->setStyleSheet(combo_ss());
     combo_inputs_["hft_depth"] = hft_depth;
 
@@ -115,7 +115,7 @@ QWidget* QuantModulePanel::build_hft_panel() {
     // Live latency badge
     auto* latency_lbl = new QLabel(tr("LATENCY —"), top_bar);
     latency_lbl->setObjectName("hftLatency");
-    latency_lbl->setStyleSheet(QString("color:%1; font-size:9px; font-family:'Courier New'; background:transparent;")
+    latency_lbl->setStyleSheet(QString("color:%1; font-size:" + fincept::ui::fs(9) + "; font-family:'Courier New'; background:transparent;")
                                    .arg(ui::colors::TEXT_TERTIARY()));
     top_hl->addWidget(latency_lbl);
     vl->addWidget(top_bar);
@@ -180,12 +180,12 @@ QWidget* QuantModulePanel::build_hft_panel() {
         cvl->setSpacing(2);
         auto* l = new QLabel(label, card);
         l->setStyleSheet(
-            QString("color:%1; font-size:9px; font-weight:700; letter-spacing:0.5px; background:transparent;")
+            QString("color:%1; font-size:" + fincept::ui::fs(9) + "; font-weight:700; letter-spacing:0.5px; background:transparent;")
                 .arg(ui::colors::TEXT_TERTIARY()));
         auto* v = new QLabel("—", card);
         v->setObjectName("hftCardVal");
         v->setStyleSheet(
-            QString("color:%1; font-size:13px; font-weight:700; font-family:'Courier New'; background:transparent;")
+            QString("color:%1; font-size:" + fincept::ui::fs(13) + "; font-weight:700; font-family:'Courier New'; background:transparent;")
                 .arg(ui::colors::TEXT_PRIMARY()));
         cvl->addWidget(l);
         cvl->addWidget(v);
@@ -224,8 +224,8 @@ QWidget* QuantModulePanel::build_hft_panel() {
     bids_vl->setContentsMargins(0, 0, 0, 0);
     bids_vl->setSpacing(0);
     auto* bids_hdr = new QLabel(tr("  BIDS"), bids_frame);
-    bids_hdr->setFixedHeight(24);
-    bids_hdr->setStyleSheet(QString("color:%1; font-size:9px; font-weight:700; letter-spacing:1px;"
+    bids_hdr->setFixedHeight(fincept::ui::scaled_px(24));
+    bids_hdr->setStyleSheet(QString("color:%1; font-size:" + fincept::ui::fs(9) + "; font-weight:700; letter-spacing:1px;"
                                     "background:%2; border-bottom:1px solid %3;")
                                 .arg(ui::colors::POSITIVE(), ui::colors::BG_SURFACE(), ui::colors::BORDER_DIM()));
     auto* bid_table = new QTableWidget(10, 3, bids_frame);
@@ -238,9 +238,9 @@ QWidget* QuantModulePanel::build_hft_panel() {
     bid_table->setShowGrid(false);
     bid_table->setStyleSheet(
         QString("QTableWidget { background:%1; border:none; }"
-                "QHeaderView::section { background:%2; color:%3; font-size:9px; font-weight:700;"
-                "  padding:3px 6px; border:none; border-bottom:1px solid %4; }"
-                "QTableWidget::item { padding:2px 6px; font-family:'Courier New'; font-size:10px; border:none; }")
+                "QHeaderView::section { background:%2; color:%3; font-size:" + fincept::ui::fs(9) + "; font-weight:700;"
+                "  padding:3px " + fincept::ui::pxs(6) + "; border:none; border-bottom:1px solid %4; }"
+                "QTableWidget::item { padding:2px " + fincept::ui::pxs(6) + "; font-family:'Courier New'; font-size:" + fincept::ui::fs(10) + "; border:none; }")
             .arg(ui::colors::BG_RAISED(), ui::colors::BG_SURFACE(), ui::colors::TEXT_TERTIARY(),
                  ui::colors::BORDER_DIM()));
     bids_vl->addWidget(bids_hdr);
@@ -253,8 +253,8 @@ QWidget* QuantModulePanel::build_hft_panel() {
     asks_vl->setContentsMargins(0, 0, 0, 0);
     asks_vl->setSpacing(0);
     auto* asks_hdr = new QLabel(tr("  ASKS"), asks_frame);
-    asks_hdr->setFixedHeight(24);
-    asks_hdr->setStyleSheet(QString("color:%1; font-size:9px; font-weight:700; letter-spacing:1px;"
+    asks_hdr->setFixedHeight(fincept::ui::scaled_px(24));
+    asks_hdr->setStyleSheet(QString("color:%1; font-size:" + fincept::ui::fs(9) + "; font-weight:700; letter-spacing:1px;"
                                     "background:%2; border-bottom:1px solid %3;")
                                 .arg(ui::colors::NEGATIVE(), ui::colors::BG_SURFACE(), ui::colors::BORDER_DIM()));
     auto* ask_table = new QTableWidget(10, 3, asks_frame);
@@ -292,7 +292,7 @@ QWidget* QuantModulePanel::build_hft_panel() {
 
     auto* mm_title = new QLabel(tr("MARKET MAKING  —  Avellaneda-Stoikov Model"), mm_section);
     mm_title->setStyleSheet(
-        QString("color:%1; font-size:10px; font-weight:700; letter-spacing:0.5px; background:transparent;")
+        QString("color:%1; font-size:" + fincept::ui::fs(10) + "; font-weight:700; letter-spacing:0.5px; background:transparent;")
             .arg(accent));
     mm_vl->addWidget(mm_title);
 
@@ -357,7 +357,7 @@ QWidget* QuantModulePanel::build_hft_panel() {
 
     auto* tox_title = new QLabel(tr("TOXIC FLOW DETECTION  —  PIN Score Model"), tox_section);
     tox_title->setStyleSheet(
-        QString("color:%1; font-size:10px; font-weight:700; letter-spacing:0.5px; background:transparent;")
+        QString("color:%1; font-size:" + fincept::ui::fs(10) + "; font-weight:700; letter-spacing:0.5px; background:transparent;")
             .arg(accent));
     tox_vl->addWidget(tox_title);
 
@@ -425,7 +425,7 @@ QWidget* QuantModulePanel::build_hft_panel() {
 
     auto* slip_title = new QLabel(tr("SLIPPAGE ESTIMATOR  —  Real Order Book Walk"), slip_section);
     slip_title->setStyleSheet(
-        QString("color:%1; font-size:10px; font-weight:700; letter-spacing:0.5px; background:transparent;")
+        QString("color:%1; font-size:" + fincept::ui::fs(10) + "; font-weight:700; letter-spacing:0.5px; background:transparent;")
             .arg(accent));
     slip_vl->addWidget(slip_title);
 
@@ -434,7 +434,7 @@ QWidget* QuantModulePanel::build_hft_panel() {
                                  slip_section);
     slip_desc->setWordWrap(true);
     slip_desc->setStyleSheet(
-        QString("color:%1; font-size:10px; background:transparent;").arg(ui::colors::TEXT_SECONDARY()));
+        QString("color:%1; font-size:" + fincept::ui::fs(10) + "; background:transparent;").arg(ui::colors::TEXT_SECONDARY()));
     slip_vl->addWidget(slip_desc);
 
     auto* slip_params = new QHBoxLayout;
@@ -493,12 +493,12 @@ QWidget* QuantModulePanel::build_hft_panel() {
     fills_table->setEditTriggers(QAbstractItemView::NoEditTriggers);
     fills_table->setSelectionMode(QAbstractItemView::NoSelection);
     fills_table->setShowGrid(false);
-    fills_table->setMaximumHeight(160);
+    fills_table->setMaximumHeight(fincept::ui::scaled_px(160));
     fills_table->setStyleSheet(
         QString("QTableWidget { background:%1; border:1px solid %2; }"
-                "QHeaderView::section { background:%3; color:%4; font-size:9px; font-weight:700;"
-                "  padding:3px 6px; border:none; border-bottom:1px solid %2; }"
-                "QTableWidget::item { padding:2px 6px; font-family:'Courier New'; font-size:10px; }")
+                "QHeaderView::section { background:%3; color:%4; font-size:" + fincept::ui::fs(9) + "; font-weight:700;"
+                "  padding:3px " + fincept::ui::pxs(6) + "; border:none; border-bottom:1px solid %2; }"
+                "QTableWidget::item { padding:2px " + fincept::ui::pxs(6) + "; font-family:'Courier New'; font-size:" + fincept::ui::fs(10) + "; }")
             .arg(ui::colors::BG_BASE(), ui::colors::BORDER_DIM(), ui::colors::BG_SURFACE(),
                  ui::colors::TEXT_TERTIARY()));
     slip_vl->addWidget(fills_table);

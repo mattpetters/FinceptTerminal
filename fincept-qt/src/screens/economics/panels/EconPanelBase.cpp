@@ -44,51 +44,51 @@ QString EconPanelBase::panel_style() const {
                    // BACKGROUND colour here (alternate-background-color /
                    // #econTitleBar), so using it would render the label
                    // invisible against its own panel.
-                   "QLabel#econCtrlLabel { color:%9; font-size:9px; font-weight:700;"
+                   "QLabel#econCtrlLabel { color:%9; font-size:" + fincept::ui::fs(9) + "; font-weight:700;"
                    "  background:transparent; }"
                    "#econToolbar { background:%5; border-bottom:1px solid %6; }"
                    "#econFetchBtn { background:%1; color:%7; border:none;"
-                   "  font-size:10px; font-weight:700; padding:4px 14px; }"
+                   "  font-size:" + fincept::ui::fs(10) + "; font-weight:700; padding:" + fincept::ui::pxs(4) + " " + fincept::ui::pxs(14) + "; }"
                    "#econFetchBtn:hover { background:rgba(%2,%3,%4,0.75); }"
                    "#econFetchBtn:disabled { background:%6; color:%8; }"
                    "#econCsvBtn { background:transparent; color:%9; border:1px solid %6;"
-                   "  font-size:10px; font-weight:700; padding:4px 10px; }"
+                   "  font-size:" + fincept::ui::fs(10) + "; font-weight:700; padding:" + fincept::ui::pxs(4) + " " + fincept::ui::pxs(10) + "; }"
                    "#econCsvBtn:hover { color:%10; background:%11; }"
                    "QComboBox, QSpinBox, QDateEdit, QLineEdit {"
                    "  background:%7; color:%10; border:1px solid %6;"
-                   "  font-size:11px; padding:2px 6px; }"
+                   "  font-size:" + fincept::ui::fs(11) + "; padding:2px " + fincept::ui::pxs(6) + "; }"
                    "QComboBox::drop-down, QDateEdit::drop-down { border:none; }"
                    "QComboBox QAbstractItemView { background:%5; color:%10;"
                    "  border:1px solid %6; }"
                    "QTableWidget { background:%7; color:%10; border:none;"
-                   "  gridline-color:%6; font-size:11px; alternate-background-color:%12; }"
-                   "QTableWidget::item { padding:5px 8px; border-bottom:1px solid %6; }"
+                   "  gridline-color:%6; font-size:" + fincept::ui::fs(11) + "; alternate-background-color:%12; }"
+                   "QTableWidget::item { padding:" + fincept::ui::pxs(5) + " " + fincept::ui::pxs(8) + "; border-bottom:1px solid %6; }"
                    "QTableWidget::item:selected { background:rgba(%2,%3,%4,0.1); color:%1; }"
                    "QHeaderView::section { background:%5; color:%9; border:none;"
                    "  border-bottom:2px solid %6; border-right:1px solid %6;"
-                   "  padding:5px 8px; font-size:10px; font-weight:700; letter-spacing:0.5px; }"
+                   "  padding:" + fincept::ui::pxs(5) + " " + fincept::ui::pxs(8) + "; font-size:" + fincept::ui::fs(10) + "; font-weight:700; letter-spacing:0.5px; }"
                    "#econCardsRow  { background:%7; border-bottom:1px solid %6; }"
                    "#econTitleBar  { background:%12; border-bottom:1px solid %6; }"
                    "#econStatCard { background:%12; border:1px solid %6; }"
                    "#econStatCard:hover { border-color:%13; }"
-                   "#econStatLabel { color:%9; font-size:8px; font-weight:700;"
+                   "#econStatLabel { color:%9; font-size:" + fincept::ui::fs(8) + "; font-weight:700;"
                    "  letter-spacing:1px; background:transparent; }"
-                   "#econStatVal  { color:%1;  font-size:15px; font-weight:700; background:transparent; }"
-                   "#econStatPos  { color:%16; font-size:15px; font-weight:700; background:transparent; }"
-                   "#econStatNeg  { color:%15; font-size:15px; font-weight:700; background:transparent; }"
-                   "#econStatSub  { color:%14; font-size:9px;  background:transparent; }"
+                   "#econStatVal  { color:%1;  font-size:" + fincept::ui::fs(15) + "; font-weight:700; background:transparent; }"
+                   "#econStatPos  { color:%16; font-size:" + fincept::ui::fs(15) + "; font-weight:700; background:transparent; }"
+                   "#econStatNeg  { color:%15; font-size:" + fincept::ui::fs(15) + "; font-weight:700; background:transparent; }"
+                   "#econStatSub  { color:%14; font-size:" + fincept::ui::fs(9) + ";  background:transparent; }"
                    "#econEmptyPage { background:%7; }"
-                   "#econEmptyMsg   { color:%9;  font-size:13px; background:transparent; }"
-                   "#econLoadingMsg { color:%1;  font-size:13px; background:transparent; }"
-                   "#econErrMsg     { color:%15; font-size:12px; background:transparent; }"
-                   "#econTitleLbl { color:%10; font-size:11px; font-weight:700;"
+                   "#econEmptyMsg   { color:%9;  font-size:" + fincept::ui::fs(13) + "; background:transparent; }"
+                   "#econLoadingMsg { color:%1;  font-size:" + fincept::ui::fs(13) + "; background:transparent; }"
+                   "#econErrMsg     { color:%15; font-size:" + fincept::ui::fs(12) + "; background:transparent; }"
+                   "#econTitleLbl { color:%10; font-size:" + fincept::ui::fs(11) + "; font-weight:700;"
                    "  background:transparent; }"
-                   "#econRowCount { color:%14; font-size:9px; background:transparent; }"
-                   "QScrollBar:vertical { background:%7; width:5px; }"
-                   "QScrollBar::handle:vertical { background:%6; min-height:20px; }"
+                   "#econRowCount { color:%14; font-size:" + fincept::ui::fs(9) + "; background:transparent; }"
+                   "QScrollBar:vertical { background:%7; width:" + fincept::ui::pxs(5) + "; }"
+                   "QScrollBar::handle:vertical { background:%6; min-height:" + fincept::ui::pxs(20) + "; }"
                    "QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical { height:0; }"
-                   "QScrollBar:horizontal { background:%7; height:5px; }"
-                   "QScrollBar::handle:horizontal { background:%6; min-width:20px; }"
+                   "QScrollBar:horizontal { background:%7; height:" + fincept::ui::pxs(5) + "; }"
+                   "QScrollBar::handle:horizontal { background:%6; min-width:" + fincept::ui::pxs(20) + "; }"
                    "QScrollBar::add-line:horizontal, QScrollBar::sub-line:horizontal { width:0; }")
         .arg(color_) // %1: source accent
         .arg(r)
@@ -122,21 +122,21 @@ QString EconPanelBase::section_hdr_style() {
 
 QString EconPanelBase::section_lbl_style() {
     using namespace ui::colors;
-    return QString("color:%1; font-size:8px; font-weight:700;"
-                   " letter-spacing:1px; background:transparent; padding:4px 10px;")
+    return QString("color:%1; font-size:" + fincept::ui::fs(8) + "; font-weight:700;"
+                   " letter-spacing:1px; background:transparent; padding:" + fincept::ui::pxs(4) + " " + fincept::ui::pxs(10) + ";")
         .arg(TEXT_TERTIARY());
 }
 
 QString EconPanelBase::search_input_style() {
     using namespace ui::colors;
     return QString("background:%1; color:%2; border:none;"
-                   " border-bottom:1px solid %3; padding:4px 10px; font-size:11px;")
+                   " border-bottom:1px solid %3; padding:" + fincept::ui::pxs(4) + " " + fincept::ui::pxs(10) + "; font-size:" + fincept::ui::fs(11) + ";")
         .arg(BG_BASE(), TEXT_PRIMARY(), BORDER_DIM());
 }
 
 QString EconPanelBase::ctrl_label_style() {
     using namespace ui::colors;
-    return QString("color:%1; font-size:9px; font-weight:700; background:transparent;").arg(TEXT_TERTIARY());
+    return QString("color:%1; font-size:" + fincept::ui::fs(9) + "; font-weight:700; background:transparent;").arg(TEXT_TERTIARY());
 }
 
 QString EconPanelBase::list_style() const {
@@ -144,8 +144,8 @@ QString EconPanelBase::list_style() const {
     QColor c(color_);
     QString rgba = QString("%1,%2,%3").arg(c.red()).arg(c.green()).arg(c.blue());
     return QString("QListWidget { background:transparent; border:none; outline:none; }"
-                   "QListWidget::item { color:%1; padding:5px 10px;"
-                   "  border-bottom:1px solid %2; font-size:11px; }"
+                   "QListWidget::item { color:%1; padding:" + fincept::ui::pxs(5) + " " + fincept::ui::pxs(10) + ";"
+                   "  border-bottom:1px solid %2; font-size:" + fincept::ui::fs(11) + "; }"
                    "QListWidget::item:hover { color:%3; background:%4; }"
                    "QListWidget::item:selected { color:%5; background:rgba(%6,0.1);"
                    "  border-left:2px solid %5; font-weight:700; }")
@@ -155,7 +155,7 @@ QString EconPanelBase::list_style() const {
 
 QString EconPanelBase::notice_style() {
     using namespace ui::colors;
-    return QString("color:%1; font-size:9px; background:transparent;").arg(WARNING());
+    return QString("color:%1; font-size:" + fincept::ui::fs(9) + "; background:transparent;").arg(WARNING());
 }
 
 // ── Constructor ───────────────────────────────────────────────────────────────
@@ -178,7 +178,7 @@ void EconPanelBase::build_base_ui(QWidget* container) {
     // Toolbar
     auto* toolbar = new QWidget(this);
     toolbar->setObjectName("econToolbar");
-    toolbar->setFixedHeight(40);
+    toolbar->setFixedHeight(fincept::ui::scaled_px(40));
     auto* thl = new QHBoxLayout(toolbar);
     thl->setContentsMargins(10, 0, 10, 0);
     thl->setSpacing(6);
@@ -232,7 +232,7 @@ void EconPanelBase::build_base_ui(QWidget* container) {
     auto make_card = [&](const QString& label, QLabel*& out, QLabel*& title_out) {
         auto* card = new QWidget(this);
         card->setObjectName("econStatCard");
-        card->setMinimumWidth(90);
+        card->setMinimumWidth(fincept::ui::scaled_px(90));
         auto* vl = new QVBoxLayout(card);
         vl->setContentsMargins(10, 6, 10, 6);
         vl->setSpacing(1);

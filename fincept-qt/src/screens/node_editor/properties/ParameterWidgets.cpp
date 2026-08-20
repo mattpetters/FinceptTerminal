@@ -23,12 +23,12 @@ namespace fincept::workflow {
 
 static QString input_style() {
     return QString("background: %1; color: %2; border: 1px solid %3;"
-                   "font-family: Consolas; font-size: 12px; padding: 4px 6px;")
+                   "font-family: Consolas; font-size:" + fincept::ui::fs(12) + "; padding:" + fincept::ui::pxs(4) + " " + fincept::ui::pxs(6) + ";")
         .arg(ui::colors::BG_HOVER(), ui::colors::TEXT_PRIMARY(), ui::colors::BORDER_MED());
 }
 
 static QString label_style() {
-    return QString("color: %1; font-family: Consolas; font-size: 11px; font-weight: bold;")
+    return QString("color: %1; font-family: Consolas; font-size:" + fincept::ui::fs(11) + "; font-weight: bold;")
         .arg(ui::colors::TEXT_SECONDARY());
 }
 
@@ -64,7 +64,7 @@ QWidget* ParameterWidgetFactory::create(const ParamDef& param, const QJsonValue&
         spin->setValue(current_value.toDouble(param.default_value.toDouble()));
         spin->setStyleSheet(QString("QDoubleSpinBox { %1 }"
                                     "QDoubleSpinBox::up-button, QDoubleSpinBox::down-button {"
-                                    "  background: %2; border: 1px solid %2; width: 14px;"
+                                    "  background: %2; border: 1px solid %2; width:" + fincept::ui::pxs(14) + ";"
                                     "}")
                                 .arg(input_style(), ui::colors::BORDER_MED()));
         layout->addWidget(spin);
@@ -74,9 +74,9 @@ QWidget* ParameterWidgetFactory::create(const ParamDef& param, const QJsonValue&
     } else if (param.type == "boolean") {
         auto* check = new QCheckBox(param.label);
         check->setChecked(current_value.toBool(param.default_value.toBool()));
-        check->setStyleSheet(QString("QCheckBox { color: %1; font-family: Consolas; font-size: 12px; }"
+        check->setStyleSheet(QString("QCheckBox { color: %1; font-family: Consolas; font-size:" + fincept::ui::fs(12) + "; }"
                                      "QCheckBox::indicator {"
-                                     "  width: 14px; height: 14px; background: %2; border: 1px solid %3;"
+                                     "  width:" + fincept::ui::pxs(14) + "; height:" + fincept::ui::pxs(14) + "; background: %2; border: 1px solid %3;"
                                      "}"
                                      "QCheckBox::indicator:checked { background: %4; }")
                                  .arg(ui::colors::TEXT_PRIMARY(), ui::colors::BG_HOVER(), ui::colors::BORDER_MED(),
@@ -94,7 +94,7 @@ QWidget* ParameterWidgetFactory::create(const ParamDef& param, const QJsonValue&
         combo->setCurrentText(current_value.toString(param.default_value.toString()));
         combo->setStyleSheet(QString("QComboBox { %1 }"
                                      "QComboBox::drop-down {"
-                                     "  background: %2; border: 1px solid %2; width: 18px;"
+                                     "  background: %2; border: 1px solid %2; width:" + fincept::ui::pxs(18) + ";"
                                      "}"
                                      "QComboBox QAbstractItemView {"
                                      "  background: %3; color: %4; border: 1px solid %2;"
@@ -120,8 +120,8 @@ QWidget* ParameterWidgetFactory::create(const ParamDef& param, const QJsonValue&
             text_edit->setPlainText(current_value.toString(param.default_value.toString()));
         }
         text_edit->setPlaceholderText(param.placeholder);
-        text_edit->setMinimumHeight(80);
-        text_edit->setMaximumHeight(200);
+        text_edit->setMinimumHeight(fincept::ui::scaled_px(80));
+        text_edit->setMaximumHeight(fincept::ui::scaled_px(200));
         text_edit->setStyleSheet(QString("QPlainTextEdit { %1 }"
                                          "QPlainTextEdit:focus { border: 1px solid %2; }")
                                      .arg(input_style(), ui::colors::AMBER()));
@@ -154,7 +154,7 @@ QWidget* ParameterWidgetFactory::create(const ParamDef& param, const QJsonValue&
         auto* combo = new QComboBox;
         combo->setStyleSheet(QString("QComboBox { %1 }"
                                      "QComboBox::drop-down {"
-                                     "  background: %2; border: 1px solid %2; width: 18px;"
+                                     "  background: %2; border: 1px solid %2; width:" + fincept::ui::pxs(18) + ";"
                                      "}"
                                      "QComboBox QAbstractItemView {"
                                      "  background: %3; color: %4; border: 1px solid %2;"
@@ -203,12 +203,12 @@ QWidget* ParameterWidgetFactory::create(const ParamDef& param, const QJsonValue&
 
         // Import button — opens file dialog, imports into FileManagerService, auto-selects
         auto* import_btn = new QPushButton(QCoreApplication::translate("ParameterWidgetFactory", "+ Import"));
-        import_btn->setFixedHeight(24);
+        import_btn->setFixedHeight(fincept::ui::scaled_px(24));
         import_btn->setToolTip(
             QCoreApplication::translate("ParameterWidgetFactory", "Import a file from your PC into the File Manager"));
         import_btn->setStyleSheet(QString("QPushButton { background: %1; color: %2;"
                                           " border: 1px solid %3; font-family: Consolas;"
-                                          " font-size: 10px; padding: 0 6px; }"
+                                          " font-size:" + fincept::ui::fs(10) + "; padding: 0 6px; }"
                                           "QPushButton:hover { background: %3; }")
                                       .arg(ui::colors::BORDER_MED(), ui::colors::AMBER(), ui::colors::TEXT_DIM()));
         rl->addWidget(import_btn);
@@ -222,7 +222,7 @@ QWidget* ParameterWidgetFactory::create(const ParamDef& param, const QJsonValue&
                                                        "Accepted: %1  •  Or pick an already-imported file above")
                                .arg(allowed_exts.join(", ").toUpper()));
             hint->setStyleSheet(
-                QString("color: %1; font-family: Consolas; font-size: 10px;").arg(ui::colors::TEXT_TERTIARY()));
+                QString("color: %1; font-family: Consolas; font-size:" + fincept::ui::fs(10) + ";").arg(ui::colors::TEXT_TERTIARY()));
             hint->setWordWrap(true);
             layout->addWidget(hint);
         }
@@ -258,14 +258,14 @@ QWidget* ParameterWidgetFactory::create(const ParamDef& param, const QJsonValue&
         auto* combo = new QComboBox;
         combo->setStyleSheet(
             QString("QComboBox { %1 }"
-                    "QComboBox::drop-down { background:%2; border:1px solid %2; width:18px; }"
+                    "QComboBox::drop-down { background:%2; border:1px solid %2; width:" + fincept::ui::pxs(18) + "; }"
                     "QComboBox QAbstractItemView { background:%3; color:%4;"
                     "  border:1px solid %2; selection-background-color:#7c3aed;"
                     "  font-family:Consolas; }")
                 .arg(input_style(), ui::colors::BORDER_MED(), ui::colors::BG_HOVER(), ui::colors::TEXT_PRIMARY()));
 
         // Constrain combo so it never overflows the panel
-        combo->setMaximumWidth(260);
+        combo->setMaximumWidth(fincept::ui::scaled_px(260));
         combo->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Fixed);
 
         auto populate_agents = [combo, current_value]() {
@@ -312,10 +312,10 @@ QWidget* ParameterWidgetFactory::create(const ParamDef& param, const QJsonValue&
         rl->addWidget(combo, 1);
 
         auto* refresh_btn = new QPushButton("↻");
-        refresh_btn->setFixedSize(24, 24);
+        refresh_btn->setFixedSize(fincept::ui::scaled_px(24), fincept::ui::scaled_px(24));
         refresh_btn->setToolTip(QCoreApplication::translate("ParameterWidgetFactory", "Refresh agent list"));
         refresh_btn->setStyleSheet(QString("QPushButton { background:%1; color:#7c3aed;"
-                                           " border:1px solid %1; font-size:13px; }"
+                                           " border:1px solid %1; font-size:" + fincept::ui::fs(13) + "; }"
                                            "QPushButton:hover { background:%2; }")
                                        .arg(ui::colors::BORDER_MED(), ui::colors::TEXT_DIM()));
         rl->addWidget(refresh_btn);
@@ -329,11 +329,11 @@ QWidget* ParameterWidgetFactory::create(const ParamDef& param, const QJsonValue&
     } else if (param.type == "llm_select") {
         // Dropdown populated from LlmProfileRepository
         auto* combo = new QComboBox;
-        combo->setMaximumWidth(260);
+        combo->setMaximumWidth(fincept::ui::scaled_px(260));
         combo->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Fixed);
         combo->setStyleSheet(
             QString("QComboBox { %1 }"
-                    "QComboBox::drop-down { background:%2; border:1px solid %2; width:18px; }"
+                    "QComboBox::drop-down { background:%2; border:1px solid %2; width:" + fincept::ui::pxs(18) + "; }"
                     "QComboBox QAbstractItemView { background:%3; color:%4;"
                     "  border:1px solid %2; selection-background-color:#7c3aed;"
                     "  font-family:Consolas; }")
@@ -355,7 +355,7 @@ QWidget* ParameterWidgetFactory::create(const ParamDef& param, const QJsonValue&
         auto* hint = new QLabel(QCoreApplication::translate(
             "ParameterWidgetFactory", "Leave blank to use the LLM assigned to the agent in Agent Config"));
         hint->setStyleSheet(
-            QString("color:%1; font-family:Consolas; font-size:10px;").arg(ui::colors::TEXT_TERTIARY()));
+            QString("color:%1; font-family:Consolas; font-size:" + fincept::ui::fs(10) + ";").arg(ui::colors::TEXT_TERTIARY()));
         hint->setWordWrap(true);
         layout->addWidget(hint);
 
@@ -371,11 +371,11 @@ QWidget* ParameterWidgetFactory::create(const ParamDef& param, const QJsonValue&
         rl->setSpacing(4);
 
         auto* combo = new QComboBox;
-        combo->setMaximumWidth(260);
+        combo->setMaximumWidth(fincept::ui::scaled_px(260));
         combo->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Fixed);
         combo->setStyleSheet(
             QString("QComboBox { %1 }"
-                    "QComboBox::drop-down { background:%2; border:1px solid %2; width:18px; }"
+                    "QComboBox::drop-down { background:%2; border:1px solid %2; width:" + fincept::ui::pxs(18) + "; }"
                     "QComboBox QAbstractItemView { background:%3; color:%4;"
                     "  border:1px solid %2; selection-background-color:#6366f1;"
                     "  font-family:Consolas; }")
@@ -419,10 +419,10 @@ QWidget* ParameterWidgetFactory::create(const ParamDef& param, const QJsonValue&
         rl->addWidget(combo, 1);
 
         auto* refresh_btn = new QPushButton("↻");
-        refresh_btn->setFixedSize(24, 24);
+        refresh_btn->setFixedSize(fincept::ui::scaled_px(24), fincept::ui::scaled_px(24));
         refresh_btn->setToolTip(QCoreApplication::translate("ParameterWidgetFactory", "Refresh tool list"));
         refresh_btn->setStyleSheet(QString("QPushButton { background:%1; color:#6366f1;"
-                                           " border:1px solid %1; font-size:13px; }"
+                                           " border:1px solid %1; font-size:" + fincept::ui::fs(13) + "; }"
                                            "QPushButton:hover { background:%2; }")
                                        .arg(ui::colors::BORDER_MED(), ui::colors::TEXT_DIM()));
         rl->addWidget(refresh_btn);
@@ -431,7 +431,7 @@ QWidget* ParameterWidgetFactory::create(const ParamDef& param, const QJsonValue&
         auto* hint = new QLabel(QCoreApplication::translate(
             "ParameterWidgetFactory", "All Fincept internal tools. Input JSON flows in as arguments."));
         hint->setStyleSheet(
-            QString("color:%1; font-family:Consolas; font-size:10px;").arg(ui::colors::TEXT_TERTIARY()));
+            QString("color:%1; font-family:Consolas; font-size:" + fincept::ui::fs(10) + ";").arg(ui::colors::TEXT_TERTIARY()));
         hint->setWordWrap(true);
         layout->addWidget(hint);
 
@@ -450,7 +450,7 @@ QWidget* ParameterWidgetFactory::create(const ParamDef& param, const QJsonValue&
 
         auto* combo = new QComboBox;
         combo->setObjectName("datasource_connection_select");
-        combo->setMaximumWidth(260);
+        combo->setMaximumWidth(fincept::ui::scaled_px(260));
         combo->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Fixed);
 
         // Get the connector ID from param placeholder
@@ -504,7 +504,7 @@ QWidget* ParameterWidgetFactory::create(const ParamDef& param, const QJsonValue&
 
         auto* refresh_btn = new QPushButton("↻");
         refresh_btn->setObjectName("datasource_connection_refresh");
-        refresh_btn->setFixedSize(24, 24);
+        refresh_btn->setFixedSize(fincept::ui::scaled_px(24), fincept::ui::scaled_px(24));
         refresh_btn->setToolTip(QCoreApplication::translate("ParameterWidgetFactory", "Refresh connection list"));
         rl->addWidget(refresh_btn);
 

@@ -27,7 +27,7 @@ using namespace fincept::screens::data_mapping_internal;
 QWidget* DataMappingScreen::create_header() {
     auto* bar = new QWidget(this);
     bar->setObjectName("dmHeader");
-    bar->setFixedHeight(42);
+    bar->setFixedHeight(fincept::ui::scaled_px(42));
 
     auto* hl = new QHBoxLayout(bar);
     hl->setContentsMargins(16, 0, 16, 0);
@@ -66,7 +66,7 @@ QWidget* DataMappingScreen::create_header() {
 QWidget* DataMappingScreen::create_step_bar() {
     auto* bar = new QWidget(this);
     bar->setObjectName("dmStepBar");
-    bar->setFixedHeight(32);
+    bar->setFixedHeight(fincept::ui::scaled_px(32));
 
     auto* hl = new QHBoxLayout(bar);
     hl->setContentsMargins(16, 0, 16, 0);
@@ -93,8 +93,8 @@ QWidget* DataMappingScreen::create_main_area() {
     splitter->setHandleWidth(1);
 
     auto* left = create_left_panel();
-    left->setMinimumWidth(180);
-    left->setMaximumWidth(220);
+    left->setMinimumWidth(fincept::ui::scaled_px(180));
+    left->setMaximumWidth(fincept::ui::scaled_px(220));
 
     auto* center = new QWidget(this);
     auto* cvl = new QVBoxLayout(center);
@@ -127,8 +127,8 @@ QWidget* DataMappingScreen::create_main_area() {
     cvl->addWidget(view_stack_, 1);
 
     auto* right = create_right_panel();
-    right->setMinimumWidth(190);
-    right->setMaximumWidth(220);
+    right->setMinimumWidth(fincept::ui::scaled_px(190));
+    right->setMaximumWidth(fincept::ui::scaled_px(220));
 
     splitter->addWidget(left);
     splitter->addWidget(center);
@@ -159,7 +159,7 @@ QWidget* DataMappingScreen::create_left_panel() {
         auto* btn = new QPushButton(step_icons[i] + "  " + step_labels[i]);
         btn->setObjectName("dmSecondaryBtn");
         btn->setCursor(Qt::PointingHandCursor);
-        btn->setStyleSheet("text-align: left; padding: 6px 10px; border: none; border-bottom: 1px solid " +
+        btn->setStyleSheet("text-align: left; padding:" + fincept::ui::pxs(6) + " " + fincept::ui::pxs(10) + "; border: none; border-bottom: 1px solid " +
                            QLatin1String(colors::BORDER_DIM()) + ";");
         connect(btn, &QPushButton::clicked, this, [this, i]() {
             on_view_changed(2); // switch to create view
@@ -279,7 +279,7 @@ QWidget* DataMappingScreen::create_api_config_panel() {
 
     auto* hdr = new QWidget(this);
     hdr->setObjectName("dmPanelHeader");
-    hdr->setFixedHeight(34);
+    hdr->setFixedHeight(fincept::ui::scaled_px(34));
     auto* hl = new QHBoxLayout(hdr);
     hl->setContentsMargins(12, 0, 12, 0);
     auto* icon = new QLabel("1");
@@ -335,14 +335,14 @@ QWidget* DataMappingScreen::create_api_config_panel() {
 
     api_headers_ = new QPlainTextEdit;
     api_headers_->setPlaceholderText("Content-Type: application/json\nAccept: application/json");
-    api_headers_->setMaximumHeight(60);
+    api_headers_->setMaximumHeight(fincept::ui::scaled_px(60));
     api_headers_->setAccessibleName(tr("Request headers, one per line"));
     api_headers_row_ = create_form_row(tr("HEADERS (one per line)"), api_headers_);
     bl->addWidget(api_headers_row_);
 
     api_body_ = new QPlainTextEdit;
     api_body_->setPlaceholderText("{\"symbol\": \"AAPL\"}");
-    api_body_->setMaximumHeight(60);
+    api_body_->setMaximumHeight(fincept::ui::scaled_px(60));
     api_body_->setAccessibleName(tr("Request body (JSON)"));
     api_body_row_ = create_form_row(tr("REQUEST BODY (JSON)"), api_body_);
     bl->addWidget(api_body_row_);
@@ -386,7 +386,7 @@ QWidget* DataMappingScreen::create_schema_panel() {
 
     auto* hdr = new QWidget(this);
     hdr->setObjectName("dmPanelHeader");
-    hdr->setFixedHeight(34);
+    hdr->setFixedHeight(fincept::ui::scaled_px(34));
     auto* hl = new QHBoxLayout(hdr);
     hl->setContentsMargins(12, 0, 12, 0);
     auto* icon = new QLabel("2");
@@ -445,7 +445,7 @@ QWidget* DataMappingScreen::create_schema_panel() {
     schema_fields_table_->verticalHeader()->setVisible(false);
     schema_fields_table_->setEditTriggers(QAbstractItemView::NoEditTriggers);
     schema_fields_table_->setSelectionBehavior(QAbstractItemView::SelectRows);
-    schema_fields_table_->setMinimumHeight(200);
+    schema_fields_table_->setMinimumHeight(fincept::ui::scaled_px(200));
 
     if (!schemas().isEmpty()) {
         schema_select_->setCurrentIndex(0);
@@ -466,7 +466,7 @@ QWidget* DataMappingScreen::create_field_mapping_panel() {
 
     auto* hdr = new QWidget(this);
     hdr->setObjectName("dmPanelHeader");
-    hdr->setFixedHeight(34);
+    hdr->setFixedHeight(fincept::ui::scaled_px(34));
     auto* hl = new QHBoxLayout(hdr);
     hl->setContentsMargins(12, 0, 12, 0);
     auto* icon = new QLabel("3");
@@ -491,9 +491,9 @@ QWidget* DataMappingScreen::create_field_mapping_panel() {
 
     json_tree_ = new QTreeWidget;
     json_tree_->setHeaderLabels({tr("Key"), tr("Value"), tr("Type")});
-    json_tree_->setColumnWidth(0, 160);
-    json_tree_->setColumnWidth(1, 200);
-    json_tree_->setMinimumWidth(250);
+    json_tree_->setColumnWidth(0, fincept::ui::scaled_px(160));
+    json_tree_->setColumnWidth(1, fincept::ui::scaled_px(200));
+    json_tree_->setMinimumWidth(fincept::ui::scaled_px(250));
     split->addWidget(json_tree_);
 
     mapping_table_ = new QTableWidget;
@@ -501,8 +501,8 @@ QWidget* DataMappingScreen::create_field_mapping_panel() {
     mapping_table_->setHorizontalHeaderLabels({tr("Target Field"), tr("Expression"), tr("Transform"), tr("Default")});
     mapping_table_->horizontalHeader()->setStretchLastSection(true);
     mapping_table_->verticalHeader()->setVisible(false);
-    mapping_table_->setMinimumWidth(300);
-    mapping_table_->setMinimumHeight(250);
+    mapping_table_->setMinimumWidth(fincept::ui::scaled_px(300));
+    mapping_table_->setMinimumHeight(fincept::ui::scaled_px(250));
     split->addWidget(mapping_table_);
 
     split->setSizes({350, 500});
@@ -520,7 +520,7 @@ QWidget* DataMappingScreen::create_cache_panel() {
 
     auto* hdr = new QWidget(this);
     hdr->setObjectName("dmPanelHeader");
-    hdr->setFixedHeight(34);
+    hdr->setFixedHeight(fincept::ui::scaled_px(34));
     auto* hl = new QHBoxLayout(hdr);
     hl->setContentsMargins(12, 0, 12, 0);
     auto* icon = new QLabel("4");
@@ -555,7 +555,7 @@ QWidget* DataMappingScreen::create_cache_panel() {
     // data_mappings table verbatim. Never advertise a control that isn't there.
     auto* sec_box = new QWidget(this);
     sec_box->setStyleSheet(
-        QString("background: rgba(217,119,6,0.05); border: 1px solid %1; padding: 8px;").arg(colors::BORDER_DIM()));
+        QString("background: rgba(217,119,6,0.05); border: 1px solid %1; padding:" + fincept::ui::pxs(8) + ";").arg(colors::BORDER_DIM()));
     auto* sbl = new QVBoxLayout(sec_box);
     sbl->setSpacing(4);
     encryption_title_ = new QLabel(tr("CREDENTIAL STORAGE"));
@@ -584,7 +584,7 @@ QWidget* DataMappingScreen::create_test_save_panel() {
 
     auto* hdr = new QWidget(this);
     hdr->setObjectName("dmPanelHeader");
-    hdr->setFixedHeight(34);
+    hdr->setFixedHeight(fincept::ui::scaled_px(34));
     auto* hl = new QHBoxLayout(hdr);
     hl->setContentsMargins(12, 0, 12, 0);
     auto* icon = new QLabel("5");
@@ -623,14 +623,14 @@ QWidget* DataMappingScreen::create_test_save_panel() {
     test_output_ = new QTextEdit;
     test_output_->setObjectName("dmTestOutput");
     test_output_->setReadOnly(true);
-    test_output_->setMinimumHeight(200);
+    test_output_->setMinimumHeight(fincept::ui::scaled_px(200));
     test_output_->setPlaceholderText(tr("Test results will appear here..."));
     bl->addWidget(test_output_);
 
     save_btn_ = new QPushButton(tr("SAVE MAPPING CONFIGURATION"));
     save_btn_->setObjectName("dmSaveBtn");
     save_btn_->setCursor(Qt::PointingHandCursor);
-    save_btn_->setFixedHeight(36);
+    save_btn_->setFixedHeight(fincept::ui::scaled_px(36));
     save_btn_->setEnabled(false);
     connect(save_btn_, &QPushButton::clicked, this, &DataMappingScreen::on_save_mapping);
     bl->addWidget(save_btn_);
@@ -790,7 +790,7 @@ QWidget* DataMappingScreen::create_template_view() {
 QWidget* DataMappingScreen::create_nav_footer() {
     auto* bar = new QWidget(this);
     bar->setObjectName("dmNavFooter");
-    bar->setFixedHeight(40);
+    bar->setFixedHeight(fincept::ui::scaled_px(40));
 
     auto* hl = new QHBoxLayout(bar);
     hl->setContentsMargins(16, 0, 16, 0);
@@ -822,7 +822,7 @@ QWidget* DataMappingScreen::create_nav_footer() {
 QWidget* DataMappingScreen::create_status_bar() {
     auto* bar = new QWidget(this);
     bar->setObjectName("dmStatusBar");
-    bar->setFixedHeight(26);
+    bar->setFixedHeight(fincept::ui::scaled_px(26));
 
     auto* hl = new QHBoxLayout(bar);
     hl->setContentsMargins(16, 0, 16, 0);

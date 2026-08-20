@@ -76,7 +76,7 @@ CellNavigator::CellNavigator(QWidget* parent) : QWidget(parent) {
     layout->setSpacing(0);
 
     auto* header = new QWidget(this);
-    header->setFixedHeight(32);
+    header->setFixedHeight(fincept::ui::scaled_px(32));
     header->setStyleSheet(
         QString("background:%1; border-bottom:1px solid %2;").arg(colors::BG_RAISED(), colors::BORDER_DIM()));
     auto* header_layout = new QHBoxLayout(header);
@@ -86,20 +86,20 @@ CellNavigator::CellNavigator(QWidget* parent) : QWidget(parent) {
     header_title_->setStyleSheet(
         QString("color:%1; font-family:%2; font-size:%3px; font-weight:700; letter-spacing:1px;")
             .arg(colors::AMBER(), fonts::DATA_FAMILY)
-            .arg(fonts::TINY));
+            .arg(fonts::TINY()));
     header_layout->addWidget(header_title_);
     layout->addWidget(header);
 
     list_ = new QListWidget(this);
     list_->setStyleSheet(QString("QListWidget { background:%1; border:none; outline:none;"
                                  " font-family:%2, 'Menlo', 'SF Mono', monospace; font-size:%3px; }"
-                                 "QListWidget::item { color:%4; padding:7px 10px;"
+                                 "QListWidget::item { color:%4; padding:" + fincept::ui::pxs(7) + " " + fincept::ui::pxs(10) + ";"
                                  " border-bottom:1px solid %5; }"
                                  "QListWidget::item:selected { background:%6; color:%7;"
                                  " border-left:2px solid %7; }"
                                  "QListWidget::item:hover { background:%8; }")
                              .arg(colors::BG_SURFACE(), fonts::DATA_FAMILY)
-                             .arg(fonts::TINY)
+                             .arg(fonts::TINY())
                              .arg(colors::TEXT_SECONDARY(), colors::BORDER_DIM(), colors::BG_HOVER(), colors::AMBER(),
                                   colors::BG_HOVER()));
     list_->setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);

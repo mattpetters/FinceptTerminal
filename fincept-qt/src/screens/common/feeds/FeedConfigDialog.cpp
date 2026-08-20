@@ -1,6 +1,7 @@
 #include "screens/common/feeds/FeedConfigDialog.h"
 
 #include "services/feeds/FeedMonitor.h"
+#include "ui/theme/Theme.h"
 
 #include <QCheckBox>
 #include <QComboBox>
@@ -57,7 +58,7 @@ QString pretty_label(const QString& path) {
 
 FeedConfigDialog::FeedConfigDialog(const FeedSubscription& initial, QWidget* parent) : QDialog(parent), sub_(initial) {
     setWindowTitle(initial.id.isEmpty() ? tr("Add Feed") : tr("Edit Feed"));
-    setMinimumWidth(520);
+    setMinimumWidth(fincept::ui::scaled_px(520));
 
     auto* root = new QVBoxLayout(this);
     auto* form = new QFormLayout;
@@ -114,12 +115,12 @@ FeedConfigDialog::FeedConfigDialog(const FeedSubscription& initial, QWidget* par
 
     auto* hint = new QLabel(tr("Pick what each tag is, rename it, or remove it. Add your own with “+ Add field”."));
     hint->setWordWrap(true);
-    hint->setStyleSheet("color:#888;font-size:10px;");
+    hint->setStyleSheet("color:#888;font-size:" + fincept::ui::fs(10) + ";");
     mv->addWidget(hint);
 
     auto* scroll = new QScrollArea;
     scroll->setWidgetResizable(true);
-    scroll->setMinimumHeight(160);
+    scroll->setMinimumHeight(fincept::ui::scaled_px(160));
     scroll->setFrameShape(QFrame::StyledPanel);
     auto* fieldsHost = new QWidget;
     fields_layout_ = new QVBoxLayout(fieldsHost);
@@ -213,7 +214,7 @@ QWidget* FeedConfigDialog::add_field_row(const MappedField& f) {
     role->addItem(tr("Time"), "time");
     const int ri = role->findData(f.role);
     role->setCurrentIndex(ri < 0 ? 0 : ri);
-    role->setFixedWidth(92);
+    role->setFixedWidth(fincept::ui::scaled_px(92));
     role->setToolTip(tr("Title/Summary/Link/Time feed the card view; Column shows only in the table."));
     hl->addWidget(role);
 

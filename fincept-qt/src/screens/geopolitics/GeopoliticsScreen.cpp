@@ -156,7 +156,7 @@ void GeopoliticsScreen::build_ui() {
 // ── Top Bar ──────────────────────────────────────────────────────────────────
 QWidget* GeopoliticsScreen::build_top_bar() {
     auto* bar = new QWidget(this);
-    bar->setFixedHeight(48);
+    bar->setFixedHeight(fincept::ui::scaled_px(48));
     bar->setStyleSheet(
         QString("background:%1; border-bottom:1px solid %2;").arg(ui::colors::BG_RAISED(), ui::colors::BORDER_DIM()));
 
@@ -182,11 +182,11 @@ QWidget* GeopoliticsScreen::build_top_bar() {
         auto* btn = new QPushButton(tabs[i].label, bar);
         btn->setCursor(Qt::PointingHandCursor);
         btn->setStyleSheet(QString("QPushButton { color:%1; font-size:%2px; font-family:%3;"
-                                   "padding:4px 14px; border:none;"
+                                   "padding:" + fincept::ui::pxs(4) + " " + fincept::ui::pxs(14) + "; border:none;"
                                    "background:transparent; font-weight:400; }"
                                    "QPushButton:hover { color:%4; background:rgba(%5,0.06); }")
                                .arg(ui::colors::TEXT_TERTIARY())
-                               .arg(ui::fonts::TINY)
+                               .arg(ui::fonts::TINY())
                                .arg(ui::fonts::DATA_FAMILY)
                                .arg(tabs[i].color)
                                .arg(tabs[i].color.mid(1)));
@@ -198,9 +198,9 @@ QWidget* GeopoliticsScreen::build_top_bar() {
     hl->addStretch(1);
 
     clock_label_ = new QLabel(tr("UTC --:--"), bar);
-    clock_label_->setStyleSheet(QString("color:%1; font-size:%2px; font-family:%3; min-width:68px;")
+    clock_label_->setStyleSheet(QString("color:%1; font-size:%2px; font-family:%3; min-width:" + fincept::ui::pxs(68) + ";")
                                     .arg(ui::colors::TEXT_TERTIARY())
-                                    .arg(ui::fonts::TINY)
+                                    .arg(ui::fonts::TINY())
                                     .arg(ui::fonts::DATA_FAMILY));
     hl->addWidget(clock_label_);
 
@@ -211,20 +211,20 @@ QWidget* GeopoliticsScreen::build_top_bar() {
     clock_label_->setText(tr("UTC %1").arg(QDateTime::currentDateTimeUtc().toString("HH:mm")));
 
     auto* div2 = new QWidget(bar);
-    div2->setFixedSize(1, 20);
+    div2->setFixedSize(1, fincept::ui::scaled_px(20));
     div2->setStyleSheet(QString("background:%1;").arg(ui::colors::BORDER_DIM()));
     hl->addWidget(div2);
 
     event_count_label_ = new QLabel(tr("0 EVENTS"), bar);
-    event_count_label_->setFixedHeight(22);
+    event_count_label_->setFixedHeight(fincept::ui::scaled_px(22));
     {
         QColor neg(ui::colors::NEGATIVE());
         auto neg_rgb = QString("%1,%2,%3").arg(neg.red()).arg(neg.green()).arg(neg.blue());
         event_count_label_->setStyleSheet(
-            QString("color:%1; font-size:%2px; font-family:%3; padding:2px 6px;"
+            QString("color:%1; font-size:%2px; font-family:%3; padding:2px " + fincept::ui::pxs(6) + ";"
                     "background:rgba(%4,0.08); border:1px solid rgba(%4,0.25); font-weight:700;")
                 .arg(ui::colors::NEGATIVE())
-                .arg(ui::fonts::TINY)
+                .arg(ui::fonts::TINY())
                 .arg(ui::fonts::DATA_FAMILY())
                 .arg(neg_rgb));
     }
@@ -236,7 +236,7 @@ QWidget* GeopoliticsScreen::build_top_bar() {
 // ── Filter Panel ─────────────────────────────────────────────────────────────
 QWidget* GeopoliticsScreen::build_filter_panel() {
     auto* panel = new QWidget(this);
-    panel->setFixedWidth(220);
+    panel->setFixedWidth(fincept::ui::scaled_px(220));
     panel->setStyleSheet(
         QString("background:%1; border-right:1px solid %2;").arg(ui::colors::BG_SURFACE(), ui::colors::BORDER_DIM()));
 
@@ -248,22 +248,22 @@ QWidget* GeopoliticsScreen::build_filter_panel() {
     filters_title_->setStyleSheet(QString("color:%1; font-size:%2px; font-weight:700; font-family:%3;"
                                           "letter-spacing:1px; padding-bottom:4px; border-bottom:1px solid %4;")
                                       .arg(ui::colors::NEGATIVE())
-                                      .arg(ui::fonts::TINY)
+                                      .arg(ui::fonts::TINY())
                                       .arg(ui::fonts::DATA_FAMILY())
                                       .arg(ui::colors::BORDER_DIM()));
     vl->addWidget(filters_title_);
 
     auto input_style = QString("QLineEdit, QComboBox { background:%1; color:%2; border:1px solid %3;"
-                               "font-family:%4; font-size:%5px; padding:5px 8px; }"
+                               "font-family:%4; font-size:%5px; padding:" + fincept::ui::pxs(5) + " " + fincept::ui::pxs(8) + "; }"
                                "QLineEdit:focus, QComboBox:focus { border-color:%6; }")
                            .arg(ui::colors::BG_RAISED(), ui::colors::TEXT_PRIMARY(), ui::colors::BORDER_MED())
                            .arg(ui::fonts::DATA_FAMILY())
-                           .arg(ui::fonts::SMALL)
+                           .arg(ui::fonts::SMALL())
                            .arg(ui::colors::NEGATIVE());
 
     auto label_style = QString("color:%1; font-size:%2px; font-weight:700; font-family:%3; letter-spacing:1px;")
                            .arg(ui::colors::TEXT_TERTIARY())
-                           .arg(ui::fonts::TINY)
+                           .arg(ui::fonts::TINY())
                            .arg(ui::fonts::DATA_FAMILY);
 
     country_lbl_ = new QLabel(tr("COUNTRY"), panel);
@@ -310,12 +310,12 @@ QWidget* GeopoliticsScreen::build_filter_panel() {
     {
         QColor neg(ui::colors::NEGATIVE());
         apply_btn_->setStyleSheet(QString("QPushButton { background:%1; color:%2; font-family:%3; font-size:%4px;"
-                                          "font-weight:700; border:none; padding:6px 12px; }"
+                                          "font-weight:700; border:none; padding:" + fincept::ui::pxs(6) + " " + fincept::ui::pxs(12) + "; }"
                                           "QPushButton:hover { background:%5; }")
                                       .arg(ui::colors::NEGATIVE())
                                       .arg(ui::colors::BG_BASE())
                                       .arg(ui::fonts::DATA_FAMILY())
-                                      .arg(ui::fonts::SMALL)
+                                      .arg(ui::fonts::SMALL())
                                       .arg(neg.darker(120).name()));
     }
     connect(apply_btn_, &QPushButton::clicked, this, &GeopoliticsScreen::on_apply_filters);
@@ -324,11 +324,11 @@ QWidget* GeopoliticsScreen::build_filter_panel() {
     clear_btn_ = new QPushButton(tr("CLEAR"), panel);
     clear_btn_->setCursor(Qt::PointingHandCursor);
     clear_btn_->setStyleSheet(QString("QPushButton { background:transparent; color:%1; font-family:%2; font-size:%3px;"
-                                      "border:1px solid %4; padding:5px 12px; }"
+                                      "border:1px solid %4; padding:" + fincept::ui::pxs(5) + " " + fincept::ui::pxs(12) + "; }"
                                       "QPushButton:hover { background:%5; }")
                                   .arg(ui::colors::TEXT_SECONDARY())
                                   .arg(ui::fonts::DATA_FAMILY)
-                                  .arg(ui::fonts::SMALL)
+                                  .arg(ui::fonts::SMALL())
                                   .arg(ui::colors::BORDER_DIM())
                                   .arg(ui::colors::BG_HOVER()));
     connect(clear_btn_, &QPushButton::clicked, this, &GeopoliticsScreen::on_clear_filters);
@@ -345,7 +345,7 @@ QWidget* GeopoliticsScreen::build_filter_panel() {
     legend_title_->setStyleSheet(
         QString("color:%1; font-size:%2px; font-weight:700; font-family:%3; letter-spacing:1px;")
             .arg(ui::colors::TEXT_TERTIARY())
-            .arg(ui::fonts::TINY)
+            .arg(ui::fonts::TINY())
             .arg(ui::fonts::DATA_FAMILY));
     vl->addWidget(legend_title_);
 
@@ -360,7 +360,7 @@ QWidget* GeopoliticsScreen::build_filter_panel() {
     legend_scroll->setFrameShape(QFrame::NoFrame);
     legend_scroll->setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
     legend_scroll->setStyleSheet(QString("QScrollArea { background:transparent; border:none; }"
-                                         "QScrollBar:vertical { background:%1; width:6px; }"
+                                         "QScrollBar:vertical { background:%1; width:" + fincept::ui::pxs(6) + "; }"
                                          "QScrollBar::handle:vertical { background:%2; border-radius:3px; }"
                                          "QScrollBar::add-line, QScrollBar::sub-line { height:0px; }")
                                      .arg(ui::colors::BG_SURFACE(), ui::colors::BORDER_MED()));
@@ -379,7 +379,7 @@ QWidget* GeopoliticsScreen::build_filter_panel() {
 // ── Status Bar ───────────────────────────────────────────────────────────────
 QWidget* GeopoliticsScreen::build_status_bar() {
     auto* bar = new QWidget(this);
-    bar->setFixedHeight(26);
+    bar->setFixedHeight(fincept::ui::scaled_px(26));
     bar->setStyleSheet(
         QString("background:%1; border-top:1px solid %2;").arg(ui::colors::BG_RAISED(), ui::colors::BORDER_DIM()));
 
@@ -389,11 +389,11 @@ QWidget* GeopoliticsScreen::build_status_bar() {
 
     auto s = QString("color:%1; font-size:%2px; font-family:%3;")
                  .arg(ui::colors::TEXT_TERTIARY())
-                 .arg(ui::fonts::TINY)
+                 .arg(ui::fonts::TINY())
                  .arg(ui::fonts::DATA_FAMILY);
     auto sv = QString("color:%1; font-size:%2px; font-weight:700; font-family:%3;")
                   .arg(ui::colors::TEXT_PRIMARY())
-                  .arg(ui::fonts::TINY)
+                  .arg(ui::fonts::TINY())
                   .arg(ui::fonts::DATA_FAMILY);
 
     status_source_lbl_ = new QLabel(tr("SOURCE:"), bar);
@@ -410,7 +410,7 @@ QWidget* GeopoliticsScreen::build_status_bar() {
     status_engine_val_ = new QLabel("PYTHON + C++", bar);
     status_engine_val_->setStyleSheet(QString("color:%1; font-size:%2px; font-weight:700; font-family:%3;")
                                           .arg(ui::colors::POSITIVE())
-                                          .arg(ui::fonts::TINY)
+                                          .arg(ui::fonts::TINY())
                                           .arg(ui::fonts::DATA_FAMILY));
     hl->addWidget(status_engine_lbl_);
     hl->addWidget(status_engine_val_);
@@ -420,14 +420,14 @@ QWidget* GeopoliticsScreen::build_status_bar() {
     credits_label_ = new QLabel(tr("CREDITS: —"), bar);
     credits_label_->setStyleSheet(QString("color:%1; font-size:%2px; font-weight:700; font-family:%3;")
                                       .arg(ui::colors::TEXT_TERTIARY())
-                                      .arg(ui::fonts::TINY)
+                                      .arg(ui::fonts::TINY())
                                       .arg(ui::fonts::DATA_FAMILY));
     hl->addWidget(credits_label_);
 
     status_label_ = new QLabel(tr("READY"), bar);
     status_label_->setStyleSheet(QString("color:%1; font-size:%2px; font-weight:700; font-family:%3;")
                                      .arg(ui::colors::POSITIVE())
-                                     .arg(ui::fonts::TINY)
+                                     .arg(ui::fonts::TINY())
                                      .arg(ui::fonts::DATA_FAMILY));
     hl->addWidget(status_label_);
 
@@ -442,7 +442,7 @@ void GeopoliticsScreen::on_apply_filters() {
     status_label_->setText(tr("LOADING..."));
     status_label_->setStyleSheet(QString("color:%1; font-size:%2px; font-weight:700; font-family:%3;")
                                      .arg(ui::colors::WARNING())
-                                     .arg(ui::fonts::TINY)
+                                     .arg(ui::fonts::TINY())
                                      .arg(ui::fonts::DATA_FAMILY));
     GeopoliticsService::instance().fetch_events(country, city, category);
 }
@@ -470,21 +470,21 @@ void GeopoliticsScreen::on_tab_changed(int index) {
         if (active) {
             tab_buttons_[i]->setStyleSheet(
                 QString("QPushButton { color:%1; font-size:%2px; font-family:%3;"
-                        "padding:4px 14px;"
+                        "padding:" + fincept::ui::pxs(4) + " " + fincept::ui::pxs(14) + ";"
                         "border-bottom:2px solid %1; border-top:none; border-left:none; border-right:none;"
                         "background:rgba(%4,0.06); font-weight:700; }"
                         "QPushButton:hover { background:rgba(%4,0.10); }")
                     .arg(colors[i])
-                    .arg(ui::fonts::TINY)
+                    .arg(ui::fonts::TINY())
                     .arg(ui::fonts::DATA_FAMILY)
                     .arg(rgb));
         } else {
             tab_buttons_[i]->setStyleSheet(QString("QPushButton { color:%1; font-size:%2px; font-family:%3;"
-                                                   "padding:4px 14px; border:none;"
+                                                   "padding:" + fincept::ui::pxs(4) + " " + fincept::ui::pxs(14) + "; border:none;"
                                                    "background:transparent; font-weight:400; }"
                                                    "QPushButton:hover { color:%4; background:rgba(%5,0.06); }")
                                                .arg(ui::colors::TEXT_TERTIARY())
-                                               .arg(ui::fonts::TINY)
+                                               .arg(ui::fonts::TINY())
                                                .arg(ui::fonts::DATA_FAMILY)
                                                .arg(colors[i])
                                                .arg(rgb));
@@ -516,10 +516,10 @@ void GeopoliticsScreen::on_events_loaded(services::geo::EventsPage page) {
     QColor clr(color);
     auto clr_rgb = QString("%1,%2,%3").arg(clr.red()).arg(clr.green()).arg(clr.blue());
     event_count_label_->setStyleSheet(
-        QString("color:%1; font-size:%2px; font-family:%3; padding:2px 6px;"
+        QString("color:%1; font-size:%2px; font-family:%3; padding:2px " + fincept::ui::pxs(6) + ";"
                 "background:rgba(%4,0.08); border:1px solid rgba(%4,0.25); font-weight:700;")
             .arg(color)
-            .arg(ui::fonts::TINY)
+            .arg(ui::fonts::TINY())
             .arg(ui::fonts::DATA_FAMILY)
             .arg(clr_rgb));
 
@@ -532,7 +532,7 @@ void GeopoliticsScreen::on_events_loaded(services::geo::EventsPage page) {
         credits_label_->setText(tr("CREDITS: %1").arg(rc));
         credits_label_->setStyleSheet(QString("color:%1; font-size:%2px; font-weight:700; font-family:%3;")
                                           .arg(credit_color)
-                                          .arg(ui::fonts::TINY)
+                                          .arg(ui::fonts::TINY())
                                           .arg(ui::fonts::DATA_FAMILY));
     }
 
@@ -540,7 +540,7 @@ void GeopoliticsScreen::on_events_loaded(services::geo::EventsPage page) {
     status_label_->setToolTip(QString()); // clear any stale error detail
     status_label_->setStyleSheet(QString("color:%1; font-size:%2px; font-weight:700; font-family:%3;")
                                      .arg(ui::colors::POSITIVE())
-                                     .arg(ui::fonts::TINY)
+                                     .arg(ui::fonts::TINY())
                                      .arg(ui::fonts::DATA_FAMILY));
     monitor_panel_->set_events(page.events);
 }
@@ -595,7 +595,7 @@ void GeopoliticsScreen::rebuild_legend(const QVector<services::geo::UniqueCatego
         // Square swatch — colored fill with a subtle darker outline so the
         // chip reads cleanly against the surface background.
         auto* swatch = new QWidget(row);
-        swatch->setFixedSize(11, 11);
+        swatch->setFixedSize(fincept::ui::scaled_px(11), fincept::ui::scaled_px(11));
         swatch->setStyleSheet(QString("background:%1; border:1px solid rgba(0,0,0,0.35);").arg(col_hex));
         rl->addWidget(swatch, 0, Qt::AlignVCenter);
 
@@ -603,7 +603,7 @@ void GeopoliticsScreen::rebuild_legend(const QVector<services::geo::UniqueCatego
         lbl->setStyleSheet(QString("color:%1; font-size:%2px; font-family:%3;"
                                    "background:transparent;")
                                .arg(ui::colors::TEXT_SECONDARY())
-                               .arg(ui::fonts::SMALL)
+                               .arg(ui::fonts::SMALL())
                                .arg(ui::fonts::DATA_FAMILY));
         rl->addWidget(lbl, 1);
 
@@ -611,9 +611,9 @@ void GeopoliticsScreen::rebuild_legend(const QVector<services::geo::UniqueCatego
             auto* cnt = new QLabel(QString::number(c.event_count), row);
             cnt->setStyleSheet(QString("color:%1; font-size:%2px; font-family:%3; font-weight:700;"
                                        "background:rgba(%4,0.10); border:1px solid rgba(%4,0.30);"
-                                       "padding:1px 5px;")
+                                       "padding:1px " + fincept::ui::pxs(5) + ";")
                                    .arg(col_hex)
-                                   .arg(ui::fonts::TINY)
+                                   .arg(ui::fonts::TINY())
                                    .arg(ui::fonts::DATA_FAMILY())
                                    .arg(col_rgb));
             cnt->setAlignment(Qt::AlignCenter);
@@ -633,7 +633,7 @@ void GeopoliticsScreen::on_error(const QString& context, const QString& message)
     status_label_->setToolTip(tr("%1\n\n%2\n\nClick APPLY FILTERS to retry.").arg(context, message));
     status_label_->setStyleSheet(QString("color:%1; font-size:%2px; font-weight:700; font-family:%3;")
                                      .arg(ui::colors::NEGATIVE())
-                                     .arg(ui::fonts::TINY)
+                                     .arg(ui::fonts::TINY())
                                      .arg(ui::fonts::DATA_FAMILY));
     LOG_ERROR("Geopolitics", QString("[%1] %2").arg(context, message));
 }

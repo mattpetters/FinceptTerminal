@@ -73,7 +73,7 @@ void FeeDiscountPanel::build_ui() {
     // Header bar
     auto* head = new QWidget(this);
     head->setObjectName(QStringLiteral("feeDiscountHead"));
-    head->setFixedHeight(34);
+    head->setFixedHeight(fincept::ui::scaled_px(34));
     auto* hl = new QHBoxLayout(head);
     hl->setContentsMargins(12, 0, 12, 0);
     hl->setSpacing(8);
@@ -121,7 +121,7 @@ void FeeDiscountPanel::build_ui() {
     progress_->setRange(0, 100);
     progress_->setValue(0);
     progress_->setTextVisible(false);
-    progress_->setFixedHeight(8);
+    progress_->setFixedHeight(fincept::ui::scaled_px(8));
     bl->addWidget(progress_);
 
     skus_caption_ = new QLabel(tr("APPLIED TO"), body);
@@ -162,27 +162,27 @@ void FeeDiscountPanel::apply_theme() {
     using namespace ui::colors;
     const QString font = font_stack();
 
-    const QString ss = QStringLiteral("QWidget#feeDiscountPanel { background:%1; }"
+    const QString ss = QString("QWidget#feeDiscountPanel { background:%1; }"
                                       "QWidget#feeDiscountHead { background:%2; border-bottom:1px solid %3; }"
-                                      "QLabel#feeDiscountTitle { color:%4; font-family:%5; font-size:11px;"
+                                      "QLabel#feeDiscountTitle { color:%4; font-family:%5; font-size:" + fincept::ui::fs(11) + ";"
                                       "  font-weight:700; letter-spacing:1.4px; background:transparent; }"
-                                      "QLabel#feeDiscountHeadStatus { color:%6; font-family:%5; font-size:10px;"
+                                      "QLabel#feeDiscountHeadStatus { color:%6; font-family:%5; font-size:" + fincept::ui::fs(10) + ";"
                                       "  font-weight:700; letter-spacing:1.2px; background:transparent; }"
-                                      "QLabel#feeDiscountHeadStatusOk { color:%7; font-family:%5; font-size:10px;"
+                                      "QLabel#feeDiscountHeadStatusOk { color:%7; font-family:%5; font-size:" + fincept::ui::fs(10) + ";"
                                       "  font-weight:700; letter-spacing:1.2px; background:transparent; }"
                                       "QWidget#feeDiscountBody { background:%1; }"
 
-                                      "QLabel#feeDiscountCaption { color:%6; font-family:%5; font-size:9px;"
+                                      "QLabel#feeDiscountCaption { color:%6; font-family:%5; font-size:" + fincept::ui::fs(9) + ";"
                                       "  font-weight:700; letter-spacing:1.4px; background:transparent; }"
-                                      "QLabel#feeDiscountValue { color:%8; font-family:%5; font-size:14px;"
+                                      "QLabel#feeDiscountValue { color:%8; font-family:%5; font-size:" + fincept::ui::fs(14) + ";"
                                       "  font-weight:600; background:transparent; }"
-                                      "QLabel#feeDiscountValueDim { color:%9; font-family:%5; font-size:14px;"
+                                      "QLabel#feeDiscountValueDim { color:%9; font-family:%5; font-size:" + fincept::ui::fs(14) + ";"
                                       "  background:transparent; }"
-                                      "QLabel#feeDiscountSkus { color:%9; font-family:%5; font-size:12px;"
+                                      "QLabel#feeDiscountSkus { color:%9; font-family:%5; font-size:" + fincept::ui::fs(12) + ";"
                                       "  background:transparent; }"
-                                      "QLabel#feeDiscountSavings { color:%4; font-family:%5; font-size:14px;"
+                                      "QLabel#feeDiscountSavings { color:%4; font-family:%5; font-size:" + fincept::ui::fs(14) + ";"
                                       "  font-weight:700; background:transparent; }"
-                                      "QLabel#feeDiscountHint { color:%6; font-family:%5; font-size:11px;"
+                                      "QLabel#feeDiscountHint { color:%6; font-family:%5; font-size:" + fincept::ui::fs(11) + ";"
                                       "  background:transparent; }"
 
                                       "QProgressBar#feeDiscountProgress { background:%2; border:1px solid %3;"

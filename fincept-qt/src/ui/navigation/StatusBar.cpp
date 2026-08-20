@@ -12,7 +12,7 @@
 namespace fincept::ui {
 
 StatusBar::StatusBar(QWidget* parent) : QWidget(parent) {
-    setFixedHeight(26);
+    setFixedHeight(fincept::ui::scaled_px(26));
     setObjectName("appStatusBar");
 
     auto* hl = new QHBoxLayout(this);

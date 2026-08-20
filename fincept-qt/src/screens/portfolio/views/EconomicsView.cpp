@@ -42,11 +42,11 @@ void EconomicsView::build_ui() {
 
     ind_title_ = new QLabel(tr("PORTFOLIO ECONOMICS OVERVIEW"));
     ind_title_->setStyleSheet(
-        QString("color:%1; font-size:11px; font-weight:700; letter-spacing:1px;").arg(ui::colors::AMBER()));
+        QString("color:%1; font-size:" + fincept::ui::fs(11) + "; font-weight:700; letter-spacing:1px;").arg(ui::colors::AMBER()));
     ind_layout->addWidget(ind_title_);
 
     ind_note_ = new QLabel(tr("Per-holding contribution to portfolio value, P&L, and risk"));
-    ind_note_->setStyleSheet(QString("color:%1; font-size:9px;").arg(ui::colors::TEXT_TERTIARY()));
+    ind_note_->setStyleSheet(QString("color:%1; font-size:" + fincept::ui::fs(9) + ";").arg(ui::colors::TEXT_TERTIARY()));
     ind_layout->addWidget(ind_note_);
 
     indicators_table_ = new QTableWidget;
@@ -58,16 +58,16 @@ void EconomicsView::build_ui() {
     indicators_table_->setShowGrid(false);
     indicators_table_->verticalHeader()->setVisible(false);
     indicators_table_->horizontalHeader()->setStretchLastSection(true);
-    indicators_table_->setColumnWidth(0, 80);
-    indicators_table_->setColumnWidth(1, 150);
-    indicators_table_->setColumnWidth(2, 70);
-    indicators_table_->setColumnWidth(3, 110);
-    indicators_table_->setColumnWidth(4, 110);
-    indicators_table_->setColumnWidth(5, 110);
-    indicators_table_->setStyleSheet(QString("QTableWidget { background:%1; color:%2; border:none; font-size:11px; }"
-                                             "QTableWidget::item { padding:3px 8px; border-bottom:1px solid %3; }"
+    indicators_table_->setColumnWidth(0, fincept::ui::scaled_px(80));
+    indicators_table_->setColumnWidth(1, fincept::ui::scaled_px(150));
+    indicators_table_->setColumnWidth(2, fincept::ui::scaled_px(70));
+    indicators_table_->setColumnWidth(3, fincept::ui::scaled_px(110));
+    indicators_table_->setColumnWidth(4, fincept::ui::scaled_px(110));
+    indicators_table_->setColumnWidth(5, fincept::ui::scaled_px(110));
+    indicators_table_->setStyleSheet(QString("QTableWidget { background:%1; color:%2; border:none; font-size:" + fincept::ui::fs(11) + "; }"
+                                             "QTableWidget::item { padding:3px " + fincept::ui::pxs(8) + "; border-bottom:1px solid %3; }"
                                              "QHeaderView::section { background:%4; color:%5; border:none;"
-                                             "  border-bottom:2px solid %6; padding:3px 8px; font-size:9px;"
+                                             "  border-bottom:2px solid %6; padding:3px " + fincept::ui::pxs(8) + "; font-size:" + fincept::ui::fs(9) + ";"
                                              "  font-weight:700; letter-spacing:0.5px; }")
                                          .arg(ui::colors::BG_BASE(), ui::colors::TEXT_PRIMARY(),
                                               ui::colors::BORDER_DIM(), ui::colors::BG_SURFACE(),
@@ -89,21 +89,21 @@ void EconomicsView::build_ui() {
 
     macro_title_ = new QLabel(tr("CURRENT MACRO CONDITIONS  (LIVE · FRED)"));
     macro_title_->setStyleSheet(
-        QString("color:%1; font-size:11px; font-weight:700; letter-spacing:1px;").arg(ui::colors::AMBER()));
+        QString("color:%1; font-size:" + fincept::ui::fs(11) + "; font-weight:700; letter-spacing:1px;").arg(ui::colors::AMBER()));
     macro_layout->addWidget(macro_title_);
 
     macro_note_ = new QLabel(tr("Loading live macro data…"));
     macro_note_->setWordWrap(true);
-    macro_note_->setStyleSheet(QString("color:%1; font-size:9px;").arg(ui::colors::TEXT_TERTIARY()));
+    macro_note_->setStyleSheet(QString("color:%1; font-size:" + fincept::ui::fs(9) + ";").arg(ui::colors::TEXT_TERTIARY()));
     macro_layout->addWidget(macro_note_);
 
     // Shown only when no FRED key is configured — lets the user paste one inline.
     macro_set_key_btn_ = new QPushButton(tr("➜ SET FREE FRED API KEY"));
     macro_set_key_btn_->setCursor(Qt::PointingHandCursor);
-    macro_set_key_btn_->setFixedHeight(24);
+    macro_set_key_btn_->setFixedHeight(fincept::ui::scaled_px(24));
     macro_set_key_btn_->setStyleSheet(
         QString(
-            "QPushButton { background:transparent; color:%1; border:1px solid %1; font-size:9px;"
+            "QPushButton { background:transparent; color:%1; border:1px solid %1; font-size:" + fincept::ui::fs(9) + ";"
             "  font-weight:700; letter-spacing:1px; padding:0 10px; } QPushButton:hover { background:%1; color:#000; }")
             .arg(ui::colors::AMBER()));
     macro_set_key_btn_->setVisible(false);
@@ -136,8 +136,8 @@ void EconomicsView::build_ui() {
     macro_table_->setShowGrid(false);
     macro_table_->verticalHeader()->setVisible(false);
     macro_table_->horizontalHeader()->setStretchLastSection(true);
-    macro_table_->setColumnWidth(0, 220);
-    macro_table_->setColumnWidth(1, 140);
+    macro_table_->setColumnWidth(0, fincept::ui::scaled_px(220));
+    macro_table_->setColumnWidth(1, fincept::ui::scaled_px(140));
     macro_table_->setStyleSheet(indicators_table_->styleSheet());
     macro_layout->addWidget(macro_table_, 1);
     layout->addWidget(macro_section, 3);
@@ -155,11 +155,11 @@ void EconomicsView::build_ui() {
 
     sens_title_ = new QLabel(tr("PORTFOLIO FACTOR SENSITIVITY"));
     sens_title_->setStyleSheet(
-        QString("color:%1; font-size:11px; font-weight:700; letter-spacing:1px;").arg(ui::colors::AMBER()));
+        QString("color:%1; font-size:" + fincept::ui::fs(11) + "; font-weight:700; letter-spacing:1px;").arg(ui::colors::AMBER()));
     sens_layout->addWidget(sens_title_);
 
     sens_note_ = new QLabel(tr("Estimated portfolio impact from macro factor shocks, weighted by holdings"));
-    sens_note_->setStyleSheet(QString("color:%1; font-size:9px;").arg(ui::colors::TEXT_TERTIARY()));
+    sens_note_->setStyleSheet(QString("color:%1; font-size:" + fincept::ui::fs(9) + ";").arg(ui::colors::TEXT_TERTIARY()));
     sens_layout->addWidget(sens_note_);
 
     sensitivity_table_ = new QTableWidget;
@@ -262,7 +262,7 @@ void EconomicsView::update_macro_table() {
                                       "show how the portfolio reacts to moves in each.")
                                  : macro_status_);
         macro_note_->setStyleSheet(
-            QString("color:%1; font-size:9px;")
+            QString("color:%1; font-size:" + fincept::ui::fs(9) + ";")
                 .arg(macro_status_.isEmpty() ? ui::colors::TEXT_TERTIARY() : ui::colors::WARNING()));
     }
     // Offer the inline key-entry button whenever live data failed to load.
@@ -272,7 +272,7 @@ void EconomicsView::update_macro_table() {
     macro_table_->setRowCount(n);
     for (int r = 0; r < n; ++r) {
         const auto& m = kMacroSeries[r];
-        macro_table_->setRowHeight(r, 26);
+        macro_table_->setRowHeight(r, fincept::ui::scaled_px(26));
         auto set = [&](int col, const QString& text, const char* color, int align) {
             auto* it = new QTableWidgetItem(text);
             it->setTextAlignment(static_cast<Qt::Alignment>(align) | Qt::AlignVCenter);
@@ -509,7 +509,7 @@ void EconomicsView::update_indicators() {
     indicators_table_->clearSpans();
     if (hv.isEmpty()) {
         indicators_table_->setRowCount(1);
-        indicators_table_->setRowHeight(0, 40);
+        indicators_table_->setRowHeight(0, fincept::ui::scaled_px(40));
         auto* msg = new QTableWidgetItem(tr("No holdings in this portfolio yet."));
         msg->setTextAlignment(Qt::AlignCenter);
         msg->setForeground(QColor(ui::colors::TEXT_TERTIARY()));
@@ -528,7 +528,7 @@ void EconomicsView::update_indicators() {
 
     for (int r = 0; r < sorted.size(); ++r) {
         const auto& h = sorted[r];
-        indicators_table_->setRowHeight(r, 26);
+        indicators_table_->setRowHeight(r, fincept::ui::scaled_px(26));
 
         auto set = [&](int col, const QString& text, const char* color = nullptr) {
             auto* item = new QTableWidgetItem(text);
@@ -659,7 +659,7 @@ void EconomicsView::update_sensitivity() {
     sensitivity_table_->setRowCount(rows.size());
 
     for (int r = 0; r < rows.size(); ++r) {
-        sensitivity_table_->setRowHeight(r, 26);
+        sensitivity_table_->setRowHeight(r, fincept::ui::scaled_px(26));
         const auto& f = rows[r];
         double impact = mv * f.sensitivity;
         const char* color = f.sensitivity >= 0 ? ui::colors::POSITIVE : ui::colors::NEGATIVE;

@@ -575,7 +575,7 @@ void AltInvestmentsScreen::run_analysis(const QString& command, const QJsonObjec
     set_loading(true);
     verdict_badge_->setText(tr("ANALYZING..."));
     verdict_badge_->setStyleSheet(QString("color:%1; background:rgba(217,119,6,0.15);"
-                                          " font-size:13px; font-weight:700; padding:4px 14px;")
+                                          " font-size:" + fincept::ui::fs(13) + "; font-weight:700; padding:" + fincept::ui::pxs(4) + " " + fincept::ui::pxs(14) + ";")
                                       .arg(colors::AMBER()));
     verdict_rating_->clear();
     verdict_rec_->clear();
@@ -658,8 +658,8 @@ void AltInvestmentsScreen::display_verdict(const QJsonObject& result, const QStr
     }
 
     verdict_badge_->setText(category.toUpper());
-    verdict_badge_->setStyleSheet(QString("color:%1; background:%2; font-size:13px; font-weight:700;"
-                                          " padding:4px 14px; letter-spacing:0.5px;")
+    verdict_badge_->setStyleSheet(QString("color:%1; background:%2; font-size:" + fincept::ui::fs(13) + "; font-weight:700;"
+                                          " padding:" + fincept::ui::pxs(4) + " " + fincept::ui::pxs(14) + "; letter-spacing:0.5px;")
                                       .arg(badge_color, badge_bg));
 
     // ── Rating ────────────────────────────────────────────────────────────────

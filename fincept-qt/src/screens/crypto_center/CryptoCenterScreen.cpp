@@ -61,7 +61,7 @@ void CryptoCenterScreen::build_ui() {
     // Header bar
     header_ = new QWidget(this);
     header_->setObjectName(QStringLiteral("cryptoCenterHeader"));
-    header_->setFixedHeight(40);
+    header_->setFixedHeight(fincept::ui::scaled_px(40));
     auto* hl = new QHBoxLayout(header_);
     hl->setContentsMargins(14, 0, 14, 0);
     hl->setSpacing(8);
@@ -103,14 +103,14 @@ void CryptoCenterScreen::build_empty_page() {
 
     empty_panel_ = new QFrame(empty_page_);
     empty_panel_->setObjectName(QStringLiteral("cryptoCenterEmptyPanel"));
-    empty_panel_->setFixedWidth(520);
+    empty_panel_->setFixedWidth(fincept::ui::scaled_px(520));
     auto* panel_l = new QVBoxLayout(empty_panel_);
     panel_l->setContentsMargins(0, 0, 0, 0);
     panel_l->setSpacing(0);
 
     auto* head = new QWidget(empty_panel_);
     head->setObjectName(QStringLiteral("cryptoCenterPanelHead"));
-    head->setFixedHeight(34);
+    head->setFixedHeight(fincept::ui::scaled_px(34));
     auto* head_l = new QHBoxLayout(head);
     head_l->setContentsMargins(12, 0, 12, 0);
     head_l->setSpacing(0);
@@ -157,7 +157,7 @@ void CryptoCenterScreen::build_empty_page() {
 
     connect_button_ = new QPushButton(tr("CONNECT WALLET"), body);
     connect_button_->setObjectName(QStringLiteral("cryptoCenterPrimaryButton"));
-    connect_button_->setFixedHeight(28);
+    connect_button_->setFixedHeight(fincept::ui::scaled_px(28));
     connect_button_->setCursor(Qt::PointingHandCursor);
     body_l->addWidget(connect_button_);
 
@@ -240,7 +240,7 @@ void CryptoCenterScreen::apply_theme() {
     using namespace ui::colors;
     const QString font = cc_font_stack();
 
-    const QString ss = QStringLiteral(
+    const QString ss = QString(
                            // Root
                            "QWidget#cryptoCenterScreen { background:%1; }"
                            "QStackedWidget#cryptoCenterBody { background:%1; }"
@@ -248,36 +248,36 @@ void CryptoCenterScreen::apply_theme() {
 
                            // Header bar
                            "QWidget#cryptoCenterHeader { background:%2; border-bottom:1px solid %3; }"
-                           "QLabel#cryptoCenterBrand { color:%4; font-family:%5; font-size:11px;"
+                           "QLabel#cryptoCenterBrand { color:%4; font-family:%5; font-size:" + fincept::ui::fs(11) + ";"
                            "  font-weight:700; letter-spacing:1.5px; background:transparent; }"
-                           "QLabel#cryptoCenterSep { color:%6; font-family:%5; font-size:11px;"
+                           "QLabel#cryptoCenterSep { color:%6; font-family:%5; font-size:" + fincept::ui::fs(11) + ";"
                            "  background:transparent; }"
-                           "QLabel#cryptoCenterRoute { color:%7; font-family:%5; font-size:11px;"
+                           "QLabel#cryptoCenterRoute { color:%7; font-family:%5; font-size:" + fincept::ui::fs(11) + ";"
                            "  font-weight:600; letter-spacing:1.2px; background:transparent; }"
-                           "QLabel#cryptoCenterHeaderStatusOff { color:%8; font-family:%5; font-size:10px;"
+                           "QLabel#cryptoCenterHeaderStatusOff { color:%8; font-family:%5; font-size:" + fincept::ui::fs(10) + ";"
                            "  font-weight:700; letter-spacing:1.2px; background:transparent; }"
-                           "QLabel#cryptoCenterHeaderStatusOn { color:%9; font-family:%5; font-size:10px;"
+                           "QLabel#cryptoCenterHeaderStatusOn { color:%9; font-family:%5; font-size:" + fincept::ui::fs(10) + ";"
                            "  font-weight:700; letter-spacing:1.2px; background:transparent; }"
 
                            // Empty-state panel
                            "QFrame#cryptoCenterEmptyPanel { background:%2; border:1px solid %3; }"
                            "QWidget#cryptoCenterPanelHead { background:%10; border-bottom:1px solid %3; }"
-                           "QLabel#cryptoCenterPanelTitle { color:%4; font-family:%5; font-size:11px;"
+                           "QLabel#cryptoCenterPanelTitle { color:%4; font-family:%5; font-size:" + fincept::ui::fs(11) + ";"
                            "  font-weight:700; letter-spacing:1.2px; background:transparent; }"
-                           "QLabel#cryptoCenterPanelStatus { color:%8; font-family:%5; font-size:10px;"
+                           "QLabel#cryptoCenterPanelStatus { color:%8; font-family:%5; font-size:" + fincept::ui::fs(10) + ";"
                            "  font-weight:700; letter-spacing:1.2px; background:transparent; }"
-                           "QLabel#cryptoCenterEmptyTitle { color:%7; font-family:%5; font-size:14px;"
+                           "QLabel#cryptoCenterEmptyTitle { color:%7; font-family:%5; font-size:" + fincept::ui::fs(14) + ";"
                            "  font-weight:600; background:transparent; }"
-                           "QLabel#cryptoCenterEmptyLede { color:%11; font-family:%5; font-size:12px;"
+                           "QLabel#cryptoCenterEmptyLede { color:%11; font-family:%5; font-size:" + fincept::ui::fs(12) + ";"
                            "  background:transparent; }"
-                           "QLabel#cryptoCenterCaptionAccent { color:%4; font-family:%5; font-size:10px;"
+                           "QLabel#cryptoCenterCaptionAccent { color:%4; font-family:%5; font-size:" + fincept::ui::fs(10) + ";"
                            "  font-weight:700; letter-spacing:1.5px; background:transparent; }"
-                           "QLabel#cryptoCenterSecurityText { color:%11; font-family:%5; font-size:11px;"
+                           "QLabel#cryptoCenterSecurityText { color:%11; font-family:%5; font-size:" + fincept::ui::fs(11) + ";"
                            "  background:transparent; }"
 
                            // Primary connect button
                            "QPushButton#cryptoCenterPrimaryButton { background:rgba(217,119,6,0.10); color:%4;"
-                           "  border:1px solid %12; font-family:%5; font-size:12px; font-weight:700;"
+                           "  border:1px solid %12; font-family:%5; font-size:" + fincept::ui::fs(12) + "; font-weight:700;"
                            "  letter-spacing:1.5px; padding:0 16px; }"
                            "QPushButton#cryptoCenterPrimaryButton:hover { background:%4; color:%1; }"
 
@@ -285,8 +285,8 @@ void CryptoCenterScreen::apply_theme() {
                            "QTabWidget#cryptoCenterTabs::pane { background:%1; border:none;"
                            "  border-top:1px solid %3; }"
                            "QTabWidget#cryptoCenterTabs QTabBar::tab { background:%2; color:%8;"
-                           "  font-family:%5; font-size:10px; font-weight:700; letter-spacing:1.4px;"
-                           "  padding:8px 14px; border-right:1px solid %3; }"
+                           "  font-family:%5; font-size:" + fincept::ui::fs(10) + "; font-weight:700; letter-spacing:1.4px;"
+                           "  padding:" + fincept::ui::pxs(8) + " " + fincept::ui::pxs(14) + "; border-right:1px solid %3; }"
                            "QTabWidget#cryptoCenterTabs QTabBar::tab:hover { background:%10; color:%7; }"
                            "QTabWidget#cryptoCenterTabs QTabBar::tab:selected { background:%1; color:%4;"
                            "  border-bottom:2px solid %4; }"
@@ -302,7 +302,7 @@ void CryptoCenterScreen::apply_theme() {
                                 POSITIVE())                 // %9
                            .arg(BG_RAISED(),                // %10
                                 TEXT_SECONDARY(),           // %11
-                                QStringLiteral("#78350f")); // %12 darker amber
+                                fincept::ui::colors::AMBER_DIM()); // %12 darker amber
 
     setStyleSheet(ss);
 }

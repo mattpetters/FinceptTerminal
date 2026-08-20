@@ -86,7 +86,7 @@ static const QStringList kSnapshotSymbols = services::MarketDataService::global_
 // ── Constructor ──────────────────────────────────────────────────────────────
 
 MarketPulsePanel::MarketPulsePanel(QWidget* parent) : QWidget(parent) {
-    setMinimumWidth(180);
+    setMinimumWidth(fincept::ui::scaled_px(180));
     setAttribute(Qt::WA_StyledBackground, true);
     setAutoFillBackground(true);
     // Constrain preferred width so the QSplitter doesn't give this panel
@@ -161,10 +161,10 @@ void MarketPulsePanel::refresh_theme() {
                                        .arg(ui::colors::BG_RAISED(), ui::colors::AMBER_DIM()));
     if (header_icon_)
         header_icon_->setStyleSheet(
-            QString("color: %1; font-size: 12px; background: transparent;").arg(ui::colors::AMBER()));
+            QString("color: %1; font-size:" + fincept::ui::fs(12) + "; background: transparent;").arg(ui::colors::AMBER()));
     if (header_title_)
         header_title_->setStyleSheet(
-            QString("color: %1; font-size: 10px; font-weight: bold; letter-spacing: 1px; background: transparent;")
+            QString("color: %1; font-size:" + fincept::ui::fs(10) + "; font-weight: bold; letter-spacing: 1px; background: transparent;")
                 .arg(ui::colors::AMBER()));
     if (header_live_dot_)
         header_live_dot_->setStyleSheet(QString("background: %1; border-radius: 3px;").arg(ui::colors::POSITIVE()));
@@ -173,8 +173,8 @@ void MarketPulsePanel::refresh_theme() {
     if (scroll_area_)
         scroll_area_->setStyleSheet(
             QString("QScrollArea{border:none;background:transparent;}"
-                    "QScrollBar:vertical{width:6px;background:transparent;}"
-                    "QScrollBar::handle:vertical{background:%1;border-radius:3px;min-height:20px;}"
+                    "QScrollBar:vertical{width:" + fincept::ui::pxs(6) + ";background:transparent;}"
+                    "QScrollBar::handle:vertical{background:%1;border-radius:3px;min-height:" + fincept::ui::pxs(20) + ";}"
                     "QScrollBar::add-line:vertical,QScrollBar::sub-line:vertical{height:0;}")
                 .arg(ui::colors::BORDER_MED()));
 
@@ -185,10 +185,10 @@ void MarketPulsePanel::refresh_theme() {
                 QString("background: %1; border-bottom: 1px solid %2; border-top: 1px solid %2;")
                     .arg(ui::colors::BG_RAISED(), ui::colors::BORDER_DIM()));
         if (sh.icon)
-            sh.icon->setStyleSheet(QString("color: %1; font-size: 10px; background: transparent;").arg(icon_color));
+            sh.icon->setStyleSheet(QString("color: %1; font-size:" + fincept::ui::fs(10) + "; background: transparent;").arg(icon_color));
         if (sh.title)
             sh.title->setStyleSheet(
-                QString("color: %1; font-size: 9px; font-weight: bold; letter-spacing: 0.5px; background: transparent;")
+                QString("color: %1; font-size:" + fincept::ui::fs(9) + "; font-weight: bold; letter-spacing: 0.5px; background: transparent;")
                     .arg(ui::colors::TEXT_SECONDARY()));
     };
 
@@ -201,11 +201,11 @@ void MarketPulsePanel::refresh_theme() {
     // ── Fear & Greed ──
     if (fg_header_label_)
         fg_header_label_->setStyleSheet(
-            QString("color: %1; font-size: 9px; font-weight: bold; letter-spacing: 0.5px; background: transparent;")
+            QString("color: %1; font-size:" + fincept::ui::fs(9) + "; font-weight: bold; letter-spacing: 0.5px; background: transparent;")
                 .arg(ui::colors::TEXT_SECONDARY()));
     if (fg_gauge_icon_)
         fg_gauge_icon_->setStyleSheet(
-            QString("color: %1; font-size: 12px; background: transparent;").arg(ui::colors::AMBER()));
+            QString("color: %1; font-size:" + fincept::ui::fs(12) + "; background: transparent;").arg(ui::colors::AMBER()));
     if (fg_gradient_bar_)
         fg_gradient_bar_->setStyleSheet(QString("QFrame { border-radius: 3px; "
                                                 "background: qlineargradient(x1:0, y1:0, x2:1, y2:0, "
@@ -213,30 +213,30 @@ void MarketPulsePanel::refresh_theme() {
                                             .arg(ui::colors::NEGATIVE(), ui::colors::AMBER(), ui::colors::WARNING(),
                                                  ui::colors::POSITIVE_DIM(), ui::colors::POSITIVE()));
     if (fg_score_val_)
-        fg_score_val_->setStyleSheet(QString("color: %1; font-size: 18px; font-weight: bold; background: transparent;")
+        fg_score_val_->setStyleSheet(QString("color: %1; font-size:" + fincept::ui::fs(18) + "; font-weight: bold; background: transparent;")
                                          .arg(ui::colors::TEXT_TERTIARY()));
     if (fg_score_max_)
         fg_score_max_->setStyleSheet(
-            QString("color: %1; font-size: 9px; background: transparent;").arg(ui::colors::TEXT_TERTIARY()));
+            QString("color: %1; font-size:" + fincept::ui::fs(9) + "; background: transparent;").arg(ui::colors::TEXT_TERTIARY()));
     if (fg_sentiment_)
         fg_sentiment_->setStyleSheet(
-            QString("color: %1; font-size: 9px; font-weight: bold; letter-spacing: 0.5px; background: transparent;")
+            QString("color: %1; font-size:" + fincept::ui::fs(9) + "; font-weight: bold; letter-spacing: 0.5px; background: transparent;")
                 .arg(ui::colors::TEXT_TERTIARY()));
 
     // ── Market Breadth rows ──
     auto style_breadth = [](BreadthRow& row) {
         if (row.name)
-            row.name->setStyleSheet(QString("color: %1; font-size: 9px; font-weight: bold; background: transparent;")
+            row.name->setStyleSheet(QString("color: %1; font-size:" + fincept::ui::fs(9) + "; font-weight: bold; background: transparent;")
                                         .arg(ui::colors::TEXT_SECONDARY()));
         if (row.adv)
             row.adv->setStyleSheet(
-                QString("color: %1; font-size: 8px; background: transparent;").arg(ui::colors::POSITIVE()));
+                QString("color: %1; font-size:" + fincept::ui::fs(8) + "; background: transparent;").arg(ui::colors::POSITIVE()));
         if (row.slash)
             row.slash->setStyleSheet(
-                QString("color: %1; font-size: 8px; background: transparent;").arg(ui::colors::TEXT_TERTIARY()));
+                QString("color: %1; font-size:" + fincept::ui::fs(8) + "; background: transparent;").arg(ui::colors::TEXT_TERTIARY()));
         if (row.dec)
             row.dec->setStyleSheet(
-                QString("color: %1; font-size: 8px; background: transparent;").arg(ui::colors::NEGATIVE()));
+                QString("color: %1; font-size:" + fincept::ui::fs(8) + "; background: transparent;").arg(ui::colors::NEGATIVE()));
         if (row.green)
             row.green->setStyleSheet(QString("background: %1; border-radius: 0;").arg(ui::colors::POSITIVE()));
         if (row.red)
@@ -264,13 +264,13 @@ void MarketPulsePanel::refresh_theme() {
             sd.row.container->setStyleSheet(QString("border-bottom: 1px solid %1;").arg(ui::colors::BORDER_DIM()));
         if (sd.row.name_lbl)
             sd.row.name_lbl->setStyleSheet(
-                QString("color: %1; font-size: 9px; font-weight: bold; letter-spacing: 0.3px; background: transparent;")
+                QString("color: %1; font-size:" + fincept::ui::fs(9) + "; font-weight: bold; letter-spacing: 0.3px; background: transparent;")
                     .arg(ui::colors::TEXT_SECONDARY()));
         if (sd.row.val)
             sd.row.val->setStyleSheet(
-                QString("color: %1; font-size: 10px; font-weight: bold; background: transparent;").arg(sd.val_color));
+                QString("color: %1; font-size:" + fincept::ui::fs(10) + "; font-weight: bold; background: transparent;").arg(sd.val_color));
         if (sd.row.chg)
-            sd.row.chg->setStyleSheet(QString("color: %1; font-size: 8px; font-weight: bold; background: transparent;")
+            sd.row.chg->setStyleSheet(QString("color: %1; font-size:" + fincept::ui::fs(8) + "; font-weight: bold; background: transparent;")
                                           .arg(ui::colors::TEXT_TERTIARY()));
     }
 
@@ -279,7 +279,7 @@ void MarketPulsePanel::refresh_theme() {
         if (hr.container)
             hr.container->setStyleSheet(QString("border-bottom: 1px solid %1;").arg(ui::colors::BORDER_DIM()));
         if (hr.name_lbl)
-            hr.name_lbl->setStyleSheet(QString("color: %1; font-size: 9px; font-weight: bold; background: transparent;")
+            hr.name_lbl->setStyleSheet(QString("color: %1; font-size:" + fincept::ui::fs(9) + "; font-weight: bold; background: transparent;")
                                            .arg(ui::colors::TEXT_SECONDARY()));
         // dot and status colors are data-driven (open/closed/pre) —
         // refresh_market_hours() handles those, call it to re-resolve tokens.
@@ -344,7 +344,7 @@ void MarketPulsePanel::flush_render() {
 
 QWidget* MarketPulsePanel::build_header() {
     header_bar_ = new QWidget(this);
-    header_bar_->setFixedHeight(30);
+    header_bar_->setFixedHeight(fincept::ui::scaled_px(30));
     // Styling applied by refresh_theme()
 
     auto* hl = new QHBoxLayout(header_bar_);
@@ -358,7 +358,7 @@ QWidget* MarketPulsePanel::build_header() {
     hl->addStretch();
 
     header_live_dot_ = new QLabel;
-    header_live_dot_->setFixedSize(6, 6);
+    header_live_dot_->setFixedSize(fincept::ui::scaled_px(6), fincept::ui::scaled_px(6));
     hl->addWidget(header_live_dot_);
 
     return header_bar_;
@@ -367,7 +367,7 @@ QWidget* MarketPulsePanel::build_header() {
 QWidget* MarketPulsePanel::build_section_header(const QString& title, const QString& icon_char, const QString& color) {
     Q_UNUSED(color)
     auto* w = new QWidget(this);
-    w->setFixedHeight(26);
+    w->setFixedHeight(fincept::ui::scaled_px(26));
     // Styling applied by refresh_theme() via style_section lambda
 
     auto* hl = new QHBoxLayout(w);
@@ -428,7 +428,7 @@ QWidget* MarketPulsePanel::build_fear_greed_section() {
 
     // Gradient bar (red→green, themed)
     fg_gradient_bar_ = new QFrame;
-    fg_gradient_bar_->setFixedHeight(6);
+    fg_gradient_bar_->setFixedHeight(fincept::ui::scaled_px(6));
     vl->addWidget(fg_gradient_bar_);
 
     // Score row
@@ -495,7 +495,7 @@ QWidget* MarketPulsePanel::build_breadth_section() {
         rl->addWidget(top);
 
         auto* bar_container = new QWidget(this);
-        bar_container->setFixedHeight(4);
+        bar_container->setFixedHeight(fincept::ui::scaled_px(4));
         auto* bar_layout = new QHBoxLayout(bar_container);
         bar_layout->setContentsMargins(0, 0, 0, 0);
         bar_layout->setSpacing(0);
@@ -578,10 +578,10 @@ void MarketPulsePanel::style_mover_section(QWidget* container, bool positive_sec
     container->setStyleSheet(
         QString("QWidget#pulseMoverRow{border-bottom:1px solid %1;}"
                 "QWidget#pulseMoverRow QLabel{background:transparent;}"
-                "QLabel#pulseMoverSym{color:%2;font-size:10px;font-weight:bold;}"
-                "QLabel#pulseMoverArrow{color:%3;font-size:8px;}"
-                "QLabel#pulseMoverChg{color:%3;font-size:10px;font-weight:bold;}"
-                "QLabel#pulseMoverVol{color:%4;font-size:8px;}")
+                "QLabel#pulseMoverSym{color:%2;font-size:" + fincept::ui::fs(10) + ";font-weight:bold;}"
+                "QLabel#pulseMoverArrow{color:%3;font-size:" + fincept::ui::fs(8) + ";}"
+                "QLabel#pulseMoverChg{color:%3;font-size:" + fincept::ui::fs(10) + ";font-weight:bold;}"
+                "QLabel#pulseMoverVol{color:%4;font-size:" + fincept::ui::fs(8) + ";}")
             .arg(ui::colors::BORDER_DIM(), ui::colors::TEXT_PRIMARY(), accent, ui::colors::TEXT_TERTIARY()));
 }
 
@@ -728,7 +728,7 @@ QWidget* MarketPulsePanel::build_market_hours_section() {
         hr.name_source_key = QString::fromUtf8(ex.name);
 
         hr.dot = new QLabel;
-        hr.dot->setFixedSize(5, 5);
+        hr.dot->setFixedSize(fincept::ui::scaled_px(5), fincept::ui::scaled_px(5));
         rl->addWidget(hr.dot);
 
         hr.status = new QLabel;
@@ -796,7 +796,7 @@ void MarketPulsePanel::refresh_market_hours() {
         else
             hr.status->setText(tr("CLOSED"));
         hr.status->setStyleSheet(
-            QString("color: %1; font-size: 8px; font-weight: bold; background: transparent;").arg(color));
+            QString("color: %1; font-size:" + fincept::ui::fs(8) + "; font-weight: bold; background: transparent;").arg(color));
     }
 }
 
@@ -916,11 +916,11 @@ void MarketPulsePanel::rebuild_breadth_from_cache() {
         fg_applied_color_ = sentiment_color;
         if (fg_score_val_)
             fg_score_val_->setStyleSheet(
-                QString("color: %1; font-size: 18px; font-weight: bold; background: transparent;")
+                QString("color: %1; font-size:" + fincept::ui::fs(18) + "; font-weight: bold; background: transparent;")
                     .arg(sentiment_color));
         if (fg_sentiment_)
             fg_sentiment_->setStyleSheet(
-                QString("color: %1; font-size: 9px; font-weight: bold; letter-spacing: 0.5px; background: transparent;")
+                QString("color: %1; font-size:" + fincept::ui::fs(9) + "; font-weight: bold; letter-spacing: 0.5px; background: transparent;")
                     .arg(sentiment_color));
     }
 }
@@ -977,7 +977,7 @@ void MarketPulsePanel::rebuild_snapshot_from_cache() {
         row.chg->setText(fmt_chg(q));
         QString chg_color = q.change_pct >= 0 ? ui::colors::POSITIVE() : ui::colors::NEGATIVE();
         row.chg->setStyleSheet(
-            QString("color: %1; font-size: 8px; font-weight: bold; background: transparent;").arg(chg_color));
+            QString("color: %1; font-size:" + fincept::ui::fs(8) + "; font-weight: bold; background: transparent;").arg(chg_color));
     };
     update_stat("^VIX", vix_row_);
     update_stat("^TNX", us10y_row_);

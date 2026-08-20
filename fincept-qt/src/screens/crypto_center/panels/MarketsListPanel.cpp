@@ -73,7 +73,7 @@ void MarketsListPanel::build_ui() {
 
     auto* head = new QWidget(this);
     head->setObjectName(QStringLiteral("marketsListHead"));
-    head->setFixedHeight(34);
+    head->setFixedHeight(fincept::ui::scaled_px(34));
     auto* hl = new QHBoxLayout(head);
     hl->setContentsMargins(12, 0, 12, 0);
     hl->setSpacing(0);
@@ -98,7 +98,7 @@ void MarketsListPanel::build_ui() {
     table_->setEditTriggers(QAbstractItemView::NoEditTriggers);
     table_->setAlternatingRowColors(false);
     table_->setShowGrid(false);
-    table_->setMinimumHeight(220);
+    table_->setMinimumHeight(fincept::ui::scaled_px(220));
 
     auto* h = table_->horizontalHeader();
     h->setSectionResizeMode(0, QHeaderView::Stretch);
@@ -123,25 +123,25 @@ void MarketsListPanel::apply_theme() {
     using namespace ui::colors;
     const QString font = font_stack();
 
-    const QString ss = QStringLiteral("QWidget#marketsListPanel { background:%1; }"
+    const QString ss = QString("QWidget#marketsListPanel { background:%1; }"
                                       "QWidget#marketsListHead { background:%2; border-bottom:1px solid %3; }"
-                                      "QLabel#marketsListTitle { color:%4; font-family:%5; font-size:11px;"
+                                      "QLabel#marketsListTitle { color:%4; font-family:%5; font-size:" + fincept::ui::fs(11) + ";"
                                       "  font-weight:700; letter-spacing:1.2px; background:transparent; }"
-                                      "QLabel#marketsListStatusLive { color:%6; font-family:%5; font-size:10px;"
+                                      "QLabel#marketsListStatusLive { color:%6; font-family:%5; font-size:" + fincept::ui::fs(10) + ";"
                                       "  font-weight:700; letter-spacing:1.2px; background:transparent; }"
-                                      "QLabel#marketsListStatusDemo { color:%7; font-family:%5; font-size:10px;"
+                                      "QLabel#marketsListStatusDemo { color:%7; font-family:%5; font-size:" + fincept::ui::fs(10) + ";"
                                       "  font-weight:700; letter-spacing:1.2px; background:transparent; }"
-                                      "QLabel#marketsListStatusError { color:%8; font-family:%5; font-size:10px;"
+                                      "QLabel#marketsListStatusError { color:%8; font-family:%5; font-size:" + fincept::ui::fs(10) + ";"
                                       "  font-weight:700; letter-spacing:1.2px; background:transparent; }"
                                       "QTableWidget#marketsListTable { background:%1; color:%9;"
-                                      "  font-family:%5; font-size:11px; gridline-color:%3; border:none; }"
-                                      "QTableWidget#marketsListTable::item { padding:6px 10px; }"
+                                      "  font-family:%5; font-size:" + fincept::ui::fs(11) + "; gridline-color:%3; border:none; }"
+                                      "QTableWidget#marketsListTable::item { padding:" + fincept::ui::pxs(6) + " " + fincept::ui::pxs(10) + "; }"
                                       "QTableWidget#marketsListTable::item:selected { background:rgba(217,119,6,0.10);"
                                       "  color:%4; }"
                                       "QHeaderView::section { background:%2; color:%7; font-family:%5;"
-                                      "  font-size:10px; font-weight:700; letter-spacing:1.2px; padding:6px 10px;"
+                                      "  font-size:" + fincept::ui::fs(10) + "; font-weight:700; letter-spacing:1.2px; padding:" + fincept::ui::pxs(6) + " " + fincept::ui::pxs(10) + ";"
                                       "  border:none; border-bottom:1px solid %3; }"
-                                      "QLabel#marketsListFooter { color:%7; font-family:%5; font-size:10px;"
+                                      "QLabel#marketsListFooter { color:%7; font-family:%5; font-size:" + fincept::ui::fs(10) + ";"
                                       "  background:transparent; }")
                            .arg(BG_BASE(),       // %1
                                 BG_SURFACE(),    // %2 (panel chrome bg lives outside; this matches table header)

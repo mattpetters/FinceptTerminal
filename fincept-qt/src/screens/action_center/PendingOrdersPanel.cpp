@@ -37,7 +37,7 @@ PendingOrdersPanel::PendingOrdersPanel(QWidget* parent) : QWidget(parent) {
     setObjectName("pendingOrdersPanel");
     // Frameless popup: auto-closes when the user clicks elsewhere.
     setWindowFlags(Qt::Popup);
-    setFixedSize(760, 380);
+    setFixedSize(fincept::ui::scaled_px(760), fincept::ui::scaled_px(380));
     build_ui();
 
     // Live updates — wire ActionCenter signals once, here (a popup has no
@@ -63,29 +63,29 @@ void PendingOrdersPanel::build_ui() {
     // Global stylesheet via descendant selectors (P7) — amber #d97706 accents.
     setStyleSheet(QString("#pendingOrdersPanel{background:%1;border:1px solid %3;}"
                           "#acHeader{background:%2;border-bottom:1px solid %3;}"
-                          "#acTitle{color:%4;font-size:14px;font-weight:700;letter-spacing:0.5px;}"
+                          "#acTitle{color:%4;font-size:" + fincept::ui::fs(14) + ";font-weight:700;letter-spacing:0.5px;}"
                           "#acStatsBar{background:%2;border-bottom:1px solid %3;}"
-                          "#acStatCaption{color:%5;font-size:10px;letter-spacing:0.5px;}"
-                          "#acStatValue{color:%6;font-size:15px;font-weight:700;}"
+                          "#acStatCaption{color:%5;font-size:" + fincept::ui::fs(10) + ";letter-spacing:0.5px;}"
+                          "#acStatValue{color:%6;font-size:" + fincept::ui::fs(15) + ";font-weight:700;}"
                           "#acTable{background:%1;color:%6;gridline-color:%3;border:none;}"
-                          "#acTable::item{padding:2px 6px;}"
+                          "#acTable::item{padding:2px " + fincept::ui::pxs(6) + ";}"
                           "QHeaderView::section{background:%2;color:%5;border:none;border-bottom:1px solid %3;"
-                          "padding:4px 6px;font-size:10px;font-weight:700;letter-spacing:0.5px;}"
-                          "#acCombo{background:%2;color:%6;border:1px solid %3;padding:3px 8px;font-size:11px;}"
+                          "padding:" + fincept::ui::pxs(4) + " " + fincept::ui::pxs(6) + ";font-size:" + fincept::ui::fs(10) + ";font-weight:700;letter-spacing:0.5px;}"
+                          "#acCombo{background:%2;color:%6;border:1px solid %3;padding:3px " + fincept::ui::pxs(8) + ";font-size:" + fincept::ui::fs(11) + ";}"
                           "#acApproveAll{background:rgba(34,197,94,0.14);color:%7;border:1px solid %7;"
-                          "padding:5px 16px;font-size:11px;font-weight:700;letter-spacing:0.5px;border-radius:2px;}"
+                          "padding:" + fincept::ui::pxs(5) + " " + fincept::ui::pxs(16) + ";font-size:" + fincept::ui::fs(11) + ";font-weight:700;letter-spacing:0.5px;border-radius:2px;}"
                           "#acApproveAll:hover{background:rgba(34,197,94,0.28);}"
                           "#acRejectAll{background:rgba(220,38,38,0.12);color:%8;border:1px solid %8;"
-                          "padding:5px 16px;font-size:11px;font-weight:700;letter-spacing:0.5px;border-radius:2px;}"
+                          "padding:" + fincept::ui::pxs(5) + " " + fincept::ui::pxs(16) + ";font-size:" + fincept::ui::fs(11) + ";font-weight:700;letter-spacing:0.5px;border-radius:2px;}"
                           "#acRejectAll:hover{background:rgba(220,38,38,0.25);}"
                           // Per-row action buttons: hoisted here (P7) so refresh()
                           // doesn't reparse two stylesheets per row on every update.
                           "#acRowApprove{background:rgba(34,197,94,0.14);color:%7;border:1px solid %7;"
-                          "padding:2px 10px;font-size:10px;font-weight:700;border-radius:2px;}"
+                          "padding:2px " + fincept::ui::pxs(10) + ";font-size:" + fincept::ui::fs(10) + ";font-weight:700;border-radius:2px;}"
                           "#acRowApprove:hover{background:rgba(34,197,94,0.28);}"
                           "#acRowApprove:disabled{color:%5;border-color:%5;background:transparent;}"
                           "#acRowReject{background:rgba(220,38,38,0.12);color:%8;border:1px solid %8;"
-                          "padding:2px 10px;font-size:10px;font-weight:700;border-radius:2px;}"
+                          "padding:2px " + fincept::ui::pxs(10) + ";font-size:" + fincept::ui::fs(10) + ";font-weight:700;border-radius:2px;}"
                           "#acRowReject:hover{background:rgba(220,38,38,0.25);}"
                           "#acRowReject:disabled{color:%5;border-color:%5;background:transparent;}")
                       .arg(fincept::ui::colors::DARK(), fincept::ui::colors::PANEL(), fincept::ui::colors::BORDER(),
@@ -109,7 +109,7 @@ void PendingOrdersPanel::build_ui() {
     hlay->addWidget(account_caption_);
     account_combo_ = new QComboBox;
     account_combo_->setObjectName("acCombo");
-    account_combo_->setMinimumWidth(180);
+    account_combo_->setMinimumWidth(fincept::ui::scaled_px(180));
     hlay->addWidget(account_combo_);
 
     show_caption_ = new QLabel(tr("Show:"));
@@ -176,10 +176,10 @@ void PendingOrdersPanel::build_ui() {
     table_->setSelectionBehavior(QAbstractItemView::SelectRows);
     table_->setEditTriggers(QAbstractItemView::NoEditTriggers);
     table_->setShowGrid(false);
-    table_->verticalHeader()->setDefaultSectionSize(28);
+    table_->verticalHeader()->setDefaultSectionSize(fincept::ui::scaled_px(28));
     table_->horizontalHeader()->setStretchLastSection(false);
     table_->horizontalHeader()->setSectionResizeMode(kColSymbol, QHeaderView::Stretch);
-    table_->setColumnWidth(kColActions, 170);
+    table_->setColumnWidth(kColActions, fincept::ui::scaled_px(170));
     root->addWidget(table_, 1);
 
     // ── Wiring ────────────────────────────────────────────────────────────────

@@ -43,7 +43,7 @@ void ConflictMonitorPanel::build_ui() {
 
     auto* map_toolbar = new QWidget(map_container);
     map_toolbar->setObjectName("gpMapToolbar");
-    map_toolbar->setFixedHeight(32);
+    map_toolbar->setFixedHeight(fincept::ui::scaled_px(32));
     map_toolbar->setStyleSheet(QString("#gpMapToolbar { background:%1; border-bottom:1px solid %2; }")
                                    .arg(ui::colors::BG_RAISED(), ui::colors::BORDER_MED()));
     auto* mt_hl = new QHBoxLayout(map_toolbar);
@@ -51,31 +51,31 @@ void ConflictMonitorPanel::build_ui() {
     mt_hl->setSpacing(8);
 
     auto* map_accent = new QLabel(map_toolbar);
-    map_accent->setFixedSize(3, 12);
+    map_accent->setFixedSize(3, fincept::ui::scaled_px(12));
     map_accent->setStyleSheet(QString("background:%1; border-radius:1px;").arg(ui::colors::AMBER()));
     mt_hl->addWidget(map_accent);
 
     auto* map_title = new QLabel(tr("CONFLICT MAP"), map_toolbar);
-    map_title->setStyleSheet(QString("color:%1; font-size:11px; font-weight:700; font-family:%2; letter-spacing:1px;")
+    map_title->setStyleSheet(QString("color:%1; font-size:" + fincept::ui::fs(11) + "; font-weight:700; font-family:%2; letter-spacing:1px;")
                                  .arg(ui::colors::AMBER())
                                  .arg(ui::fonts::DATA_FAMILY));
     mt_hl->addWidget(map_title);
     mt_hl->addStretch();
 
     auto* basemap_cap = new QLabel(tr("BASEMAP"), map_toolbar);
-    basemap_cap->setStyleSheet(QString("color:%1; font-size:8px; font-weight:700; font-family:%2; letter-spacing:1px;")
+    basemap_cap->setStyleSheet(QString("color:%1; font-size:" + fincept::ui::fs(8) + "; font-weight:700; font-family:%2; letter-spacing:1px;")
                                    .arg(ui::colors::TEXT_TERTIARY())
                                    .arg(ui::fonts::DATA_FAMILY));
     mt_hl->addWidget(basemap_cap);
 
     map_type_combo_ = new QComboBox(map_toolbar);
     map_type_combo_->setCursor(Qt::PointingHandCursor);
-    map_type_combo_->setFixedWidth(132);
+    map_type_combo_->setFixedWidth(fincept::ui::scaled_px(132));
     map_type_combo_->setStyleSheet(
         QString("QComboBox { background:%1; color:%2; border:1px solid %3; border-radius:2px;"
-                "font-family:%6; font-size:%7px; font-weight:700; padding:3px 8px; }"
+                "font-family:%6; font-size:%7px; font-weight:700; padding:3px " + fincept::ui::pxs(8) + "; }"
                 "QComboBox:hover, QComboBox:focus { border-color:%4; }"
-                "QComboBox::drop-down { border:none; width:16px; }"
+                "QComboBox::drop-down { border:none; width:" + fincept::ui::pxs(16) + "; }"
                 "QComboBox::down-arrow { image:none; width:0; height:0;"
                 "border-left:3px solid transparent; border-right:3px solid transparent;"
                 "border-top:4px solid %4; margin-right:6px; }"
@@ -85,13 +85,13 @@ void ConflictMonitorPanel::build_ui() {
             .arg(ui::colors::BG_RAISED(), ui::colors::TEXT_PRIMARY(), ui::colors::BORDER_MED(), ui::colors::AMBER(),
                  ui::colors::BG_HOVER())
             .arg(ui::fonts::DATA_FAMILY)
-            .arg(ui::fonts::SMALL));
+            .arg(ui::fonts::SMALL()));
     mt_hl->addWidget(map_type_combo_);
 
     mc_vl->addWidget(map_toolbar);
 
     map_widget_ = new fincept::ui::WorldMapWidget(map_container);
-    map_widget_->setMinimumHeight(280);
+    map_widget_->setMinimumHeight(fincept::ui::scaled_px(280));
     mc_vl->addWidget(map_widget_, 1);
 
     left_splitter->addWidget(map_container);
@@ -144,7 +144,7 @@ void ConflictMonitorPanel::build_ui() {
 
     events_table_->setColumnHidden(5, true);
     events_table_->setColumnHidden(6, true);
-    events_table_->verticalHeader()->setDefaultSectionSize(26);
+    events_table_->verticalHeader()->setDefaultSectionSize(fincept::ui::scaled_px(26));
     events_table_->setAccessibleName(tr("Conflict events"));
     events_table_->setAccessibleDescription(
         tr("Geopolitical events from the news-events API. Arrow keys move between events; the detail panel and the "
@@ -164,14 +164,14 @@ void ConflictMonitorPanel::build_ui() {
     events_table_->setStyleSheet(
         QString("QTableWidget { background:%1; color:%2; gridline-color:%3;"
                 "font-family:%4; font-size:%5px; border:none; }"
-                "QTableWidget::item { padding:3px 8px; }"
+                "QTableWidget::item { padding:3px " + fincept::ui::pxs(8) + "; }"
                 "QTableWidget::item:selected { background:rgba(255,0,0,0.15); }"
                 "QHeaderView::section { background:%6; color:%7; font-weight:700;"
-                "padding:5px 8px; border:1px solid %3; font-family:%4; font-size:%5px; }"
+                "padding:" + fincept::ui::pxs(5) + " " + fincept::ui::pxs(8) + "; border:1px solid %3; font-family:%4; font-size:%5px; }"
                 "QTableWidget::item:alternate { background:%8; }")
             .arg(ui::colors::BG_SURFACE(), ui::colors::TEXT_PRIMARY(), ui::colors::BORDER_DIM())
             .arg(ui::fonts::DATA_FAMILY)
-            .arg(ui::fonts::SMALL)
+            .arg(ui::fonts::SMALL())
             .arg(ui::colors::BG_RAISED())
             .arg(ui::colors::TEXT_SECONDARY())
             .arg(ui::colors::ROW_ALT()));
@@ -216,11 +216,11 @@ void ConflictMonitorPanel::build_ui() {
         const QString cat_rgb = QString("%1,%2,%3").arg(cat_color.red()).arg(cat_color.green()).arg(cat_color.blue());
         detail_category_->setStyleSheet(QString("color:%1; background:rgba(%2,0.12);"
                                                 "border:1px solid rgba(%2,0.45);"
-                                                "padding:3px 8px; font-size:%3px; font-weight:700;"
+                                                "padding:3px " + fincept::ui::pxs(8) + "; font-size:%3px; font-weight:700;"
                                                 "font-family:%4; letter-spacing:1px;")
                                             .arg(cat_hex)
                                             .arg(cat_rgb)
-                                            .arg(ui::fonts::TINY)
+                                            .arg(ui::fonts::TINY())
                                             .arg(ui::fonts::DATA_FAMILY));
 
         if (empty_state_)
@@ -229,7 +229,7 @@ void ConflictMonitorPanel::build_ui() {
     });
     left_splitter->addWidget(events_table_);
 
-    events_table_->setMinimumHeight(180);
+    events_table_->setMinimumHeight(fincept::ui::scaled_px(180));
     left_splitter->setStretchFactor(0, 5);
     left_splitter->setStretchFactor(1, 5);
     // Initial split — keeps the map at a useful height even before the user
@@ -244,7 +244,7 @@ void ConflictMonitorPanel::build_ui() {
 // ── Sidebar: scrollable column with overview, top categories, hotspots, event details
 QWidget* ConflictMonitorPanel::build_sidebar() {
     auto* sidebar = new QWidget(this);
-    sidebar->setFixedWidth(280);
+    sidebar->setFixedWidth(fincept::ui::scaled_px(280));
     sidebar->setStyleSheet(
         QString("background:%1; border-left:1px solid %2;").arg(ui::colors::BG_SURFACE(), ui::colors::BORDER_DIM()));
 
@@ -257,7 +257,7 @@ QWidget* ConflictMonitorPanel::build_sidebar() {
     scroll->setFrameShape(QFrame::NoFrame);
     scroll->setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
     scroll->setStyleSheet(QString("QScrollArea { background:transparent; border:none; }"
-                                  "QScrollBar:vertical { background:%1; width:6px; }"
+                                  "QScrollBar:vertical { background:%1; width:" + fincept::ui::pxs(6) + "; }"
                                   "QScrollBar::handle:vertical { background:%2; border-radius:3px; }"
                                   "QScrollBar::add-line, QScrollBar::sub-line { height:0px; }")
                               .arg(ui::colors::BG_SURFACE(), ui::colors::BORDER_MED()));
@@ -287,7 +287,7 @@ QWidget* ConflictMonitorPanel::make_section_header(const QString& text, QWidget*
     lbl->setStyleSheet(QString("color:%1; font-size:%2px; font-weight:700; font-family:%3;"
                                "letter-spacing:1.5px;")
                            .arg(ui::colors::NEGATIVE())
-                           .arg(ui::fonts::TINY)
+                           .arg(ui::fonts::TINY())
                            .arg(ui::fonts::DATA_FAMILY()));
     return lbl;
 }
@@ -311,7 +311,7 @@ QWidget* ConflictMonitorPanel::make_stat_tile(const QString& label, QLabel** val
     val->setStyleSheet(QString("color:%1; font-size:%2px; font-weight:700; font-family:%3;"
                                "background:transparent; border:none;")
                            .arg(ui::colors::TEXT_PRIMARY())
-                           .arg(ui::fonts::HEADER)
+                           .arg(ui::fonts::HEADER())
                            .arg(ui::fonts::DATA_FAMILY()));
     val->setAlignment(Qt::AlignCenter);
     tl->addWidget(val);
@@ -320,7 +320,7 @@ QWidget* ConflictMonitorPanel::make_stat_tile(const QString& label, QLabel** val
     lbl->setStyleSheet(QString("color:%1; font-size:%2px; font-family:%3; letter-spacing:1px;"
                                "background:transparent; border:none;")
                            .arg(ui::colors::TEXT_TERTIARY())
-                           .arg(ui::fonts::TINY)
+                           .arg(ui::fonts::TINY())
                            .arg(ui::fonts::DATA_FAMILY()));
     lbl->setAlignment(Qt::AlignCenter);
     tl->addWidget(lbl);
@@ -386,7 +386,7 @@ QWidget* ConflictMonitorPanel::build_top_categories_section(QWidget* parent) {
     empty->setObjectName("topcat_empty");
     empty->setStyleSheet(QString("color:%1; font-size:%2px; font-family:%3; font-style:italic;")
                              .arg(ui::colors::TEXT_TERTIARY())
-                             .arg(ui::fonts::SMALL)
+                             .arg(ui::fonts::SMALL())
                              .arg(ui::fonts::DATA_FAMILY()));
     stats_layout_->addWidget(empty);
     return w;
@@ -411,7 +411,7 @@ QWidget* ConflictMonitorPanel::build_hotspots_section(QWidget* parent) {
     auto* empty = new QLabel(tr("Waiting for events…"), w);
     empty->setStyleSheet(QString("color:%1; font-size:%2px; font-family:%3; font-style:italic;")
                              .arg(ui::colors::TEXT_TERTIARY())
-                             .arg(ui::fonts::SMALL)
+                             .arg(ui::fonts::SMALL())
                              .arg(ui::fonts::DATA_FAMILY()));
     hotspots_layout_->addWidget(empty);
     return w;
@@ -432,9 +432,9 @@ QWidget* ConflictMonitorPanel::build_event_details_section(QWidget* parent) {
     empty_state_->setAlignment(Qt::AlignLeft | Qt::AlignVCenter);
     empty_state_->setStyleSheet(QString("color:%1; font-size:%2px; font-family:%3;"
                                         "background:%4; border:1px dashed %5;"
-                                        "padding:14px 12px;")
+                                        "padding:" + fincept::ui::pxs(14) + " " + fincept::ui::pxs(12) + ";")
                                     .arg(ui::colors::TEXT_TERTIARY())
-                                    .arg(ui::fonts::SMALL)
+                                    .arg(ui::fonts::SMALL())
                                     .arg(ui::fonts::DATA_FAMILY())
                                     .arg(ui::colors::BG_RAISED())
                                     .arg(ui::colors::BORDER_DIM()));
@@ -470,7 +470,7 @@ QWidget* ConflictMonitorPanel::build_event_details_section(QWidget* parent) {
     detail_title_->setStyleSheet(QString("color:%1; font-size:%2px; font-weight:700; font-family:%3;"
                                          "background:transparent; border:none; line-height:1.3;")
                                      .arg(ui::colors::TEXT_PRIMARY())
-                                     .arg(ui::fonts::BODY)
+                                     .arg(ui::fonts::BODY())
                                      .arg(ui::fonts::DATA_FAMILY()));
     dvl->addWidget(detail_title_);
 
@@ -478,12 +478,12 @@ QWidget* ConflictMonitorPanel::build_event_details_section(QWidget* parent) {
     auto field_label_style = QString("color:%1; font-size:%2px; font-family:%3;"
                                      "letter-spacing:1px; background:transparent; border:none;")
                                  .arg(ui::colors::TEXT_TERTIARY())
-                                 .arg(ui::fonts::TINY)
+                                 .arg(ui::fonts::TINY())
                                  .arg(ui::fonts::DATA_FAMILY());
     auto value_style = QString("color:%1; font-size:%2px; font-weight:700; font-family:%3;"
                                "background:transparent; border:none;")
                            .arg(ui::colors::TEXT_PRIMARY())
-                           .arg(ui::fonts::SMALL)
+                           .arg(ui::fonts::SMALL())
                            .arg(ui::fonts::DATA_FAMILY());
 
     auto* fields_grid_w = new QWidget(detail_panel_);
@@ -540,12 +540,12 @@ QWidget* ConflictMonitorPanel::build_event_details_section(QWidget* parent) {
         QColor neg(ui::colors::NEGATIVE());
         detail_open_btn_->setStyleSheet(QString("QPushButton { background:%1; color:%2;"
                                                 "font-family:%3; font-size:%4px; font-weight:700;"
-                                                "border:none; padding:7px 12px; letter-spacing:1px; }"
+                                                "border:none; padding:" + fincept::ui::pxs(7) + " " + fincept::ui::pxs(12) + "; letter-spacing:1px; }"
                                                 "QPushButton:hover { background:%5; }")
                                             .arg(ui::colors::NEGATIVE())
                                             .arg(ui::colors::BG_BASE())
                                             .arg(ui::fonts::DATA_FAMILY())
-                                            .arg(ui::fonts::SMALL)
+                                            .arg(ui::fonts::SMALL())
                                             .arg(neg.darker(120).name()));
     }
     connect(detail_open_btn_, &QPushButton::clicked, this, [this]() {
@@ -679,7 +679,7 @@ void ConflictMonitorPanel::update_stats(const QVector<NewsEvent>& events) {
         auto* empty = new QLabel(tr("No events match the current filters."), this);
         empty->setStyleSheet(QString("color:%1; font-size:%2px; font-family:%3; font-style:italic;")
                                  .arg(ui::colors::TEXT_TERTIARY())
-                                 .arg(ui::fonts::SMALL)
+                                 .arg(ui::fonts::SMALL())
                                  .arg(ui::fonts::DATA_FAMILY()));
         stats_layout_->addWidget(empty);
         return;
@@ -708,7 +708,7 @@ void ConflictMonitorPanel::update_stats(const QVector<NewsEvent>& events) {
         tl->setSpacing(6);
 
         auto* dot = new QWidget(top);
-        dot->setFixedSize(8, 8);
+        dot->setFixedSize(fincept::ui::scaled_px(8), fincept::ui::scaled_px(8));
         dot->setStyleSheet(QString("background:%1; border-radius:4px;").arg(col_hex));
         tl->addWidget(dot, 0, Qt::AlignVCenter);
 
@@ -716,7 +716,7 @@ void ConflictMonitorPanel::update_stats(const QVector<NewsEvent>& events) {
         name->setStyleSheet(QString("color:%1; font-size:%2px; font-family:%3;"
                                     "background:transparent; border:none;")
                                 .arg(ui::colors::TEXT_SECONDARY())
-                                .arg(ui::fonts::SMALL)
+                                .arg(ui::fonts::SMALL())
                                 .arg(ui::fonts::DATA_FAMILY()));
         tl->addWidget(name, 1);
 
@@ -724,14 +724,14 @@ void ConflictMonitorPanel::update_stats(const QVector<NewsEvent>& events) {
         cnt->setStyleSheet(QString("color:%1; font-size:%2px; font-weight:700; font-family:%3;"
                                    "background:transparent; border:none;")
                                .arg(ui::colors::TEXT_PRIMARY())
-                               .arg(ui::fonts::SMALL)
+                               .arg(ui::fonts::SMALL())
                                .arg(ui::fonts::DATA_FAMILY()));
         tl->addWidget(cnt, 0, Qt::AlignRight);
         rvl->addWidget(top);
 
         // Proportional bar (track + fill)
         auto* track = new QWidget(row);
-        track->setFixedHeight(4);
+        track->setFixedHeight(fincept::ui::scaled_px(4));
         track->setStyleSheet(QString("background:rgba(%1,0.10); border:none;").arg(col_rgb));
         auto* trackHl = new QHBoxLayout(track);
         trackHl->setContentsMargins(0, 0, 0, 0);
@@ -739,7 +739,7 @@ void ConflictMonitorPanel::update_stats(const QVector<NewsEvent>& events) {
 
         auto* fill = new QWidget(track);
         fill->setStyleSheet(QString("background:%1; border:none;").arg(col_hex));
-        fill->setFixedHeight(4);
+        fill->setFixedHeight(fincept::ui::scaled_px(4));
         trackHl->addWidget(fill, qMax(1, int(pct * 1000)));
         trackHl->addStretch(qMax(0, int((1.0 - pct) * 1000)));
 
@@ -774,7 +774,7 @@ void ConflictMonitorPanel::update_hotspots(const QVector<NewsEvent>& events) {
         auto* empty = new QLabel(tr("No country data."), this);
         empty->setStyleSheet(QString("color:%1; font-size:%2px; font-family:%3; font-style:italic;")
                                  .arg(ui::colors::TEXT_TERTIARY())
-                                 .arg(ui::fonts::SMALL)
+                                 .arg(ui::fonts::SMALL())
                                  .arg(ui::fonts::DATA_FAMILY()));
         hotspots_layout_->addWidget(empty);
         return;
@@ -801,11 +801,11 @@ void ConflictMonitorPanel::update_hotspots(const QVector<NewsEvent>& events) {
         tl->setSpacing(6);
 
         auto* rank = new QLabel(QString("%1.").arg(i + 1), top);
-        rank->setFixedWidth(18);
+        rank->setFixedWidth(fincept::ui::scaled_px(18));
         rank->setStyleSheet(QString("color:%1; font-size:%2px; font-weight:700; font-family:%3;"
                                     "background:transparent; border:none;")
                                 .arg(ui::colors::TEXT_TERTIARY())
-                                .arg(ui::fonts::TINY)
+                                .arg(ui::fonts::TINY())
                                 .arg(ui::fonts::DATA_FAMILY()));
         tl->addWidget(rank);
 
@@ -813,7 +813,7 @@ void ConflictMonitorPanel::update_hotspots(const QVector<NewsEvent>& events) {
         name->setStyleSheet(QString("color:%1; font-size:%2px; font-family:%3;"
                                     "background:transparent; border:none;")
                                 .arg(ui::colors::TEXT_PRIMARY())
-                                .arg(ui::fonts::SMALL)
+                                .arg(ui::fonts::SMALL())
                                 .arg(ui::fonts::DATA_FAMILY()));
         tl->addWidget(name, 1);
 
@@ -821,7 +821,7 @@ void ConflictMonitorPanel::update_hotspots(const QVector<NewsEvent>& events) {
         cnt->setStyleSheet(QString("color:%1; font-size:%2px; font-weight:700; font-family:%3;"
                                    "background:transparent; border:none;")
                                .arg(ui::colors::NEGATIVE())
-                               .arg(ui::fonts::SMALL)
+                               .arg(ui::fonts::SMALL())
                                .arg(ui::fonts::DATA_FAMILY()));
         tl->addWidget(cnt, 0, Qt::AlignRight);
         rvl->addWidget(top);

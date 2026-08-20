@@ -30,9 +30,9 @@ namespace fincept::screens {
 
 // ── Palette for multi-series charts ──────────────────────────────────────────
 static const QStringList k_series_colors = {
-    "#0891b2", // cyan
-    "#d97706", // amber
-    "#16a34a", // green
+    fincept::ui::colors::CYAN(), // cyan
+    fincept::ui::colors::AMBER(), // amber
+    fincept::ui::colors::POSITIVE(), // green
     "#8b5cf6", // purple
     "#f97316", // orange
     "#ec4899", // pink
@@ -125,7 +125,7 @@ void PortfolioFFNView::build_ui() {
 
     // ── Header ────────────────────────────────────────────────────────────────
     auto* header = new QWidget(this);
-    header->setFixedHeight(36);
+    header->setFixedHeight(fincept::ui::scaled_px(36));
     header->setStyleSheet(
         QString("background:%1; border-bottom:1px solid %2;").arg(ui::colors::BG_SURFACE(), ui::colors::AMBER()));
 
@@ -134,10 +134,10 @@ void PortfolioFFNView::build_ui() {
     h_layout->setSpacing(8);
 
     back_btn_ = new QPushButton(tr("\u2190 BACK"));
-    back_btn_->setFixedHeight(24);
+    back_btn_->setFixedHeight(fincept::ui::scaled_px(24));
     back_btn_->setCursor(Qt::PointingHandCursor);
     back_btn_->setStyleSheet(QString("QPushButton { background:transparent; color:%1; border:1px solid %1;"
-                                     "  padding:0 10px; font-size:9px; font-weight:700; }"
+                                     "  padding:0 10px; font-size:" + fincept::ui::fs(9) + "; font-weight:700; }"
                                      "QPushButton:hover { background:%1; color:%2; }")
                                  .arg(ui::colors::AMBER(), ui::colors::BG_BASE()));
     // Esc is the expected "leave this full-screen view" key. The shortcut is
@@ -150,27 +150,27 @@ void PortfolioFFNView::build_ui() {
     h_layout->addWidget(back_btn_);
 
     auto* sep = new QWidget(this);
-    sep->setFixedSize(1, 20);
+    sep->setFixedSize(1, fincept::ui::scaled_px(20));
     sep->setStyleSheet(QString("background:%1;").arg(ui::colors::BORDER_MED()));
     h_layout->addWidget(sep);
 
     title_label_ = new QLabel(tr("FFN ANALYTICS"));
     title_label_->setStyleSheet(
-        QString("color:%1; font-size:11px; font-weight:700; letter-spacing:1px;").arg(ui::colors::AMBER()));
+        QString("color:%1; font-size:" + fincept::ui::fs(11) + "; font-weight:700; letter-spacing:1px;").arg(ui::colors::AMBER()));
     h_layout->addWidget(title_label_);
 
     h_layout->addStretch();
 
     status_label_ = new QLabel;
-    status_label_->setStyleSheet(QString("color:%1; font-size:9px;").arg(ui::colors::TEXT_TERTIARY()));
+    status_label_->setStyleSheet(QString("color:%1; font-size:" + fincept::ui::fs(9) + ";").arg(ui::colors::TEXT_TERTIARY()));
     h_layout->addWidget(status_label_);
 
     run_btn_ = new QPushButton(tr("RUN FFN ANALYSIS"));
-    run_btn_->setFixedHeight(24);
+    run_btn_->setFixedHeight(fincept::ui::scaled_px(24));
     run_btn_->setCursor(Qt::PointingHandCursor);
     run_btn_->setStyleSheet(
         QString("QPushButton { background:%1; color:%4; border:none;"
-                "  padding:0 12px; font-size:9px; font-weight:700; letter-spacing:0.5px; }"
+                "  padding:0 12px; font-size:" + fincept::ui::fs(9) + "; font-weight:700; letter-spacing:0.5px; }"
                 "QPushButton:hover { background:%1; }"
                 "QPushButton:disabled { background:%2; color:%3; }")
             .arg(ui::colors::POSITIVE(), ui::colors::BG_SURFACE(), ui::colors::TEXT_TERTIARY(), ui::colors::BG_BASE()));
@@ -186,19 +186,19 @@ void PortfolioFFNView::build_ui() {
     tabs_->tabBar()->setUsesScrollButtons(false);
     tabs_->setDocumentMode(true);
     tabs_->setStyleSheet(QString("QTabWidget::pane { border:0; background:%1; }"
-                                 "QTabBar::tab { background:%2; color:%3; padding:6px 14px; border:0;"
-                                 "  border-bottom:2px solid transparent; font-size:9px; font-weight:700;"
+                                 "QTabBar::tab { background:%2; color:%3; padding:" + fincept::ui::pxs(6) + " " + fincept::ui::pxs(14) + "; border:0;"
+                                 "  border-bottom:2px solid transparent; font-size:" + fincept::ui::fs(9) + "; font-weight:700;"
                                  "  letter-spacing:0.5px; }"
                                  "QTabBar::tab:selected { color:%4; border-bottom:2px solid %4; }"
                                  "QTabBar::tab:hover { color:%5; }")
                              .arg(ui::colors::BG_BASE(), ui::colors::BG_SURFACE(), ui::colors::TEXT_SECONDARY(),
                                   ui::colors::AMBER(), ui::colors::TEXT_PRIMARY()));
 
-    const QString table_ss = QString("QTableWidget { background:%1; color:%2; border:none; font-size:11px; }"
-                                     "QTableWidget::item { padding:3px 8px; border-bottom:1px solid %3; }"
+    const QString table_ss = QString("QTableWidget { background:%1; color:%2; border:none; font-size:" + fincept::ui::fs(11) + "; }"
+                                     "QTableWidget::item { padding:3px " + fincept::ui::pxs(8) + "; border-bottom:1px solid %3; }"
                                      "QHeaderView::section { background:%4; color:%5; border:none;"
-                                     "  border-bottom:2px solid %6; padding:3px 8px;"
-                                     "  font-size:9px; font-weight:700; }")
+                                     "  border-bottom:2px solid %6; padding:3px " + fincept::ui::pxs(8) + ";"
+                                     "  font-size:" + fincept::ui::fs(9) + "; font-weight:700; }")
                                  .arg(ui::colors::BG_BASE(), ui::colors::TEXT_PRIMARY(), ui::colors::BORDER_DIM(),
                                       ui::colors::BG_SURFACE(), ui::colors::TEXT_SECONDARY(), ui::colors::AMBER());
 
@@ -221,7 +221,7 @@ void PortfolioFFNView::build_ui() {
         auto* lbl = new QLabel(text);
         lbl->setAlignment(Qt::AlignCenter);
         lbl->setWordWrap(true);
-        lbl->setStyleSheet(QString("color:%1; font-size:11px;").arg(ui::colors::TEXT_TERTIARY()));
+        lbl->setStyleSheet(QString("color:%1; font-size:" + fincept::ui::fs(11) + ";").arg(ui::colors::TEXT_TERTIARY()));
         return lbl;
     };
 
@@ -233,12 +233,12 @@ void PortfolioFFNView::build_ui() {
 
         overview_hdr_ = new QLabel(tr("PORTFOLIO METRICS OVERVIEW"));
         overview_hdr_->setStyleSheet(
-            QString("color:%1; font-size:11px; font-weight:700; letter-spacing:1px;").arg(ui::colors::AMBER()));
+            QString("color:%1; font-size:" + fincept::ui::fs(11) + "; font-weight:700; letter-spacing:1px;").arg(ui::colors::AMBER()));
         vl->addWidget(overview_hdr_);
 
         overview_table_ = make_table(3, {tr("METRIC"), tr("PORTFOLIO"), tr("BENCHMARK (SPY)")});
-        overview_table_->setColumnWidth(0, 220);
-        overview_table_->setColumnWidth(1, 140);
+        overview_table_->setColumnWidth(0, fincept::ui::scaled_px(220));
+        overview_table_->setColumnWidth(1, fincept::ui::scaled_px(140));
         vl->addWidget(overview_table_, 1);
 
         tabs_->addTab(w, tr("OVERVIEW"));
@@ -254,19 +254,19 @@ void PortfolioFFNView::build_ui() {
 
         benchmark_hdr_ = new QLabel(tr("BENCHMARK COMPARISON"));
         benchmark_hdr_->setStyleSheet(
-            QString("color:%1; font-size:11px; font-weight:700; letter-spacing:1px;").arg(ui::colors::AMBER()));
+            QString("color:%1; font-size:" + fincept::ui::fs(11) + "; font-weight:700; letter-spacing:1px;").arg(ui::colors::AMBER()));
         vl->addWidget(benchmark_hdr_);
 
         benchmark_table_ = make_table(3, {tr("METRIC"), tr("PORTFOLIO"), tr("BENCHMARK")});
-        benchmark_table_->setColumnWidth(0, 200);
-        benchmark_table_->setColumnWidth(1, 150);
+        benchmark_table_->setColumnWidth(0, fincept::ui::scaled_px(200));
+        benchmark_table_->setColumnWidth(1, fincept::ui::scaled_px(150));
         vl->addWidget(benchmark_table_);
 
         benchmark_info_label_ = new QLabel(tr("Portfolio metrics computed from 1-year price history via yfinance.\n"
                                               "Benchmark column: SPY (S&P 500), computed from 1-year daily closes."));
         benchmark_info_label_->setWordWrap(true);
         benchmark_info_label_->setStyleSheet(
-            QString("color:%1; font-size:10px; padding:6px 0;").arg(ui::colors::TEXT_TERTIARY()));
+            QString("color:%1; font-size:" + fincept::ui::fs(10) + "; padding:" + fincept::ui::pxs(6) + " 0;").arg(ui::colors::TEXT_TERTIARY()));
         vl->addWidget(benchmark_info_label_);
 
         vl->addStretch();
@@ -283,7 +283,7 @@ void PortfolioFFNView::build_ui() {
 
         optimization_hdr_ = new QLabel(tr("PORTFOLIO OPTIMISATION — WEIGHT COMPARISON"));
         optimization_hdr_->setStyleSheet(
-            QString("color:%1; font-size:11px; font-weight:700; letter-spacing:1px;").arg(ui::colors::AMBER()));
+            QString("color:%1; font-size:" + fincept::ui::fs(11) + "; font-weight:700; letter-spacing:1px;").arg(ui::colors::AMBER()));
         vl->addWidget(optimization_hdr_);
 
         opt_stack_ = new QStackedWidget;
@@ -306,21 +306,21 @@ void PortfolioFFNView::build_ui() {
 
         weights_hdr_ = new QLabel(tr("ALLOCATION WEIGHTS BY STRATEGY"));
         weights_hdr_->setStyleSheet(
-            QString("color:%1; font-size:10px; font-weight:700;").arg(ui::colors::TEXT_SECONDARY()));
+            QString("color:%1; font-size:" + fincept::ui::fs(10) + "; font-weight:700;").arg(ui::colors::TEXT_SECONDARY()));
         tvl->addWidget(weights_hdr_);
 
         opt_weights_table_ = make_table(5, {tr("SYMBOL"), tr("CURRENT"), tr("ERC"), tr("INV-VOL"), tr("EQUAL")});
-        opt_weights_table_->setColumnWidth(0, 100);
+        opt_weights_table_->setColumnWidth(0, fincept::ui::scaled_px(100));
         tvl->addWidget(opt_weights_table_);
 
         stats_hdr_ = new QLabel(tr("STRATEGY PERFORMANCE STATS"));
         stats_hdr_->setStyleSheet(
-            QString("color:%1; font-size:10px; font-weight:700;").arg(ui::colors::TEXT_SECONDARY()));
+            QString("color:%1; font-size:" + fincept::ui::fs(10) + "; font-weight:700;").arg(ui::colors::TEXT_SECONDARY()));
         tvl->addWidget(stats_hdr_);
 
         opt_stats_table_ =
             make_table(5, {tr("STRATEGY"), tr("TOTAL RETURN"), tr("VOLATILITY"), tr("SHARPE"), tr("MAX DRAWDOWN")});
-        opt_stats_table_->setColumnWidth(0, 120);
+        opt_stats_table_->setColumnWidth(0, fincept::ui::scaled_px(120));
         tvl->addWidget(opt_stats_table_);
 
         opt_stack_->addWidget(tables_w);
@@ -416,7 +416,7 @@ QChartView* PortfolioFFNView::make_chart_view(const QString& title) {
     chart->setTitle(title);
     chart->setBackgroundBrush(QBrush(QColor(ui::colors::BG_BASE())));
     chart->setTitleBrush(QBrush(QColor(ui::colors::AMBER())));
-    chart->setTitleFont(QFont("monospace", 9, QFont::Bold));
+    chart->setTitleFont(QFont("monospace", fincept::ui::scaled_px(9), QFont::Bold));
     chart->legend()->setVisible(true);
     chart->legend()->setAlignment(Qt::AlignBottom);
     chart->legend()->setLabelColor(QColor(ui::colors::TEXT_SECONDARY()));
@@ -570,7 +570,7 @@ void PortfolioFFNView::update_overview() {
     overview_table_->setRowCount(rows.size());
     for (int r = 0; r < rows.size(); ++r) {
         const auto& row = rows[r];
-        overview_table_->setRowHeight(r, 28);
+        overview_table_->setRowHeight(r, fincept::ui::scaled_px(28));
         overview_table_->setItem(
             r, 0, make_item(row.name, Qt::AlignLeft | Qt::AlignVCenter, QColor(ui::colors::TEXT_SECONDARY())));
         overview_table_->setItem(r, 1, make_item(row.value, Qt::AlignRight | Qt::AlignVCenter, QColor(row.color)));
@@ -625,7 +625,7 @@ void PortfolioFFNView::update_benchmark() {
     benchmark_table_->setRowCount(rows.size());
     for (int r = 0; r < rows.size(); ++r) {
         const auto& row = rows[r];
-        benchmark_table_->setRowHeight(r, 28);
+        benchmark_table_->setRowHeight(r, fincept::ui::scaled_px(28));
         benchmark_table_->setItem(
             r, 0, make_item(row.metric, Qt::AlignLeft | Qt::AlignVCenter, QColor(ui::colors::TEXT_SECONDARY())));
         benchmark_table_->setItem(
@@ -660,7 +660,7 @@ void PortfolioFFNView::update_optimization() {
     opt_weights_table_->setRowCount(syms.size());
     for (int r = 0; r < syms.size(); ++r) {
         const QString& sym = syms[r];
-        opt_weights_table_->setRowHeight(r, 28);
+        opt_weights_table_->setRowHeight(r, fincept::ui::scaled_px(28));
 
         auto pct = [](double v) { return fmt(v * 100.0, 1) + "%"; };
 
@@ -689,7 +689,7 @@ void PortfolioFFNView::update_optimization() {
         const QString& key = strategy_keys[r];
         const QString& name = strategy_names[r];
         auto s = stats_obj[key].toObject();
-        opt_stats_table_->setRowHeight(r, 28);
+        opt_stats_table_->setRowHeight(r, fincept::ui::scaled_px(28));
 
         // Named `total_ret`, not `tr` — a local called `tr` shadows QObject::tr()
         // for the rest of the scope, so any future tr("…") added here would fail
@@ -984,7 +984,7 @@ void PortfolioFFNView::run_ffn() {
 
     run_btn_->setEnabled(false);
     status_label_->setText(tr("Running FFN analysis..."));
-    status_label_->setStyleSheet(QString("color:%1; font-size:9px;").arg(ui::colors::AMBER()));
+    status_label_->setStyleSheet(QString("color:%1; font-size:" + fincept::ui::fs(9) + ";").arg(ui::colors::AMBER()));
 
     QStringList symbols;
     QJsonObject weights_obj;
@@ -1007,7 +1007,7 @@ void PortfolioFFNView::run_ffn() {
 
                 if (!r.success) {
                     self->status_label_->setText(tr("FFN failed — check Python/yfinance"));
-                    self->status_label_->setStyleSheet(QString("color:%1; font-size:9px;").arg(ui::colors::NEGATIVE()));
+                    self->status_label_->setStyleSheet(QString("color:%1; font-size:" + fincept::ui::fs(9) + ";").arg(ui::colors::NEGATIVE()));
                     LOG_ERROR("FFNView", "FFN script failed: " + r.error.left(300));
                     return;
                 }
@@ -1023,7 +1023,7 @@ void PortfolioFFNView::run_ffn() {
                         ++sym_count;
 
                 self->status_label_->setText(tr("FFN complete — %n symbol(s)", "", sym_count));
-                self->status_label_->setStyleSheet(QString("color:%1; font-size:9px;").arg(ui::colors::POSITIVE()));
+                self->status_label_->setStyleSheet(QString("color:%1; font-size:" + fincept::ui::fs(9) + ";").arg(ui::colors::POSITIVE()));
 
                 LOG_INFO("FFNView", QString("FFN analysis complete for %1 symbol(s)").arg(sym_count));
 

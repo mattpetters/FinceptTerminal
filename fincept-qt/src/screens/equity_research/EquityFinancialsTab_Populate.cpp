@@ -300,7 +300,7 @@ static QBarCategoryAxis* make_x_axis(const QStringList& cats) {
     auto* ax = new QBarCategoryAxis;
     ax->append(cats);
     ax->setLabelsColor(QColor(ui::colors::TEXT_TERTIARY()));
-    ax->setLabelsFont(QFont("monospace", 8));
+    ax->setLabelsFont(QFont("monospace", fincept::ui::scaled_px(8)));
     ax->setGridLineColor(QColor(ui::colors::BORDER_DIM()));
     return ax;
 }
@@ -308,7 +308,7 @@ static QBarCategoryAxis* make_x_axis(const QStringList& cats) {
 static QValueAxis* make_y_axis(const QString& fmt = "%.1fB") {
     auto* ay = new QValueAxis;
     ay->setLabelsColor(QColor(ui::colors::TEXT_TERTIARY()));
-    ay->setLabelsFont(QFont("monospace", 8));
+    ay->setLabelsFont(QFont("monospace", fincept::ui::scaled_px(8)));
     ay->setGridLineColor(QColor(ui::colors::BORDER_DIM()));
     ay->setLabelFormat(fmt);
     return ay;

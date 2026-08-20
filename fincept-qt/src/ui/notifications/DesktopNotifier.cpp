@@ -3,6 +3,7 @@
 
 #include "core/logging/Logger.h"
 #include "ui/notifications/NotificationService.h" // ToastService
+#include "ui/theme/Theme.h"
 
 #include <QApplication>
 #include <QGuiApplication>
@@ -104,7 +105,7 @@ void DesktopNotifier::show_inapp(const QString& title, const QString& body, int 
     if (!toast_) {
         toast_ = new QWidget(nullptr, Qt::ToolTip | Qt::FramelessWindowHint | Qt::WindowStaysOnTopHint);
         toast_->setAttribute(Qt::WA_ShowWithoutActivating);
-        toast_->setFixedWidth(360);
+        toast_->setFixedWidth(fincept::ui::scaled_px(360));
         auto* lay = new QVBoxLayout(toast_);
         lay->setContentsMargins(14, 12, 14, 12);
         toast_lbl_ = new QLabel(toast_);
@@ -119,8 +120,8 @@ void DesktopNotifier::show_inapp(const QString& title, const QString& body, int 
         });
     }
     toast_->setStyleSheet(QString("background:#15181d; border:1px solid %1; border-radius:8px;").arg(accent));
-    toast_lbl_->setStyleSheet(QStringLiteral("color:#e6e6e6; font-size:12px; background:transparent; border:none;"));
-    toast_lbl_->setText(QString("<b style='color:%1; font-size:13px;'>%2</b><br><span>%3</span>")
+    toast_lbl_->setStyleSheet(QString("color:#e6e6e6; font-size:" + fincept::ui::fs(12) + "; background:transparent; border:none;"));
+    toast_lbl_->setText(QString("<b style='color:%1; font-size:" + fincept::ui::fs(13) + ";'>%2</b><br><span>%3</span>")
                             .arg(accent, title.toHtmlEscaped(), body.toHtmlEscaped()));
     toast_->adjustSize();
     if (auto* scr = QGuiApplication::primaryScreen()) {

@@ -8,6 +8,7 @@
 #include "core/logging/Logger.h"
 #include "ui/command/CommandParser.h"
 #include "ui/notifications/NotificationService.h"
+#include "ui/theme/Theme.h"
 
 #include <QHBoxLayout>
 #include <QLabel>
@@ -24,11 +25,11 @@ QuickCommandBar::QuickCommandBar(QWidget* parent) : QFrame(parent) {
                   "}"
                   "QLineEdit {"
                   "  background: #111827; color: #e5e7eb;"
-                  "  border: 1px solid #374151; padding: 4px 8px;"
+                  "  border: 1px solid #374151; padding:" + fincept::ui::pxs(4) + " " + fincept::ui::pxs(8) + ";"
                   "  font-family: 'Consolas', monospace;"
                   "}"
                   "QLabel { color: #9ca3af; }");
-    setFixedHeight(28);
+    setFixedHeight(fincept::ui::scaled_px(28));
 
     auto* hl = new QHBoxLayout(this);
     hl->setContentsMargins(8, 2, 8, 2);
@@ -44,7 +45,7 @@ QuickCommandBar::QuickCommandBar(QWidget* parent) : QFrame(parent) {
     hl->addWidget(input_, /*stretch=*/1);
 
     hint_ = new QLabel(this);
-    hint_->setStyleSheet("color: #9ca3af; font-size: 10px;");
+    hint_->setStyleSheet("color: #9ca3af; font-size:" + fincept::ui::fs(10) + ";");
     hl->addWidget(hint_);
 
     hide(); // toggle to show
@@ -85,7 +86,7 @@ void QuickCommandBar::show_hint(const QString& text, bool is_error) {
     if (!hint_)
         return;
     hint_->setText(text);
-    hint_->setStyleSheet(is_error ? "color: #dc2626; font-size: 10px;" : "color: #9ca3af; font-size: 10px;");
+    hint_->setStyleSheet(is_error ? "color: #dc2626; font-size:" + fincept::ui::fs(10) + ";" : "color: #9ca3af; font-size:" + fincept::ui::fs(10) + ";");
 }
 
 void QuickCommandBar::on_submit() {

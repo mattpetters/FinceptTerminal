@@ -42,6 +42,7 @@
 #include <DockManager.h>
 #include <DockWidget.h>
 #include <DockWidgetTab.h>
+#include "ui/theme/Theme.h"
 
 namespace fincept {
 
@@ -265,7 +266,7 @@ bool DockScreenRouter::eventFilter(QObject* obj, QEvent* event) {
                           "  color:#ffffff;"
                           "  border:1px solid #d97706;"
                           "  padding:0 4px;"
-                          "  font-size:11px;"
+                          "  font-size:" + fincept::ui::fs(11) + ";"
                           "  font-family:'Consolas',monospace;"
                           "}");
     // Map label rect into the tab frame's coordinate space

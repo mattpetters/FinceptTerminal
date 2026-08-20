@@ -79,14 +79,14 @@ void EquityFinancialsTab::build_ui() {
     btn_hl->addStretch();
 
     btn_export_csv_ = new QPushButton(tr("EXPORT CSV"));
-    btn_export_csv_->setStyleSheet(QString(R"(
+    btn_export_csv_->setStyleSheet(fincept::ui::scale_qss_font_sizes(QString(R"(
         QPushButton {
             background:transparent; color:%1; border:1px solid %1;
             border-radius:3px; padding:4px 14px; font-size:11px; font-weight:700;
         }
         QPushButton:hover { background:%1; color:#000; }
     )")
-                                       .arg(kAmber));
+                                       .arg(kAmber)));
     btn_hl->addWidget(btn_export_csv_);
 
     connect(btn_export_csv_, &QPushButton::clicked, this, [this]() {
@@ -316,7 +316,7 @@ QWidget* EquityFinancialsTab::build_income_view() {
     {
         auto* sec = section_frame(tr("INCOME STATEMENT"), kAmber);
         inc_table_ = make_table();
-        inc_table_->setFixedHeight(300);
+        inc_table_->setFixedHeight(fincept::ui::scaled_px(300));
         static_cast<QVBoxLayout*>(sec->layout())->addWidget(inc_table_);
         vl->addWidget(sec);
     }
@@ -414,7 +414,7 @@ QWidget* EquityFinancialsTab::build_balance_view() {
     {
         auto* sec = section_frame(tr("BALANCE SHEET"), kAmber);
         bal_table_ = make_table();
-        bal_table_->setFixedHeight(300);
+        bal_table_->setFixedHeight(fincept::ui::scaled_px(300));
         static_cast<QVBoxLayout*>(sec->layout())->addWidget(bal_table_);
         vl->addWidget(sec);
     }
@@ -476,7 +476,7 @@ QWidget* EquityFinancialsTab::build_cashflow_view() {
     {
         auto* sec = section_frame(tr("CASH FLOW STATEMENT"), kAmber);
         cf_table_ = make_table();
-        cf_table_->setFixedHeight(300);
+        cf_table_->setFixedHeight(fincept::ui::scaled_px(300));
         static_cast<QVBoxLayout*>(sec->layout())->addWidget(cf_table_);
         vl->addWidget(sec);
     }

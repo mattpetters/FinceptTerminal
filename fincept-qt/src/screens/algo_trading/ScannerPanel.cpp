@@ -30,7 +30,7 @@ inline QString kLabelStyle() {
     return QString("color: %1; font-size: %2px; font-weight: 700; letter-spacing: 0.5px; %3"
                    " background: transparent; border: none;")
         .arg(fincept::ui::colors::TEXT_SECONDARY())
-        .arg(fincept::ui::fonts::TINY)
+        .arg(fincept::ui::fonts::TINY())
         .arg(kMonoFont());
 }
 
@@ -38,18 +38,18 @@ inline QString kSectionLabel() {
     return QString("color: %1; font-size: %2px; font-weight: 700; letter-spacing: 0.5px; %3"
                    " background: transparent; border: none;")
         .arg(fincept::ui::colors::AMBER())
-        .arg(fincept::ui::fonts::TINY)
+        .arg(fincept::ui::fonts::TINY())
         .arg(kMonoFont());
 }
 
 inline QString kComboStyle() {
-    return QString("QComboBox { background: %1; color: %2; border: 1px solid %3; padding: 4px 8px;"
+    return QString("QComboBox { background: %1; color: %2; border: 1px solid %3; padding:" + fincept::ui::pxs(4) + " " + fincept::ui::pxs(8) + ";"
                    " font-size: %4px; %5 }"
                    "QComboBox::drop-down { border: none; }"
                    "QComboBox QAbstractItemView { background: %1; color: %2; border: 1px solid %3;"
                    " selection-background-color: %6; %5 }")
         .arg(fincept::ui::colors::BG_SURFACE(), fincept::ui::colors::TEXT_PRIMARY(), fincept::ui::colors::BORDER_DIM())
-        .arg(fincept::ui::fonts::SMALL)
+        .arg(fincept::ui::fonts::SMALL())
         .arg(kMonoFont())
         .arg(fincept::ui::colors::BG_HOVER());
 }
@@ -137,7 +137,7 @@ void ScannerPanel::build_ui() {
     scroll->setWidgetResizable(true);
     scroll->setFrameShape(QFrame::NoFrame);
     scroll->setStyleSheet(QString("QScrollArea { background: %1; border: none; }"
-                                  "QScrollBar:vertical { background: %1; width: 6px; }"
+                                  "QScrollBar:vertical { background: %1; width:" + fincept::ui::pxs(6) + "; }"
                                   "QScrollBar::handle:vertical { background: %2; }"
                                   "QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical { height: 0; }")
                               .arg(fincept::ui::colors::BG_BASE(), fincept::ui::colors::BORDER_MED()));
@@ -169,7 +169,7 @@ void ScannerPanel::build_ui() {
 
     preset_combo_ = new QComboBox(left_col);
     preset_combo_->setStyleSheet(kComboStyle());
-    preset_combo_->setFixedHeight(30);
+    preset_combo_->setFixedHeight(fincept::ui::scaled_px(30));
     preset_combo_->addItem(tr("Custom"));
     const auto presets = scanner_presets();
     for (const auto& p : presets)
@@ -201,7 +201,7 @@ void ScannerPanel::build_ui() {
     right_vl->addWidget(sym_lbl_);
 
     symbols_input_ = new fincept::ui::algo::SymbolChipInput(right_col);
-    symbols_input_->setMinimumHeight(54);
+    symbols_input_->setMinimumHeight(fincept::ui::scaled_px(54));
     right_vl->addWidget(symbols_input_);
     connect(symbols_input_, &fincept::ui::algo::SymbolChipInput::price_resolved, this,
             [this](const QString& s, double px) { prefill_close_from_price(s, px); });
@@ -212,13 +212,13 @@ void ScannerPanel::build_ui() {
 
     auto* nifty_btn = new QPushButton("NIFTY 50", right_col);
     nifty_btn->setCursor(Qt::PointingHandCursor);
-    nifty_btn->setFixedHeight(26);
+    nifty_btn->setFixedHeight(fincept::ui::scaled_px(26));
     nifty_btn->setStyleSheet(QString("QPushButton { background: %1; color: %2; border: 1px solid %3;"
-                                     " font-size: %4px; font-weight: 700; %5 padding: 2px 10px; }"
+                                     " font-size: %4px; font-weight: 700; %5 padding:2px " + fincept::ui::pxs(10) + "; }"
                                      "QPushButton:hover { background: %6; color: %7; }")
                                  .arg(fincept::ui::colors::BG_RAISED(), fincept::ui::colors::TEXT_SECONDARY(),
                                       fincept::ui::colors::BORDER_DIM())
-                                 .arg(fincept::ui::fonts::TINY)
+                                 .arg(fincept::ui::fonts::TINY())
                                  .arg(kMonoFont())
                                  .arg(fincept::ui::colors::BG_HOVER(), fincept::ui::colors::TEXT_PRIMARY()));
     connect(nifty_btn, &QPushButton::clicked, this, [this]() { symbols_input_->set_symbols(nifty50_symbols()); });
@@ -226,7 +226,7 @@ void ScannerPanel::build_ui() {
 
     auto* banknifty_btn = new QPushButton("BANK NIFTY", right_col);
     banknifty_btn->setCursor(Qt::PointingHandCursor);
-    banknifty_btn->setFixedHeight(26);
+    banknifty_btn->setFixedHeight(fincept::ui::scaled_px(26));
     banknifty_btn->setStyleSheet(nifty_btn->styleSheet());
     connect(banknifty_btn, &QPushButton::clicked, this,
             [this]() { symbols_input_->set_symbols(bank_nifty_symbols()); });
@@ -243,7 +243,7 @@ void ScannerPanel::build_ui() {
     timeframe_combo_ = new QComboBox(right_col);
     timeframe_combo_->addItems(algo_timeframes());
     timeframe_combo_->setStyleSheet(kComboStyle());
-    timeframe_combo_->setFixedHeight(30);
+    timeframe_combo_->setFixedHeight(fincept::ui::scaled_px(30));
     timeframe_combo_->setCurrentIndex(algo_timeframes().indexOf("1d"));
     right_vl->addWidget(timeframe_combo_);
 
@@ -254,7 +254,7 @@ void ScannerPanel::build_ui() {
 
     range_combo_ = new QComboBox(right_col);
     range_combo_->setStyleSheet(kComboStyle());
-    range_combo_->setFixedHeight(30);
+    range_combo_->setFixedHeight(fincept::ui::scaled_px(30));
     right_vl->addWidget(range_combo_);
 
     connect(timeframe_combo_, QOverload<int>::of(&QComboBox::currentIndexChanged), this,
@@ -272,7 +272,7 @@ void ScannerPanel::build_ui() {
     data_source_combo_->addItem(tr("Broker Only"), "Broker");
     data_source_combo_->addItem(tr("YFinance Only"), "YFinance");
     data_source_combo_->setStyleSheet(kComboStyle());
-    data_source_combo_->setFixedHeight(30);
+    data_source_combo_->setFixedHeight(fincept::ui::scaled_px(30));
     right_vl->addWidget(data_source_combo_);
 
     // Broker account selector (visible when Broker or Auto is selected)
@@ -282,7 +282,7 @@ void ScannerPanel::build_ui() {
 
     account_combo_ = new QComboBox(right_col);
     account_combo_->setStyleSheet(kComboStyle());
-    account_combo_->setFixedHeight(30);
+    account_combo_->setFixedHeight(fincept::ui::scaled_px(30));
     account_combo_->addItem(tr("None (use YFinance fallback)"), "");
     auto accounts = fincept::trading::AccountManager::instance().list_accounts();
     for (const auto& acct : accounts)
@@ -305,12 +305,12 @@ void ScannerPanel::build_ui() {
     // ── SCAN button ─────────────────────────────────────────────────────────
     scan_btn_ = new QPushButton(tr("SCAN MARKET"), content);
     scan_btn_->setCursor(Qt::PointingHandCursor);
-    scan_btn_->setFixedHeight(38);
+    scan_btn_->setFixedHeight(fincept::ui::scaled_px(38));
     scan_btn_->setStyleSheet(QString("QPushButton { background: rgba(255,196,0,0.1); color: #FFC400;"
                                      " border: 1px solid #FFC400; font-size: %1px; font-weight: 700; %2"
-                                     " padding: 6px 24px; }"
+                                     " padding:" + fincept::ui::pxs(6) + " " + fincept::ui::pxs(24) + "; }"
                                      "QPushButton:hover { background: #FFC400; color: %3; }")
-                                 .arg(fincept::ui::fonts::DATA)
+                                 .arg(fincept::ui::fonts::DATA())
                                  .arg(kMonoFont())
                                  .arg(fincept::ui::colors::BG_BASE()));
     connect(scan_btn_, &QPushButton::clicked, this, &ScannerPanel::on_scan);
@@ -319,13 +319,13 @@ void ScannerPanel::build_ui() {
     // + CREATE ALERT button
     auto* create_alert_btn = new QPushButton(tr("+ CREATE ALERT"), content);
     create_alert_btn->setCursor(Qt::PointingHandCursor);
-    create_alert_btn->setFixedHeight(38);
+    create_alert_btn->setFixedHeight(fincept::ui::scaled_px(38));
     create_alert_btn->setStyleSheet(
         QString("QPushButton { background:transparent; color:%1;"
-                " border:1px solid %2; font-size:%3px; font-weight:700; %4 padding:6px 24px; }"
+                " border:1px solid %2; font-size:%3px; font-weight:700; %4 padding:" + fincept::ui::pxs(6) + " " + fincept::ui::pxs(24) + "; }"
                 "QPushButton:hover { color:%5; border-color:%5; }")
             .arg(fincept::ui::colors::TEXT_SECONDARY(), fincept::ui::colors::BORDER_DIM())
-            .arg(fincept::ui::fonts::DATA)
+            .arg(fincept::ui::fonts::DATA())
             .arg(QString("font-family:%1;").arg(fincept::ui::fonts::DATA_FAMILY))
             .arg(fincept::ui::colors::AMBER()));
     connect(create_alert_btn, &QPushButton::clicked, this, [this]() {
@@ -346,7 +346,7 @@ void ScannerPanel::build_ui() {
     status_label_->setWordWrap(true);
     status_label_->setStyleSheet(QString("color: %1; font-size: %2px; %3 background: transparent; border: none;")
                                      .arg(fincept::ui::colors::TEXT_TERTIARY())
-                                     .arg(fincept::ui::fonts::SMALL)
+                                     .arg(fincept::ui::fonts::SMALL())
                                      .arg(kMonoFont()));
     main_vl->addWidget(status_label_);
 
@@ -363,26 +363,26 @@ void ScannerPanel::build_ui() {
     results_table_->horizontalHeader()->setSectionResizeMode(2, QHeaderView::Fixed);
     results_table_->horizontalHeader()->setSectionResizeMode(3, QHeaderView::Fixed);
     results_table_->horizontalHeader()->setSectionResizeMode(4, QHeaderView::Stretch);
-    results_table_->setColumnWidth(0, 100);
-    results_table_->setColumnWidth(1, 90);
-    results_table_->setColumnWidth(2, 80);
-    results_table_->setColumnWidth(3, 90);
+    results_table_->setColumnWidth(0, fincept::ui::scaled_px(100));
+    results_table_->setColumnWidth(1, fincept::ui::scaled_px(90));
+    results_table_->setColumnWidth(2, fincept::ui::scaled_px(80));
+    results_table_->setColumnWidth(3, fincept::ui::scaled_px(90));
     results_table_->setSortingEnabled(true);
     results_table_->setEditTriggers(QAbstractItemView::NoEditTriggers);
     results_table_->setSelectionBehavior(QAbstractItemView::SelectRows);
     results_table_->setAlternatingRowColors(true);
     results_table_->verticalHeader()->setVisible(false);
-    results_table_->setMinimumHeight(160);
+    results_table_->setMinimumHeight(fincept::ui::scaled_px(160));
     results_table_->setStyleSheet(QString("QTableWidget { background: %1; border: 1px solid %2; gridline-color: %2;"
                                           " font-size: %3px; font-family: %4; color: %5;"
                                           " alternate-background-color: %6; }"
-                                          "QTableWidget::item { padding: 4px 8px; border: none; }"
+                                          "QTableWidget::item { padding:" + fincept::ui::pxs(4) + " " + fincept::ui::pxs(8) + "; border: none; }"
                                           "QHeaderView::section { background: %7; color: %8; font-size: %3px;"
-                                          " font-weight: 700; font-family: %4; padding: 4px 8px;"
+                                          " font-weight: 700; font-family: %4; padding:" + fincept::ui::pxs(4) + " " + fincept::ui::pxs(8) + ";"
                                           " border: none; border-bottom: 1px solid %2; }"
                                           "QTableWidget::item:selected { background: %9; color: %5; }")
                                       .arg(fincept::ui::colors::BG_BASE(), fincept::ui::colors::BORDER_DIM())
-                                      .arg(fincept::ui::fonts::SMALL)
+                                      .arg(fincept::ui::fonts::SMALL())
                                       .arg(fincept::ui::fonts::DATA_FAMILY)
                                       .arg(fincept::ui::colors::TEXT_PRIMARY())
                                       .arg(fincept::ui::colors::BG_SURFACE())
@@ -405,7 +405,7 @@ void ScannerPanel::on_scan() {
         status_label_->setText(tr("Add at least one scan condition."));
         status_label_->setStyleSheet(QString("color: %1; font-size: %2px; %3 background: transparent; border: none;")
                                          .arg(fincept::ui::colors::NEGATIVE())
-                                         .arg(fincept::ui::fonts::SMALL)
+                                         .arg(fincept::ui::fonts::SMALL())
                                          .arg(kMonoFont()));
         return;
     }
@@ -416,14 +416,14 @@ void ScannerPanel::on_scan() {
         status_label_->setText(tr("Enter symbols to scan."));
         status_label_->setStyleSheet(QString("color: %1; font-size: %2px; %3 background: transparent; border: none;")
                                          .arg(fincept::ui::colors::NEGATIVE())
-                                         .arg(fincept::ui::fonts::SMALL)
+                                         .arg(fincept::ui::fonts::SMALL())
                                          .arg(kMonoFont()));
         return;
     }
 
     status_label_->setText(tr("Scanning %1 symbols...").arg(symbols.size()));
     status_label_->setStyleSheet(QString("color: #FFC400; font-size: %1px; %2 background: transparent; border: none;")
-                                     .arg(fincept::ui::fonts::SMALL)
+                                     .arg(fincept::ui::fonts::SMALL())
                                      .arg(kMonoFont()));
 
     auto source = fincept::algo::data_source_from_string(data_source_combo_->currentData().toString());
@@ -458,7 +458,7 @@ void ScannerPanel::on_scan_result(const QJsonObject& payload) {
     status_label_->setText(tr("Scan complete: %1 matches out of %2 symbols").arg(matches.size()).arg(total_scanned));
     status_label_->setStyleSheet(QString("color: %1; font-size: %2px; %3 background: transparent; border: none;")
                                      .arg(fincept::ui::colors::POSITIVE())
-                                     .arg(fincept::ui::fonts::SMALL)
+                                     .arg(fincept::ui::fonts::SMALL())
                                      .arg(kMonoFont()));
 
     for (const auto& mval : matches) {
@@ -502,13 +502,13 @@ void ScannerPanel::on_scan_result(const QJsonObject& payload) {
         // Col 0: Symbol
         auto* sym_item = new QTableWidgetItem(symbol);
         sym_item->setForeground(QColor(fincept::ui::colors::AMBER()));
-        sym_item->setFont(QFont(fincept::ui::fonts::DATA_FAMILY(), fincept::ui::fonts::SMALL, QFont::Bold));
+        sym_item->setFont(QFont(fincept::ui::fonts::DATA_FAMILY(), fincept::ui::fonts::SMALL(), QFont::Bold));
         results_table_->setItem(row, 0, sym_item);
 
         // Col 1: Signal
         auto* sig_item = new QTableWidgetItem(signal_text);
         sig_item->setForeground(QColor(signal_color));
-        sig_item->setFont(QFont(fincept::ui::fonts::DATA_FAMILY(), fincept::ui::fonts::TINY, QFont::Bold));
+        sig_item->setFont(QFont(fincept::ui::fonts::DATA_FAMILY(), fincept::ui::fonts::TINY(), QFont::Bold));
         results_table_->setItem(row, 1, sig_item);
 
         // Col 2: Match count
@@ -538,7 +538,7 @@ void ScannerPanel::on_error(const QString& context, const QString& msg) {
         status_label_->setText(tr("Error [%1]: %2").arg(context, msg));
         status_label_->setStyleSheet(QString("color: %1; font-size: %2px; %3 background: transparent; border: none;")
                                          .arg(fincept::ui::colors::NEGATIVE())
-                                         .arg(fincept::ui::fonts::SMALL)
+                                         .arg(fincept::ui::fonts::SMALL())
                                          .arg(kMonoFont()));
     }
 }

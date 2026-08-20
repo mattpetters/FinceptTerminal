@@ -35,7 +35,7 @@ QString fmt_money(double v) {
 
 PortfolioReplicationDialog::PortfolioReplicationDialog(QWidget* parent) : QDialog(parent) {
     setWindowTitle(tr("Replicate Portfolio → Paper"));
-    setMinimumSize(820, 560);
+    setMinimumSize(fincept::ui::scaled_px(820), fincept::ui::scaled_px(560));
 
     auto* root = new QVBoxLayout(this);
 
@@ -90,7 +90,7 @@ PortfolioReplicationDialog::PortfolioReplicationDialog(QWidget* parent) : QDialo
     auto* cancel = new QPushButton(tr("Close"));
     replicate_btn_ = new QPushButton(tr("REPLICATE"));
     replicate_btn_->setStyleSheet(
-        QString("QPushButton{background:%1;color:%2;border:1px solid %3;padding:6px 18px;"
+        QString("QPushButton{background:%1;color:%2;border:1px solid %3;padding:" + fincept::ui::pxs(6) + " " + fincept::ui::pxs(18) + ";"
                 "font-weight:700;letter-spacing:0.5px;}QPushButton:hover{background:%2;color:#000;}"
                 "QPushButton:disabled{color:%4;}")
             .arg(fincept::ui::colors::PANEL(), fincept::ui::colors::ORANGE(), fincept::ui::colors::BORDER(),

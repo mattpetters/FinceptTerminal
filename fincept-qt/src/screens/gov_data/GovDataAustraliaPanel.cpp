@@ -55,7 +55,7 @@ void GovDataAustraliaPanel::build_ui() {
     // Breadcrumb bar
     breadcrumb_ = new QWidget(this);
     breadcrumb_->setObjectName("govBreadcrumb");
-    breadcrumb_->setFixedHeight(24);
+    breadcrumb_->setFixedHeight(fincept::ui::scaled_px(24));
     auto* bcl = new QHBoxLayout(breadcrumb_);
     bcl->setContentsMargins(14, 0, 14, 0);
     bcl->setSpacing(4);
@@ -77,8 +77,8 @@ void GovDataAustraliaPanel::build_ui() {
     agencies_table_->horizontalHeader()->setSectionResizeMode(0, QHeaderView::Fixed);
     agencies_table_->horizontalHeader()->setSectionResizeMode(1, QHeaderView::Stretch);
     agencies_table_->horizontalHeader()->setSectionResizeMode(2, QHeaderView::Fixed);
-    agencies_table_->setColumnWidth(0, 220);
-    agencies_table_->setColumnWidth(2, 100);
+    agencies_table_->setColumnWidth(0, fincept::ui::scaled_px(220));
+    agencies_table_->setColumnWidth(2, fincept::ui::scaled_px(100));
     configure_table(agencies_table_);
     connect(agencies_table_, &QTableWidget::cellDoubleClicked, this, &GovDataAustraliaPanel::on_agency_doubleclicked);
     content_stack_->addWidget(agencies_table_); // index 0
@@ -91,10 +91,10 @@ void GovDataAustraliaPanel::build_ui() {
     datasets_table_->horizontalHeader()->setSectionResizeMode(2, QHeaderView::Fixed);
     datasets_table_->horizontalHeader()->setSectionResizeMode(3, QHeaderView::Fixed);
     datasets_table_->horizontalHeader()->setSectionResizeMode(4, QHeaderView::Fixed);
-    datasets_table_->setColumnWidth(1, 130);
-    datasets_table_->setColumnWidth(2, 140);
-    datasets_table_->setColumnWidth(3, 75);
-    datasets_table_->setColumnWidth(4, 100);
+    datasets_table_->setColumnWidth(1, fincept::ui::scaled_px(130));
+    datasets_table_->setColumnWidth(2, fincept::ui::scaled_px(140));
+    datasets_table_->setColumnWidth(3, fincept::ui::scaled_px(75));
+    datasets_table_->setColumnWidth(4, fincept::ui::scaled_px(100));
     configure_table(datasets_table_);
     connect(datasets_table_, &QTableWidget::cellDoubleClicked, this, &GovDataAustraliaPanel::on_dataset_doubleclicked);
     content_stack_->addWidget(datasets_table_); // index 1
@@ -106,9 +106,9 @@ void GovDataAustraliaPanel::build_ui() {
     resources_table_->horizontalHeader()->setSectionResizeMode(1, QHeaderView::Fixed);
     resources_table_->horizontalHeader()->setSectionResizeMode(2, QHeaderView::Fixed);
     resources_table_->horizontalHeader()->setSectionResizeMode(3, QHeaderView::Fixed);
-    resources_table_->setColumnWidth(1, 80);
-    resources_table_->setColumnWidth(2, 90);
-    resources_table_->setColumnWidth(3, 60);
+    resources_table_->setColumnWidth(1, fincept::ui::scaled_px(80));
+    resources_table_->setColumnWidth(2, fincept::ui::scaled_px(90));
+    resources_table_->setColumnWidth(3, fincept::ui::scaled_px(60));
     configure_table(resources_table_);
     connect(
         resources_table_, &QTableWidget::cellClicked, this,
@@ -143,7 +143,7 @@ void GovDataAustraliaPanel::build_ui() {
 QWidget* GovDataAustraliaPanel::build_toolbar() {
     auto* bar = new QWidget(this);
     bar->setObjectName("govPanelToolbar");
-    bar->setFixedHeight(36);
+    bar->setFixedHeight(fincept::ui::scaled_px(36));
 
     auto* hl = new QHBoxLayout(bar);
     hl->setContentsMargins(10, 0, 10, 0);
@@ -207,8 +207,8 @@ QWidget* GovDataAustraliaPanel::build_toolbar() {
     // Search input (placeholder set in retranslateUi)
     search_input_ = new QLineEdit;
     search_input_->setObjectName("govSearch");
-    search_input_->setFixedWidth(200);
-    search_input_->setFixedHeight(26);
+    search_input_->setFixedWidth(fincept::ui::scaled_px(200));
+    search_input_->setFixedHeight(fincept::ui::scaled_px(26));
     connect(search_input_, &QLineEdit::returnPressed, this, &GovDataAustraliaPanel::on_search);
     hl->addWidget(search_input_);
 
@@ -632,14 +632,14 @@ void GovDataAustraliaPanel::update_breadcrumb() {
 
 void GovDataAustraliaPanel::show_loading(const QString& message) {
     status_label_->setStyleSheet(
-        QString("color:%1; font-size:13px; background:transparent;").arg(kGovDataAustraliaColor));
+        QString("color:%1; font-size:" + fincept::ui::fs(13) + "; background:transparent;").arg(kGovDataAustraliaColor));
     status_label_->setText(message);
     content_stack_->setCurrentIndex(Status);
 }
 
 void GovDataAustraliaPanel::show_error(const QString& message) {
     status_label_->setStyleSheet(
-        QString("color:%1; font-size:12px; background:transparent;").arg(ui::colors::NEGATIVE()));
+        QString("color:%1; font-size:" + fincept::ui::fs(12) + "; background:transparent;").arg(ui::colors::NEGATIVE()));
     status_label_->setText(tr("Error: %1").arg(message));
     content_stack_->setCurrentIndex(Status);
 }

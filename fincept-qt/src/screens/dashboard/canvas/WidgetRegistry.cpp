@@ -7,6 +7,7 @@
 #include "screens/dashboard/widgets/CryptoWidget.h"
 #include "screens/dashboard/widgets/DashboardCandleWidget.h"
 #include "screens/dashboard/widgets/EconomicCalendarWidget.h"
+#include "services/economics/FinnhubEarningsService.h"
 #include "screens/dashboard/widgets/ForexWidget.h"
 #include "screens/dashboard/widgets/GeopoliticsEventsWidget.h"
 #include "screens/dashboard/widgets/IndicesWidget.h"
@@ -120,6 +121,19 @@ WidgetRegistry::WidgetRegistry() {
                      QT_TRANSLATE_NOOP("fincept::screens::WidgetRegistry", "Research"),
                      QT_TRANSLATE_NOOP("fincept::screens::WidgetRegistry", "Upcoming macro events and releases"), 4, 4,
                      2, 3, [](const QJsonObject&) { return new widgets::EconomicCalendarWidget; }});
+
+    // Same table, different feed. Earnings are the one release type with a
+    // free analyst consensus, so CONS/ACT/PREV are all populated here where
+    // the macro calendar can only fill PREV.
+    register_widget({"earnings_calendar", QT_TRANSLATE_NOOP("fincept::screens::WidgetRegistry", "Earnings Calendar"),
+                     QT_TRANSLATE_NOOP("fincept::screens::WidgetRegistry", "Research"),
+                     QT_TRANSLATE_NOOP("fincept::screens::WidgetRegistry",
+                                       "Upcoming earnings with analyst consensus"),
+                     4, 4, 2, 3, [](const QJsonObject&) {
+                         return new widgets::EconomicCalendarWidget(
+                             QString::fromLatin1(services::FinnhubEarningsService::topic()),
+                             QObject::tr("EARNINGS CALENDAR"));
+                     }});
 
     // ── Portfolio ─────────────────────────────────────────────────────────────
     register_widget({"watchlist", QT_TRANSLATE_NOOP("fincept::screens::WidgetRegistry", "Watchlist"),

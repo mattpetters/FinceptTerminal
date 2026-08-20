@@ -78,7 +78,7 @@ void RecentFilesWidget::refresh_data() {
         auto* empty = new QLabel(tr("No files yet"));
         empty->setAlignment(Qt::AlignCenter);
         empty->setStyleSheet(
-            QString("color:%1;font-size:11px;background:transparent;padding:16px;%2").arg(colors::TEXT_DIM(), MF));
+            QString("color:%1;font-size:" + fincept::ui::fs(11) + ";background:transparent;padding:" + fincept::ui::pxs(16) + ";%2").arg(colors::TEXT_DIM(), MF));
         list_layout_->addWidget(empty);
         list_layout_->addStretch();
         return;
@@ -96,16 +96,16 @@ void RecentFilesWidget::refresh_data() {
         QString mime = f["type"].toString();
         QString badge_text = mime.section('/', 1, 1).left(3).toUpper();
         auto* badge = new QLabel(badge_text);
-        badge->setFixedWidth(28);
+        badge->setFixedWidth(fincept::ui::scaled_px(28));
         badge->setAlignment(Qt::AlignCenter);
         badge->setStyleSheet(
-            QString("color:%1;font-size:9px;font-weight:700;background:transparent;%2").arg(ui::colors::AMBER(), MF));
+            QString("color:%1;font-size:" + fincept::ui::fs(9) + ";font-weight:700;background:transparent;%2").arg(ui::colors::AMBER(), MF));
         rl->addWidget(badge);
 
         // Name
         auto* name_lbl = new QLabel(f["originalName"].toString());
         name_lbl->setStyleSheet(
-            QString("color:%1;font-size:11px;background:transparent;%2").arg(ui::colors::TEXT_PRIMARY(), MF));
+            QString("color:%1;font-size:" + fincept::ui::fs(11) + ";background:transparent;%2").arg(ui::colors::TEXT_PRIMARY(), MF));
         name_lbl->setSizePolicy(QSizePolicy::Ignored, QSizePolicy::Preferred);
         rl->addWidget(name_lbl, 1);
 
@@ -114,7 +114,7 @@ void RecentFilesWidget::refresh_data() {
             QDateTime::fromString(f["uploadedAt"].toString(), Qt::ISODate).toLocalTime().toString("MM/dd HH:mm");
         auto* date_lbl = new QLabel(date_str);
         date_lbl->setStyleSheet(
-            QString("color:%1;font-size:10px;background:transparent;%2").arg(colors::TEXT_DIM(), MF));
+            QString("color:%1;font-size:" + fincept::ui::fs(10) + ";background:transparent;%2").arg(colors::TEXT_DIM(), MF));
         rl->addWidget(date_lbl);
 
         list_layout_->addWidget(row);
@@ -125,7 +125,7 @@ void RecentFilesWidget::refresh_data() {
 
 void RecentFilesWidget::apply_styles() {
     scroll_->setStyleSheet("QScrollArea{border:none;background:transparent;}"
-                           "QScrollBar:vertical{background:transparent;width:4px;}" +
+                           "QScrollBar:vertical{background:transparent;width:" + fincept::ui::pxs(4) + ";}" +
                            QString("QScrollBar::handle:vertical{background:%1;}").arg(ui::colors::BORDER_MED()));
 
     // Rows are built dynamically in refresh_data() using current tokens,

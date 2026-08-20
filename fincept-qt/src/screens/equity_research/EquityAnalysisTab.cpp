@@ -38,7 +38,7 @@ namespace fincept::screens {
 class AnalysisPriceTargetGauge : public QWidget {
   public:
     explicit AnalysisPriceTargetGauge(QWidget* parent = nullptr) : QWidget(parent) {
-        setMinimumHeight(88);
+        setMinimumHeight(fincept::ui::scaled_px(88));
         setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Fixed);
     }
 
@@ -173,12 +173,12 @@ QFrame* EquityAnalysisTab::make_panel_(const char* title_key, const QString& acc
     hl->setSpacing(8);
 
     auto* bar = new QFrame;
-    bar->setFixedSize(4, 16);
+    bar->setFixedSize(fincept::ui::scaled_px(4), fincept::ui::scaled_px(16));
     bar->setStyleSheet(QString("background:%1; border:0; border-radius:0;").arg(accent_color));
     hl->addWidget(bar);
 
     auto* lbl = new QLabel(tr(title_key));
-    lbl->setStyleSheet(QString("color:%1; font-size:13px; font-weight:700; letter-spacing:1px; "
+    lbl->setStyleSheet(QString("color:%1; font-size:" + fincept::ui::fs(13) + "; font-weight:700; letter-spacing:1px; "
                                "background:transparent; border:0;")
                            .arg(accent_color));
     hl->addWidget(lbl);
@@ -283,11 +283,11 @@ QFrame* EquityAnalysisTab::build_hero_() {
     auto* left = new QVBoxLayout;
     left->setSpacing(2);
     hero_price_ = new QLabel(QStringLiteral("—"));
-    hero_price_->setStyleSheet(QString("color:%1; font-size:26px; font-weight:800; font-family:monospace; "
+    hero_price_->setStyleSheet(QString("color:%1; font-size:" + fincept::ui::fs(26) + "; font-weight:800; font-family:monospace; "
                                        "background:transparent; border:0;")
                                    .arg(ui::colors::TEXT_PRIMARY()));
     hero_upside_ = new QLabel(QStringLiteral("—"));
-    hero_upside_->setStyleSheet(QString("color:%1; font-size:15px; font-weight:700;"
+    hero_upside_->setStyleSheet(QString("color:%1; font-size:" + fincept::ui::fs(15) + "; font-weight:700;"
                                         "background:transparent; border:0;")
                                     .arg(ui::colors::TEXT_TERTIARY()));
     left->addWidget(hero_price_);
@@ -299,12 +299,12 @@ QFrame* EquityAnalysisTab::build_hero_() {
     right->setSpacing(2);
     hero_reco_ = new QLabel(QStringLiteral("—"));
     hero_reco_->setAlignment(Qt::AlignRight | Qt::AlignVCenter);
-    hero_reco_->setStyleSheet(QString("color:%1; font-size:18px; font-weight:800; letter-spacing:1px; "
+    hero_reco_->setStyleSheet(QString("color:%1; font-size:" + fincept::ui::fs(18) + "; font-weight:800; letter-spacing:1px; "
                                       "background:transparent; border:0;")
                                   .arg(ui::colors::TEXT_PRIMARY()));
     hero_count_ = new QLabel(QString());
     hero_count_->setAlignment(Qt::AlignRight | Qt::AlignVCenter);
-    hero_count_->setStyleSheet(QString("color:%1; font-size:13px; font-weight:600; "
+    hero_count_->setStyleSheet(QString("color:%1; font-size:" + fincept::ui::fs(13) + "; font-weight:600; "
                                        "background:transparent; border:0;")
                                    .arg(ui::colors::TEXT_TERTIARY()));
     right->addWidget(hero_reco_);
@@ -318,7 +318,7 @@ QFrame* EquityAnalysisTab::build_hero_() {
 
     // No-coverage fallback (hidden unless there is no analyst data).
     hero_empty_ = new QLabel(tr("No analyst coverage available."));
-    hero_empty_->setStyleSheet(QString("color:%1; font-size:13px; font-style:italic; "
+    hero_empty_->setStyleSheet(QString("color:%1; font-size:" + fincept::ui::fs(13) + "; font-style:italic; "
                                        "background:transparent; border:0;")
                                    .arg(ui::colors::TEXT_TERTIARY()));
     hero_empty_->setVisible(false);
@@ -335,7 +335,7 @@ EquityAnalysisTab::VerdictCard EquityAnalysisTab::build_verdict_card_(QWidget* p
     auto* vl = static_cast<QVBoxLayout*>(panel->layout());
 
     card.rating = new QLabel(QStringLiteral("—"));
-    card.rating->setStyleSheet(QString("color:%1; font-size:26px; font-weight:800; letter-spacing:1px; "
+    card.rating->setStyleSheet(QString("color:%1; font-size:" + fincept::ui::fs(26) + "; font-weight:800; letter-spacing:1px; "
                                        "background:transparent; border:0; padding:2px 0 6px 0;")
                                    .arg(ui::colors::TEXT_TERTIARY()));
     vl->addWidget(card.rating);
@@ -349,7 +349,7 @@ EquityAnalysisTab::VerdictCard EquityAnalysisTab::build_verdict_card_(QWidget* p
     lines_vl->setSpacing(6);
     for (auto& line : card.lines) {
         line = new QLabel(QString());
-        line->setStyleSheet(QString("color:%1; font-size:15px; font-weight:600; font-family:monospace; "
+        line->setStyleSheet(QString("color:%1; font-size:" + fincept::ui::fs(15) + "; font-weight:600; font-family:monospace; "
                                     "background:transparent; border:0;")
                                 .arg(ui::colors::TEXT_PRIMARY()));
         lines_vl->addWidget(line);
@@ -358,7 +358,7 @@ EquityAnalysisTab::VerdictCard EquityAnalysisTab::build_verdict_card_(QWidget* p
 
     card.rationale = new QLabel(QString());
     card.rationale->setWordWrap(true);
-    card.rationale->setStyleSheet(QString("color:%1; font-size:13px; font-weight:500; line-height:140%; "
+    card.rationale->setStyleSheet(QString("color:%1; font-size:" + fincept::ui::fs(13) + "; font-weight:500; line-height:140%; "
                                           "background:transparent; border:0; padding-top:4px;")
                                       .arg(ui::colors::TEXT_SECONDARY()));
     vl->addWidget(card.rationale);
@@ -395,7 +395,7 @@ void EquityAnalysisTab::populate_hero_(const services::equity::StockInfo& info) 
         hero_price_->setText(info.current_price > 0.0 ? fmt_money(info.current_price) : QStringLiteral("—"));
         hero_upside_->setVisible(false);
         hero_reco_->setText(QStringLiteral("—"));
-        hero_reco_->setStyleSheet(QString("color:%1; font-size:18px; font-weight:800; letter-spacing:1px; "
+        hero_reco_->setStyleSheet(QString("color:%1; font-size:" + fincept::ui::fs(18) + "; font-weight:800; letter-spacing:1px; "
                                           "background:transparent; border:0;")
                                       .arg(ui::colors::TEXT_TERTIARY()));
         hero_count_->setText(QString());
@@ -414,12 +414,12 @@ void EquityAnalysisTab::populate_hero_(const services::equity::StockInfo& info) 
         const double up = (info.target_mean - info.current_price) / info.current_price * 100.0;
         const QString sign = up >= 0.0 ? QStringLiteral("+") : QStringLiteral("-");
         hero_upside_->setText(QString("%1%2%  ").arg(sign).arg(std::abs(up), 0, 'f', 1) + tr("to mean target"));
-        hero_upside_->setStyleSheet(QString("color:%1; font-size:15px; font-weight:700;"
+        hero_upside_->setStyleSheet(QString("color:%1; font-size:" + fincept::ui::fs(15) + "; font-weight:700;"
                                             "background:transparent; border:0;")
                                         .arg(up >= 0.0 ? ui::colors::POSITIVE() : ui::colors::NEGATIVE()));
     } else {
         hero_upside_->setText(tr("target range shown"));
-        hero_upside_->setStyleSheet(QString("color:%1; font-size:15px; font-weight:700;"
+        hero_upside_->setStyleSheet(QString("color:%1; font-size:" + fincept::ui::fs(15) + "; font-weight:700;"
                                             "background:transparent; border:0;")
                                         .arg(ui::colors::TEXT_TERTIARY()));
     }
@@ -448,7 +448,7 @@ void EquityAnalysisTab::populate_hero_(const services::equity::StockInfo& info) 
         tone = Tone::Neutral;
     }
     hero_reco_->setText(label);
-    hero_reco_->setStyleSheet(QString("color:%1; font-size:18px; font-weight:800; letter-spacing:1px; "
+    hero_reco_->setStyleSheet(QString("color:%1; font-size:" + fincept::ui::fs(18) + "; font-weight:800; letter-spacing:1px; "
                                       "background:transparent; border:0;")
                                   .arg(color_for_(tone)));
 
@@ -460,7 +460,7 @@ void EquityAnalysisTab::populate_hero_(const services::equity::StockInfo& info) 
 
 void EquityAnalysisTab::apply_verdict_(const VerdictCard& card, const Verdict& v) {
     card.rating->setText(tr(v.rating_key));
-    card.rating->setStyleSheet(QString("color:%1; font-size:26px; font-weight:800; letter-spacing:1px; "
+    card.rating->setStyleSheet(QString("color:%1; font-size:" + fincept::ui::fs(26) + "; font-weight:800; letter-spacing:1px; "
                                        "background:transparent; border:0; padding:2px 0 6px 0;")
                                    .arg(color_for_(v.tone)));
 

@@ -88,24 +88,35 @@ void LlmService::ensure_config() const {
                 break;
             }
         }
-        // No active provider — pick the first one.
-        if (provider_.isEmpty() && !providers.value().isEmpty()) {
-            const auto& c = providers.value().first();
-            provider_ = c.provider.toLower();
-            api_key_ = c.api_key;
-            base_url_ = c.base_url;
-            model_ = c.model;
-            tools_enabled_ = c.tools_enabled;
+        // No active provider — fall back to the first *self-funded* one.
+        //
+        // "fincept" is deliberately skipped here. It is the hosted provider and
+        // needs no API key precisely because it bills the account's credit
+        // balance instead, so auto-selecting it spends the user's credits
+        // without them ever choosing it. It stays available; it just has to be
+        // picked on purpose.
+        if (provider_.isEmpty()) {
+            for (const auto& c : providers.value()) {
+                if (c.provider.compare("fincept", Qt::CaseInsensitive) == 0)
+                    continue;
+                provider_ = c.provider.toLower();
+                api_key_ = c.api_key;
+                base_url_ = c.base_url;
+                model_ = c.model;
+                tools_enabled_ = c.tools_enabled;
+                break;
+            }
         }
     }
 
-    // Nothing configured — default to Fincept with the session key.
-    if (provider_.isEmpty()) {
-        provider_ = "fincept";
-        model_ = "MiniMax-M2.7";
-        base_url_ = {};
-        LOG_INFO(kLlmSvcTag, "No LLM provider configured — using Fincept default");
-    }
+    // Nothing configured. Previously this defaulted to the hosted Fincept model
+    // with the session key, which meant a fresh install silently charged
+    // credits for every chat, agent run and Arena action with no prompt and no
+    // indication anything was being billed. Leave it unset instead: every send
+    // path already guards on is_configured() and the UI points at
+    // Settings > LLM Configuration.
+    if (provider_.isEmpty())
+        LOG_INFO(kLlmSvcTag, "No LLM provider configured — not defaulting to the billed hosted provider");
 
     // Fincept key resolves via AuthManager (live session → encrypted
     // SecureStorage). The legacy plaintext settings row is no longer read (CR-08).

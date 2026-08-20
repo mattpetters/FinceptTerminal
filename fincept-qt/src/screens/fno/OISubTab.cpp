@@ -44,12 +44,12 @@ QString strike_label(const OptionChainRow& row) {
 OISubTab::OISubTab(QWidget* parent) : QWidget(parent) {
     setObjectName("fnoOITab");
     setStyleSheet(QString("#fnoOITab { background:%1; }"
-                          "#fnoOIPickerLabel { color:%2; font-size:9px; font-weight:700; "
+                          "#fnoOIPickerLabel { color:%2; font-size:" + fincept::ui::fs(9) + "; font-weight:700; "
                           "                     letter-spacing:0.4px; background:transparent; }"
-                          "QComboBox { background:%3; color:%4; border:1px solid %5; padding:3px 8px; "
-                          "             font-size:11px; min-width:120px; }"
+                          "QComboBox { background:%3; color:%4; border:1px solid %5; padding:3px " + fincept::ui::pxs(8) + "; "
+                          "             font-size:" + fincept::ui::fs(11) + "; min-width:" + fincept::ui::pxs(120) + "; }"
                           "QComboBox:hover { border-color:%6; }"
-                          "QComboBox::drop-down { border:none; width:18px; }"
+                          "QComboBox::drop-down { border:none; width:" + fincept::ui::pxs(18) + "; }"
                           "QComboBox QAbstractItemView { background:%1; color:%4; border:1px solid %5; "
                           "                              selection-background-color:%6; }")
                       .arg(colors::BG_BASE(), colors::TEXT_SECONDARY(), colors::BG_RAISED(), colors::TEXT_PRIMARY(),

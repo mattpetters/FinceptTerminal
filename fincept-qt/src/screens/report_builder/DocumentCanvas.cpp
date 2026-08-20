@@ -6,12 +6,12 @@
 namespace { // forward-declare default theme for constructor use
 static fincept::screens::ReportTheme default_canvas_theme() {
     return {"Light Professional",
-            "#1a1a1a",
-            "#d97706",
-            "#ffffff",
-            "#333333",
+            fincept::ui::colors::BORDER_DIM(),
+            fincept::ui::colors::AMBER(),
+            fincept::ui::colors::TEXT_ON_ACCENT(),
+            fincept::ui::colors::BORDER_BRIGHT(),
             "#f0f0f0",
-            "#1a1a1a",
+            fincept::ui::colors::BORDER_DIM(),
             "#f5f5f5",
             "#f9f9f9",
             "#666666",
@@ -97,7 +97,7 @@ static QString render_chart_to_file(const QString& chart_type, const QString& ti
     chart->setBackgroundBrush(QBrush(bg_col));
     chart->setTitleBrush(QBrush(QColor(theme.heading_color)));
     QFont title_font;
-    title_font.setPointSize(10);
+    title_font.setPointSize(fincept::ui::scaled_px(10));
     title_font.setBold(true);
     chart->setTitleFont(title_font);
 
@@ -107,12 +107,12 @@ static QString render_chart_to_file(const QString& chart_type, const QString& ti
             auto* slice = series->append(labels.value(i, QString::number(i + 1)), values[i]);
             slice->setLabelVisible(true);
             QFont lf;
-            lf.setPointSize(8);
+            lf.setPointSize(fincept::ui::scaled_px(8));
             slice->setLabelFont(lf);
         }
         // Colour slices with accent + variations
-        const QStringList palette = {"#d97706", "#3b82f6", "#16a34a", "#dc2626",
-                                     "#7c3aed", "#0891b2", "#ea580c", "#65a30d"};
+        const QStringList palette = {fincept::ui::colors::AMBER(), "#3b82f6", fincept::ui::colors::POSITIVE(), fincept::ui::colors::NEGATIVE(),
+                                     "#7c3aed", fincept::ui::colors::CYAN(), "#ea580c", "#65a30d"};
         for (int i = 0; i < series->slices().size(); ++i) {
             series->slices()[i]->setColor(QColor(palette[i % palette.size()]));
             series->slices()[i]->setLabelColor(text_col);
@@ -136,7 +136,7 @@ static QString render_chart_to_file(const QString& chart_type, const QString& ti
         axisX->append(labels);
         axisX->setLabelsColor(text_col);
         QFont axf;
-        axf.setPointSize(8);
+        axf.setPointSize(fincept::ui::scaled_px(8));
         axisX->setLabelsFont(axf);
         chart->addAxis(axisX, Qt::AlignBottom);
         series->attachAxis(axisX);
@@ -164,7 +164,7 @@ static QString render_chart_to_file(const QString& chart_type, const QString& ti
         axisX->append(labels);
         axisX->setLabelsColor(text_col);
         QFont axf;
-        axf.setPointSize(8);
+        axf.setPointSize(fincept::ui::scaled_px(8));
         axisX->setLabelsFont(axf);
         axisX->setGridLineColor(QColor(theme.divider_color));
         chart->addAxis(axisX, Qt::AlignBottom);
@@ -252,11 +252,11 @@ DocumentCanvas::DocumentCanvas(QWidget* parent) : QWidget(parent) {
     scroll_->setVerticalScrollBarPolicy(Qt::ScrollBarAsNeeded);
     scroll_->setStyleSheet(
         QString("QScrollArea { background: %1; border: none; }"
-                "QScrollBar:vertical { background: %2; width: 10px; }"
-                "QScrollBar::handle:vertical { background: %3; border-radius: 5px; min-height: 20px; }"
+                "QScrollBar:vertical { background: %2; width:" + fincept::ui::pxs(10) + "; }"
+                "QScrollBar::handle:vertical { background: %3; border-radius: 5px; min-height:" + fincept::ui::pxs(20) + "; }"
                 "QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical { height: 0px; }"
-                "QScrollBar:horizontal { background: %2; height: 10px; }"
-                "QScrollBar::handle:horizontal { background: %3; border-radius: 5px; min-width: 20px; }"
+                "QScrollBar:horizontal { background: %2; height:" + fincept::ui::pxs(10) + "; }"
+                "QScrollBar::handle:horizontal { background: %3; border-radius: 5px; min-width:" + fincept::ui::pxs(20) + "; }"
                 "QScrollBar::add-line:horizontal, QScrollBar::sub-line:horizontal { width: 0px; }")
             .arg(ui::colors::BORDER_DIM(), ui::colors::BG_RAISED(), ui::colors::BORDER_BRIGHT()));
 
@@ -285,13 +285,13 @@ void DocumentCanvas::clear_pages() {
 QTextEdit* DocumentCanvas::new_page(const ReportTheme& theme) {
     auto* page = new QTextEdit(container_);
     page->setReadOnly(true);
-    page->setFixedWidth(794);     // A4 at 96 dpi
-    page->setMinimumHeight(1123); // A4 height
+    page->setFixedWidth(fincept::ui::scaled_px(794));     // A4 at 96 dpi
+    page->setMinimumHeight(fincept::ui::scaled_px(1123)); // A4 height
     page->setStyleSheet(QString("QTextEdit {"
                                 "  background: %1;"
                                 "  color: %2;"
                                 "  border: none;"
-                                "  padding: 72px 80px 72px 80px;"
+                                "  padding:" + fincept::ui::pxs(72) + " " + fincept::ui::pxs(80) + " " + fincept::ui::pxs(72) + " " + fincept::ui::pxs(80) + ";"
                                 "  font-family: 'Segoe UI', 'Arial', sans-serif;"
                                 "  font-size: 12pt;"
                                 "}"
@@ -819,7 +819,7 @@ void DocumentCanvas::render(const QVector<ReportComponent>& components, const Re
                     bool negative = chg_pct.startsWith("-");
                     QTextCharFormat chg_fmt;
                     chg_fmt.setFontWeight(QFont::Bold);
-                    chg_fmt.setForeground(QColor(negative ? "#dc2626" : "#16a34a"));
+                    chg_fmt.setForeground(QColor(negative ? fincept::ui::colors::NEGATIVE() : fincept::ui::colors::POSITIVE()));
                     chg_fmt.setFontPointSize(12);
                     QString sign = (!negative && !chg_pct.startsWith("+")) ? "+" : "";
                     cursor.insertText(sign + chg_pct + "%", chg_fmt);
@@ -980,15 +980,15 @@ void DocumentCanvas::render(const QVector<ReportComponent>& components, const Re
             QString bg_col, border_col, icon;
             if (style == "success") {
                 bg_col = "#f0fdf4";
-                border_col = "#16a34a";
+                border_col = fincept::ui::colors::POSITIVE();
                 icon = "✓";
             } else if (style == "warning") {
                 bg_col = "#fffbeb";
-                border_col = "#d97706";
+                border_col = fincept::ui::colors::AMBER();
                 icon = "⚠";
             } else if (style == "danger") {
                 bg_col = "#fef2f2";
-                border_col = "#dc2626";
+                border_col = fincept::ui::colors::NEGATIVE();
                 icon = "✗";
             } else { // info
                 bg_col = "#eff6ff";
@@ -1076,7 +1076,7 @@ void DocumentCanvas::render(const QVector<ReportComponent>& components, const Re
                 bool neg = change_pct.startsWith('-');
                 QTextCharFormat c_fmt;
                 c_fmt.setFontPointSize(10);
-                c_fmt.setForeground(QColor(neg ? "#dc2626" : "#16a34a"));
+                c_fmt.setForeground(QColor(neg ? fincept::ui::colors::NEGATIVE() : fincept::ui::colors::POSITIVE()));
                 cursor.insertText(change_pct + "%  ", c_fmt);
             }
 

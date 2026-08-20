@@ -58,8 +58,8 @@ void ReportsView::build_ui() {
     tabs_->tabBar()->setUsesScrollButtons(false);
     tabs_->setDocumentMode(true);
     tabs_->setStyleSheet(QString("QTabWidget::pane { border:0; background:%1; }"
-                                 "QTabBar::tab { background:%2; color:%3; padding:6px 14px; border:0;"
-                                 "  border-bottom:2px solid transparent; font-size:9px; font-weight:700;"
+                                 "QTabBar::tab { background:%2; color:%3; padding:" + fincept::ui::pxs(6) + " " + fincept::ui::pxs(14) + "; border:0;"
+                                 "  border-bottom:2px solid transparent; font-size:" + fincept::ui::fs(9) + "; font-weight:700;"
                                  "  letter-spacing:0.5px; }"
                                  "QTabBar::tab:selected { color:%4; border-bottom:2px solid %4; }"
                                  "QTabBar::tab:hover { color:%5; }")
@@ -78,7 +78,7 @@ void ReportsView::build_ui() {
 
     txn_title_ = new QLabel(tr("TRANSACTION HISTORY"));
     txn_title_->setStyleSheet(
-        QString("color:%1; font-size:11px; font-weight:700; letter-spacing:1px;").arg(ui::colors::AMBER()));
+        QString("color:%1; font-size:" + fincept::ui::fs(11) + "; font-weight:700; letter-spacing:1px;").arg(ui::colors::AMBER()));
     txn_layout->addWidget(txn_title_);
 
     txn_table_ = new QTableWidget;
@@ -90,16 +90,16 @@ void ReportsView::build_ui() {
     txn_table_->setShowGrid(false);
     txn_table_->verticalHeader()->setVisible(false);
     txn_table_->horizontalHeader()->setStretchLastSection(true);
-    txn_table_->setColumnWidth(0, 140);
-    txn_table_->setColumnWidth(1, 80);
-    txn_table_->setColumnWidth(2, 60);
-    txn_table_->setColumnWidth(3, 70);
-    txn_table_->setColumnWidth(4, 80);
-    txn_table_->setColumnWidth(5, 100);
-    txn_table_->setStyleSheet(QString("QTableWidget { background:%1; color:%2; border:none; font-size:11px; }"
-                                      "QTableWidget::item { padding:4px 8px; border-bottom:1px solid %3; }"
+    txn_table_->setColumnWidth(0, fincept::ui::scaled_px(140));
+    txn_table_->setColumnWidth(1, fincept::ui::scaled_px(80));
+    txn_table_->setColumnWidth(2, fincept::ui::scaled_px(60));
+    txn_table_->setColumnWidth(3, fincept::ui::scaled_px(70));
+    txn_table_->setColumnWidth(4, fincept::ui::scaled_px(80));
+    txn_table_->setColumnWidth(5, fincept::ui::scaled_px(100));
+    txn_table_->setStyleSheet(QString("QTableWidget { background:%1; color:%2; border:none; font-size:" + fincept::ui::fs(11) + "; }"
+                                      "QTableWidget::item { padding:" + fincept::ui::pxs(4) + " " + fincept::ui::pxs(8) + "; border-bottom:1px solid %3; }"
                                       "QHeaderView::section { background:%4; color:%5; border:none;"
-                                      "  border-bottom:2px solid %6; padding:4px 8px; font-size:9px;"
+                                      "  border-bottom:2px solid %6; padding:" + fincept::ui::pxs(4) + " " + fincept::ui::pxs(8) + "; font-size:" + fincept::ui::fs(9) + ";"
                                       "  font-weight:700; letter-spacing:0.5px; }")
                                   .arg(ui::colors::BG_BASE(), ui::colors::TEXT_PRIMARY(), ui::colors::BORDER_DIM(),
                                        ui::colors::BG_SURFACE(), ui::colors::TEXT_SECONDARY(), ui::colors::AMBER()));
@@ -113,7 +113,7 @@ void ReportsView::build_ui() {
 
     attr_title_ = new QLabel(tr("PERFORMANCE ATTRIBUTION"));
     attr_title_->setStyleSheet(
-        QString("color:%1; font-size:11px; font-weight:700; letter-spacing:1px;").arg(ui::colors::AMBER()));
+        QString("color:%1; font-size:" + fincept::ui::fs(11) + "; font-weight:700; letter-spacing:1px;").arg(ui::colors::AMBER()));
     attr_layout->addWidget(attr_title_);
 
     attr_table_ = new QTableWidget;
@@ -125,10 +125,10 @@ void ReportsView::build_ui() {
     attr_table_->setShowGrid(false);
     attr_table_->verticalHeader()->setVisible(false);
     attr_table_->horizontalHeader()->setStretchLastSection(true);
-    attr_table_->setStyleSheet(QString("QTableWidget { background:%1; color:%2; border:none; font-size:11px; }"
-                                       "QTableWidget::item { padding:4px 8px; border-bottom:1px solid %3; }"
+    attr_table_->setStyleSheet(QString("QTableWidget { background:%1; color:%2; border:none; font-size:" + fincept::ui::fs(11) + "; }"
+                                       "QTableWidget::item { padding:" + fincept::ui::pxs(4) + " " + fincept::ui::pxs(8) + "; border-bottom:1px solid %3; }"
                                        "QHeaderView::section { background:%4; color:%5; border:none;"
-                                       "  border-bottom:2px solid %6; padding:4px 8px; font-size:9px;"
+                                       "  border-bottom:2px solid %6; padding:" + fincept::ui::pxs(4) + " " + fincept::ui::pxs(8) + "; font-size:" + fincept::ui::fs(9) + ";"
                                        "  font-weight:700; letter-spacing:0.5px; }")
                                    .arg(ui::colors::BG_BASE(), ui::colors::TEXT_PRIMARY(), ui::colors::BORDER_DIM(),
                                         ui::colors::BG_SURFACE(), ui::colors::TEXT_SECONDARY(), ui::colors::AMBER()));
@@ -194,7 +194,7 @@ void ReportsView::update_summary() {
 
     auto* title = new QLabel(tr("PORTFOLIO SUMMARY REPORT"));
     title->setStyleSheet(
-        QString("color:%1; font-size:12px; font-weight:700; letter-spacing:1px;").arg(ui::colors::AMBER()));
+        QString("color:%1; font-size:" + fincept::ui::fs(12) + "; font-weight:700; letter-spacing:1px;").arg(ui::colors::AMBER()));
     layout->addWidget(title);
 
     auto* grid = new QGridLayout;
@@ -209,12 +209,12 @@ void ReportsView::update_summary() {
         cl->setSpacing(2);
 
         auto* lbl = new QLabel(label);
-        lbl->setStyleSheet(QString("color:%1; font-size:8px; font-weight:700; letter-spacing:0.5px;")
+        lbl->setStyleSheet(QString("color:%1; font-size:" + fincept::ui::fs(8) + "; font-weight:700; letter-spacing:0.5px;")
                                .arg(ui::colors::TEXT_TERTIARY()));
         cl->addWidget(lbl);
 
         auto* val = new QLabel(value);
-        val->setStyleSheet(QString("color:%1; font-size:16px; font-weight:700;").arg(color));
+        val->setStyleSheet(QString("color:%1; font-size:" + fincept::ui::fs(16) + "; font-weight:700;").arg(color));
         cl->addWidget(val);
 
         grid->addWidget(card, r, c);
@@ -244,7 +244,7 @@ void ReportsView::update_summary() {
     // Holdings breakdown
     auto* breakdown_title = new QLabel(tr("HOLDINGS BREAKDOWN"));
     breakdown_title->setStyleSheet(
-        QString("color:%1; font-size:10px; font-weight:700; letter-spacing:1px;").arg(ui::colors::TEXT_SECONDARY()));
+        QString("color:%1; font-size:" + fincept::ui::fs(10) + "; font-weight:700; letter-spacing:1px;").arg(ui::colors::TEXT_SECONDARY()));
     layout->addWidget(breakdown_title);
 
     auto* breakdown = new QTableWidget;
@@ -256,10 +256,10 @@ void ReportsView::update_summary() {
     breakdown->setShowGrid(false);
     breakdown->verticalHeader()->setVisible(false);
     breakdown->horizontalHeader()->setStretchLastSection(true);
-    breakdown->setStyleSheet(QString("QTableWidget { background:%1; color:%2; border:none; font-size:11px; }"
-                                     "QTableWidget::item { padding:3px 6px; border-bottom:1px solid %3; }"
+    breakdown->setStyleSheet(QString("QTableWidget { background:%1; color:%2; border:none; font-size:" + fincept::ui::fs(11) + "; }"
+                                     "QTableWidget::item { padding:3px " + fincept::ui::pxs(6) + "; border-bottom:1px solid %3; }"
                                      "QHeaderView::section { background:%4; color:%5; border:none;"
-                                     "  border-bottom:1px solid %6; padding:3px 6px; font-size:9px;"
+                                     "  border-bottom:1px solid %6; padding:3px " + fincept::ui::pxs(6) + "; font-size:" + fincept::ui::fs(9) + ";"
                                      "  font-weight:700; }")
                                  .arg(ui::colors::BG_BASE(), ui::colors::TEXT_PRIMARY(), ui::colors::BORDER_DIM(),
                                       ui::colors::BG_SURFACE(), ui::colors::TEXT_SECONDARY(), ui::colors::AMBER()));
@@ -270,7 +270,7 @@ void ReportsView::update_summary() {
     breakdown->setRowCount(sorted.size());
     for (int r = 0; r < sorted.size(); ++r) {
         const auto& h = sorted[r];
-        breakdown->setRowHeight(r, 26);
+        breakdown->setRowHeight(r, fincept::ui::scaled_px(26));
 
         auto set = [&](int col, const QString& text, const char* color = nullptr) {
             auto* item = new QTableWidgetItem(text);
@@ -307,7 +307,7 @@ void ReportsView::update_transactions() {
 
     for (int r = 0; r < txns.size(); ++r) {
         const auto& t = txns[r];
-        txn_table_->setRowHeight(r, 28);
+        txn_table_->setRowHeight(r, fincept::ui::scaled_px(28));
 
         auto set = [&](int col, const QString& text, const char* color = nullptr) {
             auto* item = new QTableWidgetItem(text);
@@ -341,7 +341,7 @@ void ReportsView::update_attribution() {
 
     for (int r = 0; r < sorted.size(); ++r) {
         const auto& h = sorted[r];
-        attr_table_->setRowHeight(r, 28);
+        attr_table_->setRowHeight(r, fincept::ui::scaled_px(28));
 
         auto set = [&](int col, const QString& text, const char* color = nullptr) {
             auto* item = new QTableWidgetItem(text);

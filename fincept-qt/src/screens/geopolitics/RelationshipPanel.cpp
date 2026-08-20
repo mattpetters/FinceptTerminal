@@ -60,7 +60,7 @@ void RelationshipPanel::build_ui() {
 
     // Header
     auto* header = new QWidget(this);
-    header->setFixedHeight(48);
+    header->setFixedHeight(fincept::ui::scaled_px(48));
     header->setStyleSheet(
         QString("background:%1; border-bottom:1px solid %2;").arg(ui::colors::BG_RAISED(), ui::colors::BORDER_DIM()));
     auto* hhl = new QHBoxLayout(header);
@@ -70,7 +70,7 @@ void RelationshipPanel::build_ui() {
     title_lbl_ = new QLabel(tr("GEOPOLITICAL RELATIONSHIP NETWORK"), header);
     title_lbl_->setStyleSheet(QString("color:%1; font-size:%2px; font-weight:700; font-family:%3; letter-spacing:1px;")
                                   .arg(ui::colors::INFO())
-                                  .arg(ui::fonts::TINY)
+                                  .arg(ui::fonts::TINY())
                                   .arg(ui::fonts::DATA_FAMILY()));
     hhl->addWidget(title_lbl_);
 
@@ -80,9 +80,9 @@ void RelationshipPanel::build_ui() {
     sample_badge_ = new QLabel(tr("SAMPLE DATA"), header);
     sample_badge_->setToolTip(tr("Illustrative network — not sourced from a live data feed."));
     sample_badge_->setStyleSheet(QString("color:#000; background:%1; font-size:%2px; font-weight:700;"
-                                         "font-family:%3; padding:2px 6px; border-radius:2px; letter-spacing:1px;")
+                                         "font-family:%3; padding:2px " + fincept::ui::pxs(6) + "; border-radius:2px; letter-spacing:1px;")
                                      .arg(ui::colors::WARNING())
-                                     .arg(ui::fonts::TINY)
+                                     .arg(ui::fonts::TINY())
                                      .arg(ui::fonts::DATA_FAMILY));
     hhl->addWidget(sample_badge_);
 
@@ -102,10 +102,10 @@ void RelationshipPanel::build_ui() {
 
     stats_lbl_ = new QLabel(
         tr("NODES: %1  |  CONFLICTS: %2  |  ORGANIZATIONS: %3").arg(nodes.size()).arg(conflicts).arg(orgs), header);
-    stats_lbl_->setStyleSheet(QString("color:%1; font-size:%2px; font-family:%3; padding:2px 8px;"
+    stats_lbl_->setStyleSheet(QString("color:%1; font-size:%2px; font-family:%3; padding:2px " + fincept::ui::pxs(8) + ";"
                                       "background:rgba(255,255,255,0.04); border:1px solid %4;")
                                   .arg(ui::colors::TEXT_TERTIARY())
-                                  .arg(ui::fonts::TINY)
+                                  .arg(ui::fonts::TINY())
                                   .arg(ui::fonts::DATA_FAMILY)
                                   .arg(ui::colors::BORDER_DIM()));
     hhl->addWidget(stats_lbl_);
@@ -115,7 +115,7 @@ void RelationshipPanel::build_ui() {
     auto* scroll = new QScrollArea(this);
     scroll->setWidgetResizable(true);
     scroll->setStyleSheet(QString("QScrollArea { border:none; background:%1; }"
-                                  "QScrollBar:vertical { background:%1; width:6px; }"
+                                  "QScrollBar:vertical { background:%1; width:" + fincept::ui::pxs(6) + "; }"
                                   "QScrollBar::handle:vertical { background:%2; border-radius:3px; }"
                                   "QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical { height:0; }")
                               .arg(ui::colors::BG_BASE(), ui::colors::BORDER_MED()));
@@ -135,10 +135,10 @@ void RelationshipPanel::build_ui() {
                           "feed. Node counts and connections are placeholders, not real-time conflict metrics."),
                        content);
         sample_note_->setWordWrap(true);
-        sample_note_->setStyleSheet(QString("color:%1; font-size:%2px; font-family:%3; padding:8px 10px;"
+        sample_note_->setStyleSheet(QString("color:%1; font-size:%2px; font-family:%3; padding:" + fincept::ui::pxs(8) + " " + fincept::ui::pxs(10) + ";"
                                             "background:rgba(%4,0.10); border:1px solid %1;")
                                         .arg(ui::colors::WARNING())
-                                        .arg(ui::fonts::SMALL)
+                                        .arg(ui::fonts::SMALL())
                                         .arg(ui::fonts::DATA_FAMILY)
                                         .arg(warn_rgb));
         cvl->addWidget(sample_note_);
@@ -152,7 +152,7 @@ void RelationshipPanel::build_ui() {
         sec_lbl->setStyleSheet(QString("color:%1; font-size:%2px; font-weight:700; font-family:%3;"
                                        "letter-spacing:2px; padding-bottom:4px; border-bottom:1px solid rgba(%4,0.3);")
                                    .arg(color)
-                                   .arg(ui::fonts::SMALL)
+                                   .arg(ui::fonts::SMALL())
                                    .arg(ui::fonts::DATA_FAMILY)
                                    .arg(color.mid(1)));
         cvl->addWidget(sec_lbl);
@@ -202,7 +202,7 @@ QWidget* RelationshipPanel::build_node_card(const RelationshipNode& node, QWidge
 
     auto* card = new QWidget(parent);
     card->setObjectName("nodeCard");
-    card->setMinimumHeight(110);
+    card->setMinimumHeight(fincept::ui::scaled_px(110));
     card->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Preferred);
     card->setStyleSheet(QString("#nodeCard { background:%1; border:1px solid rgba(%2,0.25);"
                                 "border-left:3px solid %3; }")
@@ -223,17 +223,17 @@ QWidget* RelationshipPanel::build_node_card(const RelationshipNode& node, QWidge
     auto* name = new QLabel(node.label.toUpper(), name_row);
     name->setStyleSheet(QString("color:%1; font-size:%2px; font-weight:700; font-family:%3;")
                             .arg(col_hex)
-                            .arg(ui::fonts::SMALL)
+                            .arg(ui::fonts::SMALL())
                             .arg(ui::fonts::DATA_FAMILY));
     name_hl->addWidget(name, 1);
 
     const QString badge_text = node.severity.isEmpty() ? node.type.toUpper() : node.severity.toUpper();
     auto* badge = new QLabel(badge_text, name_row);
     badge->setStyleSheet(QString("color:%1; font-size:%2px; font-weight:700; font-family:%3;"
-                                 "padding:2px 6px; background:rgba(%4,0.12); border:1px solid rgba(%4,0.3);"
+                                 "padding:2px " + fincept::ui::pxs(6) + "; background:rgba(%4,0.12); border:1px solid rgba(%4,0.3);"
                                  "border-radius:8px; letter-spacing:1px;")
                              .arg(col_hex)
-                             .arg(ui::fonts::TINY)
+                             .arg(ui::fonts::TINY())
                              .arg(ui::fonts::DATA_FAMILY)
                              .arg(col_rgb));
     name_hl->addWidget(badge);
@@ -243,7 +243,7 @@ QWidget* RelationshipPanel::build_node_card(const RelationshipNode& node, QWidge
     auto* type_lbl = new QLabel(node.type.toUpper(), card);
     type_lbl->setStyleSheet(QString("color:%1; font-size:%2px; font-family:%3;")
                                 .arg(ui::colors::TEXT_TERTIARY())
-                                .arg(ui::fonts::TINY)
+                                .arg(ui::fonts::TINY())
                                 .arg(ui::fonts::DATA_FAMILY));
     vl->addWidget(type_lbl);
 
@@ -256,14 +256,14 @@ QWidget* RelationshipPanel::build_node_card(const RelationshipNode& node, QWidge
     auto* ds_num = new QLabel(QString::number(node.dataset_count), ds_row);
     ds_num->setStyleSheet(QString("color:%1; font-size:%2px; font-weight:700; font-family:%3;")
                               .arg(ui::colors::TEXT_PRIMARY())
-                              .arg(ui::fonts::SMALL)
+                              .arg(ui::fonts::SMALL())
                               .arg(ui::fonts::DATA_FAMILY));
     ds_hl->addWidget(ds_num);
 
     auto* ds_lbl = new QLabel(tr("datasets"), ds_row);
     ds_lbl->setStyleSheet(QString("color:%1; font-size:%2px; font-family:%3;")
                               .arg(ui::colors::TEXT_TERTIARY())
-                              .arg(ui::fonts::SMALL)
+                              .arg(ui::fonts::SMALL())
                               .arg(ui::fonts::DATA_FAMILY));
     ds_hl->addWidget(ds_lbl);
     ds_hl->addStretch();
@@ -280,11 +280,11 @@ QWidget* RelationshipPanel::build_node_card(const RelationshipNode& node, QWidge
         int shown = qMin(node.connections.size(), max_pills);
         for (int i = 0; i < shown; ++i) {
             auto* pill = new QLabel(node.connections[i], pills_row);
-            pill->setStyleSheet(QString("color:%1; font-size:%2px; padding:1px 6px;"
+            pill->setStyleSheet(QString("color:%1; font-size:%2px; padding:1px " + fincept::ui::pxs(6) + ";"
                                         "background:rgba(255,255,255,0.05); border:1px solid %3;"
                                         "border-radius:8px; font-family:%4;")
                                     .arg(ui::colors::TEXT_SECONDARY())
-                                    .arg(ui::fonts::TINY)
+                                    .arg(ui::fonts::TINY())
                                     .arg(ui::colors::BORDER_DIM())
                                     .arg(ui::fonts::DATA_FAMILY));
             pills_hl->addWidget(pill);
@@ -292,11 +292,11 @@ QWidget* RelationshipPanel::build_node_card(const RelationshipNode& node, QWidge
 
         if (node.connections.size() > max_pills) {
             auto* more = new QLabel(QString("+%1").arg(node.connections.size() - max_pills), pills_row);
-            more->setStyleSheet(QString("color:%1; font-size:%2px; padding:1px 6px;"
+            more->setStyleSheet(QString("color:%1; font-size:%2px; padding:1px " + fincept::ui::pxs(6) + ";"
                                         "background:rgba(255,255,255,0.05); border:1px solid %3;"
                                         "border-radius:8px; font-family:%4;")
                                     .arg(ui::colors::TEXT_TERTIARY())
-                                    .arg(ui::fonts::TINY)
+                                    .arg(ui::fonts::TINY())
                                     .arg(ui::colors::BORDER_DIM())
                                     .arg(ui::fonts::DATA_FAMILY));
             pills_hl->addWidget(more);

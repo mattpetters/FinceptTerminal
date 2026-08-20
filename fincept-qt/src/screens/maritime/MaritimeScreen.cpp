@@ -114,18 +114,18 @@ void MaritimeScreen::apply_theme() {
         brand_label_->setStyleSheet(
             QString("color:%1; font-size:%2px; font-weight:700; font-family:%3; letter-spacing:2px;")
                 .arg(ui::colors::AMBER())
-                .arg(ui::fonts::DATA)
+                .arg(ui::fonts::DATA())
                 .arg(ui::fonts::DATA_FAMILY));
 
     if (classified_label_)
-        classified_label_->setStyleSheet(QString("color:%1; font-size:11px; font-family:%2; letter-spacing:1px;")
+        classified_label_->setStyleSheet(QString("color:%1; font-size:" + fincept::ui::fs(11) + "; font-family:%2; letter-spacing:1px;")
                                              .arg(ui::colors::TEXT_SECONDARY())
                                              .arg(ui::fonts::DATA_FAMILY));
 
     if (credits_label_)
         credits_label_->setStyleSheet(
-            QString("color:%1; font-size:11px; font-weight:700; font-family:%2;"
-                    "padding:4px 10px; background:%3; border:1px solid %4; border-radius:2px;")
+            QString("color:%1; font-size:" + fincept::ui::fs(11) + "; font-weight:700; font-family:%2;"
+                    "padding:" + fincept::ui::pxs(4) + " " + fincept::ui::pxs(10) + "; background:%3; border:1px solid %4; border-radius:2px;")
                 .arg(ui::colors::TEXT_SECONDARY())
                 .arg(ui::fonts::DATA_FAMILY)
                 .arg(ui::colors::BG_SURFACE())
@@ -133,8 +133,8 @@ void MaritimeScreen::apply_theme() {
 
     if (vessel_count_label_)
         vessel_count_label_->setStyleSheet(
-            QString("color:%1; font-size:11px; font-weight:700; font-family:%2;"
-                    "padding:4px 10px; background:%3; border:1px solid %4; border-radius:2px;")
+            QString("color:%1; font-size:" + fincept::ui::fs(11) + "; font-weight:700; font-family:%2;"
+                    "padding:" + fincept::ui::pxs(4) + " " + fincept::ui::pxs(10) + "; background:%3; border:1px solid %4; border-radius:2px;")
                 .arg(ui::colors::AMBER())
                 .arg(ui::fonts::DATA_FAMILY)
                 .arg(ui::colors::BG_SURFACE())
@@ -340,7 +340,7 @@ void MaritimeScreen::set_status(const QString& text, const ui::ColorToken& color
         return;
     status_label_->setText(text);
     status_label_->setStyleSheet(
-        QString("color:%1; font-size:8px; font-weight:700; font-family:%2;").arg(C(color)).arg(ui::fonts::DATA_FAMILY));
+        QString("color:%1; font-size:" + fincept::ui::fs(8) + "; font-weight:700; font-family:%2;").arg(C(color)).arg(ui::fonts::DATA_FAMILY));
 }
 
 QVariantMap MaritimeScreen::save_state() const {

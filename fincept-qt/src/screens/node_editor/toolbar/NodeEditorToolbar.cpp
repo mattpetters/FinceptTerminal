@@ -13,8 +13,8 @@ namespace fincept::workflow {
 static QString btn_style() {
     return QString("QPushButton {"
                    "  background: %1; color: %2; border: 1px solid %3;"
-                   "  font-family: Consolas; font-size: 11px; font-weight: bold;"
-                   "  padding: 0 10px; min-height: 22px;"
+                   "  font-family: Consolas; font-size:" + fincept::ui::fs(11) + "; font-weight: bold;"
+                   "  padding: 0 10px; min-height:" + fincept::ui::pxs(22) + ";"
                    "}"
                    "QPushButton:hover { color: %4; background: %5; }"
                    "QPushButton:disabled { color: %6; }")
@@ -39,14 +39,14 @@ static QString accent_btn_style() {
     return QString("QPushButton {"
                    "  background: %1; color: %2;"
                    "  border: 1px solid %3; font-family: Consolas;"
-                   "  font-size: 11px; font-weight: bold; padding: 0 12px; min-height: 22px;"
+                   "  font-size:" + fincept::ui::fs(11) + "; font-weight: bold; padding: 0 12px; min-height:" + fincept::ui::pxs(22) + ";"
                    "}"
                    "QPushButton:hover { background: %2; color: %4; }")
         .arg(ui::colors::ACCENT_BG(), ui::colors::AMBER(), ui::colors::AMBER_DIM(), ui::colors::BG_BASE());
 }
 
 NodeEditorToolbar::NodeEditorToolbar(QWidget* parent) : QWidget(parent) {
-    setFixedHeight(34);
+    setFixedHeight(fincept::ui::scaled_px(34));
     setObjectName("nodeEditorToolbar");
     setAutoFillBackground(true);
     QPalette pal = palette();
@@ -85,7 +85,7 @@ void NodeEditorToolbar::set_executing(bool running) {
     QString stop_style = QString("QPushButton {"
                                  "  background: %1; color: %2;"
                                  "  border: 1px solid rgba(220,38,38,0.4); font-family: Consolas;"
-                                 "  font-size: 11px; font-weight: bold; padding: 0 12px; min-height: 22px;"
+                                 "  font-size:" + fincept::ui::fs(11) + "; font-weight: bold; padding: 0 12px; min-height:" + fincept::ui::pxs(22) + ";"
                                  "}"
                                  "QPushButton:hover { background: %2; color: %3; }")
                              .arg(ui::colors::NEGATIVE_BG(), ui::colors::NEGATIVE(), ui::colors::TEXT_PRIMARY());
@@ -145,11 +145,11 @@ void NodeEditorToolbar::build_ui() {
 
     // ── Workflow name ──────────────────────────────────────────────
     name_edit_ = new QLineEdit(tr("Untitled Workflow"));
-    name_edit_->setFixedWidth(200);
+    name_edit_->setFixedWidth(fincept::ui::scaled_px(200));
     name_edit_->setStyleSheet(QString("QLineEdit {"
                                       "  background: transparent; color: %1; border: none;"
                                       "  border-bottom: 1px solid %2; font-family: Consolas;"
-                                      "  font-size: 13px; font-weight: bold; padding: 2px 4px;"
+                                      "  font-size:" + fincept::ui::fs(13) + "; font-weight: bold; padding:2px " + fincept::ui::pxs(4) + ";"
                                       "}"
                                       "QLineEdit:focus { border-bottom: 1px solid %3; }")
                                   .arg(ui::colors::TEXT_PRIMARY(), ui::colors::TEXT_DIM(), ui::colors::AMBER()));
@@ -159,7 +159,7 @@ void NodeEditorToolbar::build_ui() {
 
     // ── Status badge ───────────────────────────────────────────────
     status_badge_ = new QLabel(tr("DRAFT"));
-    status_badge_->setStyleSheet(QString("color: %1; font-family: Consolas; font-size: 10px;"
+    status_badge_->setStyleSheet(QString("color: %1; font-family: Consolas; font-size:" + fincept::ui::fs(10) + ";"
                                          "font-weight: bold; letter-spacing: 0.5px; padding: 0 6px;")
                                      .arg(ui::colors::TEXT_TERTIARY()));
     layout->addWidget(status_badge_);
@@ -185,7 +185,7 @@ void NodeEditorToolbar::build_ui() {
 
     // ── Separator ──────────────────────────────────────────────────
     auto* sep1 = new QFrame;
-    sep1->setFixedSize(1, 18);
+    sep1->setFixedSize(1, fincept::ui::scaled_px(18));
     sep1->setStyleSheet(QString("background: %1; border: none;").arg(ui::colors::TEXT_DIM()));
     layout->addWidget(sep1);
 
@@ -211,7 +211,7 @@ void NodeEditorToolbar::build_ui() {
 
     // ── Separator ──────────────────────────────────────────────────
     auto* sep2 = new QFrame;
-    sep2->setFixedSize(1, 18);
+    sep2->setFixedSize(1, fincept::ui::scaled_px(18));
     sep2->setStyleSheet(QString("background: %1; border: none;").arg(ui::colors::TEXT_DIM()));
     layout->addWidget(sep2);
 
@@ -228,7 +228,7 @@ void NodeEditorToolbar::build_ui() {
 
     // ── Separator ──────────────────────────────────────────────────
     auto* sep3 = new QFrame;
-    sep3->setFixedSize(1, 18);
+    sep3->setFixedSize(1, fincept::ui::scaled_px(18));
     sep3->setStyleSheet(QString("background: %1; border: none;").arg(ui::colors::TEXT_DIM()));
     layout->addWidget(sep3);
 
@@ -246,7 +246,7 @@ void NodeEditorToolbar::build_ui() {
 
     // ── Separator ──────────────────────────────────────────────────
     auto* sep4 = new QFrame;
-    sep4->setFixedSize(1, 18);
+    sep4->setFixedSize(1, fincept::ui::scaled_px(18));
     sep4->setStyleSheet(QString("background: %1; border: none;").arg(ui::colors::TEXT_DIM()));
     layout->addWidget(sep4);
 

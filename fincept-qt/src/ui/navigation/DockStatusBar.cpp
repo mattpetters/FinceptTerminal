@@ -8,7 +8,7 @@ namespace fincept::ui {
 DockStatusBar::DockStatusBar(QWidget* parent) : QStatusBar(parent) {
     inner_ = new StatusBar(this);
     addPermanentWidget(inner_, 1);
-    setFixedHeight(26);
+    setFixedHeight(fincept::ui::scaled_px(26));
     setSizeGripEnabled(false);
 
     auto apply_style = [this]() {

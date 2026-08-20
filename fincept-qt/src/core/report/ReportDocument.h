@@ -13,6 +13,7 @@
 #include <QMap>
 #include <QString>
 #include <QVector>
+#include "ui/theme/Theme.h"
 
 namespace fincept::report {
 
@@ -64,23 +65,23 @@ namespace themes {
 
 inline ReportTheme light_professional() {
     return {"Light Professional",
-            "#1a1a1a",
-            "#d97706",
-            "#ffffff",
-            "#333333",
+            fincept::ui::colors::BORDER_DIM(),
+            fincept::ui::colors::AMBER(),
+            fincept::ui::colors::TEXT_ON_ACCENT(),
+            fincept::ui::colors::BORDER_BRIGHT(),
             "#f0f0f0",
-            "#1a1a1a",
+            fincept::ui::colors::BORDER_DIM(),
             "#f5f5f5",
             "#f9f9f9",
             "#666666",
             "#cccccc"};
 }
 inline ReportTheme dark_corporate() {
-    return {"Dark Corporate", "#e5e5e5", "#d97706", "#1e1e1e", "#cccccc", "#2a2a2a",
-            "#e5e5e5",        "#111111", "#1a1a1a", "#808080", "#444444"};
+    return {"Dark Corporate", fincept::ui::colors::TEXT_PRIMARY(), fincept::ui::colors::AMBER(), "#1e1e1e", "#cccccc", "#2a2a2a",
+            fincept::ui::colors::TEXT_PRIMARY(),        fincept::ui::colors::BG_RAISED(), fincept::ui::colors::BORDER_DIM(), fincept::ui::colors::TEXT_SECONDARY(), "#444444"};
 }
 inline ReportTheme fincept_terminal() {
-    return {"Fincept Terminal", "#ff8c00", "#ff8c00", "#0a0a0a", "#d4d4d4", "#1a0a00",
+    return {"Fincept Terminal", "#ff8c00", "#ff8c00", fincept::ui::colors::BG_SURFACE(), "#d4d4d4", "#1a0a00",
             "#ff8c00",          "#050505", "#0f0f0f", "#888888", "#333300"};
 }
 inline ReportTheme midnight_blue() {

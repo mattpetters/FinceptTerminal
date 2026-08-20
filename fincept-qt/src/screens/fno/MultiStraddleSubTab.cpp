@@ -82,20 +82,20 @@ MultiStraddleSubTab::MultiStraddleSubTab(QWidget* parent) : QWidget(parent) {
     setObjectName("fnoMultiStraddleTab");
     setStyleSheet(QString("#fnoMultiStraddleTab { background:%1; }"
                           "#fnoMSHeader { background:%2; border-bottom:1px solid %3; }"
-                          "#fnoMSLabel { color:%4; font-size:9px; font-weight:700; "
+                          "#fnoMSLabel { color:%4; font-size:" + fincept::ui::fs(9) + "; font-weight:700; "
                           "                 letter-spacing:0.4px; background:transparent; }"
-                          "#fnoMSAdd { background:%5; color:%2; border:none; padding:5px 14px; "
-                          "             font-size:10px; font-weight:700; letter-spacing:0.4px; }"
+                          "#fnoMSAdd { background:%5; color:%2; border:none; padding:" + fincept::ui::pxs(5) + " " + fincept::ui::pxs(14) + "; "
+                          "             font-size:" + fincept::ui::fs(10) + "; font-weight:700; letter-spacing:0.4px; }"
                           "#fnoMSAdd:hover { background:%6; color:%2; }"
                           "#fnoMSAdd:disabled { background:%3; color:%4; }"
-                          "QComboBox { background:%2; color:%6; border:1px solid %3; padding:3px 8px; "
-                          "             font-size:11px; min-width:90px; }"
+                          "QComboBox { background:%2; color:%6; border:1px solid %3; padding:3px " + fincept::ui::pxs(8) + "; "
+                          "             font-size:" + fincept::ui::fs(11) + "; min-width:" + fincept::ui::pxs(90) + "; }"
                           "QComboBox:hover { border-color:%5; }"
-                          "QComboBox::drop-down { border:none; width:18px; }"
+                          "QComboBox::drop-down { border:none; width:" + fincept::ui::pxs(18) + "; }"
                           "QComboBox QAbstractItemView { background:%1; color:%6; border:1px solid %3; "
                           "                              selection-background-color:%5; }"
                           "QListWidget { background:%1; color:%6; border:1px solid %3; }"
-                          "QListWidget::item { padding:5px 8px; border-bottom:1px solid %3; }"
+                          "QListWidget::item { padding:" + fincept::ui::pxs(5) + " " + fincept::ui::pxs(8) + "; border-bottom:1px solid %3; }"
                           "QListWidget::item:selected { background:%7; color:%6; }")
                       .arg(colors::BG_BASE(),        // %1
                            colors::BG_RAISED(),      // %2

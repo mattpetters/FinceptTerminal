@@ -51,7 +51,7 @@ void PortfolioCommandBar::build_ui() {
 
     // ── Row 1: identity + stats + refresh cluster ────────────────────────────
     row1_ = new QWidget(this);
-    row1_->setFixedHeight(32);
+    row1_->setFixedHeight(fincept::ui::scaled_px(32));
     row1_->setObjectName("portfolioCmdRow1");
     row1_->setStyleSheet("#portfolioCmdRow1 { background:transparent; }");
     auto* row1_layout = new QHBoxLayout(row1_);
@@ -68,7 +68,7 @@ void PortfolioCommandBar::build_ui() {
 
     // ── Row 2: trade actions + detail tabs + AI/Agent ────────────────────────
     row2_ = new QWidget(this);
-    row2_->setFixedHeight(32);
+    row2_->setFixedHeight(fincept::ui::scaled_px(32));
     row2_->setObjectName("portfolioCmdRow2");
     row2_->setStyleSheet("#portfolioCmdRow2 { background:transparent; }");
     auto* row2_layout = new QHBoxLayout(row2_);
@@ -96,7 +96,7 @@ void PortfolioCommandBar::build_row1(QHBoxLayout* layout) {
 
     // Refresh + interval + overflow (right-aligned)
     refresh_btn_ = new QPushButton("\u21BB");
-    refresh_btn_->setFixedSize(24, 22);
+    refresh_btn_->setFixedSize(fincept::ui::scaled_px(24), fincept::ui::scaled_px(22));
     refresh_btn_->setCursor(Qt::PointingHandCursor);
     refresh_btn_->setToolTip(tr("Refresh portfolio data (F5)"));
     refresh_btn_->setAccessibleName(tr("Refresh portfolio data"));
@@ -106,7 +106,7 @@ void PortfolioCommandBar::build_row1(QHBoxLayout* layout) {
     layout->addWidget(refresh_btn_);
 
     interval_cb_ = new QComboBox;
-    interval_cb_->setFixedHeight(22);
+    interval_cb_->setFixedHeight(fincept::ui::scaled_px(22));
     interval_cb_->setToolTip(tr("Auto-refresh interval"));
     interval_cb_->addItem("1m", 60000);
     interval_cb_->addItem("5m", 300000);
@@ -128,16 +128,16 @@ void PortfolioCommandBar::build_row1(QHBoxLayout* layout) {
 
 void PortfolioCommandBar::build_portfolio_selector() {
     selector_btn_ = new QPushButton(tr("SELECT PORTFOLIO \u25BE"));
-    selector_btn_->setFixedHeight(24);
-    selector_btn_->setMinimumWidth(180);
-    selector_btn_->setMaximumWidth(260);
+    selector_btn_->setFixedHeight(fincept::ui::scaled_px(24));
+    selector_btn_->setMinimumWidth(fincept::ui::scaled_px(180));
+    selector_btn_->setMaximumWidth(fincept::ui::scaled_px(260));
     selector_btn_->setCursor(Qt::PointingHandCursor);
     connect(selector_btn_, &QPushButton::clicked, this, &PortfolioCommandBar::toggle_dropdown);
 
     // Dropdown panel
     dropdown_ = new QWidget(this);
     dropdown_->setWindowFlags(Qt::Popup);
-    dropdown_->setFixedWidth(280);
+    dropdown_->setFixedWidth(fincept::ui::scaled_px(280));
     dropdown_->setStyleSheet(
         QString("background:%1; border:1px solid %2;").arg(ui::colors::BG_SURFACE(), ui::colors::BORDER_MED()));
 
@@ -147,18 +147,18 @@ void PortfolioCommandBar::build_portfolio_selector() {
 
     search_edit_ = new QLineEdit;
     search_edit_->setPlaceholderText(tr("Search portfolios..."));
-    search_edit_->setFixedHeight(26);
+    search_edit_->setFixedHeight(fincept::ui::scaled_px(26));
     search_edit_->setStyleSheet(
         QString("QLineEdit { background:%1; color:%2; border:1px solid %3;"
-                "  padding:0 8px; font-size:11px; }"
+                "  padding:0 8px; font-size:" + fincept::ui::fs(11) + "; }"
                 "QLineEdit:focus { border-color:%4; }")
             .arg(ui::colors::BG_BASE(), ui::colors::TEXT_PRIMARY(), ui::colors::BORDER_DIM(), ui::colors::AMBER()));
     dd_layout->addWidget(search_edit_);
 
     portfolio_list_ = new QListWidget;
-    portfolio_list_->setFixedHeight(180);
-    portfolio_list_->setStyleSheet(QString("QListWidget { background:%1; color:%2; border:none; font-size:11px; }"
-                                           "QListWidget::item { padding:5px 8px; }"
+    portfolio_list_->setFixedHeight(fincept::ui::scaled_px(180));
+    portfolio_list_->setStyleSheet(QString("QListWidget { background:%1; color:%2; border:none; font-size:" + fincept::ui::fs(11) + "; }"
+                                           "QListWidget::item { padding:" + fincept::ui::pxs(5) + " " + fincept::ui::pxs(8) + "; }"
                                            "QListWidget::item:selected { background:%3; color:%4; }"
                                            "QListWidget::item:hover { background:%5; }")
                                        .arg(ui::colors::BG_BASE(), ui::colors::TEXT_PRIMARY(), ui::colors::AMBER_DIM(),
@@ -188,10 +188,10 @@ void PortfolioCommandBar::build_portfolio_selector() {
     btn_row->setSpacing(4);
 
     create_btn_ = new QPushButton(tr("+ CREATE NEW"));
-    create_btn_->setFixedHeight(24);
+    create_btn_->setFixedHeight(fincept::ui::scaled_px(24));
     create_btn_->setCursor(Qt::PointingHandCursor);
     create_btn_->setStyleSheet(QString("QPushButton { background:%1; color:%3; border:none;"
-                                       "  font-size:10px; font-weight:700; letter-spacing:0.5px; }"
+                                       "  font-size:" + fincept::ui::fs(10) + "; font-weight:700; letter-spacing:0.5px; }"
                                        "QPushButton:hover { background:%2; }")
                                    .arg(ui::colors::AMBER(), ui::colors::WARNING(), ui::colors::BG_BASE()));
     connect(create_btn_, &QPushButton::clicked, this, [this]() {
@@ -202,10 +202,10 @@ void PortfolioCommandBar::build_portfolio_selector() {
     btn_row->addWidget(create_btn_);
 
     delete_btn_ = new QPushButton(tr("DELETE"));
-    delete_btn_->setFixedHeight(24);
+    delete_btn_->setFixedHeight(fincept::ui::scaled_px(24));
     delete_btn_->setCursor(Qt::PointingHandCursor);
     delete_btn_->setStyleSheet(QString("QPushButton { background:transparent; color:%1; border:1px solid %1;"
-                                       "  font-size:10px; font-weight:700; letter-spacing:0.5px; }"
+                                       "  font-size:" + fincept::ui::fs(10) + "; font-weight:700; letter-spacing:0.5px; }"
                                        "QPushButton:hover { background:%1; color:%2; }")
                                    .arg(ui::colors::NEGATIVE(), ui::colors::BG_BASE()));
     connect(delete_btn_, &QPushButton::clicked, this, [this]() {
@@ -224,7 +224,7 @@ void PortfolioCommandBar::build_portfolio_selector() {
 void PortfolioCommandBar::build_overflow_menu() {
     overflow_btn_ = new QToolButton(this);
     overflow_btn_->setText("\u22EF"); // horizontal ellipsis
-    overflow_btn_->setFixedSize(24, 22);
+    overflow_btn_->setFixedSize(fincept::ui::scaled_px(24), fincept::ui::scaled_px(22));
     overflow_btn_->setCursor(Qt::PointingHandCursor);
     overflow_btn_->setToolTip(tr("More actions"));
     overflow_btn_->setPopupMode(QToolButton::InstantPopup);
@@ -232,10 +232,10 @@ void PortfolioCommandBar::build_overflow_menu() {
 
     overflow_menu_ = new QMenu(this);
     overflow_menu_->setStyleSheet(QString("QMenu { background:%1; color:%2; border:1px solid %3;"
-                                          "  padding:4px; font-size:11px; }"
-                                          "QMenu::item { padding:6px 16px; }"
+                                          "  padding:" + fincept::ui::pxs(4) + "; font-size:" + fincept::ui::fs(11) + "; }"
+                                          "QMenu::item { padding:" + fincept::ui::pxs(6) + " " + fincept::ui::pxs(16) + "; }"
                                           "QMenu::item:selected { background:%4; color:%5; }"
-                                          "QMenu::separator { height:1px; background:%3; margin:4px 8px; }")
+                                          "QMenu::separator { height:1px; background:%3; margin:" + fincept::ui::pxs(4) + " " + fincept::ui::pxs(8) + "; }")
                                       .arg(ui::colors::BG_SURFACE(), ui::colors::TEXT_PRIMARY(),
                                            ui::colors::BORDER_DIM(), ui::colors::AMBER_DIM(), ui::colors::AMBER()));
 
@@ -272,7 +272,7 @@ void PortfolioCommandBar::build_row2(QHBoxLayout* layout) {
 
     // Vertical separator
     auto* sep = new QWidget(this);
-    sep->setFixedSize(1, 18);
+    sep->setFixedSize(1, fincept::ui::scaled_px(18));
     sep->setStyleSheet(QString("background:%1;").arg(ui::colors::BORDER_MED()));
     layout->addWidget(sep);
 
@@ -302,8 +302,8 @@ void PortfolioCommandBar::build_row2(QHBoxLayout* layout) {
 void PortfolioCommandBar::build_trade_cluster(QHBoxLayout* layout) {
     auto make_trade_btn = [&](QPushButton*& out, const QString& text, const char* accent, auto signal) {
         out = new QPushButton(text);
-        out->setFixedHeight(22);
-        out->setMinimumWidth(48);
+        out->setFixedHeight(fincept::ui::scaled_px(22));
+        out->setMinimumWidth(fincept::ui::scaled_px(48));
         out->setCursor(Qt::PointingHandCursor);
         out->setProperty("accent", QString(accent));
         connect(out, &QPushButton::clicked, this, signal);
@@ -333,7 +333,7 @@ void PortfolioCommandBar::build_detail_tabs(QHBoxLayout* layout) {
         // wiring (property("detailView") + signal).
         const QString label = tr(def.label);
         auto* btn = new QPushButton(label);
-        btn->setFixedHeight(22);
+        btn->setFixedHeight(fincept::ui::scaled_px(22));
         btn->setCursor(Qt::PointingHandCursor);
         btn->setProperty("detailView", static_cast<int>(def.view));
         btn->setObjectName("pfTab");
@@ -346,8 +346,8 @@ void PortfolioCommandBar::build_detail_tabs(QHBoxLayout* layout) {
 void PortfolioCommandBar::build_tools_cluster(QHBoxLayout* layout) {
     auto make_tool_btn = [&](QPushButton*& out, const QString& text, const char* accent, auto signal) {
         out = new QPushButton(text);
-        out->setFixedHeight(22);
-        out->setMinimumWidth(52);
+        out->setFixedHeight(fincept::ui::scaled_px(22));
+        out->setMinimumWidth(fincept::ui::scaled_px(52));
         out->setCursor(Qt::PointingHandCursor);
         out->setProperty("accent", QString(accent));
         out->setObjectName("pfToolBtn");
@@ -372,27 +372,27 @@ void PortfolioCommandBar::build_tools_cluster(QHBoxLayout* layout) {
 void PortfolioCommandBar::apply_row1_styles() {
     selector_btn_->setStyleSheet(
         QString("QPushButton { background:%1; color:%2; border:1px solid %3;"
-                "  padding:0 12px; font-size:11px; font-weight:700; letter-spacing:0.5px; text-align:left; }"
+                "  padding:0 12px; font-size:" + fincept::ui::fs(11) + "; font-weight:700; letter-spacing:0.5px; text-align:left; }"
                 "QPushButton:hover { border-color:%4; color:%4; }")
             .arg(ui::colors::BG_RAISED(), ui::colors::TEXT_PRIMARY(), ui::colors::BORDER_MED(), ui::colors::AMBER()));
 
     refresh_btn_->setStyleSheet(QString("QPushButton#pfIconBtn { background:transparent; color:%1;"
-                                        "  border:1px solid %2; font-size:13px; }"
+                                        "  border:1px solid %2; font-size:" + fincept::ui::fs(13) + "; }"
                                         "QPushButton#pfIconBtn:hover { border-color:%1; color:%1; }"
                                         "QPushButton#pfIconBtn:disabled { color:%3; }")
                                     .arg(ui::colors::AMBER(), ui::colors::BORDER_MED(), ui::colors::TEXT_TERTIARY()));
 
     interval_cb_->setStyleSheet(
         QString("QComboBox { background:%1; color:%2; border:1px solid %3;"
-                "  padding:0 6px; font-size:11px; font-weight:600; min-width:42px; }"
-                "QComboBox::drop-down { border:none; width:14px; }"
+                "  padding:0 6px; font-size:" + fincept::ui::fs(11) + "; font-weight:600; min-width:" + fincept::ui::pxs(42) + "; }"
+                "QComboBox::drop-down { border:none; width:" + fincept::ui::pxs(14) + "; }"
                 "QComboBox QAbstractItemView { background:%1; color:%2; selection-background-color:%4; }")
             .arg(ui::colors::BG_RAISED(), ui::colors::TEXT_SECONDARY(), ui::colors::BORDER_DIM(),
                  ui::colors::AMBER_DIM()));
 
     overflow_btn_->setStyleSheet(
         QString("QToolButton#pfOverflowBtn { background:transparent; color:%1; border:1px solid %2;"
-                "  font-size:14px; font-weight:700; padding-bottom:4px; }"
+                "  font-size:" + fincept::ui::fs(14) + "; font-weight:700; padding-bottom:4px; }"
                 "QToolButton#pfOverflowBtn:hover { border-color:%3; color:%3; }"
                 "QToolButton#pfOverflowBtn::menu-indicator { image:none; width:0; }")
             .arg(ui::colors::TEXT_SECONDARY(), ui::colors::BORDER_MED(), ui::colors::AMBER()));
@@ -401,7 +401,7 @@ void PortfolioCommandBar::apply_row1_styles() {
 void PortfolioCommandBar::apply_row2_styles() {
     auto trade_style = [](QPushButton* btn, const char* accent, const char* fg) {
         btn->setStyleSheet(QString("QPushButton { background:%1; color:%2; border:none;"
-                                   "  padding:0 10px; font-size:11px; font-weight:700; letter-spacing:0.5px; }"
+                                   "  padding:0 10px; font-size:" + fincept::ui::fs(11) + "; font-weight:700; letter-spacing:0.5px; }"
                                    "QPushButton:hover { background:%1; opacity:0.85; }")
                                .arg(accent, fg));
     };
@@ -413,7 +413,7 @@ void PortfolioCommandBar::apply_row2_styles() {
     // DESIGN_SYSTEM rule: no rounded corners on any element.
     const QString tab_qss =
         QString("QPushButton#pfTab { background:transparent; color:%1; border:1px solid transparent;"
-                "  padding:0 10px; font-size:11px; font-weight:600; letter-spacing:0.4px; }"
+                "  padding:0 10px; font-size:" + fincept::ui::fs(11) + "; font-weight:600; letter-spacing:0.4px; }"
                 "QPushButton#pfTab:hover { color:%2; background:%3; }"
                 "QPushButton#pfTab[active=\"true\"] { color:%4; background:%5; border-color:%4; }")
             .arg(ui::colors::TEXT_SECONDARY(), ui::colors::TEXT_PRIMARY(), ui::colors::BG_HOVER(), ui::colors::AMBER(),
@@ -424,7 +424,7 @@ void PortfolioCommandBar::apply_row2_styles() {
 
     auto tool_style = [](QPushButton* btn, const char* accent) {
         btn->setStyleSheet(QString("QPushButton#pfToolBtn { background:transparent; color:%1; border:1px solid %1;"
-                                   "  padding:0 10px; font-size:11px; font-weight:700;"
+                                   "  padding:0 10px; font-size:" + fincept::ui::fs(11) + "; font-weight:700;"
                                    "  letter-spacing:0.5px; }"
                                    "QPushButton#pfToolBtn:hover { background:%1; color:#000; }")
                                .arg(accent));

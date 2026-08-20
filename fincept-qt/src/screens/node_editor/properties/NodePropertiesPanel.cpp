@@ -12,7 +12,7 @@
 namespace fincept::workflow {
 
 NodePropertiesPanel::NodePropertiesPanel(QWidget* parent) : QWidget(parent) {
-    setFixedWidth(280);
+    setFixedWidth(fincept::ui::scaled_px(280));
     setObjectName("nodePropertiesPanel");
     build_ui();
 }
@@ -32,7 +32,7 @@ void NodePropertiesPanel::build_ui() {
     empty_label_ = new QLabel(tr("Select a node\nto edit properties"));
     empty_label_->setAlignment(Qt::AlignCenter);
     empty_label_->setStyleSheet(
-        QString("color: %1; font-family: Consolas; font-size: 12px;").arg(ui::colors::TEXT_TERTIARY()));
+        QString("color: %1; font-family: Consolas; font-size:" + fincept::ui::fs(12) + ";").arg(ui::colors::TEXT_TERTIARY()));
     el->addWidget(empty_label_);
 
     // ── Editor page (populated dynamically) ────────────────────────
@@ -46,10 +46,10 @@ void NodePropertiesPanel::build_ui() {
     scroll->setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
     scroll->setStyleSheet(QString("QScrollArea { background: %1; border: none; }"
                                   "QScrollBar:vertical {"
-                                  "  background: %1; width: 6px; margin: 0;"
+                                  "  background: %1; width:" + fincept::ui::pxs(6) + "; margin: 0;"
                                   "}"
                                   "QScrollBar::handle:vertical {"
-                                  "  background: %2; min-height: 20px;"
+                                  "  background: %2; min-height:" + fincept::ui::pxs(20) + ";"
                                   "}"
                                   "QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical {"
                                   "  height: 0; background: none;"
@@ -101,24 +101,24 @@ void NodePropertiesPanel::build_editor(const NodeDef& node, const NodeTypeDef& t
 
     // ── Header ─────────────────────────────────────────────────────
     auto* header = new QWidget(this);
-    header->setFixedHeight(34);
+    header->setFixedHeight(fincept::ui::scaled_px(34));
     header->setStyleSheet(QString("background: %1;").arg(ui::colors::BG_HOVER()));
     auto* hl = new QHBoxLayout(header);
     hl->setContentsMargins(10, 0, 10, 0);
 
     props_title_ = new QLabel(tr("PROPERTIES"));
-    props_title_->setStyleSheet(QString("color: %1; font-family: Consolas; font-size: 12px;"
+    props_title_->setStyleSheet(QString("color: %1; font-family: Consolas; font-size:" + fincept::ui::fs(12) + ";"
                                         "font-weight: bold; letter-spacing: 0.5px;")
                                     .arg(ui::colors::AMBER()));
     hl->addWidget(props_title_);
     hl->addStretch();
 
     del_btn_ = new QPushButton(tr("DEL"));
-    del_btn_->setFixedSize(36, 22);
+    del_btn_->setFixedSize(fincept::ui::scaled_px(36), fincept::ui::scaled_px(22));
     del_btn_->setStyleSheet(QString("QPushButton {"
                                     "  background: %1; color: %2;"
                                     "  border: 1px solid rgba(220,38,38,0.3); font-family: Consolas;"
-                                    "  font-size: 10px; font-weight: bold;"
+                                    "  font-size:" + fincept::ui::fs(10) + "; font-weight: bold;"
                                     "}"
                                     "QPushButton:hover { background: %2; color: %3; }")
                                 .arg(ui::colors::NEGATIVE_BG(), ui::colors::NEGATIVE(), ui::colors::TEXT_PRIMARY()));
@@ -141,7 +141,7 @@ void NodePropertiesPanel::build_editor(const NodeDef& node, const NodeTypeDef& t
     nsl->setSpacing(4);
 
     name_label_ = new QLabel(tr("NAME"));
-    name_label_->setStyleSheet(QString("color: %1; font-family: Consolas; font-size: 11px; font-weight: bold;")
+    name_label_->setStyleSheet(QString("color: %1; font-family: Consolas; font-size:" + fincept::ui::fs(11) + "; font-weight: bold;")
                                    .arg(ui::colors::TEXT_SECONDARY()));
     nsl->addWidget(name_label_);
 
@@ -149,7 +149,7 @@ void NodePropertiesPanel::build_editor(const NodeDef& node, const NodeTypeDef& t
     name_edit->setStyleSheet(
         QString("QLineEdit {"
                 "  background: %1; color: %2; border: 1px solid %3;"
-                "  font-family: Consolas; font-size: 12px; padding: 4px 6px;"
+                "  font-family: Consolas; font-size:" + fincept::ui::fs(12) + "; padding:" + fincept::ui::pxs(4) + " " + fincept::ui::pxs(6) + ";"
                 "}"
                 "QLineEdit:focus { border: 1px solid %4; }")
             .arg(ui::colors::BG_HOVER(), ui::colors::TEXT_PRIMARY(), ui::colors::BORDER_MED(), ui::colors::AMBER()));
@@ -164,7 +164,7 @@ void NodePropertiesPanel::build_editor(const NodeDef& node, const NodeTypeDef& t
 
     // ── Type info ──────────────────────────────────────────────────
     auto* type_label = new QLabel(QString("%1  |  %2").arg(type_def.category, type_def.type_id));
-    type_label->setStyleSheet(QString("color: %1; font-family: Consolas; font-size: 10px; padding: 0 0 6px 0;")
+    type_label->setStyleSheet(QString("color: %1; font-family: Consolas; font-size:" + fincept::ui::fs(10) + "; padding: 0 0 6px 0;")
                                   .arg(ui::colors::TEXT_TERTIARY()));
     editor_layout_->insertWidget(pos++, type_label);
 
@@ -177,8 +177,8 @@ void NodePropertiesPanel::build_editor(const NodeDef& node, const NodeTypeDef& t
     // ── Parameters ─────────────────────────────────────────────────
     if (!type_def.parameters.isEmpty()) {
         param_header_ = new QLabel(tr("PARAMETERS"));
-        param_header_->setStyleSheet(QString("color: %1; font-family: Consolas; font-size: 11px;"
-                                             "font-weight: bold; padding: 8px 0 4px 0; letter-spacing: 0.5px;")
+        param_header_->setStyleSheet(QString("color: %1; font-family: Consolas; font-size:" + fincept::ui::fs(11) + ";"
+                                             "font-weight: bold; padding:" + fincept::ui::pxs(8) + " 0 4px 0; letter-spacing: 0.5px;")
                                          .arg(ui::colors::AMBER()));
         editor_layout_->insertWidget(pos++, param_header_);
 
@@ -202,8 +202,8 @@ void NodePropertiesPanel::build_editor(const NodeDef& node, const NodeTypeDef& t
     editor_layout_->insertWidget(pos++, sep3);
 
     settings_header_ = new QLabel(tr("SETTINGS"));
-    settings_header_->setStyleSheet(QString("color: %1; font-family: Consolas; font-size: 11px;"
-                                            "font-weight: bold; padding: 8px 0 4px 0; letter-spacing: 0.5px;")
+    settings_header_->setStyleSheet(QString("color: %1; font-family: Consolas; font-size:" + fincept::ui::fs(11) + ";"
+                                            "font-weight: bold; padding:" + fincept::ui::pxs(8) + " 0 4px 0; letter-spacing: 0.5px;")
                                         .arg(ui::colors::AMBER()));
     editor_layout_->insertWidget(pos++, settings_header_);
 
@@ -211,8 +211,8 @@ void NodePropertiesPanel::build_editor(const NodeDef& node, const NodeTypeDef& t
     disabled_check_ = new QCheckBox(tr("Disabled"));
     disabled_check_->setChecked(node.disabled);
     disabled_check_->setStyleSheet(
-        QString("QCheckBox { color: %1; font-family: Consolas; font-size: 12px; }"
-                "QCheckBox::indicator { width: 14px; height: 14px; background: %2; border: 1px solid %3; }"
+        QString("QCheckBox { color: %1; font-family: Consolas; font-size:" + fincept::ui::fs(12) + "; }"
+                "QCheckBox::indicator { width:" + fincept::ui::pxs(14) + "; height:" + fincept::ui::pxs(14) + "; background: %2; border: 1px solid %3; }"
                 "QCheckBox::indicator:checked { background: %4; }")
             .arg(ui::colors::TEXT_PRIMARY(), ui::colors::BG_HOVER(), ui::colors::BORDER_MED(), ui::colors::AMBER()));
     disabled_check_->setToolTip(tr("Skip this node during execution"));

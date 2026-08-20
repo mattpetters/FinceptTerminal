@@ -283,7 +283,7 @@ void LoadingOverlay::paintEvent(QPaintEvent* /*e*/) {
     if (error_mode_) {
         QFont err_font;
         err_font.setFamily(ui::fonts::DATA_FAMILY);
-        err_font.setPixelSize(11);
+        err_font.setPixelSize(fincept::ui::scaled_px(11));
         err_font.setBold(true);
         err_font.setLetterSpacing(QFont::AbsoluteSpacing, 0.6);
         p.setFont(err_font);
@@ -338,7 +338,7 @@ void LoadingOverlay::paintEvent(QPaintEvent* /*e*/) {
     const int text_y = top + 3 * (bar_h + row_gap) + 8;
     QFont label_font;
     label_font.setFamily(ui::fonts::DATA_FAMILY);
-    label_font.setPixelSize(11);
+    label_font.setPixelSize(fincept::ui::scaled_px(11));
     label_font.setBold(true);
     label_font.setLetterSpacing(QFont::AbsoluteSpacing, 0.8);
     p.setFont(label_font);

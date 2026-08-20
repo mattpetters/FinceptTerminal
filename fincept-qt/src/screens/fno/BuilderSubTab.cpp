@@ -113,14 +113,14 @@ BuilderSubTab::BuilderSubTab(QWidget* parent) : QWidget(parent) {
     setStyleSheet(QString("#fnoBuilderTab { background:%1; }"
                           "#fnoBldrFooter { background:%2; border-top:1px solid %3; }"
                           "#fnoSaveBtn, #fnoLoadBtn { background:%2; color:%4; border:1px solid %3; "
-                          "  padding:5px 14px; font-size:10px; font-weight:700; letter-spacing:0.4px; }"
+                          "  padding:" + fincept::ui::pxs(5) + " " + fincept::ui::pxs(14) + "; font-size:" + fincept::ui::fs(10) + "; font-weight:700; letter-spacing:0.4px; }"
                           "#fnoSaveBtn:hover, #fnoLoadBtn:hover { background:%5; }"
-                          "#fnoTradeBtn { background:%3; color:%6; border:none; padding:5px 14px; "
-                          "  font-size:10px; font-weight:700; letter-spacing:0.4px; }"
-                          "#fnoBldrOiLabel { color:%6; font-size:10px; font-weight:700; "
+                          "#fnoTradeBtn { background:%3; color:%6; border:none; padding:" + fincept::ui::pxs(5) + " " + fincept::ui::pxs(14) + "; "
+                          "  font-size:" + fincept::ui::fs(10) + "; font-weight:700; letter-spacing:0.4px; }"
+                          "#fnoBldrOiLabel { color:%6; font-size:" + fincept::ui::fs(10) + "; font-weight:700; "
                           "  letter-spacing:0.4px; background:transparent; }"
-                          "#fnoBldrOiValue { color:%4; font-size:10px; font-weight:700; background:transparent; }"
-                          "QToolButton::menu-indicator { width:14px; }")
+                          "#fnoBldrOiValue { color:%4; font-size:" + fincept::ui::fs(10) + "; font-weight:700; background:transparent; }"
+                          "QToolButton::menu-indicator { width:" + fincept::ui::pxs(14) + "; }")
                       .arg(colors::BG_BASE(), colors::BG_RAISED(), colors::BORDER_DIM(), colors::TEXT_PRIMARY(),
                            colors::BG_HOVER(), colors::TEXT_SECONDARY()));
 
@@ -218,8 +218,8 @@ void BuilderSubTab::setup_ui() {
     days_to_target_spin_->setSuffix(" d");
     days_to_target_spin_->setToolTip(tr("Days from today for the dashed target-day P/L curve. 0 = T+0."));
     days_to_target_spin_->setStyleSheet(
-        QString("QSpinBox { background:%1; color:%2; border:1px solid %3; padding:2px 4px; "
-                "  font-size:11px; min-width:54px; }")
+        QString("QSpinBox { background:%1; color:%2; border:1px solid %3; padding:2px " + fincept::ui::pxs(4) + "; "
+                "  font-size:" + fincept::ui::fs(11) + "; min-width:" + fincept::ui::pxs(54) + "; }")
             .arg(colors::BG_RAISED(), colors::TEXT_PRIMARY(), colors::BORDER_DIM()));
     connect(days_to_target_spin_, QOverload<int>::of(&QSpinBox::valueChanged), this,
             [this](int) { refresh_analytics(); });

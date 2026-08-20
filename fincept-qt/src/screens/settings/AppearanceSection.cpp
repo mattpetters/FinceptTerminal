@@ -5,6 +5,8 @@
 #include "core/logging/Logger.h"
 #include "screens/settings/SettingsRowHelpers.h"
 #include "screens/settings/SettingsStyles.h"
+#include "core/config/CreditGuard.h"
+#include "services/economics/FredCalendarService.h"
 #include "storage/repositories/SettingsRepository.h"
 #include "ui/theme/Theme.h"
 #include "ui/theme/ThemeManager.h"
@@ -27,6 +29,7 @@ namespace {
 constexpr const char* kDefaultFontSize = "14px";
 constexpr const char* kDefaultFontFamily = "Consolas";
 constexpr const char* kDefaultDensity = "Default";
+constexpr const char* kDefaultTheme = "Obsidian";
 
 /// Dynamic-property guard set by reload() when a settings *read* failed. While
 /// it is set, Save is disabled and its handler refuses to write — the widgets
@@ -71,7 +74,7 @@ void AppearanceSection::build_ui() {
     auto* scroll = new QScrollArea;
     scroll->setWidgetResizable(true);
     scroll->setStyleSheet(QString("QScrollArea { border: none; background: transparent; }"
-                                  "QScrollBar:vertical { background: %1; width: 6px; }"
+                                  "QScrollBar:vertical { background: %1; width:" + fincept::ui::pxs(6) + "; }"
                                   "QScrollBar::handle:vertical { background: %2; }"
                                   "QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical { height: 0; }")
                               .arg(ui::colors::BG_SURFACE(), ui::colors::BORDER_MED()));
@@ -149,10 +152,11 @@ void AppearanceSection::build_ui() {
     appearance_debounce_->setSingleShot(true);
     appearance_debounce_->setInterval(300);
     connect(appearance_debounce_, &QTimer::timeout, this, [this]() {
-        if (!app_font_size_ || !app_font_family_ || !app_density_)
+        if (!app_font_size_ || !app_font_family_ || !app_density_ || !app_theme_)
             return;
         const QString family = app_font_family_->currentText();
         const QString density = app_density_->currentText();
+        const QString theme = app_theme_->currentText();
         const int px = QString(app_font_size_->currentText()).replace("px", "").toInt();
         // Skip families that aren't actually installed — Qt would otherwise
         // hand QFont an invalid family which on some Wayland font backends
@@ -163,10 +167,10 @@ void AppearanceSection::build_ui() {
         QPointer<AppearanceSection> guard(this);
         QMetaObject::invokeMethod(
             qApp,
-            [guard, family, px, density]() {
+            [guard, family, px, density, theme]() {
                 if (!guard)
                     return;
-                ui::ThemeManager::instance().apply_typography_and_density(family, px, density);
+                ui::ThemeManager::instance().apply_typography_and_density(family, px, density, theme);
             },
             Qt::QueuedConnection);
     });
@@ -184,6 +188,16 @@ void AppearanceSection::build_ui() {
     theme_title_->setStyleSheet(sub_title_ss());
     vl->addWidget(theme_title_);
     vl->addSpacing(4);
+
+    app_theme_ = new QComboBox;
+    app_theme_->addItems(ui::ThemeManager::available_themes());
+    app_theme_->setCurrentText(kDefaultTheme);
+    app_theme_->setStyleSheet(combo_ss());
+    auto* theme_row = make_row(tr("Color Theme"), app_theme_, tr("Palette used across the whole terminal."));
+    capture_row_labels(theme_row, &theme_label_, &theme_desc_);
+    vl->addWidget(theme_row);
+
+    connect(app_theme_, &QComboBox::currentTextChanged, this, restart_debounce);
 
     app_density_ = new QComboBox;
     app_density_->addItems(ui::ThemeManager::available_densities());
@@ -222,6 +236,44 @@ void AppearanceSection::build_ui() {
     capture_row_labels(ticker_bar_row, &ticker_bar_label_, &ticker_bar_desc_);
     vl->addWidget(ticker_bar_row);
 
+    // Off by default. Some Fincept endpoints are metered against the account's
+    // credit balance, and several sit behind background producers on a TTL —
+    // so an idle terminal spends credits with nothing in the UI saying so.
+    credit_spend_toggle_ = new QCheckBox(tr("Allow credit-consuming API calls"));
+    credit_spend_toggle_->setChecked(false);
+    credit_spend_toggle_->setStyleSheet(check_ss());
+    auto* credit_row = make_row(tr("Account Credits"), credit_spend_toggle_,
+                                tr("Some Fincept data endpoints bill your credit balance per request "
+                                   "(economic calendar, news analysis). Off keeps those features quiet "
+                                   "and your balance untouched."));
+    capture_row_labels(credit_row, &credit_label_, &credit_desc_);
+    vl->addWidget(credit_row);
+
+    connect(credit_spend_toggle_, &QCheckBox::toggled, this,
+            [](bool on) { fincept::CreditGuard::set_allowed(on); });
+
+    // Sits next to the credit toggle because it is the same decision: the
+    // vendor calendar is one of the endpoints that bills per refresh.
+    // Values are stable keys, not the display text, so relabelling or
+    // translating the entries cannot silently change the stored setting.
+    calendar_source_ = new QComboBox;
+    calendar_source_->addItem(tr("FRED — free"), QStringLiteral("fred"));
+    calendar_source_->addItem(tr("Fincept — uses credits"), QStringLiteral("fincept"));
+    calendar_source_->setStyleSheet(combo_ss());
+    calendar_source_->setAccessibleName(tr("Economic calendar source"));
+    auto* calendar_row =
+        make_row(tr("Economic Calendar"), calendar_source_,
+                 tr("Where upcoming releases come from. FRED is free and unmetered but has no "
+                    "consensus forecasts. Takes effect at next launch."));
+    capture_row_labels(calendar_row, &calendar_source_label_, &calendar_source_desc_);
+    vl->addWidget(calendar_row);
+
+    connect(calendar_source_, &QComboBox::currentIndexChanged, this, [this](int idx) {
+        if (idx < 0)
+            return;
+        fincept::services::FredCalendarService::set_source(calendar_source_->itemData(idx).toString());
+    });
+
     animations_toggle_ = new QCheckBox(tr("Enable Animations"));
     animations_toggle_->setChecked(true);
     animations_toggle_->setStyleSheet(check_ss());
@@ -238,12 +290,15 @@ void AppearanceSection::build_ui() {
     app_font_size_->setAccessibleName(tr("Font size"));
     app_font_family_->setAccessibleName(tr("Font family"));
     app_density_->setAccessibleName(tr("Content density"));
+    app_theme_->setAccessibleName(tr("Color theme"));
     chat_bubble_toggle_->setAccessibleName(tr("Show AI chat bubble"));
     ticker_bar_toggle_->setAccessibleName(tr("Show ticker bar"));
     animations_toggle_->setAccessibleName(tr("Enable animations"));
 
     save_btn_ = new QPushButton(tr("Save Settings"));
-    save_btn_->setFixedWidth(160);
+    // Deliberately no fixed width: Qt sizes a button to its label, and a
+    // pinned 160px clipped "Save Settings" down to "ave Setting" once the
+    // base font grew past the 14px this was measured at.
     save_btn_->setAccessibleName(tr("Save appearance settings"));
     save_btn_->setStyleSheet(btn_primary_ss());
     connect(save_btn_, &QPushButton::clicked, this, [this]() {
@@ -258,6 +313,7 @@ void AppearanceSection::build_ui() {
         repo.set("appearance.font_size", app_font_size_->currentText(), "appearance");
         repo.set("appearance.font_family", app_font_family_->currentText(), "appearance");
         repo.set("appearance.density", app_density_->currentText(), "appearance");
+        repo.set("appearance.theme", app_theme_->currentText(), "appearance");
         repo.set("appearance.show_chat_bubble", chat_bubble_toggle_->isChecked() ? "true" : "false", "appearance");
         repo.set("appearance.show_ticker_bar", ticker_bar_toggle_->isChecked() ? "true" : "false", "appearance");
         repo.set("appearance.animations", animations_toggle_->isChecked() ? "true" : "false", "appearance");
@@ -270,16 +326,17 @@ void AppearanceSection::build_ui() {
             appearance_debounce_->stop();
             const QString family = app_font_family_->currentText();
             const QString density = app_density_->currentText();
+            const QString theme = app_theme_->currentText();
             int px = QString(app_font_size_->currentText()).replace("px", "").toInt();
             if (px <= 0)
                 px = 14;
             QPointer<AppearanceSection> guard(this);
             QMetaObject::invokeMethod(
                 qApp,
-                [guard, family, px, density]() {
+                [guard, family, px, density, theme]() {
                     if (!guard)
                         return;
-                    ui::ThemeManager::instance().apply_typography_and_density(family, px, density);
+                    ui::ThemeManager::instance().apply_typography_and_density(family, px, density, theme);
                 },
                 Qt::QueuedConnection);
         }
@@ -304,6 +361,7 @@ void AppearanceSection::reload() {
     const QSignalBlocker b1(app_font_size_);
     const QSignalBlocker b2(app_font_family_);
     const QSignalBlocker b4(app_density_);
+    const QSignalBlocker b5(app_theme_);
 
     // A read error is not "unset". The Save handler writes every widget on this
     // page straight back, so a failed read must disarm Save; the default is
@@ -341,10 +399,19 @@ void AppearanceSection::reload() {
     load_combo(app_font_size_, "appearance.font_size", kDefaultFontSize);
     load_combo(app_font_family_, "appearance.font_family", kDefaultFontFamily);
     load_combo(app_density_, "appearance.density", kDefaultDensity);
+    load_combo(app_theme_, "appearance.theme", kDefaultTheme);
 
     load_check(chat_bubble_toggle_, "appearance.show_chat_bubble", true);
     load_check(ticker_bar_toggle_, "appearance.show_ticker_bar", true);
     load_check(animations_toggle_, "appearance.animations", true);
+    load_check(credit_spend_toggle_, fincept::CreditGuard::setting_key(), false);
+
+    // Matched on itemData, not display text — see the combo's construction.
+    if (calendar_source_) {
+        const QSignalBlocker block(calendar_source_);
+        const int idx = calendar_source_->findData(fincept::services::FredCalendarService::source());
+        calendar_source_->setCurrentIndex(idx >= 0 ? idx : 0);
+    }
 
     setProperty(kAppearanceReadFailedProp, read_failed);
     if (save_btn_) {
@@ -382,6 +449,10 @@ void AppearanceSection::retranslateUi() {
         density_label_->setText(tr("Content Density"));
     if (density_desc_)
         density_desc_->setText(tr("Controls padding and spacing throughout the UI."));
+    if (theme_label_)
+        theme_label_->setText(tr("Color Theme"));
+    if (theme_desc_)
+        theme_desc_->setText(tr("Palette used across the whole terminal."));
 
     // Interface rows: row labels, checkbox texts, and descriptions.
     if (chat_bubble_label_)

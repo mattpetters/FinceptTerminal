@@ -92,7 +92,7 @@ void QuantModulePanel::display_advanced_models_result(const QString& command, co
                 a->setForeground(QColor(avail ? ui::colors::POSITIVE() : ui::colors::NEGATIVE()));
                 a->setTextAlignment(Qt::AlignCenter);
                 table->setItem(i, 3, a);
-                table->setRowHeight(i, 26);
+                table->setRowHeight(i, fincept::ui::scaled_px(26));
             }
             results_layout_->addWidget(table);
         }
@@ -124,7 +124,7 @@ void QuantModulePanel::display_advanced_models_result(const QString& command, co
                 auto* vi = new QTableWidgetItem(format_val(it.value()));
                 vi->setTextAlignment(Qt::AlignRight | Qt::AlignVCenter);
                 table->setItem(r, 1, vi);
-                table->setRowHeight(r, 24);
+                table->setRowHeight(r, fincept::ui::scaled_px(24));
             }
             results_layout_->addWidget(table);
         }
@@ -170,7 +170,7 @@ void QuantModulePanel::display_advanced_models_result(const QString& command, co
                 auto* it = new QTableWidgetItem(QString::number(loss_hist[i].toDouble(), 'g', 6));
                 it->setTextAlignment(Qt::AlignRight | Qt::AlignVCenter);
                 table->setItem(r, 1, it);
-                table->setRowHeight(r, 22);
+                table->setRowHeight(r, fincept::ui::scaled_px(22));
             }
             results_layout_->addWidget(table);
         }
@@ -216,7 +216,7 @@ void QuantModulePanel::display_advanced_models_result(const QString& command, co
                 it->setTextAlignment(Qt::AlignRight | Qt::AlignVCenter);
                 it->setForeground(QColor(gs_pos_neg_color(v)));
                 table->setItem(r, 1, it);
-                table->setRowHeight(r, 22);
+                table->setRowHeight(r, fincept::ui::scaled_px(22));
             }
             results_layout_->addWidget(table);
         }
@@ -262,7 +262,7 @@ void QuantModulePanel::display_advanced_models_result(const QString& command, co
                     table->setItem(i, 2, t);
                     table->setItem(i, 3, new QTableWidgetItem(QString::number(m.value("epochs_trained").toInt())));
                     table->setItem(i, 4, new QTableWidgetItem(m.value("created_at").toString()));
-                    table->setRowHeight(i, 26);
+                    table->setRowHeight(i, fincept::ui::scaled_px(26));
                 }
                 results_layout_->addWidget(table);
             }
@@ -303,8 +303,8 @@ void QuantModulePanel::display_feature_engineering_result(const QString& command
                 lst << v.toString();
             auto* lbl = new QLabel(tr("Available: %1").arg(lst.join(", ")));
             lbl->setWordWrap(true);
-            lbl->setStyleSheet(QString("color:%1; font-family:'Courier New'; font-size:10px;"
-                                       "padding:6px 10px; background:%2; border-left:3px solid %3;")
+            lbl->setStyleSheet(QString("color:%1; font-family:'Courier New'; font-size:" + fincept::ui::fs(10) + ";"
+                                       "padding:" + fincept::ui::pxs(6) + " " + fincept::ui::pxs(10) + "; background:%2; border-left:3px solid %3;")
                                    .arg(ui::colors::TEXT_PRIMARY(), ui::colors::BG_SURFACE(), accent));
             results_layout_->addWidget(lbl);
         }
@@ -331,7 +331,7 @@ void QuantModulePanel::display_feature_engineering_result(const QString& command
             for (int i = 0; i < sel.size(); ++i) {
                 table->setItem(i, 0, new QTableWidgetItem(QString::number(i + 1)));
                 table->setItem(i, 1, new QTableWidgetItem(sel[i].toString()));
-                table->setRowHeight(i, 24);
+                table->setRowHeight(i, fincept::ui::scaled_px(24));
             }
             results_layout_->addWidget(table);
         }
@@ -391,7 +391,7 @@ void QuantModulePanel::display_feature_engineering_result(const QString& command
                     table->setItem(r, c + 1, it);
                 }
             }
-            table->setRowHeight(r, 22);
+            table->setRowHeight(r, fincept::ui::scaled_px(22));
         }
         results_layout_->addWidget(table);
     };
@@ -454,7 +454,7 @@ void QuantModulePanel::display_feature_engineering_result(const QString& command
                 it->setTextAlignment(Qt::AlignRight | Qt::AlignVCenter);
                 table->setItem(r, 1, it);
             }
-            table->setRowHeight(r, 22);
+            table->setRowHeight(r, fincept::ui::scaled_px(22));
         }
         results_layout_->addWidget(table);
         status_label_->setText(tr("%1: %2 obs").arg(command).arg(n));
@@ -557,7 +557,7 @@ void QuantModulePanel::display_portfolio_opt_result(const QString& command, cons
                     sh >= 1.0 ? ui::colors::POSITIVE()
                     : sh > 0  ? ui::colors::WARNING()
                               : ui::colors::NEGATIVE());
-                table->setRowHeight(r, 24);
+                table->setRowHeight(r, fincept::ui::scaled_px(24));
             }
             results_layout_->addWidget(table);
         }

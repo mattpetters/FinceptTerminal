@@ -11,6 +11,7 @@
 
 #include "core/logging/Logger.h"
 #include "services/economics/EconomicsService.h"
+#include "ui/theme/Theme.h"
 
 #include <QHBoxLayout>
 #include <QJsonArray>
@@ -22,7 +23,6 @@ namespace {
 
 static constexpr const char* kWorldBankHealthScript = "worldbank_health_data.py";
 static constexpr const char* kWorldBankHealthSourceId = "wb_health";
-static constexpr const char* kWorldBankHealthColor = "#16A34A"; // green
 } // namespace
 
 struct WbHealthIndicator {
@@ -95,7 +95,7 @@ QJsonArray WorldBankHealthPanel::flatten_wb(const QJsonObject& response) {
 }
 
 WorldBankHealthPanel::WorldBankHealthPanel(QWidget* parent)
-    : EconPanelBase(kWorldBankHealthSourceId, kWorldBankHealthColor, parent) {
+    : EconPanelBase(kWorldBankHealthSourceId, fincept::ui::colors::POSITIVE(), parent) {
     build_base_ui(this);
     connect(&services::EconomicsService::instance(), &services::EconomicsService::result_ready, this,
             &WorldBankHealthPanel::on_result);
@@ -117,14 +117,14 @@ void WorldBankHealthPanel::build_controls(QHBoxLayout* thl) {
     indicator_combo_ = new QComboBox;
     for (const auto& ind : kWbHealthIndicators)
         indicator_combo_->addItem(ind.label, ind.command);
-    indicator_combo_->setFixedHeight(26);
-    indicator_combo_->setMinimumWidth(200);
+    indicator_combo_->setFixedHeight(fincept::ui::scaled_px(26));
+    indicator_combo_->setMinimumWidth(fincept::ui::scaled_px(200));
 
     country_combo_ = new QComboBox;
     for (const auto& c : kWbHealthCountries)
         country_combo_->addItem(c.first, c.second);
-    country_combo_->setFixedHeight(26);
-    country_combo_->setMinimumWidth(130);
+    country_combo_->setFixedHeight(fincept::ui::scaled_px(26));
+    country_combo_->setMinimumWidth(fincept::ui::scaled_px(130));
 
     thl->addWidget(indicator_lbl_ = lbl(tr("INDICATOR")));
     thl->addWidget(indicator_combo_);

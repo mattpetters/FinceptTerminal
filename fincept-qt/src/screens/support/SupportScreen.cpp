@@ -80,7 +80,7 @@ SupportScreen::SupportScreen(QWidget* parent) : QWidget(parent) {
     // ── Top bar ───────────────────────────────────────────────────────────────
     {
         auto* bar = new QWidget(this);
-        bar->setFixedHeight(42);
+        bar->setFixedHeight(fincept::ui::scaled_px(42));
         bar->setStyleSheet(QString("background:%1;border-bottom:1px solid %2;")
                                .arg(ui::colors::BG_SURFACE(), ui::colors::BORDER_DIM()));
         auto* bl = new QHBoxLayout(bar);
@@ -112,7 +112,7 @@ SupportScreen::SupportScreen(QWidget* parent) : QWidget(parent) {
         bl->addWidget(vsep);
 
         refresh_btn_ = new QPushButton("↻");
-        refresh_btn_->setFixedSize(30, 26);
+        refresh_btn_->setFixedSize(fincept::ui::scaled_px(30), fincept::ui::scaled_px(26));
         refresh_btn_->setStyleSheet(SS_BTN_GHOST());
         connect(refresh_btn_, &QPushButton::clicked, this, &SupportScreen::load_tickets);
         bl->addWidget(refresh_btn_);

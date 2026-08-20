@@ -10,6 +10,7 @@
 
 #include "core/logging/Logger.h"
 #include "services/economics/EconomicsService.h"
+#include "ui/theme/Theme.h"
 
 #include <QDate>
 #include <QHBoxLayout>
@@ -22,7 +23,6 @@ namespace {
 
 static constexpr const char* kEconomicCalendarScript = "economic_calendar.py";
 static constexpr const char* kEconomicCalendarSourceId = "econ_calendar";
-static constexpr const char* kEconomicCalendarColor = "#D97706"; // amber
 } // namespace
 
 // Convert QDate to Forex Factory date string: "mar28.2026"
@@ -33,7 +33,7 @@ static QString to_ff_date(const QDate& d) {
 }
 
 EconomicCalendarPanel::EconomicCalendarPanel(QWidget* parent)
-    : EconPanelBase(kEconomicCalendarSourceId, kEconomicCalendarColor, parent) {
+    : EconPanelBase(kEconomicCalendarSourceId, fincept::ui::colors::AMBER(), parent) {
     build_base_ui(this);
     connect(&services::EconomicsService::instance(), &services::EconomicsService::result_ready, this,
             &EconomicCalendarPanel::on_result);
@@ -58,15 +58,15 @@ void EconomicCalendarPanel::build_controls(QHBoxLayout* thl) {
     date_edit_ = new QDateEdit(QDate::currentDate());
     date_edit_->setDisplayFormat("MMM dd yyyy");
     date_edit_->setCalendarPopup(true);
-    date_edit_->setFixedHeight(26);
-    date_edit_->setFixedWidth(120);
+    date_edit_->setFixedHeight(fincept::ui::scaled_px(26));
+    date_edit_->setFixedWidth(fincept::ui::scaled_px(120));
 
     filter_combo_ = new QComboBox;
     filter_combo_->addItem(tr("All Events"), 0);
     filter_combo_->addItem(tr("Medium + High"), 2);
     filter_combo_->addItem(tr("High Only"), 3);
-    filter_combo_->setFixedHeight(26);
-    filter_combo_->setFixedWidth(110);
+    filter_combo_->setFixedHeight(fincept::ui::scaled_px(26));
+    filter_combo_->setFixedWidth(fincept::ui::scaled_px(110));
 
     thl->addWidget(date_lbl_ = lbl(tr("DATE")));
     thl->addWidget(date_edit_);

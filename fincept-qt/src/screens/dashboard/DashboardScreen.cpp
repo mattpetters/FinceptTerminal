@@ -79,8 +79,8 @@ DashboardScreen::DashboardScreen(QWidget* parent) : QWidget(parent) {
     scroll_area_->setMinimumWidth(0);        // allow ADS to shrink this panel freely
     scroll_area_->setWidget(canvas_);
     scroll_area_->setStyleSheet(QString("QScrollArea{border:none;background:%1;}"
-                                        "QScrollBar:vertical{width:6px;background:transparent;}"
-                                        "QScrollBar::handle:vertical{background:%2;border-radius:3px;min-height:20px;}"
+                                        "QScrollBar:vertical{width:" + fincept::ui::pxs(6) + ";background:transparent;}"
+                                        "QScrollBar::handle:vertical{background:%2;border-radius:3px;min-height:" + fincept::ui::pxs(20) + ";}"
                                         "QScrollBar::add-line:vertical,QScrollBar::sub-line:vertical{height:0;}")
                                     .arg(ui::colors::BG_BASE(), ui::colors::BORDER_MED()));
     scroll_area_->viewport()->setStyleSheet(QString("background:%1;").arg(ui::colors::BG_BASE()));
@@ -96,7 +96,7 @@ DashboardScreen::DashboardScreen(QWidget* parent) : QWidget(parent) {
     content_split_->setStretchFactor(1, 1);
     content_split_->setCollapsible(0, false);
     content_split_->setCollapsible(1, false);
-    market_pulse_->setMinimumWidth(180);
+    market_pulse_->setMinimumWidth(fincept::ui::scaled_px(180));
 
     vl->addWidget(content_split_, 1);
 
@@ -198,8 +198,8 @@ void DashboardScreen::refresh_theme() {
         apply_solid_background(scroll_area_, bg);
         scroll_area_->setStyleSheet(
             QString("QScrollArea{border:none;background:%1;}"
-                    "QScrollBar:vertical{width:6px;background:transparent;}"
-                    "QScrollBar::handle:vertical{background:%2;border-radius:3px;min-height:20px;}"
+                    "QScrollBar:vertical{width:" + fincept::ui::pxs(6) + ";background:transparent;}"
+                    "QScrollBar::handle:vertical{background:%2;border-radius:3px;min-height:" + fincept::ui::pxs(20) + ";}"
                     "QScrollBar::add-line:vertical,QScrollBar::sub-line:vertical{height:0;}")
                 .arg(ui::colors::BG_BASE(), ui::colors::BORDER_MED()));
         // Ensure viewport doesn't paint its own opaque background over the canvas

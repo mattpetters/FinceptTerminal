@@ -15,6 +15,7 @@
 #include <QTableWidget>
 #include <QTimer>
 #include <QWidget>
+#include "ui/theme/Theme.h"
 
 namespace fincept::screens {
 
@@ -117,7 +118,7 @@ void configure_table(QTableWidget* table);
 void export_table_to_csv(QTableWidget* table, const QString& default_name, QWidget* parent);
 
 // Shared panel stylesheet builder.
-// Pass the provider accent color (hex string, e.g. "#2563EB").
+// Pass the provider accent color (hex string, e.g. fincept::ui::colors::INFO()).
 // Optional extra_qss is appended verbatim — use it for panel-specific widgets
 // (QSpinBox, QComboBox, QTextBrowser, etc.) that are not in the shared set.
 QString make_gov_panel_style(const QString& provider_color, const QString& extra_qss = {});

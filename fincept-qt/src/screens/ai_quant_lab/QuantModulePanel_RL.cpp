@@ -101,7 +101,7 @@ QWidget* QuantModulePanel::build_rl_trading_panel() {
     rl_progress_bar_->setRange(0, 100);
     rl_progress_bar_->setValue(0);
     rl_progress_bar_->setTextVisible(true);
-    rl_progress_bar_->setFixedHeight(18);
+    rl_progress_bar_->setFixedHeight(fincept::ui::scaled_px(18));
     rl_progress_bar_->setVisible(false);
     rl_progress_bar_->setStyleSheet(
         QString("QProgressBar { background:%1; border:1px solid %2; border-radius:2px; text-align:center; color:%3; }"
@@ -119,23 +119,23 @@ QWidget* QuantModulePanel::build_rl_trading_panel() {
     rl_progress_stats_->setStyleSheet(QString("color:%1; background:transparent; font-family:%2; font-size:%3px;")
                                           .arg(ui::colors::TEXT_SECONDARY())
                                           .arg(ui::fonts::DATA_FAMILY)
-                                          .arg(ui::fonts::SMALL));
+                                          .arg(ui::fonts::SMALL()));
     vl->addWidget(rl_progress_stats_);
 
     // Log console — hidden until training starts
     rl_log_console_ = new QPlainTextEdit(w);
     rl_log_console_->setReadOnly(true);
     rl_log_console_->setMaximumBlockCount(5000);
-    rl_log_console_->setMinimumHeight(200);
+    rl_log_console_->setMinimumHeight(fincept::ui::scaled_px(200));
     rl_log_console_->setVisible(false);
     rl_log_console_->setStyleSheet(
         QString("QPlainTextEdit { background:%1; color:%2; border:1px solid %3; border-radius:2px;"
-                "font-family:%4; font-size:%5px; padding:6px; }")
+                "font-family:%4; font-size:%5px; padding:" + fincept::ui::pxs(6) + "; }")
             .arg(ui::colors::BG_BASE())
             .arg(ui::colors::TEXT_PRIMARY())
             .arg(ui::colors::BORDER_MED())
             .arg(ui::fonts::DATA_FAMILY)
-            .arg(ui::fonts::SMALL));
+            .arg(ui::fonts::SMALL()));
     vl->addWidget(rl_log_console_);
 
     auto* rc = new QWidget(w);

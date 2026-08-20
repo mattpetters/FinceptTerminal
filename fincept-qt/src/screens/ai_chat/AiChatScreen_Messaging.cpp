@@ -137,7 +137,7 @@ void AiChatScreen::on_send() {
     pending_req_provider_ = req_provider;
     pending_req_model_ = req_model;
     input_box_->clear();
-    input_box_->setFixedHeight(44);
+    input_box_->setFixedHeight(fincept::ui::scaled_px(44));
     set_input_enabled(false);
     streaming_ = true;
     show_welcome(false);
@@ -370,7 +370,7 @@ void AiChatScreen::create_thinking_card() {
                                   "font-size:%2px;font-weight:600;text-align:left;padding:0;}"
                                   "QPushButton:hover{color:%3;}")
                               .arg(col::TEXT_TERTIARY())
-                              .arg(fnt::SMALL)
+                              .arg(fnt::SMALL())
                               .arg(col::TEXT_SECONDARY()));
     vl->addWidget(header);
 
@@ -380,7 +380,7 @@ void AiChatScreen::create_thinking_card() {
     body->setVisible(false);
     body->setStyleSheet(QString("QLabel{color:%1;font-size:%2px;font-style:italic;background:transparent;}")
                             .arg(col::TEXT_DIM())
-                            .arg(fnt::SMALL));
+                            .arg(fnt::SMALL()));
     vl->addWidget(body);
 
     // Capture raw pointers (not the QPointer members, which get nulled when the
@@ -458,7 +458,7 @@ void AiChatScreen::create_tools_card() {
                                   "font-size:%2px;font-weight:600;text-align:left;padding:0;}"
                                   "QPushButton:hover{color:%3;}")
                               .arg(col::TEXT_TERTIARY())
-                              .arg(fnt::SMALL)
+                              .arg(fnt::SMALL())
                               .arg(col::TEXT_SECONDARY()));
     vl->addWidget(header);
 
@@ -468,7 +468,7 @@ void AiChatScreen::create_tools_card() {
     body->setVisible(true); // expanded while the turn runs
     body->setStyleSheet(QString("QLabel{color:%1;font-size:%2px;background:transparent;}")
                             .arg(col::TEXT_DIM())
-                            .arg(fnt::SMALL));
+                            .arg(fnt::SMALL()));
     vl->addWidget(body);
 
     // Raw pointers, not the QPointer members — those are nulled when the stream
@@ -601,7 +601,7 @@ void AiChatScreen::set_input_enabled(bool enabled) {
     hdr_status_dot_->setStyleSheet(QString("background:%1;border-radius:0px;").arg(status_color));
     hdr_status_lbl_->setText(enabled ? tr("Ready") : tr("Streaming"));
     hdr_status_lbl_->setStyleSheet(
-        QString("color:%1;font-size:%2px;font-weight:600;").arg(status_color).arg(fnt::SMALL));
+        QString("color:%1;font-size:%2px;font-weight:600;").arg(status_color).arg(fnt::SMALL()));
 }
 
 void AiChatScreen::update_stats() {
@@ -638,10 +638,10 @@ void AiChatScreen::update_stats() {
         // Sidebar footer
         provider_lbl_->setText(prov_display);
         provider_lbl_->setStyleSheet(
-            QString("color:%1;font-size:%2px;font-weight:600;").arg(col::AMBER()).arg(fnt::SMALL));
+            QString("color:%1;font-size:%2px;font-weight:600;").arg(col::AMBER()).arg(fnt::SMALL()));
         model_lbl_->setText(is_fincept ? tr("Managed by Fincept") : model_short);
         model_lbl_->setToolTip(is_fincept ? tr("Fincept LLM — managed AI service") : model_raw);
-        model_lbl_->setStyleSheet(QString("color:%1;font-size:%2px;").arg(col::TEXT_SECONDARY()).arg(fnt::TINY));
+        model_lbl_->setStyleSheet(QString("color:%1;font-size:%2px;").arg(col::TEXT_SECONDARY()).arg(fnt::TINY()));
 
         // Header model pill — show "Provider / Model" for clarity
         if (is_fincept) {
@@ -655,9 +655,9 @@ void AiChatScreen::update_stats() {
     } else {
         provider_lbl_->setText(tr("No provider"));
         provider_lbl_->setStyleSheet(
-            QString("color:%1;font-size:%2px;font-weight:600;").arg(col::NEGATIVE()).arg(fnt::SMALL));
+            QString("color:%1;font-size:%2px;font-weight:600;").arg(col::NEGATIVE()).arg(fnt::SMALL()));
         model_lbl_->setText(tr("Configure in Settings"));
-        model_lbl_->setStyleSheet(QString("color:%1;font-size:%2px;").arg(col::TEXT_DIM()).arg(fnt::TINY));
+        model_lbl_->setStyleSheet(QString("color:%1;font-size:%2px;").arg(col::TEXT_DIM()).arg(fnt::TINY()));
         hdr_model_lbl_->setText(tr("No model"));
     }
 }

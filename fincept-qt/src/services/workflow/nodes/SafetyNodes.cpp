@@ -7,6 +7,7 @@
 #include <QJsonObject>
 
 #include <cmath>
+#include "ui/theme/Theme.h"
 
 namespace fincept::workflow {
 
@@ -21,7 +22,7 @@ void register_safety_nodes(NodeRegistry& registry) {
         .category = "Safety",
         .description = "Validate trade against position size and volatility limits",
         .icon_text = "!",
-        .accent_color = "#dc2626",
+        .accent_color = fincept::ui::colors::NEGATIVE(),
         .version = 2,
         .inputs = {{"input_0", "Trade In", PortDirection::Input, ConnectionType::Main}},
         .outputs =
@@ -93,7 +94,7 @@ void register_safety_nodes(NodeRegistry& registry) {
         .category = "Safety",
         .description = "Enforce daily/weekly loss limits",
         .icon_text = "!",
-        .accent_color = "#dc2626",
+        .accent_color = fincept::ui::colors::NEGATIVE(),
         .version = 2,
         .inputs = {{"input_0", "Data In", PortDirection::Input, ConnectionType::Main}},
         .outputs =
@@ -148,7 +149,7 @@ void register_safety_nodes(NodeRegistry& registry) {
         .category = "Safety",
         .description = "Enforce maximum position sizing",
         .icon_text = "!",
-        .accent_color = "#dc2626",
+        .accent_color = fincept::ui::colors::NEGATIVE(),
         .version = 2,
         .inputs = {{"input_0", "Data In", PortDirection::Input, ConnectionType::Main}},
         .outputs =
@@ -202,7 +203,7 @@ void register_safety_nodes(NodeRegistry& registry) {
         .category = "Safety",
         .description = "Validate trade is within market hours",
         .icon_text = "!",
-        .accent_color = "#dc2626",
+        .accent_color = fincept::ui::colors::NEGATIVE(),
         .version = 2,
         .inputs = {{"input_0", "Data In", PortDirection::Input, ConnectionType::Main}},
         .outputs =
@@ -273,7 +274,7 @@ void register_safety_nodes(NodeRegistry& registry) {
         .category = "Safety",
         .description = "Halt trading if drawdown exceeds threshold",
         .icon_text = "!",
-        .accent_color = "#dc2626",
+        .accent_color = fincept::ui::colors::NEGATIVE(),
         .version = 2,
         .inputs = {{"input_0", "Data In", PortDirection::Input, ConnectionType::Main}},
         .outputs =
@@ -319,7 +320,7 @@ void register_safety_nodes(NodeRegistry& registry) {
         .category = "Safety",
         .description = "Block trade if too correlated with existing positions",
         .icon_text = "!",
-        .accent_color = "#dc2626",
+        .accent_color = fincept::ui::colors::NEGATIVE(),
         .version = 2,
         .inputs = {{"input_0", "Data In", PortDirection::Input, ConnectionType::Main}},
         .outputs =
@@ -357,7 +358,7 @@ void register_safety_nodes(NodeRegistry& registry) {
         .category = "Safety",
         .description = "Skip trade if volatility is too high",
         .icon_text = "!",
-        .accent_color = "#dc2626",
+        .accent_color = fincept::ui::colors::NEGATIVE(),
         .version = 2,
         .inputs = {{"input_0", "Data In", PortDirection::Input, ConnectionType::Main}},
         .outputs =

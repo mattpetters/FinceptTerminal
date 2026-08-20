@@ -8,6 +8,7 @@
 
 #include "core/logging/Logger.h"
 #include "services/economics/EconomicsService.h"
+#include "ui/theme/Theme.h"
 
 #include <QHBoxLayout>
 #include <QJsonArray>
@@ -19,7 +20,6 @@ namespace {
 
 static constexpr const char* kAkShareChinaScript = "akshare_economics_china.py";
 static constexpr const char* kAkShareChinaSourceId = "akshare_cn";
-static constexpr const char* kAkShareChinaColor = "#DC2626"; // China red
 } // namespace
 
 struct AkCnSeries {
@@ -36,7 +36,7 @@ static const QList<AkCnSeries> kAkShareSeries = {
 };
 
 AkShareChinaPanel::AkShareChinaPanel(QWidget* parent)
-    : EconPanelBase(kAkShareChinaSourceId, kAkShareChinaColor, parent) {
+    : EconPanelBase(kAkShareChinaSourceId, fincept::ui::colors::NEGATIVE(), parent) {
     build_base_ui(this);
     connect(&services::EconomicsService::instance(), &services::EconomicsService::result_ready, this,
             &AkShareChinaPanel::on_result);
@@ -55,8 +55,8 @@ void AkShareChinaPanel::build_controls(QHBoxLayout* thl) {
     series_combo_ = new QComboBox;
     for (const auto& s : kAkShareSeries)
         series_combo_->addItem(s.label, s.command);
-    series_combo_->setFixedHeight(26);
-    series_combo_->setMinimumWidth(260);
+    series_combo_->setFixedHeight(fincept::ui::scaled_px(26));
+    series_combo_->setMinimumWidth(fincept::ui::scaled_px(260));
     series_combo_->setToolTip(tr("Data from China National Bureau of Statistics via AkShare"));
 
     thl->addWidget(series_lbl_);

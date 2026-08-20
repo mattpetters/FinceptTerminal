@@ -8,7 +8,7 @@
 #include <QJsonObject>
 
 namespace {
-constexpr const char* kTopic = "econ:fincept:upcoming_events";
+constexpr const char* kTopic = "econ:calendar:upcoming";
 
 // Fixed column widths so header + rows line up regardless of event-name
 // length. QHBoxLayout's stretch factors alone don't align columns when
@@ -28,7 +28,11 @@ constexpr int kColWidthImp = 40;
 namespace fincept::screens::widgets {
 
 EconomicCalendarWidget::EconomicCalendarWidget(QWidget* parent)
-    : BaseWidget(tr("ECONOMIC CALENDAR"), parent, ui::colors::CYAN()) {
+    : EconomicCalendarWidget(QString::fromLatin1(kTopic), tr("ECONOMIC CALENDAR"), parent) {}
+
+EconomicCalendarWidget::EconomicCalendarWidget(const QString& topic, const QString& title, QWidget* parent)
+    : BaseWidget(title, parent, ui::colors::CYAN()), topic_(topic.isEmpty() ? QString::fromLatin1(kTopic) : topic),
+      title_(title) {
     auto* vl = content_layout();
     vl->setContentsMargins(0, 0, 0, 0);
     vl->setSpacing(0);
@@ -93,7 +97,7 @@ EconomicCalendarWidget::EconomicCalendarWidget(QWidget* parent)
     // widget lifetime so set_loading is safe across re-shows.
     connect(this, &BaseWidget::refresh_requested, this, [this]() {
         set_loading(true);
-        datahub::DataHub::instance().request(QString::fromLatin1(kTopic), /*force=*/true);
+        datahub::DataHub::instance().request(topic_, /*force=*/true);
     });
 
     apply_styles();
@@ -103,16 +107,16 @@ EconomicCalendarWidget::EconomicCalendarWidget(QWidget* parent)
 void EconomicCalendarWidget::apply_styles() {
     header_widget_->setStyleSheet(QString("background: %1;").arg(ui::colors::BG_RAISED()));
     for (auto* lbl : header_labels_)
-        lbl->setStyleSheet(QString("color: %1; font-size: 9px; font-weight: bold; background: transparent;")
+        lbl->setStyleSheet(QString("color: %1; font-size:" + fincept::ui::fs(9) + "; font-weight: bold; background: transparent;")
                                .arg(ui::colors::TEXT_TERTIARY()));
     header_sep_->setStyleSheet(QString("background: %1;").arg(ui::colors::BORDER_DIM()));
     scroll_area_->setStyleSheet(
         QString("QScrollArea { border: none; background: transparent; }"
-                "QScrollBar:vertical { width: 4px; background: transparent; }"
-                "QScrollBar::handle:vertical { background: %1; border-radius: 2px; min-height: 20px; }"
+                "QScrollBar:vertical { width:" + fincept::ui::pxs(4) + "; background: transparent; }"
+                "QScrollBar::handle:vertical { background: %1; border-radius: 2px; min-height:" + fincept::ui::pxs(20) + "; }"
                 "QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical { height: 0; }")
             .arg(ui::colors::BORDER_MED()));
-    status_label_->setStyleSheet(QString("color: %1; font-size: 10px; padding: 16px; background: transparent;")
+    status_label_->setStyleSheet(QString("color: %1; font-size:" + fincept::ui::fs(10) + "; padding:" + fincept::ui::pxs(16) + "; background: transparent;")
                                      .arg(ui::colors::TEXT_TERTIARY()));
 }
 
@@ -158,7 +162,7 @@ void EconomicCalendarWidget::hideEvent(QHideEvent* e) {
 
 void EconomicCalendarWidget::hub_subscribe() {
     auto& hub = datahub::DataHub::instance();
-    hub.subscribe(this, QString::fromLatin1(kTopic), [this](const QVariant& v) {
+    hub.subscribe(this, topic_, [this](const QVariant& v) {
         set_loading(false);
         QJsonArray events;
         if (v.canConvert<QJsonArray>())
@@ -172,14 +176,14 @@ void EconomicCalendarWidget::hub_subscribe() {
     // Per-topic error subscription — fires only when *our* topic errors,
     // unlike the global topic_error signal which fans every error to every
     // listener. Keeps the widget out of the global error broadcast path.
-    hub.subscribe_errors(this, QString::fromLatin1(kTopic), [this](const QString& /*error*/) {
+    hub.subscribe_errors(this, topic_, [this](const QString& /*error*/) {
         set_loading(false);
         show_status(tr("Failed to load calendar"));
     });
     hub_active_ = true;
     // Cold-cache fallback: if the producer warmed the topic earlier, paint
     // it now even if it's slightly stale — beats a blank panel.
-    QVariant cached = hub.peek_raw(QString::fromLatin1(kTopic));
+    QVariant cached = hub.peek_raw(topic_);
     if (cached.canConvert<QJsonArray>()) {
         const auto events = cached.value<QJsonArray>();
         if (!events.isEmpty()) {
@@ -191,8 +195,8 @@ void EconomicCalendarWidget::hub_subscribe() {
 
 void EconomicCalendarWidget::hub_unsubscribe() {
     auto& hub = datahub::DataHub::instance();
-    hub.unsubscribe(this, QString::fromLatin1(kTopic));
-    hub.unsubscribe_errors(this, QString::fromLatin1(kTopic));
+    hub.unsubscribe(this, topic_);
+    hub.unsubscribe_errors(this, topic_);
     hub_active_ = false;
 }
 
@@ -295,31 +299,31 @@ void EconomicCalendarWidget::populate(const QJsonArray& events) {
         auto* ev_lbl = new QLabel(display_name);
         ev_lbl->setToolTip(tooltip);
         ev_lbl->setSizePolicy(QSizePolicy::Ignored, QSizePolicy::Preferred);
-        ev_lbl->setStyleSheet(QString("color: %1; font-size: 10px; background: transparent;").arg(event_color));
+        ev_lbl->setStyleSheet(QString("color: %1; font-size:" + fincept::ui::fs(10) + "; background: transparent;").arg(event_color));
         rl->addWidget(ev_lbl, 1);
 
         auto* cty_lbl = new QLabel(country);
         cty_lbl->setFixedWidth(kColWidthCty);
-        cty_lbl->setStyleSheet(QString("color: %1; font-size: 9px; background: transparent;").arg(ui::colors::CYAN()));
+        cty_lbl->setStyleSheet(QString("color: %1; font-size:" + fincept::ui::fs(9) + "; background: transparent;").arg(ui::colors::CYAN()));
         rl->addWidget(cty_lbl, 0);
 
         auto* date_lbl = new QLabel(date_display);
         date_lbl->setFixedWidth(kColWidthDate);
         date_lbl->setStyleSheet(
-            QString("color: %1; font-size: 9px; background: transparent;").arg(ui::colors::TEXT_SECONDARY()));
+            QString("color: %1; font-size:" + fincept::ui::fs(9) + "; background: transparent;").arg(ui::colors::TEXT_SECONDARY()));
         rl->addWidget(date_lbl, 0);
 
         auto* ref_lbl = new QLabel(reference_period.isEmpty() ? "--" : reference_period);
         ref_lbl->setFixedWidth(kColWidthRef);
         ref_lbl->setStyleSheet(
-            QString("color: %1; font-size: 9px; background: transparent;")
+            QString("color: %1; font-size:" + fincept::ui::fs(9) + "; background: transparent;")
                 .arg(reference_period.isEmpty() ? ui::colors::TEXT_TERTIARY() : ui::colors::TEXT_SECONDARY()));
         rl->addWidget(ref_lbl, 0);
 
         auto* act_lbl = new QLabel(actual.isEmpty() ? "--" : actual);
         act_lbl->setFixedWidth(kColWidthAct);
         act_lbl->setAlignment(Qt::AlignRight | Qt::AlignVCenter);
-        act_lbl->setStyleSheet(QString("color: %1; font-size: 10px; font-weight: bold; background: transparent;")
+        act_lbl->setStyleSheet(QString("color: %1; font-size:" + fincept::ui::fs(10) + "; font-weight: bold; background: transparent;")
                                    .arg(actual.isEmpty() ? ui::colors::TEXT_TERTIARY() : ui::colors::TEXT_PRIMARY()));
         rl->addWidget(act_lbl, 0);
 
@@ -327,14 +331,14 @@ void EconomicCalendarWidget::populate(const QJsonArray& events) {
         fcst_lbl->setFixedWidth(kColWidthFcst);
         fcst_lbl->setAlignment(Qt::AlignRight | Qt::AlignVCenter);
         fcst_lbl->setStyleSheet(
-            QString("color: %1; font-size: 9px; background: transparent;").arg(ui::colors::TEXT_SECONDARY()));
+            QString("color: %1; font-size:" + fincept::ui::fs(9) + "; background: transparent;").arg(ui::colors::TEXT_SECONDARY()));
         rl->addWidget(fcst_lbl, 0);
 
         auto* cons_lbl = new QLabel(consensus.isEmpty() ? "--" : consensus);
         cons_lbl->setFixedWidth(kColWidthCons);
         cons_lbl->setAlignment(Qt::AlignRight | Qt::AlignVCenter);
         cons_lbl->setStyleSheet(
-            QString("color: %1; font-size: 9px; background: transparent;")
+            QString("color: %1; font-size:" + fincept::ui::fs(9) + "; background: transparent;")
                 .arg(consensus.isEmpty() ? ui::colors::TEXT_TERTIARY() : ui::colors::TEXT_SECONDARY()));
         rl->addWidget(cons_lbl, 0);
 
@@ -342,7 +346,7 @@ void EconomicCalendarWidget::populate(const QJsonArray& events) {
         prev_lbl->setFixedWidth(kColWidthPrev);
         prev_lbl->setAlignment(Qt::AlignRight | Qt::AlignVCenter);
         prev_lbl->setStyleSheet(
-            QString("color: %1; font-size: 9px; background: transparent;")
+            QString("color: %1; font-size:" + fincept::ui::fs(9) + "; background: transparent;")
                 .arg(previous.isEmpty() ? ui::colors::TEXT_TERTIARY() : ui::colors::TEXT_SECONDARY()));
         rl->addWidget(prev_lbl, 0);
 
@@ -350,7 +354,7 @@ void EconomicCalendarWidget::populate(const QJsonArray& events) {
         imp_lbl->setFixedWidth(kColWidthImp);
         imp_lbl->setAlignment(Qt::AlignRight | Qt::AlignVCenter);
         imp_lbl->setStyleSheet(
-            QString("color: %1; font-size: 9px; font-weight: bold; background: transparent;").arg(imp_color));
+            QString("color: %1; font-size:" + fincept::ui::fs(9) + "; font-weight: bold; background: transparent;").arg(imp_color));
         rl->addWidget(imp_lbl, 0);
 
         list_layout_->addWidget(row);
@@ -368,7 +372,9 @@ void EconomicCalendarWidget::populate(const QJsonArray& events) {
 
 void EconomicCalendarWidget::retranslateUi() {
     BaseWidget::retranslateUi();
-    set_title(tr("ECONOMIC CALENDAR"));
+    // Re-translating must not stamp the macro title onto an instance that
+    // was constructed for another feed.
+    set_title(title_.isEmpty() ? tr("ECONOMIC CALENDAR") : title_);
     if (!last_events_.isEmpty())
         populate(last_events_); // re-renders header + row labels in the new language
 }

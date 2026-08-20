@@ -17,6 +17,7 @@
 #include "services/workflow/nodes/UtilityNodes.h"
 
 #include <QRegularExpression>
+#include "ui/theme/Theme.h"
 
 namespace fincept::workflow {
 
@@ -72,7 +73,7 @@ void NodeRegistry::register_builtin_nodes() {
         .category = "Triggers",
         .description = "Start workflow manually",
         .icon_text = ">>",
-        .accent_color = "#d97706",
+        .accent_color = fincept::ui::colors::AMBER(),
         .version = 1,
         .inputs = {},
         .outputs = {{"output_main", "Main", PortDirection::Output, ConnectionType::Main}},
@@ -89,7 +90,7 @@ void NodeRegistry::register_builtin_nodes() {
         .category = "Triggers",
         .description = "Start workflow on a schedule",
         .icon_text = ">>",
-        .accent_color = "#d97706",
+        .accent_color = fincept::ui::colors::AMBER(),
         .version = 1,
         .inputs = {},
         .outputs = {{"output_main", "Main", PortDirection::Output, ConnectionType::Main}},
@@ -140,7 +141,7 @@ void NodeRegistry::register_builtin_nodes() {
         .category = "Core",
         .description = "Set a key-value pair in the data flow",
         .icon_text = "=",
-        .accent_color = "#e5e5e5",
+        .accent_color = fincept::ui::colors::TEXT_PRIMARY(),
         .version = 1,
         .inputs = {{"input_0", "Data In", PortDirection::Input, ConnectionType::Main}},
         .outputs = {{"output_main", "Main", PortDirection::Output, ConnectionType::Main}},
@@ -165,7 +166,7 @@ void NodeRegistry::register_builtin_nodes() {
         .category = "Control Flow",
         .description = "Branch based on a condition",
         .icon_text = "<>",
-        .accent_color = "#808080",
+        .accent_color = fincept::ui::colors::TEXT_SECONDARY(),
         .version = 1,
         .inputs = {{"input_0", "Data In", PortDirection::Input, ConnectionType::Main}},
         .outputs =
@@ -267,7 +268,7 @@ void NodeRegistry::register_builtin_nodes() {
         .category = "Utilities",
         .description = "Make an HTTP request",
         .icon_text = "#",
-        .accent_color = "#808080",
+        .accent_color = fincept::ui::colors::TEXT_SECONDARY(),
         .version = 1,
         .inputs = {{"input_0", "Data In", PortDirection::Input, ConnectionType::Main}},
         .outputs = {{"output_main", "Main", PortDirection::Output, ConnectionType::Main}},
@@ -287,7 +288,7 @@ void NodeRegistry::register_builtin_nodes() {
         .category = "Utilities",
         .description = "Execute custom code",
         .icon_text = "#",
-        .accent_color = "#808080",
+        .accent_color = fincept::ui::colors::TEXT_SECONDARY(),
         .version = 1,
         .inputs = {{"input_0", "Data In", PortDirection::Input, ConnectionType::Main}},
         .outputs = {{"output_main", "Main", PortDirection::Output, ConnectionType::Main}},

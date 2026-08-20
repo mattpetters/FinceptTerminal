@@ -19,7 +19,7 @@ namespace fincept::ui {
 
 static QString menu_ss() {
     return QString("QMenuBar{background:transparent;color:%1;border:none;spacing:0;}"
-                   "QMenuBar::item{background:transparent;padding:4px 10px;}"
+                   "QMenuBar::item{background:transparent;padding:" + fincept::ui::pxs(4) + " " + fincept::ui::pxs(10) + ";}"
                    "QMenuBar::item:selected{background:%2;color:%3;}")
         .arg(colors::TEXT_SECONDARY())
         .arg(colors::BG_RAISED())
@@ -27,11 +27,11 @@ static QString menu_ss() {
 }
 
 static QString popup_ss() {
-    return QString("QMenu{background:%1;color:%2;border:1px solid %3;padding:4px 0;}"
-                   "QMenu::item{padding:5px 24px 5px 12px;}"
+    return QString("QMenu{background:%1;color:%2;border:1px solid %3;padding:" + fincept::ui::pxs(4) + " 0;}"
+                   "QMenu::item{padding:" + fincept::ui::pxs(5) + " " + fincept::ui::pxs(24) + " " + fincept::ui::pxs(5) + " " + fincept::ui::pxs(12) + ";}"
                    "QMenu::item:selected{background:%4;}"
                    "QMenu::item:disabled{color:%5;}"
-                   "QMenu::separator{background:%3;height:1px;margin:4px 8px;}")
+                   "QMenu::separator{background:%3;height:1px;margin:" + fincept::ui::pxs(4) + " " + fincept::ui::pxs(8) + ";}")
         .arg(colors::BG_SURFACE())
         .arg(colors::TEXT_PRIMARY())
         .arg(colors::BORDER_DIM())
@@ -40,7 +40,7 @@ static QString popup_ss() {
 }
 
 ToolBar::ToolBar(QWidget* parent) : QWidget(parent) {
-    setFixedHeight(32);
+    setFixedHeight(fincept::ui::scaled_px(32));
     auto* hl = new QHBoxLayout(this);
     hl->setContentsMargins(4, 0, 6, 0);
     hl->setSpacing(0);
@@ -55,8 +55,8 @@ ToolBar::ToolBar(QWidget* parent) : QWidget(parent) {
     hl->addWidget(menu_bar_);
 
     command_bar_ = new CommandBar(this);
-    command_bar_->setMinimumWidth(80);
-    command_bar_->setMaximumWidth(240);
+    command_bar_->setMinimumWidth(fincept::ui::scaled_px(80));
+    command_bar_->setMaximumWidth(fincept::ui::scaled_px(240));
     command_bar_->setSizePolicy(QSizePolicy::Preferred, QSizePolicy::Fixed);
     connect(command_bar_, &CommandBar::navigate_to, this, &ToolBar::navigate_to);
     connect(command_bar_, &CommandBar::dock_command, this, &ToolBar::dock_command);
@@ -107,11 +107,11 @@ ToolBar::ToolBar(QWidget* parent) : QWidget(parent) {
     hl->addStretch(0);
 
     user_label_ = mk("---");
-    user_label_->setMaximumWidth(120);
+    user_label_->setMaximumWidth(fincept::ui::scaled_px(120));
     hl->addWidget(user_label_);
     sep();
     credits_label_ = mk("---");
-    credits_label_->setMaximumWidth(100);
+    credits_label_->setMaximumWidth(fincept::ui::scaled_px(100));
     hl->addWidget(credits_label_);
     sep();
     plan_btn_ = new QPushButton("---");
@@ -124,7 +124,7 @@ ToolBar::ToolBar(QWidget* parent) : QWidget(parent) {
     // credits/chat visibility toggles in apply_responsive_layout() index into
     // separators_ by position, so inserting one here would shift them.
     upgrade_btn_ = new QPushButton;
-    upgrade_btn_->setFixedHeight(20);
+    upgrade_btn_->setFixedHeight(fincept::ui::scaled_px(20));
     upgrade_btn_->setCursor(Qt::PointingHandCursor);
     upgrade_btn_->setSizePolicy(QSizePolicy::Fixed, QSizePolicy::Fixed);
     connect(upgrade_btn_, &QPushButton::clicked, this, &ToolBar::upgrade_clicked);
@@ -132,7 +132,7 @@ ToolBar::ToolBar(QWidget* parent) : QWidget(parent) {
     sep();
 
     chat_mode_btn_ = new QPushButton;
-    chat_mode_btn_->setFixedHeight(20);
+    chat_mode_btn_->setFixedHeight(fincept::ui::scaled_px(20));
     chat_mode_btn_->setCursor(Qt::PointingHandCursor);
     chat_mode_btn_->setSizePolicy(QSizePolicy::Fixed, QSizePolicy::Fixed);
     connect(chat_mode_btn_, &QPushButton::clicked, this, &ToolBar::chat_mode_toggled);
@@ -140,7 +140,7 @@ ToolBar::ToolBar(QWidget* parent) : QWidget(parent) {
     sep();
 
     logout_btn_ = new QPushButton;
-    logout_btn_->setFixedHeight(20);
+    logout_btn_->setFixedHeight(fincept::ui::scaled_px(20));
     logout_btn_->setCursor(Qt::PointingHandCursor);
     logout_btn_->setSizePolicy(QSizePolicy::Fixed, QSizePolicy::Fixed);
     connect(logout_btn_, &QPushButton::clicked, this, &ToolBar::logout_clicked);
@@ -380,11 +380,11 @@ QMenu* ToolBar::build_file_menu() {
 QMenu* ToolBar::build_navigate_menu() {
     auto* m = new QMenu(tr("Navigate"), this);
     m->setStyleSheet(QString("QMenu{background:%1;color:%2;border:1px solid %3;padding:2px 0;}"
-                             "QMenu::item{padding:3px 20px 3px 10px;}"
+                             "QMenu::item{padding:3px " + fincept::ui::pxs(20) + " 3px " + fincept::ui::pxs(10) + ";}"
                              "QMenu::item:selected{background:%4;}"
-                             "QMenu::item:disabled{color:%5;font-weight:700;padding:6px 10px 2px 10px;}"
-                             "QMenu::separator{background:%3;height:1px;margin:2px 6px;}"
-                             "QMenu::scroller{background:%1;height:14px;}"
+                             "QMenu::item:disabled{color:%5;font-weight:700;padding:" + fincept::ui::pxs(6) + " " + fincept::ui::pxs(10) + " 2px " + fincept::ui::pxs(10) + ";}"
+                             "QMenu::separator{background:%3;height:1px;margin:2px " + fincept::ui::pxs(6) + ";}"
+                             "QMenu::scroller{background:%1;height:" + fincept::ui::pxs(14) + ";}"
                              "QMenu::scroller:hover{background:%4;}")
                          .arg(colors::BG_SURFACE())
                          .arg(colors::TEXT_PRIMARY())

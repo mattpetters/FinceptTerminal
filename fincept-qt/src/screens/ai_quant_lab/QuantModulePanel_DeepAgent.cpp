@@ -70,7 +70,7 @@ QWidget* QuantModulePanel::build_deep_agent_panel() {
     desc->setWordWrap(true);
     desc->setStyleSheet(QString("color:%1; font-size:%2px; font-family:%3;")
                             .arg(ui::colors::TEXT_SECONDARY())
-                            .arg(ui::fonts::SMALL)
+                            .arg(ui::fonts::SMALL())
                             .arg(ui::fonts::DATA_FAMILY));
     da_vl->addWidget(desc);
 
@@ -78,12 +78,12 @@ QWidget* QuantModulePanel::build_deep_agent_panel() {
     task_edit->setPlaceholderText(tr("Describe your analysis task...\n"
                                      "e.g. \"Conduct a full investment analysis of NVDA: research fundamentals, "
                                      "assess risks, and give a buy/sell/hold recommendation with price target\""));
-    task_edit->setFixedHeight(90);
+    task_edit->setFixedHeight(fincept::ui::scaled_px(90));
     task_edit->setStyleSheet(QString("QTextEdit { background:%1; color:%2; border:1px solid %3;"
-                                     "font-family:%4; font-size:%5px; padding:6px; }")
+                                     "font-family:%4; font-size:%5px; padding:" + fincept::ui::pxs(6) + "; }")
                                  .arg(ui::colors::BG_RAISED(), ui::colors::TEXT_PRIMARY(), ui::colors::BORDER_MED())
                                  .arg(ui::fonts::DATA_FAMILY)
-                                 .arg(ui::fonts::SMALL));
+                                 .arg(ui::fonts::SMALL()));
     da_vl->addWidget(build_input_row(tr("Task"), task_edit, da_w));
 
     auto* agent_type = new QComboBox(da_w);
@@ -95,10 +95,10 @@ QWidget* QuantModulePanel::build_deep_agent_panel() {
     auto* thread_id = new QLineEdit(da_w);
     thread_id->setPlaceholderText(tr("Optional — leave blank to auto-generate"));
     thread_id->setStyleSheet(QString("QLineEdit { background:%1; color:%2; border:1px solid %3;"
-                                     "font-family:%4; font-size:%5px; padding:6px 8px; }")
+                                     "font-family:%4; font-size:%5px; padding:" + fincept::ui::pxs(6) + " " + fincept::ui::pxs(8) + "; }")
                                  .arg(ui::colors::BG_RAISED(), ui::colors::TEXT_PRIMARY(), ui::colors::BORDER_MED())
                                  .arg(ui::fonts::DATA_FAMILY)
-                                 .arg(ui::fonts::SMALL));
+                                 .arg(ui::fonts::SMALL()));
     text_inputs_["thread_id"] = thread_id;
     da_vl->addWidget(build_input_row(tr("Thread ID"), thread_id, da_w));
 
@@ -140,7 +140,7 @@ QWidget* QuantModulePanel::build_deep_agent_panel() {
     agent_output_ = new QTextEdit(da_w);
     agent_output_->setReadOnly(true);
     agent_output_->setPlaceholderText(tr("Analysis results will appear here..."));
-    agent_output_->setMinimumHeight(300);
+    agent_output_->setMinimumHeight(fincept::ui::scaled_px(300));
     agent_output_->setStyleSheet(output_ss());
     da_vl->addWidget(agent_output_, 1);
 
@@ -176,7 +176,7 @@ QWidget* QuantModulePanel::build_rd_agent_tab(QComboBox* llm_combo) {
 
     // ── Status bar ───────────────────────────────────────────────────────────
     auto* status_bar = new QWidget(w);
-    status_bar->setFixedHeight(28);
+    status_bar->setFixedHeight(fincept::ui::scaled_px(28));
     status_bar->setStyleSheet(
         QString("background:%1; border-bottom:1px solid %2;").arg(ui::colors::BG_RAISED(), ui::colors::BORDER_DIM()));
     auto* sbl = new QHBoxLayout(status_bar);
@@ -189,17 +189,17 @@ QWidget* QuantModulePanel::build_rd_agent_tab(QComboBox* llm_combo) {
     status_txt->setObjectName("rdStatusTxt");
     status_txt->setStyleSheet(QString("color:%1; font-size:%2px; font-family:%3;")
                                   .arg(ui::colors::TEXT_TERTIARY())
-                                  .arg(ui::fonts::TINY)
+                                  .arg(ui::fonts::TINY())
                                   .arg(ui::fonts::DATA_FAMILY));
     sbl->addWidget(status_txt, 1);
     auto* check_btn = new QPushButton(tr("CHECK STATUS"), status_bar);
     check_btn->setCursor(Qt::PointingHandCursor);
     check_btn->setStyleSheet(QString("QPushButton { background:transparent; color:%1; border:1px solid %1;"
-                                     "font-family:%2; font-size:%3px; padding:2px 8px; border-radius:2px; }"
+                                     "font-family:%2; font-size:%3px; padding:2px " + fincept::ui::pxs(8) + "; border-radius:2px; }"
                                      "QPushButton:hover { background:%1; color:%4; }")
                                  .arg(module_.color.name())
                                  .arg(ui::fonts::DATA_FAMILY)
-                                 .arg(ui::fonts::TINY)
+                                 .arg(ui::fonts::TINY())
                                  .arg(ui::colors::BG_BASE()));
     connect(check_btn, &QPushButton::clicked, this, [status_txt]() {
         status_txt->setText(tr("Checking..."));
@@ -210,11 +210,11 @@ QWidget* QuantModulePanel::build_rd_agent_tab(QComboBox* llm_combo) {
     auto* ui_btn = new QPushButton(tr("OPEN LOG VIEWER"), status_bar);
     ui_btn->setCursor(Qt::PointingHandCursor);
     ui_btn->setStyleSheet(QString("QPushButton { background:transparent; color:%1; border:1px solid %1;"
-                                  "font-family:%2; font-size:%3px; padding:2px 8px; border-radius:2px; }"
+                                  "font-family:%2; font-size:%3px; padding:2px " + fincept::ui::pxs(8) + "; border-radius:2px; }"
                                   "QPushButton:hover { background:%1; color:%4; }")
                               .arg(ui::colors::TEXT_TERTIARY())
                               .arg(ui::fonts::DATA_FAMILY)
-                              .arg(ui::fonts::TINY)
+                              .arg(ui::fonts::TINY())
                               .arg(ui::colors::BG_BASE()));
     connect(ui_btn, &QPushButton::clicked, this, [status_txt]() {
         status_txt->setText(tr("Starting log viewer..."));
@@ -232,11 +232,11 @@ QWidget* QuantModulePanel::build_rd_agent_tab(QComboBox* llm_combo) {
                            "financial news and economics tools.\n"
                            "The server keeps running until the terminal exits."));
     mcp_btn->setStyleSheet(QString("QPushButton { background:transparent; color:%1; border:1px solid %1;"
-                                   "font-family:%2; font-size:%3px; padding:2px 8px; border-radius:2px; }"
+                                   "font-family:%2; font-size:%3px; padding:2px " + fincept::ui::pxs(8) + "; border-radius:2px; }"
                                    "QPushButton:hover { background:%1; color:%4; }")
                                .arg(ui::colors::TEXT_TERTIARY())
                                .arg(ui::fonts::DATA_FAMILY)
-                               .arg(ui::fonts::TINY)
+                               .arg(ui::fonts::TINY())
                                .arg(ui::colors::BG_BASE()));
     connect(mcp_btn, &QPushButton::clicked, this, [status_txt]() {
         status_txt->setText(tr("Starting MCP tool server..."));
@@ -279,14 +279,14 @@ QWidget* QuantModulePanel::build_rd_agent_tab(QComboBox* llm_combo) {
     fm_desc->setWordWrap(true);
     fm_desc->setStyleSheet(QString("color:%1; font-size:%2px; font-family:%3;")
                                .arg(ui::colors::TEXT_SECONDARY())
-                               .arg(ui::fonts::SMALL)
+                               .arg(ui::fonts::SMALL())
                                .arg(ui::fonts::DATA_FAMILY));
     fm_vl->addWidget(fm_desc);
 
     auto* fm_task = new QTextEdit(fm_w);
     fm_task->setPlaceholderText(
         tr("Describe the factor hypothesis...\ne.g. \"Discover momentum-based alpha factors for US equities\""));
-    fm_task->setFixedHeight(70);
+    fm_task->setFixedHeight(fincept::ui::scaled_px(70));
     fm_task->setStyleSheet(input_ss());
     fm_vl->addWidget(build_input_row(tr("Task Description"), fm_task, fm_w));
 
@@ -344,7 +344,7 @@ QWidget* QuantModulePanel::build_rd_agent_tab(QComboBox* llm_combo) {
     mo_desc->setWordWrap(true);
     mo_desc->setStyleSheet(QString("color:%1; font-size:%2px; font-family:%3;")
                                .arg(ui::colors::TEXT_SECONDARY())
-                               .arg(ui::fonts::SMALL)
+                               .arg(ui::fonts::SMALL())
                                .arg(ui::fonts::DATA_FAMILY));
     mo_vl->addWidget(mo_desc);
 
@@ -397,14 +397,14 @@ QWidget* QuantModulePanel::build_rd_agent_tab(QComboBox* llm_combo) {
     qr_desc->setWordWrap(true);
     qr_desc->setStyleSheet(QString("color:%1; font-size:%2px; font-family:%3;")
                                .arg(ui::colors::TEXT_SECONDARY())
-                               .arg(ui::fonts::SMALL)
+                               .arg(ui::fonts::SMALL())
                                .arg(ui::fonts::DATA_FAMILY));
     qr_vl->addWidget(qr_desc);
 
     auto* qr_goal = new QTextEdit(qr_w);
     qr_goal->setPlaceholderText(
         tr("Research goal...\ne.g. \"Build a quantitative equity strategy for mid-cap US stocks\""));
-    qr_goal->setFixedHeight(70);
+    qr_goal->setFixedHeight(fincept::ui::scaled_px(70));
     qr_goal->setStyleSheet(input_ss());
     qr_vl->addWidget(build_input_row(tr("Research Goal"), qr_goal, qr_w));
 
@@ -463,7 +463,7 @@ QWidget* QuantModulePanel::build_rd_agent_tab(QComboBox* llm_combo) {
     filter_combo->addItem(tr("completed"), QStringLiteral("completed"));
     filter_combo->addItem(tr("stopped"), QStringLiteral("stopped"));
     filter_combo->addItem(tr("failed"), QStringLiteral("failed"));
-    filter_combo->setFixedWidth(120);
+    filter_combo->setFixedWidth(fincept::ui::scaled_px(120));
     filter_combo->setStyleSheet(combo_ss());
     tm_hl->addWidget(filter_combo);
 
@@ -471,19 +471,19 @@ QWidget* QuantModulePanel::build_rd_agent_tab(QComboBox* llm_combo) {
     refresh_btn->setCursor(Qt::PointingHandCursor);
     refresh_btn->setStyleSheet(
         QString("QPushButton { background:%1; color:%2; border:none;"
-                "font-family:%3; font-size:%4px; font-weight:700; padding:5px 12px; border-radius:2px; }"
+                "font-family:%3; font-size:%4px; font-weight:700; padding:" + fincept::ui::pxs(5) + " " + fincept::ui::pxs(12) + "; border-radius:2px; }"
                 "QPushButton:hover { background:%5; }")
             .arg(module_.color.name())
             .arg(ui::colors::BG_BASE())
             .arg(ui::fonts::DATA_FAMILY)
-            .arg(ui::fonts::TINY)
+            .arg(ui::fonts::TINY())
             .arg(module_.color.lighter(120).name()));
     tm_hl->addWidget(refresh_btn);
 
     auto* task_id_input = new QLineEdit(tm_toolbar);
     task_id_input->setPlaceholderText(tr("Task ID..."));
     task_id_input->setStyleSheet(input_ss());
-    task_id_input->setFixedWidth(200);
+    task_id_input->setFixedWidth(fincept::ui::scaled_px(200));
     tm_hl->addWidget(task_id_input);
 
     auto* stop_btn = new QPushButton(tr("STOP"), tm_toolbar);
@@ -492,11 +492,11 @@ QWidget* QuantModulePanel::build_rd_agent_tab(QComboBox* llm_combo) {
         QString("QPushButton { background:" + QString(ui::colors::NEGATIVE()) +
                 "; color:" + QString(ui::colors::TEXT_PRIMARY()) +
                 "; border:none;"
-                "font-family:%1; font-size:%2px; font-weight:700; padding:5px 12px; border-radius:2px; }"
+                "font-family:%1; font-size:%2px; font-weight:700; padding:" + fincept::ui::pxs(5) + " " + fincept::ui::pxs(12) + "; border-radius:2px; }"
                 "QPushButton:hover { background:" +
                 QString(ui::colors::NEGATIVE()) + "; }")
             .arg(ui::fonts::DATA_FAMILY)
-            .arg(ui::fonts::TINY));
+            .arg(ui::fonts::TINY()));
     tm_hl->addWidget(stop_btn);
 
     auto* resume_btn = new QPushButton(tr("RESUME"), tm_toolbar);
@@ -505,22 +505,22 @@ QWidget* QuantModulePanel::build_rd_agent_tab(QComboBox* llm_combo) {
         QString("QPushButton { background:" + QString(ui::colors::POSITIVE()) +
                 "; color:" + QString(ui::colors::TEXT_PRIMARY()) +
                 "; border:none;"
-                "font-family:%1; font-size:%2px; font-weight:700; padding:5px 12px; border-radius:2px; }"
+                "font-family:%1; font-size:%2px; font-weight:700; padding:" + fincept::ui::pxs(5) + " " + fincept::ui::pxs(12) + "; border-radius:2px; }"
                 "QPushButton:hover { background:" +
                 QString(ui::colors::POSITIVE()) + "; }")
             .arg(ui::fonts::DATA_FAMILY)
-            .arg(ui::fonts::TINY));
+            .arg(ui::fonts::TINY()));
     tm_hl->addWidget(resume_btn);
 
     auto* factors_btn = new QPushButton(tr("GET FACTORS"), tm_toolbar);
     factors_btn->setCursor(Qt::PointingHandCursor);
     factors_btn->setStyleSheet(
         QString("QPushButton { background:transparent; color:%1; border:1px solid %1;"
-                "font-family:%2; font-size:%3px; font-weight:700; padding:5px 10px; border-radius:2px; }"
+                "font-family:%2; font-size:%3px; font-weight:700; padding:" + fincept::ui::pxs(5) + " " + fincept::ui::pxs(10) + "; border-radius:2px; }"
                 "QPushButton:hover { background:%1; color:%4; }")
             .arg(module_.color.name())
             .arg(ui::fonts::DATA_FAMILY)
-            .arg(ui::fonts::TINY)
+            .arg(ui::fonts::TINY())
             .arg(ui::colors::BG_BASE()));
     tm_hl->addWidget(factors_btn);
 
@@ -555,7 +555,7 @@ QWidget* QuantModulePanel::build_rd_agent_tab(QComboBox* llm_combo) {
     rd_agent_output_ = new QTextEdit(tm_w);
     rd_agent_output_->setReadOnly(true);
     rd_agent_output_->setPlaceholderText(tr("Select a task and click GET FACTORS / GET MODEL to view results..."));
-    rd_agent_output_->setFixedHeight(160);
+    rd_agent_output_->setFixedHeight(fincept::ui::scaled_px(160));
     rd_agent_output_->setStyleSheet(output_ss());
     tm_vl->addWidget(rd_agent_output_);
 

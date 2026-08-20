@@ -76,12 +76,12 @@ void CreateAgentPanel::setup_connections() {
     auto& svc = services::AgentService::instance();
     connect(&svc, &services::AgentService::config_saved, this, [this]() {
         status_lbl_->setText(tr("Saved successfully"));
-        status_lbl_->setStyleSheet(QString("color:%1;font-size:10px;padding:3px 0;").arg(ui::colors::POSITIVE()));
+        status_lbl_->setStyleSheet(QString("color:%1;font-size:" + fincept::ui::fs(10) + ";padding:3px 0;").arg(ui::colors::POSITIVE()));
         load_saved_agents();
     });
     connect(&svc, &services::AgentService::config_deleted, this, [this]() {
         status_lbl_->setText(tr("Agent deleted"));
-        status_lbl_->setStyleSheet(QString("color:%1;font-size:10px;padding:3px 0;").arg(ui::colors::WARNING()));
+        status_lbl_->setStyleSheet(QString("color:%1;font-size:" + fincept::ui::fs(10) + ";padding:3px 0;").arg(ui::colors::WARNING()));
         editing_id_.clear();
         load_saved_agents();
     });
@@ -110,12 +110,12 @@ void CreateAgentPanel::setup_connections() {
             test_result_->setPlainText(r.response);
             test_status_lbl_->setText(tr("Done in %1ms").arg(r.execution_time_ms));
             test_status_lbl_->setStyleSheet(
-                QString("color:%1;font-size:10px;padding:2px 0;").arg(ui::colors::POSITIVE()));
+                QString("color:%1;font-size:" + fincept::ui::fs(10) + ";padding:2px 0;").arg(ui::colors::POSITIVE()));
         } else {
             test_result_->setPlainText(tr("Error: %1").arg(r.error));
             test_status_lbl_->setText(tr("Failed"));
             test_status_lbl_->setStyleSheet(
-                QString("color:%1;font-size:10px;padding:2px 0;").arg(ui::colors::NEGATIVE()));
+                QString("color:%1;font-size:" + fincept::ui::fs(10) + ";padding:2px 0;").arg(ui::colors::NEGATIVE()));
         }
     });
     connect(&svc, &services::AgentService::agent_result, this, [this](services::AgentExecutionResult r) {
@@ -128,12 +128,12 @@ void CreateAgentPanel::setup_connections() {
             test_result_->setPlainText(r.response);
             test_status_lbl_->setText(tr("Done in %1ms").arg(r.execution_time_ms));
             test_status_lbl_->setStyleSheet(
-                QString("color:%1;font-size:10px;padding:2px 0;").arg(ui::colors::POSITIVE()));
+                QString("color:%1;font-size:" + fincept::ui::fs(10) + ";padding:2px 0;").arg(ui::colors::POSITIVE()));
         } else {
             test_result_->setPlainText(tr("Error: %1").arg(r.error));
             test_status_lbl_->setText(tr("Failed"));
             test_status_lbl_->setStyleSheet(
-                QString("color:%1;font-size:10px;padding:2px 0;").arg(ui::colors::NEGATIVE()));
+                QString("color:%1;font-size:" + fincept::ui::fs(10) + ";padding:2px 0;").arg(ui::colors::NEGATIVE()));
         }
     });
     // A failure that never produces agent_result / agent_stream_done left
@@ -146,7 +146,7 @@ void CreateAgentPanel::setup_connections() {
         test_btn_->setText(tr("RUN TEST"));
         test_result_->setPlainText(tr("Error: %1").arg(msg));
         test_status_lbl_->setText(tr("Failed"));
-        test_status_lbl_->setStyleSheet(QString("color:%1;font-size:10px;padding:2px 0;").arg(ui::colors::NEGATIVE()));
+        test_status_lbl_->setStyleSheet(QString("color:%1;font-size:" + fincept::ui::fs(10) + ";padding:2px 0;").arg(ui::colors::NEGATIVE()));
     });
     connect(&svc, &services::AgentService::tools_loaded, this, [this](services::AgentToolsInfo info) {
         available_tools_.clear();
@@ -239,11 +239,11 @@ void CreateAgentPanel::refresh_llm_pill() {
             text += tr(" (inherited)");
         llm_resolved_lbl_->setText(text);
         llm_resolved_lbl_->setStyleSheet(
-            QString("color:%1;font-size:10px;padding:1px 0 4px 0;").arg(ui::colors::TEXT_TERTIARY()));
+            QString("color:%1;font-size:" + fincept::ui::fs(10) + ";padding:1px 0 4px 0;").arg(ui::colors::TEXT_TERTIARY()));
     } else {
         llm_resolved_lbl_->setText(tr("No provider — Settings > LLM Config"));
         llm_resolved_lbl_->setStyleSheet(
-            QString("color:%1;font-size:10px;padding:1px 0 4px 0;").arg(ui::colors::NEGATIVE()));
+            QString("color:%1;font-size:" + fincept::ui::fs(10) + ";padding:1px 0 4px 0;").arg(ui::colors::NEGATIVE()));
     }
 }
 

@@ -75,7 +75,7 @@ void LoggingSection::build_ui() {
     log_global_level_ = new QComboBox;
     log_global_level_->addItems(LEVEL_NAMES);
     log_global_level_->setStyleSheet(combo_ss());
-    log_global_level_->setFixedWidth(160);
+    log_global_level_->setFixedWidth(fincept::ui::scaled_px(160));
 
     const QString saved_global = AppConfig::instance().get("log/global_level", "Info").toString();
     log_global_level_->setCurrentIndex(level_to_idx(saved_global));
@@ -119,15 +119,15 @@ void LoggingSection::build_ui() {
 
     open_folder_btn_ = new QPushButton(tr("Open Log Folder"));
     open_folder_btn_->setStyleSheet(btn_secondary_ss());
-    open_folder_btn_->setFixedHeight(30);
-    open_folder_btn_->setFixedWidth(160);
+    open_folder_btn_->setFixedHeight(fincept::ui::scaled_px(30));
+    open_folder_btn_->setFixedWidth(fincept::ui::scaled_px(160));
     connect(open_folder_btn_, &QPushButton::clicked, this,
             []() { QDesktopServices::openUrl(QUrl::fromLocalFile(AppPaths::logs())); });
 
     copy_path_btn_ = new QPushButton(tr("Copy Path"));
     copy_path_btn_->setStyleSheet(btn_secondary_ss());
-    copy_path_btn_->setFixedHeight(30);
-    copy_path_btn_->setFixedWidth(120);
+    copy_path_btn_->setFixedHeight(fincept::ui::scaled_px(30));
+    copy_path_btn_->setFixedWidth(fincept::ui::scaled_px(120));
     connect(copy_path_btn_, &QPushButton::clicked, this, [this]() {
         if (log_path_label_)
             QApplication::clipboard()->setText(log_path_label_->text());
@@ -170,18 +170,18 @@ void LoggingSection::build_ui() {
 
         auto* tag_edit = new QLineEdit(tag);
         tag_edit->setPlaceholderText(tr("Tag name"));
-        tag_edit->setFixedWidth(220);
+        tag_edit->setFixedWidth(fincept::ui::scaled_px(220));
         tag_edit->setStyleSheet(input_ss());
 
         auto* lvl_combo = new QComboBox;
         lvl_combo->addItems(LEVEL_NAMES);
         lvl_combo->setStyleSheet(combo_ss());
-        lvl_combo->setFixedWidth(120);
+        lvl_combo->setFixedWidth(fincept::ui::scaled_px(120));
         lvl_combo->setCurrentIndex(level_to_idx(level));
 
         auto* del_btn = new QPushButton(tr("Remove"));
         del_btn->setStyleSheet(btn_danger_ss());
-        del_btn->setFixedHeight(28);
+        del_btn->setFixedHeight(fincept::ui::scaled_px(28));
         connect(del_btn, &QPushButton::clicked, this, [row]() { row->deleteLater(); });
 
         rl->addWidget(tag_edit);
@@ -202,8 +202,8 @@ void LoggingSection::build_ui() {
 
     add_btn_ = new QPushButton(tr("+ Add Tag Override"));
     add_btn_->setStyleSheet(btn_secondary_ss());
-    add_btn_->setFixedHeight(30);
-    add_btn_->setFixedWidth(180);
+    add_btn_->setFixedHeight(fincept::ui::scaled_px(30));
+    add_btn_->setFixedWidth(fincept::ui::scaled_px(180));
     connect(add_btn_, &QPushButton::clicked, this, [add_tag_row]() mutable { add_tag_row({}, "Info"); });
     vl->addWidget(add_btn_);
     vl->addWidget(make_sep());
@@ -211,8 +211,9 @@ void LoggingSection::build_ui() {
     // ── Save ────────────────────────────────────────────────────────────────
     save_btn_ = new QPushButton(tr("Apply & Save"));
     save_btn_->setStyleSheet(btn_primary_ss());
-    save_btn_->setFixedHeight(34);
-    save_btn_->setFixedWidth(140);
+    save_btn_->setFixedHeight(fincept::ui::scaled_px(34));
+    // No fixed width: Qt sizes a button to its label. Any pinned value
+    // clips once the base font grows.
 
     connect(save_btn_, &QPushButton::clicked, this, [this]() {
         auto& cfg = AppConfig::instance();

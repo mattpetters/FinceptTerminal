@@ -12,7 +12,7 @@
 namespace fincept::screens {
 
 PortfolioOrderPanel::PortfolioOrderPanel(QWidget* parent) : QWidget(parent) {
-    setFixedWidth(200);
+    setFixedWidth(fincept::ui::scaled_px(200));
     build_ui();
 }
 
@@ -28,14 +28,14 @@ void PortfolioOrderPanel::build_ui() {
     auto* header_row = new QHBoxLayout;
     title_label_ = new QLabel(tr("ORDER ENTRY"));
     title_label_->setStyleSheet(
-        QString("color:%1; font-size:10px; font-weight:700; letter-spacing:1px;").arg(ui::colors::POSITIVE()));
+        QString("color:%1; font-size:" + fincept::ui::fs(10) + "; font-weight:700; letter-spacing:1px;").arg(ui::colors::POSITIVE()));
     header_row->addWidget(title_label_);
     header_row->addStretch();
 
     close_btn_ = new QPushButton("\u2715");
-    close_btn_->setFixedSize(18, 18);
+    close_btn_->setFixedSize(fincept::ui::scaled_px(18), fincept::ui::scaled_px(18));
     close_btn_->setCursor(Qt::PointingHandCursor);
-    close_btn_->setStyleSheet(QString("QPushButton { background:transparent; color:%1; border:none; font-size:11px; }"
+    close_btn_->setStyleSheet(QString("QPushButton { background:transparent; color:%1; border:none; font-size:" + fincept::ui::fs(11) + "; }"
                                       "QPushButton:hover { color:%2; }")
                                   .arg(ui::colors::TEXT_TERTIARY(), ui::colors::TEXT_PRIMARY()));
     connect(close_btn_, &QPushButton::clicked, this, &PortfolioOrderPanel::close_requested);
@@ -48,14 +48,14 @@ void PortfolioOrderPanel::build_ui() {
     side_row->setSpacing(0);
 
     buy_tab_ = new QPushButton(tr("BUY"));
-    buy_tab_->setFixedHeight(26);
+    buy_tab_->setFixedHeight(fincept::ui::scaled_px(26));
     buy_tab_->setCursor(Qt::PointingHandCursor);
     buy_tab_->setCheckable(true);
     buy_tab_->setChecked(true);
     side_row->addWidget(buy_tab_);
 
     sell_tab_ = new QPushButton(tr("SELL"));
-    sell_tab_->setFixedHeight(26);
+    sell_tab_->setFixedHeight(fincept::ui::scaled_px(26));
     sell_tab_->setCursor(Qt::PointingHandCursor);
     sell_tab_->setCheckable(true);
     side_row->addWidget(sell_tab_);
@@ -78,18 +78,18 @@ void PortfolioOrderPanel::build_ui() {
 
     // Selected holding info
     symbol_label_ = new QLabel;
-    symbol_label_->setStyleSheet(QString("color:%1; font-size:16px; font-weight:700;").arg(ui::colors::CYAN()));
+    symbol_label_->setStyleSheet(QString("color:%1; font-size:" + fincept::ui::fs(16) + "; font-weight:700;").arg(ui::colors::CYAN()));
     layout->addWidget(symbol_label_);
 
     auto add_info = [&](QLabel*& lbl, QLabel*& prefix_out, const QString& prefix) {
         auto* row = new QHBoxLayout;
         auto* lab = new QLabel(prefix);
-        lab->setStyleSheet(QString("color:%1; font-size:9px;").arg(ui::colors::TEXT_TERTIARY()));
+        lab->setStyleSheet(QString("color:%1; font-size:" + fincept::ui::fs(9) + ";").arg(ui::colors::TEXT_TERTIARY()));
         row->addWidget(lab);
         prefix_out = lab;
         lbl = new QLabel("--");
         lbl->setAlignment(Qt::AlignRight);
-        lbl->setStyleSheet(QString("color:%1; font-size:10px; font-weight:600;").arg(ui::colors::TEXT_PRIMARY()));
+        lbl->setStyleSheet(QString("color:%1; font-size:" + fincept::ui::fs(10) + "; font-weight:600;").arg(ui::colors::TEXT_PRIMARY()));
         row->addWidget(lbl);
         layout->addLayout(row);
     };
@@ -100,10 +100,10 @@ void PortfolioOrderPanel::build_ui() {
 
     // Submit button
     submit_btn_ = new QPushButton(tr("OPEN BUY ORDER"));
-    submit_btn_->setFixedHeight(32);
+    submit_btn_->setFixedHeight(fincept::ui::scaled_px(32));
     submit_btn_->setCursor(Qt::PointingHandCursor);
     submit_btn_->setStyleSheet(QString("QPushButton { background:%1; color:%2; border:none;"
-                                       "  font-size:10px; font-weight:700; letter-spacing:0.5px; }"
+                                       "  font-size:" + fincept::ui::fs(10) + "; font-weight:700; letter-spacing:0.5px; }"
                                        "QPushButton:hover { opacity:0.9; }")
                                    .arg(ui::colors::POSITIVE(), ui::colors::BG_BASE()));
     connect(submit_btn_, &QPushButton::clicked, this, [this]() {
@@ -120,7 +120,7 @@ void PortfolioOrderPanel::build_ui() {
     note_label_ = new QLabel(tr("Orders are recorded\nin your portfolio"));
     note_label_->setWordWrap(true);
     note_label_->setAlignment(Qt::AlignCenter);
-    note_label_->setStyleSheet(QString("color:%1; font-size:8px;").arg(ui::colors::TEXT_TERTIARY()));
+    note_label_->setStyleSheet(QString("color:%1; font-size:" + fincept::ui::fs(8) + ";").arg(ui::colors::TEXT_TERTIARY()));
     layout->addWidget(note_label_);
 
     apply_side_styles();
@@ -136,11 +136,11 @@ void PortfolioOrderPanel::apply_side_styles() {
 
     buy_tab_->setStyleSheet(
         QString("QPushButton { background:%1; color:%2; border:none;"
-                "  font-size:10px; font-weight:700; }")
+                "  font-size:" + fincept::ui::fs(10) + "; font-weight:700; }")
             .arg(is_buy ? ui::colors::POSITIVE() : ui::colors::BG_RAISED(), is_buy ? "#000" : inactive_color));
     sell_tab_->setStyleSheet(
         QString("QPushButton { background:%1; color:%2; border:none;"
-                "  font-size:10px; font-weight:700; }")
+                "  font-size:" + fincept::ui::fs(10) + "; font-weight:700; }")
             .arg(!is_buy ? ui::colors::NEGATIVE() : ui::colors::BG_RAISED(), !is_buy ? "#fff" : inactive_color));
 
     // Panel edge + panel title both follow the active side. The title was
@@ -148,7 +148,7 @@ void PortfolioOrderPanel::apply_side_styles() {
     setStyleSheet(QString("background:%1; border-left:2px solid %2;").arg(ui::colors::BG_SURFACE(), active_color));
     if (title_label_)
         title_label_->setStyleSheet(
-            QString("color:%1; font-size:10px; font-weight:700; letter-spacing:1px;").arg(active_color));
+            QString("color:%1; font-size:" + fincept::ui::fs(10) + "; font-weight:700; letter-spacing:1px;").arg(active_color));
 }
 
 void PortfolioOrderPanel::set_holding(const portfolio::HoldingWithQuote* holding) {
@@ -200,7 +200,7 @@ void PortfolioOrderPanel::update_display() {
     const char* btn_color = (side_ == "BUY") ? ui::colors::POSITIVE : ui::colors::NEGATIVE;
     const char* btn_text_color = (side_ == "BUY") ? "#000" : "#fff";
     submit_btn_->setStyleSheet(QString("QPushButton { background:%1; color:%2; border:none;"
-                                       "  font-size:10px; font-weight:700; letter-spacing:0.5px; }"
+                                       "  font-size:" + fincept::ui::fs(10) + "; font-weight:700; letter-spacing:0.5px; }"
                                        "QPushButton:hover { opacity:0.9; }")
                                    .arg(btn_color, btn_text_color));
 }

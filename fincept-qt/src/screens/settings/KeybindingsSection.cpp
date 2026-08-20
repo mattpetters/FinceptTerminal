@@ -24,7 +24,7 @@ namespace fincept::screens {
 KeyCaptureDialog::KeyCaptureDialog(KeyAction action, const QKeySequence& current, QWidget* parent)
     : QDialog(parent), action_(action), current_(current) {
     setWindowTitle(tr("Rebind: %1").arg(KeyConfigManager::instance().display_name(action)));
-    setFixedSize(360, 200);
+    setFixedSize(fincept::ui::scaled_px(360), fincept::ui::scaled_px(200));
     setModal(true);
 
     auto* layout = new QVBoxLayout(this);
@@ -38,7 +38,7 @@ KeyCaptureDialog::KeyCaptureDialog(KeyAction action, const QKeySequence& current
     hint_label_->setStyleSheet(QString("color:%1;font-weight:bold;").arg(ui::colors::TEXT_PRIMARY()));
 
     captured_label_ = new QLabel;
-    captured_label_->setStyleSheet(QString("color:%1;font-size:16px;font-weight:700;").arg(ui::colors::AMBER()));
+    captured_label_->setStyleSheet(QString("color:%1;font-size:" + fincept::ui::fs(16) + ";font-weight:700;").arg(ui::colors::AMBER()));
     captured_label_->setAlignment(Qt::AlignCenter);
 
     conflict_label_ = new QLabel;
@@ -127,7 +127,7 @@ void KeybindingsSection::build_ui() {
     search_input_->setAccessibleName(tr("Search keyboard actions"));
     search_input_->setClearButtonEnabled(true);
     search_input_->setStyleSheet(
-        QString("QLineEdit{background:%1;color:%2;border:1px solid %3;padding:6px;}"
+        QString("QLineEdit{background:%1;color:%2;border:1px solid %3;padding:" + fincept::ui::pxs(6) + ";}"
                 "QLineEdit:focus{border:1px solid %4;}")
             .arg(ui::colors::BG_RAISED(), ui::colors::TEXT_PRIMARY(), ui::colors::BORDER_MED(), ui::colors::AMBER()));
     connect(search_input_, &QLineEdit::textChanged, this, [this](const QString&) { rebuild_rows(); });
@@ -148,7 +148,7 @@ void KeybindingsSection::build_ui() {
     // Reset All button
     reset_all_btn_ = new QPushButton(tr("Reset All to Defaults"));
     reset_all_btn_->setStyleSheet(
-        QString("QPushButton{background:%1;color:%2;border:1px solid %3;padding:0 12px;height:32px;}"
+        QString("QPushButton{background:%1;color:%2;border:1px solid %3;padding:0 12px;height:" + fincept::ui::pxs(32) + ";}"
                 "QPushButton:hover{background:%4;}")
             .arg(ui::colors::BG_RAISED(), ui::colors::TEXT_PRIMARY(), ui::colors::BORDER_MED(),
                  ui::colors::BG_HOVER()));
@@ -206,7 +206,7 @@ QWidget* KeybindingsSection::build_group(const QString& group_name, const QList<
 
     auto* title = new QLabel(group_name.toUpper());
     title->setStyleSheet(
-        QString("color:%1;font-weight:bold;letter-spacing:0.5px;padding:4px 0;").arg(ui::colors::AMBER()));
+        QString("color:%1;font-weight:bold;letter-spacing:0.5px;padding:" + fincept::ui::pxs(4) + " 0;").arg(ui::colors::AMBER()));
     vbox->addWidget(title);
 
     auto* sep = new QFrame;
@@ -230,11 +230,11 @@ QWidget* KeybindingsSection::build_group(const QString& group_name, const QList<
 
         auto* key_lbl = new QLabel(km.key(a).toString(QKeySequence::NativeText));
         key_lbl->setStyleSheet(
-            QString("color:%1;font-family:monospace;min-width:120px;").arg(ui::colors::TEXT_SECONDARY()));
+            QString("color:%1;font-family:monospace;min-width:" + fincept::ui::pxs(120) + ";").arg(ui::colors::TEXT_SECONDARY()));
         key_lbl->setAlignment(Qt::AlignRight | Qt::AlignVCenter);
 
         auto* reset_btn = new QPushButton(tr("Reset"));
-        reset_btn->setFixedSize(56, 24);
+        reset_btn->setFixedSize(fincept::ui::scaled_px(56), fincept::ui::scaled_px(24));
         reset_btn->setStyleSheet(QString("QPushButton{background:%1;color:%2;border:1px solid %3;}"
                                          "QPushButton:hover{background:%4;}")
                                      .arg(ui::colors::BG_RAISED(), ui::colors::TEXT_SECONDARY(),

@@ -97,7 +97,7 @@ void AgentConfigScreen::build_ui() {
 void AgentConfigScreen::build_nav_bar(QVBoxLayout* root) {
     auto* nav_bar = new QWidget(this);
     nav_bar->setObjectName("AgentNavBar");
-    nav_bar->setFixedHeight(40);
+    nav_bar->setFixedHeight(fincept::ui::scaled_px(40));
     nav_bar->setStyleSheet(QString("QWidget#AgentNavBar { background: %1; border-bottom: 1px solid %2; }")
                                .arg(ui::colors::BG_RAISED(), ui::colors::BORDER_DIM()));
 
@@ -107,7 +107,7 @@ void AgentConfigScreen::build_nav_bar(QVBoxLayout* root) {
 
     title_label_ = new QLabel(tr("AGENT STUDIO"));
     title_label_->setStyleSheet(
-        QString("color:%1;font-size:13px;font-weight:700;letter-spacing:2px;padding-right:16px;")
+        QString("color:%1;font-size:" + fincept::ui::fs(13) + ";font-weight:700;letter-spacing:2px;padding-right:16px;")
             .arg(ui::colors::AMBER()));
     hl->addWidget(title_label_);
 
@@ -129,7 +129,7 @@ void AgentConfigScreen::build_nav_bar(QVBoxLayout* root) {
 
     agent_count_label_ = new QLabel;
     agent_count_label_->setStyleSheet(
-        QString("color:%1;font-size:11px;padding:2px 8px;background:%2;border-radius:2px;")
+        QString("color:%1;font-size:" + fincept::ui::fs(11) + ";padding:2px " + fincept::ui::pxs(8) + ";background:%2;border-radius:2px;")
             .arg(ui::colors::AMBER(), ui::colors::BG_SURFACE()));
     hl->addWidget(agent_count_label_);
 
@@ -138,7 +138,7 @@ void AgentConfigScreen::build_nav_bar(QVBoxLayout* root) {
 
 void AgentConfigScreen::build_status_bar(QVBoxLayout* root) {
     auto* bar = new QWidget(this);
-    bar->setFixedHeight(24);
+    bar->setFixedHeight(fincept::ui::scaled_px(24));
     bar->setStyleSheet(
         QString("background:%1;border-top:1px solid %2;").arg(ui::colors::BG_RAISED(), ui::colors::BORDER_DIM()));
 
@@ -146,13 +146,13 @@ void AgentConfigScreen::build_status_bar(QVBoxLayout* root) {
     hl->setContentsMargins(12, 0, 12, 0);
 
     status_label_ = new QLabel(tr("READY"));
-    status_label_->setStyleSheet(QString("color:%1;font-size:10px;").arg(ui::colors::TEXT_TERTIARY()));
+    status_label_->setStyleSheet(QString("color:%1;font-size:" + fincept::ui::fs(10) + ";").arg(ui::colors::TEXT_TERTIARY()));
     hl->addWidget(status_label_);
     hl->addStretch();
 
     view_label_ = new QLabel;
     view_label_->setObjectName("AgentStatusView");
-    view_label_->setStyleSheet(QString("color:%1;font-size:10px;").arg(ui::colors::AMBER()));
+    view_label_->setStyleSheet(QString("color:%1;font-size:" + fincept::ui::fs(10) + ";").arg(ui::colors::AMBER()));
     hl->addWidget(view_label_);
 
     root->addWidget(bar);
@@ -202,8 +202,8 @@ QPushButton* AgentConfigScreen::make_nav_btn(const QString& text, services::Agen
     btn->setChecked(mode == services::AgentViewMode::Agents);
     btn->setCursor(Qt::PointingHandCursor);
     btn->setStyleSheet(
-        QString("QPushButton { background: transparent; color: %1; font-size: 11px; font-weight: 600; "
-                "letter-spacing: 1px; padding: 8px 12px; border: none; border-bottom: 2px solid transparent; }"
+        QString("QPushButton { background: transparent; color: %1; font-size:" + fincept::ui::fs(11) + "; font-weight: 600; "
+                "letter-spacing: 1px; padding:" + fincept::ui::pxs(8) + " " + fincept::ui::pxs(12) + "; border: none; border-bottom: 2px solid transparent; }"
                 "QPushButton:hover { color: %2; }"
                 "QPushButton:checked { color: %2; border-bottom: 2px solid %2; }")
             .arg(ui::colors::TEXT_SECONDARY(), ui::colors::AMBER()));
@@ -388,16 +388,16 @@ void AgentConfigScreen::setup_service_connections() {
 
     connect(&svc, &services::AgentService::error_occurred, this, [this](const QString& ctx, const QString& msg) {
         status_label_->setText(tr("ERROR [%1]: %2").arg(ctx, msg.left(60)));
-        status_label_->setStyleSheet(QString("color:%1;font-size:10px;").arg(ui::colors::NEGATIVE()));
+        status_label_->setStyleSheet(QString("color:%1;font-size:" + fincept::ui::fs(10) + ";").arg(ui::colors::NEGATIVE()));
     });
 
     connect(&svc, &services::AgentService::agent_result, this, [this](services::AgentExecutionResult r) {
         if (r.success) {
             status_label_->setText(tr("DONE (%1ms)").arg(r.execution_time_ms));
-            status_label_->setStyleSheet(QString("color:%1;font-size:10px;").arg(ui::colors::POSITIVE()));
+            status_label_->setStyleSheet(QString("color:%1;font-size:" + fincept::ui::fs(10) + ";").arg(ui::colors::POSITIVE()));
         } else {
             status_label_->setText(tr("FAILED: %1").arg(r.error.left(60)));
-            status_label_->setStyleSheet(QString("color:%1;font-size:10px;").arg(ui::colors::NEGATIVE()));
+            status_label_->setStyleSheet(QString("color:%1;font-size:" + fincept::ui::fs(10) + ";").arg(ui::colors::NEGATIVE()));
         }
     });
 

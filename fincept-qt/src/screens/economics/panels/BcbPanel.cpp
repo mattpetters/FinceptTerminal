@@ -9,6 +9,7 @@
 
 #include "core/logging/Logger.h"
 #include "services/economics/EconomicsService.h"
+#include "ui/theme/Theme.h"
 
 #include <QHBoxLayout>
 #include <QJsonArray>
@@ -20,7 +21,6 @@ namespace {
 
 static constexpr const char* kBcbScript = "bcb_data.py";
 static constexpr const char* kBcbSourceId = "bcb";
-static constexpr const char* kBcbColor = "#16A34A"; // green (Brazil flag)
 } // namespace
 
 struct BcbSeries {
@@ -48,7 +48,7 @@ static QString bcb_date_to_iso(const QString& d) {
     return d;
 }
 
-BcbPanel::BcbPanel(QWidget* parent) : EconPanelBase(kBcbSourceId, kBcbColor, parent) {
+BcbPanel::BcbPanel(QWidget* parent) : EconPanelBase(kBcbSourceId, fincept::ui::colors::POSITIVE(), parent) {
     build_base_ui(this);
     connect(&services::EconomicsService::instance(), &services::EconomicsService::result_ready, this,
             &BcbPanel::on_result);
@@ -66,8 +66,8 @@ void BcbPanel::build_controls(QHBoxLayout* thl) {
     series_combo_ = new QComboBox;
     for (const auto& s : kBcbSeries)
         series_combo_->addItem(s.label + " (" + s.unit + ")", s.command);
-    series_combo_->setFixedHeight(26);
-    series_combo_->setMinimumWidth(260);
+    series_combo_->setFixedHeight(fincept::ui::scaled_px(26));
+    series_combo_->setMinimumWidth(fincept::ui::scaled_px(260));
 
     thl->addWidget(series_lbl_);
     thl->addWidget(series_combo_);
