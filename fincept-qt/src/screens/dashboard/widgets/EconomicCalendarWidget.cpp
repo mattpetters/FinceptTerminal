@@ -28,7 +28,11 @@ constexpr int kColWidthImp = 40;
 namespace fincept::screens::widgets {
 
 EconomicCalendarWidget::EconomicCalendarWidget(QWidget* parent)
-    : BaseWidget(tr("ECONOMIC CALENDAR"), parent, ui::colors::CYAN()) {
+    : EconomicCalendarWidget(QString::fromLatin1(kTopic), tr("ECONOMIC CALENDAR"), parent) {}
+
+EconomicCalendarWidget::EconomicCalendarWidget(const QString& topic, const QString& title, QWidget* parent)
+    : BaseWidget(title, parent, ui::colors::CYAN()), topic_(topic.isEmpty() ? QString::fromLatin1(kTopic) : topic),
+      title_(title) {
     auto* vl = content_layout();
     vl->setContentsMargins(0, 0, 0, 0);
     vl->setSpacing(0);
@@ -93,7 +97,7 @@ EconomicCalendarWidget::EconomicCalendarWidget(QWidget* parent)
     // widget lifetime so set_loading is safe across re-shows.
     connect(this, &BaseWidget::refresh_requested, this, [this]() {
         set_loading(true);
-        datahub::DataHub::instance().request(QString::fromLatin1(kTopic), /*force=*/true);
+        datahub::DataHub::instance().request(topic_, /*force=*/true);
     });
 
     apply_styles();
@@ -158,7 +162,7 @@ void EconomicCalendarWidget::hideEvent(QHideEvent* e) {
 
 void EconomicCalendarWidget::hub_subscribe() {
     auto& hub = datahub::DataHub::instance();
-    hub.subscribe(this, QString::fromLatin1(kTopic), [this](const QVariant& v) {
+    hub.subscribe(this, topic_, [this](const QVariant& v) {
         set_loading(false);
         QJsonArray events;
         if (v.canConvert<QJsonArray>())
@@ -172,14 +176,14 @@ void EconomicCalendarWidget::hub_subscribe() {
     // Per-topic error subscription — fires only when *our* topic errors,
     // unlike the global topic_error signal which fans every error to every
     // listener. Keeps the widget out of the global error broadcast path.
-    hub.subscribe_errors(this, QString::fromLatin1(kTopic), [this](const QString& /*error*/) {
+    hub.subscribe_errors(this, topic_, [this](const QString& /*error*/) {
         set_loading(false);
         show_status(tr("Failed to load calendar"));
     });
     hub_active_ = true;
     // Cold-cache fallback: if the producer warmed the topic earlier, paint
     // it now even if it's slightly stale — beats a blank panel.
-    QVariant cached = hub.peek_raw(QString::fromLatin1(kTopic));
+    QVariant cached = hub.peek_raw(topic_);
     if (cached.canConvert<QJsonArray>()) {
         const auto events = cached.value<QJsonArray>();
         if (!events.isEmpty()) {
@@ -191,8 +195,8 @@ void EconomicCalendarWidget::hub_subscribe() {
 
 void EconomicCalendarWidget::hub_unsubscribe() {
     auto& hub = datahub::DataHub::instance();
-    hub.unsubscribe(this, QString::fromLatin1(kTopic));
-    hub.unsubscribe_errors(this, QString::fromLatin1(kTopic));
+    hub.unsubscribe(this, topic_);
+    hub.unsubscribe_errors(this, topic_);
     hub_active_ = false;
 }
 
@@ -368,7 +372,9 @@ void EconomicCalendarWidget::populate(const QJsonArray& events) {
 
 void EconomicCalendarWidget::retranslateUi() {
     BaseWidget::retranslateUi();
-    set_title(tr("ECONOMIC CALENDAR"));
+    // Re-translating must not stamp the macro title onto an instance that
+    // was constructed for another feed.
+    set_title(title_.isEmpty() ? tr("ECONOMIC CALENDAR") : title_);
     if (!last_events_.isEmpty())
         populate(last_events_); // re-renders header + row labels in the new language
 }

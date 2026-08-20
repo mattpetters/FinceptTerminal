@@ -60,6 +60,7 @@
 #include "services/economics/EconomicsService.h"
 #include "services/economics/CalendarSelftest.h"
 #include "services/economics/FredCalendarService.h"
+#include "services/economics/FinnhubEarningsService.h"
 #include "services/economics/MacroCalendarService.h"
 #include "services/feeds/FeedSelfTest.h"
 #include "services/forum/ForumService.h"
@@ -425,6 +426,9 @@ int main(int argc, char* argv[]) {
         fincept::services::MacroCalendarService::instance().ensure_registered_with_hub();
     else
         fincept::services::FredCalendarService::instance().ensure_registered_with_hub();
+    // Separate topic, so it registers unconditionally — earnings are not an
+    // alternative macro source, they are a second question on the same table.
+    fincept::services::FinnhubEarningsService::instance().ensure_registered_with_hub();
     fincept::trading::DataStreamManager::instance().ensure_registered_with_hub();
     fincept::services::geo::GeopoliticsService::instance().ensure_registered_with_hub();
     fincept::services::maritime::MaritimeService::instance().ensure_registered_with_hub();

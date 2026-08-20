@@ -1351,6 +1351,7 @@ set(SERVICE_SOURCES
     src/services/economics/EconomicsService.cpp
     src/services/economics/MacroCalendarService.cpp
     src/services/economics/FredCalendarService.cpp
+    src/services/economics/FinnhubEarningsService.cpp
     src/services/economics/CalendarSelftest.cpp
     # AgentService is split across multiple files; see AgentService.cpp header.
     src/services/agents/AgentService.cpp
